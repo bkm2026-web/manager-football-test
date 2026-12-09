@@ -368,6 +368,26 @@ test('R23: real browser storage, export restore, offline resume and update prese
   const original = await bytes();
   assert.ok(original[0]?.includes('FC R237 QA'));
   assert.deepEqual(original.slice(1), [null, null]);
+  // R24.1.2: all presentation preferences are main-menu-only, including during a match.
+  const settings = page.locator('.mf-language-bar');
+  assert.equal(await settings.isVisible(), false);
+  await page.getByRole('button', { name: /Main menu/ }).click();
+  assert.equal(await settings.isVisible(), true);
+  await page.locator('#mf-language').selectOption('ro');
+  await page.locator('#mf-currency').selectOption('RON');
+  await settings.locator('[data-mf-interface-select]').selectOption('mobile');
+  assert.deepEqual(await bytes(), original);
+  await page.locator('#r23-entry [data-r23-slot="1"]').click();
+  assert.equal(await settings.isVisible(), false);
+  assert.equal(await page.locator('.r23-clock').getAttribute('aria-valuenow'), '15');
+  assert.deepEqual(await bytes(), original);
+  assert.equal(await page.locator('html').getAttribute('data-mf-interface'), 'mobile');
+  await page.getByRole('button', { name: /Meniu principal/ }).click();
+  await page.locator('#mf-language').selectOption('en');
+  await page.locator('#mf-currency').selectOption('EUR');
+  await settings.locator('[data-mf-interface-select]').selectOption('modern');
+  await page.locator('#r23-entry [data-r23-slot="1"]').click();
+  assert.deepEqual(await bytes(), original);
   const [exported] = await Promise.all([page.waitForEvent('download'), page.locator('[data-r23-act=export]').click()]);
   const exportedRaw = await readFile(await exported.path(), 'utf8');
   assert.equal(exportedRaw, original[0]);
@@ -404,12 +424,18 @@ test('R23: real browser storage, export restore, offline resume and update prese
   // Exercise the new lifecycle controls on the copied career, not the original.
   await page.locator('.r23-tabs [data-r23-tab=club]').click();
   assert.deepEqual(await page.locator('.r23-tabs button').allTextContents(), ['Match','Squad','Market','Competition','Club']);
+  assert.equal(await page.locator('.r241-career-controls').count(),0);
+  assert.equal(await page.locator('.r23-journey').count(),0);
+  await page.locator('[data-r23-act=close]').click();
+  await page.locator('#r23-entry [data-r23-manage-slot="2"]').click();
+  assert.equal(await page.locator('.r23-tabs').count(),0);
   await page.locator('[data-r23-act=restart]').click();
   const restarted=await bytes();
   assert.equal(restarted[0],expected[0]);
   const fresh=JSON.parse(JSON.parse(restarted[1]).payload);
   assert.equal(fresh.round,0); assert.equal(fresh.match,null); assert.equal(fresh.phase,'ready');
-  await page.locator('.r23-tabs [data-r23-tab=club]').click();
+  await page.locator('[data-r23-act=close]').click();
+  await page.locator('#r23-entry [data-r23-manage-slot="2"]').click();
   await page.locator('[data-r23-act=delete]').click();
   assert.deepEqual(await bytes(),[expected[0],null,null]);
   assert.deepEqual(errors, []);

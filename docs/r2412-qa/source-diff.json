@@ -1,0 +1,45 @@
+{
+  "base_files": 856,
+  "changed": [
+    "CHANGELOG.md",
+    "HANDOVER.md",
+    "README.md",
+    "css/r23-manager.css",
+    "index.html",
+    "js/r23-manager-ui.js",
+    "manifest.webmanifest",
+    "package.json",
+    "start.html",
+    "sw.js",
+    "tests/pwa.test.mjs"
+  ],
+  "new": [
+    "docs/r2412-qa/browser.json",
+    "docs/r2412-qa/browser.log",
+    "docs/r2412-qa/legacy-offline.log",
+    "docs/r2412-qa/r23-r24-tests.log",
+    "docs/r2412-qa/r2412-club-mobile.png",
+    "docs/r2412-qa/r2412-controls-mobile.png",
+    "docs/r2412-qa/r2412-home-mobile.png",
+    "docs/r2412-qa/r2412-match-mobile.png",
+    "docs/r2412-qa/r2412-menu-settings-mobile.png",
+    "docs/r2412-qa/static.log",
+    "docs/r2412-qa/upgrade.json",
+    "docs/r2412-qa/upgrade.log",
+    "docs/r2412-release.md",
+    "scripts/check-r2412-browser-isolated.py",
+    "scripts/check-r2412-upgrade.mjs"
+  ],
+  "deleted": [],
+  "protected_identical": [
+    "js/r23-match.js",
+    "js/r23-career.js",
+    "js/r23-slots.js",
+    "js/engine.js",
+    "js/drive-config.js",
+    "js/mf-i18n.js",
+    "js/mf-money.js",
+    "js/mf-interface.js",
+    "index1.0.html"
+  ]
+}

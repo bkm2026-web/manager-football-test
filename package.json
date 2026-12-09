@@ -63,7 +63,9 @@
     "test:r241": "node --test tests/r231-manager.test.mjs tests/r232-journey.test.mjs tests/r233-touchline.test.mjs tests/r234-market.test.mjs tests/r235-world.test.mjs tests/r2351-international.test.mjs tests/r236-slots.test.mjs tests/r2361-world-clubs.test.mjs tests/r241-tactics.test.mjs",
     "test:r241:browser:isolated": "python scripts/check-r241-browser-isolated.py . /tmp/mf-r241-browser.json",
     "test:r2411": "node --test tests/r231-manager.test.mjs tests/r232-journey.test.mjs tests/r233-touchline.test.mjs tests/r234-market.test.mjs tests/r235-world.test.mjs tests/r2351-international.test.mjs tests/r236-slots.test.mjs tests/r2361-world-clubs.test.mjs tests/r241-tactics.test.mjs tests/r2411-career.test.mjs",
-    "test:r2411:browser:isolated": "python scripts/check-r2411-browser-isolated.py . /tmp/mf-r2411-browser.json"
+    "test:r2411:browser:isolated": "python scripts/check-r2411-browser-isolated.py . /tmp/mf-r2411-browser.json",
+    "test:r2412:browser:isolated": "python scripts/check-r2412-browser-isolated.py . /tmp/mf-r2412-browser.json",
+    "test:r2413:browser:isolated": "python scripts/check-r2413-browser-isolated.py . /tmp/mf-r2413-browser.json"
   },
   "devDependencies": {
     "playwright-core": "1.65.2"

@@ -1,3 +1,15 @@
+# HANDOVER — R24.1.3 / Eliminarea repetitiilor
+
+Baza R24.1.2 SHA-256 `f7df898c4f3313e81dce8cb2fef869c7f0ab4bdc44a6d3fe236e13833184f84d`. Manage career doar din meniul principal; Club nu mai afiseaza administrarea, Your journey sau istoricul duplicat. Identitatea este in antet. Match pastreaza obiectivul sezonului, Competition istoricul complet, Club palmaresul si bugetul. Motorul, datele salvarilor, Drive si recuperarea istorica sunt intacte. Verificari: static 347/347, motor 105/105, regresii 16/16, raport final Chromium 21 probe fara erori (timeout wrapper, exit neconfirmat), upgrade VM 8/8. Vezi `docs/r2413-release.md` si `docs/r2413-qa/`. CI/PWA/telefon reale restante. Nu publica fara acceptanta proprietarului. Urmatorul pas sportiv: R24.2.
+
+---
+
+# HANDOVER — R24.1.2 / Preferinte globale
+
+Baza exacta R24.1.1, SHA-256 `d0cb455f6f470526fc8ac31b4f65885008911b120486033363e82bd4c1b189a8`. Bara de limba/moneda/tema este vizibila in meniul principal, ascunsa cat timp cariera este activa. Butonul Main menu / Meniu principal revine la inceputul meniului. Nicio modificare de motor sau salvare. Teste: static 347/347; R23/R24 105/105; offline/localizare/codec 16/16; Chromium izolat 17/17; actualizare VM 8/8. Testul real PWA extins dar neexecutat. Vezi `docs/r2412-release.md` si `docs/r2412-qa/`. Urmeaza R24.2 roluri individuale, opozitie tactica. Nu publica fara acceptanta proprietarului.
+
+---
+
 # HANDOVER — R24.1.1 / Club si administrarea carierei
 
 Baza exacta R24.1, SHA-256 `4e48aa75b9517b5740eba3258d6a5b6913d4e5a5ba87cf5ef0df7a936f11c721`. Cerinta proprietarului: adauga Club, Delete si Restart, scoate orice referinta vizibila la Classic Mode R22 din interfata standard. Realizat fara modificarea motorului sportiv, a cheilor ori a formatului de salvare. Ruta tehnica separata `index.html?recovery=1` pe aceeasi origine, fara link in interfata. Inainte de productie: exporturi, verificarea carierelor reale, comunicarea rutei de recuperare utilizatorilor existenti, CI si testare telefon/PWA. Nu sterge datele browserului.

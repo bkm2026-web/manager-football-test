@@ -1,3 +1,15 @@
+# Manager Football World — R24.1.3 (candidat)
+
+**Start small. Dream big.** Administrarea carierei exclusiv din meniul principal; Club fara controale redundante, Your journey numai in Match, istoric detaliat numai in Competition. Motorul si formatul salvarilor neschimbate fata de R24.1.2. Vezi `docs/r2413-release.md`. Candidat nepublicat.
+
+---
+
+# Manager Football World — R24.1.2 (candidat)
+
+**Start small. Dream big.** Language, Currency si Interface theme numai in meniul principal. Buton Main menu / Meniu principal in cariera; preferinte independente de progres. Motorul si formatul salvarilor sunt neschimbate fata de R24.1.1. Vezi `docs/r2412-release.md`. Candidat nepublicat.
+
+---
+
 # Manager Football World — R24.1.1 (candidat)
 
 **Start small. Dream big.** Match, Squad, Market, Competition, Club. Administrarea carierei din Club sau Manage career, cu export, restart si stergere confirmata. Restartul recreeaza clubul initial cu acelasi seed. Nu sterge datele site-ului. Interfata standard afiseaza exclusiv carierele curente; recuperarea salvarilor arhivate se face separat, conform `docs/r2411-release.md`. Candidat nepublicat; acceptanta pe site real obligatorie.

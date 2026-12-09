@@ -1,3 +1,15 @@
+# R24.1.3 — Fara informatii duplicate in cariera (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.1.3`. Manage career exclusiv din meniul principal, Club palmares si buget, Your journey numai in Match, istoric competitional detaliat doar in Competition. Static 347/347, R23/R24 105/105, regresii 16/16, raport Chromium izolat 21 probe fara erori, update VM 8/8. Limita wrapperului si verificari reale restante documentate. Nicio publicare. Vezi `docs/r2413-release.md`.
+
+---
+
+# R24.1.2 — Preferinte globale in meniul principal (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.1.2`. Ascunde limba, moneda si tema in cariera; revenire explicita la meniul principal si redeschidere din slot. Static 347/347, R23/R24 105/105, regresii 16/16, Chromium izolat 17/17, update VM 8/8. CI real si telefon restante. Nicio publicare. Vezi `docs/r2412-release.md`.
+
+---
+
 # R24.1.1 — Club, restart si stergere cariera (9 decembrie 2026)
 
 Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.1.1`. Sectiunea Club, administrarea carierei, restart determinist si stergere explicita, fara expunerea interfetei istorice in jocul standard. Chei si formate neschimbate; ruta de recuperare separata `index.html?recovery=1` pentru proprietar. Exportati carierele inainte de actualizare. Static 347/347, R23/R24 105/105, offline/localizare/codec 16/16, Chromium izolat 13/13, update VM 8/8. CI real si telefon restante. Nicio publicare. Vezi `docs/r2411-release.md`.

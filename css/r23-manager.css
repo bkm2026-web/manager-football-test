@@ -54,3 +54,6 @@ body.mf-manager-only{padding-bottom:env(safe-area-inset-bottom,0px)!important}
 .r241-career-controls .r23-btn{width:100%;margin-top:.4rem}
 .r241-career-controls [data-r23-act=delete]{border-color:#b54739}
 @media(max-width:350px){.r23-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* R24.1.2: presentation preferences belong to the main menu, not a career. */
+body.r23-active .mf-language-bar{display:none!important}
