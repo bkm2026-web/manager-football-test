@@ -1,0 +1,20 @@
+{
+  "browser": "Chromium, injected runtime assets; Node parity plus actual DOM clicks",
+  "checks": [
+    "New careers retain R24.6 save format and exactly five tabs",
+    "Read-only manager briefing and unique Your journey",
+    "Contextual link reaches Club; signed sponsor clears alert",
+    "Market link opens existing tab without writing",
+    "Briefing fits 390px mobile viewport",
+    "Injury and expiring contract lead to Squad; assistant suggestion is read-only",
+    "Cancel recommendation does not change career",
+    "Quota failure and retry: recovery plan committed once, other slot untouched",
+    "Manual override persists; assistant never changes it automatically",
+    "Romanian briefing; changing language does not alter career"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ]
+}

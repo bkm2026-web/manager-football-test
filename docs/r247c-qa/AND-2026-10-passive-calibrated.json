@@ -1,0 +1,324 @@
+{
+  "country": "AND",
+  "seed": 2026,
+  "years": 10,
+  "strategy": "passive",
+  "edition": "calibrated",
+  "commands": 580,
+  "leagueResults": 720,
+  "cupResults": 70,
+  "checkpoints": [
+    {
+      "year": 1,
+      "tier": 2,
+      "ledger": {
+        "gate": 7596,
+        "support": 18000,
+        "operations": -18000,
+        "wages": -3696,
+        "leaguePrize": 1500
+      },
+      "rank": 8,
+      "points": 15,
+      "goals": 22,
+      "against": 31,
+      "balance": 47400,
+      "arrears": 0,
+      "bytes": 133179,
+      "utf16Bytes": 265964,
+      "commands": 58,
+      "elapsedMs": 2241,
+      "supporters": 334,
+      "levels": {
+        "stadium": 1,
+        "academy": 1,
+        "training": 1,
+        "medical": 1,
+        "coach": 0,
+        "physio": 0,
+        "scout": 0
+      }
+    },
+    {
+      "year": 2,
+      "tier": 2,
+      "ledger": {
+        "gate": 15492,
+        "support": 36000,
+        "operations": -36000,
+        "wages": -7392,
+        "leaguePrize": 4000
+      },
+      "rank": 6,
+      "points": 17,
+      "goals": 24,
+      "against": 33,
+      "balance": 54100,
+      "arrears": 0,
+      "bytes": 182306,
+      "utf16Bytes": 364156,
+      "commands": 116,
+      "elapsedMs": 5945,
+      "supporters": 318,
+      "levels": {
+        "stadium": 1,
+        "academy": 1,
+        "training": 1,
+        "medical": 1,
+        "coach": 0,
+        "physio": 0,
+        "scout": 0
+      }
+    },
+    {
+      "year": 3,
+      "tier": 2,
+      "ledger": {
+        "gate": 24135,
+        "support": 54000,
+        "operations": -54000,
+        "wages": -10812,
+        "leaguePrize": 5000
+      },
+      "rank": 9,
+      "points": 15,
+      "goals": 20,
+      "against": 27,
+      "balance": 60323,
+      "arrears": 0,
+      "bytes": 230864,
+      "utf16Bytes": 461224,
+      "commands": 174,
+      "elapsedMs": 9220,
+      "supporters": 302,
+      "levels": {
+        "stadium": 1,
+        "academy": 1,
+        "training": 1,
+        "medical": 1,
+        "coach": 0,
+        "physio": 0,
+        "scout": 0
+      }
+    },
+    {
+      "year": 4,
+      "tier": 2,
+      "ledger": {
+        "gate": 32313,
+        "support": 72000,
+        "operations": -72000,
+        "wages": -14160,
+        "leaguePrize": 6500
+      },
+      "rank": 8,
+      "points": 12,
+      "goals": 16,
+      "against": 24,
+      "balance": 66653,
+      "arrears": 0,
+      "bytes": 278881,
+      "utf16Bytes": 557216,
+      "commands": 232,
+      "elapsedMs": 11752,
+      "supporters": 266,
+      "levels": {
+        "stadium": 1,
+        "academy": 1,
+        "training": 1,
+        "medical": 1,
+        "coach": 0,
+        "physio": 0,
+        "scout": 0
+      }
+    },
+    {
+      "year": 5,
+      "tier": 2,
+      "ledger": {
+        "gate": 39297,
+        "support": 90000,
+        "operations": -90000,
+        "wages": -17664,
+        "leaguePrize": 7500
+      },
+      "rank": 9,
+      "points": 17,
+      "goals": 15,
+      "against": 20,
+      "balance": 71133,
+      "arrears": 0,
+      "bytes": 328318,
+      "utf16Bytes": 656024,
+      "commands": 290,
+      "elapsedMs": 13781,
+      "supporters": 250,
+      "levels": {
+        "stadium": 1,
+        "academy": 1,
+        "training": 1,
+        "medical": 1,
+        "coach": 0,
+        "physio": 0,
+        "scout": 0
+      }
+    },
+    {
+      "year": 6,
+      "tier": 2,
+      "ledger": {
+        "gate": 45249,
+        "support": 109500,
+        "operations": -109500,
+        "wages": -21486,
+        "leaguePrize": 8500
+      },
+      "rank": 9,
+      "points": 11,
+      "goals": 10,
+      "against": 35,
+      "balance": 74263,
+      "arrears": 0,
+      "bytes": 377058,
+      "utf16Bytes": 753454,
+      "commands": 348,
+      "elapsedMs": 15320,
+      "supporters": 194,
+      "levels": {
+        "stadium": 1,
+        "academy": 1,
+        "training": 1,
+        "medical": 1,
+        "coach": 0,
+        "physio": 0,
+        "scout": 0
+      }
+    },
+    {
+      "year": 7,
+      "tier": 2,
+      "ledger": {
+        "gate": 49257,
+        "support": 127500,
+        "operations": -127500,
+        "wages": -24954,
+        "leaguePrize": 10000
+      },
+      "rank": 8,
+      "points": 10,
+      "goals": 13,
+      "against": 27,
+      "balance": 76303,
+      "arrears": 0,
+      "bytes": 425520,
+      "utf16Bytes": 850324,
+      "commands": 406,
+      "elapsedMs": 16938,
+      "supporters": 138,
+      "levels": {
+        "stadium": 1,
+        "academy": 1,
+        "training": 1,
+        "medical": 1,
+        "coach": 0,
+        "physio": 0,
+        "scout": 0
+      }
+    },
+    {
+      "year": 8,
+      "tier": 2,
+      "ledger": {
+        "gate": 52110,
+        "support": 145500,
+        "operations": -145500,
+        "wages": -28506,
+        "leaguePrize": 12000
+      },
+      "rank": 7,
+      "points": 12,
+      "goals": 16,
+      "against": 36,
+      "balance": 77604,
+      "arrears": 0,
+      "bytes": 473897,
+      "utf16Bytes": 947038,
+      "commands": 464,
+      "elapsedMs": 18601,
+      "supporters": 92,
+      "levels": {
+        "stadium": 1,
+        "academy": 1,
+        "training": 1,
+        "medical": 1,
+        "coach": 0,
+        "physio": 0,
+        "scout": 0
+      }
+    },
+    {
+      "year": 9,
+      "tier": 2,
+      "ledger": {
+        "gate": 53706,
+        "support": 163500,
+        "operations": -163500,
+        "wages": -32070,
+        "leaguePrize": 13000
+      },
+      "rank": 9,
+      "points": 9,
+      "goals": 11,
+      "against": 24,
+      "balance": 76636,
+      "arrears": 0,
+      "bytes": 522530,
+      "utf16Bytes": 1044252,
+      "commands": 522,
+      "elapsedMs": 20455,
+      "supporters": 50,
+      "levels": {
+        "stadium": 1,
+        "academy": 1,
+        "training": 1,
+        "medical": 1,
+        "coach": 0,
+        "physio": 0,
+        "scout": 0
+      }
+    },
+    {
+      "year": 10,
+      "tier": 2,
+      "ledger": {
+        "gate": 55866,
+        "support": 181500,
+        "operations": -181500,
+        "wages": -35682,
+        "leaguePrize": 16500
+      },
+      "rank": 4,
+      "points": 23,
+      "goals": 20,
+      "against": 18,
+      "balance": 78684,
+      "arrears": 0,
+      "bytes": 570148,
+      "utf16Bytes": 1139428,
+      "commands": 580,
+      "elapsedMs": 22187,
+      "supporters": 100,
+      "levels": {
+        "stadium": 1,
+        "academy": 1,
+        "training": 1,
+        "medical": 1,
+        "coach": 0,
+        "physio": 0,
+        "scout": 0
+      }
+    }
+  ],
+  "failure": null,
+  "elapsedMs": 22189
+}

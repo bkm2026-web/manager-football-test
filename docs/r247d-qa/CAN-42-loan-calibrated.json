@@ -1,0 +1,99 @@
+{
+  "scope": "Natural deterministic commands, no hand-edited state; paired initial rules editions but sporting/financial paths may diverge",
+  "country": "CAN",
+  "seed": 42,
+  "count": 3,
+  "strategy": "loan",
+  "edition": "calibrated",
+  "seasons": [
+    {
+      "season": 1,
+      "tier": 1,
+      "rank": 9,
+      "clubs": 9,
+      "gf": 16,
+      "ga": 48,
+      "balanceBefore": 50000,
+      "balance": 61984,
+      "arrears": 0,
+      "transactions": [
+        "loan",
+        "sale"
+      ],
+      "commands": 97,
+      "unread": 13,
+      "messages": 13,
+      "reports": 8,
+      "bytes": 94750,
+      "compactBytes": 35165
+    },
+    {
+      "season": 2,
+      "tier": 1,
+      "rank": 6,
+      "clubs": 9,
+      "gf": 23,
+      "ga": 31,
+      "balanceBefore": 62296,
+      "balance": 68719,
+      "arrears": 0,
+      "transactions": [
+        "loan",
+        "sale"
+      ],
+      "commands": 97,
+      "unread": 25,
+      "messages": 25,
+      "reports": 16,
+      "bytes": 149946,
+      "compactBytes": 65410
+    },
+    {
+      "season": 3,
+      "tier": 1,
+      "rank": 5,
+      "clubs": 9,
+      "gf": 18,
+      "ga": 14,
+      "balanceBefore": 70195,
+      "balance": 63739,
+      "arrears": 0,
+      "transactions": [
+        "loan",
+        "sale"
+      ],
+      "commands": 101,
+      "unread": 38,
+      "messages": 38,
+      "reports": 24,
+      "bytes": 204259,
+      "compactBytes": 92438
+    }
+  ],
+  "status": "PASS",
+  "commands": 295,
+  "finalStorage": {
+    "bytes": 207673,
+    "compactBytes": 98298
+  },
+  "compactChecks": 7,
+  "minuteChecks": 48,
+  "finalMessages": 38,
+  "finalReports": 24,
+  "finalInboxKinds": {
+    "market": 7,
+    "captain-left": 9,
+    "injury": 11,
+    "objective": 3,
+    "cup-result": 3,
+    "contracts": 3,
+    "suspension": 1,
+    "contracts-expired": 1
+  },
+  "retention": {
+    "firstMessageDay": 1,
+    "lastMessageDay": 1096,
+    "firstReportDay": 1,
+    "lastReportDay": 836
+  }
+}

@@ -1,0 +1,14 @@
+{
+  scope: 'Calibrated natural AND 2026 after 25 seasons, Node codec only; no real quota',
+  format: 'mf-r24.7c',
+  sha256: 'e0eb3cb2354e950f3330e3bf7e6609465910a334fd31bbb20488e45bf615d339',
+  season: 26,
+  revision: 1565,
+  rawBytes: 1323969,
+  compactBytes: 668091,
+  rawUtf16Bytes: 2646264,
+  compactUtf16Bytes: 1336182,
+  compressionMs: 55.021513,
+  decompressionMs: 29.009562000000017,
+  exact: true
+}

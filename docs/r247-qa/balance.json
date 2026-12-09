@@ -1,0 +1,329 @@
+{
+  "seedCount": 80,
+  "totalMatches": 2000,
+  "scope": "Equal artificial squads, every home and away formation, balanced plans, paired seeds, Basic match incidents, no real data",
+  "summary": {
+    "4-3-3": {
+      "matches": 400,
+      "pointsPerMatch": 1.6175,
+      "goalsPerMatch": 1.7525,
+      "againstPerMatch": 1.4675,
+      "shotsPerMatch": 12.4825
+    },
+    "4-4-2": {
+      "matches": 400,
+      "pointsPerMatch": 1.6575,
+      "goalsPerMatch": 1.725,
+      "againstPerMatch": 1.425,
+      "shotsPerMatch": 13.555
+    },
+    "4-5-1": {
+      "matches": 400,
+      "pointsPerMatch": 1.67,
+      "goalsPerMatch": 1.7375,
+      "againstPerMatch": 1.4075,
+      "shotsPerMatch": 14.5725
+    },
+    "3-5-2": {
+      "matches": 400,
+      "pointsPerMatch": 1.56,
+      "goalsPerMatch": 1.875,
+      "againstPerMatch": 1.575,
+      "shotsPerMatch": 14.53
+    },
+    "5-3-2": {
+      "matches": 400,
+      "pointsPerMatch": 1.5725,
+      "goalsPerMatch": 1.595,
+      "againstPerMatch": 1.3125,
+      "shotsPerMatch": 12.62
+    }
+  },
+  "outcomes": {
+    "4-3-3": {
+      "4-3-3": {
+        "matches": 80,
+        "points": 137,
+        "goals": 145,
+        "against": 118,
+        "shots": 1056,
+        "againstShots": 933,
+        "w": 40,
+        "d": 17,
+        "l": 23
+      },
+      "4-4-2": {
+        "matches": 80,
+        "points": 118,
+        "goals": 138,
+        "against": 121,
+        "shots": 1008,
+        "againstShots": 1028,
+        "w": 32,
+        "d": 22,
+        "l": 26
+      },
+      "4-5-1": {
+        "matches": 80,
+        "points": 125,
+        "goals": 129,
+        "against": 113,
+        "shots": 949,
+        "againstShots": 1129,
+        "w": 34,
+        "d": 23,
+        "l": 23
+      },
+      "3-5-2": {
+        "matches": 80,
+        "points": 138,
+        "goals": 155,
+        "against": 129,
+        "shots": 1007,
+        "againstShots": 1109,
+        "w": 39,
+        "d": 21,
+        "l": 20
+      },
+      "5-3-2": {
+        "matches": 80,
+        "points": 129,
+        "goals": 134,
+        "against": 106,
+        "shots": 973,
+        "againstShots": 928,
+        "w": 38,
+        "d": 15,
+        "l": 27
+      }
+    },
+    "4-4-2": {
+      "4-3-3": {
+        "matches": 80,
+        "points": 135,
+        "goals": 141,
+        "against": 112,
+        "shots": 1124,
+        "againstShots": 901,
+        "w": 41,
+        "d": 12,
+        "l": 27
+      },
+      "4-4-2": {
+        "matches": 80,
+        "points": 128,
+        "goals": 138,
+        "against": 115,
+        "shots": 1081,
+        "againstShots": 999,
+        "w": 36,
+        "d": 20,
+        "l": 24
+      },
+      "4-5-1": {
+        "matches": 80,
+        "points": 142,
+        "goals": 133,
+        "against": 100,
+        "shots": 1033,
+        "againstShots": 1072,
+        "w": 41,
+        "d": 19,
+        "l": 20
+      },
+      "3-5-2": {
+        "matches": 80,
+        "points": 133,
+        "goals": 148,
+        "against": 135,
+        "shots": 1107,
+        "againstShots": 1082,
+        "w": 39,
+        "d": 16,
+        "l": 25
+      },
+      "5-3-2": {
+        "matches": 80,
+        "points": 125,
+        "goals": 130,
+        "against": 108,
+        "shots": 1077,
+        "againstShots": 900,
+        "w": 34,
+        "d": 23,
+        "l": 23
+      }
+    },
+    "4-5-1": {
+      "4-3-3": {
+        "matches": 80,
+        "points": 134,
+        "goals": 147,
+        "against": 119,
+        "shots": 1199,
+        "againstShots": 891,
+        "w": 38,
+        "d": 20,
+        "l": 22
+      },
+      "4-4-2": {
+        "matches": 80,
+        "points": 127,
+        "goals": 132,
+        "against": 124,
+        "shots": 1160,
+        "againstShots": 972,
+        "w": 37,
+        "d": 16,
+        "l": 27
+      },
+      "4-5-1": {
+        "matches": 80,
+        "points": 136,
+        "goals": 130,
+        "against": 108,
+        "shots": 1131,
+        "againstShots": 1032,
+        "w": 40,
+        "d": 16,
+        "l": 24
+      },
+      "3-5-2": {
+        "matches": 80,
+        "points": 139,
+        "goals": 159,
+        "against": 118,
+        "shots": 1203,
+        "againstShots": 1035,
+        "w": 40,
+        "d": 19,
+        "l": 21
+      },
+      "5-3-2": {
+        "matches": 80,
+        "points": 132,
+        "goals": 127,
+        "against": 94,
+        "shots": 1136,
+        "againstShots": 865,
+        "w": 38,
+        "d": 18,
+        "l": 24
+      }
+    },
+    "3-5-2": {
+      "4-3-3": {
+        "matches": 80,
+        "points": 118,
+        "goals": 148,
+        "against": 137,
+        "shots": 1209,
+        "againstShots": 950,
+        "w": 33,
+        "d": 19,
+        "l": 28
+      },
+      "4-4-2": {
+        "matches": 80,
+        "points": 116,
+        "goals": 142,
+        "against": 136,
+        "shots": 1159,
+        "againstShots": 1019,
+        "w": 33,
+        "d": 17,
+        "l": 30
+      },
+      "4-5-1": {
+        "matches": 80,
+        "points": 126,
+        "goals": 148,
+        "against": 122,
+        "shots": 1120,
+        "againstShots": 1134,
+        "w": 35,
+        "d": 21,
+        "l": 24
+      },
+      "3-5-2": {
+        "matches": 80,
+        "points": 133,
+        "goals": 176,
+        "against": 130,
+        "shots": 1195,
+        "againstShots": 1137,
+        "w": 36,
+        "d": 25,
+        "l": 19
+      },
+      "5-3-2": {
+        "matches": 80,
+        "points": 131,
+        "goals": 136,
+        "against": 105,
+        "shots": 1129,
+        "againstShots": 946,
+        "w": 38,
+        "d": 17,
+        "l": 25
+      }
+    },
+    "5-3-2": {
+      "4-3-3": {
+        "matches": 80,
+        "points": 131,
+        "goals": 138,
+        "against": 104,
+        "shots": 1058,
+        "againstShots": 871,
+        "w": 37,
+        "d": 20,
+        "l": 23
+      },
+      "4-4-2": {
+        "matches": 80,
+        "points": 122,
+        "goals": 129,
+        "against": 105,
+        "shots": 1025,
+        "againstShots": 961,
+        "w": 33,
+        "d": 23,
+        "l": 24
+      },
+      "4-5-1": {
+        "matches": 80,
+        "points": 123,
+        "goals": 117,
+        "against": 101,
+        "shots": 966,
+        "againstShots": 1055,
+        "w": 34,
+        "d": 21,
+        "l": 25
+      },
+      "3-5-2": {
+        "matches": 80,
+        "points": 122,
+        "goals": 134,
+        "against": 120,
+        "shots": 1007,
+        "againstShots": 1056,
+        "w": 35,
+        "d": 17,
+        "l": 28
+      },
+      "5-3-2": {
+        "matches": 80,
+        "points": 131,
+        "goals": 120,
+        "against": 95,
+        "shots": 992,
+        "againstShots": 848,
+        "w": 39,
+        "d": 14,
+        "l": 27
+      }
+    }
+  }
+}

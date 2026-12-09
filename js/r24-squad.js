@@ -21,7 +21,7 @@ function command(s,a){if(!s.squad||!mutable(s))throw Error('squadBoundary');cons
 }
 function expired(s,p){return !!s.squad&&s.squad.players[p.id]?.expires<season(s);}
 const potential=(s,p)=>s.squad?.players[p.id]?.potential??95;
-function matchTeam(s,t){if(!s.squad||t.id!==s.clubId)return t;return {...t,players:t.players.map(p=>{const v=s.squad.players[p.id];const current=own(s).find(x=>x.id===p.id);return {...p,...Object.fromEntries(['pace','pass','defend','finish','save','stamina'].map(k=>[k,current[k]])),conditionFactor:Number(M.clamp(1+(v.form-50)/1600+(v.morale-65)/2000+(s.squad.cohesion-50)/2000,.94,1.06).toFixed(4))};})};}
+function matchTeam(s,t,xi){if(!s.squad||t.id!==s.clubId)return t;return {...t,players:t.players.map(p=>{const v=s.squad.players[p.id];const current=own(s).find(x=>x.id===p.id);return {...p,...Object.fromEntries(['pace','pass','defend','finish','save','stamina'].map(k=>[k,current[k]])),conditionFactor:Number(M.clamp(1+(v.form-50)/1600+(v.morale-65)/2000+(s.squad.cohesion-50)/2000+(s.managementBasic?.captain&&xi?.includes(s.managementBasic.captain) ? .005 : 0),.94,1.06).toFixed(4))};})};}
 function training(s,p,v,days){const focus=v.focus==='team'?s.squad.teamFocus:v.focus;if(!days)return;if(s.clubBasic){const rate=s.clubBasic.levels.training-1+s.clubBasic.levels.coach,day=B.clock(s).day;days+=Math.floor(day*rate/10)-Math.floor((day-days)*rate/10);}if(focus==='recovery'){p.energy=Math.min(100,p.energy+days);v.progress=0;return;}
  if(v.gains>=MAX_GAINS||p.age>=30)return;
  v.progress+=days;const attr=focus==='fitness'?'stamina':focus==='attack'?(p.role==='GK'?'pass':'finish'):focus==='defence'?(p.role==='GK'?'save':'defend'):({GK:'save',DEF:'defend',MID:'pass',FWD:'finish'}[p.role]);

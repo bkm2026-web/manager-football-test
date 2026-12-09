@@ -1,3 +1,27 @@
+# HANDOVER - R24.7D / Basic Completion (increment 1)
+
+Baza exacta R24.7C SHA-256 `7551f1ab4e25900049c771b1c65db7b23f6a0f8393541c8b7eca61cbca3f9e44`. Instrumente management opt-in, Club Basic intre meciuri: format `mf-r24.7d`, `managementBasic.version:1`, capitan +0.005 la kickoff daca titular (cap 1.06), delegare XI/antrenament opt-out, inbox 80 si scouting datat 32. Nicio conversie automata; balanceVersion si formatul vechi raman pentru neactivat; backup anterior necesar la downgrade. Restart pastreaza editia, reseteaza deciziile. R22/Drive/OAuth/codec/calendar/market/finante/kernel si rezerva 1500 EUR neschimbate, lot 18. Static 419/419, 256 unitare distincte, 934 comenzi paritate cu R24.7C, 11 Chromium izolat, 8 update VM, 25 sezoane naturale noi / 2681 comenzi / 50 tranzactii / 452 resume la minut 15 / 57 checkpoint-uri. B28 si B34 D scope: 17 D,27 P,2 N, online nevalidat. Vezi `docs/r247d-release.md`, `docs/r247d-management-acceptance.md`, `docs/r247d-qa/`. Urmeaza **R24.7D.2**, contract lot variabil si eligibilitate/transferuri/contracte, continuitate AI minima, termene si lacune Basic ramase; nu reduce matricea si nu trece la Advanced/online. R24.8 numai dupa completari si gate-uri (CI/Git/Node24/PWA/quota/telefon/Drive/feedback). Nicio publicare fara acceptanta proprietarului. Nu sterge datele site-ului.
+
+---
+
+# HANDOVER - R24.7C / Sports & Financial Balance
+
+Baza exacta R24.7B SHA-256 `2daebdbc3fe6502cbfc03a48808bd749f3558bd02f16c851cdb2a8b858e70c6a`. Editie experimentala opt-in NUMAI la fondare: `balanceVersion:1`, format `mf-r24.7c`; standard implicit si toate carierele vechi neschimbate. Rezerva 1500 EUR si lot fix 18 pastrate. Venit periodic 2000->1500, bilet 4->3; diferente sportive moderate, xG include portarul in noua editie. Restart pastreaza editia; exportul calibrat nu este citibil de R24.7B, nici dupa revenirea la stocare standard. 1378 comenzi identice pe reguli vechi, 10240 meciuri sintetice, 35 sezoane standard/50 calibrate distincte, AND25 sold 570200 EUR, compact 668091 bytes. Static 419, unitare 244 distincte, Chromium izolat 10/10, update VM 8/8. Exces pasiv redus dar nu eliminat; nu pretinde echilibru universal. Vezi `docs/r247c-release.md`, `docs/r247c-balance-acceptance.md`, `docs/r247c-qa/`. R24.7D completari Basic, apoi R24.8 acceptanta; 15 D/29 P/2 N, online nevalidat. CI/telefon/PWA/quota/Drive reale si feedback restante. Nicio publicare fara acceptanta proprietarului.
+
+---
+
+# HANDOVER - R24.7B / Persistence
+
+Baza R24.7A SHA-256 `5d394deb7df4061897405bfd7a34f03cf7cdcf7eb615763fc60f49d28de51404`. Codec local `mfw-local-lz1` opt-in, export portabil `mf-r24.6`, reversibil cu spatiu suficient, import direct compact. 49.71% reducere pe checkpoint AND 2026 dupa 25 sezoane, quota 5 MiB doar simulata, motor/progres neschimbate. Vezi `docs/r247b-release.md`, `docs/r247b-persistence-acceptance.md`, `docs/r247b-qa/`. Urmeaza R24.7C echilibrare, apoi completari Basic si acceptanta. CI/PWA/telefon/Drive reale restante. Nu publica fara aprobarea proprietarului. Static 419/419, 235 teste unitare distincte (207+12+16), Chromium izolat 11/11, upgrade VM 8/8, model stocare 7/7.
+
+---
+
+# HANDOVER - R24.7A / Basic Integration
+
+Baza R24.6 SHA-256 `226667eb8810abad909c39c5f9e5c0315e65d0dfa8bd3f9e3540ee30d7b5fd1c`. Core query briefing, UI contextuala si recomandare de antrenament prin comanda existenta; format mf-r24.6 si motor sport/economie neschimbate, 17 fisiere identice byte. 411 static, 223 teste distincte, 10 Chromium izolat, 8 upgrade VM, 45 sezoane naturale, 2000 meciuri artificiale. Audit 15 D, 29 P, 2 N. Vezi `docs/r247-release.md`, `docs/r247-acceptance.md` si `docs/r247-qa/`. Test quota browser BLOCKED, sold excedentar in scenarii pasive; urmatorul increment R24.7B persistenta/scalare, apoi echilibrare si completari Basic. CI/PWA/telefon/Drive/feedback utilizatori restante. Nu publica fara acceptanta proprietarului.
+
+---
+
 # HANDOVER - R24.6 / Club Basic
 
 Baza R24.5 SHA-256 `438bcba8552c1880403d4a2768feb06f178f374c69a0bb74d779ceb557144140`. Modul `js/r24-club.js`, jurnal determinist, comenzi Career Core si finante reconciliate. Format `mf-r24.6`, activare confirmata la inceput curat de sezon; restart pastreaza editia. Rezerva 1500 si lot fix 18 neschimbate. Static 411/411, unitare 213 distincte, Chromium izolat 10/10, upgrade VM 8/8, 9 sezoane / 884 rezultate liga / 63 cupa / 31 investitii / 9 sponsori; 124 comenzi fara activare identice. Vezi `docs/r246-release.md` si `docs/r246-qa/`. Urmeaza R24.7 Basic Integration, audit 46 criterii, completare sisteme transversale si echilibrare. CI/PWA/telefon/Drive reale restante. Nicio publicare fara acceptanta.

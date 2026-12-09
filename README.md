@@ -1,3 +1,27 @@
+# Manager Football World - R24.7D (candidat)
+
+**Start small. Dream big.** Basic Completion, increment 1: capitan, delegare reversibila, informari persistente si scouting datat, activare explicita fara conversie automata. Vezi `docs/r247d-release.md` si `docs/r247d-management-acceptance.md`. Urmeaza R24.7D.2 pentru lacunele structurale; acceptanta integrala ramane deschisa.
+
+---
+
+# Manager Football World - R24.7C (candidat)
+
+**Start small. Dream big.** Ediție Basic echilibrată, opt-in la fondarea unei cariere noi; carierele existente rămân pe regulile lor. Vezi `docs/r247c-release.md`.
+
+---
+
+# Manager Football World - R24.7B (candidat)
+
+**Start small. Dream big.** Optimizarea persistentei locale prin compactare voluntara fara pierderi. Export JSON compatibil, motorul si cheile neschimbate. Vezi `docs/r247b-release.md`. R24.7C urmeaza; acceptanta Basic integrala si multiplayer restante, candidat nepublicat.
+
+---
+
+# Manager Football World - R24.7A (candidat)
+
+**Start small. Dream big.** Basic Integration: informare contextuala, recomandare asistata si audit complet al criteriilor. Format mf-r24.6 neschimbat. Vezi `docs/r247-release.md`, `docs/r247-acceptance.md`. Urmeaza consolidarea stocarii si echilibrarea; acceptanta integrala si multiplayer restante, candidat nepublicat.
+
+---
+
 # Manager Football World - R24.6 (candidat)
 
 **Start small. Dream big.** Club Basic: stadion, suporteri, academie, facilitati, staff, sponsori, reputatie si legaturi cu soldul unic. Activare explicita la inceput de sezon, export de backup inainte. Vezi `docs/r246-release.md`. Acceptanta Basic integrala si multiplayer restante; candidat nepublicat.

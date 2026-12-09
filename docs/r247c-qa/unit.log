@@ -1,0 +1,68 @@
+
+> test:r247c
+> node --test tests/r247c-balance.test.mjs
+
+TAP version 13
+# Subtest: founding uses explicit immutable rules edition; no implicit change for standard or earlier careers
+ok 1 - founding uses explicit immutable rules edition; no implicit change for standard or earlier careers
+  ---
+  duration_ms: 96.458855
+  type: 'test'
+  ...
+# Subtest: calibrated period support covers operations only, forecast and ledger agree, historical rule unchanged
+ok 2 - calibrated period support covers operations only, forecast and ledger agree, historical rule unchanged
+  ---
+  duration_ms: 415.376706
+  type: 'test'
+  ...
+# Subtest: ticket income uses the edition-specific price and remains linked to attendance
+ok 3 - ticket income uses the edition-specific price and remains linked to attendance
+  ---
+  duration_ms: 41.296465
+  type: 'test'
+  ...
+# Subtest: calibrated league rapid and segmented settlement identical without interventions
+ok 4 - calibrated league rapid and segmented settlement identical without interventions
+  ---
+  duration_ms: 56.0932
+  type: 'test'
+  ...
+# Subtest: rules marker in live match is checked and invalid version rejected without consuming input
+ok 5 - rules marker in live match is checked and invalid version rejected without consuming input
+  ---
+  duration_ms: 18.563183
+  type: 'test'
+  ...
+# Subtest: new rules survive cup fixtures, season history and rollover
+ok 6 - new rules survive cup fixtures, season history and rollover
+  ---
+  duration_ms: 479.397788
+  type: 'test'
+  ...
+# Subtest: compact and standard slots preserve edition, restart, exact export and failed write retry
+ok 7 - compact and standard slots preserve edition, restart, exact export and failed write retry
+  ---
+  duration_ms: 118.802431
+  type: 'test'
+  ...
+# Subtest: zero-cash stress allows mandatory dues and continuation, without discretionary bypass
+ok 8 - zero-cash stress allows mandatory dues and continuation, without discretionary bypass
+  ---
+  duration_ms: 282.178577
+  type: 'test'
+  ...
+# Subtest: versioned match xG is finite, and the same journal/score is obtained in 15-minute or half steps
+ok 9 - versioned match xG is finite, and the same journal/score is obtained in 15-minute or half steps
+  ---
+  duration_ms: 4.065946
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1787.806666

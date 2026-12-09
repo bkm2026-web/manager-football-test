@@ -18,10 +18,10 @@ function forSlot(adapter,id){
     if(old){
       if(old!==fingerprint)throw Error('command');
       if(!last||last.id!==i.commandId||last.expected!==expectedRaw||store.raw()!==last.raw)throw Error('conflict');
-      return {raw:last.raw,state:C.unpack(last.raw),revision:last.revision,facts:JSON.parse(last.facts),replayed:true};
+      return {raw:last.raw,state:S.decode(last.raw),revision:last.revision,facts:JSON.parse(last.facts),replayed:true};
     }
     if(store.raw()!==expectedRaw)throw Error('conflict');
-    const state=parsed||C.unpack(expectedRaw),result=K.execute(state,i,context);
+    const state=parsed||S.decode(expectedRaw),result=K.execute(state,i,context);
     const confirmed=store.commit(expectedRaw,result.nextState);
     receipts.set(i.commandId,fingerprint);last={id:i.commandId,expected:expectedRaw,raw:confirmed.raw,revision:confirmed.state.rev,facts:JSON.stringify(result.facts)};
     // Only the latest receipt retains save bytes. Older IDs remain reserved until the session closes.
@@ -30,13 +30,13 @@ function forSlot(adapter,id){
   function submit(expectedRaw,i){return commitIntent(expectedRaw,i);}
   function apply(expectedRaw,action){
     if(typeof expectedRaw!=='string'||store.raw()!==expectedRaw)throw Error('conflict');
-    const state=C.unpack(expectedRaw);
+    const state=S.decode(expectedRaw);
     return commitIntent(expectedRaw,K.intent(worldId,state.rev,'local:'+id+':'+state.rev+':'+(++serial),action),state);
   }
   function view(state,name,params={}){return K.query(state,{...params,worldId,view:name},context);}
   return Object.freeze({...store,worldId,context,submit,apply,view,
     readView(name){const {state}=store.read();if(!state)throw Error('state');return view(state,name);},
-    commit:reset(store.commit),restore:reset(store.restore),restart:reset(store.restart),remove:reset(store.remove)});
+    commit:reset(store.commit),restore:reset(store.restore),restart:reset(store.restart),reencode:reset(store.reencode),remove:reset(store.remove)});
 }
 return Object.freeze({forSlot,list:S.list});
 });

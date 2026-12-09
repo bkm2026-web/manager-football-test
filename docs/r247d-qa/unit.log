@@ -1,0 +1,86 @@
+
+> test:r247d
+> node --test tests/r247d-management.test.mjs
+
+TAP version 13
+# Subtest: explicit activation preserves sport, ledger, RNG, calendar and old input, works with both rules editions
+ok 1 - explicit activation preserves sport, ledger, RNG, calendar and old input, works with both rules editions
+  ---
+  duration_ms: 217.049099
+  type: 'test'
+  ...
+# Subtest: starting captain preparation factor increases by 0.005 (capped), benched captain does not, no persistent stat bonus
+ok 2 - starting captain preparation factor increases by 0.005 (capped), benched captain does not, no persistent stat bonus
+  ---
+  duration_ms: 39.778585
+  type: 'test'
+  ...
+# Subtest: captain departure clears election and adds one persistent notice, not an automatic replacement
+ok 3 - captain departure clears election and adds one persistent notice, not an automatic replacement
+  ---
+  duration_ms: 55.036492
+  type: 'test'
+  ...
+# Subtest: training delegation uses same recommendation, does not spend, explicit team plan switches to manual
+ok 4 - training delegation uses same recommendation, does not spend, explicit team plan switches to manual
+  ---
+  duration_ms: 14.960222
+  type: 'test'
+  ...
+# Subtest: lineup delegation recomputes when preparing, preserves manual confirmation and skips kickoff changes
+ok 5 - lineup delegation recomputes when preparing, preserves manual confirmation and skips kickoff changes
+  ---
+  duration_ms: 17.962316
+  type: 'test'
+  ...
+# Subtest: persistent inbox is owner-only and detached; explicit read/replay changes only metadata
+ok 6 - persistent inbox is owner-only and detached; explicit read/replay changes only metadata
+  ---
+  duration_ms: 48.535992
+  type: 'test'
+  ...
+# Subtest: scouting snapshots are dated, estimates labeled, deduplicated and browsing is pure
+ok 7 - scouting snapshots are dated, estimates labeled, deduplicated and browsing is pure
+  ---
+  duration_ms: 203.807699
+  type: 'test'
+  ...
+# Subtest: invalid manager state/version, duplicate message/report, false future date, absent captain rejected
+ok 8 - invalid manager state/version, duplicate message/report, false future date, absent captain rejected
+  ---
+  duration_ms: 52.1453
+  type: 'test'
+  ...
+# Subtest: rapid vs detailed: same state, deterministic inbox IDs, captain and delegation enabled
+ok 9 - rapid vs detailed: same state, deterministic inbox IDs, captain and delegation enabled
+  ---
+  duration_ms: 133.310714
+  type: 'test'
+  ...
+# Subtest: real season transitions persist cup/contract messages and actual objective, no duplicate windows
+ok 10 - real season transitions persist cup/contract messages and actual objective, no duplicate windows
+  ---
+  duration_ms: 1052.08851
+  type: 'test'
+  ...
+# Subtest: compact failure and retry, version preserved at restart, manual settings and history cleared
+ok 11 - compact failure and retry, version preserved at restart, manual settings and history cleared
+  ---
+  duration_ms: 261.232627
+  type: 'test'
+  ...
+# Subtest: enabled tools with neutral defaults preserve full sporting and financial progression versus unenabled edition
+ok 12 - enabled tools with neutral defaults preserve full sporting and financial progression versus unenabled edition
+  ---
+  duration_ms: 2399.608066
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4790.712098

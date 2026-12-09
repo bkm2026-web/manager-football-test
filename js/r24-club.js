@@ -16,13 +16,13 @@ const mutable=s=>s.phase==='ready'&&!s.world?.current;
 const boundary=s=>!!s.competitionBasic&&!s.clubBasic&&mutable(s)&&s.round===0;
 function enable(s){if(!boundary(s))throw Error('clubBoundary');s.clubBasic={version:VERSION,openingSeason:B.clock(s).season,openingDay:B.clock(s).day,openingTier:s.tier,levels:initialLevels(),events:[]};}
 // All event-derived money is reconciled against the shared finance ledger. No separate club account.
-function model(s){const c=s.clubBasic;if(!c)return null;const throughDay=B.clock(s).day,levels=initialLevels(),money=new Map(),contracts=new Map(),matches=new Map(),seasons=new Map();let fans=250+50*Math.max(0,4-c.openingTier),reputation=10+2*Math.max(0,4-c.openingTier),lastAttendance=null,last=c.openingDay,idx=0;
+function model(s){const c=s.clubBasic;if(!c)return null;const ticket=s.balanceVersion===1?3:4,throughDay=B.clock(s).day,levels=initialLevels(),money=new Map(),contracts=new Map(),matches=new Map(),seasons=new Map();let fans=250+50*Math.max(0,4-c.openingTier),reputation=10+2*Math.max(0,4-c.openingTier),lastAttendance=null,last=c.openingDay,idx=0;
  const add=(id,day,kind,amount)=>{if(money.has(id)||!Number.isSafeInteger(amount)||!amount)fail();money.set(id,{id,day,kind,amount});};
  for(const e of c.events){idx++;if(!e||!int(e.day,last,throughDay)||yr(e.day)<c.openingSeason)fail();last=e.day;const year=yr(e.day);
   if(e.kind==='investment'){const k=e.target;if(!Object.hasOwn(specs,k)||levels[k]>=specs[k].max||e.level!==levels[k]+1||e.cost!==price(k,levels))fail();levels[k]++;add('club-invest:'+idx,e.day,'clubInvestment',-e.cost);}
   else if(e.kind==='sponsor'){if(!Object.hasOwn(sponsors,e.plan)||contracts.has(year))fail();contracts.set(year,{...offer(e.plan,reputation),day:e.day});}
   else if(e.kind==='match'){if(typeof e.id!=='string'||matches.has(e.id)||!e.id.startsWith(year+':')||!['league','national','international'].includes(e.competition)||typeof e.home!=='boolean'||!int(e.gf,0,100)||!int(e.ga,0,100))fail();matches.set(e.id,e);const cup=e.competition!=='league';
-   if(e.home){const attendance=Math.min(capacity(levels),Math.max(1,Math.floor(fans*(cup?1.25:1))));lastAttendance={id:e.id,day:e.day,attendance,capacity:capacity(levels),income:attendance*4};add('gate:'+e.id,e.day,'gate',attendance*4);}
+   if(e.home){const attendance=Math.min(capacity(levels),Math.max(1,Math.floor(fans*(cup?1.25:1))));lastAttendance={id:e.id,day:e.day,attendance,capacity:capacity(levels),income:attendance*ticket};add('gate:'+e.id,e.day,'gate',attendance*ticket);}
    const contract=contracts.get(year),win=e.gf>e.ga;if(win&&contract&&contract.win)add('club-win:'+e.id,e.day,'sponsorWin',contract.win);
    fans=clamp(fans+(win?(cup?24:12):e.gf===e.ga?2:-8),50,100000);reputation=clamp(reputation+(win?(cup?2:1):e.gf===e.ga?0:-1),0,100);
   }else if(e.kind==='season'){if(seasons.has(year)||!int(e.promotion,-1,1)||!int(e.trophies,0,5))fail();seasons.set(year,e);fans=clamp(fans+e.promotion*100+e.trophies*80,50,100000);reputation=clamp(reputation+e.promotion*5+e.trophies*4,0,100);}

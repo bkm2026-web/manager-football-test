@@ -13,8 +13,8 @@ const nonempty=x=>typeof x==='string'&&x.length>0&&x.length<=512;
 const integer=x=>Number.isSafeInteger(x)&&x>=0;
 const domains=Object.freeze({
   match:Object.freeze(['enable-basic','lineup','recommend','formation','plan','start','kickoff','advance','finish','cup-lineup','cup-recommend','cup-formation','cup-plan','cup-kickoff','cup-advance']),
-  squad:Object.freeze(['enable-squad','squad-training','player-training','renew-contract','renew-expiring']),
-  market:Object.freeze(['recruit','market-sign','enable-market','market-buy','market-sell','market-free','market-loan','market-watch']),
+  squad:Object.freeze(['enable-squad','squad-training','player-training','renew-contract','renew-expiring','enable-management','management-captain','management-delegate','management-read']),
+  market:Object.freeze(['recruit','market-sign','enable-market','market-buy','market-sell','market-free','market-loan','market-watch','management-scout']),
   competition:Object.freeze(['enable-competition','bye','next','season','cup-open','cup-next']),
   club:Object.freeze(['enable-finance','enable-club','club-invest','club-sponsor']) // founding/restart/delete are session lifecycle, not sporting commands
 });
@@ -92,6 +92,32 @@ function execute(s,i,context){
   if(next.rev!==s.rev+1)fail('state');
   return {nextState:next,facts:facts(s,next,i.worldId,i)};
 }
+// Read-only management briefing. Derived from authoritative facts, never from visits,
+// wall-clock time or future RNG. No separate inbox/save schema or hidden auto-actions.
+function briefing(s){
+  const day=C.calendarClock(s),season=C.seasonNumber(s),players=C.user(s).players;
+  const messages=[], add=(key,kind,domain,details)=>messages.push({id:`${season}:${key}`,kind,domain,...details});
+  for(const p of players){const a=C.availability(s,p.id);if(!a.eligible)add('availability:'+p.id,'availability','squad',{playerId:p.id,name:p.name,injuryDays:a.injuryDays,suspended:a.suspended,recoveryDay:a.injuryDays?day.day+a.injuryDays:null});}
+  const finance=C.finance(s),q=C.squad(s),club=C.clubBasic(s);
+  if(finance){
+    if(finance.wageArrears>0)add('wage-arrears','wage-arrears','club',{amount:finance.wageArrears,dueDay:finance.nextDueDay,dueSeason:finance.nextDueSeason,dueSeasonDay:finance.nextDueSeasonDay});
+    // Conservative cash warning; expected gate receipts are not guaranteed.
+    const shortfall=Math.max(0,finance.periodExpense+(finance.wageArrears||0)-finance.balance-finance.periodIncome);
+    if(shortfall)add('next-due','next-due','club',{amount:shortfall,dueDay:finance.nextDueDay,dueSeason:finance.nextDueSeason,dueSeasonDay:finance.nextDueSeasonDay});
+  }
+  if(q){
+    const expiring=players.filter(p=>q.players[p.id].expires===season&&!C.marketLoan(s,p.id));
+    if(expiring.length)add('contracts','contracts','squad',{count:expiring.length,playerIds:expiring.map(p=>p.id),deadlineSeason:season,deadline:'season-rollover'});
+  }
+  if(s.phase==='ready'&&!s.world?.current){
+    const market=C.market(s);if(market.open)add('market:'+market.window,'market','market',{window:market.window});
+  }
+  if(club?.canManage&&!club.sponsor)add('sponsor','sponsor','club',{});
+  const cup=s.world?.current;
+  if(cup?.status==='complete'){const winner=cup.rounds.at(-1)?.[0]?.winner;if(winner)add('cup:'+String(cup.kind||'world'),'cup-result','competition',{competition:cup.kind||'world',winner,clubName:cup.teams.find(t=>t.id===winner)?.name||winner,won:winner===s.clubId});}
+  const training=C.trainingRecommendation(s);
+  return {clock:day,messages,training};
+}
 // Public and owner read models contain no live opponent plan or RNG. The old local
 // presentation still has the full save for its legacy match/detail components.
 function query(s,request,context){
@@ -102,6 +128,8 @@ function query(s,request,context){
   const c=s.world?.current, cup=c&&c.status!=='complete'?c:null, m=cup?cup.match:s.match;
   let value;
   switch(view){
+    case 'briefing':value=briefing(s);break;
+    case 'management':value={management:C.management(s)};break;
     case 'match':value={clock:clock(s,worldId),lineup:cup?cup.lineup:s.lineup,plan:m?m[m.home.id===C.USER?'home':'away'].plan:cup?cup.plan:s.tactics,score:m?M.score(m):null};break;
     case 'squad':value={clubId:s.clubId,players:C.user(s).players,lineup:s.lineup,availability:Object.fromEntries(C.user(s).players.map(p=>[p.id,C.availability(s,p.id)])),...(s.squad?{management:C.squad(s)}:{})};break;
     case 'market':value=C.market(s);break;
@@ -110,7 +138,7 @@ function query(s,request,context){
     case 'club':{const {budget,initial}=C.market(s);value={clubId:s.clubId,name:C.user(s).name,manager:s.manager,overview:C.overview(s),summary:C.summary(s),budget:{budget,initial},...(s.finance?{finance:C.finance(s)}:{}),...(s.clubBasic?{development:C.clubBasic(s)}:{}),won:(s.world?.history||[]).filter(h=>h.winner===C.USER).length+(s.competitionBasic&&c?.status==='complete'&&c.rounds.at(-1)?.[0]?.winner===C.USER?1:0)};break;}
     default:fail('query');
   }
-  return clone({worldId,revision:s.rev,rulesetVersion:s.clubBasic?'r24.6-basic':s.competitionBasic?'r24.5-basic':s.marketBasic?'r24.4-basic':s.squad?'r24.3b-basic':s.finance?'r24.3a-basic':s.basic?'r24.2b-basic':'r24.1-legacy',...value});
+  return clone({worldId,revision:s.rev,rulesetVersion:s.managementBasic?'r24.7d-management':s.clubBasic?'r24.6-basic':s.competitionBasic?'r24.5-basic':s.marketBasic?'r24.4-basic':s.squad?'r24.3b-basic':s.finance?'r24.3a-basic':s.basic?'r24.2b-basic':'r24.1-legacy',...value});
 }
 return Object.freeze({RULES,PROTOCOL,FOUNDER,domains,commandDomain,ref,authority,legacyAuthority,clock,intent,fingerprint,execute,query});
 });

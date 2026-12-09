@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: verified installation and offline navigation and versioned assets
+ok 1 - verified installation and offline navigation and versioned assets
+  ---
+  duration_ms: 542.114489
+  type: 'test'
+  ...
+# Subtest: bad resource rejects installation without deleting preceding cache
+ok 2 - bad resource rejects installation without deleting preceding cache
+  ---
+  duration_ms: 156.929224
+  type: 'test'
+  ...
+# Subtest: missing asset repaired online; offline missing asset returns recovery message
+ok 3 - missing asset repaired online; offline missing asset returns recovery message
+  ---
+  duration_ms: 436.151898
+  type: 'test'
+  ...
+# Subtest: previous complete release remains available during offline recovery
+ok 4 - previous complete release remains available during offline recovery
+  ---
+  duration_ms: 403.910603
+  type: 'test'
+  ...
+# Subtest: legal pages are available offline from the verified release
+ok 5 - legal pages are available offline from the verified release
+  ---
+  duration_ms: 273.294922
+  type: 'test'
+  ...
+# Subtest: old version requests never receive current engine bytes
+ok 6 - old version requests never receive current engine bytes
+  ---
+  duration_ms: 333.611536
+  type: 'test'
+  ...
+# Subtest: R14.2 distinct release installs over R11.3 cached signature without deleting old cache
+ok 7 - R14.2 distinct release installs over R11.3 cached signature without deleting old cache
+  ---
+  duration_ms: 256.229377
+  type: 'test'
+  ...
+# Subtest: same release with different signature is rejected without deleting its cache
+ok 8 - same release with different signature is rejected without deleting its cache
+  ---
+  duration_ms: 2.321449
+  type: 'test'
+  ...
+# Subtest: authored codec source is synchronized with standalone engine
+ok 9 - authored codec source is synchronized with standalone engine
+  ---
+  duration_ms: 68.947303
+  type: 'test'
+  ...
+# Subtest: composed extra defaults exactly match original hash over varied IDs, including Unicode
+ok 10 - composed extra defaults exactly match original hash over varied IDs, including Unicode
+  ---
+  duration_ms: 1411.105729
+  type: 'test'
+  ...
+# Subtest: MF177 masks, key order, modified and absent attributes preserve old behavior
+ok 11 - MF177 masks, key order, modified and absent attributes preserve old behavior
+  ---
+  duration_ms: 91.072752
+  type: 'test'
+  ...
+# Subtest: legacy packed18 remains readable and corrupt MF177 rows rejected
+ok 12 - legacy packed18 remains readable and corrupt MF177 rows rejected
+  ---
+  duration_ms: 44.741442
+  type: 'test'
+  ...
+# Subtest: actual snapshot worker source runs with composed hash, returns same compact bytes and gzip
+ok 13 - actual snapshot worker source runs with composed hash, returns same compact bytes and gzip
+  ---
+  duration_ms: 301.998976
+  type: 'test'
+  ...
+# Subtest: R22 screenshot labels are bilingual
+ok 14 - R22 screenshot labels are bilingual
+  ---
+  duration_ms: 9.306261
+  type: 'test'
+  ...
+# Subtest: R22 dynamic templates preserve amounts, counts, and identifiers
+ok 15 - R22 dynamic templates preserve amounts, counts, and identifiers
+  ---
+  duration_ms: 58.622153
+  type: 'test'
+  ...
+# Subtest: All achievement definitions have English titles and descriptions
+ok 16 - All achievement definitions have English titles and descriptions
+  ---
+  duration_ms: 353.501888
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2562.495316

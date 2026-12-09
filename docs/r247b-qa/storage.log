@@ -1,0 +1,8 @@
+PASS Lossless byte-exact compact encoding of 25-season checkpoint
+PASS Second standard copy exceeds modeled 5 MiB quota; confirmed first copy intact
+PASS Three compact copies fit modeled quota with independent keys
+PASS All three slots reopen, portable export readable by exact previous engine
+PASS Failed rollback to larger standard representation preserves all slots
+PASS Real command on compact slot after 25 seasons retains state parity and isolates other slots
+PASS After freeing a slot, explicit rollback writes the same portable bytes
+{"portableUtf8":1323343,"compactUtf8":665559,"portableUtf16":2645312,"compactUtf16":1331118,"percentSaved":49.71,"compressMs":67.25,"expandMs":37.55,"threePortableUtf16":7935936,"threeCompactUtf16":3993354,"quotaBytes":5242880,"threeCompactWithKeysUtf16":3993564,"compactCommandMs":183.48,"usedAfterCommand":3993556}

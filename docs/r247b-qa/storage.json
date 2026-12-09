@@ -1,0 +1,36 @@
+{
+  "scope": "Natural R24.7A 25-season synthetic career reused; no actual browser quota or physical device test",
+  "country": "AND",
+  "seed": 2026,
+  "season": 26,
+  "rev": 1567,
+  "sourceSha256": "e4910a0db7065373fb14597e13fcbb073fb95eb4cd723d15f53e2ae3f70058f8",
+  "checks": [
+    "Lossless byte-exact compact encoding of 25-season checkpoint",
+    "Second standard copy exceeds modeled 5 MiB quota; confirmed first copy intact",
+    "Three compact copies fit modeled quota with independent keys",
+    "All three slots reopen, portable export readable by exact previous engine",
+    "Failed rollback to larger standard representation preserves all slots",
+    "Real command on compact slot after 25 seasons retains state parity and isolates other slots",
+    "After freeing a slot, explicit rollback writes the same portable bytes"
+  ],
+  "measurements": {
+    "portableUtf8": 1323343,
+    "compactUtf8": 665559,
+    "portableUtf16": 2645312,
+    "compactUtf16": 1331118,
+    "percentSaved": 49.71,
+    "compressMs": 67.25,
+    "expandMs": 37.55,
+    "threePortableUtf16": 7935936,
+    "threeCompactUtf16": 3993354,
+    "quotaBytes": 5242880,
+    "threeCompactWithKeysUtf16": 3993564,
+    "compactCommandMs": 183.48,
+    "usedAfterCommand": 3993556
+  },
+  "limits": [
+    "5 MiB UTF-16 budget is a test adapter, not actual browser policy",
+    "No cloud, no IndexedDB, no physical device or PWA installation"
+  ]
+}

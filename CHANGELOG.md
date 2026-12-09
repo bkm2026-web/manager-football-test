@@ -1,3 +1,27 @@
+# R24.7D - Basic Completion / Manager Tools (9 decembrie 2026)
+
+Opt-in la Club Basic, capitan cu bonus de pregatire plafonat la kickoff, delegare XI/antrenament cu override manual, 80 informari persistente, 32 rapoarte scouting datate. Format mf-r24.7d, reguli standard/calibrate pastrate; backup inainte de activare. Static 419/419, 256 unitare distincte, 934 comenzi paritate, 11 Chromium izolat, 8 update VM, 25 sezoane naturale / 50 tranzactii. 17 D/27 P/2 N, lot fix 18, AI global si gate-uri reale restante. Vezi `docs/r247d-release.md`. Candidat nepublicat, R24.7D.2 urmeaza.
+
+---
+
+# R24.7C - Sports & Financial Balance (9 decembrie 2026)
+
+Editie experimentala optionala, numai la fondarea unei cariere noi; reguli existente pastrate. Venit periodic 1500 EUR, bilet 3 EUR; sansele de meci ajustate, xG incluzand portarul. Format mf-r24.7c incompatibil cu R24.7B. 1378 comenzi vechi identice; 10240 meciuri sintetice; 85 sezoane A/B distincte. Static 419/419, 244 unitare distincte, Chromium izolat 10/10, upgrade VM 8/8. Excedentul pasiv ramane; PWA/CI/telefon/quota/Drive reale si feedback nevalidate. Vezi `docs/r247c-release.md`. Candidat nepublicat.
+
+---
+
+# R24.7B - Persistence & Storage Scaling (9 decembrie 2026)
+
+Compactare locala voluntara, reversibila, lossless; export JSON standard, import direct compact, aceleasi chei si motor. Cariera 25 sezoane: 1323343 -> 665559 bytes (-49.71%); trei sloturi in model quota 5 MiB. Rezerva 1500 EUR neschimbata. Vezi `docs/r247b-release.md` si `docs/r247b-persistence-acceptance.md`. Quota reala/PWA/CI/telefon restante. Candidat nepublicat. Static 419/419, 235 teste unitare distincte (207+12+16), Chromium izolat 11/11, upgrade VM 8/8, model stocare 7/7.
+
+---
+
+# R24.7A - Basic Integration & Quality Audit (9 decembrie 2026)
+
+Manager briefing derivat, recomandare de antrenament cu confirmare, audit B01-B46, laborator 2000 meciuri, 45 sezoane naturale. Format mf-r24.6 neschimbat. 411 static, 223 teste unitare distincte, 10 Chromium izolat, 8 upgrade VM. Persistenta reala si echilibrare restante; fara acceptanta integrala sau publicare. Vezi `docs/r247-release.md` si `docs/r247-acceptance.md`.
+
+---
+
 # R24.6 - Club Basic (9 decembrie 2026)
 
 Stadion, suporteri, reputatie, academie, pregatire, centru medical, staff si sponsori conectati la calendar si soldul unic. Format `mf-r24.6`, activare confirmata. Static 411, unitare 213 distincte, Chromium izolat 10, upgrade VM 8. 9 sezoane naturale, 31 investitii, 9 sponsori, 124 comenzi fara activare identice. Limite in `docs/r246-release.md`. Nicio publicare.

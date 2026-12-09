@@ -1,0 +1,99 @@
+{
+  "scope": "Natural deterministic commands, no hand-edited state; paired initial rules editions but sporting/financial paths may diverge",
+  "country": "CAN",
+  "seed": 42,
+  "count": 3,
+  "strategy": "loan",
+  "edition": "standard",
+  "seasons": [
+    {
+      "season": 1,
+      "tier": 1,
+      "rank": 9,
+      "clubs": 9,
+      "gf": 16,
+      "ga": 47,
+      "balanceBefore": 50000,
+      "balance": 66876,
+      "arrears": 0,
+      "transactions": [
+        "loan",
+        "sale"
+      ],
+      "commands": 97,
+      "unread": 13,
+      "messages": 13,
+      "reports": 8,
+      "bytes": 94761,
+      "compactBytes": 35293
+    },
+    {
+      "season": 2,
+      "tier": 1,
+      "rank": 5,
+      "clubs": 9,
+      "gf": 27,
+      "ga": 37,
+      "balanceBefore": 71188,
+      "balance": 83214,
+      "arrears": 0,
+      "transactions": [
+        "loan",
+        "sale"
+      ],
+      "commands": 97,
+      "unread": 24,
+      "messages": 24,
+      "reports": 16,
+      "bytes": 149688,
+      "compactBytes": 64906
+    },
+    {
+      "season": 3,
+      "tier": 1,
+      "rank": 5,
+      "clubs": 9,
+      "gf": 18,
+      "ga": 17,
+      "balanceBefore": 89214,
+      "balance": 87866,
+      "arrears": 0,
+      "transactions": [
+        "loan",
+        "sale"
+      ],
+      "commands": 97,
+      "unread": 37,
+      "messages": 37,
+      "reports": 24,
+      "bytes": 203839,
+      "compactBytes": 92162
+    }
+  ],
+  "status": "PASS",
+  "commands": 291,
+  "finalStorage": {
+    "bytes": 207296,
+    "compactBytes": 97942
+  },
+  "compactChecks": 7,
+  "minuteChecks": 48,
+  "finalMessages": 37,
+  "finalReports": 24,
+  "finalInboxKinds": {
+    "market": 7,
+    "captain-left": 9,
+    "injury": 9,
+    "suspension": 2,
+    "objective": 3,
+    "cup-result": 3,
+    "contracts": 3,
+    "contracts-expired": 1
+  },
+  "retention": {
+    "firstMessageDay": 1,
+    "lastMessageDay": 1096,
+    "firstReportDay": 1,
+    "lastReportDay": 836
+  }
+}

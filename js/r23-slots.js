@@ -1,9 +1,35 @@
-/* R23.6: independent local career slots. Slot 1 is the unchanged R23 preview key. */
-(function(root,factory){const api=factory(typeof module!=='undefined'&&module.exports?require('./r23-career.js'):root.MFR23Career);if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.MFR23Slots=api;})(globalThis,function(C){
+/* R23.6 independent local slots; R24.7B optional, reversible local compression. */
+(function(root,factory){const node=typeof module!=='undefined'&&module.exports;const api=factory(node?require('./r23-career.js'):root.MFR23Career,node?require('./r24-save-codec.js'):root.MFWLocalCodec);if(node)module.exports=api;else root.MFR23Slots=api;})(globalThis,function(C,Z){
 'use strict';
-const ids=Object.freeze([1,2,3]);
+const ids=Object.freeze([1,2,3]),MAX_FILE_BYTES=Math.ceil((Z.MAX_BYTES+Math.ceil(Z.MAX_BYTES/128))/3)*4+256;
 function key(id){if(!ids.includes(id))throw Error('slot');return id===1?C.KEY:C.KEY+'.'+id;}
-function forSlot(adapter,id){const k=key(id);const raw=()=>adapter.getItem(k);const inner=C.storage({getItem:raw,setItem:(_,value)=>{adapter.setItem(k,value);if(raw()!==value)throw Error('readback');}});return Object.freeze({id,key:k,raw,read:inner.read,commit:inner.commit,restore:inner.restore,restart(expected){if(typeof expected!=='string'||raw()!==expected)throw Error('conflict');const previous=C.unpack(expected);const next=C.create({country:previous.country,manager:previous.manager,name:C.user(previous).name,color:previous.color,seed:previous.seed,basic:!!previous.basic,finance:!!previous.finance,squad:!!previous.squad,marketBasic:!!previous.marketBasic,competitionBasic:!!previous.competitionBasic,clubBasic:!!previous.clubBasic});return inner.commit(expected,next);},inspect(){let value;try{value=raw();}catch(e){return {id,status:'unavailable',raw:null,state:null};}if(value===null)return {id,status:'empty',raw:null,state:null};try{return {id,status:'occupied',raw:value,state:C.unpack(value)};}catch(e){return {id,status:'damaged',raw:value,state:null};}},remove(expected){if(typeof expected!=='string'||raw()!==expected)throw Error('conflict');adapter.removeItem(k);if(raw()!==null)throw Error('readback');}});}
+const portable=raw=>Z.isCompact(raw)?Z.expand(raw):raw;
+function parse(text){try{return C.unpack(text);}catch(e){throw Error('save');}}
+function decode(raw){return parse(portable(raw));}
+function compactText(text){const value=Z.compress(text);if(Z.expand(value)!==text)throw Error('storageCodec');return value;}
+function info(raw){const text=portable(raw);return {compact:Z.isCompact(raw),storedBytes:new TextEncoder().encode(raw).length,portableBytes:new TextEncoder().encode(text).length};}
+function forSlot(adapter,id){
+  const k=key(id),raw=()=>adapter.getItem(k);
+  // Only a single storage key is replaced. Do not overwrite unexpected readback bytes:
+  // another writer may have committed between setItem and the readback.
+  function write(expected,value,state){if(raw()!==expected)throw Error('conflict');adapter.setItem(k,value);if(raw()!==value)throw Error('readback');return {raw:value,state};}
+  function read(){const value=raw();return {raw:value,state:value===null?null:decode(value)};}
+  function commit(expected,s){const text=C.pack(s);const value=Z.isCompact(expected)?compactText(text):text;return write(expected,value,s);}
+  function restore(value,compact=false){if(typeof value!=='string'||value.length>MAX_FILE_BYTES||typeof compact!=='boolean')throw Error('save');if(raw()!==null)throw Error('conflict');const text=portable(value);if(new TextEncoder().encode(text).length>Z.MAX_BYTES)throw Error('save');const s=parse(text);if(compact&&!Z.isCompact(value)){const packed=compactText(text);if(packed.length>=value.length)throw Error('storageCodec');value=packed;}return write(null,value,s);}
+  function reencode(expected,compact){
+    if(typeof expected!=='string'||raw()!==expected)throw Error('conflict');
+    if(typeof compact!=='boolean')throw Error('save');
+    const text=portable(expected),state=parse(text);
+    if(Z.isCompact(expected)===compact)return {raw:expected,state};
+    const value=compact?compactText(text):text;
+    if(compact&&value.length>=expected.length)throw Error('storageCodec');
+    return write(expected,value,state);
+  }
+  return Object.freeze({id,key:k,raw,read,commit,restore,reencode,
+    restart(expected){if(typeof expected!=='string'||raw()!==expected)throw Error('conflict');const previous=decode(expected);const next=C.create({country:previous.country,manager:previous.manager,name:C.user(previous).name,color:previous.color,seed:previous.seed,basic:!!previous.basic,finance:!!previous.finance,squad:!!previous.squad,marketBasic:!!previous.marketBasic,competitionBasic:!!previous.competitionBasic,clubBasic:!!previous.clubBasic,balanceVersion:previous.balanceVersion,managementVersion:previous.managementBasic?.version});return commit(expected,next);},
+    inspect(){let value;try{value=raw();}catch(e){return {id,status:'unavailable',raw:null,state:null};}if(value===null)return {id,status:'empty',raw:null,state:null};try{return {id,status:'occupied',raw:value,state:decode(value)};}catch(e){return {id,status:'damaged',raw:value,state:null};}},
+    remove(expected){if(typeof expected!=='string'||raw()!==expected)throw Error('conflict');adapter.removeItem(k);if(raw()!==null)throw Error('readback');}});
+}
 function list(adapter){return ids.map(id=>forSlot(adapter,id).inspect());}
-return Object.freeze({ids,key,forSlot,list});
+return Object.freeze({ids,key,forSlot,list,decode,portable,info,isCompact:Z.isCompact,MAX_IMPORT_BYTES:MAX_FILE_BYTES});
 });

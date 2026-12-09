@@ -1,0 +1,55 @@
+# R24.7D - Basic Completion / Manager Tools (increment 1, candidat nepublicat)
+
+**Baza exacta:** `MF-Football-World-R24.7C-Candidat.zip`, SHA-256 `7551f1ab4e25900049c771b1c65db7b23f6a0f8393541c8b7eca61cbca3f9e44`. Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.7d`. Arhiva completa, nu checkout Git. Nu s-au accesat repository live, cariere reale sau cloud. Deciziile de implementare si parametrii de mai jos sunt propuneri tehnice ale candidatului, nu aprobarea proprietarului.
+
+## 1. Instrumentele managerului
+
+- **Activare explicita:** Echipă/Squad -> Instrumentele managerului/Manager tools -> Activeaza, cu confirmare de backup. Necesita Club Basic si o stare intre meciuri (`ready`/`complete`, fara cupa activa nefinalizata). Carierele standard si calibrate existente raman nemodificate pana la aceasta comanda. Activarea adauga `managementBasic.version:1`, format portabil `mf-r24.7d`; nu schimba `balanceVersion`, lotul, atributele, RNG, calendarul sau soldul. Nu exista dezactivarea formatului nou prin editare manuala. R24.7C nu citeste noul format, nici in stocare standard; pentru downgrade folositi backup-ul dinaintea activarii. Cheile celor trei sloturi, codec-ul `mfw-local-lz1` si exportul portabil sunt pastrate. Restart pastreaza editia activata, reseteaza capitanul, delegarile, rapoartele si informarea istorica (informarea initiala se regenereaza). Nu stergeti datele site-ului.
+- **Capitan:** selectie persistenta pe ID existent in lot. Daca este titular la kickoff (liga sau cupa), factorul de pregatire al lotului propriu, calculat deja din forma/moral/coeziune, primeste +0.005, plafon neschimbat 1.06, fara mutatia atributelor sau acumulare de bonus prin actiuni UI. Daca este rezerva/suspendat sau indisponibil, nu beneficiaza de bonus la start; efectul de pregatire este snapshot pentru meciul inceput, nu simulare de banderola in timp real. Daca pleaca prin transfer, expirare, retragere sau revenire din imprumut, alegerea se elibereaza si se adauga un mesaj. Nu desemnam automat alt jucator.
+- **Delegare:** primul 11 si antrenamentul colectiv pot fi delegate independent, implicit manuale. Asistentul foloseste recomandarile existente, selectie eligibila la pregatirea urmatorului meci (si la opt-in), inclusiv cupa, nu suprascrie primul 11 confirmat la kickoff. Alegerea manuala a XI, recomandarea punctuala sau schimbarea formatiei opreste delegarea XI; planul colectiv manual opreste delegarea antrenamentului. Planurile individuale raman manuale. Regula de energie foloseste acelasi helper ca informarea: recuperare daca media eligibililor <=80% sau cel putin 3 jucatori <=70%; revenire la echilibrat cand media >=95% si planul era recuperare. Aplicarea se face in tranzactia Career Core, fara comenzi extra, costuri, avansare sau consum RNG suplimentar. Antrenamentul atributelor in cupe ramane limita anterioara.
+- **Istoric informari:** Match -> Istoric informari. Opt-in genereaza informari curente, apoi numai fapte noi: accidentare/suspendare, capitan plecat, contracte scadente/la termen, fereastra deschisa, rezultat cupa, obiectiv de clasament vs rezultat real. Zi absoluta in cariera, sezon, termen cand exista, ID derivat din zi/tip/ref/termen/detaliu, nu ora reala ori numarul comenzii. Citirea/necitirea este actiune explicita; deschiderea si navigarea nu salveaza. Link contextual catre tab-ul relevant, nu profil individual. Ultimele 80 de mesaje, inclusiv daca cele mai vechi sunt necitite; informarea curenta ramane separata, pentru situatii nerezolvate. Mesajele nu blocheaza avansarea si nu inventeaza istoric anterior activarii. Contractele la termen nu sunt prezentate ca toate rezilieri.
+- **Scouting:** Market -> liste -> Salveaza raport datat; Market -> Rapoarte. Snapshot explicit al unui jucator disponibil in lista, ID/nume/post/club, moment, valoare sportiva si potential/valoare orientative, pret afisat la raport, ultima zi programata a ferestrei daca este cazul. Provenienta `local-market-estimate`, nu contract/rezervare/oferta garantata. Un raport/jucator/zi; ultimele 32 de rapoarte, inclusiv dupa disparitia ofertei. Browsing, filtrarea si vizualizarea nu modifica starea; nu consumam bani/RNG. Ofertele cu termene independente raman de implementat.
+
+Implementare in `js/r23-career.js`, `js/r24-squad.js`, `js/r24-core.js`, `js/r23-slots.js`, `js/r23-manager-ui.js`. `Core.query('management')` este owner-only si detasat; nu autentificare online. Toate actiunile trec prin revizie/commit/readback/retry existente. Validare stricta a versiunii, tipurilor, ID-urilor unice, datelor, referintei capitanului si limitelor listelor; checksum-ul este detectie de coruptie, nu autenticitate. 15 fisiere protejate identice byte cu baza, incluzand kernel-ul `r23-match.js`, calendar, catalog, finante, club, market, codec si R22/Drive/OAuth (`protected.json`). Rezerva 1500 EUR si lot fix 18 neschimbate; nu se schimba tarifele R24.7C sau formulele de sut. Schimbarea sportiva intentionata este bonusul opt-in al capitanului si deciziile delegate de manager.
+
+## 2. Verificari efectuate
+
+- Node 22.16.0: static 419/419 PASS; **256 teste unitare distincte**, 244 preexistente si 12 noi, toate PASS, fara skip/anulare. Suita agregata directa include R23.1–R24.7D si 16 regresii offline/codec/localizare. Nu este `npm test` integral sau CI Node24. Unitare noi: activare, factor capitan si rezerva, plecare, delegare XI/antrenament si override, inbox owner/read/replay, raport datat, date invalide, rapid vs segmentat, sezon/cupa, compact/retry/restart, paritate neutral dupa activare. Efectul de pregatire nu este calibrare pe fotbal real.
+- Compatibilitate cu runtime-ul exact R24.7C: **934 comenzi identice byte**, 12 trasee (AND2026/GIB17/CAN42 x legacy/Basic/Club Basic/echilibrat), cate un sezon complet cu comenzi reale de liga/cupa unde aplicabil si rollover. Pack/unpack in ambele sensuri, compact la checkpoint si respingere explicita a noului format de vechiul runtime. Separat, 2 sezoane fixture (standard/calibrat) cu activare neutra vs fara activare, paritate semantica dupa eliminarea metadata si reviziei. Nu pretinde toate migrarile istorice.
+- Chromium izolat: **11/11**, zero page errors, click-uri reale; opt-in/cancel/esec quota simulata, capitan/delegare/override, persistenta citit, link contextual, raport, cinci taburi, 390 px, RO/EN, paritate Node exacta la kickoff, compact, reluare minut 15 -> 30, export Blob exact, import si restart izolate. Prima executie a harness-ului s-a oprit pentru ca butonul XI era intr-un `details` inchis; am corectat pasul testului, nu motorul. Probele finale refacute pe runtime-ul final. Assets injectate, localStorage simulata, CSP/Drive/stability excluse, nu HTTP/HTTPS/PWA reala sau telefon fizic. Capturi `docs/r247d-qa/`.
+- Upgrade service worker: 8/8 Node VM pe sursele/hash-urile reale R24.7C/R24.7D, 59 -> 59 resurse, CacheStorage/fetch simulate. Nu demonstreaza upgrade fizic mid-match.
+
+## 3. Cariere naturale cu transferuri si management activ
+
+Cele 6 traiectorii de 3 sezoane folosesc 3 scenarii pereche, aceleasi seed-uri si strategie intre regulile standard si calibrate; toate au management activ. Strategia per scenariu: sponsor local, investitii academie/pregatire cand accesibile, reinnoiri colective, capitan, scouting periodic, delegare, preluare manuala antrenament si redelegare la mijloc, formație 4-3-3 (purchase), 4-4-2 (sale), 3-5-2 (loan), cate o tranzactie in fiecare fereastra. Niciun rezultat sau sold editat pentru aceste probe. Traiectoriile pot diverge, deci nu izolam cauzal efectul formulelor sau al capitanului. Soldurile sunt la sfarsitul sezonului indicat, inainte de rollover.
+
+| Cariera | Sezoane | Sold standard EUR | Sold calibrat EUR | Loc standard / calibrat in ultimul sezon |
+|---|---:|---:|---:|---:|
+| AND 2026 purchase/sale | 3 | 35934 | 17495 | 5 / 7 |
+| GIB 17 sale/purchase | 3 | 53749 | 27513 | 6 / 6 |
+| CAN 42 loan/sale | 3 | 87866 | 63739 | 5 / 5 |
+
+Separat GIB seed 2027, calibrated sale/purchase, 7 sezoane: locul 4 in S7, sold 18584 EUR la sfarsitul sezonului; dupa rollover S8, 431531 bytes standard -> 206618 bytes compact. Istoric la limita 80 mesaje (prima zi pastrata 738), 32 rapoarte (prima zi pastrata 1222), fara ID dublat sau eroare de validare. Limitele elimina cele mai vechi intrari, nu istoricul sportiv/contabil.
+
+Total fara dublarea rularilor/prefixelor: **25 sezoane naturale noi** (9 standard, 16 calibrate), 7 cariere, **2681 comenzi**, 50 tranzactii confirmate (19 cumparari, 25 vanzari, 6 imprumuturi reciproce), 452 round-trip la minutul 15 si 57 checkpoint-uri de codec/registru/identitate (inclusiv final). Zero restante la checkpoint-urile de sezon dupa rollover. Se verifica proprietatea unica, lot 18, reconcilierea registrului si a transferurilor, informari unice, rapoarte limitate, captain clear, cupa/obiectiv, calendar si export. Nu dovedeste absenta tuturor strategiilor dominante sau a exploatarilor, redresare universala sau economie AI globala. Rapoartele `docs/r247d-qa/*-standard.json`, `*-calibrated.json`; carierele sintetice complete nu sunt incluse.
+
+## 4. Reproducere
+
+```sh
+npm run pwa:generate
+npm run check:static
+npm run test:r247d
+node --test --test-concurrency=4 tests/r23[1-6]*.test.mjs tests/r24[1-7]*.test.mjs tests/global-offline.test.mjs tests/r19-codec.test.mjs tests/r22-localization.test.mjs
+node scripts/check-r247d-compat.mjs /cale/catre/R24.7C docs/r247d-qa/compat.json
+python scripts/check-r247d-browser-isolated.py . docs/r247d-qa/browser.json
+node scripts/check-r247d-upgrade.mjs /cale/catre/R24.7C docs/r247d-qa/upgrade.json
+node scripts/check-r247d-long.mjs /tmp/and-standard.json AND 2026 3 purchase standard
+node scripts/check-r247d-long.mjs /tmp/and-calibrat.json AND 2026 3 purchase calibrated
+node scripts/check-r247d-long.mjs /tmp/gib7.json GIB 2027 7 sale calibrated
+```
+
+Pentru celelalte perechi folositi `GIB 17 3 sale`, `CAN 42 3 loan` cu `standard` si `calibrated`. Testele si rapoartele sunt reproductibile local, timpii variaza. Nicio validare pe dispozitiv fizic sau date reale.
+
+## 5. Limite si urmatorul increment
+
+**17 D / 27 P / 2 N** in matricea Basic 1.2; B28 si B34 promovate doar in scope-ul demonstrat, vezi `r247d-management-acceptance.md`. Nu este Basic complet. O01-O12 online nevalidate. Propun impartirea inchiderii in increment 1 (instrumente manager) si **R24.7D.2** (lot variabil, eligibilitate/contracte/transferuri mai naturale, continuitate minima AI si termene). Schimbarea lotului fix ar afecta mai multe domenii, deci nu o introducem simultan fara noul contract si probe de compatibilitate. B05/B06/B08/B11/B12/B23/B25/B26/B29/B30/B32/B33/B35/B36 si celelalte criterii partiale raman obligatorii conform standardului. CI complet Node24/Git migrations, PWA/HTTPS, stocare reala, telefon fizic, Drive si feedback voluntar nu au fost executate; blocajul HTTP din versiunile precedente nu este rezolvat. Nicio publicare pana la acceptanta proprietarului. R24.8 final acceptance numai dupa completari si gate-uri, nu Advanced sau multiplayer.

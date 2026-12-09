@@ -1,0 +1,12 @@
+PASS Opt-in only, canceled and failed activation preserve old saves; calibrated rules retained
+PASS Captain selection is explicit, no RNG or financial movement
+PASS Both delegations persist and manual training/XI disables respective automation
+PASS Read/unread survives reopen, browsing pure, contextual link goes to market
+PASS Dated scouting snapshot, explicit save, duplicate disabled and labeled estimate
+PASS Five tabs and responsive 390px manager tools
+PASS Compact kickoff is exactly Node equivalent; management settings locked mid-match
+PASS Resume minute 15, advance once and preserve other slot
+PASS Portable export and restore retain leadership, messages, reports and edition
+PASS Restart retains enabled edition, clears career decisions and history; slots isolated
+PASS Romanian language UI without save rewrite
+Chromium isolated: 11 PASS, 0 page errors
