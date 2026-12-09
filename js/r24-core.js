@@ -1,0 +1,112 @@
+/* R24.2A: headless domain boundary over the proven R24.1 rules. No save mutation. */
+(function(root,factory){
+  const node=typeof module!=='undefined'&&module.exports;
+  const api=factory(node?require('./r23-career.js'):root.MFR23Career,node?require('./r23-match.js'):root.MFR23Match);
+  if(node)module.exports=api;else root.MFWCore=api;
+})(globalThis,function(C,M){
+'use strict';
+const RULES='r24.3b-core', PROTOCOL=1;
+const FOUNDER='manager:founder';
+const clone=M.clone;
+const fail=code=>{throw Error(code);};
+const nonempty=x=>typeof x==='string'&&x.length>0&&x.length<=512;
+const integer=x=>Number.isSafeInteger(x)&&x>=0;
+const domains=Object.freeze({
+  match:Object.freeze(['enable-basic','lineup','recommend','formation','plan','start','kickoff','advance','finish','cup-lineup','cup-recommend','cup-formation','cup-plan','cup-kickoff','cup-advance']),
+  squad:Object.freeze(['enable-squad','squad-training','player-training','renew-contract','renew-expiring']),
+  market:Object.freeze(['recruit','market-sign']),
+  competition:Object.freeze(['bye','next','season','cup-open','cup-next']),
+  club:Object.freeze(['enable-finance']) // founding/restart/delete are session lifecycle, not sporting commands
+});
+const commandDomain=type=>Object.keys(domains).find(k=>domains[k].includes(type))||null;
+// The scope is a session namespace, not a global ID or an authenticated account.
+function ref(worldId,kind,id){if(![worldId,kind,id].every(nonempty))fail('scope');return {worldId,kind,id};}
+function authority(worldId,mandates){
+  if(!nonempty(worldId)||!Array.isArray(mandates))fail('scope');
+  const actors=new Set(),clubs=new Set();
+  const list=mandates.map(m=>{
+    if(!m||!nonempty(m.actorId)||!nonempty(m.clubId)||actors.has(m.actorId)||clubs.has(m.clubId))fail('authority');
+    actors.add(m.actorId);clubs.add(m.clubId);return {actorId:m.actorId,clubId:m.clubId};
+  });
+  // Called by the authority, never with an untrusted client identity in online mode.
+  return Object.freeze({worldId,context(actorId){
+    const m=list.find(x=>x.actorId===actorId);
+    if(!m)fail('authority');return Object.freeze({worldId,actorId,clubId:m.clubId,rulesetVersion:RULES});
+  },publicContext(){return Object.freeze({worldId,actorId:null,clubId:null,rulesetVersion:RULES});}});
+}
+function legacyAuthority(worldId){return authority(worldId,[{actorId:FOUNDER,clubId:C.USER}]);}
+function scope(worldId,context){if(!nonempty(worldId)||!context||context.worldId!==worldId||context.rulesetVersion!==RULES)fail('scope');}
+function owner(s,worldId,context){scope(worldId,context);if(context.actorId!==FOUNDER||context.clubId!==s.clubId)fail('authority');}
+function fixtureRef(worldId,season,competition,round,f){return f?ref(worldId,'fixture',JSON.stringify([season,competition,round,f.home,f.away])):null;}
+function clock(s,worldId){
+  if(!nonempty(worldId))fail('scope');
+  const c=s.world?.current, cup=c&&c.status!=='complete'?c:null;
+  const competition=cup?'cup:'+(cup.kind||'world'):'league:'+s.country+':'+s.tier;
+  const phase=cup?cup.status:s.phase;
+  const roundIndex=cup?cup.rounds.length-(cup.status==='report'?1:0):Math.max(0,s.round-(s.phase==='report'?1:0));
+  const m=cup?cup.match:s.match;
+  const f=m?{home:m.home.id,away:m.away.id}:phase==='ready'?(cup?C.cupFixture(s):C.fixture(s)):null;
+  return {...C.calendarClock(s),season:C.seasonNumber(s),competition,roundIndex,phase,minute:m?M.minute(m):null,fixture:fixtureRef(worldId,C.seasonNumber(s),competition,roundIndex,f)};
+}
+function intent(worldId,revision,commandId,action){
+  if(!action||!commandDomain(action.type))fail('command');
+  const {type,...payload}=clone(action);
+  return {protocol:PROTOCOL,worldId,expectedRevision:revision,commandId,type,payload};
+}
+function checkIntent(i){
+  if(!i||i.protocol!==PROTOCOL||!nonempty(i.commandId)||!nonempty(i.worldId)||!integer(i.expectedRevision)||!commandDomain(i.type)||!i.payload||typeof i.payload!=='object'||Array.isArray(i.payload)||Object.hasOwn(i.payload,'type'))fail('command');
+}
+// Canonical fingerprint for local retry detection. Not a signature or authentication.
+function canonical(x){
+  if(x===null||typeof x==='boolean'||typeof x==='string'||typeof x==='number'&&Number.isFinite(x))return JSON.stringify(x);
+  if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';
+  if(x&&typeof x==='object')return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';
+  fail('command');
+}
+function fingerprint(i){checkIntent(i);return canonical(i);}
+function facts(before,after,worldId,i){
+  const season=C.seasonNumber(before),now=C.seasonNumber(after);
+  const out=[{type:'command.applied',domain:commandDomain(i.type),commandId:i.commandId,revision:after.rev}];
+  const results=(rounds,from,competition)=>{for(let r=from;r<rounds.length;r++)for(const f of rounds[r])out.push({type:'fixture.finalized',fixture:fixtureRef(worldId,season,competition,r,f),result:clone(f)});};
+  if(now===season){
+    results(after.results,before.results.length,'league:'+before.country+':'+before.tier);
+    const a=before.world?.current,b=after.world?.current;
+    if(b)results(b.rounds,a&&a.kind===b.kind&&a.season===b.season?a.rounds.length:0,'cup:'+(b.kind||'world'));
+    const previous=before.market?.transfers?.length||0;
+    const recruited=(playerInId,playerOutId,cost,roundIndex,source)=>out.push({type:'market.recruited',club:ref(worldId,'club',after.clubId),playerIn:ref(worldId,'player',playerInId),playerOut:ref(worldId,'player',playerOutId),cost,season,roundIndex,source});
+    for(const t of (after.market?.transfers||[]).slice(previous))recruited(t.in.id,t.out.id,t.cost,t.round,'window');
+    if(i.type==='recruit'){const o=before.journey.offers.find(x=>x.player.id===i.payload.id);recruited(o.player.id,i.payload.out,o.cost,before.round,'legacy-preseason');}
+  }else out.push({type:'season.started',season:now});
+  if(after.basic){const old=C.calendarClock(before),next=C.calendarClock(after);if(next.day!==old.day)out.push({type:'calendar.advanced',fromDay:old.day,toDay:next.day,season:next.season});const a=before.basic?.availability||{},b=after.basic.availability;for(const id of new Set([...Object.keys(a),...Object.keys(b)]))if(JSON.stringify(a[id]||null)!==JSON.stringify(b[id]||null))out.push({type:'player.availability.changed',player:ref(worldId,'player',id),before:a[id]?clone(a[id]):null,after:b[id]?clone(b[id]):null});}
+  if(after.finance){if(!before.finance)out.push({type:'finance.enabled',openingCash:after.finance.openingCash});for(const e of after.finance.entries.slice(before.finance?.entries.length||0))out.push({type:'finance.posted',club:ref(worldId,'club',after.clubId),entry:clone(e)});}
+  if(after.squad){if(!before.squad)out.push({type:'squad.enabled'});for(const r of after.squad.payroll.slice(before.squad?.payroll.length||0))out.push({type:'squad.payroll',record:clone(r)});}
+  return out;
+}
+function execute(s,i,context){
+  checkIntent(i);if(!s)fail('state');owner(s,i.worldId,context);
+  if(i.expectedRevision!==s.rev)fail('conflict');
+  const next=C.command(s,{...clone(i.payload),type:i.type});
+  if(next.rev!==s.rev+1)fail('state');
+  return {nextState:next,facts:facts(s,next,i.worldId,i)};
+}
+// Public and owner read models contain no live opponent plan or RNG. The old local
+// presentation still has the full save for its legacy match/detail components.
+function query(s,request,context){
+  C.validate(s);scope(request?.worldId,context);
+  const worldId=request.worldId, view=request.view;
+  if(view==='public')return clone({worldId,revision:s.rev,season:C.seasonNumber(s),country:s.country,tier:s.tier,clubs:s.teams.map(t=>({id:t.id,name:t.name})),table:C.table(s),results:s.results});
+  owner(s,worldId,context);
+  const c=s.world?.current, cup=c&&c.status!=='complete'?c:null, m=cup?cup.match:s.match;
+  let value;
+  switch(view){
+    case 'match':value={clock:clock(s,worldId),lineup:cup?cup.lineup:s.lineup,plan:m?m[m.home.id===C.USER?'home':'away'].plan:cup?cup.plan:s.tactics,score:m?M.score(m):null};break;
+    case 'squad':value={clubId:s.clubId,players:C.user(s).players,lineup:s.lineup,availability:Object.fromEntries(C.user(s).players.map(p=>[p.id,C.availability(s,p.id)])),...(s.squad?{management:C.squad(s)}:{})};break;
+    case 'market':value=C.market(s);break;
+    case 'competition':value={calendar:C.calendar(s),table:C.table(s),summary:C.summary(s),results:s.results,history:s.journey?.history||[],international:{next:C.worldView(s).next,history:s.world?.history||[],current:c?{kind:c.kind||'world',status:c.status,rounds:c.rounds,teams:c.teams.map(t=>({id:t.id,name:t.name,country:t.country}))}:null}};break;
+    case 'club':{const {budget,initial}=C.market(s);value={clubId:s.clubId,name:C.user(s).name,manager:s.manager,overview:C.overview(s),summary:C.summary(s),budget:{budget,initial},...(s.finance?{finance:C.finance(s)}:{}),won:(s.world?.history||[]).filter(h=>h.winner===C.USER).length};break;}
+    default:fail('query');
+  }
+  return clone({worldId,revision:s.rev,rulesetVersion:s.squad?'r24.3b-basic':s.finance?'r24.3a-basic':s.basic?'r24.2b-basic':'r24.1-legacy',...value});
+}
+return Object.freeze({RULES,PROTOCOL,FOUNDER,domains,commandDomain,ref,authority,legacyAuthority,clock,intent,fingerprint,execute,query});
+});

@@ -386,7 +386,7 @@ test('R23: real browser storage, export restore, offline resume and update prese
   await page.locator('#mf-language').selectOption('en');
   await page.locator('#mf-currency').selectOption('EUR');
   await settings.locator('[data-mf-interface-select]').selectOption('modern');
-  await page.locator('#r23-entry [data-r23-slot="1"]').click();
+  await page.locator('#r23-entry [data-r23-manage-slot="1"]').click();
   assert.deepEqual(await bytes(), original);
   const [exported] = await Promise.all([page.waitForEvent('download'), page.locator('[data-r23-act=export]').click()]);
   const exportedRaw = await readFile(await exported.path(), 'utf8');

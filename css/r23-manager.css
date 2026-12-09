@@ -57,3 +57,8 @@ body.mf-manager-only{padding-bottom:env(safe-area-inset-bottom,0px)!important}
 
 /* R24.1.2: presentation preferences belong to the main menu, not a career. */
 body.r23-active .mf-language-bar{display:none!important}
+/* Financial summary: two columns, legible currency conversions on narrow screens. */
+#r23-panel [data-r24-finance] .r23-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+#r23-panel [data-r24-finance] .r23-metrics strong{font-size:clamp(.95rem,4vw,1.25rem);overflow-wrap:anywhere}
+
+.r24-player-manage{margin-top:.65rem}.r24-player-manage summary{cursor:pointer;font-weight:600}.r24-player-manage .r23-btn{margin-top:.4rem;width:100%}.r24-player-manage .r23-field{margin:.5rem 0}

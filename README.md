@@ -1,3 +1,27 @@
+# Manager Football World - R24.3B (candidat)
+
+**Start small. Dream big.** Squad Basic: potential, antrenament, forma, moral, coeziune, contracte si salarii din acelasi sold. Activare explicita in Squad pentru cariere financiare existente, intre meciuri. Exporta backup inainte. Vezi `docs/r243b-release.md`. Candidat nepublicat; Basic incomplet; multiplayer neimplementat.
+
+---
+
+# Manager Football World - R24.3A (candidat)
+
+**Start small. Dream big.** Financial Core Basic: sold comun, reportarea banilor, bilete, venit/cost periodic, premiu de sezon, disponibil de recrutare si tranzactii reconciliate. Cariera noua foloseste formatul mf-r24.3a; cariera existenta activeaza explicit finantele in Club, dupa Match Basic, intre meciuri. Exporta backup inainte de activare. Vezi `docs/r243a-release.md`. Candidat nepublicat; multiplayer neimplementat, Basic incomplet.
+
+---
+
+# Manager Football World - R24.2B (candidat)
+
+**Start small. Dream big.** Match Basic: calendar sportiv, eligibilitate, accidentari, cartonase si faze fixe. Cariera noua foloseste formatul mf-r24.2b; cariera existenta activeaza explicit noile reguli intre meciuri, fara rescrierea istoricului. Exporta backup inainte de activare; versiunea anterioara nu citeste formatul nou. Vezi `docs/r242b-release.md`. Candidat nepublicat. Arhitectura Basic 1.2, multiplayer neimplementat.
+
+---
+
+# Manager Football World — R24.2A (candidat)
+
+**Start small. Dream big.** Prima fundatie MFW Basic: Career Core headless, Career Session local si cinci read models; aceleasi reguli, cariere si ecrane. Specificatiile Basic 1.0/1.1/1.2 si criteriile sunt in `docs/mfw-basic-*.md`. Acest increment nu este Basic complet si nu include multiplayer online. Vezi `docs/r242a-release.md`. Candidat nepublicat.
+
+---
+
 # Manager Football World — R24.1.3 (candidat)
 
 **Start small. Dream big.** Administrarea carierei exclusiv din meniul principal; Club fara controale redundante, Your journey numai in Match, istoric detaliat numai in Competition. Motorul si formatul salvarilor neschimbate fata de R24.1.2. Vezi `docs/r2413-release.md`. Candidat nepublicat.

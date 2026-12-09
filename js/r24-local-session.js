@@ -1,0 +1,42 @@
+/* R24.2A: local Career Session adapter. No server, schema change or new save keys. */
+(function(root,factory){
+  const node=typeof module!=='undefined'&&module.exports;
+  const api=factory(node?require('./r23-career.js'):root.MFR23Career,node?require('./r23-slots.js'):root.MFR23Slots,node?require('./r24-core.js'):root.MFWCore);
+  if(node)module.exports=api;else root.MFWLocalSession=api;
+})(globalThis,function(C,S,K){
+'use strict';
+function forSlot(adapter,id){
+  const store=S.forSlot(adapter,id), worldId='local:slot:'+id;
+  const authority=K.legacyAuthority(worldId), context=authority.context(K.FOUNDER);
+  // Receipts only for the life of this session; durable online deduplication is future work.
+  const receipts=new Map();let serial=0,last=null;
+  const reset=fn=>(...args)=>{const r=fn(...args);receipts.clear();last=null;return r;};
+  function commitIntent(expectedRaw,i,parsed){
+    if(typeof expectedRaw!=='string')throw Error('conflict');
+    if(i?.worldId!==worldId)throw Error('scope');
+    const fingerprint=K.fingerprint(i),old=receipts.get(i.commandId);
+    if(old){
+      if(old!==fingerprint)throw Error('command');
+      if(!last||last.id!==i.commandId||last.expected!==expectedRaw||store.raw()!==last.raw)throw Error('conflict');
+      return {raw:last.raw,state:C.unpack(last.raw),revision:last.revision,facts:JSON.parse(last.facts),replayed:true};
+    }
+    if(store.raw()!==expectedRaw)throw Error('conflict');
+    const state=parsed||C.unpack(expectedRaw),result=K.execute(state,i,context);
+    const confirmed=store.commit(expectedRaw,result.nextState);
+    receipts.set(i.commandId,fingerprint);last={id:i.commandId,expected:expectedRaw,raw:confirmed.raw,revision:confirmed.state.rev,facts:JSON.stringify(result.facts)};
+    // Only the latest receipt retains save bytes. Older IDs remain reserved until the session closes.
+    return {...confirmed,revision:confirmed.state.rev,facts:result.facts,replayed:false};
+  }
+  function submit(expectedRaw,i){return commitIntent(expectedRaw,i);}
+  function apply(expectedRaw,action){
+    if(typeof expectedRaw!=='string'||store.raw()!==expectedRaw)throw Error('conflict');
+    const state=C.unpack(expectedRaw);
+    return commitIntent(expectedRaw,K.intent(worldId,state.rev,'local:'+id+':'+state.rev+':'+(++serial),action),state);
+  }
+  function view(state,name){return K.query(state,{worldId,view:name},context);}
+  return Object.freeze({...store,worldId,context,submit,apply,view,
+    readView(name){const {state}=store.read();if(!state)throw Error('state');return view(state,name);},
+    commit:reset(store.commit),restore:reset(store.restore),restart:reset(store.restart),remove:reset(store.remove)});
+}
+return Object.freeze({forSlot,list:S.list});
+});

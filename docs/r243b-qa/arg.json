@@ -1,0 +1,25 @@
+{
+  "country": "ARG",
+  "seed": 41,
+  "years": 1,
+  "parity": false,
+  "commands": 79,
+  "results": 156,
+  "cups": 0,
+  "renewals": 0,
+  "signings": 1,
+  "releases": 0,
+  "retirements": 0,
+  "wagePeriods": 12,
+  "totalTrainingGains": 34,
+  "checkpoints": [
+    {
+      "year": 1,
+      "balance": 22780,
+      "arrears": 0,
+      "bytes": 84540,
+      "commands": 79
+    }
+  ],
+  "elapsedMs": 1116
+}

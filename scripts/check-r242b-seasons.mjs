@@ -1,0 +1,18 @@
+// Natural season simulation + exact legacy parity against extracted previous release.
+import assert from 'node:assert/strict';
+import {writeFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {resolve} from 'node:path';
+import C from '../js/r23-career.js';
+import M from '../js/r23-match.js';
+const require=createRequire(import.meta.url),Old=require(resolve(process.argv[2],'js/r23-career.js'));
+const reports=[];
+function run(country,seed,years,basic){const identity={country,seed,manager:'QA',name:'FC Season QA',color:'#15803d'},start=Date.now();let s=C.create({...identity,basic}),old=basic?null:Old.create(identity),transitions=0,leagueResults=0,cupResults=0,cups=0,cards=0,injuries=0,goals=0,parity=0;const checkpoints=[];if(old)assert.equal(C.pack(s),Old.pack(old));
+function go(a){const previous=C.pack(s),before=s;s=C.command(s,a);assert.equal(C.pack(before),previous);if(old){old=Old.command(old,a);assert.equal(C.pack(s),Old.pack(old));parity++;}transitions++;if(s.phase==='report'&&before.phase!=='report'){leagueResults+=s.results.at(-1).length;if(s.match)count(s.match);}const cur=s.world?.current,p=before.world?.current;if(cur&&cur.status==='report'&&p?.status==='live'){cupResults+=cur.rounds.at(-1).length;count(cur.match);}else if(cur&&p&&cur.kind===p.kind&&cur.status==='complete'&&p.status==='report')cupResults+=cur.rounds.slice(p.rounds.length).flat().length;if(s.phase==='ready'&&s.basic)assert.ok(s.lineup.every(id=>C.availability(s,id).eligible));assert.equal(C.pack(C.unpack(C.pack(s))),C.pack(s));}
+function count(m){cards+=m.events.filter(e=>e.type==='card'&&e.card==='red').length;injuries+=m.events.filter(e=>e.type==='injury').length;goals+=m.events.filter(e=>e.type==='shot'&&e.source&&e.outcome==='goal').length;}
+for(let year=1;year<=years;year++){go({type:'formation',formation:year%2?'4-5-1':'5-3-2'});const market=C.market(s),offer=market.offers.find(x=>x.cost<=market.budget);if(offer)go({type:'market-sign',id:offer.player.id,out:C.user(s).players.find(p=>p.role===offer.player.role).id});while(s.phase!=='complete'){if(s.phase==='ready')go({type:C.fixture(s)?'start':'bye'});else if(s.phase==='half')go({type:'finish',plan:s.match[C.userSide(s)].plan});else if(s.phase==='report')go({type:'next'});else throw Error(s.phase);}
+if(basic){let guard=0;while(C.worldView(s).next.length){assert.ok(++guard<=3);go({type:'cup-open',kind:C.worldView(s).next[0]});cups++;while(s.world.current.status!=='complete'){const phase=s.world.current.status;go({type:phase==='ready'?'cup-kickoff':phase==='live'?'cup-advance':'cup-next',mode:'period'});}}}
+const calendar=C.calendar(s);assert.equal(new Set(calendar.map(x=>x.day)).size,calendar.length);assert.ok(calendar.every(x=>x.seasonDay>=1&&x.seasonDay<=365));go({type:'season'});checkpoints.push({year,bytes:Buffer.byteLength(C.pack(s)),day:C.calendarClock(s).day,transitions,leagueResults,cupResults});}
+const r={country,seed,years,basic,transitions,leagueResults,cupResults,cups,redCardsInUserMatches:cards,injuriesInUserMatches:injuries,setPieceGoalsInUserMatches:goals,legacyParity:parity,elapsedMs:Date.now()-start,checkpoints};reports.push(r);console.log(JSON.stringify(r));}
+const mode=process.argv[4]||'small';if(mode==='small'){run('AND',2026,5,true);run('GIB',17,5,true);run('AND',2026,2,false);}else run('ARG',41,1,true);
+writeFileSync(process.argv[3],JSON.stringify({node:process.version,scope:'Natural careers, synthetic players, no injected wins. Legacy run uses actual previous archive source. Cups played whenever qualified in Basic runs; controlled cup tests separate.',reports},null,2)+'\n');

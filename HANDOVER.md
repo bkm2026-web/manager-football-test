@@ -1,3 +1,27 @@
+# HANDOVER - R24.3B / Squad Basic
+
+Baza exacta R24.3A SHA-256 `33e17cddbbc275baa8815d0cea32f01ed52d4c3dcbd970a0982a4c9973e7ea5d`. Modul `js/r24-squad.js` headless, profiluri pe ID, antrenament determinist, contracte/expirare, plata salariilor si restante in tranzactia comuna. Factor de forma/moral/coeziune la startul meciului. Format `mf-r24.3b` numai la fondare UI sau activare explicita intre meciuri. Rezerva 1500 EUR neschimbata. Static 387, unitare 174, Chromium 22, upgrade VM 8; 9 sezoane naturale / 884 rezultate / 108 scadente; 110 comenzi fara Squad identice byte. Detalii, QA si limite in `docs/r243b-release.md` si `docs/r243b-qa/`. Nu publica fara acceptanta. CI/PWA/telefon/Drive reale restante. Urmeaza R24.4 Market Basic (transferuri multi-club, vanzari, imprumuturi, liberi, scouting); apoi Competition si Club Basic. Tranzitii conservatoare, pastrare ID-uri si progres, lot 18 doar pana la modelul de eligibilitate extins. Multiplayer pregatit contractual, nu functional.
+
+---
+
+# HANDOVER - R24.3A / Financial Core Basic
+
+Baza exacta R24.2B SHA-256 `5f41fc2285975da59de884828fc8307ecb0aee86cca9ce512bf8ba74639a667e`. Modul `js/r24-finance.js` headless; `finance` registru unic EUR, disponibil derivat, scadente din calendar, costuri si venituri aplicate atomic in comanda carierei. `mf-r24.3a` activat numai explicit pentru cariere existente Basic sau la fondare UI. Restart pastreaza regulile. Fara buget paralel. Vezi `docs/r243a-release.md` si `docs/r243a-qa/`. Static 379, unitare 160, Chromium izolat 17, upgrade VM 8; 11 sezoane naturale / 1066 rezultate, 110 comenzi fara finante identice byte cu baza. Parametri provizorii; niciun server/multiplayer, salariu individual sau PWA/CI/telefon/Drive real validate. Nu publica fara acceptanta. Urmeaza R24.3B Squad Basic: potential, antrenament, forma, moral, contracte, salarii si scadente prin soldul comun. Apoi Market/Competition/Club Basic.
+
+---
+
+# HANDOVER - R24.2B / Calendar, eligibility and Match Basic
+
+Baza exacta R24.2A SHA-256 `06c01599cc4fb3c791a8bdda28e8b86b8814499c5552ea77fec84510dc799a15`. Contract headless `js/r24-calendar.js`, registru rar basic.availability, match.basic, noul format `mf-r24.2b` numai la cariere noi din UI ori activare explicita; meciurile/turneele vechi nu sunt migrate in curs. Vezi `docs/r242b-release.md` si QA. Teste 371 statice, 148 unitare, 18 Chromium izolat, 8 upgrade VM; 11 sezoane naturale Basic / 1066 rezultate si 110 comenzi pe vechile reguli identice byte. Parametri de model provizorii; protectia lotului fix (o restrictie activa pe post), suspendare un meci in categorie, fara acumulare galbene intre meciuri. Nu pretinde Basic complet, PWA/CI/telefon/Drive real sau multiplayer functional. Urmatorul pas R24.3A - Financial Core Basic, utilizeaza `calendar.advanced` si contractele Career Core, apoi Squad/Market/Competition/Club Basic. Nu aprofunda un domeniu inainte de completarea Basic. Nicio publicare fara acceptanta.
+
+---
+
+# HANDOVER — R24.2A / Basic Foundation
+
+Baza exacta R24.1.3 SHA-256 `48106f1d664358538bd545f82121bf7ec6549345f23f9da7af849bca0cf4353d`. Arhitectura aprobata Basic 1.2 (46 criterii Basic + 12 online, nu toate implementate). Contractul nou este in `js/r24-core.js`, `js/r24-local-session.js`; UI foloseste noua cale de comenzi si read models. Reguli r23, save keys/schema si legacy intacte. Verificari: static 363/363, motor 105/105, Core 14/14, extra 16/16, Chromium izolat 12/12, upgrade VM 8/8, 25 sezoane / 1375 tranzitii identice. Scope local per slot, dedup in sesiune, nu autoritate multiplayer persistenta. Calendar proiectat din starea veche, nu calendar nou de scadente. Fara publicare. Urmatorul increment R24.2B — Calendar/eligibilitate/Match Basic; continua etapele Basic din `docs/r242a-release.md`, nu vechiul roadmap de aprofundare prematura. CI Node24, HTTP/HTTPS PWA, telefon si Drive reale restante.
+
+---
+
 # HANDOVER — R24.1.3 / Eliminarea repetitiilor
 
 Baza R24.1.2 SHA-256 `f7df898c4f3313e81dce8cb2fef869c7f0ab4bdc44a6d3fe236e13833184f84d`. Manage career doar din meniul principal; Club nu mai afiseaza administrarea, Your journey sau istoricul duplicat. Identitatea este in antet. Match pastreaza obiectivul sezonului, Competition istoricul complet, Club palmaresul si bugetul. Motorul, datele salvarilor, Drive si recuperarea istorica sunt intacte. Verificari: static 347/347, motor 105/105, regresii 16/16, raport final Chromium 21 probe fara erori (timeout wrapper, exit neconfirmat), upgrade VM 8/8. Vezi `docs/r2413-release.md` si `docs/r2413-qa/`. CI/PWA/telefon reale restante. Nu publica fara acceptanta proprietarului. Urmatorul pas sportiv: R24.2.

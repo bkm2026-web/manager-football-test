@@ -1,3 +1,27 @@
+# R24.3B - Squad Basic (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.3b`. Potential, antrenament, forma/moral/coeziune, contracte si salarii din soldul unic, restante explicite, prelungire si expirare la rollover. Format `mf-r24.3b` la fondare sau activare confirmata. Static 387/387, unitare 174/174, Chromium izolat 22/22, upgrade VM 8/8, 9 sezoane naturale si 110 comenzi vechi identice. Limite si decizii in `docs/r243b-release.md`. CI/PWA/telefon restante.
+
+---
+
+# R24.3A - Financial Core Basic (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.3a`. Sold unic cu reportare, venituri si cheltuieli periodice, bilete acasa, premiu de clasament, rezerva operationala, costul recrutarii si istoric reconciliat. Format `mf-r24.3a` numai la cariere noi sau activare confirmata. Static 379/379, unitare 160/160, Chromium izolat 17/17, upgrade VM 8/8, 11 sezoane naturale si 110 comenzi precedente identice. Fara salarii/transferuri multi-club/infrastructura in acest increment. CI/PWA/telefon restante. Vezi `docs/r243a-release.md`.
+
+---
+
+# R24.2B - Calendar si Match Basic (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.2b`. Calendar comun, eligibilitate, accidentari, disciplina si faze fixe reale in motorul determinist. Format `mf-r24.2b` la cariere noi sau activare explicita la granita sigura; carierele vechi raman neschimbate fara activare. Static 371/371, unitare 148/148, Chromium izolat 18/18, upgrade VM 8/8, 11 sezoane naturale Basic si 110 comenzi identice cu baza legacy. Reguli provizorii, CI/PWA/telefon restante. Vezi `docs/r242b-release.md`.
+
+---
+
+# R24.2A — Basic Foundation (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.2a`. Core headless + Career Session local, contracte comune de comenzi/query/fapte, scope manager/club/lume, revizie si confirmare locala. Cele cinci domenii folosesc noul contract, fara schimbari de reguli sau format. Documentatia Basic 1.2 integrata. Static 363/363, regresii 105/105 + 16/16, Core 14/14, Chromium izolat 12/12, upgrade VM 8/8, paritate 25 sezoane/1375 tranzitii. Nu multiplayer functional; CI/PWA/telefon restante. Vezi `docs/r242a-release.md`.
+
+---
+
 # R24.1.3 — Fara informatii duplicate in cariera (9 decembrie 2026)
 
 Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.1.3`. Manage career exclusiv din meniul principal, Club palmares si buget, Your journey numai in Match, istoric competitional detaliat doar in Competition. Static 347/347, R23/R24 105/105, regresii 16/16, raport Chromium izolat 21 probe fara erori, update VM 8/8. Limita wrapperului si verificari reale restante documentate. Nicio publicare. Vezi `docs/r2413-release.md`.

@@ -1,0 +1,32 @@
+{
+  "browser": "Chromium, injected runtime assets; Node parity plus actual DOM clicks",
+  "checks": [
+    "Real Chromium and Node: five transitions, facts and match views exactly equal",
+    "Five-tab local career and independent slots, no legacy interface visible",
+    "Actual five-tab browsing uses new domain projections without saving or changing RNG",
+    "Actual formation action passes through Career Session and commits exactly the Core result",
+    "Kickoff is routed through Core and the real match view reads its clock",
+    "Failed persistence is not displayed as a confirmed match advance",
+    "Retry after failure advances once to minute 30 and preserves the other slot",
+    "Return to main menu, change preferences, reopen exact saved minute",
+    "Export exact bytes and cancel restart in main-menu management",
+    "Confirmed restart and delete affect only selected career",
+    "Restore resumes exact exported game at minute 30",
+    "Squad preparation, 18 player profiles, potential/form/morale and salary are displayed without mutation",
+    "Team training click routes through Career Session and saves exact command",
+    "Individual override persists and details remain accessible",
+    "Cancel and confirm contract extension; only the chosen profile changes",
+    "New club displays real cash, reserve, season income/expense, and next due; read only",
+    "Actual recruitment click deducts exactly once from shared cash; full saved state equals engine command",
+    "Club transaction history displays the same signing and browsing does not write",
+    "Reopening career does not duplicate financial entries",
+    "Older Basic career remains byte-identical until explicit confirmed financial activation; other slot unchanged",
+    "Squad activation is opt-in on an existing finance career",
+    "No uncaught page errors"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ]
+}

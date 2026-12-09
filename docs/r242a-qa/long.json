@@ -1,0 +1,40 @@
+{
+  "seed": 2026,
+  "country": "AND",
+  "node": "v22.16.0",
+  "scope": "Natural domestic simulation; optional international cups skipped; exact C.command + pack vs local session, synthetic memory, no wall clock affecting gameplay",
+  "checkpoints": [
+    {
+      "completedSeasons": 1,
+      "transitions": 55,
+      "domesticResults": 72,
+      "saveBytes": 52265,
+      "legacyMs": 178,
+      "sessionMs": 240
+    },
+    {
+      "completedSeasons": 5,
+      "transitions": 275,
+      "domesticResults": 360,
+      "saveBytes": 84102,
+      "legacyMs": 1034,
+      "sessionMs": 1414
+    },
+    {
+      "completedSeasons": 10,
+      "transitions": 550,
+      "domesticResults": 720,
+      "saveBytes": 111787,
+      "legacyMs": 2169,
+      "sessionMs": 3011
+    },
+    {
+      "completedSeasons": 25,
+      "transitions": 1375,
+      "domesticResults": 1800,
+      "saveBytes": 161944,
+      "legacyMs": 6524,
+      "sessionMs": 9296
+    }
+  ]
+}

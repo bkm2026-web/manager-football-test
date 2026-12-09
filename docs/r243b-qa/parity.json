@@ -1,0 +1,32 @@
+{
+  "country": "AND",
+  "seed": 2026,
+  "years": 2,
+  "parity": true,
+  "commands": 110,
+  "results": 144,
+  "cups": 0,
+  "renewals": 0,
+  "signings": 4,
+  "releases": 0,
+  "retirements": 0,
+  "wagePeriods": 0,
+  "totalTrainingGains": 0,
+  "checkpoints": [
+    {
+      "year": 1,
+      "balance": 39700,
+      "arrears": null,
+      "bytes": 55568,
+      "commands": 55
+    },
+    {
+      "year": 2,
+      "balance": 27900,
+      "arrears": null,
+      "bytes": 69736,
+      "commands": 110
+    }
+  ],
+  "elapsedMs": 1830
+}

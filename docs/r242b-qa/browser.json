@@ -1,0 +1,28 @@
+{
+  "browser": "Chromium, injected runtime assets; Node parity plus actual DOM clicks",
+  "checks": [
+    "Real Chromium and Node: four transitions, facts and match views exactly equal",
+    "Five-tab local career and independent slots, no legacy interface visible",
+    "Actual five-tab browsing uses new domain projections without saving or changing RNG",
+    "Actual formation action passes through Career Session and commits exactly the Core result",
+    "Kickoff is routed through Core and the real match view reads its clock",
+    "Failed persistence is not displayed as a confirmed match advance",
+    "Retry after failure advances once to minute 30 and preserves the other slot",
+    "Return to main menu, change preferences, reopen exact saved minute",
+    "Export exact bytes and cancel restart in main-menu management",
+    "Confirmed restart and delete affect only selected career",
+    "Restore resumes exact exported game at minute 30",
+    "Real injury report, set-piece/card metrics and journal visible at full time",
+    "Squad shows persisted unavailability after an actual generated injury",
+    "Sporting calendar shows actual season-day schedule without modifying the save",
+    "Full season toggle shows all calendar dates without a write",
+    "Ineligible players disabled in actual starting-XI selector",
+    "Existing career remains untouched until explicit rule upgrade; cancel and confirm work",
+    "No uncaught page errors"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ]
+}

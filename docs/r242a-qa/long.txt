@@ -1,0 +1,5 @@
+PASS natural seasons 5 transitions 275 save bytes 84102
+PASS natural seasons 10 transitions 550 save bytes 111787
+PASS natural seasons 15 transitions 825 save bytes 128493
+PASS natural seasons 20 transitions 1100 save bytes 145392
+PASS natural seasons 25 transitions 1375 save bytes 161944
