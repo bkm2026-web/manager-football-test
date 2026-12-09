@@ -80,7 +80,7 @@ test('opens the current game through the legacy preview alias on mobile', { time
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
   await page.goto(`${origin}/start2917p1.html`);
   await page.waitForURL(`${origin}/index.html`);
-  const slots = page.getByRole('button', { name: 'Carieră nouă' });
+  const slots = page.locator('#view').getByRole('button', { name: 'Carieră nouă', exact: true });
   await slots.first().waitFor();
   assert.equal(await slots.count(), 3);
   assert.equal(await page.title(), 'Manager Fotbal');
@@ -700,7 +700,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('html').evaluate(node => node.classList.contains('perf29economy')), true);
   await page.getByRole('link', { name: /Meniu joc/ }).filter({ hasText: '‹' }).click();
   await page.getByRole('button', { name: /Înapoi la sloturi/ }).click();
-  assert.equal(await page.getByRole('button', { name: 'Carieră nouă' }).count(), 3);
+  assert.equal(await page.locator('#view').getByRole('button', { name: 'Carieră nouă', exact: true }).count(), 3);
   assert.deepEqual(errors, []);
 });
 
@@ -965,7 +965,7 @@ test('Drive keeps three slots and account boundaries through failures and restor
       return accept ? dialog.accept() : dialog.dismiss();
     });
     await page.goto(origin);
-    await page.getByRole('button', { name: 'Carieră nouă' }).first().waitFor();
+    await page.locator('#view').getByRole('button', { name: 'Carieră nouă', exact: true }).first().waitFor();
     return { page, errors, confirmations, confirm: value => { accept = value; } };
   }
   const action = (page, name, n) => page.locator(
@@ -1129,7 +1129,7 @@ test('gates season simulation to PRO and cancels without advancing the career', 
   });
   const bootStarted = performance.now();
   await page.goto(origin);
-  await page.getByRole('button', { name: 'Carieră nouă' }).first().waitFor();
+  await page.locator('#view').getByRole('button', { name: 'Carieră nouă', exact: true }).first().waitFor();
   const coldStart = performance.now() - bootStarted;
   const measured = await page.evaluate(async () => {
     slot = 1;
@@ -1433,7 +1433,7 @@ test('LW32 advice opens beside the relevant action on mobile and desktop', { tim
 test('shows mobile points, the whole squad and the real European coefficient breakdown', { timeout: 90_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
   await page.goto(origin);
-  await page.getByRole('button', { name: 'Carieră nouă' }).first().waitFor();
+  await page.locator('#view').getByRole('button', { name: 'Carieră nouă', exact: true }).first().waitFor();
   const fixture = await page.evaluate(()=>{
     slot=2;
     newGame('FC Coeficient Test',false,'România','accesibil',4);

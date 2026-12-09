@@ -1,3 +1,9 @@
+# HANDOVER — R23.7 / 1.0 Beta RC1
+
+Baza exacta R23.6.1 (SHA-256 `17d7e00649d82e3f4bbd4ee3cf04e51e78c8f48d28160858336b3f51a417fcab`). Inghet functional. Nicio publicare. Urmatorul pas este acceptanta reala din `docs/r237-staging-checklist.md`, nu inca un prototip economic sau sportiv. Dovezi in `docs/r237-qa/`, rezultate si limite in `docs/r237-release.md`. Candidatul complet se compara cu main in PR, staging foloseste pachetul fara CNAME pe origine separata. Node24, Git/CI, migrari, browser/PWA real, Drive clasic autorizat si backup R23 acceptat sunt restante. Nu sterge salvari; R22 ramane clasic; carierele R23 nu sunt migrate in R22.
+
+---
+
 # HANDOVER - R23.6.1 / 1.0 Beta (prioritate actuala; restul documentului este istoric)
 
 **Start small. Dream big. Conquer the football world.** Managerul si povestea clubului in centru. Aproximativ 10 jucatori live; nu publica/merge, nu rescrie datele existente fara acord. Baza: arhiva R23.6, SHA-256 `c53dcc2b7e2c2ff148becc3a5e4344d4e5c834384c5593c155fd33d1b31eb747`.

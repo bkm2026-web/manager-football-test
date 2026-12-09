@@ -1,3 +1,9 @@
+# Manager Football World — 1.0 Beta RC1 (R23.7)
+
+**Start small. Dream big.** Inghet functional peste R23.6.1, cu acelasi motor sportiv si mod clasic R22. Candidat pentru staging, nu aprobare de publicare. Vezi `docs/r237-release.md` si `docs/r237-staging-checklist.md`. Cariere R23 locale: exporta fiecare slot, fara migrare fortata sau Drive R23.
+
+---
+
 # Manager Football World - R23.6.1 / 1.0 Beta (candidat de staging)
 
 **Start small. Dream big. Conquer the football world.** Cluburile internationale isi pastreaza identitatea, loturile evolueaza, iar managerul regaseste adversarii si intalnirile anterioare. Pana la doua cluburi pe asociatie in cupa; reguli fictive de calificare explicate in `docs/r2361-release.md`. R22 clasic si cele trei sloturi R23 se pastreaza. Ruleaza local `python -m http.server 8080` si deschide `index.html`; exporta periodic carierele. Turneele vechi raman compatibile, dar o cupa noua scrie formatul `mf-r23.6.1`, necitibil in R23.6. Pastreaza backup-ul anterior pentru rollback. R23 nu are Drive inca. Candidat nepublicat; acceptanta reala obligatorie.

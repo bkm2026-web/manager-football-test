@@ -1,0 +1,16 @@
+PASS New careers precede clearly labelled classic R22 careers; legacy Continue is present
+PASS Classic shortcut jumps to and focuses the preserved classic career list
+PASS Two independent careers founded by clicks; exact R22 and first-slot bytes unchanged
+PASS Combined home fits 320/390/768/1440; RO/EN changes presentation only
+PASS Currency selector displays approximate game conversion, without changing EUR budget or saved state
+PASS Mid-match return card shows real minute; the other slot stays unchanged
+PASS Reopening preserves exact in-match save and native export bytes
+PASS Restore into the third empty slot preserves bytes, clock and both other slots
+PASS Advancing the copied career changes only its own slot
+PASS Cancel deletion is harmless; explicit confirmation removes only the selected slot
+PASS Invalid or legacy format cannot overwrite or create a new-engine career
+PASS Damaged slot is blocked, but its original raw bytes can be exported
+PASS A storage-change notification freezes writes until the career is reopened
+PASS Update/writer lock blocks a manager action without changing bytes
+PASS Simulated quota failure is visible and preserves the previous confirmed career
+PASS Classic R22 career remains playable; new-engine slots are untouched

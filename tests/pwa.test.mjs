@@ -184,7 +184,7 @@ test('installs cleanly and opens the legacy entry offline under the Pages scope'
 
   await context.setOffline(true);
   await page.goto(base + 'start2917p1.html?error=isolated-test');
-  await page.getByRole('button', { name: 'Carieră nouă' }).first().waitFor();
+  await page.locator('#view').getByRole('button', { name: 'Carieră nouă', exact: true }).first().waitFor();
   await currentRelease(page, release);
   await page.locator('html.hq-theme').waitFor({ state: 'attached' });
   assert.ok(await page.evaluate(async () =>
@@ -222,7 +222,7 @@ test('rejects mixed and incomplete updates, retries slowly and preserves three s
     });
     throw new Error(JSON.stringify({ status, requests: deployment.requests, errors }), { cause: error });
   }
-  await page.getByRole('button', { name: 'Carieră nouă' }).first().waitFor();
+  await page.locator('#view').getByRole('button', { name: 'Carieră nouă', exact: true }).first().waitFor();
   await currentRelease(page, previousRelease);
 
   await page.evaluate(async () => {
@@ -330,5 +330,70 @@ test('rejects mixed and incomplete updates, retries slowly and preserves three s
   await page.locator('#clubName').waitFor();
   await currentRelease(page, successorRelease);
   assert.deepEqual(await fingerprints(page), expected);
+  assert.deepEqual(errors, []);
+});
+
+// Release gate for the reconstructed careers, using real localStorage and SW.
+// External requests remain blocked by the HTTPS test fixture. No Drive account.
+test('R23: real browser storage, export restore, offline resume and update preserve separate slots', { timeout: 120_000 }, async t => {
+  const { base, context, page, deployment, errors } = await fixture(t, 'current');
+  await page.goto(base);
+  await waitForController(page);
+  await currentRelease(page, release);
+  const slots = page.locator('#r23-entry [data-r23-slot]');
+  await slots.first().waitFor();
+  await page.waitForFunction(() => window.mfCanPlay2915?.() === true);
+  assert.equal(await slots.count(), 3);
+  await page.locator('#mf-language').selectOption('en');
+  await page.locator('#r23-entry [data-r23-slot="1"]').click();
+  await page.locator('[name=manager]').fill('Manager R237 QA');
+  await page.locator('[name=name]').fill('FC R237 QA');
+  await page.locator('[name=country]').selectOption('AND');
+  await page.locator('#r23-found button[type=submit]').click();
+  await page.locator('.r23-identity').waitFor();
+  const bytes = () => page.evaluate(() => MFR23Slots.ids.map(n => localStorage.getItem(MFR23Slots.key(n))));
+  if (await page.locator('[data-r23-act=bye]').count()) {
+    await page.locator('[data-r23-act=bye]').click();
+    await page.locator('[data-r23-act=next]').click();
+  }
+  await page.locator('[data-r23-act=kickoff]').click();
+  await page.locator('.r23-clock').waitFor();
+  assert.equal(await page.locator('.r23-clock').getAttribute('aria-valuenow'), '15');
+  const original = await bytes();
+  assert.ok(original[0]?.includes('FC R237 QA'));
+  assert.deepEqual(original.slice(1), [null, null]);
+  const [exported] = await Promise.all([page.waitForEvent('download'), page.locator('[data-r23-act=export]').click()]);
+  const exportedRaw = await readFile(await exported.path(), 'utf8');
+  assert.equal(exportedRaw, original[0]);
+  await page.locator('[data-r23-act=close]').click();
+  await page.locator('#r23-entry [data-r23-slot="2"]').click();
+  await page.locator('[data-r23-import]').setInputFiles({ name: 'qa.json', mimeType: 'application/json', buffer: Buffer.from(exportedRaw) });
+  await page.locator('.r23-clock').waitFor();
+  assert.deepEqual(await bytes(), [original[0], original[0], null]);
+  await page.locator('[data-r23-act=advance][data-r23-mode=step]').click();
+  const expected = await bytes();
+  assert.equal(expected[0], original[0]);
+  assert.notEqual(expected[1], original[0]);
+  await page.locator('[data-r23-act=close]').click();
+  await context.setOffline(true);
+  await page.reload();
+  await page.locator('#r23-entry [data-r23-slot="1"]').click();
+  assert.equal(await page.locator('.r23-clock').getAttribute('aria-valuenow'), '15');
+  assert.deepEqual(await bytes(), expected);
+  await page.locator('[data-r23-act=close]').click();
+  await context.setOffline(false);
+  deployment.version = 'successor';
+  assert.equal(await updateWorker(page), 'installed');
+  await currentRelease(page, release);
+  // Use the existing update UI, not direct SW activation. R23 writes are synchronous.
+  const update = page.getByRole('button', { name: /^(Update|Actualizează)$/ });
+  await update.waitFor();
+  page.on('dialog', dialog => dialog.accept());
+  await update.click();
+  await page.waitForFunction(v => document.querySelector('meta[name="mf-release"]')?.content === v, successorRelease);
+  await currentRelease(page, successorRelease);
+  assert.deepEqual(await bytes(), expected);
+  await page.locator('#r23-entry [data-r23-slot="2"]').click();
+  assert.equal(await page.locator('.r23-clock').getAttribute('aria-valuenow'), '30');
   assert.deepEqual(errors, []);
 });
