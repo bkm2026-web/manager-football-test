@@ -1,3 +1,9 @@
+# R24.6 - Club Basic (9 decembrie 2026)
+
+Stadion, suporteri, reputatie, academie, pregatire, centru medical, staff si sponsori conectati la calendar si soldul unic. Format `mf-r24.6`, activare confirmata. Static 411, unitare 213 distincte, Chromium izolat 10, upgrade VM 8. 9 sezoane naturale, 31 investitii, 9 sponsori, 124 comenzi fara activare identice. Limite in `docs/r246-release.md`. Nicio publicare.
+
+---
+
 # R24.5 - Competition Basic (9 decembrie 2026)
 
 Cupa Nationala (8 cluburi, obligatorie in noua editie), calendar comun, sanctiuni separate, arhiva clasamentelor nationale si a primelor ligi externe, explorer. Format `mf-r24.5`, opt-in pentru cariere existente. Static 403, unitare 200 distincte, Chromium izolat 12, upgrade VM 8. 9 sezoane naturale, 63 rezultate cupa, 702 clasamente externe; 114 comenzi vechi identice. Limite in `docs/r245-release.md`.

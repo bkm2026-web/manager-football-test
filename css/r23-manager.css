@@ -65,3 +65,7 @@ body.r23-active .mf-language-bar{display:none!important}
 
 /* R24.4: compact market sections, no additional main navigation. */
 .r24-market-tabs,.r24-market-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}.r24-market-tabs .r23-btn,.r24-market-actions .r23-btn{flex:1 1 7rem;min-width:0;width:auto}.r24-market-actions .r23-btn:disabled{opacity:.55}
+
+/* Club Basic investment rows; small-screen controls stay inside the card. */
+.r246-invest-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid currentColor;border-color:color-mix(in srgb,currentColor 16%,transparent)}
+.r246-invest-row>div{flex:1 1 175px;min-width:0}.r246-invest-row .r23-note{margin:4px 0}.r246-invest-row button{max-width:100%;white-space:normal}

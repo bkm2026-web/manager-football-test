@@ -1,3 +1,9 @@
+# Manager Football World - R24.6 (candidat)
+
+**Start small. Dream big.** Club Basic: stadion, suporteri, academie, facilitati, staff, sponsori, reputatie si legaturi cu soldul unic. Activare explicita la inceput de sezon, export de backup inainte. Vezi `docs/r246-release.md`. Acceptanta Basic integrala si multiplayer restante; candidat nepublicat.
+
+---
+
 # Manager Football World - R24.5 (candidat)
 
 **Start small. Dream big.** Competition Basic: Cupa Nationala, calendar, clasamente persistente ale diviziilor nationale si 78 prime ligi externe, explorer de cluburi. Activare explicita la inceput de sezon, export de backup inainte. Vezi `docs/r245-release.md`. Basic incomplet; multiplayer neimplementat; candidat nepublicat.

@@ -1,3 +1,9 @@
+# HANDOVER - R24.6 / Club Basic
+
+Baza R24.5 SHA-256 `438bcba8552c1880403d4a2768feb06f178f374c69a0bb74d779ceb557144140`. Modul `js/r24-club.js`, jurnal determinist, comenzi Career Core si finante reconciliate. Format `mf-r24.6`, activare confirmata la inceput curat de sezon; restart pastreaza editia. Rezerva 1500 si lot fix 18 neschimbate. Static 411/411, unitare 213 distincte, Chromium izolat 10/10, upgrade VM 8/8, 9 sezoane / 884 rezultate liga / 63 cupa / 31 investitii / 9 sponsori; 124 comenzi fara activare identice. Vezi `docs/r246-release.md` si `docs/r246-qa/`. Urmeaza R24.7 Basic Integration, audit 46 criterii, completare sisteme transversale si echilibrare. CI/PWA/telefon/Drive reale restante. Nicio publicare fara acceptanta.
+
+---
+
 # HANDOVER - R24.5 / Competition Basic
 
 Baza R24.4 SHA-256 `acf2fb92a14b23ee4ccafcde41d3e0117d375f671d8effeb8dd09e1b3336bac1`. Modul `js/r24-competition.js`, Career Core, national cup kind `national`, arhiva anuala domestic si foreign top league, read-only league/club explorer. Format `mf-r24.5`, opt-in la inceput curat de sezon, restart pastreaza editia. Calendar cupa pas 5 zile; rezerva 1500 EUR neschimbata. Static 403/403, unitare 200 distincte, Chromium izolat 12/12, upgrade VM 8/8, 9 sezoane / 884 rezultate campionat / 63 cupa / 702 tabele externe, 114 comenzi fara activare identice. Vezi `docs/r245-release.md`, `docs/r245-qa/`; model extern limitat la prima liga, loturi proiectate, fara AI-AI complet; lot fix 18, reset indisponibilitati. Arhiva creste, quota telefon si CI/PWA/Drive reale restante. Urmeaza R24.6 Club Basic si R24.7 Integration; nu publica fara acceptanta.
