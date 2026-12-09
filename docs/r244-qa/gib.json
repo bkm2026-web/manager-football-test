@@ -1,0 +1,51 @@
+{
+  "country": "GIB",
+  "seed": 17,
+  "years": 4,
+  "parity": false,
+  "commands": 278,
+  "results": 440,
+  "cups": 0,
+  "types": {
+    "purchase": 4,
+    "sale": 4,
+    "free": 4,
+    "loan": 4
+  },
+  "returns": 4,
+  "checkpoints": [
+    {
+      "year": 1,
+      "balance": 54866,
+      "bytes": 65890,
+      "commands": 69,
+      "free": 12,
+      "aiCash": 480260
+    },
+    {
+      "year": 2,
+      "balance": 61884,
+      "bytes": 75777,
+      "commands": 139,
+      "free": 12,
+      "aiCash": 585360
+    },
+    {
+      "year": 3,
+      "balance": 71374,
+      "bytes": 89043,
+      "commands": 208,
+      "free": 25,
+      "aiCash": 689440
+    },
+    {
+      "year": 4,
+      "balance": 78537,
+      "bytes": 98106,
+      "commands": 278,
+      "free": 22,
+      "aiCash": 795650
+    }
+  ],
+  "elapsedMs": 6654
+}

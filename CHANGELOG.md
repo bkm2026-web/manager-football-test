@@ -1,3 +1,9 @@
+# R24.4 - Market Basic (9 decembrie 2026)
+
+Transferuri intre cluburi, liberi persistenti, imprumuturi reciproce, scouting si watchlist; fonduri AI reconciliate, format mf-r24.4 cu activare confirmata. Static 395, unitare 190, Chromium izolat 16, upgrade VM 8. 9 sezoane naturale, 110 comenzi vechi identice. Vezi `docs/r244-release.md` pentru decizii si limite.
+
+---
+
 # R24.3B - Squad Basic (9 decembrie 2026)
 
 Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.3b`. Potential, antrenament, forma/moral/coeziune, contracte si salarii din soldul unic, restante explicite, prelungire si expirare la rollover. Format `mf-r24.3b` la fondare sau activare confirmata. Static 387/387, unitare 174/174, Chromium izolat 22/22, upgrade VM 8/8, 9 sezoane naturale si 110 comenzi vechi identice. Limite si decizii in `docs/r243b-release.md`. CI/PWA/telefon restante.

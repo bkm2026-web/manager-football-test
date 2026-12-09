@@ -1,3 +1,9 @@
+# HANDOVER - R24.4 / Market Basic
+
+Baza R24.3B SHA-256 `6c5b6844ecc5339b3a77520f0b55b9d5d15a083ffbb96b5f740a4b4a97643ef7`. Modul `js/r24-market.js`, comenzi Career Core, identitati persistente, tranzactii cu doua contraparti, contracte si sold comun, rezerva 1500 EUR. Format `mf-r24.4` la fondare UI sau activare explicita la inceput curat de sezon, cu Squad Basic. Lot fix 18, imprumut reciproc, reset indisponibilitati la rollover doar cu Market. Piata locala, fonduri AI partiale, fara multiplayer. Static 395/395, unitare 190/190, Chromium izolat 16/16, upgrade VM 8/8, 9 sezoane naturale / 884 rezultate / 36 tranzactii; 110 comenzi fara activare identice byte. Detalii si limite: `docs/r244-release.md`, `docs/r244-qa/`. CI/PWA/telefon/Drive reale restante. Urmeaza R24.5 Competition Basic; nu publica fara acceptanta.
+
+---
+
 # HANDOVER - R24.3B / Squad Basic
 
 Baza exacta R24.3A SHA-256 `33e17cddbbc275baa8815d0cea32f01ed52d4c3dcbd970a0982a4c9973e7ea5d`. Modul `js/r24-squad.js` headless, profiluri pe ID, antrenament determinist, contracte/expirare, plata salariilor si restante in tranzactia comuna. Factor de forma/moral/coeziune la startul meciului. Format `mf-r24.3b` numai la fondare UI sau activare explicita intre meciuri. Rezerva 1500 EUR neschimbata. Static 387, unitare 174, Chromium 22, upgrade VM 8; 9 sezoane naturale / 884 rezultate / 108 scadente; 110 comenzi fara Squad identice byte. Detalii, QA si limite in `docs/r243b-release.md` si `docs/r243b-qa/`. Nu publica fara acceptanta. CI/PWA/telefon/Drive reale restante. Urmeaza R24.4 Market Basic (transferuri multi-club, vanzari, imprumuturi, liberi, scouting); apoi Competition si Club Basic. Tranzitii conservatoare, pastrare ID-uri si progres, lot 18 doar pana la modelul de eligibilitate extins. Multiplayer pregatit contractual, nu functional.

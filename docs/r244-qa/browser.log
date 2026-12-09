@@ -1,0 +1,17 @@
+PASS New career has Market Basic and exactly five main tabs
+PASS Market uses shared cash and opens without a save write
+PASS Watchlist is persistent, browsing watchlist is read-only
+PASS Position filtering has no RNG, revision or cash effect
+PASS Cancel purchase leaves cash, players and revision unchanged
+PASS Failed save leaves confirmed cash and ownership unchanged
+PASS Confirmed purchase transfers actual player and debits once; Node and Chromium saved bytes equal
+PASS Confirmed sale moves outgoing player to buyer and credits cash with replacement
+PASS Free signing retains zero transfer fee and actual new contract
+PASS Reciprocal loan changes real squads and charges fee once
+PASS Journal displays four actual deals, positive, negative and zero cash movements
+PASS All five Market sections fit the 390px mobile viewport
+PASS Squad marks loan correctly and prevents contract renewal
+PASS Club ledger shows purchase, sale and loan entries
+PASS Reopening preserves all transactions and identities
+PASS Old Squad Basic save activates Market only by confirmation; other slot unchanged
+Chromium isolated: 16 PASS, 0 page errors

@@ -78,7 +78,7 @@ test('international commands and result facts retain byte parity; all fixture ID
   assert.equal(ids.size,s.world.current.rounds.flat().length);run('season');console.log('Cup parity transitions:',n,'unique results:',ids.size);
 });
 test('Node and browser-global UMD branch produce exact same command, facts and read models',()=>{
-  const vmContext=vm.createContext({});for(const file of ['r23-catalog.js','r23-match.js','r24-calendar.js','r24-finance.js','r24-squad.js','r23-career.js','r23-slots.js','r24-core.js','r24-local-session.js'])vm.runInContext(readFileSync(new URL('../js/'+file,import.meta.url),'utf8'),vmContext,{filename:file});
+  const vmContext=vm.createContext({});for(const file of ['r23-catalog.js','r23-match.js','r24-calendar.js','r24-finance.js','r24-squad.js','r24-market.js','r23-career.js','r23-slots.js','r24-core.js','r24-local-session.js'])vm.runInContext(readFileSync(new URL('../js/'+file,import.meta.url),'utf8'),vmContext,{filename:file});
   const s=available(make()),i=intent(s,'kickoff'),node=K.execute(s,i,context);vmContext.raw=C.pack(s);vmContext.input=JSON.stringify(i);
   const result=vm.runInContext(`(()=>{const s=MFR23Career.unpack(raw),i=JSON.parse(input),c=MFWCore.legacyAuthority(i.worldId).context(MFWCore.FOUNDER),r=MFWCore.execute(s,i,c);return JSON.stringify({raw:MFR23Career.pack(r.nextState),facts:r.facts,view:MFWCore.query(r.nextState,{worldId:i.worldId,view:'match'},c)})})()`,vmContext);
   assert.deepEqual(JSON.parse(result),{raw:C.pack(node.nextState),facts:node.facts,view:K.query(node.nextState,{worldId:world,view:'match'},context)});

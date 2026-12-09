@@ -62,3 +62,6 @@ body.r23-active .mf-language-bar{display:none!important}
 #r23-panel [data-r24-finance] .r23-metrics strong{font-size:clamp(.95rem,4vw,1.25rem);overflow-wrap:anywhere}
 
 .r24-player-manage{margin-top:.65rem}.r24-player-manage summary{cursor:pointer;font-weight:600}.r24-player-manage .r23-btn{margin-top:.4rem;width:100%}.r24-player-manage .r23-field{margin:.5rem 0}
+
+/* R24.4: compact market sections, no additional main navigation. */
+.r24-market-tabs,.r24-market-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}.r24-market-tabs .r23-btn,.r24-market-actions .r23-btn{flex:1 1 7rem;min-width:0;width:auto}.r24-market-actions .r23-btn:disabled{opacity:.55}

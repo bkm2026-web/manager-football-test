@@ -1,3 +1,9 @@
+# Manager Football World - R24.4 (candidat)
+
+**Start small. Dream big.** Market Basic: transferuri, vanzari, imprumuturi reciproce, liberi persistenti si scouting. Exporta backup inaintea activarii la inceput curat de sezon; vezi `docs/r244-release.md`. Basic incomplet, multiplayer neimplementat, candidat nepublicat.
+
+---
+
 # Manager Football World - R24.3B (candidat)
 
 **Start small. Dream big.** Squad Basic: potential, antrenament, forma, moral, coeziune, contracte si salarii din acelasi sold. Activare explicita in Squad pentru cariere financiare existente, intre meciuri. Exporta backup inainte. Vezi `docs/r243b-release.md`. Candidat nepublicat; Basic incomplet; multiplayer neimplementat.

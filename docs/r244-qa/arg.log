@@ -1,0 +1,1 @@
+{"country":"ARG","seed":41,"years":1,"parity":false,"commands":81,"results":156,"cups":0,"types":{"purchase":1,"sale":1,"free":1,"loan":1},"returns":1,"checkpoints":[{"year":1,"balance":30647,"bytes":96168,"commands":81,"free":12,"aiCash":5826200}],"elapsedMs":3644}
