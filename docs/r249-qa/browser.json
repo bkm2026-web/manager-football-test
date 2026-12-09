@@ -1,0 +1,14 @@
+{
+  "browser": "Chromium, injected runtime assets; actual DOM clicks and computed layout",
+  "checks": [
+    "Empty main menu RO: memorable brand, three career slots, first founding prominent; no writes",
+    "Eight themes preserve the same brand, illustration, selector and usable mobile buttons; 320px smoke",
+    "Founding unchanged; occupied slot appears first, other slots unaffected",
+    "Desktop EN: theme switch, career management and resume leave save bytes intact"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ]
+}

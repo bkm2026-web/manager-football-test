@@ -9,7 +9,7 @@ const FORMAT='mfw-local-lz1', MAX_BYTES=16*1024*1024;
 const prefix='{"format":"'+FORMAT+'",';
 const isCompact=raw=>typeof raw==='string'&&raw.startsWith(prefix);
 const fail=()=>{throw Error('save');};
-function checksum(bytes){let h=2166136261;for(const b of bytes)h=Math.imul(h^b,16777619);return (h>>>0).toString(16).padStart(8,'0');}
+function checksum(bytes){let h=2166136261;for(let i=0;i<bytes.length;i++)h=Math.imul(h^bytes[i],16777619);return (h>>>0).toString(16).padStart(8,'0');}
 function base64(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s);}
 function from64(text,length){
   if(typeof text!=='string'||text.length%4||text.length>Math.ceil((length+Math.ceil(length/128))/3)*4)fail();

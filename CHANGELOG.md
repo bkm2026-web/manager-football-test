@@ -1,3 +1,69 @@
+# R24.10.7 - Performance & Final Polish (9 decembrie 2026)
+
+Optimizari in validarea istoricului, proiectia Club si checksum compact; fara modificari de reguli/format/UI. Benchmark comparativ pe checkpoint-uri de 1 si 5 sezoane; paritate exacta a salvarilor si a comenzii recommend. Static 4/4, functional 67/67, sezon 1/1. `docs/r24107-release.md`. Basic Refinement incheiat; Advanced dupa acord explicit. Candidat nepublicat.
+
+---
+
+# R24.10.6 - Career & Football World (9 decembrie 2026)
+
+Calendar read-only cu meciuri confirmate, tururi neconfirmate si termene, clasament cu zone, istoric de sezon expandabil si povestea clubului cu milestone-uri din date existente. Motor si salvari intacte. Static 4/4, Chromium izolat 5/5, fixture natural un sezon (74 comenzi). `docs/r24106-release.md`. Candidat nepublicat.
+
+---
+
+# R24.10.5 - Economic Calibration (9 decembrie 2026)
+
+Valori de transfer varsta/OVR/perspectiva, salarii noi progresive, buget protejat pentru restante, estimare stadion. `pricingVersion:2` pe tranzactiile noi, contracte/istoric intacte. 25 sezoane distincte comparativ, static 4/4, functional 65/65, Chromium izolat 6/6. Vezi `docs/r24105-release.md`. Candidat nepublicat.
+
+---
+
+# R24.10.4 - Squad & Market Refinement (9 decembrie 2026)
+
+Identitate comuna in Lot, Piata si rapoarte, filtre/sortare, profil extins la cerere, OVR, comparatii cu titularul sau jucatorul selectat, taxa si salariu separat, draft contractual pastrat la redraw. Actiuni de transfer grupate, imprumuturi de iesire in sectiune dedicata. Motor, formule si format neschimbate. Static 4/4, Chromium izolat 5/5. Diagnostic read-only in trei cariere: 48/48 oferte de club accesibile individual ca taxa, evaluare insensibila la varsta. Vezi `docs/r24104-release.md`. Candidat nepublicat.
+
+---
+
+# R24.10.3 - Sporting Calibration (9 decembrie 2026)
+
+Selectie AI eligibila dintre cinci formatii, constructie/pressing/linie adaptate lotului; revizie de meci 2 pentru viitoarele meciuri Basic unificate, fara schimbare in timpul unui meci inceput. Scouting RO/EN coerent cu kickoff; coeficienti sportivi ajustati, economie si sanctiuni neschimbate. Static 4/4, functional 60/60, laborator 18.240 meciuri sintetice, un sezon natural, Chromium izolat 5/5. Vezi `docs/r24103-release.md`. Candidat nepublicat.
+
+---
+
+# R24.10.2 - Match Experience (9 decembrie 2026)
+
+Tabela comuna campionat/cupe, actiuni rapide, energie/schimbari, statistici reale si cronologie, feedback si validare UI a deciziilor. Opt teme si motor/salvari intacte. Static 4/4, Chromium izolat 5/5. Vezi `docs/r24102-release.md`. Candidat nepublicat.
+
+---
+
+# R24.10.1 - Visual & UX Polish (9 decembrie 2026)
+
+Antet de cariera unic, emblema comuna, actiune de meci contextuala, clasament prioritar, scurtaturi la calendar, inscrieri, lot, antrenament si delegare. Opt teme si semnatura R24.9 intacte. Motor si salvari nemodificate. Static 4/4, Chromium izolat 5/5. Vezi `docs/r24101-release.md`. Candidat nepublicat.
+
+---
+
+# R24.9 - Semnatura vizuala (9 decembrie 2026)
+
+Meniu principal compact cu identitatea MF, sloganul si ilustratia locala a tunelului spre teren, comuna celor opt teme. Restul jocului neschimbat. Static 4/4, smoke UI 4/4. Vezi `docs/r249-release.md`. Candidat nepublicat, Advanced suspendat.
+
+---
+
+# R24.8.3 — QA Minimal (9 decembrie 2026)
+
+Control static fără dubluri (patru grupe pentru pornire, resurse, sintaxă, cache); 55/55 funcționale; patru erori sintetice detectate; un sezon natural implicit AND. QA proporțional cu schimbarea, fără verificări istorice și fără teste de interfață repetate pe runtime identic. Vezi `docs/r2483-qa-minimal.md`. Candidat nepublicat, motor neschimbat.
+
+---
+
+# R24.8.3 — QA Essential (9 decembrie 2026)
+
+Doar verificări și documentație: `npm test` curent, fără suite istorice; smoke UI și sezoane naturale numai când sunt relevante. Runtime și format de salvare identice. 413 static, 55 funcționale, două sezoane, 7 Chromium izolat. Vezi `docs/r2483-qa-essential.md`. Nu este o nouă versiune a motorului sau o aprobare de publicare.
+
+---
+
+# R24.8.3 — Unified Basic (9 decembrie 2026)
+
+Fondare fără selector tehnic, toate extensiile Basic, economie recalibrată, contracte și salarii AI domestice, sancțiuni pe competiție și coadă deterministă. Opt teme neschimbate. 419 static, 333 regresii, 7 Chromium izolat, 55 sezoane noi distincte. Vezi `docs/r2483-release.md`. Candidat nepublicat, două puncte de aprobare; fără migrări istorice.
+
+---
+
 # R24.8.2 — Compact UI & Seven Worlds Evolution (9 decembrie 2026)
 
 Opt teme, layout responsive comun, dashboard real, meniu lateral desktop și bară inferioară mobil, selector global păstrat. Motor și salvări neschimbate. Static 419/419, regresie 298/298, teme 5/5, Chromium izolat 80/80 layouturi în două rulări, upgrade VM 8/8. Vezi `docs/r2482-release.md`. Candidat nepublicat; numai economia/contractele AI și politica sancțiunilor rămân condiții de aprobare.

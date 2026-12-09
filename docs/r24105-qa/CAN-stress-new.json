@@ -1,0 +1,113 @@
+{
+  "scope": "Natural command paths, no score/cash edits; paired seed and policy, trajectories may diverge; euro",
+  "country": "CAN",
+  "seed": 2026,
+  "policy": "stress",
+  "count": 3,
+  "status": "PASS",
+  "openingCash": 50000,
+  "seasons": [
+    {
+      "year": 1,
+      "tier": 1,
+      "nextTier": 1,
+      "rank": 6,
+      "clubs": 9,
+      "openingCash": 50000,
+      "cash": 0,
+      "arrears": 1334,
+      "periodWages": 667,
+      "aiArrears": 0,
+      "aiCash": 488364,
+      "supporters": 444,
+      "capacity": 500,
+      "roster": 20,
+      "aiExchanges": 2,
+      "deals": [
+        {
+          "kind": "purchase",
+          "amount": -27000
+        },
+        {
+          "kind": "purchase",
+          "amount": -20950
+        }
+      ],
+      "byKind": {
+        "transferPurchase": -47950,
+        "gate": 7604,
+        "support": 13916,
+        "operations": -18000,
+        "wages": -6670,
+        "leaguePrize": 1100
+      }
+    },
+    {
+      "year": 2,
+      "tier": 1,
+      "nextTier": 1,
+      "rank": 6,
+      "clubs": 9,
+      "openingCash": 0,
+      "cash": 23057,
+      "arrears": 0,
+      "periodWages": 577,
+      "aiArrears": 0,
+      "aiCash": 492485,
+      "supporters": 448,
+      "capacity": 500,
+      "roster": 18,
+      "aiExchanges": 2,
+      "deals": [
+        {
+          "kind": "sale",
+          "amount": 13750
+        },
+        {
+          "kind": "sale",
+          "amount": 11125
+        }
+      ],
+      "byKind": {
+        "transferSale": 24875,
+        "gate": 7048,
+        "support": 13200,
+        "sponsorIncome": 3204,
+        "operations": -18000,
+        "wages": -8370,
+        "leaguePrize": 1100
+      }
+    },
+    {
+      "year": 3,
+      "tier": 1,
+      "nextTier": 1,
+      "rank": 7,
+      "clubs": 9,
+      "openingCash": 23057,
+      "cash": 23081,
+      "arrears": 0,
+      "periodWages": 606,
+      "aiArrears": 0,
+      "aiCash": 521479,
+      "supporters": 446,
+      "capacity": 500,
+      "roster": 18,
+      "aiExchanges": 2,
+      "deals": [],
+      "byKind": {
+        "gate": 8052,
+        "support": 13200,
+        "sponsorIncome": 3168,
+        "operations": -18000,
+        "wages": -7296,
+        "leaguePrize": 900
+      }
+    }
+  ],
+  "commands": 187,
+  "minCash": 0,
+  "maxArrears": 1334,
+  "maxAIArrears": 0,
+  "compact": 6
+}

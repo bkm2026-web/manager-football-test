@@ -1,3 +1,41 @@
+# Manager Football World - R24.10.7 Performance & Final Polish
+
+**Start small. Dream big. Conquer the football world.** Ultimul increment Basic Refinement, candidat nepublicat. Validare, proiectie Club si checksum mai eficiente in masuratorile tinta; fara schimbare de mecanica, UI sau format. Vezi `docs/r24107-release.md`. Next: decizia proprietarului privind Basic si Advanced.
+
+---
+
+# Manager Football World - R24.10.5 Economic Calibration
+
+**Start small. Dream big. Conquer the football world.** Rafinare Basic, candidat nepublicat. Evaluare si salarii mai nuantate, buget disponibil dupa restante, estimare stadion la cererea curenta. Formatul exterior si motorul sportiv pastrate, fara rescrierea tranzactiilor. Vezi `docs/r24105-release.md` si `docs/r24105-qa/`. Next: R24.10.6 Career & Football World. Advanced dupa acord explicit.
+
+---
+
+# Manager Football World - R24.10.4 Squad & Market Refinement
+
+**Start small. Dream big. Conquer the football world.** Rafinare Basic, candidat nepublicat. Profiluri compacte, filtre si comparatii pe post, costuri explicite, contracte si rapoarte; motorul sportiv, economic si formatul de salvare neschimbate. Vezi `docs/r24104-release.md` si `docs/r24104-qa/`. Next: R24.10.5 Economic Calibration. Advanced doar dupa acord explicit.
+
+---
+
+# Manager Football World - R24.10.3 Sporting Calibration
+
+**Start small. Dream big. Conquer the football world.** Rafinare Basic, candidat nepublicat. AI cu cinci formatii si planuri adaptate lotului; calibrare sportiva numai la inceputul meciurilor noi Basic unificate. Vezi `docs/r24103-release.md`, `HANDOVER.md` si `docs/development.md`. Next: R24.10.4 - Squad & Market Refinement.
+
+---
+
+# Manager Football World - R24.10.1 Visual & UX Polish
+
+**Start small. Dream big. Conquer the football world.** Rafinare Basic, candidat nepublicat. Identitate vizuala comuna, opt teme, antet si navigare compacta. Motor si format de salvare neschimbate. Vezi `docs/r24101-release.md`, `HANDOVER.md` si `docs/development.md`. Next: R24.10.2 - Match Experience.
+
+---
+
+# Manager Football World - R24.8.3 Unified Basic
+
+**Start small. Dream big. Conquer the football world.** O singură ediție Basic pentru cariere noi, opt teme gratuite. Verificări minime: `npm test` pentru motor/salvări și candidatul final; static fără dubluri, smoke UI și un sezon doar când schimbarea le justifică. Vezi `docs/development.md` și `docs/r2483-qa-minimal.md`. Candidat nepublicat; această revizie schimbă numai fluxul de testare. Cele două puncte de aprobare ale proprietarului rămân cele din `docs/r2483-acceptance.md`.
+
+---
+
+## Istoric (documentația de mai jos nu stabilește gate-uri actuale)
+
 # Manager Football World - R24.7D (candidat)
 
 **Start small. Dream big.** Basic Completion, increment 1: capitan, delegare reversibila, informari persistente si scouting datat, activare explicita fara conversie automata. Vezi `docs/r247d-release.md` si `docs/r247d-management-acceptance.md`. Urmeaza R24.7D.2 pentru lacunele structurale; acceptanta integrala ramane deschisa.
@@ -158,7 +196,7 @@ R20-B este un candidat experimental de calibrare bazat pe arhiva exactă R20-A (
 
 [Joacă pe GitHub Pages](https://bkm2026-web.github.io/manager-football/) · [Changelog](CHANGELOG.md) · [Dezvoltare și lansare](docs/development.md) · [Roadmap](docs/roadmap.md) · [Planul Google Play](docs/play-store.md)
 
-Pentru dezvoltare, folosește Node.js 24. Rulează `npm ci`, apoi `python3 -m http.server 8080` pentru a porni jocul local. Într-un checkout complet, rulează `npm test` din rădăcina repository-ului. Pentru o arhivă fără Git, `npm run test:archive` verifică static, testele unitare fără migrarea istorică și motorul; nu înlocuiește testele de migrare sau browser.
+Pentru dezvoltarea actuală, urmează `docs/development.md`: `npm test` verifică numai codul și motorul Basic curent.
 
 R20 audit extinde simulările multianuale și compararea cohortelor, cu instrumente de diagnostic pentru salarii, loturi, staff și rezultate sportive. [Raport și reproducere](docs/r20-audit.md). Nu schimbă economia sau gameplay-ul.
 

@@ -9,14 +9,15 @@ const season=s=>B.clock(s).season,own=s=>s.teams.find(t=>t.id===s.clubId).player
 const mutable=s=>['ready','complete'].includes(s.phase)&&(!s.world?.current||s.world.current.status==='complete');
 const boundary=s=>!!s.finance&&!s.squad&&mutable(s);
 function hash(s,id){let h=s.seed>>>0;for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;}
-const wage=p=>Math.max(10,Math.round(M.quality(p)/2));
-function profile(s,p){const q=M.quality(p),h=hash(s,p.id);return {potential:Math.min(95,q+(p.age<=23?8+h%13:p.age<=28?3+h%6:0)),form:50,morale:65,focus:'team',progress:0,gains:0,wage:wage(p),expires:season(s)+1+h%2};}
+// New agreements only; existing signed wages and payroll records remain unchanged.
+function wage(p,s,version=s?.basicEdition?2:1){const q=p.ability??M.quality(p);return Math.max(10,Math.min(48,Math.round(q/2+(version===2?Math.max(0,q-44)*.22:0))));}
+function profile(s,p){const q=M.quality(p),h=hash(s,p.id);return {potential:Math.min(95,q+(p.age<=23?8+h%13:p.age<=28?3+h%6:0)),form:50,morale:65,focus:'team',progress:0,gains:0,wage:wage(p,s),expires:season(s)+1+h%2};}
 function enable(s){if(!boundary(s))throw Error('squadBoundary');s.squad={version:VERSION,openingDay:B.clock(s).day,teamFocus:'balanced',cohesion:50,players:Object.fromEntries(own(s).map(p=>[p.id,profile(s,p)])),payroll:[],arrears:0};}
 function command(s,a){if(!s.squad||!mutable(s))throw Error('squadBoundary');const q=s.squad;if(a.type==='squad-training'){if(!focuses.includes(a.focus))throw Error('training');if(q.teamFocus!==a.focus)for(const v of Object.values(q.players))if(v.focus==='team')v.progress=0;q.teamFocus=a.focus;return;}
- if(a.type==='renew-expiring'){for(const p of own(s)){const v=q.players[p.id];if(v.expires===season(s)&&p.age<36&&!s.marketBasic?.deals.some(d=>d.season===season(s)&&d.kind==='loan'&&d.in?.id===p.id)){v.expires=season(s)+1;v.wage=wage(p);}}return;}
+ if(a.type==='renew-expiring'){for(const p of own(s)){const v=q.players[p.id];if(v.expires===season(s)&&p.age<36&&!s.marketBasic?.deals.some(d=>d.season===season(s)&&d.kind==='loan'&&d.in?.id===p.id)){v.expires=season(s)+1;v.wage=wage(p,s);}}return;}
  const p=own(s).find(p=>p.id===a.id),v=p&&q.players[p.id];if(!v)throw Error('squadPlayer');
  if(a.type==='player-training'){if(a.focus!=='team'&&!focuses.includes(a.focus))throw Error('training');v.focus=a.focus;v.progress=0;}
- else if(a.type==='renew-contract'){if(p.age>=36||!inRange(a.years,1,3))throw Error('contract');const expires=season(s)+a.years-1;if(expires<=v.expires)throw Error('contract');v.expires=expires;v.wage=wage(p);}
+ else if(a.type==='renew-contract'){if(p.age>=36||!inRange(a.years,1,3))throw Error('contract');const expires=season(s)+a.years-1;if(expires<=v.expires)throw Error('contract');v.expires=expires;v.wage=wage(p,s);}
  else throw Error('command');
 }
 function expired(s,p){return !!s.squad&&s.squad.players[p.id]?.expires<season(s);}
@@ -45,6 +46,6 @@ function validate(s){if(s.squad===undefined)return;const q=s.squad,day=B.clock(s
  const ps=own(s);if(Object.keys(q.players).length!==ps.length)fail();for(const p of ps){const v=q.players[p.id];if(!v||!inRange(v.potential,M.quality(p),95)||!inRange(v.form,0,100)||!inRange(v.morale,0,100)||v.focus!=='team'&&!focuses.includes(v.focus)||!inRange(v.progress,0,INTERVAL-1)||!inRange(v.gains,0,MAX_GAINS)||!inRange(v.wage,10,48)||!inRange(v.expires,now,now+2))fail();}
  let arrears=0,d=(Math.floor(q.openingDay/PERIOD)+1)*PERIOD;for(const r of q.payroll){if(!r||r.day!==d||!inRange(r.billed,180,s.rosterBasic&&r.day>s.rosterBasic.openingDay?1152:864)||!inRange(r.paid,0,r.billed+arrears)||r.arrears!==arrears+r.billed-r.paid)fail();arrears=r.arrears;d+=PERIOD;}if(d<=day||d-PERIOD>day||arrears!==q.arrears)fail();
 }
-function view(s){if(!s.squad)return null;const q=s.squad;return {teamFocus:q.teamFocus,cohesion:q.cohesion,players:M.clone(q.players),renewalWages:Object.fromEntries(own(s).map(p=>[p.id,wage(p)])),periodWages:Object.values(q.players).reduce((n,p)=>n+p.wage,0),arrears:q.arrears,canManage:mutable(s),recentPayroll:q.payroll.slice(-1)};}
-return Object.freeze({VERSION,focuses,boundary,enable,profile,command,expired,potential,matchTeam,advance,bill,validate,view});
+function view(s){if(!s.squad)return null;const q=s.squad;return {teamFocus:q.teamFocus,cohesion:q.cohesion,players:M.clone(q.players),renewalWages:Object.fromEntries(own(s).map(p=>[p.id,wage(p,s)])),periodWages:Object.values(q.players).reduce((n,p)=>n+p.wage,0),arrears:q.arrears,canManage:mutable(s),recentPayroll:q.payroll.slice(-1)};}
+return Object.freeze({VERSION,focuses,wage,boundary,enable,profile,command,expired,potential,matchTeam,advance,bill,validate,view});
 });

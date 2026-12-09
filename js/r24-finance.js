@@ -2,13 +2,13 @@
 (function(root,factory){const api=factory(typeof module!=='undefined'&&module.exports?require('./r24-calendar.js'):root.MFWCalendar,typeof module!=='undefined'&&module.exports?require('./r24-club.js'):root.MFWClub);if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.MFWFinance=api;})(globalThis,function(B,H){
 'use strict';
 const VERSION=1, PERIOD=30, SUPPORT=2000, OPERATIONS=1500;
-const support=s=>s.balanceVersion===1?1500:SUPPORT;
+const support=(s,cash=s.finance?.balance??0)=>s.basicEdition?Math.max(1100,OPERATIONS-cash):s.balanceVersion===1?1500:SUPPORT;
 const integer=n=>Number.isSafeInteger(n), nonnegative=n=>integer(n)&&n>=0;
 const fail=()=>{throw Error('financeState');};
 const boundary=s=>!!s.basic&&!s.finance&&['ready','complete'].includes(s.phase)&&(!s.world?.current||s.world.current.status==='complete');
-const available=s=>Math.max(0,s.finance.balance-H.RESERVE);
+const available=H.spendable;
 const gate=(tier,competition)=>competition!=='league'?2000:600+200*Math.max(0,6-tier);
-const prize=r=>1000+500*(r.clubs-r.rank);
+const prize=(r,s)=>s?.basicEdition?500+200*(r.clubs-r.rank):1000+500*(r.clubs-r.rank);
 function enable(s,cash){if(!boundary(s))throw Error('financeBoundary');if(!nonnegative(cash))fail();const day=B.clock(s).day;s.finance={version:VERSION,openingDay:day,openingCash:cash,balance:cash,throughDay:day,entries:[]};}
 function post(f,id,day,kind,amount){if(!integer(amount)||!amount||!integer(f.balance+amount))fail();f.entries.push({id,day,kind,amount});f.balance+=amount;}
 // All changes are part of the same cloned career command. No write on query.
@@ -28,10 +28,10 @@ function advance(before,after,action,Q){if(!before.finance)return;const f=after.
      for(const x of B.calendar(after))if(x.result&&!played.has(x.id)){if(x.result.home===after.clubId){const id='gate:'+x.id;post(f,id,x.day,'gate',clubMoney.get(id)?.amount??gate(after.tier,x.competition));}const bonus=clubMoney.get('club-win:'+x.id);if(bonus)post(f,bonus.id,bonus.day,bonus.kind,bonus.amount);}
    }
  }else{
-   const r=after.journey.history.at(-1);post(f,'prize:'+r.season,day,'leaguePrize',prize(r));
+   const r=after.journey.history.at(-1);post(f,'prize:'+r.season,day,'leaguePrize',prize(r,after));
  }
  // Absolute-day periodic dues, including time between seasons. No retroactive billing.
- for(let d=(Math.floor(day/PERIOD)+1)*PERIOD;d<=next;d+=PERIOD){post(f,'support:'+d,d,'support',support(after));const sponsor=clubMoney.get('club-sponsor:'+d);if(sponsor)post(f,sponsor.id,d,sponsor.kind,sponsor.amount);post(f,'operations:'+d,d,'operations',-OPERATIONS);if(before.squad){const paid=Q.bill(before,after,d,f.balance);if(paid)post(f,'wages:'+d,d,'wages',-paid);}}
+ for(let d=(Math.floor(day/PERIOD)+1)*PERIOD;d<=next;d+=PERIOD){post(f,'support:'+d,d,'support',support(after,f.balance));const sponsor=clubMoney.get('club-sponsor:'+d);if(sponsor)post(f,sponsor.id,d,sponsor.kind,sponsor.amount);post(f,'operations:'+d,d,'operations',-OPERATIONS);if(before.squad){const paid=Q.bill(before,after,d,f.balance);if(paid)post(f,'wages:'+d,d,'wages',-paid);}}
  f.throughDay=next;
 }
 function validate(s){if(s.finance===undefined)return;const f=s.finance,clock=B.clock(s);
@@ -43,11 +43,11 @@ function validate(s){if(s.finance===undefined)return;const f=s.finance,clock=B.c
  const currentFixtures=new Map(B.calendar(s).filter(x=>x.result?.home===s.clubId).map(x=>[x.id,x]));
  const signings=new Map([...(s.journey?.history||[]).flatMap(h=>h.transfers||[]),...(s.market?.transfers||[])].map(t=>[t.in.id,t.cost]));
  for(const e of f.entries){if(!e||typeof e.id!=='string'||e.id.length>512||seen.has(e.id)||!integer(e.day)||e.day<last||e.day>f.throughDay||!integer(e.amount)||!e.amount)fail();seen.add(e.id);last=e.day;const expectedClub=clubMoney.get(e.id);if(expectedClub){if(e.day!==expectedClub.day||e.kind!==expectedClub.kind||e.amount!==expectedClub.amount)fail();clubMoney.delete(e.id);}if(['recruitment','transferPurchase','loanFee','clubInvestment'].includes(e.kind)&&-e.amount>Math.max(0,balance-H.RESERVE))fail();balance+=e.amount;if(!nonnegative(balance))fail();
-   if(e.kind==='support'||e.kind==='operations'){if(e.day<=f.openingDay||e.day%PERIOD||e.id!==e.kind+':'+e.day||e.amount!==(e.kind==='support'?support(s):-OPERATIONS))fail();periods.set(e.day,(periods.get(e.day)||0)+1);if(e.kind==='operations'){const r=dues.get(e.day);if(r&&r.paid!==Math.min(balance,r.billed+r.prior))fail();}}
+   if(e.kind==='support'||e.kind==='operations'){if(e.day<=f.openingDay||e.day%PERIOD||e.id!==e.kind+':'+e.day||e.amount!==(e.kind==='support'?support(s,balance-e.amount):-OPERATIONS))fail();periods.set(e.day,(periods.get(e.day)||0)+1);if(e.kind==='operations'){const r=dues.get(e.day);if(r&&r.paid!==Math.min(balance,r.billed+r.prior))fail();}}
    else if(e.kind==='wages'){if(e.id!=='wages:'+e.day||!seen.has('operations:'+e.day)||payroll.get(e.day)!==-e.amount)fail();payroll.delete(e.day);}
    else if(e.kind==='gate'){const match=/^gate:(\d+):(league:(\d+):(\d+)|cup:[a-zA-Z0-9-]+:\d+)$/.exec(e.id);if(!match||s.clubBasic&&e.day>=s.clubBasic.openingDay&&!expectedClub)fail();const season=Number(match[1]),international=match[2].startsWith('cup:');if(season!==Math.floor((e.day-1)/B.SEASON_DAYS)+1||!expectedClub&&e.amount!==gate(Number(match[3]),international?'international':'league'))fail();if(season===clock.season&&currentFixtures.get(e.id.slice(5))?.day!==e.day)fail();}
 
-   else if(e.kind==='leaguePrize'){const match=/^prize:(\d+)$/.exec(e.id),r=match&&s.journey?.history[Number(match[1])-1];if(!r||Number(match[1])!==Math.floor((e.day-1)/B.SEASON_DAYS)+1||e.amount!==prize(r))fail();}
+   else if(e.kind==='leaguePrize'){const match=/^prize:(\d+)$/.exec(e.id),r=match&&s.journey?.history[Number(match[1])-1];if(!r||Number(match[1])!==Math.floor((e.day-1)/B.SEASON_DAYS)+1||e.amount!==prize(r,s))fail();}
    else if(e.kind==='recruitment'){const id=e.id.slice(8);if(!e.id.startsWith('recruit:'+s.clubId+':')||e.amount>=0)fail();if(id.startsWith(s.clubId+':m')&&signings.get(id)!==-e.amount)fail();}
    else if(['transferPurchase','transferSale','loanFee'].includes(e.kind)){const d=deals.get(e.id);if(!d||d.amount!==e.amount||d.day!==e.day||e.kind!==({purchase:'transferPurchase',sale:'transferSale',loan:'loanFee'})[d.kind])fail();deals.delete(e.id);}
    else if(['clubInvestment','sponsorIncome','sponsorWin'].includes(e.kind)){if(!expectedClub)fail();}

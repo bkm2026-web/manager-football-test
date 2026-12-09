@@ -1,3 +1,85 @@
+# HANDOVER - R24.10.7 / Performance & Final Polish (prioritate actuala)
+
+Baza R24.10.6 SHA-256 `9c8dff1e7263ceea760f0032fca602f41ba777e5eeda32eb25306dcb02f09c1d`. Index temporar de apartenenta la club in validarea cupelor, seturi reutilizate in aceeasi validare a clasamentelor, proiectie Club fara constructia ofertelor, checksum indexat identic. Motor sportiv/economic si formate/chei, UI, opt teme, slogan si tunel intacte. 29/34 JS identice. Benchmark alternat Node22 pe doua checkpoint-uri naturale; la 5 sezoane: apartenenta 1.016->0.111 ms, validare 6.640->5.164, Club 6.990->3.873, comanda recommend compacta 48.921->40.381; bytes, proiectii si comanda identice. La un sezon validarea integrala a fost usor mai lenta. Static 4/4, functional 67/67, sezon 1/1 (93 comenzi, 16 restaurari); fara Chromium repetat sau audituri istorice. Vezi `docs/r24107-release.md` si `docs/r24107-qa/`.
+
+**Next: decizia proprietarului privind Basic si R25 Advanced.** R24.10.1-7 rafinare implementata, nu mai adauga etape obligatorii. Pastreaza cele doua conditii aprobate de proprietar, QA minimal si identitatea. R25.1 numai dupa acord explicit; nu publica fara acord. Nu confunda probele sintetice cu retentia reala.
+
+---
+
+# HANDOVER - R24.10.6 / Career & Football World (prioritate actuala)
+
+Baza R24.10.5 SHA-256 `bee347b22fdaee95354e44e629021e7833469e599389abc6e8e463556b72ba68`. Calendar read-only: ultimele doua meciuri si maximum cinci viitoare confirmate, repaus in programul complet, tururi posibile distincte si fara fantome dupa eliminare; scadente, ferestre, contracte. Clasament cu zone reale, obiectiv, arhiva expandabila, explorator pastrat. Club: poveste din istoric, titluri/cupe separate, milestone-uri numai obtinute, fara noua stare. 33 JS protejate identice, motor/format/chei, opt teme si meniu R24.9 intacte. Static 4/4, Chromium izolat 5/5, zero erori, fixture natural AND seed2026 74 comenzi pana la S2 (3 victorii, loc 9/9 S1, eliminare nationala; fara promovare/trofeu/penalty natural). QA minimal. Vezi `docs/r24106-release.md`, `docs/r24106-qa/`. Nu publica.
+
+**Next: R24.10.7 - Performance & Final Polish.** Profileaza proiectiile, validarea, DOM si salvarea lunga inainte de optimizare, nu modifica regulile si nu adauga conditii de aprobare. Advanced numai cu acord explicit al proprietarului.
+
+---
+
+# HANDOVER - R24.10.5 / Economic Calibration (prioritate actuala)
+
+Baza exacta R24.10.4 SHA-256 `2e1b4ed9a4461da930020dad102b4213a22be5015184e76ac9d939a3f690c1c8`. Calibrare Basic unificat: valoarea OVR cu premium de crestere public bazat pe varsta/OVR si depreciere dupa 28 ani, rotunjire 50 EUR; salarii noi/reinnoiri mai progresive, plafon 48 EUR/30 zile. Contracte semnate si tranzactii vechi intacte; `pricingVersion:2` pe tranzactii noi, validator istoric pe snapshot, format mf-r24.8.3/chei pastrate; downgrade dupa tranzactii noi neasigurat. Buget discretionar scade rezerva 1500 si restantele, fara stergerea datoriei. Proiectie read-only amortizare stadion la cererea curenta. Motor sportiv, sanctiuni, opt teme, meniu, finantarea si costurile recurente pastrate. 25 sezoane distincte (14 candidat/11 control), 34 executii cu repetitii; CAN stres S1 restante 1334, S2 zero/sold 23057; GIB crestere S5 14291 fara restante; AND stadion 4000 cost, fara plus de bilete in trei sezoane. Nicio retrogradare in probe. Static 4/4, functional 65/65, Chromium izolat 6/6, zero erori. Nu relua suite istorice. Vezi `docs/r24105-release.md` si `docs/r24105-qa/`. Nu publica.
+
+**Next: R24.10.6 - Career & Football World**, calendar/competitii/progres/poveste folosind motorul si datele existente; apoi R24.10.7 Performance & Final Polish. Nu adauga conditii de aprobare; Advanced doar cu acord explicit al proprietarului.
+
+---
+
+# HANDOVER - R24.10.4 / Squad & Market Refinement (prioritate actuala)
+
+Baza exacta R24.10.3 SHA-256 `9eb462bd43338d4502ec78b864f76f0b8c28ef87dfc7bed00efc3874d4e5128e`. Profil comun pentru lot/oferte/vanzari/rapoarte, filtre post si sortari, statistici si contracte reale, comparatii cu titularul de OVR minim pe post sau jucatorul selectat, separare taxa/salariu/rezerva; reguli si actiuni complexe pliate la cerere, sectiune imprumuturi iesire. Remediat resetarea duratei contractului la redraw din selectie/monitorizare. Nicio schimbare de motor/dezvoltare/preturi/contracte/sanctiuni/codec/chei, format `mf-r24.8.3` si revizie meci 2 pastrate. Static 4/4, Chromium izolat 5/5, opt teme pe 390px plus 320px si desktop EN, zero erori, transfer liber verificat fata de comanda exacta a motorului. Snapshot AND/GIB/CAN seed 2026: 48/48 oferte club incapeau individual in bugetul de taxa initial, 36 liberi, 24 perechi OVR egal cu varste diferite. Exemple GIB 23/34 ani OVR69 ambele 17.700 EUR; CAN OVR81 ambele 21.300 EUR. Nu demonstreaza accesibilitatea salariilor viitoare sau echilibrul pe termen lung. `docs/r24104-release.md` si `docs/r24104-qa/`. QA minimal, fara rulari istorice sau simulari pentru UI. Nu publica.
+
+**Next: R24.10.5 - Economic Calibration**: verifica valoarea jucatorilor fata de varsta/OVR/potential, recrutarea si costul salarial, investitii, redresare si retrogradare, economie AI. Ajusteaza numai dupa probe, fara rescriere retroactiva a soldurilor/contractelor. Apoi R24.10.6 Career & Football World si R24.10.7 Performance & Final Polish. R25 Advanced doar dupa acordul explicit al proprietarului. Nu adauga conditii de aprobare.
+
+---
+
+# HANDOVER - R24.10.3 / Sporting Calibration (prioritate actuala)
+
+Baza exacta R24.10.2 SHA-256 `6f118a3f1e9529711cabeabf057007d68e48cf806378b6f8d5a3dd29068f196f`. AI alege dintre cele cinci formatii eligibile si adapteaza constructia, presingul si linia la lot. `balanceVersion:2` doar in meciuri noi ale Basic unificat; meci inceput si restul turului pastreaza revizia, editii pre-unificare intacte; format exterior mf-r24.8.3 si chei pastrate, downgrade in meci nou necompatibil. Fara conversie la citire. Economie/contracte/sanctiuni, opt teme si meniu R24.9 pastrate. Static 4/4, functional 60/60, 18.240 meciuri sintetice (38 x 240 x 2), 28 adversari initiali AND/CAN/ROU, toate cinci formatii in ansamblu, diferente mici nu absenta dominatiei. Un sezon natural AND, 93 comenzi/16 reluari minutul 15, Chromium izolat 5/5, zero erori. Nu este validare empirica pe fotbal real. Vezi `docs/r24103-release.md` si `docs/r24103-qa/`. Nu publica.
+
+**Next: R24.10.4 - Squad & Market Refinement**, apoi economie, career/world, performance. R25 Advanced doar dupa acord explicit. QA proportional, fara verificari istorice si fara conditii noi de aprobare.
+
+---
+
+# HANDOVER - R24.10.2 / Match Experience (prioritate actuala)
+
+Baza exacta R24.10.1 SHA-256 `833b2590eea61a28f978d999b315d154b45a573fc2d0eea0bbcb615299444e22`. Centru de meci comun campionat/cupe, tabela cu embleme, scor si minut, actiuni imediat accesibile, energie/schimbari ramase, statistici reale comparative, momente recente si jurnal complet, indicator decizii pregatite si protectie UI pentru rezerva duplicata sau prea multe schimbari. Feedback-ul exclude schimbarile medicale automate din interventiile managerului; intervalele nu dovedesc cauzalitate. Motor, economie, comenzi, salvari `mf-r24.8.3`, opt teme, RO/EN si meniul R24.9 intacte. Build R24.10.2. Static 4/4, Chromium izolat 5/5, zero erori, toate opt teme la 390px, Compact 320px, desktop EN 1440px. Cupa testata prin fixture obtinut natural. Vezi `docs/r24102-release.md`, `docs/r24102-qa/`. Fara suite istorice sau simulari de calibrare pentru UI. Nu publica.
+
+**Next: R24.10.3 - Sporting Calibration**, apoi R24.10.4 Squad & Market Refinement, R24.10.5 Economic Calibration, R24.10.6 Career & Football World, R24.10.7 Performance & Final Polish. Etapele pot fi comasate daca sunt mici; nu sunt gate-uri suplimentare. Nu trece la Advanced fara acordul proprietarului.
+
+---
+
+# HANDOVER - R24.10.1 / Visual & UX Polish (prioritate actuala)
+
+Baza exacta R24.9 SHA-256 `b00d5059ae2b65cee01cc93fe04980e41abea2d34f4f557ed1108101283ca832`. Proprietarul a aprobat etapa de rafinare Basic inainte de Advanced. Antet compact, emblema determinista din identitatea clubului, CTA de meci contextual, clasament prioritar si scurtaturi Lot/Competitii, Mai multe cu stare activa si inchidere in exterior/Escape. Semnatura R24.9, cele opt teme, RO/EN, acces gratuit si fondare unificata pastrate. Niciun modul al motorului sau al salvarilor schimbat; format `mf-r24.8.3`, build R24.10.1. Static 4/4, Chromium izolat 5/5, zero erori de pagina; 8 teme mobil, 320px Compact, desktop EN, navigare fara scrieri, reluare 15-30. Vezi `docs/r24101-release.md` si `docs/r24101-qa/`. Teste minimale, fara simulari si migrari istorice pentru schimbari vizuale. Nu publica.
+
+**Next: R24.10.2 - Match Experience**, foloseste datele si comenzile existente; apoi R24.10.3 Sporting Calibration, R24.10.4 Squad & Market Refinement, R24.10.5 Economic Calibration, R24.10.6 Career & Football World, R24.10.7 Performance & Final Polish. Etapele pot fi comasate daca sunt mici; nu sunt gate-uri suplimentare. Nu trece la Advanced fara acordul proprietarului.
+
+---
+
+# HANDOVER - R24.9 / Semnatura vizuala (prioritate actuala)
+
+Proprietarul a ales numai meniul principal din Visual First Impression, cu o amprenta memorabila, nu o noua mecanica. Monograma MF, sloganul si tunelul spre terenul luminat formeaza semnatura comuna celor opt teme. Sloturile ocupate primele, selectorul de tema/limba/moneda in acelasi meniu, fondarea si restul jocului nemodificate. Format `mf-r24.8.3` pastrat, build R24.9. Baza QA Minimal SHA-256 `8c2da0e66dc5674a0b7dcd6d3fca446764ed462cd08022a584dd48b890a70cfb`. Static 4/4, smoke UI 4/4, 0 erori de pagina, Chromium injectat, date sintetice. Vezi `docs/r249-release.md`, `docs/r249-qa/`. Verificarile raman minime. Nu confunda impactul vizual propus cu memorabilitate masurata. Nu adauga pasi de tutorial sau Advanced pana la decizia proprietarului privind intrarea in cariera. Nu publica.
+
+---
+
+# HANDOVER — R24.8.3 / QA Minimal (prioritate actuală)
+
+Decizie proprietar: simplifică și staticul și toate verificările. Patru grupe statice fără dubluri, 55 teste Basic pentru motor/salvări și candidat final; modificări vizuale: static + smoke UI; documentație: fără QA runtime; sezon natural doar pentru schimbări relevante, un singur sezon implicit AND, alte cazuri explicit. `npm test` a trecut 4 grupe statice și 55/55 funcționale; patru probe negative ale verificatorului respinse corect, un sezon AND 101 comenzi și 16 restaurări. Nu relua testele dacă runtime-ul este neschimbat. Nu reintroduce verificări istorice sau condiții noi de aprobare. Runtime identic; fără publicare. Vezi `docs/r2483-qa-minimal.md` și `docs/development.md`.
+
+---
+
+# HANDOVER — R24.8.3 / QA Essential (prioritate actuală)
+
+Decizie proprietar: păstrează doar verificările absolut necesare noului cod și motor. `npm test` = static curent + 55 teste funcționale; `test:season` pentru schimbări relevante de motor/economie/calendar, `test:browser` pentru UI. Eliminat fluxul automat vechi (migrări istorice, Master, Challenge, audituri și verificări legacy), păstrat ca istoric. 413/413 static, 55/55 teste, două sezoane naturale AND/CAN, 7/7 Chromium izolat. Runtime-ul R24.8.3 rămâne identic, inclusiv formatul salvărilor și buildul. Vezi `docs/r2483-qa-essential.md`. Doar cele două puncte de aprobare stabilite anterior; nicio publicare.
+
+---
+
+# HANDOVER — R24.8.3 / Unified Basic (prioritate actuală)
+
+Bază exactă R24.8.2 SHA-256 `3d17385400791763429b6563f749ef6f57e85ca508491b02802124e2c821612f`. Candidat nepublicat. O singură ediție nouă Basic, fără selector de reguli la fondare, toate extensiile active; opt teme și selector principal păstrate. Cariere existente fără conversie automată, restart păstrează ediția. Format nou `mf-r24.8.3`, marker intern `basicEdition:1`. Model sportiv calibrat păstrat. Două puncte de aprobare: economie/contracte AI (suport 1100, bilet 2, sponsor și premii reduse, vânzare 50%, ieșire 5%, rezervă 1500; contracte AI domestice 2–3 ani și salarii lunar, fonduri reconciliate); sancțiuni pe categorie, coadă pe post, accidentări prioritare, fără reset automat, numai meci efectiv. 55 sezoane noi și 45 control distincte, 120 execuții inclusiv prefixe repetate. Static 419, regresii 333, 11 noi, Chromium 7, 79 asociații, 195 comenzi exacte R24.8.2/39 trasee. ROU10 54.796 EUR; AND25 97.045 EUR. Vezi `docs/r2483-release.md`, `docs/r2483-acceptance.md`, `docs/r2483-qa/`.
+
+**Următorul pas:** proprietarul decide acceptarea celor două puncte, inclusiv politica de sancțiuni propusă și limitele economiei AI domestice. Fără selector de versiuni, fără migrări istorice sau alte gate-uri reintroduse. Nu declara toate criteriile istorice Basic 1.2 demonstrate. Nu publica/merge fără acord explicit. Restul handover este istoric, iar instrucțiunile de mai sus prevalează.
+
+---
+
 # HANDOVER — R24.8.2 / Compact UI & Seven Worlds Evolution (prioritate actuală)
 
 Bază exactă R24.8 SHA-256 `41327baf5735e642f6a9e240f1717a2d8e3670a452b561af9085654453d83df1`; build r24.8.2, candidat nepublicat. Șapte teme originale + Compact Manager, selector în meniul principal cu aceeași preferință locală, Modern Football implicit. Dashboard cu date reale, opt secțiuni, meniu lateral desktop de la 900 px și bară inferioară mobil. RO/EN, acces gratuit, motor și salvări neschimbate, format maxim mf-r24.7d4. Static 419, regresii 298, teme 5, Chromium izolat 21 verificări/80 layouturi în două rulări/32 cicluri/zero erori, upgrade VM 8. Vezi `docs/r2482-release.md` și `docs/r2482-qa/`.

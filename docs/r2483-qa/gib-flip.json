@@ -1,0 +1,213 @@
+{
+  "unified": true,
+  "scope": "Natural command paths; no synthetic edits; old/new policies share seed and initial conditions, sporting outcomes may diverge",
+  "country": "GIB",
+  "seed": 17,
+  "edition": "calibrated",
+  "policy": "flip",
+  "terms": true,
+  "count": 5,
+  "status": "PASS",
+  "seasons": [
+    {
+      "season": 1,
+      "tier": 1,
+      "rank": 9,
+      "clubs": 11,
+      "gf": 13,
+      "ga": 37,
+      "balance": 54270,
+      "arrears": 0,
+      "roster": 24,
+      "afterReturn": 24,
+      "deals": [
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        }
+      ],
+      "loanIn": 0,
+      "loanOut": 0,
+      "blocked": 6,
+      "carried": 0,
+      "aiExchanges": 2,
+      "commands": 98,
+      "aiContracts": 180,
+      "aiWages": 57408,
+      "aiArrears": 0,
+      "bytes": 127596,
+      "compactBytes": 44846
+    },
+    {
+      "season": 2,
+      "tier": 1,
+      "rank": 11,
+      "clubs": 11,
+      "gf": 18,
+      "ga": 35,
+      "balance": 54521,
+      "arrears": 0,
+      "roster": 24,
+      "afterReturn": 24,
+      "deals": [],
+      "loanIn": 0,
+      "loanOut": 0,
+      "blocked": 6,
+      "carried": 0,
+      "aiExchanges": 2,
+      "commands": 92,
+      "aiContracts": 180,
+      "aiWages": 57398,
+      "aiArrears": 0,
+      "bytes": 184705,
+      "compactBytes": 74506
+    },
+    {
+      "season": 3,
+      "tier": 1,
+      "rank": 6,
+      "clubs": 11,
+      "gf": 25,
+      "ga": 32,
+      "balance": 72404,
+      "arrears": 0,
+      "roster": 24,
+      "afterReturn": 24,
+      "deals": [
+        {
+          "kind": "sale",
+          "mode": "reduce",
+          "amount": 7050
+        },
+        {
+          "kind": "sale",
+          "mode": "reduce",
+          "amount": 6000
+        },
+        {
+          "kind": "sale",
+          "mode": "reduce",
+          "amount": 6150
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        }
+      ],
+      "loanIn": 0,
+      "loanOut": 0,
+      "blocked": 6,
+      "carried": 0,
+      "aiExchanges": 2,
+      "commands": 98,
+      "aiContracts": 180,
+      "aiWages": 57444,
+      "aiArrears": 0,
+      "bytes": 242178,
+      "compactBytes": 103598
+    },
+    {
+      "season": 4,
+      "tier": 1,
+      "rank": 9,
+      "clubs": 11,
+      "gf": 20,
+      "ga": 35,
+      "balance": 77140,
+      "arrears": 0,
+      "roster": 24,
+      "afterReturn": 24,
+      "deals": [
+        {
+          "kind": "sale",
+          "mode": "reduce",
+          "amount": 5850
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        }
+      ],
+      "loanIn": 0,
+      "loanOut": 0,
+      "blocked": 6,
+      "carried": 0,
+      "aiExchanges": 2,
+      "commands": 94,
+      "aiContracts": 180,
+      "aiWages": 57177,
+      "aiArrears": 0,
+      "bytes": 299377,
+      "compactBytes": 130594
+    },
+    {
+      "season": 5,
+      "tier": 1,
+      "rank": 7,
+      "clubs": 11,
+      "gf": 17,
+      "ga": 22,
+      "balance": 75076,
+      "arrears": 0,
+      "roster": 24,
+      "afterReturn": 24,
+      "deals": [],
+      "loanIn": 0,
+      "loanOut": 0,
+      "blocked": 6,
+      "carried": 0,
+      "aiExchanges": 2,
+      "commands": 96,
+      "aiContracts": 180,
+      "aiWages": 57075,
+      "aiArrears": 0,
+      "bytes": 354004,
+      "compactBytes": 156694
+    }
+  ],
+  "commands": 478,
+  "compactChecks": 10,
+  "minuteChecks": 100,
+  "finalStorage": {
+    "bytes": 355214,
+    "compactBytes": 161042
+  }
+}

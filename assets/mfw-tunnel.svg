@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" fill="none">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0a1a22"/><stop offset="1" stop-color="#2e5858"/></linearGradient>
+  <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6c9d47"/><stop offset="1" stop-color="#163e28"/></linearGradient>
+  <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#081210"/><stop offset="1" stop-color="#263b37"/></linearGradient>
+  <linearGradient id="right" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#344b43"/><stop offset="1" stop-color="#0a1413"/></linearGradient>
+  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5e7461"/><stop offset="1" stop-color="#0a1512"/></linearGradient>
+  <radialGradient id="light"><stop stop-color="#e8ffd2" stop-opacity=".9"/><stop offset=".22" stop-color="#d9ffac" stop-opacity=".28"/><stop offset="1" stop-color="#c0fda4" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vignette"><stop offset=".32" stop-color="#050d0c" stop-opacity="0"/><stop offset="1" stop-color="#050d0c" stop-opacity=".85"/></radialGradient>
+  <pattern id="seats" width="13" height="8" patternUnits="userSpaceOnUse"><path d="M1 1h8v4H1z" fill="#718d83" opacity=".37"/><path d="M4 3h4" stroke="#c2d1bd" opacity=".3"/></pattern>
+  <clipPath id="opening"><path d="M553 95L1027 95V341H553Z"/></clipPath>
+ </defs>
+ <rect width="1200" height="480" fill="#081310"/>
+ <g clip-path="url(#opening)">
+  <rect x="540" y="72" width="500" height="286" fill="url(#sky)"/>
+  <path d="M530 163Q790 78 1050 163V224Q790 154 530 224Z" fill="#182d30"/>
+  <path d="M530 173Q790 106 1050 173" stroke="#a0c1ad" stroke-opacity=".55" stroke-width="3"/>
+  <path d="M530 181Q790 119 1050 181V228Q790 180 530 228Z" fill="url(#seats)"/>
+  <path d="M530 223Q790 164 1050 223V237Q790 202 530 237Z" fill="#172d2c"/>
+  <path d="M530 235Q790 203 1050 235V258H530Z" fill="url(#seats)"/>
+  <path d="M530 252Q790 229 1050 252V263H530Z" fill="#bdc6b1" opacity=".45"/>
+  <path d="M530 263H1050V354H530Z" fill="url(#grass)"/>
+  <path d="M562 263H615L552 354H477ZM685 263H737L706 354H629ZM794 263H846L861 354H784ZM905 263H957L1020 354H943Z" fill="#b2d16d" opacity=".18"/>
+  <path d="M556 286H1024M790 263V354M624 354L720 263H860L956 354" stroke="#e9f4d7" stroke-opacity=".68" stroke-width="1.7"/>
+  <ellipse cx="790" cy="288" rx="41" ry="10" stroke="#e9f4d7" stroke-opacity=".76" stroke-width="1.7"/>
+  <path d="M750 270V250H830V270" stroke="#e3e9d8" stroke-width="2"/>
+  <path d="M750 251L756 270M763 251V270M778 251V270M793 251V270M808 251V270M824 251L830 270M750 258H830M750 264H830" stroke="#e3e9d8" stroke-opacity=".24"/>
+  <g stroke="#a8d1bc" stroke-width="3" opacity=".6"><path d="M590 190L600 123M991 190L980 123"/></g>
+  <g fill="#f1ffdf"><rect x="575" y="113" width="50" height="10" rx="2"/><rect x="955" y="113" width="50" height="10" rx="2"/></g>
+  <ellipse cx="600" cy="118" rx="132" ry="112" fill="url(#light)"/><ellipse cx="980" cy="118" rx="132" ry="112" fill="url(#light)"/>
+  <path d="M575 120L530 310H740L625 120ZM955 120L840 310H1050L1005 120Z" fill="#d0f9b9" opacity=".045"/>
+ </g>
+ <!-- Perspective: the same entrance, from a modest tunnel to the football world. -->
+ <path d="M0 0H1200L1027 95H553Z" fill="#101e1c"/>
+ <path d="M0 0L553 95V341L0 480Z" fill="url(#wall)"/>
+ <path d="M1200 0L1027 95V341L1200 480Z" fill="url(#right)"/>
+ <path d="M0 480L553 341H1027L1200 480Z" fill="url(#floor)"/>
+ <path d="M553 95H1027V341H553Z" stroke="#788c73" stroke-width="6"/>
+ <path d="M544 90H1038V347H544Z" stroke="#15241f" stroke-width="9"/>
+ <g stroke="#7f9989" stroke-opacity=".25" stroke-width="2">
+  <path d="M118 20L118 450M294 52V406M432 76V370M1138 34V431M1080 66V386"/>
+  <path d="M0 270L553 235M0 301L553 255M1027 235L1200 270M1027 255L1200 301"/>
+  <path d="M1200 480L963 341M1000 480L884 341M798 480V341M596 480L704 341M394 480L625 341"/>
+ </g>
+ <path d="M0 252L553 225V236L0 274ZM1027 225L1200 252V274L1027 236Z" fill="#a4cb6c" opacity=".55"/>
+ <path d="M392 0L610 91M1144 0L1001 91" stroke="#bad9a7" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+ <path d="M453 0L639 91M1103 0L982 91" stroke="#bdf18a" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+ <path d="M584 341H996L1073 480H512Z" fill="#c4f69c" opacity=".035"/>
+ <rect width="1200" height="480" fill="url(#vignette)"/>
+</svg>

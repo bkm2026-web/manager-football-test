@@ -1,0 +1,25 @@
+{
+  "baseSHA256": "9eb462bd43338d4502ec78b864f76f0b8c28ef87dfc7bed00efc3874d4e5128e",
+  "baseCRC": "PASS",
+  "unchangedJSExceptManagerUI": 33,
+  "changedRuntime": [
+    "css/r23-manager.css",
+    "index.html",
+    "js/r23-manager-ui.js",
+    "manifest.webmanifest",
+    "start.html",
+    "sw.js"
+  ],
+  "addedBeforeDocs": [
+    "docs/r24104-qa/browser.json",
+    "docs/r24104-qa/market-desktop-light.png",
+    "docs/r24104-qa/market-mobile.png",
+    "docs/r24104-qa/market-snapshot.json",
+    "docs/r24104-qa/offer-mobile.png",
+    "docs/r24104-qa/squad-desktop-light.png",
+    "docs/r24104-qa/squad-mobile.png",
+    "scripts/check-r24104-market-snapshot.mjs",
+    "scripts/check-r24104-squad-market-isolated.py"
+  ],
+  "removed": []
+}

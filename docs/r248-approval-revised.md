@@ -13,6 +13,6 @@ Node 24, Git/CI integral, migrări istorice, PWA reală, instalare/update/offlin
 
 Eliminarea din checklist nu înseamnă că probele neexecutate au trecut. Rapoartele tehnice și matricea istorică Basic 1.2 (19 D / 25 P / 2 N) rămân neschimbate; nu se promovează artificial criterii. Online O01–O12 rămâne în afara acestei aprobări.
 
-## Următorul increment
+## Candidatul curent
 
-R24.8.1 — Economic Balance, AI Contracts & Sanctions Policy. Se lucrează asupra celor două puncte rămase, cu regresii proporționale modificărilor, protejarea salvărilor și fără migrare automată. Aprobarea checklistului nu autorizează publicarea sau merge-ul; publicarea necesită în continuare acord explicit.
+R24.8.3 — Unified Basic, Economic Balance, AI Contracts & Sanctions. Urmează R24.8.2 (UI compactă). Ambele puncte au implementări și probe documentate în `r2483-release.md` și `r2483-acceptance.md`; acceptarea deciziilor aparține proprietarului. Fără selector de versiuni la fondarea unei cariere noi; nu se convertesc automat carierele existente. Nicio altă condiție obligatorie nu este adăugată. Aprobarea checklistului nu autorizează publicarea sau merge-ul; publicarea necesită în continuare acord explicit.

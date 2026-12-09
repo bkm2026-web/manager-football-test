@@ -1,0 +1,24 @@
+{
+  "base": "MF-Football-World-R24.8.3-QA-Minimal.zip",
+  "baseSha256": "8c2da0e66dc5674a0b7dcd6d3fca446764ed462cd08022a584dd48b890a70cfb",
+  "changedRuntime": [
+    "css/r23-manager.css",
+    "index.html",
+    "js/r23-manager-ui.js",
+    "manifest.webmanifest",
+    "scripts/pwa-release.mjs",
+    "start.html",
+    "sw.js"
+  ],
+  "unchangedOtherJsFiles": 33,
+  "removedFiles": [],
+  "newFiles": [
+    "assets/mfw-tunnel.svg",
+    "docs/r249-qa/browser.json",
+    "docs/r249-qa/main-menu-desktop.png",
+    "docs/r249-qa/main-menu-mobile-career.png",
+    "docs/r249-qa/main-menu-mobile.png",
+    "scripts/check-r249-menu-isolated.py"
+  ],
+  "saveFormat": "mf-r24.8.3"
+}

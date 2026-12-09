@@ -1,0 +1,45 @@
+{
+  "baseSHA256": "2e1b4ed9a4461da930020dad102b4213a22be5015184e76ac9d939a3f690c1c8",
+  "baseCRC": "PASS",
+  "changedRuntime": [
+    "index.html",
+    "js/r23-manager-ui.js",
+    "js/r24-club.js",
+    "js/r24-finance.js",
+    "js/r24-market.js",
+    "js/r24-squad.js",
+    "manifest.webmanifest",
+    "start.html",
+    "sw.js"
+  ],
+  "otherChanged": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "HANDOVER.md",
+    "README.md",
+    "docs/development.md",
+    "scripts/check-r24104-squad-market-isolated.py",
+    "tests/r2483-unified.test.mjs"
+  ],
+  "added": [
+    "docs/r24105-qa/AND-prudent-base.json",
+    "docs/r24105-qa/AND-prudent-new.json",
+    "docs/r24105-qa/AND-stadium-control-new.json",
+    "docs/r24105-qa/AND-stadium-new.json",
+    "docs/r24105-qa/CAN-stress-base.json",
+    "docs/r24105-qa/CAN-stress-new.json",
+    "docs/r24105-qa/GIB-growth-base.json",
+    "docs/r24105-qa/GIB-growth-new.json",
+    "docs/r24105-qa/browser.json",
+    "docs/r24105-qa/calibration.json",
+    "docs/r24105-qa/market-mobile.png",
+    "docs/r24105-qa/market-snapshot.json",
+    "docs/r24105-qa/offer-mobile.png",
+    "docs/r24105-qa/tests.log",
+    "docs/r24105-release.md",
+    "scripts/check-r24105-economy.mjs",
+    "tests/basic-current-economy.test.mjs",
+    "tests/fixtures/r24105-pricing-prior.json"
+  ],
+  "removed": []
+}

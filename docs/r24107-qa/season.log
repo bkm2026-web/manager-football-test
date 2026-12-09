@@ -1,0 +1,7 @@
+
+> test:season
+> node scripts/check-basic-season.mjs AND
+
+AND active terms 1 size 22 returned 1 cash 39155 blocked 5 bans 0
+AND: unified season PASS (93 commands, 16 live restorations)
+Reports: /tmp/mfw-basic-season-0wu2w7

@@ -1,0 +1,16 @@
+{
+  "browser": "Chromium, injected runtime assets; actual DOM clicks and computed layout",
+  "checks": [
+    "Founding: five confirmed fixtures, conditional cup rounds, exact full calendar and no invented standings or browse writes",
+    "Live minute, finished score and table points match engine; next match remains scheduled",
+    "National Cup confirmed fixture and actual result; no phantom future own rounds after elimination",
+    "Actual archived season, club totals and earned milestones; explorer labels projected results, no career write",
+    "Eight themes on club and competitions at 390px, narrow 320px and English light desktop, independent slots and no writes"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ],
+  "fixtureCommands": 74
+}

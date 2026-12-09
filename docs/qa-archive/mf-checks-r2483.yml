@@ -1,0 +1,39 @@
+name: MF checks
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mf-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Static, engine and browser checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run check:static
+      - run: npm run test:unit
+      - run: npm run test:engine
+      - name: Prepare Chromium
+        run: |
+          if timeout --kill-after=10s 120s npx playwright-core install --with-deps chromium; then
+            exit 0
+          fi
+          browser=$(command -v google-chrome || command -v chromium)
+          "$browser" --version
+          printf 'CHROMIUM_EXECUTABLE=%s\n' "$browser" >> "$GITHUB_ENV"
+      - run: npm run test:browser
