@@ -1,3 +1,9 @@
+# R24.8.2 — Compact UI & Seven Worlds Evolution (9 decembrie 2026)
+
+Opt teme, layout responsive comun, dashboard real, meniu lateral desktop și bară inferioară mobil, selector global păstrat. Motor și salvări neschimbate. Static 419/419, regresie 298/298, teme 5/5, Chromium izolat 80/80 layouturi în două rulări, upgrade VM 8/8. Vezi `docs/r2482-release.md`. Candidat nepublicat; numai economia/contractele AI și politica sancțiunilor rămân condiții de aprobare.
+
+---
+
 # R24.8 — Basic Final Acceptance (9 decembrie 2026)
 
 Candidat de audit, nepublicat, NO-GO. Corectează importul explicit Standard al envelope-ului compact, fără modificare payload/format. Motor, chei, catalog și Drive intacte; build r24.8, format maxim mf-r24.7d4. Matrice completă 19 D/25 P/2 N; B30 și B45 demonstrate în scope local. Calendar bound 174 divizii × 2 mărimi, accidentări naturale expiră până la prima zi a sezonului următor în catalogul curent; sancțiuni amânate rămân provizorii. Static 419, regresii 298, suite arhivă 637 execuții (87 Master; B30 ulterior în regresia finală), 195 comenzi exacte în 39 trasee, 10 Chromium izolat, 8 upgrade VM, 3 sezoane motor clasic și 45 sezoane cu ediția Basic complet activată; excedentul persistă. Migrări Git și origine HTTP blocate, CI Node24/PWA fizic/telefon/quota/Drive/feedback restante. Vezi `docs/r248-release.md`, `docs/r248-acceptance.md`, `docs/r248-staging-checklist.md`. Nicio publicare până la gate și acord proprietar.

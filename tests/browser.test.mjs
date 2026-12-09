@@ -359,7 +359,7 @@ test('shows career data in the office, stadium, match centre and heritage', { ti
   assert.deepEqual(errors, []);
 });
 
-test('switches all seven themes, synchronizes their controls and keeps career data', { timeout: 90_000 }, async t => {
+test('switches all eight themes, synchronizes their controls and keeps career data', { timeout: 90_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
   await createCanadianCareer(page);
   const preference = page.locator('.mf-language-bar [data-mf-interface-select]');
@@ -375,7 +375,7 @@ test('switches all seven themes, synchronizes their controls and keeps career da
   assert.equal(await preference.inputValue(), 'elite');
   await menu.getByRole('button', { name: 'Închide', exact: true }).click();
 
-  const themes = ['classic', 'modern', 'mobile', 'elite', 'minimal', 'retro', 'stadium'];
+  const themes = ['classic', 'modern', 'mobile', 'elite', 'minimal', 'retro', 'stadium', 'compact'];
   assert.deepEqual(await preference.locator('option').evaluateAll(options => options.map(option => option.value)), themes);
   const backgrounds = new Set();
   for (const width of [390, 1440]) {

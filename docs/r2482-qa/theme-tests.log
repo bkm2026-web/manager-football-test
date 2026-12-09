@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: eight themes retain all seven approved IDs and default
+ok 1 - eight themes retain all seven approved IDs and default
+  ---
+  duration_ms: 2.352254
+  type: 'test'
+  ...
+# Subtest: each theme persists only its own preference, independently of saves
+ok 2 - each theme persists only its own preference, independently of saves
+  ---
+  duration_ms: 13.978987
+  type: 'test'
+  ...
+# Subtest: invalid saved or requested theme falls back to modern
+ok 3 - invalid saved or requested theme falls back to modern
+  ---
+  duration_ms: 4.682516
+  type: 'test'
+  ...
+# Subtest: storage failure keeps selection in memory
+ok 4 - storage failure keeps selection in memory
+  ---
+  duration_ms: 1.46192
+  type: 'test'
+  ...
+# Subtest: both assets are offline and loaded by both active pages
+ok 5 - both assets are offline and loaded by both active pages
+  ---
+  duration_ms: 1.00413
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 109.571802

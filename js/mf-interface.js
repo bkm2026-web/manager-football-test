@@ -1,9 +1,9 @@
-/* Seven Worlds: device-local presentation preference. Never reads or writes career state. */
+/* Seven Worlds + Compact Manager: device-local presentation preference. Never reads or writes career state. */
 (function(root){
  'use strict';
  const key='mf.interface.theme.v1';
- const themes=Object.freeze(['classic','modern','mobile','elite','minimal','retro','stadium']);
- const names=Object.freeze(['Classic Manager','Modern Football','Mobile First','Elite Command','Minimalist Pro','Retro Football','Stadium Experience']);
+ const themes=Object.freeze(['classic','modern','mobile','elite','minimal','retro','stadium','compact']);
+ const names=Object.freeze(['Classic Manager','Modern Football','Mobile First','Elite Command','Minimalist Pro','Retro Football','Stadium Experience','Compact Manager']);
  const normalize=value=>themes.includes(value)?value:'modern';
  const html=root.document.documentElement;
  let current='modern',persisted=true;

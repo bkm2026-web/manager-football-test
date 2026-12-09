@@ -1,0 +1,3314 @@
+{
+  "browser": "Chromium, injected runtime assets; actual DOM clicks and computed layout",
+  "checks": [
+    "Main menu contains all original theme IDs and the eighth Compact Manager; modern remains default",
+    "Actual founding lands on Home, real club and 18-player data, no selector in career",
+    "classic / ro: 5 responsive viewports; 2 complete 8-section navigation cycles; all save bytes unchanged",
+    "modern / ro: 5 responsive viewports; 2 complete 8-section navigation cycles; all save bytes unchanged",
+    "mobile / ro: 5 responsive viewports; 2 complete 8-section navigation cycles; all save bytes unchanged",
+    "elite / ro: 5 responsive viewports; 2 complete 8-section navigation cycles; all save bytes unchanged",
+    "minimal / ro: 5 responsive viewports; 2 complete 8-section navigation cycles; all save bytes unchanged",
+    "retro / ro: 5 responsive viewports; 2 complete 8-section navigation cycles; all save bytes unchanged",
+    "stadium / ro: 5 responsive viewports; 2 complete 8-section navigation cycles; all save bytes unchanged",
+    "compact / ro: 5 responsive viewports; 2 complete 8-section navigation cycles; all save bytes unchanged",
+    "classic / en: 5 responsive viewports; 2 complete 8-section navigation cycles; all save bytes unchanged",
+    "modern / en: 5 responsive viewports; 2 complete 8-section navigation cycles; all save bytes unchanged",
+    "mobile / en: 5 responsive viewports; 2 complete 8-section navigation cycles; all save bytes unchanged",
+    "elite / en: 5 responsive viewports; 2 complete 8-section navigation cycles; all save bytes unchanged",
+    "minimal / en: 5 responsive viewports; 2 complete 8-section navigation cycles; all save bytes unchanged",
+    "retro / en: 5 responsive viewports; 2 complete 8-section navigation cycles; all save bytes unchanged",
+    "stadium / en: 5 responsive viewports; 2 complete 8-section navigation cycles; all save bytes unchanged",
+    "compact / en: 5 responsive viewports; 2 complete 8-section navigation cycles; all save bytes unchanged",
+    "More opens and closes with Escape; mobile links are not focusable while hidden",
+    "Home CTA is read-only; exact kickoff parity, dashboard live score, change theme and resume minute 15 to 30",
+    "Compact save and resumed match remain compatible; other slot unchanged"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ],
+  "layoutProbes": [
+    {
+      "theme": "classic",
+      "language": "ro",
+      "width": 320,
+      "scrollWidth": 320,
+      "nav": "fixed",
+      "navBottom": 640,
+      "navHeight": 65,
+      "viewportHeight": 640,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 49.171875,
+          "h": 54
+        }
+      ],
+      "dashboard": "300px"
+    },
+    {
+      "theme": "classic",
+      "language": "ro",
+      "width": 390,
+      "scrollWidth": 390,
+      "nav": "fixed",
+      "navBottom": 844,
+      "navHeight": 65,
+      "viewportHeight": 844,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 60.84375,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 60.828125,
+          "h": 54
+        }
+      ],
+      "dashboard": "181px 181px"
+    },
+    {
+      "theme": "classic",
+      "language": "ro",
+      "width": 768,
+      "scrollWidth": 768,
+      "nav": "fixed",
+      "navBottom": 1024,
+      "navHeight": 65,
+      "viewportHeight": 1024,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 123.84375,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 123.84375,
+          "h": 54
+        }
+      ],
+      "dashboard": "118px 118px 118px 118px 118px 118px"
+    },
+    {
+      "theme": "classic",
+      "language": "ro",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "nav": "sticky",
+      "navBottom": 472,
+      "navHeight": 398,
+      "viewportHeight": 768,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Meci",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Lot",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Piață",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Finanțe",
+          "w": 172,
+          "h": 44
+        }
+      ],
+      "dashboard": "125px 125px 125px 125px 125px 125px"
+    },
+    {
+      "theme": "classic",
+      "language": "ro",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "nav": "sticky",
+      "navBottom": 474,
+      "navHeight": 398,
+      "viewportHeight": 900,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Meci",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Lot",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Piață",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Finanțe",
+          "w": 182,
+          "h": 44
+        }
+      ],
+      "dashboard": "190.328px 190.328px 190.328px 190.344px 190.328px 190.328px"
+    },
+    {
+      "theme": "modern",
+      "language": "ro",
+      "width": 320,
+      "scrollWidth": 320,
+      "nav": "fixed",
+      "navBottom": 640,
+      "navHeight": 65,
+      "viewportHeight": 640,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 49.171875,
+          "h": 54
+        }
+      ],
+      "dashboard": "300px"
+    },
+    {
+      "theme": "modern",
+      "language": "ro",
+      "width": 390,
+      "scrollWidth": 390,
+      "nav": "fixed",
+      "navBottom": 844,
+      "navHeight": 65,
+      "viewportHeight": 844,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 60.84375,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 60.828125,
+          "h": 54
+        }
+      ],
+      "dashboard": "181px 181px"
+    },
+    {
+      "theme": "modern",
+      "language": "ro",
+      "width": 768,
+      "scrollWidth": 768,
+      "nav": "fixed",
+      "navBottom": 1024,
+      "navHeight": 65,
+      "viewportHeight": 1024,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 123.84375,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 123.84375,
+          "h": 54
+        }
+      ],
+      "dashboard": "118px 118px 118px 118px 118px 118px"
+    },
+    {
+      "theme": "modern",
+      "language": "ro",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "nav": "sticky",
+      "navBottom": 472,
+      "navHeight": 398,
+      "viewportHeight": 768,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Meci",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Lot",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Piață",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Finanțe",
+          "w": 172,
+          "h": 44
+        }
+      ],
+      "dashboard": "125px 125px 125px 125px 125px 125px"
+    },
+    {
+      "theme": "modern",
+      "language": "ro",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "nav": "sticky",
+      "navBottom": 474,
+      "navHeight": 398,
+      "viewportHeight": 900,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Meci",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Lot",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Piață",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Finanțe",
+          "w": 182,
+          "h": 44
+        }
+      ],
+      "dashboard": "190.328px 190.328px 190.328px 190.344px 190.328px 190.328px"
+    },
+    {
+      "theme": "mobile",
+      "language": "ro",
+      "width": 320,
+      "scrollWidth": 320,
+      "nav": "fixed",
+      "navBottom": 640,
+      "navHeight": 65,
+      "viewportHeight": 640,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 49.171875,
+          "h": 54
+        }
+      ],
+      "dashboard": "300px"
+    },
+    {
+      "theme": "mobile",
+      "language": "ro",
+      "width": 390,
+      "scrollWidth": 390,
+      "nav": "fixed",
+      "navBottom": 844,
+      "navHeight": 65,
+      "viewportHeight": 844,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 60.84375,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 60.828125,
+          "h": 54
+        }
+      ],
+      "dashboard": "181px 181px"
+    },
+    {
+      "theme": "mobile",
+      "language": "ro",
+      "width": 768,
+      "scrollWidth": 768,
+      "nav": "fixed",
+      "navBottom": 1024,
+      "navHeight": 65,
+      "viewportHeight": 1024,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 123.84375,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 123.84375,
+          "h": 54
+        }
+      ],
+      "dashboard": "118px 118px 118px 118px 118px 118px"
+    },
+    {
+      "theme": "mobile",
+      "language": "ro",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "nav": "sticky",
+      "navBottom": 472,
+      "navHeight": 398,
+      "viewportHeight": 768,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Meci",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Lot",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Piață",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Finanțe",
+          "w": 172,
+          "h": 44
+        }
+      ],
+      "dashboard": "125px 125px 125px 125px 125px 125px"
+    },
+    {
+      "theme": "mobile",
+      "language": "ro",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "nav": "sticky",
+      "navBottom": 474,
+      "navHeight": 398,
+      "viewportHeight": 900,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Meci",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Lot",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Piață",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Finanțe",
+          "w": 182,
+          "h": 44
+        }
+      ],
+      "dashboard": "190.328px 190.328px 190.328px 190.344px 190.328px 190.328px"
+    },
+    {
+      "theme": "elite",
+      "language": "ro",
+      "width": 320,
+      "scrollWidth": 320,
+      "nav": "fixed",
+      "navBottom": 640,
+      "navHeight": 65,
+      "viewportHeight": 640,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 49.171875,
+          "h": 54
+        }
+      ],
+      "dashboard": "300px"
+    },
+    {
+      "theme": "elite",
+      "language": "ro",
+      "width": 390,
+      "scrollWidth": 390,
+      "nav": "fixed",
+      "navBottom": 844,
+      "navHeight": 65,
+      "viewportHeight": 844,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 60.84375,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 60.828125,
+          "h": 54
+        }
+      ],
+      "dashboard": "181px 181px"
+    },
+    {
+      "theme": "elite",
+      "language": "ro",
+      "width": 768,
+      "scrollWidth": 768,
+      "nav": "fixed",
+      "navBottom": 1024,
+      "navHeight": 65,
+      "viewportHeight": 1024,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 123.84375,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 123.84375,
+          "h": 54
+        }
+      ],
+      "dashboard": "118px 118px 118px 118px 118px 118px"
+    },
+    {
+      "theme": "elite",
+      "language": "ro",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "nav": "sticky",
+      "navBottom": 472,
+      "navHeight": 398,
+      "viewportHeight": 768,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Meci",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Lot",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Piață",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Finanțe",
+          "w": 172,
+          "h": 44
+        }
+      ],
+      "dashboard": "125px 125px 125px 125px 125px 125px"
+    },
+    {
+      "theme": "elite",
+      "language": "ro",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "nav": "sticky",
+      "navBottom": 474,
+      "navHeight": 398,
+      "viewportHeight": 900,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Meci",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Lot",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Piață",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Finanțe",
+          "w": 182,
+          "h": 44
+        }
+      ],
+      "dashboard": "190.328px 190.328px 190.328px 190.344px 190.328px 190.328px"
+    },
+    {
+      "theme": "minimal",
+      "language": "ro",
+      "width": 320,
+      "scrollWidth": 320,
+      "nav": "fixed",
+      "navBottom": 640,
+      "navHeight": 65,
+      "viewportHeight": 640,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 49.171875,
+          "h": 54
+        }
+      ],
+      "dashboard": "300px"
+    },
+    {
+      "theme": "minimal",
+      "language": "ro",
+      "width": 390,
+      "scrollWidth": 390,
+      "nav": "fixed",
+      "navBottom": 844,
+      "navHeight": 65,
+      "viewportHeight": 844,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 60.84375,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 60.828125,
+          "h": 54
+        }
+      ],
+      "dashboard": "181px 181px"
+    },
+    {
+      "theme": "minimal",
+      "language": "ro",
+      "width": 768,
+      "scrollWidth": 768,
+      "nav": "fixed",
+      "navBottom": 1024,
+      "navHeight": 65,
+      "viewportHeight": 1024,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 123.84375,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 123.84375,
+          "h": 54
+        }
+      ],
+      "dashboard": "118px 118px 118px 118px 118px 118px"
+    },
+    {
+      "theme": "minimal",
+      "language": "ro",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "nav": "sticky",
+      "navBottom": 472,
+      "navHeight": 398,
+      "viewportHeight": 768,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Meci",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Lot",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Piață",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Finanțe",
+          "w": 172,
+          "h": 44
+        }
+      ],
+      "dashboard": "125px 125px 125px 125px 125px 125px"
+    },
+    {
+      "theme": "minimal",
+      "language": "ro",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "nav": "sticky",
+      "navBottom": 474,
+      "navHeight": 398,
+      "viewportHeight": 900,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Meci",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Lot",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Piață",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Finanțe",
+          "w": 182,
+          "h": 44
+        }
+      ],
+      "dashboard": "190.328px 190.328px 190.328px 190.344px 190.328px 190.328px"
+    },
+    {
+      "theme": "retro",
+      "language": "ro",
+      "width": 320,
+      "scrollWidth": 320,
+      "nav": "fixed",
+      "navBottom": 640,
+      "navHeight": 65,
+      "viewportHeight": 640,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 49.171875,
+          "h": 54
+        }
+      ],
+      "dashboard": "300px"
+    },
+    {
+      "theme": "retro",
+      "language": "ro",
+      "width": 390,
+      "scrollWidth": 390,
+      "nav": "fixed",
+      "navBottom": 844,
+      "navHeight": 67,
+      "viewportHeight": 844,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 60.828125,
+          "h": 56
+        },
+        {
+          "label": "Meci",
+          "w": 60.828125,
+          "h": 56
+        },
+        {
+          "label": "Lot",
+          "w": 60.828125,
+          "h": 56
+        },
+        {
+          "label": "Piață",
+          "w": 60.84375,
+          "h": 56
+        },
+        {
+          "label": "Finanțe",
+          "w": 60.828125,
+          "h": 56
+        },
+        {
+          "label": "Mai multe",
+          "w": 60.828125,
+          "h": 56
+        }
+      ],
+      "dashboard": "181px 181px"
+    },
+    {
+      "theme": "retro",
+      "language": "ro",
+      "width": 768,
+      "scrollWidth": 768,
+      "nav": "fixed",
+      "navBottom": 1024,
+      "navHeight": 65,
+      "viewportHeight": 1024,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 123.84375,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 123.84375,
+          "h": 54
+        }
+      ],
+      "dashboard": "118px 118px 118px 118px 118px 118px"
+    },
+    {
+      "theme": "retro",
+      "language": "ro",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "nav": "sticky",
+      "navBottom": 472,
+      "navHeight": 398,
+      "viewportHeight": 768,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Meci",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Lot",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Piață",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Finanțe",
+          "w": 172,
+          "h": 44
+        }
+      ],
+      "dashboard": "125px 125px 125px 125px 125px 125px"
+    },
+    {
+      "theme": "retro",
+      "language": "ro",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "nav": "sticky",
+      "navBottom": 474,
+      "navHeight": 398,
+      "viewportHeight": 900,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Meci",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Lot",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Piață",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Finanțe",
+          "w": 182,
+          "h": 44
+        }
+      ],
+      "dashboard": "190.328px 190.328px 190.328px 190.344px 190.328px 190.328px"
+    },
+    {
+      "theme": "stadium",
+      "language": "ro",
+      "width": 320,
+      "scrollWidth": 320,
+      "nav": "fixed",
+      "navBottom": 640,
+      "navHeight": 65,
+      "viewportHeight": 640,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 49.171875,
+          "h": 54
+        }
+      ],
+      "dashboard": "300px"
+    },
+    {
+      "theme": "stadium",
+      "language": "ro",
+      "width": 390,
+      "scrollWidth": 390,
+      "nav": "fixed",
+      "navBottom": 844,
+      "navHeight": 65,
+      "viewportHeight": 844,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 60.84375,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 60.828125,
+          "h": 54
+        }
+      ],
+      "dashboard": "181px 181px"
+    },
+    {
+      "theme": "stadium",
+      "language": "ro",
+      "width": 768,
+      "scrollWidth": 768,
+      "nav": "fixed",
+      "navBottom": 1024,
+      "navHeight": 65,
+      "viewportHeight": 1024,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 123.84375,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 123.84375,
+          "h": 54
+        }
+      ],
+      "dashboard": "118px 118px 118px 118px 118px 118px"
+    },
+    {
+      "theme": "stadium",
+      "language": "ro",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "nav": "sticky",
+      "navBottom": 472,
+      "navHeight": 398,
+      "viewportHeight": 768,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Meci",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Lot",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Piață",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Finanțe",
+          "w": 172,
+          "h": 44
+        }
+      ],
+      "dashboard": "125px 125px 125px 125px 125px 125px"
+    },
+    {
+      "theme": "stadium",
+      "language": "ro",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "nav": "sticky",
+      "navBottom": 474,
+      "navHeight": 398,
+      "viewportHeight": 900,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Meci",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Lot",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Piață",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Finanțe",
+          "w": 182,
+          "h": 44
+        }
+      ],
+      "dashboard": "190.328px 190.328px 190.328px 190.344px 190.328px 190.328px"
+    },
+    {
+      "theme": "compact",
+      "language": "ro",
+      "width": 320,
+      "scrollWidth": 320,
+      "nav": "fixed",
+      "navBottom": 640,
+      "navHeight": 65,
+      "viewportHeight": 640,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 49.171875,
+          "h": 54
+        }
+      ],
+      "dashboard": "300px"
+    },
+    {
+      "theme": "compact",
+      "language": "ro",
+      "width": 390,
+      "scrollWidth": 390,
+      "nav": "fixed",
+      "navBottom": 844,
+      "navHeight": 65,
+      "viewportHeight": 844,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 60.84375,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 60.828125,
+          "h": 54
+        }
+      ],
+      "dashboard": "181px 181px"
+    },
+    {
+      "theme": "compact",
+      "language": "ro",
+      "width": 768,
+      "scrollWidth": 768,
+      "nav": "fixed",
+      "navBottom": 1024,
+      "navHeight": 65,
+      "viewportHeight": 1024,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Meci",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Lot",
+          "w": 123.84375,
+          "h": 54
+        },
+        {
+          "label": "Piață",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Finanțe",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Mai multe",
+          "w": 123.84375,
+          "h": 54
+        }
+      ],
+      "dashboard": "118px 118px 118px 118px 118px 118px"
+    },
+    {
+      "theme": "compact",
+      "language": "ro",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "nav": "sticky",
+      "navBottom": 472,
+      "navHeight": 398,
+      "viewportHeight": 768,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Meci",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Lot",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Piață",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Finanțe",
+          "w": 172,
+          "h": 44
+        }
+      ],
+      "dashboard": "125px 125px 125px 125px 125px 125px"
+    },
+    {
+      "theme": "compact",
+      "language": "ro",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "nav": "sticky",
+      "navBottom": 474,
+      "navHeight": 398,
+      "viewportHeight": 900,
+      "primary": [
+        {
+          "label": "Acasă",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Meci",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Lot",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Piață",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Finanțe",
+          "w": 182,
+          "h": 44
+        }
+      ],
+      "dashboard": "190.328px 190.328px 190.328px 190.344px 190.328px 190.328px"
+    },
+    {
+      "theme": "classic",
+      "language": "en",
+      "width": 320,
+      "scrollWidth": 320,
+      "nav": "fixed",
+      "navBottom": 640,
+      "navHeight": 65,
+      "viewportHeight": 640,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 49.171875,
+          "h": 54
+        }
+      ],
+      "dashboard": "300px"
+    },
+    {
+      "theme": "classic",
+      "language": "en",
+      "width": 390,
+      "scrollWidth": 390,
+      "nav": "fixed",
+      "navBottom": 844,
+      "navHeight": 65,
+      "viewportHeight": 844,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 60.84375,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 60.828125,
+          "h": 54
+        }
+      ],
+      "dashboard": "181px 181px"
+    },
+    {
+      "theme": "classic",
+      "language": "en",
+      "width": 768,
+      "scrollWidth": 768,
+      "nav": "fixed",
+      "navBottom": 1024,
+      "navHeight": 65,
+      "viewportHeight": 1024,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 123.84375,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 123.84375,
+          "h": 54
+        }
+      ],
+      "dashboard": "118px 118px 118px 118px 118px 118px"
+    },
+    {
+      "theme": "classic",
+      "language": "en",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "nav": "sticky",
+      "navBottom": 472,
+      "navHeight": 398,
+      "viewportHeight": 768,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Match",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Squad",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Market",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Finances",
+          "w": 172,
+          "h": 44
+        }
+      ],
+      "dashboard": "125px 125px 125px 125px 125px 125px"
+    },
+    {
+      "theme": "classic",
+      "language": "en",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "nav": "sticky",
+      "navBottom": 474,
+      "navHeight": 398,
+      "viewportHeight": 900,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Match",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Squad",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Market",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Finances",
+          "w": 182,
+          "h": 44
+        }
+      ],
+      "dashboard": "190.328px 190.328px 190.328px 190.344px 190.328px 190.328px"
+    },
+    {
+      "theme": "modern",
+      "language": "en",
+      "width": 320,
+      "scrollWidth": 320,
+      "nav": "fixed",
+      "navBottom": 640,
+      "navHeight": 65,
+      "viewportHeight": 640,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 49.171875,
+          "h": 54
+        }
+      ],
+      "dashboard": "300px"
+    },
+    {
+      "theme": "modern",
+      "language": "en",
+      "width": 390,
+      "scrollWidth": 390,
+      "nav": "fixed",
+      "navBottom": 844,
+      "navHeight": 65,
+      "viewportHeight": 844,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 60.84375,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 60.828125,
+          "h": 54
+        }
+      ],
+      "dashboard": "181px 181px"
+    },
+    {
+      "theme": "modern",
+      "language": "en",
+      "width": 768,
+      "scrollWidth": 768,
+      "nav": "fixed",
+      "navBottom": 1024,
+      "navHeight": 65,
+      "viewportHeight": 1024,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 123.84375,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 123.84375,
+          "h": 54
+        }
+      ],
+      "dashboard": "118px 118px 118px 118px 118px 118px"
+    },
+    {
+      "theme": "modern",
+      "language": "en",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "nav": "sticky",
+      "navBottom": 472,
+      "navHeight": 398,
+      "viewportHeight": 768,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Match",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Squad",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Market",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Finances",
+          "w": 172,
+          "h": 44
+        }
+      ],
+      "dashboard": "125px 125px 125px 125px 125px 125px"
+    },
+    {
+      "theme": "modern",
+      "language": "en",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "nav": "sticky",
+      "navBottom": 474,
+      "navHeight": 398,
+      "viewportHeight": 900,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Match",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Squad",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Market",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Finances",
+          "w": 182,
+          "h": 44
+        }
+      ],
+      "dashboard": "190.328px 190.328px 190.328px 190.344px 190.328px 190.328px"
+    },
+    {
+      "theme": "mobile",
+      "language": "en",
+      "width": 320,
+      "scrollWidth": 320,
+      "nav": "fixed",
+      "navBottom": 640,
+      "navHeight": 65,
+      "viewportHeight": 640,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 49.171875,
+          "h": 54
+        }
+      ],
+      "dashboard": "300px"
+    },
+    {
+      "theme": "mobile",
+      "language": "en",
+      "width": 390,
+      "scrollWidth": 390,
+      "nav": "fixed",
+      "navBottom": 844,
+      "navHeight": 65,
+      "viewportHeight": 844,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 60.84375,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 60.828125,
+          "h": 54
+        }
+      ],
+      "dashboard": "181px 181px"
+    },
+    {
+      "theme": "mobile",
+      "language": "en",
+      "width": 768,
+      "scrollWidth": 768,
+      "nav": "fixed",
+      "navBottom": 1024,
+      "navHeight": 65,
+      "viewportHeight": 1024,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 123.84375,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 123.84375,
+          "h": 54
+        }
+      ],
+      "dashboard": "118px 118px 118px 118px 118px 118px"
+    },
+    {
+      "theme": "mobile",
+      "language": "en",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "nav": "sticky",
+      "navBottom": 472,
+      "navHeight": 398,
+      "viewportHeight": 768,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Match",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Squad",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Market",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Finances",
+          "w": 172,
+          "h": 44
+        }
+      ],
+      "dashboard": "125px 125px 125px 125px 125px 125px"
+    },
+    {
+      "theme": "mobile",
+      "language": "en",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "nav": "sticky",
+      "navBottom": 474,
+      "navHeight": 398,
+      "viewportHeight": 900,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Match",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Squad",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Market",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Finances",
+          "w": 182,
+          "h": 44
+        }
+      ],
+      "dashboard": "190.328px 190.328px 190.328px 190.344px 190.328px 190.328px"
+    },
+    {
+      "theme": "elite",
+      "language": "en",
+      "width": 320,
+      "scrollWidth": 320,
+      "nav": "fixed",
+      "navBottom": 640,
+      "navHeight": 65,
+      "viewportHeight": 640,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 49.171875,
+          "h": 54
+        }
+      ],
+      "dashboard": "300px"
+    },
+    {
+      "theme": "elite",
+      "language": "en",
+      "width": 390,
+      "scrollWidth": 390,
+      "nav": "fixed",
+      "navBottom": 844,
+      "navHeight": 65,
+      "viewportHeight": 844,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 60.84375,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 60.828125,
+          "h": 54
+        }
+      ],
+      "dashboard": "181px 181px"
+    },
+    {
+      "theme": "elite",
+      "language": "en",
+      "width": 768,
+      "scrollWidth": 768,
+      "nav": "fixed",
+      "navBottom": 1024,
+      "navHeight": 65,
+      "viewportHeight": 1024,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 123.84375,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 123.84375,
+          "h": 54
+        }
+      ],
+      "dashboard": "118px 118px 118px 118px 118px 118px"
+    },
+    {
+      "theme": "elite",
+      "language": "en",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "nav": "sticky",
+      "navBottom": 472,
+      "navHeight": 398,
+      "viewportHeight": 768,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Match",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Squad",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Market",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Finances",
+          "w": 172,
+          "h": 44
+        }
+      ],
+      "dashboard": "125px 125px 125px 125px 125px 125px"
+    },
+    {
+      "theme": "elite",
+      "language": "en",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "nav": "sticky",
+      "navBottom": 474,
+      "navHeight": 398,
+      "viewportHeight": 900,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Match",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Squad",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Market",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Finances",
+          "w": 182,
+          "h": 44
+        }
+      ],
+      "dashboard": "190.328px 190.328px 190.328px 190.344px 190.328px 190.328px"
+    },
+    {
+      "theme": "minimal",
+      "language": "en",
+      "width": 320,
+      "scrollWidth": 320,
+      "nav": "fixed",
+      "navBottom": 640,
+      "navHeight": 65,
+      "viewportHeight": 640,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 49.171875,
+          "h": 54
+        }
+      ],
+      "dashboard": "300px"
+    },
+    {
+      "theme": "minimal",
+      "language": "en",
+      "width": 390,
+      "scrollWidth": 390,
+      "nav": "fixed",
+      "navBottom": 844,
+      "navHeight": 65,
+      "viewportHeight": 844,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 60.84375,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 60.828125,
+          "h": 54
+        }
+      ],
+      "dashboard": "181px 181px"
+    },
+    {
+      "theme": "minimal",
+      "language": "en",
+      "width": 768,
+      "scrollWidth": 768,
+      "nav": "fixed",
+      "navBottom": 1024,
+      "navHeight": 65,
+      "viewportHeight": 1024,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 123.84375,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 123.84375,
+          "h": 54
+        }
+      ],
+      "dashboard": "118px 118px 118px 118px 118px 118px"
+    },
+    {
+      "theme": "minimal",
+      "language": "en",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "nav": "sticky",
+      "navBottom": 472,
+      "navHeight": 398,
+      "viewportHeight": 768,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Match",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Squad",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Market",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Finances",
+          "w": 172,
+          "h": 44
+        }
+      ],
+      "dashboard": "125px 125px 125px 125px 125px 125px"
+    },
+    {
+      "theme": "minimal",
+      "language": "en",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "nav": "sticky",
+      "navBottom": 474,
+      "navHeight": 398,
+      "viewportHeight": 900,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Match",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Squad",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Market",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Finances",
+          "w": 182,
+          "h": 44
+        }
+      ],
+      "dashboard": "190.328px 190.328px 190.328px 190.344px 190.328px 190.328px"
+    },
+    {
+      "theme": "retro",
+      "language": "en",
+      "width": 320,
+      "scrollWidth": 320,
+      "nav": "fixed",
+      "navBottom": 640,
+      "navHeight": 65,
+      "viewportHeight": 640,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 49.171875,
+          "h": 54
+        }
+      ],
+      "dashboard": "300px"
+    },
+    {
+      "theme": "retro",
+      "language": "en",
+      "width": 390,
+      "scrollWidth": 390,
+      "nav": "fixed",
+      "navBottom": 844,
+      "navHeight": 65,
+      "viewportHeight": 844,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 60.84375,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 60.828125,
+          "h": 54
+        }
+      ],
+      "dashboard": "181px 181px"
+    },
+    {
+      "theme": "retro",
+      "language": "en",
+      "width": 768,
+      "scrollWidth": 768,
+      "nav": "fixed",
+      "navBottom": 1024,
+      "navHeight": 65,
+      "viewportHeight": 1024,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 123.84375,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 123.84375,
+          "h": 54
+        }
+      ],
+      "dashboard": "118px 118px 118px 118px 118px 118px"
+    },
+    {
+      "theme": "retro",
+      "language": "en",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "nav": "sticky",
+      "navBottom": 472,
+      "navHeight": 398,
+      "viewportHeight": 768,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Match",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Squad",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Market",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Finances",
+          "w": 172,
+          "h": 44
+        }
+      ],
+      "dashboard": "125px 125px 125px 125px 125px 125px"
+    },
+    {
+      "theme": "retro",
+      "language": "en",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "nav": "sticky",
+      "navBottom": 474,
+      "navHeight": 398,
+      "viewportHeight": 900,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Match",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Squad",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Market",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Finances",
+          "w": 182,
+          "h": 44
+        }
+      ],
+      "dashboard": "190.328px 190.328px 190.328px 190.344px 190.328px 190.328px"
+    },
+    {
+      "theme": "stadium",
+      "language": "en",
+      "width": 320,
+      "scrollWidth": 320,
+      "nav": "fixed",
+      "navBottom": 640,
+      "navHeight": 65,
+      "viewportHeight": 640,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 49.171875,
+          "h": 54
+        }
+      ],
+      "dashboard": "300px"
+    },
+    {
+      "theme": "stadium",
+      "language": "en",
+      "width": 390,
+      "scrollWidth": 390,
+      "nav": "fixed",
+      "navBottom": 844,
+      "navHeight": 65,
+      "viewportHeight": 844,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 60.84375,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 60.828125,
+          "h": 54
+        }
+      ],
+      "dashboard": "181px 181px"
+    },
+    {
+      "theme": "stadium",
+      "language": "en",
+      "width": 768,
+      "scrollWidth": 768,
+      "nav": "fixed",
+      "navBottom": 1024,
+      "navHeight": 65,
+      "viewportHeight": 1024,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 123.84375,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 123.84375,
+          "h": 54
+        }
+      ],
+      "dashboard": "118px 118px 118px 118px 118px 118px"
+    },
+    {
+      "theme": "stadium",
+      "language": "en",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "nav": "sticky",
+      "navBottom": 472,
+      "navHeight": 398,
+      "viewportHeight": 768,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Match",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Squad",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Market",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Finances",
+          "w": 172,
+          "h": 44
+        }
+      ],
+      "dashboard": "125px 125px 125px 125px 125px 125px"
+    },
+    {
+      "theme": "stadium",
+      "language": "en",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "nav": "sticky",
+      "navBottom": 474,
+      "navHeight": 398,
+      "viewportHeight": 900,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Match",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Squad",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Market",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Finances",
+          "w": 182,
+          "h": 44
+        }
+      ],
+      "dashboard": "190.328px 190.328px 190.328px 190.344px 190.328px 190.328px"
+    },
+    {
+      "theme": "compact",
+      "language": "en",
+      "width": 320,
+      "scrollWidth": 320,
+      "nav": "fixed",
+      "navBottom": 640,
+      "navHeight": 65,
+      "viewportHeight": 640,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 49.15625,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 49.171875,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 49.171875,
+          "h": 54
+        }
+      ],
+      "dashboard": "300px"
+    },
+    {
+      "theme": "compact",
+      "language": "en",
+      "width": 390,
+      "scrollWidth": 390,
+      "nav": "fixed",
+      "navBottom": 844,
+      "navHeight": 65,
+      "viewportHeight": 844,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 60.84375,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 60.828125,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 60.828125,
+          "h": 54
+        }
+      ],
+      "dashboard": "181px 181px"
+    },
+    {
+      "theme": "compact",
+      "language": "en",
+      "width": 768,
+      "scrollWidth": 768,
+      "nav": "fixed",
+      "navBottom": 1024,
+      "navHeight": 65,
+      "viewportHeight": 1024,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Match",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Squad",
+          "w": 123.84375,
+          "h": 54
+        },
+        {
+          "label": "Market",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "Finances",
+          "w": 123.828125,
+          "h": 54
+        },
+        {
+          "label": "More",
+          "w": 123.84375,
+          "h": 54
+        }
+      ],
+      "dashboard": "118px 118px 118px 118px 118px 118px"
+    },
+    {
+      "theme": "compact",
+      "language": "en",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "nav": "sticky",
+      "navBottom": 472,
+      "navHeight": 398,
+      "viewportHeight": 768,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Match",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Squad",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Market",
+          "w": 172,
+          "h": 44
+        },
+        {
+          "label": "Finances",
+          "w": 172,
+          "h": 44
+        }
+      ],
+      "dashboard": "125px 125px 125px 125px 125px 125px"
+    },
+    {
+      "theme": "compact",
+      "language": "en",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "nav": "sticky",
+      "navBottom": 474,
+      "navHeight": 398,
+      "viewportHeight": 900,
+      "primary": [
+        {
+          "label": "Home",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Match",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Squad",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Market",
+          "w": 182,
+          "h": 44
+        },
+        {
+          "label": "Finances",
+          "w": 182,
+          "h": 44
+        }
+      ],
+      "dashboard": "190.328px 190.328px 190.328px 190.344px 190.328px 190.328px"
+    }
+  ],
+  "execution": "Final coverage combined across two runs: first runner interrupted after 50 layouts, remaining 30 executed separately. 32 full navigation cycles (256 section clicks). Original partial reports retained."
+}
