@@ -6,7 +6,7 @@ const integer=n=>Number.isSafeInteger(n), nonnegative=n=>integer(n)&&n>=0;
 const fail=()=>{throw Error('financeState');};
 const boundary=s=>!!s.basic&&!s.finance&&['ready','complete'].includes(s.phase)&&(!s.world?.current||s.world.current.status==='complete');
 const available=s=>Math.max(0,s.finance.balance-OPERATIONS);
-const gate=(tier,competition)=>competition==='international'?2000:600+200*Math.max(0,6-tier);
+const gate=(tier,competition)=>competition!=='league'?2000:600+200*Math.max(0,6-tier);
 const prize=r=>1000+500*(r.clubs-r.rank);
 function enable(s,cash){if(!boundary(s))throw Error('financeBoundary');if(!nonnegative(cash))fail();const day=B.clock(s).day;s.finance={version:VERSION,openingDay:day,openingCash:cash,balance:cash,throughDay:day,entries:[]};}
 function post(f,id,day,kind,amount){if(!integer(amount)||!amount||!integer(f.balance+amount))fail();f.entries.push({id,day,kind,amount});f.balance+=amount;}

@@ -1,3 +1,9 @@
+# HANDOVER - R24.5 / Competition Basic
+
+Baza R24.4 SHA-256 `acf2fb92a14b23ee4ccafcde41d3e0117d375f671d8effeb8dd09e1b3336bac1`. Modul `js/r24-competition.js`, Career Core, national cup kind `national`, arhiva anuala domestic si foreign top league, read-only league/club explorer. Format `mf-r24.5`, opt-in la inceput curat de sezon, restart pastreaza editia. Calendar cupa pas 5 zile; rezerva 1500 EUR neschimbata. Static 403/403, unitare 200 distincte, Chromium izolat 12/12, upgrade VM 8/8, 9 sezoane / 884 rezultate campionat / 63 cupa / 702 tabele externe, 114 comenzi fara activare identice. Vezi `docs/r245-release.md`, `docs/r245-qa/`; model extern limitat la prima liga, loturi proiectate, fara AI-AI complet; lot fix 18, reset indisponibilitati. Arhiva creste, quota telefon si CI/PWA/Drive reale restante. Urmeaza R24.6 Club Basic si R24.7 Integration; nu publica fara acceptanta.
+
+---
+
 # HANDOVER - R24.4 / Market Basic
 
 Baza R24.3B SHA-256 `6c5b6844ecc5339b3a77520f0b55b9d5d15a083ffbb96b5f740a4b4a97643ef7`. Modul `js/r24-market.js`, comenzi Career Core, identitati persistente, tranzactii cu doua contraparti, contracte si sold comun, rezerva 1500 EUR. Format `mf-r24.4` la fondare UI sau activare explicita la inceput curat de sezon, cu Squad Basic. Lot fix 18, imprumut reciproc, reset indisponibilitati la rollover doar cu Market. Piata locala, fonduri AI partiale, fara multiplayer. Static 395/395, unitare 190/190, Chromium izolat 16/16, upgrade VM 8/8, 9 sezoane naturale / 884 rezultate / 36 tranzactii; 110 comenzi fara activare identice byte. Detalii si limite: `docs/r244-release.md`, `docs/r244-qa/`. CI/PWA/telefon/Drive reale restante. Urmeaza R24.5 Competition Basic; nu publica fara acceptanta.

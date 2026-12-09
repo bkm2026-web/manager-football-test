@@ -33,7 +33,7 @@ function forSlot(adapter,id){
     const state=C.unpack(expectedRaw);
     return commitIntent(expectedRaw,K.intent(worldId,state.rev,'local:'+id+':'+state.rev+':'+(++serial),action),state);
   }
-  function view(state,name){return K.query(state,{worldId,view:name},context);}
+  function view(state,name,params={}){return K.query(state,{...params,worldId,view:name},context);}
   return Object.freeze({...store,worldId,context,submit,apply,view,
     readView(name){const {state}=store.read();if(!state)throw Error('state');return view(state,name);},
     commit:reset(store.commit),restore:reset(store.restore),restart:reset(store.restart),remove:reset(store.remove)});

@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: new edition enables prior dependencies and valid calendar in all 79 associations, including space for ten post-league rounds
+ok 1 - new edition enables prior dependencies and valid calendar in all 79 associations, including space for ten post-league rounds
+  ---
+  duration_ms: 353.056632
+  type: 'test'
+  ...
+# Subtest: old career can opt in only at a clean season boundary; source untouched and no retroactive history
+ok 2 - old career can opt in only at a clean season boundary; source untouched and no retroactive history
+  ---
+  duration_ms: 18.263694
+  type: 'test'
+  ...
+# Subtest: national cup mandatory from lower division, eight unique clubs from both tiers, real roster IDs and bracket
+ok 3 - national cup mandatory from lower division, eight unique clubs from both tiers, real roster IDs and bracket
+  ---
+  duration_ms: 403.09327
+  type: 'test'
+  ...
+# Subtest: national cup uses transferred footballer identity; loan return and archive retain both registration histories
+ok 4 - national cup uses transferred footballer identity; loan return and archive retain both registration histories
+  ---
+  duration_ms: 335.299082
+  type: 'test'
+  ...
+# Subtest: national discipline is scoped independently; injured players blocked in all competitions
+ok 5 - national discipline is scoped independently; injured players blocked in all competitions
+  ---
+  duration_ms: 281.346081
+  type: 'test'
+  ...
+# Subtest: foreign rankings and domestic archives persist at rollover, 78 foreign tables and no retroactive writes
+ok 6 - foreign rankings and domestic archives persist at rollover, 78 foreign tables and no retroactive writes
+  ---
+  duration_ms: 285.96985
+  type: 'test'
+  ...
+# Subtest: foreign league standings used by actual international qualifiers match archived ranking; national cup does not block continent
+ok 7 - foreign league standings used by actual international qualifiers match archived ranking; national cup does not block continent
+  ---
+  duration_ms: 480.588733
+  type: 'test'
+  ...
+# Subtest: read-only explorer resolves same club/players in any order; old archive unavailable before opt-in
+ok 8 - read-only explorer resolves same club/players in any order; old archive unavailable before opt-in
+  ---
+  duration_ms: 3.4514
+  type: 'test'
+  ...
+# Subtest: save validator rejects wrong foreign ranking totals, duplicate clubs, missing national cup record and malformed archived movement
+ok 9 - save validator rejects wrong foreign ranking totals, duplicate clubs, missing national cup record and malformed archived movement
+  ---
+  duration_ms: 444.750754
+  type: 'test'
+  ...
+# Subtest: local session authority, read-only league view and restart preserve edition; other slot unchanged
+ok 10 - local session authority, read-only league view and restart preserve edition; other slot unchanged
+  ---
+  duration_ms: 20.417052
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2775.455337

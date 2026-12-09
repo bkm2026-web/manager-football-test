@@ -1,0 +1,166 @@
+TAP version 13
+# Subtest: all 79 associations: new market leaves teams, seed, finance unchanged and provides deterministic free agents
+ok 1 - all 79 associations: new market leaves teams, seed, finance unchanged and provides deterministic free agents
+  ---
+  duration_ms: 1579.123525
+  type: 'test'
+  ...
+# Subtest: explicit activation only at clean first round, old bytes and identity unchanged
+ok 2 - explicit activation only at clean first round, old bytes and identity unchanged
+  ---
+  duration_ms: 30.50797
+  type: 'test'
+  ...
+# Subtest: purchase uses actual AI player ID, preserves AI roster via free replacement, releases user player and debits once
+ok 3 - purchase uses actual AI player ID, preserves AI roster via free replacement, releases user player and debits once
+  ---
+  duration_ms: 30.925855
+  type: 'test'
+  ...
+# Subtest: sale moves player to actual buyer, credits cash, signs free replacement and records departing statistics
+ok 4 - sale moves player to actual buyer, credits cash, signs free replacement and records departing statistics
+  ---
+  duration_ms: 40.221165
+  type: 'test'
+  ...
+# Subtest: free signing has no fee but new wage/contract, no double ownership, released player remains in market
+ok 5 - free signing has no fee but new wage/contract, no double ownership, released player remains in market
+  ---
+  duration_ms: 12.880457
+  type: 'test'
+  ...
+# Subtest: reciprocal loan has actual ownership at clubs, fixed fee, contract locked and returns once at rollover
+ok 6 - reciprocal loan has actual ownership at clubs, fixed fee, contract locked and returns once at rollover
+  ---
+  duration_ms: 324.825635
+  type: 'test'
+  ...
+# Subtest: scouting is read-only except explicit watch toggle; closed window permits scouting but not transfers
+ok 7 - scouting is read-only except explicit watch toggle; closed window permits scouting but not transfers
+  ---
+  duration_ms: 79.467839
+  type: 'test'
+  ...
+# Subtest: reject invalid or unaffordable deal with no mutation; loan and purchases preserve operational reserve
+ok 8 - reject invalid or unaffordable deal with no mutation; loan and purchases preserve operational reserve
+  ---
+  duration_ms: 14.078105
+  type: 'test'
+  ...
+# Subtest: injured or suspended targets and outgoing players cannot bypass sporting restrictions
+ok 9 - injured or suspended targets and outgoing players cannot bypass sporting restrictions
+  ---
+  duration_ms: 9.556768
+  type: 'test'
+  ...
+# Subtest: expired contract player becomes persistent free agent with same ID and attributes, no duplicate
+ok 10 - expired contract player becomes persistent free agent with same ID and attributes, no duplicate
+  ---
+  duration_ms: 275.354871
+  type: 'test'
+  ...
+# Subtest: transfers in both windows retain stats of user club, not prior club stats; no duplicates in season archive
+ok 11 - transfers in both windows retain stats of user club, not prior club stats; no duplicates in season archive
+  ---
+  duration_ms: 244.549694
+  type: 'test'
+  ...
+# Subtest: international cup validates players by transfer registration, not original club ID prefix
+ok 12 - international cup validates players by transfer registration, not original club ID prefix
+  ---
+  duration_ms: 393.602475
+  type: 'test'
+  ...
+# Subtest: save validation catches duplicated registrations, incorrect journal, wrong price, missing loan profile
+ok 13 - save validation catches duplicated registrations, incorrect journal, wrong price, missing loan profile
+  ---
+  duration_ms: 18.679607
+  type: 'test'
+  ...
+# Subtest: Core authority and local receipt protect trade from retry, other slot untouched, restart keeps market format
+ok 14 - Core authority and local receipt protect trade from retry, other slot untouched, restart keeps market format
+  ---
+  duration_ms: 19.974891
+  type: 'test'
+  ...
+# Subtest: AI counterpart funds conserve cash exactly on purchases, sales and loan fees
+ok 15 - AI counterpart funds conserve cash exactly on purchases, sales and loan fees
+  ---
+  duration_ms: 41.248485
+  type: 'test'
+  ...
+# Subtest: loan return preserves both identities even when old competition sanctions overlap; edition reset is explicit
+ok 16 - loan return preserves both identities even when old competition sanctions overlap; edition reset is explicit
+  ---
+  duration_ms: 278.137078
+  type: 'test'
+  ...
+# Subtest: new edition enables prior dependencies and valid calendar in all 79 associations, including space for ten post-league rounds
+ok 17 - new edition enables prior dependencies and valid calendar in all 79 associations, including space for ten post-league rounds
+  ---
+  duration_ms: 368.05858
+  type: 'test'
+  ...
+# Subtest: old career can opt in only at a clean season boundary; source untouched and no retroactive history
+ok 18 - old career can opt in only at a clean season boundary; source untouched and no retroactive history
+  ---
+  duration_ms: 21.547799
+  type: 'test'
+  ...
+# Subtest: national cup mandatory from lower division, eight unique clubs from both tiers, real roster IDs and bracket
+ok 19 - national cup mandatory from lower division, eight unique clubs from both tiers, real roster IDs and bracket
+  ---
+  duration_ms: 404.295909
+  type: 'test'
+  ...
+# Subtest: national cup uses transferred footballer identity; loan return and archive retain both registration histories
+ok 20 - national cup uses transferred footballer identity; loan return and archive retain both registration histories
+  ---
+  duration_ms: 434.029435
+  type: 'test'
+  ...
+# Subtest: national discipline is scoped independently; injured players blocked in all competitions
+ok 21 - national discipline is scoped independently; injured players blocked in all competitions
+  ---
+  duration_ms: 297.183157
+  type: 'test'
+  ...
+# Subtest: foreign rankings and domestic archives persist at rollover, 78 foreign tables and no retroactive writes
+ok 22 - foreign rankings and domestic archives persist at rollover, 78 foreign tables and no retroactive writes
+  ---
+  duration_ms: 364.502524
+  type: 'test'
+  ...
+# Subtest: foreign league standings used by actual international qualifiers match archived ranking; national cup does not block continent
+ok 23 - foreign league standings used by actual international qualifiers match archived ranking; national cup does not block continent
+  ---
+  duration_ms: 1769.715848
+  type: 'test'
+  ...
+# Subtest: read-only explorer resolves same club/players in any order; old archive unavailable before opt-in
+ok 24 - read-only explorer resolves same club/players in any order; old archive unavailable before opt-in
+  ---
+  duration_ms: 4.977802
+  type: 'test'
+  ...
+# Subtest: save validator rejects wrong foreign ranking totals, duplicate clubs, missing national cup record and malformed archived movement
+ok 25 - save validator rejects wrong foreign ranking totals, duplicate clubs, missing national cup record and malformed archived movement
+  ---
+  duration_ms: 367.629544
+  type: 'test'
+  ...
+# Subtest: local session authority, read-only league view and restart preserve edition; other slot unchanged
+ok 26 - local session authority, read-only league view and restart preserve edition; other slot unchanged
+  ---
+  duration_ms: 15.650461
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4212.869581

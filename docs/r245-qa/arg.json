@@ -1,0 +1,30 @@
+{
+  "country": "ARG",
+  "seed": 41,
+  "years": 1,
+  "parity": false,
+  "commands": 86,
+  "results": 156,
+  "cups": 1,
+  "cupFixtures": 7,
+  "national": 1,
+  "foreignArchived": 78,
+  "types": {
+    "purchase": 1,
+    "sale": 1,
+    "free": 1,
+    "loan": 1
+  },
+  "returns": 1,
+  "checkpoints": [
+    {
+      "year": 1,
+      "balance": 32647,
+      "bytes": 433177,
+      "commands": 86,
+      "free": 12,
+      "aiCash": 5826200
+    }
+  ],
+  "elapsedMs": 2213
+}

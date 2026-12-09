@@ -1,0 +1,1 @@
+{"country":"AND","seed":2026,"years":2,"parity":true,"commands":114,"results":144,"cups":0,"cupFixtures":0,"national":0,"foreignArchived":0,"types":{"purchase":2,"sale":2,"free":2,"loan":2},"returns":2,"checkpoints":[{"year":1,"balance":48890,"bytes":65396,"commands":57},{"year":2,"balance":51082,"bytes":84851,"commands":114}],"elapsedMs":3119}

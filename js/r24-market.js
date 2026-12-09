@@ -24,7 +24,7 @@ function aiFunds(s){return Object.fromEntries(domesticCatalog(s).map(t=>[t.id,{o
 const reset=p=>({...p,apps:0,goals:0,minutes:0});
 const idsOf=d=>[d.in.id,d.out.id,...(d.aiReplacement?[d.aiReplacement.id]:[])];
 const locked=s=>new Set(records(s).flatMap(idsOf));
-const unrestricted=(s,p)=>['league','international'].every(c=>B.status(s,p.id,B.clock(s).day,c).eligible);
+const unrestricted=(s,p)=>['league','international','national'].every(c=>B.status(s,p.id,B.clock(s).day,c).eligible);
 const available=(s,p,used)=>!used.has(p.id)&&unrestricted(s,p);
 function seedPool(s){const x=state(s),c=Catalog.countries.find(t=>t.code===s.country),[first,last]=c.names;for(const role of ROLES){while(x.free.filter(p=>p.role===role).length<3){const id=`market:${s.country}:free:${++x.serial}`;let hash=s.seed;for(const ch of id)hash=Math.imul(hash^ch.charCodeAt(0),16777619);const rng={rng:hash>>>0||1};const base=own(s).rating-2,attr=(bonus=0)=>Math.round(M.clamp(base+bonus+Math.floor(M.rand(rng)*21)-10,15,95));x.free.push({id,name:M.pick(rng,first)+' '+M.pick(rng,last),role,age:18+Math.floor(M.rand(rng)*12),pace:attr(role==='FWD'?7:0),pass:attr(role==='MID'?8:-4),defend:attr(role==='DEF'?8:-8),finish:attr(role==='FWD'?8:-12),save:attr(role==='GK'?8:-22),stamina:attr(12),energy:100,apps:0,goals:0,minutes:0});}}}
 function enable(s){if(!boundary(s))throw Error('marketBoundary');s.marketBasic={version:VERSION,openingSeason:season(s),openingDay:B.clock(s).day,serial:0,free:[],deals:[],watch:[],potential:{},loanProfiles:{},aiFunds:aiFunds(s)};delete s.market;if(s.journey)s.journey.offers=[];seedPool(s);}

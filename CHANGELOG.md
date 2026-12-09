@@ -1,3 +1,9 @@
+# R24.5 - Competition Basic (9 decembrie 2026)
+
+Cupa Nationala (8 cluburi, obligatorie in noua editie), calendar comun, sanctiuni separate, arhiva clasamentelor nationale si a primelor ligi externe, explorer. Format `mf-r24.5`, opt-in pentru cariere existente. Static 403, unitare 200 distincte, Chromium izolat 12, upgrade VM 8. 9 sezoane naturale, 63 rezultate cupa, 702 clasamente externe; 114 comenzi vechi identice. Limite in `docs/r245-release.md`.
+
+---
+
 # R24.4 - Market Basic (9 decembrie 2026)
 
 Transferuri intre cluburi, liberi persistenti, imprumuturi reciproce, scouting si watchlist; fonduri AI reconciliate, format mf-r24.4 cu activare confirmata. Static 395, unitare 190, Chromium izolat 16, upgrade VM 8. 9 sezoane naturale, 110 comenzi vechi identice. Vezi `docs/r244-release.md` pentru decizii si limite.

@@ -1,0 +1,54 @@
+{
+  "country": "AND",
+  "seed": 2026,
+  "years": 4,
+  "parity": false,
+  "commands": 250,
+  "results": 288,
+  "cups": 4,
+  "cupFixtures": 28,
+  "national": 4,
+  "foreignArchived": 312,
+  "types": {
+    "purchase": 4,
+    "sale": 4,
+    "free": 4,
+    "loan": 4
+  },
+  "returns": 4,
+  "checkpoints": [
+    {
+      "year": 1,
+      "balance": 48890,
+      "bytes": 133849,
+      "commands": 62,
+      "free": 12,
+      "aiCash": 682060
+    },
+    {
+      "year": 2,
+      "balance": 56270,
+      "bytes": 181436,
+      "commands": 125,
+      "free": 12,
+      "aiCash": 825120
+    },
+    {
+      "year": 3,
+      "balance": 63890,
+      "bytes": 232427,
+      "commands": 187,
+      "free": 24,
+      "aiCash": 969830
+    },
+    {
+      "year": 4,
+      "balance": 71028,
+      "bytes": 279620,
+      "commands": 250,
+      "free": 22,
+      "aiCash": 1115110
+    }
+  ],
+  "elapsedMs": 12577
+}

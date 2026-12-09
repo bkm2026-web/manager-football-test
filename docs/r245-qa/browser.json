@@ -1,0 +1,22 @@
+{
+  "browser": "Chromium, injected runtime assets; Node parity plus actual DOM clicks",
+  "checks": [
+    "New career has Competition Basic and exactly five main tabs",
+    "National Cup is visible in the calendar from season opening; browse does not save",
+    "Foreign association and club profile show stable projected players without RNG or revision change",
+    "Domestic pyramid explorer fits 390px mobile viewport without duplicating active table",
+    "Completed league requires National Cup and cannot skip directly to next season",
+    "National Cup draw by actual button gives identical Node and Chromium save bytes",
+    "Cup match resumes exactly after menu exit at minute 15",
+    "Failed cup write leaves match unchanged; retry advances exactly once",
+    "All seven bracket results finalized and no replay after completion",
+    "New season archives actual domestic standings and all 78 foreign top leagues",
+    "Historical foreign table is read-only and no invented historical squad is shown",
+    "Opt-in migration cancel and confirm; original other slot unchanged"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ]
+}
