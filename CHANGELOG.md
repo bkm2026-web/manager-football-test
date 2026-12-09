@@ -1,3 +1,15 @@
+# R24.7D.3 — Market, Contracts & Eligibility (9 decembrie 2026)
+
+Opt-in piață: quote cu expirare la zi sportivă, contract nou 1–3 sezoane, împrumut de intrare fără schimb și revenire, verificare acoperire permanentă; revânzare liberi noi după un sezon încheiat și 900 minute ligă, păstrare sancțiuni la rollover cu excepția revenirilor. Format mf-r24.7d3, backup anterior activării, cariere vechi neconvertite. Static 419/419, 280 unitare distincte, 1966 comenzi vechi identice, 9 Chromium izolat, 8 upgrade VM; 35 sezoane (25 opt-in, 10 control), 28 împrumuturi de intrare, 620 restaurări minut 15. Solduri flip mai mici dar excedentul rămâne. 17 D/27 P/2 N, înscriere/competiții, împrumut de ieșire, contracte AI și gate-uri reale restante. Vezi `docs/r247d3-release.md`. Candidat nepublicat.
+
+---
+
+# R24.7D.2 — Squad & World Completion (9 decembrie 2026)
+
+Opt-in lot 18–24 cu acoperire pe post, cumpărare/semnare fără plecare și vânzare fără înlocuitor pentru surplus eligibil. AI-AI local autonom, max. un schimb/fereastră, diferență de valoare, jurnal și fonduri reconciliate. Format mf-r24.7d2, backup înainte de activare, cariere vechi neconvertite. Static 419/419, 268 unitare distincte, 1450 comenzi vechi identice, 8 Chromium izolat, 8 update VM, 15 sezoane naturale / 75 tranzacții proprii / 30 schimburi AI. 17 D/27 P/2 N, excedent în strategia testată, împrumut unilateral/eligibilitate rollover/contracte AI, piață globală și gate-uri reale restante. Vezi `docs/r247d2-release.md`. Candidat nepublicat.
+
+---
+
 # R24.7D - Basic Completion / Manager Tools (9 decembrie 2026)
 
 Opt-in la Club Basic, capitan cu bonus de pregatire plafonat la kickoff, delegare XI/antrenament cu override manual, 80 informari persistente, 32 rapoarte scouting datate. Format mf-r24.7d, reguli standard/calibrate pastrate; backup inainte de activare. Static 419/419, 256 unitare distincte, 934 comenzi paritate, 11 Chromium izolat, 8 update VM, 25 sezoane naturale / 50 tranzactii. 17 D/27 P/2 N, lot fix 18, AI global si gate-uri reale restante. Vezi `docs/r247d-release.md`. Candidat nepublicat, R24.7D.2 urmeaza.

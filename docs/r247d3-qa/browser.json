@@ -1,0 +1,19 @@
+{
+  "browser": "Chromium, injected runtime assets; Node parity plus actual DOM clicks",
+  "checks": [
+    "Opt-in, cancellation, quota failure and retry; other slot unchanged",
+    "Stale offer rejected through actual button; no save mutation",
+    "Three-season free signing, price and quote, exact command parity",
+    "Resale restriction visible with completed-season minutes",
+    "Inbound loan without exchange, exact command parity and mobile width",
+    "Compact career with both deal types restored at minute 15 and advanced once",
+    "Next-round sporting expiry changes independently of activation date",
+    "RO/EN, mobile width and no save rewrite",
+    "Restart retains terms opt-in, clears only restarted career history"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ]
+}

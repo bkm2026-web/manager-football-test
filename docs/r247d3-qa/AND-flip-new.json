@@ -1,0 +1,203 @@
+{
+  "scope": "Natural command paths; no synthetic edits; old/new policies share seed and initial conditions, sporting outcomes may diverge",
+  "country": "AND",
+  "seed": 2026,
+  "edition": "standard",
+  "policy": "flip",
+  "terms": true,
+  "count": 5,
+  "status": "PASS",
+  "seasons": [
+    {
+      "season": 1,
+      "tier": 2,
+      "rank": 9,
+      "clubs": 9,
+      "gf": 20,
+      "ga": 34,
+      "balance": 54268,
+      "arrears": 0,
+      "roster": 24,
+      "afterReturn": 24,
+      "deals": [
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        }
+      ],
+      "loanIn": 0,
+      "blocked": 6,
+      "carried": 2,
+      "aiExchanges": 2,
+      "commands": 82,
+      "bytes": 97495,
+      "compactBytes": 35877
+    },
+    {
+      "season": 2,
+      "tier": 2,
+      "rank": 7,
+      "clubs": 9,
+      "gf": 19,
+      "ga": 33,
+      "balance": 70460,
+      "arrears": 0,
+      "roster": 24,
+      "afterReturn": 24,
+      "deals": [],
+      "loanIn": 0,
+      "blocked": 6,
+      "carried": 1,
+      "aiExchanges": 2,
+      "commands": 76,
+      "bytes": 192798,
+      "compactBytes": 79274
+    },
+    {
+      "season": 3,
+      "tier": 2,
+      "rank": 8,
+      "clubs": 9,
+      "gf": 11,
+      "ga": 19,
+      "balance": 107010,
+      "arrears": 0,
+      "roster": 24,
+      "afterReturn": 24,
+      "deals": [
+        {
+          "kind": "sale",
+          "mode": "reduce",
+          "amount": 5880
+        },
+        {
+          "kind": "sale",
+          "mode": "reduce",
+          "amount": 7350
+        },
+        {
+          "kind": "sale",
+          "mode": "reduce",
+          "amount": 6720
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        }
+      ],
+      "loanIn": 0,
+      "blocked": 6,
+      "carried": 3,
+      "aiExchanges": 2,
+      "commands": 82,
+      "bytes": 249289,
+      "compactBytes": 107914
+    },
+    {
+      "season": 4,
+      "tier": 2,
+      "rank": 6,
+      "clubs": 9,
+      "gf": 15,
+      "ga": 23,
+      "balance": 130960,
+      "arrears": 0,
+      "roster": 24,
+      "afterReturn": 24,
+      "deals": [
+        {
+          "kind": "sale",
+          "mode": "reduce",
+          "amount": 8190
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        }
+      ],
+      "loanIn": 0,
+      "blocked": 6,
+      "carried": 1,
+      "aiExchanges": 2,
+      "commands": 78,
+      "bytes": 305617,
+      "compactBytes": 135354
+    },
+    {
+      "season": 5,
+      "tier": 2,
+      "rank": 6,
+      "clubs": 9,
+      "gf": 15,
+      "ga": 19,
+      "balance": 155490,
+      "arrears": 0,
+      "roster": 24,
+      "afterReturn": 24,
+      "deals": [
+        {
+          "kind": "sale",
+          "mode": "reduce",
+          "amount": 7980
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        }
+      ],
+      "loanIn": 0,
+      "blocked": 6,
+      "carried": 3,
+      "aiExchanges": 2,
+      "commands": 78,
+      "bytes": 359425,
+      "compactBytes": 162354
+    }
+  ],
+  "commands": 396,
+  "compactChecks": 10,
+  "minuteChecks": 80,
+  "finalStorage": {
+    "bytes": 364430,
+    "compactBytes": 169858
+  }
+}

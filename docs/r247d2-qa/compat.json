@@ -1,0 +1,151 @@
+{
+  "scope": "Actual archived R24.7D vs candidate; one season per country and rules edition, exact unchanged raw and commands, compact checkpoint and incompatible new format rejection",
+  "commands": 1450,
+  "reports": [
+    {
+      "country": "AND",
+      "seed": 2026,
+      "edition": "legacy",
+      "commands": 69,
+      "exact": true,
+      "compactExact": true
+    },
+    {
+      "country": "AND",
+      "seed": 2026,
+      "edition": "basic",
+      "commands": 69,
+      "exact": true,
+      "compactExact": true
+    },
+    {
+      "country": "AND",
+      "seed": 2026,
+      "edition": "club",
+      "commands": 77,
+      "exact": true,
+      "compactExact": true
+    },
+    {
+      "country": "AND",
+      "seed": 2026,
+      "edition": "calibrated",
+      "commands": 77,
+      "exact": true,
+      "compactExact": true
+    },
+    {
+      "country": "AND",
+      "seed": 2026,
+      "edition": "management",
+      "commands": 79,
+      "exact": true,
+      "compactExact": true
+    },
+    {
+      "country": "AND",
+      "seed": 2026,
+      "edition": "management-calibrated",
+      "commands": 79,
+      "exact": true,
+      "compactExact": true
+    },
+    {
+      "country": "GIB",
+      "seed": 17,
+      "edition": "legacy",
+      "commands": 85,
+      "exact": true,
+      "compactExact": true
+    },
+    {
+      "country": "GIB",
+      "seed": 17,
+      "edition": "basic",
+      "commands": 85,
+      "exact": true,
+      "compactExact": true
+    },
+    {
+      "country": "GIB",
+      "seed": 17,
+      "edition": "club",
+      "commands": 93,
+      "exact": true,
+      "compactExact": true
+    },
+    {
+      "country": "GIB",
+      "seed": 17,
+      "edition": "calibrated",
+      "commands": 93,
+      "exact": true,
+      "compactExact": true
+    },
+    {
+      "country": "GIB",
+      "seed": 17,
+      "edition": "management",
+      "commands": 95,
+      "exact": true,
+      "compactExact": true
+    },
+    {
+      "country": "GIB",
+      "seed": 17,
+      "edition": "management-calibrated",
+      "commands": 95,
+      "exact": true,
+      "compactExact": true
+    },
+    {
+      "country": "CAN",
+      "seed": 42,
+      "edition": "legacy",
+      "commands": 69,
+      "exact": true,
+      "compactExact": true
+    },
+    {
+      "country": "CAN",
+      "seed": 42,
+      "edition": "basic",
+      "commands": 69,
+      "exact": true,
+      "compactExact": true
+    },
+    {
+      "country": "CAN",
+      "seed": 42,
+      "edition": "club",
+      "commands": 77,
+      "exact": true,
+      "compactExact": true
+    },
+    {
+      "country": "CAN",
+      "seed": 42,
+      "edition": "calibrated",
+      "commands": 77,
+      "exact": true,
+      "compactExact": true
+    },
+    {
+      "country": "CAN",
+      "seed": 42,
+      "edition": "management",
+      "commands": 83,
+      "exact": true,
+      "compactExact": true
+    },
+    {
+      "country": "CAN",
+      "seed": 42,
+      "edition": "management-calibrated",
+      "commands": 79,
+      "exact": true,
+      "compactExact": true
+    }
+  ],
+  "newEditionRejectedByOld": true
+}

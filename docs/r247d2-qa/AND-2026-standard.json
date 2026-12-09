@@ -1,0 +1,202 @@
+{
+  "scope": "Natural command paths, no synthetic edits; AI exchanges use local domestic active division only",
+  "country": "AND",
+  "seed": 2026,
+  "edition": "standard",
+  "count": 5,
+  "status": "PASS",
+  "seasons": [
+    {
+      "season": 1,
+      "tier": 2,
+      "rank": 6,
+      "clubs": 9,
+      "gf": 24,
+      "ga": 25,
+      "balance": 40106,
+      "arrears": 0,
+      "roster": 24,
+      "deals": [
+        {
+          "kind": "purchase",
+          "mode": "expand"
+        },
+        {
+          "kind": "free",
+          "mode": "expand"
+        },
+        {
+          "kind": "free",
+          "mode": "expand"
+        },
+        {
+          "kind": "free",
+          "mode": "expand"
+        },
+        {
+          "kind": "free",
+          "mode": "expand"
+        },
+        {
+          "kind": "free",
+          "mode": "expand"
+        },
+        {
+          "kind": "loan",
+          "mode": "exchange"
+        }
+      ],
+      "aiExchanges": 2,
+      "commands": 86,
+      "bytes": 97513,
+      "compactBytes": 36397
+    },
+    {
+      "season": 2,
+      "tier": 2,
+      "rank": 8,
+      "clubs": 9,
+      "gf": 18,
+      "ga": 28,
+      "balance": 56536,
+      "arrears": 0,
+      "roster": 24,
+      "deals": [
+        {
+          "kind": "sale",
+          "mode": "reduce"
+        },
+        {
+          "kind": "sale",
+          "mode": "reduce"
+        },
+        {
+          "kind": "purchase",
+          "mode": "expand"
+        },
+        {
+          "kind": "free",
+          "mode": "expand"
+        },
+        {
+          "kind": "loan",
+          "mode": "exchange"
+        }
+      ],
+      "aiExchanges": 2,
+      "commands": 84,
+      "bytes": 195900,
+      "compactBytes": 81046
+    },
+    {
+      "season": 3,
+      "tier": 2,
+      "rank": 6,
+      "clubs": 9,
+      "gf": 6,
+      "ga": 15,
+      "balance": 91846,
+      "arrears": 0,
+      "roster": 21,
+      "deals": [
+        {
+          "kind": "sale",
+          "mode": "reduce"
+        },
+        {
+          "kind": "sale",
+          "mode": "reduce"
+        },
+        {
+          "kind": "sale",
+          "mode": "reduce"
+        },
+        {
+          "kind": "loan",
+          "mode": "exchange"
+        }
+      ],
+      "aiExchanges": 2,
+      "commands": 83,
+      "bytes": 251280,
+      "compactBytes": 109282
+    },
+    {
+      "season": 4,
+      "tier": 2,
+      "rank": 8,
+      "clubs": 9,
+      "gf": 9,
+      "ga": 20,
+      "balance": 114764,
+      "arrears": 0,
+      "roster": 21,
+      "deals": [
+        {
+          "kind": "sale",
+          "mode": "reduce"
+        },
+        {
+          "kind": "sale",
+          "mode": "reduce"
+        },
+        {
+          "kind": "purchase",
+          "mode": "expand"
+        },
+        {
+          "kind": "free",
+          "mode": "expand"
+        },
+        {
+          "kind": "loan",
+          "mode": "exchange"
+        }
+      ],
+      "aiExchanges": 2,
+      "commands": 84,
+      "bytes": 306028,
+      "compactBytes": 136030
+    },
+    {
+      "season": 5,
+      "tier": 2,
+      "rank": 8,
+      "clubs": 9,
+      "gf": 13,
+      "ga": 21,
+      "balance": 154971,
+      "arrears": 0,
+      "roster": 18,
+      "deals": [
+        {
+          "kind": "sale",
+          "mode": "reduce"
+        },
+        {
+          "kind": "sale",
+          "mode": "reduce"
+        },
+        {
+          "kind": "sale",
+          "mode": "reduce"
+        },
+        {
+          "kind": "loan",
+          "mode": "exchange"
+        }
+      ],
+      "aiExchanges": 2,
+      "commands": 83,
+      "bytes": 358754,
+      "compactBytes": 163282
+    }
+  ],
+  "commands": 420,
+  "compactChecks": 10,
+  "minuteChecks": 80,
+  "finalStorage": {
+    "bytes": 362545,
+    "compactBytes": 170530
+  }
+}

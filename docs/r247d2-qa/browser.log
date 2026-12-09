@@ -1,0 +1,9 @@
+PASS Opt-in, cancel, failed write and slot isolation; calibrated edition retained
+PASS Free signing without release; exact command parity and visible 19/24
+PASS Paid signing without release; exact command parity, mobile layout
+PASS Compact 20-player career restored at minute 15, advances once to minute 30
+PASS Autonomous exchange visible after advancing first round; history supports null departures
+PASS Natural year-two import and surplus sale without replacement; exact command parity
+PASS RO/EN, mobile-width view, no save rewrite
+PASS Restart retains opt-in but resets roster and exchange history; independent slots
+Chromium isolated: 8 PASS, 0 page errors
