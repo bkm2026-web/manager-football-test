@@ -113,12 +113,15 @@ function briefing(s){
     if(expiring.length)add('contracts','contracts','squad',{count:expiring.length,playerIds:expiring.map(p=>p.id),deadlineSeason:season,deadline:'season-rollover'});
   }
   if(s.phase==='ready'&&!s.world?.current){
-    const market=C.market(s);if(market.open)add('market:'+market.window,'market','market',{window:market.window});
+    const market=C.marketStatus(s);if(market.open)add('market:'+market.window,'market','market',{window:market.window});
   }
   if(club?.canManage&&!club.sponsor)add('sponsor','sponsor','club',{});
   const cup=s.world?.current;
   if(cup?.status==='complete'){const winner=cup.rounds.at(-1)?.[0]?.winner;if(winner)add('cup:'+String(cup.kind||'world'),'cup-result','competition',{competition:cup.kind||'world',winner,clubName:cup.teams.find(t=>t.id===winner)?.name||winner,won:winner===s.clubId});}
   const training=C.trainingRecommendation(s);
+  // Stable ordering: financial distress and deadlines must not be hidden by roster notices.
+  const priority={'wage-arrears':0,'next-due':1,contracts:2,availability:3,sponsor:4,market:5,'cup-result':6};
+  messages.sort((a,b)=>(priority[a.kind]??99)-(priority[b.kind]??99));
   return {clock:day,messages,training};
 }
 // Public and owner read models contain no live opponent plan or RNG. The old local

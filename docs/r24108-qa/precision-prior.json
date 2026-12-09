@@ -1,0 +1,101 @@
+{
+  "node": "v22.16.0",
+  "scope": "Natural five-season checkpoint, same process and storage in memory; seven alternating median samples, no browser/mobile latency claim",
+  "seasons": 5,
+  "bytes": 403402,
+  "compactBytes": 181078,
+  "warning": {
+    "commands": 63,
+    "arrears": 1334,
+    "availabilityCount": 4,
+    "first": "wage-arrears"
+  },
+  "menuWarm": {
+    "baseMs": 32.600105375,
+    "candidateMs": 0.0036052500000209875,
+    "samplesBase": [
+      36.537142125,
+      33.80418362499998,
+      32.600105375,
+      36.905005500000016,
+      30.474391624999953,
+      31.133383874999993,
+      31.023494124999957
+    ],
+    "samplesCandidate": [
+      0.005028624999994236,
+      0.002775249999984908,
+      0.004507875000001604,
+      0.004560499999996637,
+      0.0036052500000209875,
+      0.003034499999955642,
+      0.0032772499999964566
+    ],
+    "iterationsPerSample": 8
+  },
+  "briefing": {
+    "baseMs": 4.7505168124999955,
+    "candidateMs": 5.05265162500001,
+    "samplesBase": [
+      4.7505168124999955,
+      4.735149937499983,
+      4.711709374999998,
+      5.388849375000007,
+      6.587441562500004,
+      4.5820952499999805,
+      5.953593249999983
+    ],
+    "samplesCandidate": [
+      5.446417437500003,
+      5.326047375000002,
+      3.686526750000013,
+      3.7507939375000205,
+      5.05265162500001,
+      3.0842913749999923,
+      5.225191687500001
+    ],
+    "iterationsPerSample": 16
+  },
+  "cupEnergy": {
+    "commands": 53,
+    "leagueMean": 74.89055555555555,
+    "leagueMin": 38.82,
+    "cupMean": 100,
+    "cupMin": 100,
+    "illustrativeCarryMean": 77.94611111111111,
+    "note": "5 energy is an illustrative sensitivity probe, not calibrated; league has already applied +17 recovery. Existing cups use separate snapshots and reset energy per competition."
+  },
+  "aiRotation": {
+    "thresholds": [
+      {
+        "trials": 40,
+        "rotations": 0,
+        "matchesWithRotation": 0,
+        "goalsBase": 107,
+        "goalsTrial": 107,
+        "pointsBase": 116,
+        "pointsTrial": 116,
+        "threshold": 70,
+        "minutes": [
+          60,
+          75
+        ]
+      },
+      {
+        "trials": 40,
+        "rotations": 0,
+        "matchesWithRotation": 0,
+        "goalsBase": 107,
+        "goalsTrial": 107,
+        "pointsBase": 116,
+        "pointsTrial": 116,
+        "threshold": 80,
+        "minutes": [
+          60,
+          75
+        ]
+      }
+    ],
+    "note": "Controlled continuations from minute 15, one cup roster pair, seeds varied, no inference about overall balance. Prototype uses ordinary legal coach action, not enabled in runtime."
+  }
+}

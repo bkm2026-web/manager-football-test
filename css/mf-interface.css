@@ -86,6 +86,6 @@
 }
 
 /* R21: în carieră, limba și moneda se schimbă din Meniul jocului; bara de sus apare doar pe ecranul de start. */
-html:has(#top:not([hidden])) .mf-language-bar{display:none}
+body:not(.mf-manager-only):has(#top:not([hidden])) .mf-language-bar{display:none}
 .mf-pref-proxies{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.75rem}
 .mf-pref-proxies label{display:flex;flex-direction:column;gap:.25rem;min-width:9rem}

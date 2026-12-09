@@ -32,5 +32,16 @@ function forSlot(adapter,id){
     remove(expected){if(typeof expected!=='string'||raw()!==expected)throw Error('conflict');adapter.removeItem(k);if(raw()!==null)throw Error('readback');}});
 }
 function list(adapter){return ids.map(id=>forSlot(adapter,id).inspect());}
-return Object.freeze({ids,key,forSlot,list,decode,portable,info,isCompact:Z.isCompact,MAX_IMPORT_BYTES:MAX_FILE_BYTES});
+const summaries=new WeakMap();
+function summaryList(adapter,variant,project){
+  let cache=summaries.get(adapter);if(!cache){cache=new Map();summaries.set(adapter,cache);}
+  return ids.map(id=>{
+    let raw;try{raw=adapter.getItem(key(id));}catch(e){cache.delete(id);return {id,status:'unavailable',summary:null};}
+    if(raw===null){cache.delete(id);return {id,status:'empty',summary:null};}
+    const old=cache.get(id);if(old&&old.raw===raw&&old.variant===variant&&old.project===project)return {id,status:'occupied',summary:{...old.summary}};
+    cache.delete(id);let state;try{state=decode(raw);}catch(e){return {id,status:'damaged',summary:null};}
+    const summary=Object.freeze({...project(state)});cache.set(id,{raw,variant,project,summary});return {id,status:'occupied',summary:{...summary}};
+  });
+}
+return Object.freeze({ids,key,forSlot,list,summaryList,decode,portable,info,isCompact:Z.isCompact,MAX_IMPORT_BYTES:MAX_FILE_BYTES});
 });

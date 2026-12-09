@@ -31,7 +31,13 @@ function forSlot(adapter,id){
   function apply(expectedRaw,action){
     if(typeof expectedRaw!=='string'||store.raw()!==expectedRaw)throw Error('conflict');
     const state=S.decode(expectedRaw);
-    return commitIntent(expectedRaw,K.intent(worldId,state.rev,'local:'+id+':'+state.rev+':'+(++serial),action),state);
+    const i=K.intent(worldId,state.rev,'local:'+id+':'+state.rev+':'+(++serial),action);
+    // UI convenience path only. Explicit submit() still commits and records its receipt.
+    if(C.unchangedSelection(state,{...i.payload,type:i.type})){
+      if(store.raw()!==expectedRaw)throw Error('conflict');
+      return {raw:expectedRaw,state,revision:state.rev,facts:[],replayed:false,unchanged:true};
+    }
+    return commitIntent(expectedRaw,i,state);
   }
   function view(state,name,params={}){return K.query(state,{...params,worldId,view:name},context);}
   return Object.freeze({...store,worldId,context,submit,apply,view,

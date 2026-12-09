@@ -1,3 +1,15 @@
+# R24.10.8.1 - Main Menu Preferences (9 decembrie 2026)
+
+Corectie CSS: antetul vechi nu mai ascunde bara de preferinte din meniul manager; layout adaptat, 8 teme, RO/EN si monede pastrate. Static 4/4, Chromium izolat 3/3, 48 combinatii, zero erori. `docs/r241081-release.md`. Niciun JS runtime modificat.
+
+---
+
+# R24.10.8 - Basic Precision (9 decembrie 2026)
+
+Corectii punctuale: sincronizare inscrieri/XI dupa reducere, progres antrenament pastrat, selectie locala identica fara scriere, informari ordonate, rezumate slot cache exact-byte si status piata ieftin. Evaluari energie/rotatie AI fara activare. Static 4/4, functional 73/73, sezon 1/1, Chromium izolat 4/4. `docs/r24108-release.md`. Fara publicare sau gate nou.
+
+---
+
 # R24.10.7 - Performance & Final Polish (9 decembrie 2026)
 
 Optimizari in validarea istoricului, proiectia Club si checksum compact; fara modificari de reguli/format/UI. Benchmark comparativ pe checkpoint-uri de 1 si 5 sezoane; paritate exacta a salvarilor si a comenzii recommend. Static 4/4, functional 67/67, sezon 1/1. `docs/r24107-release.md`. Basic Refinement incheiat; Advanced dupa acord explicit. Candidat nepublicat.

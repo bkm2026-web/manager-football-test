@@ -16,7 +16,7 @@ function enable(s){if(!boundary(s))throw Error('squadBoundary');s.squad={version
 function command(s,a){if(!s.squad||!mutable(s))throw Error('squadBoundary');const q=s.squad;if(a.type==='squad-training'){if(!focuses.includes(a.focus))throw Error('training');if(q.teamFocus!==a.focus)for(const v of Object.values(q.players))if(v.focus==='team')v.progress=0;q.teamFocus=a.focus;return;}
  if(a.type==='renew-expiring'){for(const p of own(s)){const v=q.players[p.id];if(v.expires===season(s)&&p.age<36&&!s.marketBasic?.deals.some(d=>d.season===season(s)&&d.kind==='loan'&&d.in?.id===p.id)){v.expires=season(s)+1;v.wage=wage(p,s);}}return;}
  const p=own(s).find(p=>p.id===a.id),v=p&&q.players[p.id];if(!v)throw Error('squadPlayer');
- if(a.type==='player-training'){if(a.focus!=='team'&&!focuses.includes(a.focus))throw Error('training');v.focus=a.focus;v.progress=0;}
+ if(a.type==='player-training'){if(a.focus!=='team'&&!focuses.includes(a.focus))throw Error('training');if(v.focus!==a.focus){v.focus=a.focus;v.progress=0;}}
  else if(a.type==='renew-contract'){if(p.age>=36||!inRange(a.years,1,3))throw Error('contract');const expires=season(s)+a.years-1;if(expires<=v.expires)throw Error('contract');v.expires=expires;v.wage=wage(p,s);}
  else throw Error('command');
 }

@@ -1,3 +1,15 @@
+# Manager Football World - R24.10.8.1 Main Menu Preferences
+
+Corectie vizibilitate selectoare limba, moneda si tema in meniul principal. Motor si salvari intacte. Vezi `docs/r241081-release.md`. Candidat nepublicat.
+
+---
+
+# Manager Football World - R24.10.8 Basic Precision
+
+**Start small. Dream big. Conquer the football world.** Patch punctual Basic nepublicat, dupa auditul R24.10.7. Transferuri/inscrieri, antrenament, comenzi identice, informari si performanta meniului rafinate; formule sportive si economice, format si opt teme pastrate. Vezi `docs/r24108-release.md`. Advanced numai dupa acordul explicit al proprietarului.
+
+---
+
 # Manager Football World - R24.10.7 Performance & Final Polish
 
 **Start small. Dream big. Conquer the football world.** Ultimul increment Basic Refinement, candidat nepublicat. Validare, proiectie Club si checksum mai eficiente in masuratorile tinta; fara schimbare de mecanica, UI sau format. Vezi `docs/r24107-release.md`. Next: decizia proprietarului privind Basic si Advanced.

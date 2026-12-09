@@ -1,3 +1,15 @@
+# HANDOVER - R24.10.8.1 / Main menu preferences hotfix (prioritate actuala)
+
+Baza R24.10.8 SHA-256 `f6531846a3e50f647b8bbae8ccb29487f7f6bc7316c20735332a0467a0705dd9`. Corectie CSS a vizibilitatii limbii/monedei/temei in meniul principal: antetul vechi ascuns prin CSS nu mai decide vizibilitatea barei. Layout explicit pe mobil si desktop, tema pe rand separat sub 351px. Cele opt teme si preferintele pastrate; bara ramane ascunsa in cariera. Static 4/4, Chromium izolat 3/3 (48 combinatii, zero erori de pagina), proba defect pe baza 1/1. Toate JS runtime identice; motor, format, chei si salvari nemodificate. Vezi `docs/r241081-release.md`. Nu sterge datele site-ului; nu publica fara acord. Advanced ramane in asteptare.
+
+---
+
+# HANDOVER - R24.10.8 / Basic Precision (prioritate actuala)
+
+Baza R24.10.7 SHA-256 `ebc8f5b5478a5b604aa749d42bf642172971e9c625faccf18d76a93ded8564f7`. Corectie sincronizare inscrieri/XI dupa vanzare sau imprumut de iesire, pastrare progres focus identic, selectii locale neschimbate fara scriere/revizie (submit explicit si preluare manuala intacte), prioritati briefing si rezumat meniu cache pe bytes identici, fara generare oferte inutile. Static 4/4, Basic 73/73, sezon 1/1 (93 comenzi/16 restaurari), Chromium izolat 4/4. Reconsultare 3 sloturi compacte de 5 sezoane in memorie 32.31->0.0037 ms (numai warm cache; prima citire/deschidere valideaza integral), briefing latenta mixta. Energie cupa si rotatie AI evaluate, nu activate (model separat si beneficiu sportiv nedemonstrat). Motor scor/economie/sanctiuni, format, codec, chei si opt teme pastrate. Vezi `docs/r24108-release.md` si `docs/r24108-qa/`. Patch punctual, fara gate nou. Nu publica fara acord. Advanced ramane in asteptare pana la decizia proprietarului. Nu relua automat probele istorice.
+
+---
+
 # HANDOVER - R24.10.7 / Performance & Final Polish (prioritate actuala)
 
 Baza R24.10.6 SHA-256 `9c8dff1e7263ceea760f0032fca602f41ba777e5eeda32eb25306dcb02f09c1d`. Index temporar de apartenenta la club in validarea cupelor, seturi reutilizate in aceeasi validare a clasamentelor, proiectie Club fara constructia ofertelor, checksum indexat identic. Motor sportiv/economic si formate/chei, UI, opt teme, slogan si tunel intacte. 29/34 JS identice. Benchmark alternat Node22 pe doua checkpoint-uri naturale; la 5 sezoane: apartenenta 1.016->0.111 ms, validare 6.640->5.164, Club 6.990->3.873, comanda recommend compacta 48.921->40.381; bytes, proiectii si comanda identice. La un sezon validarea integrala a fost usor mai lenta. Static 4/4, functional 67/67, sezon 1/1 (93 comenzi, 16 restaurari); fara Chromium repetat sau audituri istorice. Vezi `docs/r24107-release.md` si `docs/r24107-qa/`.

@@ -1,0 +1,15 @@
+{
+  "browser": "Chromium, injected runtime assets; actual DOM clicks and computed layout",
+  "checks": [
+    "Regression reproduced on original archive: hidden classic header suppresses all three menu preferences"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ],
+  "legacyHeaderFalse": {
+    "computedBarDisplay": "none",
+    "computedHeaderDisplay": "none"
+  }
+}

@@ -252,3 +252,12 @@ body.mf-manager-only #r23-panel .r24104-market-tabs{display:grid;grid-template-c
 .r24106-season{padding:0 6px!important;margin:6px 0!important}.r24106-season summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;cursor:pointer;list-style:none}.r24106-season summary>span{display:grid;gap:2px}.r24106-season summary>span:last-child{text-align:right}.r24106-season summary small{font-size:.73rem;color:var(--muted)}.r24106-season summary::after{content:'+';font-weight:700}.r24106-season[open] summary::after{content:'−'}
 .r24106-timeline{display:grid;gap:0;margin:6px 0 12px}.r24106-timeline>div{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:9px;min-height:45px;padding:5px 0;border-bottom:1px solid var(--line)}.r24106-timeline>div>span{border-left:3px solid var(--r2482-accent);padding-left:7px;font-size:.8rem;font-weight:700}.r24106-timeline b{font-size:.88rem;overflow-wrap:anywhere}.r24106-timeline small{display:block;color:var(--muted);font-size:.73rem}
 @media(max-width:370px){.r24106-deadlines,.r24106-league-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.r24106-fixture{grid-template-columns:32px minmax(0,1fr) auto;gap:5px}.r24106-fixture-name b{font-size:.81rem}}
+
+/* R24.10.8.1: the current menu owns global presentation settings.
+   The CSS-hidden legacy header must not hide these controls. */
+body.mf-manager-only:not(.r23-active) .mf-language-bar{display:flex}
+@media(max-width:700px){body.mf-manager-only:not(.r23-active) .mf-language-bar{display:grid}}
+@media(max-width:350px){
+ body.mf-manager-only:not(.r23-active) .mf-language-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.mf-manager-only:not(.r23-active) .mf-language-bar>.mf-interface-setting{grid-column:1/-1}
+}
