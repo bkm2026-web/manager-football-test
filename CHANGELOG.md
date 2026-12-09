@@ -1,3 +1,9 @@
+# R23.6.1 - Continuitatea cluburilor internationale (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r23.6.1`, candidat peste arhiva R23.6. Loturi externe deterministe dupa club si sezon, reinnoire sportiva si memorie a intalnirilor; loturi domestice reale pentru co-calificati, pana la doua cluburi pe asociatie. Politica fictiva: >=12 cluburi in prima liga din catalog -> doua pozitii eligibile pe cupa; celelalte una. Meciurile si economia nu se schimba. Turneele vechi continua exact, format `mf-r23.6.1` numai la intrarea intr-o cupa noua. Static 347/347, R23 91/91, R22 25/25, offline/upgrade VM 8/8 + 8/8, Chromium izolat 33/33, 24 sezoane naturale si 1.900 stari domestice identice. HTTP blocat; testarea reala si publicarea raman restante. Vezi `docs/r2361-release.md`.
+
+---
+
 # R23.6 — Integrare 1.0 Beta (9 decembrie 2026)
 
 Build `3.1-seven-worlds-rc8-master-integration-r11-3-r23.6`, candidat local peste arhiva R23.5.1. Trei sloturi R23 locale, cheia veche pentru slotul 1, fondare/restaurare fără suprascriere, export individual, ștergere confirmată, conflicte și recitire. Noul motor pe primul plan, scurtătură și cariere clasice R22 păstrate; moneda de prezentare folosește conversia existentă. Nucleu sportiv, economie, catalog, codec și Drive/OAuth neschimbate. Static 347/347, R23 82/82, R22 țintit 25/25, offline VM 8/8, upgrade VM 8/8 și Chromium izolat 53/53. HTTP blocat, PWA/Drive/telefon real și npm test integral restante. Vezi `docs/r236-release.md`. Nicio publicare.

@@ -1,0 +1,1272 @@
+{
+  "node": "v22.16.0",
+  "scope": "Natural simulated matches, scripted recruitment and selection; no forced domestic scores in these three trajectories",
+  "cases": [
+    {
+      "country": "CAN",
+      "seed": 2026,
+      "rows": [
+        {
+          "season": 1,
+          "tier": 1,
+          "rank": 5,
+          "clubs": 9,
+          "played": 16,
+          "points": 16,
+          "wins": 3,
+          "draws": 7,
+          "losses": 6,
+          "gf": 22,
+          "ga": 31,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 2,
+          "tier": 1,
+          "rank": 7,
+          "clubs": 9,
+          "played": 16,
+          "points": 18,
+          "wins": 5,
+          "draws": 3,
+          "losses": 8,
+          "gf": 21,
+          "ga": 27,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 3,
+          "tier": 1,
+          "rank": 5,
+          "clubs": 9,
+          "played": 16,
+          "points": 22,
+          "wins": 7,
+          "draws": 1,
+          "losses": 8,
+          "gf": 30,
+          "ga": 27,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 4,
+          "tier": 1,
+          "rank": 2,
+          "clubs": 9,
+          "played": 16,
+          "points": 36,
+          "wins": 11,
+          "draws": 3,
+          "losses": 2,
+          "gf": 25,
+          "ga": 10,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 5,
+          "tier": 1,
+          "rank": 1,
+          "clubs": 9,
+          "played": 16,
+          "points": 40,
+          "wins": 13,
+          "draws": 1,
+          "losses": 2,
+          "gf": 35,
+          "ga": 15,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 6,
+          "tier": 1,
+          "rank": 3,
+          "clubs": 9,
+          "played": 16,
+          "points": 31,
+          "wins": 9,
+          "draws": 4,
+          "losses": 3,
+          "gf": 37,
+          "ga": 9,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 7,
+          "tier": 1,
+          "rank": 1,
+          "clubs": 9,
+          "played": 16,
+          "points": 43,
+          "wins": 14,
+          "draws": 1,
+          "losses": 1,
+          "gf": 40,
+          "ga": 8,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 8,
+          "tier": 1,
+          "rank": 1,
+          "clubs": 9,
+          "played": 16,
+          "points": 40,
+          "wins": 13,
+          "draws": 1,
+          "losses": 2,
+          "gf": 52,
+          "ga": 11,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        }
+      ],
+      "domesticMatches": 576,
+      "managerMatches": 128,
+      "signs": 13,
+      "cups": [
+        {
+          "season": 5,
+          "kind": "regional",
+          "winner": "r23:club",
+          "won": true,
+          "played": 2,
+          "fixtures": 3,
+          "externalQualifyingFixtures": 0,
+          "rounds": [
+            [
+              {
+                "home": "HON:1:2",
+                "away": "r23:club",
+                "h": 1,
+                "a": 1,
+                "pen": {
+                  "h": 3,
+                  "a": 4,
+                  "kicks": 5
+                },
+                "winner": "r23:club"
+              },
+              {
+                "home": "CRC:1:9",
+                "away": "CRC:1:4",
+                "h": 1,
+                "a": 1,
+                "pen": {
+                  "h": 2,
+                  "a": 5,
+                  "kicks": 5
+                },
+                "winner": "CRC:1:4"
+              }
+            ],
+            [
+              {
+                "home": "r23:club",
+                "away": "CRC:1:4",
+                "h": 2,
+                "a": 0,
+                "pen": null,
+                "winner": "r23:club"
+              }
+            ]
+          ]
+        },
+        {
+          "season": 5,
+          "kind": "world",
+          "winner": "URU:1:4",
+          "won": false,
+          "played": 1,
+          "fixtures": 7,
+          "externalQualifyingFixtures": 19,
+          "rounds": [
+            [
+              {
+                "home": "r23:club",
+                "away": "URU:1:4",
+                "h": 0,
+                "a": 0,
+                "pen": {
+                  "h": 2,
+                  "a": 4,
+                  "kicks": 5
+                },
+                "winner": "URU:1:4"
+              },
+              {
+                "home": "SVK:1:2",
+                "away": "NGA:1:8",
+                "h": 1,
+                "a": 2,
+                "pen": null,
+                "winner": "NGA:1:8"
+              },
+              {
+                "home": "SOL:1:1",
+                "away": "SUI:1:2",
+                "h": 1,
+                "a": 3,
+                "pen": null,
+                "winner": "SUI:1:2"
+              },
+              {
+                "home": "CHN:1:3",
+                "away": "BRA:1:5",
+                "h": 0,
+                "a": 1,
+                "pen": null,
+                "winner": "BRA:1:5"
+              }
+            ],
+            [
+              {
+                "home": "URU:1:4",
+                "away": "NGA:1:8",
+                "h": 2,
+                "a": 0,
+                "pen": null,
+                "winner": "URU:1:4"
+              },
+              {
+                "home": "SUI:1:2",
+                "away": "BRA:1:5",
+                "h": 2,
+                "a": 1,
+                "pen": null,
+                "winner": "SUI:1:2"
+              }
+            ],
+            [
+              {
+                "home": "URU:1:4",
+                "away": "SUI:1:2",
+                "h": 1,
+                "a": 0,
+                "pen": null,
+                "winner": "URU:1:4"
+              }
+            ]
+          ]
+        },
+        {
+          "season": 7,
+          "kind": "regional",
+          "winner": "CRC:1:1",
+          "won": false,
+          "played": 1,
+          "fixtures": 3,
+          "externalQualifyingFixtures": 0,
+          "rounds": [
+            [
+              {
+                "home": "CRC:1:1",
+                "away": "r23:club",
+                "h": 1,
+                "a": 0,
+                "pen": null,
+                "winner": "CRC:1:1"
+              },
+              {
+                "home": "MEX:1:7",
+                "away": "MEX:1:2",
+                "h": 1,
+                "a": 3,
+                "pen": null,
+                "winner": "MEX:1:2"
+              }
+            ],
+            [
+              {
+                "home": "CRC:1:1",
+                "away": "MEX:1:2",
+                "h": 5,
+                "a": 1,
+                "pen": null,
+                "winner": "CRC:1:1"
+              }
+            ]
+          ]
+        },
+        {
+          "season": 8,
+          "kind": "regional",
+          "winner": "USA:1:5",
+          "won": false,
+          "played": 1,
+          "fixtures": 3,
+          "externalQualifyingFixtures": 0,
+          "rounds": [
+            [
+              {
+                "home": "USA:1:2",
+                "away": "MEX:1:10",
+                "h": 4,
+                "a": 0,
+                "pen": null,
+                "winner": "USA:1:2"
+              },
+              {
+                "home": "USA:1:5",
+                "away": "r23:club",
+                "h": 5,
+                "a": 0,
+                "pen": null,
+                "winner": "USA:1:5"
+              }
+            ],
+            [
+              {
+                "home": "USA:1:2",
+                "away": "USA:1:5",
+                "h": 2,
+                "a": 2,
+                "pen": {
+                  "h": 3,
+                  "a": 4,
+                  "kicks": 5
+                },
+                "winner": "USA:1:5"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "country": "GIB",
+      "seed": 2026,
+      "rows": [
+        {
+          "season": 1,
+          "tier": 1,
+          "rank": 8,
+          "clubs": 11,
+          "played": 20,
+          "points": 16,
+          "wins": 5,
+          "draws": 1,
+          "losses": 14,
+          "gf": 23,
+          "ga": 36,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 2,
+          "tier": 1,
+          "rank": 6,
+          "clubs": 11,
+          "played": 20,
+          "points": 26,
+          "wins": 8,
+          "draws": 2,
+          "losses": 10,
+          "gf": 22,
+          "ga": 24,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 3,
+          "tier": 1,
+          "rank": 4,
+          "clubs": 11,
+          "played": 20,
+          "points": 31,
+          "wins": 9,
+          "draws": 4,
+          "losses": 7,
+          "gf": 39,
+          "ga": 32,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 4,
+          "tier": 1,
+          "rank": 3,
+          "clubs": 11,
+          "played": 20,
+          "points": 39,
+          "wins": 12,
+          "draws": 3,
+          "losses": 5,
+          "gf": 36,
+          "ga": 15,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 5,
+          "tier": 1,
+          "rank": 3,
+          "clubs": 11,
+          "played": 20,
+          "points": 42,
+          "wins": 12,
+          "draws": 6,
+          "losses": 2,
+          "gf": 44,
+          "ga": 12,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 6,
+          "tier": 1,
+          "rank": 2,
+          "clubs": 11,
+          "played": 20,
+          "points": 44,
+          "wins": 14,
+          "draws": 2,
+          "losses": 4,
+          "gf": 68,
+          "ga": 20,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 7,
+          "tier": 1,
+          "rank": 2,
+          "clubs": 11,
+          "played": 20,
+          "points": 51,
+          "wins": 16,
+          "draws": 3,
+          "losses": 1,
+          "gf": 65,
+          "ga": 12,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 8,
+          "tier": 1,
+          "rank": 1,
+          "clubs": 11,
+          "played": 20,
+          "points": 53,
+          "wins": 17,
+          "draws": 2,
+          "losses": 1,
+          "gf": 70,
+          "ga": 11,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        }
+      ],
+      "domesticMatches": 880,
+      "managerMatches": 160,
+      "signs": 16,
+      "cups": [
+        {
+          "season": 4,
+          "kind": "horizon",
+          "winner": "ITA:1:8",
+          "won": false,
+          "played": 3,
+          "fixtures": 7,
+          "externalQualifyingFixtures": 0,
+          "rounds": [
+            [
+              {
+                "home": "GER:1:8",
+                "away": "ITA:1:8",
+                "h": 0,
+                "a": 4,
+                "pen": null,
+                "winner": "ITA:1:8"
+              },
+              {
+                "home": "NOR:1:8",
+                "away": "NIR:1:6",
+                "h": 2,
+                "a": 1,
+                "pen": null,
+                "winner": "NOR:1:8"
+              },
+              {
+                "home": "SWE:1:3",
+                "away": "r23:club",
+                "h": 0,
+                "a": 2,
+                "pen": null,
+                "winner": "r23:club"
+              },
+              {
+                "home": "MLT:1:10",
+                "away": "SWE:1:13",
+                "h": 1,
+                "a": 1,
+                "pen": {
+                  "h": 5,
+                  "a": 4,
+                  "kicks": 5
+                },
+                "winner": "MLT:1:10"
+              }
+            ],
+            [
+              {
+                "home": "ITA:1:8",
+                "away": "NOR:1:8",
+                "h": 3,
+                "a": 2,
+                "pen": null,
+                "winner": "ITA:1:8"
+              },
+              {
+                "home": "r23:club",
+                "away": "MLT:1:10",
+                "h": 3,
+                "a": 0,
+                "pen": null,
+                "winner": "r23:club"
+              }
+            ],
+            [
+              {
+                "home": "ITA:1:8",
+                "away": "r23:club",
+                "h": 1,
+                "a": 0,
+                "pen": null,
+                "winner": "ITA:1:8"
+              }
+            ]
+          ]
+        },
+        {
+          "season": 5,
+          "kind": "horizon",
+          "winner": "UKR:1:11",
+          "won": false,
+          "played": 1,
+          "fixtures": 7,
+          "externalQualifyingFixtures": 0,
+          "rounds": [
+            [
+              {
+                "home": "r23:club",
+                "away": "UKR:1:1",
+                "h": 0,
+                "a": 3,
+                "pen": null,
+                "winner": "UKR:1:1"
+              },
+              {
+                "home": "FIN:1:5",
+                "away": "UKR:1:11",
+                "h": 0,
+                "a": 0,
+                "pen": {
+                  "h": 4,
+                  "a": 5,
+                  "kicks": 5
+                },
+                "winner": "UKR:1:11"
+              },
+              {
+                "home": "LTU:1:6",
+                "away": "CZE:1:9",
+                "h": 1,
+                "a": 2,
+                "pen": null,
+                "winner": "CZE:1:9"
+              },
+              {
+                "home": "BLR:1:4",
+                "away": "AND:1:6",
+                "h": 1,
+                "a": 0,
+                "pen": null,
+                "winner": "BLR:1:4"
+              }
+            ],
+            [
+              {
+                "home": "UKR:1:1",
+                "away": "UKR:1:11",
+                "h": 0,
+                "a": 0,
+                "pen": {
+                  "h": 4,
+                  "a": 5,
+                  "kicks": 5
+                },
+                "winner": "UKR:1:11"
+              },
+              {
+                "home": "CZE:1:9",
+                "away": "BLR:1:4",
+                "h": 2,
+                "a": 0,
+                "pen": null,
+                "winner": "CZE:1:9"
+              }
+            ],
+            [
+              {
+                "home": "UKR:1:11",
+                "away": "CZE:1:9",
+                "h": 2,
+                "a": 1,
+                "pen": null,
+                "winner": "UKR:1:11"
+              }
+            ]
+          ]
+        },
+        {
+          "season": 6,
+          "kind": "federation",
+          "winner": "ENG:1:1",
+          "won": false,
+          "played": 1,
+          "fixtures": 7,
+          "externalQualifyingFixtures": 0,
+          "rounds": [
+            [
+              {
+                "home": "CZE:1:5",
+                "away": "NED:1:2",
+                "h": 2,
+                "a": 4,
+                "pen": null,
+                "winner": "NED:1:2"
+              },
+              {
+                "home": "DEN:1:3",
+                "away": "KAZ:1:12",
+                "h": 2,
+                "a": 0,
+                "pen": null,
+                "winner": "DEN:1:3"
+              },
+              {
+                "home": "BUL:1:3",
+                "away": "BUL:1:2",
+                "h": 1,
+                "a": 0,
+                "pen": null,
+                "winner": "BUL:1:3"
+              },
+              {
+                "home": "r23:club",
+                "away": "ENG:1:1",
+                "h": 1,
+                "a": 4,
+                "pen": null,
+                "winner": "ENG:1:1"
+              }
+            ],
+            [
+              {
+                "home": "NED:1:2",
+                "away": "DEN:1:3",
+                "h": 1,
+                "a": 1,
+                "pen": {
+                  "h": 3,
+                  "a": 5,
+                  "kicks": 5
+                },
+                "winner": "DEN:1:3"
+              },
+              {
+                "home": "BUL:1:3",
+                "away": "ENG:1:1",
+                "h": 0,
+                "a": 3,
+                "pen": null,
+                "winner": "ENG:1:1"
+              }
+            ],
+            [
+              {
+                "home": "DEN:1:3",
+                "away": "ENG:1:1",
+                "h": 0,
+                "a": 2,
+                "pen": null,
+                "winner": "ENG:1:1"
+              }
+            ]
+          ]
+        },
+        {
+          "season": 7,
+          "kind": "federation",
+          "winner": "GRE:1:5",
+          "won": false,
+          "played": 1,
+          "fixtures": 7,
+          "externalQualifyingFixtures": 0,
+          "rounds": [
+            [
+              {
+                "home": "ROU:1:2",
+                "away": "GRE:1:5",
+                "h": 0,
+                "a": 3,
+                "pen": null,
+                "winner": "GRE:1:5"
+              },
+              {
+                "home": "RUS:1:2",
+                "away": "r23:club",
+                "h": 4,
+                "a": 0,
+                "pen": null,
+                "winner": "RUS:1:2"
+              },
+              {
+                "home": "BEL:1:1",
+                "away": "RUS:1:4",
+                "h": 0,
+                "a": 1,
+                "pen": null,
+                "winner": "RUS:1:4"
+              },
+              {
+                "home": "MDA:1:3",
+                "away": "ARM:1:4",
+                "h": 2,
+                "a": 0,
+                "pen": null,
+                "winner": "MDA:1:3"
+              }
+            ],
+            [
+              {
+                "home": "GRE:1:5",
+                "away": "RUS:1:2",
+                "h": 3,
+                "a": 2,
+                "pen": null,
+                "winner": "GRE:1:5"
+              },
+              {
+                "home": "RUS:1:4",
+                "away": "MDA:1:3",
+                "h": 1,
+                "a": 1,
+                "pen": {
+                  "h": 4,
+                  "a": 3,
+                  "kicks": 5
+                },
+                "winner": "RUS:1:4"
+              }
+            ],
+            [
+              {
+                "home": "GRE:1:5",
+                "away": "RUS:1:4",
+                "h": 1,
+                "a": 0,
+                "pen": null,
+                "winner": "GRE:1:5"
+              }
+            ]
+          ]
+        },
+        {
+          "season": 8,
+          "kind": "elite",
+          "winner": "SWE:1:3",
+          "won": false,
+          "played": 1,
+          "fixtures": 7,
+          "externalQualifyingFixtures": 0,
+          "rounds": [
+            [
+              {
+                "home": "FRO:1:3",
+                "away": "GER:1:3",
+                "h": 0,
+                "a": 5,
+                "pen": null,
+                "winner": "GER:1:3"
+              },
+              {
+                "home": "BIH:1:2",
+                "away": "KAZ:1:2",
+                "h": 2,
+                "a": 3,
+                "pen": null,
+                "winner": "KAZ:1:2"
+              },
+              {
+                "home": "SWE:1:4",
+                "away": "EST:1:3",
+                "h": 3,
+                "a": 1,
+                "pen": null,
+                "winner": "SWE:1:4"
+              },
+              {
+                "home": "r23:club",
+                "away": "SWE:1:3",
+                "h": 2,
+                "a": 2,
+                "pen": {
+                  "h": 3,
+                  "a": 4,
+                  "kicks": 6
+                },
+                "winner": "SWE:1:3"
+              }
+            ],
+            [
+              {
+                "home": "GER:1:3",
+                "away": "KAZ:1:2",
+                "h": 2,
+                "a": 0,
+                "pen": null,
+                "winner": "GER:1:3"
+              },
+              {
+                "home": "SWE:1:4",
+                "away": "SWE:1:3",
+                "h": 0,
+                "a": 3,
+                "pen": null,
+                "winner": "SWE:1:3"
+              }
+            ],
+            [
+              {
+                "home": "GER:1:3",
+                "away": "SWE:1:3",
+                "h": 1,
+                "a": 2,
+                "pen": null,
+                "winner": "SWE:1:3"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AND",
+      "seed": 2026,
+      "rows": [
+        {
+          "season": 1,
+          "tier": 2,
+          "rank": 5,
+          "clubs": 9,
+          "played": 16,
+          "points": 18,
+          "wins": 4,
+          "draws": 6,
+          "losses": 6,
+          "gf": 19,
+          "ga": 23,
+          "to": 2,
+          "promotionPlaces": 2,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 2,
+          "tier": 2,
+          "rank": 5,
+          "clubs": 9,
+          "played": 16,
+          "points": 23,
+          "wins": 6,
+          "draws": 5,
+          "losses": 5,
+          "gf": 17,
+          "ga": 27,
+          "to": 2,
+          "promotionPlaces": 2,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 3,
+          "tier": 2,
+          "rank": 4,
+          "clubs": 9,
+          "played": 16,
+          "points": 25,
+          "wins": 7,
+          "draws": 4,
+          "losses": 5,
+          "gf": 26,
+          "ga": 16,
+          "to": 2,
+          "promotionPlaces": 2,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 4,
+          "tier": 2,
+          "rank": 4,
+          "clubs": 9,
+          "played": 16,
+          "points": 28,
+          "wins": 8,
+          "draws": 4,
+          "losses": 4,
+          "gf": 27,
+          "ga": 14,
+          "to": 2,
+          "promotionPlaces": 2,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 5,
+          "tier": 2,
+          "rank": 1,
+          "clubs": 9,
+          "played": 16,
+          "points": 33,
+          "wins": 10,
+          "draws": 3,
+          "losses": 3,
+          "gf": 33,
+          "ga": 11,
+          "to": 1,
+          "promotionPlaces": 2,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 6,
+          "tier": 1,
+          "rank": 3,
+          "clubs": 10,
+          "played": 18,
+          "points": 36,
+          "wins": 10,
+          "draws": 6,
+          "losses": 2,
+          "gf": 32,
+          "ga": 13,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 2
+        },
+        {
+          "season": 7,
+          "tier": 1,
+          "rank": 1,
+          "clubs": 10,
+          "played": 18,
+          "points": 43,
+          "wins": 13,
+          "draws": 4,
+          "losses": 1,
+          "gf": 49,
+          "ga": 10,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 2
+        },
+        {
+          "season": 8,
+          "tier": 1,
+          "rank": 1,
+          "clubs": 10,
+          "played": 18,
+          "points": 52,
+          "wins": 17,
+          "draws": 1,
+          "losses": 0,
+          "gf": 59,
+          "ga": 6,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 2
+        }
+      ],
+      "domesticMatches": 630,
+      "managerMatches": 134,
+      "signs": 18,
+      "cups": [
+        {
+          "season": 6,
+          "kind": "horizon",
+          "winner": "CYP:1:1",
+          "won": false,
+          "played": 1,
+          "fixtures": 7,
+          "externalQualifyingFixtures": 0,
+          "rounds": [
+            [
+              {
+                "home": "CYP:1:1",
+                "away": "r23:club",
+                "h": 3,
+                "a": 0,
+                "pen": null,
+                "winner": "CYP:1:1"
+              },
+              {
+                "home": "SCO:1:8",
+                "away": "ESP:1:7",
+                "h": 1,
+                "a": 3,
+                "pen": null,
+                "winner": "ESP:1:7"
+              },
+              {
+                "home": "KAZ:1:2",
+                "away": "BLR:1:7",
+                "h": 2,
+                "a": 0,
+                "pen": null,
+                "winner": "KAZ:1:2"
+              },
+              {
+                "home": "MLT:1:9",
+                "away": "MLT:1:5",
+                "h": 0,
+                "a": 0,
+                "pen": {
+                  "h": 8,
+                  "a": 7,
+                  "kicks": 8
+                },
+                "winner": "MLT:1:9"
+              }
+            ],
+            [
+              {
+                "home": "CYP:1:1",
+                "away": "ESP:1:7",
+                "h": 1,
+                "a": 1,
+                "pen": {
+                  "h": 5,
+                  "a": 3,
+                  "kicks": 5
+                },
+                "winner": "CYP:1:1"
+              },
+              {
+                "home": "KAZ:1:2",
+                "away": "MLT:1:9",
+                "h": 6,
+                "a": 0,
+                "pen": null,
+                "winner": "KAZ:1:2"
+              }
+            ],
+            [
+              {
+                "home": "CYP:1:1",
+                "away": "KAZ:1:2",
+                "h": 4,
+                "a": 0,
+                "pen": null,
+                "winner": "CYP:1:1"
+              }
+            ]
+          ]
+        },
+        {
+          "season": 7,
+          "kind": "elite",
+          "winner": "MDA:1:1",
+          "won": false,
+          "played": 2,
+          "fixtures": 7,
+          "externalQualifyingFixtures": 0,
+          "rounds": [
+            [
+              {
+                "home": "HUN:1:8",
+                "away": "FRO:1:2",
+                "h": 1,
+                "a": 1,
+                "pen": {
+                  "h": 4,
+                  "a": 5,
+                  "kicks": 5
+                },
+                "winner": "FRO:1:2"
+              },
+              {
+                "home": "MDA:1:1",
+                "away": "ISL:1:2",
+                "h": 2,
+                "a": 0,
+                "pen": null,
+                "winner": "MDA:1:1"
+              },
+              {
+                "home": "r23:club",
+                "away": "ISL:1:4",
+                "h": 4,
+                "a": 2,
+                "pen": null,
+                "winner": "r23:club"
+              },
+              {
+                "home": "ALB:1:1",
+                "away": "BLR:1:4",
+                "h": 2,
+                "a": 2,
+                "pen": {
+                  "h": 5,
+                  "a": 4,
+                  "kicks": 7
+                },
+                "winner": "ALB:1:1"
+              }
+            ],
+            [
+              {
+                "home": "FRO:1:2",
+                "away": "MDA:1:1",
+                "h": 0,
+                "a": 7,
+                "pen": null,
+                "winner": "MDA:1:1"
+              },
+              {
+                "home": "r23:club",
+                "away": "ALB:1:1",
+                "h": 0,
+                "a": 2,
+                "pen": null,
+                "winner": "ALB:1:1"
+              }
+            ],
+            [
+              {
+                "home": "MDA:1:1",
+                "away": "ALB:1:1",
+                "h": 3,
+                "a": 0,
+                "pen": null,
+                "winner": "MDA:1:1"
+              }
+            ]
+          ]
+        },
+        {
+          "season": 8,
+          "kind": "elite",
+          "winner": "POR:1:2",
+          "won": false,
+          "played": 2,
+          "fixtures": 7,
+          "externalQualifyingFixtures": 0,
+          "rounds": [
+            [
+              {
+                "home": "ENG:1:13",
+                "away": "MDA:1:1",
+                "h": 2,
+                "a": 1,
+                "pen": null,
+                "winner": "ENG:1:13"
+              },
+              {
+                "home": "LUX:1:2",
+                "away": "r23:club",
+                "h": 1,
+                "a": 2,
+                "pen": null,
+                "winner": "r23:club"
+              },
+              {
+                "home": "ISL:1:1",
+                "away": "EST:1:3",
+                "h": 0,
+                "a": 0,
+                "pen": {
+                  "h": 3,
+                  "a": 4,
+                  "kicks": 5
+                },
+                "winner": "EST:1:3"
+              },
+              {
+                "home": "ENG:1:1",
+                "away": "POR:1:2",
+                "h": 0,
+                "a": 2,
+                "pen": null,
+                "winner": "POR:1:2"
+              }
+            ],
+            [
+              {
+                "home": "ENG:1:13",
+                "away": "r23:club",
+                "h": 2,
+                "a": 0,
+                "pen": null,
+                "winner": "ENG:1:13"
+              },
+              {
+                "home": "EST:1:3",
+                "away": "POR:1:2",
+                "h": 0,
+                "a": 4,
+                "pen": null,
+                "winner": "POR:1:2"
+              }
+            ],
+            [
+              {
+                "home": "ENG:1:13",
+                "away": "POR:1:2",
+                "h": 2,
+                "a": 2,
+                "pen": {
+                  "h": 4,
+                  "a": 5,
+                  "kicks": 6
+                },
+                "winner": "POR:1:2"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "parity": {
+    "seasons": 24,
+    "states": 1900
+  },
+  "cupRestores": 119,
+  "clubReappearances": 2,
+  "retainedPlayers": 31,
+  "renewedPlayers": 5,
+  "repeatMeetings": 1,
+  "multiAssociationCups": 11,
+  "maxSaveBytes": 173144
+}

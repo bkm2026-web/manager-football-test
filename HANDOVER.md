@@ -1,3 +1,15 @@
+# HANDOVER - R23.6.1 / 1.0 Beta (prioritate actuala; restul documentului este istoric)
+
+**Start small. Dream big. Conquer the football world.** Managerul si povestea clubului in centru. Aproximativ 10 jucatori live; nu publica/merge, nu rescrie datele existente fara acord. Baza: arhiva R23.6, SHA-256 `c53dcc2b7e2c2ff148becc3a5e4344d4e5c834384c5593c155fd33d1b31eb747`.
+
+R23.6.1: loturi externe deterministe pe seed/ID club/sezon, dezvoltare pe varsta, pensionari si reinnoire sportiva, fara piata globala complexa. Cupa foloseste clasamentul si lotul real al rivalilor din tara managerului. Politica provizorie >=12 cluburi in prima liga din catalog: 2 locuri eligibile per competitie; 58 asociatii cu 2, 21 cu 1. Europa 1-2/3-4/5-6 sau 1/2/3; alte regiuni 1-2 sau 1. Maximum 2 cluburi per asociatie, cupa 8/4/2; selectia AI este un esantion din eligibili, nu calificarea tuturor. Istoric al cupelor urmarite, memorie intalniri si loturi, nu univers complet extern etapa cu etapa. Marcaj `poolVersion:1`, format `mf-r23.6.1` numai dupa deschiderea cupei noi; turneele vechi si arhivele lor intacte. R23.6 nu citeste noul format; backup inainte de upgrade/downgrade. Nu inventa vechile loturi externe lipsa din istoric. Nicio schimbare la R22, codec, Drive/OAuth, chei sloturi, catalog, formule meci si economie.
+
+Probe: Node22.16.0, static 347/347, R23 91/91 (9 noi), R22 25/25, offline VM 8/8, upgrade VM 8/8, Chromium izolat 33/33. 24 sezoane CAN/GIB/AND seed2026, 2.086 meciuri liga, 12 turnee/72 meciuri, 19 calificari externe, 1.900 stari domestice identice cu R23.6, 119 restaurari, 2 reaparitii cluburi straine si 31/36 identitati pastrate. HTTP loopback ERR_BLOCKED_BY_ADMINISTRATOR; stocarea simulata/VM NU certifica PWA/Drive/telefon. Vezi `docs/r2361-release.md` si `docs/r2361-qa/`.
+
+**Pas urmator:** inghet functional. Staging separat (alta origine), Node24 si CI complet, testare reala telefon/desktop, actualizare/offline/restart/rollback, protectia carierelor R22/R23, Drive clasic cu cont autorizat si decizie explicita privind backup-ul manual R23. Feedback voluntar privind experienta manageriala. Fara economie noua si fara publicare pana la acceptanta proprietarului. Nu sterge datele site-ului.
+
+---
+
 # HANDOVER — R23.6 / 1.0 Beta (prioritate actuală; restul documentului este istoric)
 
 **Start small. Dream big. Conquer the football world.** Fotbalul și managerul înaintea administrației. Aproximativ 10 jucători live: păstrează toate carierele, nu publica sau merge fără acord. Bază: arhiva completă R23.5.1 SHA-256 `405136a7db862e45c9d0bcf31f7bd20c92427103aa66c94c369acb3bb83dac9a`.

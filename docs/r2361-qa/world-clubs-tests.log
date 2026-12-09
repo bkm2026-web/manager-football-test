@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: all 79 associations have nonoverlapping fixed sporting berths; large leagues offer two per cup
+ok 1 - all 79 associations have nonoverlapping fixed sporting berths; large leagues offer two per cup
+  ---
+  duration_ms: 3.985019
+  type: 'test'
+  ...
+# Subtest: manager in large European league follows same ranks as AI, including rank 2/4/6; small league preserved
+ok 2 - manager in large European league follows same ranks as AI, including rank 2/4/6; small league preserved
+  ---
+  duration_ms: 278.32763
+  type: 'test'
+  ...
+# Subtest: distinct club IDs, a repeated association, valid domestic rank, real home-country squad in all six regions
+ok 3 - distinct club IDs, a repeated association, valid domestic rank, real home-country squad in all six regions
+  ---
+  duration_ms: 288.976323
+  type: 'test'
+  ...
+# Subtest: persistent foreign players survive seasons, age exactly, have unique new IDs on renewal, and do not depend on entering previous cups
+ok 4 - persistent foreign players survive seasons, age exactly, have unique new IDs on renewal, and do not depend on entering previous cups
+  ---
+  duration_ms: 303.636311
+  type: 'test'
+  ...
+# Subtest: club memory uses only real recorded cup fixtures and preserves previous squad IDs
+ok 5 - club memory uses only real recorded cup fixtures and preserves previous squad IDs
+  ---
+  duration_ms: 231.264043
+  type: 'test'
+  ...
+# Subtest: world and Super Cup trace actual qualifier brackets; same association may have two clubs, no duplicate entrants or fictitious nations
+ok 6 - world and Super Cup trace actual qualifier brackets; same association may have two clubs, no duplicate entrants or fictitious nations
+  ---
+  duration_ms: 387.59579
+  type: 'test'
+  ...
+# Subtest: legacy R23.6 cup already started remains byte exact through replay and next season, including old rank rules
+ok 7 - legacy R23.6 cup already started remains byte exact through replay and next season, including old rank rules
+  ---
+  duration_ms: 209.049779
+  type: 'test'
+  ...
+# Subtest: legacy continental winner may enter a new-format follow-on cup without losing qualification
+ok 8 - legacy continental winner may enter a new-format follow-on cup without losing qualification
+  ---
+  duration_ms: 774.697195
+  type: 'test'
+  ...
+# Subtest: new policy rejects duplicate clubs, invalid berths, forged domestic rank, invalid squad IDs and wrong format
+ok 9 - new policy rejects duplicate clubs, invalid berths, forged domestic rank, invalid squad IDs and wrong format
+  ---
+  duration_ms: 108.50473
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2767.514867

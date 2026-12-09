@@ -1,0 +1,10 @@
+blocked Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:42767/index.html
+Call log:
+  - navigating to "http://127.0.0.1:42767/index.html", waiting until "domcontentloaded"
+
+{
+  "scope": "real loopback HTTP in headless Chromium; not a physical phone, live origin or Drive test",
+  "checks": [],
+  "status": "blocked",
+  "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:42767/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:42767/index.html\", waiting until \"domcontentloaded\"\n"
+}

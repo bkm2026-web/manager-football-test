@@ -1,0 +1,183 @@
+CAN 1 tier 1 rank 5 pts 16 eligible 
+CAN 2 tier 1 rank 7 pts 18 eligible 
+CAN 3 tier 1 rank 5 pts 22 eligible 
+CAN 4 tier 1 rank 2 pts 36 eligible 
+CAN 5 tier 1 rank 1 pts 40 eligible regional
+   regional played 2 winner r23:club
+   world played 1 winner URU:1:4
+CAN 6 tier 1 rank 3 pts 31 eligible 
+CAN 7 tier 1 rank 1 pts 43 eligible regional
+   regional played 1 winner CRC:1:1
+CAN 8 tier 1 rank 1 pts 40 eligible regional
+   regional played 1 winner USA:1:5
+GIB 1 tier 1 rank 8 pts 16 eligible 
+GIB 2 tier 1 rank 6 pts 26 eligible 
+GIB 3 tier 1 rank 4 pts 31 eligible 
+GIB 4 tier 1 rank 3 pts 39 eligible horizon
+   horizon played 3 winner ITA:1:8
+GIB 5 tier 1 rank 3 pts 42 eligible horizon
+   horizon played 1 winner UKR:1:11
+GIB 6 tier 1 rank 2 pts 44 eligible federation
+   federation played 1 winner ENG:1:1
+GIB 7 tier 1 rank 2 pts 51 eligible federation
+   federation played 1 winner GRE:1:5
+GIB 8 tier 1 rank 1 pts 53 eligible elite
+   elite played 1 winner SWE:1:3
+AND 1 tier 2 rank 5 pts 18 eligible 
+AND 2 tier 2 rank 5 pts 23 eligible 
+AND 3 tier 2 rank 4 pts 25 eligible 
+AND 4 tier 2 rank 4 pts 28 eligible 
+AND 5 tier 2 rank 1 pts 33 eligible 
+AND 6 tier 1 rank 3 pts 36 eligible horizon
+   horizon played 1 winner CYP:1:1
+AND 7 tier 1 rank 1 pts 43 eligible elite
+   elite played 2 winner MDA:1:1
+AND 8 tier 1 rank 1 pts 52 eligible elite
+   elite played 2 winner POR:1:2
+{
+  "parity": {
+    "seasons": 24,
+    "states": 1900
+  },
+  "cupRestores": 119,
+  "clubReappearances": 2,
+  "retainedPlayers": 31,
+  "renewedPlayers": 5,
+  "repeatMeetings": 1,
+  "multiAssociationCups": 11,
+  "maxSaveBytes": 173144,
+  "cases": [
+    {
+      "country": "CAN",
+      "domesticMatches": 576,
+      "managerMatches": 128,
+      "signs": 13,
+      "cups": [
+        {
+          "season": 5,
+          "kind": "regional",
+          "winner": "r23:club",
+          "won": true,
+          "played": 2,
+          "fixtures": 3,
+          "externalQualifyingFixtures": 0
+        },
+        {
+          "season": 5,
+          "kind": "world",
+          "winner": "URU:1:4",
+          "won": false,
+          "played": 1,
+          "fixtures": 7,
+          "externalQualifyingFixtures": 19
+        },
+        {
+          "season": 7,
+          "kind": "regional",
+          "winner": "CRC:1:1",
+          "won": false,
+          "played": 1,
+          "fixtures": 3,
+          "externalQualifyingFixtures": 0
+        },
+        {
+          "season": 8,
+          "kind": "regional",
+          "winner": "USA:1:5",
+          "won": false,
+          "played": 1,
+          "fixtures": 3,
+          "externalQualifyingFixtures": 0
+        }
+      ]
+    },
+    {
+      "country": "GIB",
+      "domesticMatches": 880,
+      "managerMatches": 160,
+      "signs": 16,
+      "cups": [
+        {
+          "season": 4,
+          "kind": "horizon",
+          "winner": "ITA:1:8",
+          "won": false,
+          "played": 3,
+          "fixtures": 7,
+          "externalQualifyingFixtures": 0
+        },
+        {
+          "season": 5,
+          "kind": "horizon",
+          "winner": "UKR:1:11",
+          "won": false,
+          "played": 1,
+          "fixtures": 7,
+          "externalQualifyingFixtures": 0
+        },
+        {
+          "season": 6,
+          "kind": "federation",
+          "winner": "ENG:1:1",
+          "won": false,
+          "played": 1,
+          "fixtures": 7,
+          "externalQualifyingFixtures": 0
+        },
+        {
+          "season": 7,
+          "kind": "federation",
+          "winner": "GRE:1:5",
+          "won": false,
+          "played": 1,
+          "fixtures": 7,
+          "externalQualifyingFixtures": 0
+        },
+        {
+          "season": 8,
+          "kind": "elite",
+          "winner": "SWE:1:3",
+          "won": false,
+          "played": 1,
+          "fixtures": 7,
+          "externalQualifyingFixtures": 0
+        }
+      ]
+    },
+    {
+      "country": "AND",
+      "domesticMatches": 630,
+      "managerMatches": 134,
+      "signs": 18,
+      "cups": [
+        {
+          "season": 6,
+          "kind": "horizon",
+          "winner": "CYP:1:1",
+          "won": false,
+          "played": 1,
+          "fixtures": 7,
+          "externalQualifyingFixtures": 0
+        },
+        {
+          "season": 7,
+          "kind": "elite",
+          "winner": "MDA:1:1",
+          "won": false,
+          "played": 2,
+          "fixtures": 7,
+          "externalQualifyingFixtures": 0
+        },
+        {
+          "season": 8,
+          "kind": "elite",
+          "winner": "POR:1:2",
+          "won": false,
+          "played": 2,
+          "fixtures": 7,
+          "externalQualifyingFixtures": 0
+        }
+      ]
+    }
+  ]
+}
