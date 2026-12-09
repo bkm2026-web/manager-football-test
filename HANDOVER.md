@@ -1,3 +1,21 @@
+# R24.11.1 - Landscape First & Auto-Size
+
+Base: R24.11, SHA-256 `3bf7bd4fb00419eb947da3734f70f8d8a13a0ccab213a8f29ca08c50e99411ab`.
+
+- Manifest requests landscape for installed PWA. Mobile standalone attempts orientation lock at launch. Browser portrait offers an explicit landscape/fullscreen control; when unsupported, manual rotation and the functional portrait layout remain available. No reload or forced overlay.
+- Landscape viewport from 650 px wide with height up to 650 px: sticky scrollable sidebar, two-column dashboard and founder editor, compact menu and safe-area-aware spacing. Narrower viewports retain the responsive fallback. Desktop from 900 px uses available width for career, founder and main menu. Vertical scrolling remains available.
+- Language, six currencies, eight themes and all founder customization retained. No engine, save schema, economy or competition changes.
+- Static essentials 4/4. Isolated Chromium: 7/7 checks, including 40 founder theme/viewport combinations (390x844, 844x390, 740x360, 1366x768, 1920x1080), compact founder fit at 1280x720 and 1366x768, all eight career sections at 844x390, resize during active match with unchanged save until next command, preferences and separate restore. Zero page errors. Browser tests use injected assets and synthetic storage, not real HTTP/PWA registration or physical rotation. Orientation lock is not verified on hardware. No historical or engine suites rerun for presentation-only change.
+- No publication or new approval conditions. Advanced remains on hold.
+
+---
+
+# HANDOVER - R24.11 / Create Your Football World (prioritate actuala)
+
+Baza exacta R24.10.8.1 SHA-256 `54e557047c166e1882666cfeb79e8a5c31ed17eca2a8005495674837bd6416b3`. Editor de fondare aprobat, compact pe desktop (1366x768 si 1280x720 in Compact Manager) si cu trei sectiuni pe telefon. 6 forme de sigla, 5 optiuni simbol, text pana la 48 caractere, 3 culori, doua echipamente independente cu 6 modele, previzualizare live. Grafica locala SVG/WebP din concept; nu este copie pixel-cu-pixel. Identitatea vizuala optionala `identity.version=1` este salvata si validata, ramane la restart, export/import si comenzi; apare in meniu, antet, Club si meci (echipamentul acasa/deplasare). Fara schimbari de reguli sau economie, fara selector de motor, fara migrare automata. Carierele existente fara identitate folosesc emblema anterioara. Importul JSON/format local mutat in administrarea slotului liber din meniu. Limba, moneda si 8 teme disponibile in meniu si editor. Static 4/4, Basic 76/76, Chromium izolat 5/5, zero erori, 24 combinatii latime/tema. `docs/r24-11-release.md`, `docs/r24-11-qa/`. Nu publica/merge. Advanced dupa decizia proprietarului; nu adauga conditii de aprobare si nu reactiva suite istorice.
+
+---
+
 # HANDOVER - R24.10.8.1 / Main menu preferences hotfix (prioritate actuala)
 
 Baza R24.10.8 SHA-256 `f6531846a3e50f647b8bbae8ccb29487f7f6bc7316c20735332a0467a0705dd9`. Corectie CSS a vizibilitatii limbii/monedei/temei in meniul principal: antetul vechi ascuns prin CSS nu mai decide vizibilitatea barei. Layout explicit pe mobil si desktop, tema pe rand separat sub 351px. Cele opt teme si preferintele pastrate; bara ramane ascunsa in cariera. Static 4/4, Chromium izolat 3/3 (48 combinatii, zero erori de pagina), proba defect pe baza 1/1. Toate JS runtime identice; motor, format, chei si salvari nemodificate. Vezi `docs/r241081-release.md`. Nu sterge datele site-ului; nu publica fara acord. Advanced ramane in asteptare.

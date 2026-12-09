@@ -1,0 +1,29 @@
+{
+  "browser": "Chromium, injected runtime assets; actual DOM clicks and computed layout",
+  "checks": [
+    "Mobile editor: live crest, custom text, three colours, separate home/away kit choices, no save before founding; restore absent",
+    "All eight themes on 320/390/1366 px; preferences visible; Compact Manager form fits 1366x768 and 1280x720",
+    "Language/currency/theme switching retains entire unsaved draft and both kit selections",
+    "Founded identity persisted in career header, Club, match kit and menu; compact JSON restored via separate empty-slot management; original slot unchanged",
+    "Zero page errors"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ],
+  "desktopLayout": {
+    "width": 1366,
+    "height": 768,
+    "scrollWidth": 1366,
+    "formBottom": 720.515625,
+    "scrollHeight": 768
+  },
+  "laptopLayout": {
+    "width": 1280,
+    "height": 720,
+    "scrollWidth": 1280,
+    "formBottom": 719.03125,
+    "scrollHeight": 735
+  }
+}

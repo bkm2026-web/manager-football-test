@@ -8,14 +8,14 @@ Valabil pentru motorul reconstruit, editia unificata `mf-r24.8.3` si versiunile 
 npm test
 ```
 
-Pentru modificari de motor sau schimbari care pot afecta regulile si salvarea, ruleaza verificarea statica esentiala si cele 73 de teste functionale Basic. Pentru schimbari strict vizuale, foloseste controlul static si smoke UI. Pentru modificari doar in documentatie, nu relua verificarile runtime. La candidatul final, ruleaza o singura data `npm test`. Nu necesita istoricul Git, instalarea pachetelor npm sau Chromium. Node 22.16.0 este mediul verificat la aceasta livrare, nu o cerinta de aprobare. `npm run test:basic`, `test:unit` si `test:engine` sunt aceeasi suita; nu le rula consecutiv.
+Pentru modificari de motor sau schimbari care pot afecta regulile si salvarea, ruleaza verificarea statica esentiala si cele 76 de teste functionale Basic. Pentru schimbari strict vizuale, foloseste controlul static si smoke UI. Pentru modificari doar in documentatie, nu relua verificarile runtime. La candidatul final, ruleaza o singura data `npm test`. Nu necesita istoricul Git, instalarea pachetelor npm sau Chromium. Node 22.16.0 este mediul verificat la aceasta livrare, nu o cerinta de aprobare. `npm run test:basic`, `test:unit` si `test:engine` sunt aceeasi suita; nu le rula consecutiv.
 
 | Comanda | Cand se foloseste |
 |---|---|
 | `npm run check:static` | Patru grupe: pornirea Basic si ordinea modulelor, resurse locale actuale, sintaxa JavaScript, inventarul cache curent. Fiecare fisier este citit o singura data; fara asertiuni duplicate sau verificari ale politicilor vechi. |
-| `npm test` | Pentru modificari de motor sau de salvare si pentru candidatul final: control static + 73 teste functionale actuale. |
+| `npm test` | Pentru modificari de motor sau de salvare si pentru candidatul final: control static + 76 teste functionale actuale. |
 | `npm run test:season` | Cand se schimba motorul, calendarul sau economia: un singur sezon natural al noului Basic implicit (AND, seed 2026), inclusiv transferuri, cupe si rollover. Alege tara relevanta cu `npm run test:season -- ROU`; doua sau mai multe tari doar daca schimbarea o justifica, de exemplu `npm run test:season -- AND CAN`. |
-| `npm run test:browser` | Cand se schimba interfata: un smoke test focalizat pe interfata modificata. In R24.10.6: calendar/istoric/club RO/EN, date reale din fixture natural, explorator, telefon/desktop si opt teme. Smoke-ul anterior de lot/piata ramane disponibil manual pentru schimbari ale pietei. Vechiul smoke de meci ramane disponibil manual pentru schimbari ale ecranului de meci. Necesita Python Playwright si Chromium; `MF_CHROMIUM` poate indica executabilul. Nu certifica PWA pe telefon real. |
+| `npm run test:browser` | Smoke UI pentru schimbari vizuale. In R24.11: fondare, previzualizare, preferinte, teme, persistenta si restaurare separata. Probele anterioare raman disponibile manual pentru modificarile relevante ale sectiunilor lor. Necesita Python Playwright si Chromium; `MF_CHROMIUM` poate indica executabilul. Nu certifica PWA pe telefon real. |
 | `npm run pwa:generate` | Numai cand se modifica resurse runtime; actualizeaza inventarul de cache al aplicatiei existente. |
 
 Proba optionala R24.10.8 (`docs/r24108-release.md`) este focalizata pe corectiile si rezumatele din patch; nu se ruleaza automat. Benchmarkul optional R24.10.7 (`docs/r24107-release.md`) este destinat numai modificarilor de performanta relevante, nu fluxului de rutina.

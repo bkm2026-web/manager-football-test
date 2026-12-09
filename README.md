@@ -1,3 +1,9 @@
+# Manager Football World - R24.11 Create Your Football World
+
+Candidat nepublicat. Identitate vizuala personalizabila la fondare: sigla, text, culori, echipamente acasa/deplasare, previzualizare live. Desktop compact si sectiuni pentru telefon. Restaurare separata in meniul carierelor. O singura editie Basic, opt teme gratuite. Vezi `docs/r24-11-release.md`.
+
+---
+
 # Manager Football World - R24.10.8.1 Main Menu Preferences
 
 Corectie vizibilitate selectoare limba, moneda si tema in meniul principal. Motor si salvari intacte. Vezi `docs/r241081-release.md`. Candidat nepublicat.
