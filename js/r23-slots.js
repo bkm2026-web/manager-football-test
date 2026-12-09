@@ -15,7 +15,8 @@ function forSlot(adapter,id){
   function write(expected,value,state){if(raw()!==expected)throw Error('conflict');adapter.setItem(k,value);if(raw()!==value)throw Error('readback');return {raw:value,state};}
   function read(){const value=raw();return {raw:value,state:value===null?null:decode(value)};}
   function commit(expected,s){const text=C.pack(s);const value=Z.isCompact(expected)?compactText(text):text;return write(expected,value,s);}
-  function restore(value,compact=false){if(typeof value!=='string'||value.length>MAX_FILE_BYTES||typeof compact!=='boolean')throw Error('save');if(raw()!==null)throw Error('conflict');const text=portable(value);if(new TextEncoder().encode(text).length>Z.MAX_BYTES)throw Error('save');const s=parse(text);if(compact&&!Z.isCompact(value)){const packed=compactText(text);if(packed.length>=value.length)throw Error('storageCodec');value=packed;}return write(null,value,s);}
+  // Omitted representation preserves the input (legacy API); an explicit Standard/Compact choice is authoritative.
+  function restore(value,compact){if(typeof value!=='string'||value.length>MAX_FILE_BYTES||compact!==undefined&&typeof compact!=='boolean')throw Error('save');if(raw()!==null)throw Error('conflict');const text=portable(value);if(new TextEncoder().encode(text).length>Z.MAX_BYTES)throw Error('save');const s=parse(text);if(compact===false)value=text;else if(compact===true&&!Z.isCompact(value)){const packed=compactText(text);if(packed.length>=value.length)throw Error('storageCodec');value=packed;}return write(null,value,s);}
   function reencode(expected,compact){
     if(typeof expected!=='string'||raw()!==expected)throw Error('conflict');
     if(typeof compact!=='boolean')throw Error('save');

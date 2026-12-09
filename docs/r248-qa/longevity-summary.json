@@ -1,0 +1,80 @@
+{
+  "scope": "Fresh executions; CAN first five seasons repeat previous configuration; not independent replication or A/B. Sporting modules identical to base. No physical quota or mobile latency measurement.",
+  "careers": {
+    "AND": {
+      "seed": 2026,
+      "edition": "calibrated",
+      "seasons": 25,
+      "commands": 2290,
+      "minuteChecks": 424,
+      "annualCompactChecks": 50,
+      "finalBalanceEUR": 479110,
+      "afterRolloverStorage": {
+        "bytes": 1502827,
+        "compactBytes": 722919
+      },
+      "loanOut": 49,
+      "loanIn": 5,
+      "aiExchanges": 50,
+      "maxArrearsAtAnnualCheckpoints": 0,
+      "carriedOccurrences": 96
+    },
+    "CAN": {
+      "seed": 42,
+      "edition": "calibrated",
+      "seasons": 10,
+      "commands": 953,
+      "minuteChecks": 160,
+      "annualCompactChecks": 20,
+      "finalBalanceEUR": 214243,
+      "afterRolloverStorage": {
+        "bytes": 633516,
+        "compactBytes": 300154
+      },
+      "loanOut": 20,
+      "loanIn": 5,
+      "aiExchanges": 20,
+      "maxArrearsAtAnnualCheckpoints": 0,
+      "carriedOccurrences": 23
+    },
+    "GIB": {
+      "seed": 17,
+      "edition": "standard",
+      "seasons": 10,
+      "commands": 1065,
+      "minuteChecks": 200,
+      "annualCompactChecks": 20,
+      "finalBalanceEUR": 321377,
+      "afterRolloverStorage": {
+        "bytes": 629696,
+        "compactBytes": 297926
+      },
+      "loanOut": 19,
+      "loanIn": 5,
+      "aiExchanges": 20,
+      "maxArrearsAtAnnualCheckpoints": 0,
+      "carriedOccurrences": 17
+    }
+  },
+  "totals": {
+    "seasons": 45,
+    "commands": 4308,
+    "minuteChecks": 784,
+    "annualCompactChecks": 90,
+    "loanOut": 88,
+    "loanIn": 15,
+    "aiExchanges": 90,
+    "carriedOccurrences": 136,
+    "managerDeals": 274
+  },
+  "deals": {
+    "purchase:expand": 8,
+    "free:expand": 49,
+    "loan:outbound": 88,
+    "loan:expand": 15,
+    "sale:reduce": 39,
+    "loan:exchange": 75
+  },
+  "finalCheckpoints": 3,
+  "ANDProjectedThreeCompactCopiesUTF16BytesExcludingKeys": 4337514
+}

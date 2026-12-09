@@ -1,0 +1,318 @@
+{
+  "scope": "R24.7D.4 exact archived source vs R24.8; 13 founding editions x 3 countries, match start/15min/reports/next, exact raw and compact cross-read both ways. This is not Git historical migration suite.",
+  "commands": 195,
+  "reports": [
+    {
+      "country": "AND",
+      "seed": 2026,
+      "edition": "legacy",
+      "format": "mf-r23.3",
+      "commands": 4,
+      "exact": true
+    },
+    {
+      "country": "AND",
+      "seed": 2026,
+      "edition": "basic",
+      "format": "mf-r24.2b",
+      "commands": 4,
+      "exact": true
+    },
+    {
+      "country": "AND",
+      "seed": 2026,
+      "edition": "finance",
+      "format": "mf-r24.3a",
+      "commands": 4,
+      "exact": true
+    },
+    {
+      "country": "AND",
+      "seed": 2026,
+      "edition": "squad",
+      "format": "mf-r24.3b",
+      "commands": 4,
+      "exact": true
+    },
+    {
+      "country": "AND",
+      "seed": 2026,
+      "edition": "market",
+      "format": "mf-r24.4",
+      "commands": 4,
+      "exact": true
+    },
+    {
+      "country": "AND",
+      "seed": 2026,
+      "edition": "competition",
+      "format": "mf-r24.5",
+      "commands": 4,
+      "exact": true
+    },
+    {
+      "country": "AND",
+      "seed": 2026,
+      "edition": "club",
+      "format": "mf-r24.6",
+      "commands": 5,
+      "exact": true
+    },
+    {
+      "country": "AND",
+      "seed": 2026,
+      "edition": "calibrated",
+      "format": "mf-r24.7c",
+      "commands": 5,
+      "exact": true
+    },
+    {
+      "country": "AND",
+      "seed": 2026,
+      "edition": "management",
+      "format": "mf-r24.7d",
+      "commands": 5,
+      "exact": true
+    },
+    {
+      "country": "AND",
+      "seed": 2026,
+      "edition": "roster",
+      "format": "mf-r24.7d2",
+      "commands": 6,
+      "exact": true
+    },
+    {
+      "country": "AND",
+      "seed": 2026,
+      "edition": "terms",
+      "format": "mf-r24.7d3",
+      "commands": 6,
+      "exact": true
+    },
+    {
+      "country": "AND",
+      "seed": 2026,
+      "edition": "registration",
+      "format": "mf-r24.7d4",
+      "commands": 7,
+      "exact": true
+    },
+    {
+      "country": "AND",
+      "seed": 2026,
+      "edition": "registration-calibrated",
+      "format": "mf-r24.7d4",
+      "commands": 7,
+      "exact": true
+    },
+    {
+      "country": "GIB",
+      "seed": 17,
+      "edition": "legacy",
+      "format": "mf-r23.3",
+      "commands": 4,
+      "exact": true
+    },
+    {
+      "country": "GIB",
+      "seed": 17,
+      "edition": "basic",
+      "format": "mf-r24.2b",
+      "commands": 4,
+      "exact": true
+    },
+    {
+      "country": "GIB",
+      "seed": 17,
+      "edition": "finance",
+      "format": "mf-r24.3a",
+      "commands": 4,
+      "exact": true
+    },
+    {
+      "country": "GIB",
+      "seed": 17,
+      "edition": "squad",
+      "format": "mf-r24.3b",
+      "commands": 4,
+      "exact": true
+    },
+    {
+      "country": "GIB",
+      "seed": 17,
+      "edition": "market",
+      "format": "mf-r24.4",
+      "commands": 4,
+      "exact": true
+    },
+    {
+      "country": "GIB",
+      "seed": 17,
+      "edition": "competition",
+      "format": "mf-r24.5",
+      "commands": 4,
+      "exact": true
+    },
+    {
+      "country": "GIB",
+      "seed": 17,
+      "edition": "club",
+      "format": "mf-r24.6",
+      "commands": 5,
+      "exact": true
+    },
+    {
+      "country": "GIB",
+      "seed": 17,
+      "edition": "calibrated",
+      "format": "mf-r24.7c",
+      "commands": 5,
+      "exact": true
+    },
+    {
+      "country": "GIB",
+      "seed": 17,
+      "edition": "management",
+      "format": "mf-r24.7d",
+      "commands": 5,
+      "exact": true
+    },
+    {
+      "country": "GIB",
+      "seed": 17,
+      "edition": "roster",
+      "format": "mf-r24.7d2",
+      "commands": 6,
+      "exact": true
+    },
+    {
+      "country": "GIB",
+      "seed": 17,
+      "edition": "terms",
+      "format": "mf-r24.7d3",
+      "commands": 6,
+      "exact": true
+    },
+    {
+      "country": "GIB",
+      "seed": 17,
+      "edition": "registration",
+      "format": "mf-r24.7d4",
+      "commands": 7,
+      "exact": true
+    },
+    {
+      "country": "GIB",
+      "seed": 17,
+      "edition": "registration-calibrated",
+      "format": "mf-r24.7d4",
+      "commands": 7,
+      "exact": true
+    },
+    {
+      "country": "CAN",
+      "seed": 42,
+      "edition": "legacy",
+      "format": "mf-r23.3",
+      "commands": 4,
+      "exact": true
+    },
+    {
+      "country": "CAN",
+      "seed": 42,
+      "edition": "basic",
+      "format": "mf-r24.2b",
+      "commands": 4,
+      "exact": true
+    },
+    {
+      "country": "CAN",
+      "seed": 42,
+      "edition": "finance",
+      "format": "mf-r24.3a",
+      "commands": 4,
+      "exact": true
+    },
+    {
+      "country": "CAN",
+      "seed": 42,
+      "edition": "squad",
+      "format": "mf-r24.3b",
+      "commands": 4,
+      "exact": true
+    },
+    {
+      "country": "CAN",
+      "seed": 42,
+      "edition": "market",
+      "format": "mf-r24.4",
+      "commands": 4,
+      "exact": true
+    },
+    {
+      "country": "CAN",
+      "seed": 42,
+      "edition": "competition",
+      "format": "mf-r24.5",
+      "commands": 4,
+      "exact": true
+    },
+    {
+      "country": "CAN",
+      "seed": 42,
+      "edition": "club",
+      "format": "mf-r24.6",
+      "commands": 5,
+      "exact": true
+    },
+    {
+      "country": "CAN",
+      "seed": 42,
+      "edition": "calibrated",
+      "format": "mf-r24.7c",
+      "commands": 5,
+      "exact": true
+    },
+    {
+      "country": "CAN",
+      "seed": 42,
+      "edition": "management",
+      "format": "mf-r24.7d",
+      "commands": 5,
+      "exact": true
+    },
+    {
+      "country": "CAN",
+      "seed": 42,
+      "edition": "roster",
+      "format": "mf-r24.7d2",
+      "commands": 6,
+      "exact": true
+    },
+    {
+      "country": "CAN",
+      "seed": 42,
+      "edition": "terms",
+      "format": "mf-r24.7d3",
+      "commands": 6,
+      "exact": true
+    },
+    {
+      "country": "CAN",
+      "seed": 42,
+      "edition": "registration",
+      "format": "mf-r24.7d4",
+      "commands": 7,
+      "exact": true
+    },
+    {
+      "country": "CAN",
+      "seed": 42,
+      "edition": "registration-calibrated",
+      "format": "mf-r24.7d4",
+      "commands": 7,
+      "exact": true
+    }
+  ]
+}
