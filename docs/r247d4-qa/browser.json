@@ -1,0 +1,18 @@
+{
+  "browser": "Chromium, injected runtime assets; Node parity plus actual DOM clicks",
+  "checks": [
+    "Opt-in, cancellation, quota failure and retry; other slot unchanged",
+    "Three permanent recruits, auto-registration under independent caps, exact Node parity",
+    "Edit league registration independently, actual checkbox and command parity",
+    "Independent national registration, mobile width",
+    "Outgoing loan, fee, reserved return slot and Node parity",
+    "Compact career with outgoing loan restored at minute 15 and advanced once",
+    "RO/EN, mobile width and no save rewrite",
+    "Restart retains registration opt-in, clears only restarted career history"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ]
+}

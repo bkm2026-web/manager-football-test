@@ -1,3 +1,9 @@
+# R24.7D.4 — Registration & Competition Rules (9 decembrie 2026)
+
+Opt-in înscriere competițională separată 24/22/20, limite/ferestre și roster de meci, împrumut de ieșire cu taxă și contract păstrat la revenire; coadă provizorie de sancțiuni la suprapuneri pe post. Format mf-r24.7d4, backup anterior activării, fără migrare automată. Static 419/419, 291 unitare distincte, 2482 comenzi vechi identice în 30 trasee, 8 Chromium izolat, 8 upgrade VM, 15 sezoane naturale / 117 tranzacții / 43 împrumuturi unilaterale cu revenire / 260 restaurări minut 15. 17 D/27 P/2 N; două accidentări simultane pe post la rollover pot bloca tranzacția, sancțiunile amânate pot întârzia, AI și economie incomplete; gate-uri reale restante. Vezi `docs/r247d4-release.md`. Candidat nepublicat.
+
+---
+
 # R24.7D.3 — Market, Contracts & Eligibility (9 decembrie 2026)
 
 Opt-in piață: quote cu expirare la zi sportivă, contract nou 1–3 sezoane, împrumut de intrare fără schimb și revenire, verificare acoperire permanentă; revânzare liberi noi după un sezon încheiat și 900 minute ligă, păstrare sancțiuni la rollover cu excepția revenirilor. Format mf-r24.7d3, backup anterior activării, cariere vechi neconvertite. Static 419/419, 280 unitare distincte, 1966 comenzi vechi identice, 9 Chromium izolat, 8 upgrade VM; 35 sezoane (25 opt-in, 10 control), 28 împrumuturi de intrare, 620 restaurări minut 15. Solduri flip mai mici dar excedentul rămâne. 17 D/27 P/2 N, înscriere/competiții, împrumut de ieșire, contracte AI și gate-uri reale restante. Vezi `docs/r247d3-release.md`. Candidat nepublicat.

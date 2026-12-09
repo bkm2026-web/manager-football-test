@@ -69,3 +69,6 @@ body.r23-active .mf-language-bar{display:none!important}
 /* Club Basic investment rows; small-screen controls stay inside the card. */
 .r246-invest-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid currentColor;border-color:color-mix(in srgb,currentColor 16%,transparent)}
 .r246-invest-row>div{flex:1 1 175px;min-width:0}.r246-invest-row .r23-note{margin:4px 0}.r246-invest-row button{max-width:100%;white-space:normal}
+
+/* R24.7D.4: registration controls remain readable in narrow layouts. */
+#r23-panel .r247d4-check{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:36px;padding:.3rem .1rem}#r23-panel .r247d4-check input{width:20px;height:20px;flex:0 0 20px;margin:0;padding:0;accent-color:#82bd37}

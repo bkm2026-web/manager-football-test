@@ -1,0 +1,319 @@
+{
+  "scope": "Natural command paths; no synthetic edits; old/new policies share seed and initial conditions, sporting outcomes may diverge",
+  "country": "AND",
+  "seed": 2026,
+  "edition": "standard",
+  "policy": "active",
+  "terms": true,
+  "count": 5,
+  "status": "PASS",
+  "seasons": [
+    {
+      "season": 1,
+      "tier": 2,
+      "rank": 4,
+      "clubs": 9,
+      "gf": 24,
+      "ga": 26,
+      "balance": 46892,
+      "arrears": 0,
+      "roster": 22,
+      "afterReturn": 23,
+      "deals": [
+        {
+          "kind": "purchase",
+          "mode": "expand",
+          "amount": -12900
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "loan",
+          "mode": "outbound",
+          "amount": 720
+        },
+        {
+          "kind": "loan",
+          "mode": "expand",
+          "amount": -1350
+        },
+        {
+          "kind": "sale",
+          "mode": "reduce",
+          "amount": 5880
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "loan",
+          "mode": "outbound",
+          "amount": 750
+        },
+        {
+          "kind": "loan",
+          "mode": "exchange",
+          "amount": -1290
+        }
+      ],
+      "loanIn": 1,
+      "loanOut": 2,
+      "blocked": 5,
+      "carried": 2,
+      "aiExchanges": 2,
+      "commands": 97,
+      "bytes": 102515,
+      "compactBytes": 38666
+    },
+    {
+      "season": 2,
+      "tier": 2,
+      "rank": 8,
+      "clubs": 9,
+      "gf": 19,
+      "ga": 30,
+      "balance": 67434,
+      "arrears": 0,
+      "roster": 23,
+      "afterReturn": 23,
+      "deals": [
+        {
+          "kind": "sale",
+          "mode": "reduce",
+          "amount": 5460
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "loan",
+          "mode": "outbound",
+          "amount": 900
+        },
+        {
+          "kind": "loan",
+          "mode": "expand",
+          "amount": -1290
+        },
+        {
+          "kind": "sale",
+          "mode": "reduce",
+          "amount": 8610
+        },
+        {
+          "kind": "purchase",
+          "mode": "expand",
+          "amount": -12900
+        },
+        {
+          "kind": "loan",
+          "mode": "exchange",
+          "amount": -1230
+        }
+      ],
+      "loanIn": 1,
+      "loanOut": 1,
+      "blocked": 3,
+      "carried": 0,
+      "aiExchanges": 2,
+      "commands": 89,
+      "bytes": 202773,
+      "compactBytes": 83774
+    },
+    {
+      "season": 3,
+      "tier": 2,
+      "rank": 6,
+      "clubs": 9,
+      "gf": 7,
+      "ga": 16,
+      "balance": 101716,
+      "arrears": 0,
+      "roster": 22,
+      "afterReturn": 23,
+      "deals": [
+        {
+          "kind": "sale",
+          "mode": "reduce",
+          "amount": 6090
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "loan",
+          "mode": "outbound",
+          "amount": 720
+        },
+        {
+          "kind": "loan",
+          "mode": "expand",
+          "amount": -1410
+        },
+        {
+          "kind": "sale",
+          "mode": "reduce",
+          "amount": 9240
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "loan",
+          "mode": "outbound",
+          "amount": 1170
+        },
+        {
+          "kind": "loan",
+          "mode": "exchange",
+          "amount": -1260
+        }
+      ],
+      "loanIn": 1,
+      "loanOut": 2,
+      "blocked": 3,
+      "carried": 3,
+      "aiExchanges": 2,
+      "commands": 90,
+      "bytes": 262214,
+      "compactBytes": 113934
+    },
+    {
+      "season": 4,
+      "tier": 2,
+      "rank": 8,
+      "clubs": 9,
+      "gf": 12,
+      "ga": 22,
+      "balance": 125978,
+      "arrears": 0,
+      "roster": 22,
+      "afterReturn": 23,
+      "deals": [
+        {
+          "kind": "sale",
+          "mode": "reduce",
+          "amount": 4200
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "loan",
+          "mode": "outbound",
+          "amount": 840
+        },
+        {
+          "kind": "loan",
+          "mode": "expand",
+          "amount": -1470
+        },
+        {
+          "kind": "loan",
+          "mode": "outbound",
+          "amount": 960
+        },
+        {
+          "kind": "loan",
+          "mode": "exchange",
+          "amount": -1320
+        }
+      ],
+      "loanIn": 1,
+      "loanOut": 2,
+      "blocked": 4,
+      "carried": 1,
+      "aiExchanges": 2,
+      "commands": 88,
+      "bytes": 319264,
+      "compactBytes": 141542
+    },
+    {
+      "season": 5,
+      "tier": 2,
+      "rank": 6,
+      "clubs": 9,
+      "gf": 14,
+      "ga": 16,
+      "balance": 150425,
+      "arrears": 0,
+      "roster": 22,
+      "afterReturn": 23,
+      "deals": [
+        {
+          "kind": "sale",
+          "mode": "reduce",
+          "amount": 5880
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "loan",
+          "mode": "outbound",
+          "amount": 1260
+        },
+        {
+          "kind": "loan",
+          "mode": "expand",
+          "amount": -1560
+        },
+        {
+          "kind": "loan",
+          "mode": "outbound",
+          "amount": 1050
+        },
+        {
+          "kind": "loan",
+          "mode": "exchange",
+          "amount": -1500
+        }
+      ],
+      "loanIn": 1,
+      "loanOut": 2,
+      "blocked": 4,
+      "carried": 1,
+      "aiExchanges": 2,
+      "commands": 88,
+      "bytes": 377679,
+      "compactBytes": 170618
+    }
+  ],
+  "commands": 452,
+  "compactChecks": 10,
+  "minuteChecks": 80,
+  "finalStorage": {
+    "bytes": 382934,
+    "compactBytes": 177646
+  }
+}
