@@ -1,3 +1,15 @@
+# R24.1.1 — Club, restart si stergere cariera (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.1.1`. Sectiunea Club, administrarea carierei, restart determinist si stergere explicita, fara expunerea interfetei istorice in jocul standard. Chei si formate neschimbate; ruta de recuperare separata `index.html?recovery=1` pentru proprietar. Exportati carierele inainte de actualizare. Static 347/347, R23/R24 105/105, offline/localizare/codec 16/16, Chromium izolat 13/13, update VM 8/8. CI real si telefon restante. Nicio publicare. Vezi `docs/r2411-release.md`.
+
+---
+
+# R24.1 — Profunzime sportiva: formatii (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.1`. Cinci formatii pentru manager, selectie pe posturi, efecte asupra constructiei, apararii si calitatii ocaziilor; diagrame si acces rapid la primul 11. Formatie stabila in meci, AI inca 4-3-3. Marcaj/format nou `mf-r24.1` numai dupa alegerea explicita a formatiei. Exportati backup RC1 inainte de upgrade. Static 347/347, R23/R24 99/99, offline/localizare/codec 16/16, Chromium izolat 24/24, upgrade VM 8/8, 360 stari si 400 meciuri implicite identice cu RC1. Coeficienti provizorii, 2.000 meciuri sintetice. Teste reale si CI restante. Nicio publicare. Vezi `docs/r241-release.md`.
+
+---
+
 # R23.7 — 1.0 Beta RC1 (9 decembrie 2026)
 
 Build `3.1-seven-worlds-rc8-master-integration-r11-3-r23.7`. Inghet functional: niciun mecanism sportiv/economic sau format de salvare schimbat. Identitate build/PWA sincronizata, selectori CI clasici delimitati, nou test real R23 in CI, pachet staging fara CNAME. Static 347/347, R23 91/91, suita principala anterioara 303/303 + 30 teste din grupe finalizate; test:unit:archive incomplet (limita in MON04). Offline VM 8/8, upgrade VM 8/8 pentru fiecare baza R22 si R23.6.1, sloturi Chromium izolat 16/16. HTTP blocat; gate real si aprobare proprietar restante. Vezi `docs/r237-release.md`.

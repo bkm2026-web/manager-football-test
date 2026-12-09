@@ -152,6 +152,7 @@ window.mfSetupOffline2915=async()=>{
     clearTimeout(updateTimer);
     const entry=new URL('index.html',reg.scope);
     if(developerUI2913)entry.searchParams.set('dev','1');
+    if(new URLSearchParams(location.search).get('recovery')==='1')entry.searchParams.set('recovery','1');
     location.replace(entry.href);
    }else void inspect();
   });

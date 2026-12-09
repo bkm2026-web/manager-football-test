@@ -184,7 +184,9 @@ test('installs cleanly and opens the legacy entry offline under the Pages scope'
 
   await context.setOffline(true);
   await page.goto(base + 'start2917p1.html?error=isolated-test');
-  await page.locator('#view').getByRole('button', { name: 'Carieră nouă', exact: true }).first().waitFor();
+  await page.locator('#r23-entry [data-r23-slot]').first().waitFor();
+  assert.equal(await page.locator('#r23-entry [data-r23-slot]').count(), 3);
+  assert.equal(await page.locator('#view').isVisible(), false);
   await currentRelease(page, release);
   await page.locator('html.hq-theme').waitFor({ state: 'attached' });
   assert.ok(await page.evaluate(async () =>
@@ -203,7 +205,7 @@ test('installs cleanly and opens the legacy entry offline under the Pages scope'
     ));
   });
   assert.deepEqual(fontStatus, Array.from({ length: 5 }, () => ['loaded']));
-  await page.getByRole('link', { name: 'Politica de confidențialitate', exact: true }).click();
+  await page.locator('#r23-entry a[href^="./privacy.html"]').click();
   await page.waitForURL(base + 'privacy.html');
   await page.getByRole('heading', { name: /Privacy Policy/ }).waitFor();
   await page.getByRole('link', { name: 'Terms', exact: true }).click();
@@ -266,6 +268,8 @@ test('rejects mixed and incomplete updates, retries slowly and preserves three s
   page.on('dialog', dialog => dialog.accept());
   await page.getByRole('button', { name: 'Actualizează', exact: true }).click();
   await page.waitForFunction(version => document.querySelector('meta[name="mf-release"]')?.content === version, release);
+  // The historical worker redirected to the standard home; archived careers now require the explicit recovery URL.
+  await page.goto(base + '?recovery=1');
   await page.locator('#clubName').waitFor();
   await currentRelease(page, release);
   assert.deepEqual(await fingerprints(page), expected);
@@ -344,6 +348,8 @@ test('R23: real browser storage, export restore, offline resume and update prese
   await slots.first().waitFor();
   await page.waitForFunction(() => window.mfCanPlay2915?.() === true);
   assert.equal(await slots.count(), 3);
+  assert.equal(await page.locator('#view').isVisible(), false);
+  assert.equal(await page.locator('[data-r23-act=classic]').count(), 0);
   await page.locator('#mf-language').selectOption('en');
   await page.locator('#r23-entry [data-r23-slot="1"]').click();
   await page.locator('[name=manager]').fill('Manager R237 QA');
@@ -395,5 +401,16 @@ test('R23: real browser storage, export restore, offline resume and update prese
   assert.deepEqual(await bytes(), expected);
   await page.locator('#r23-entry [data-r23-slot="2"]').click();
   assert.equal(await page.locator('.r23-clock').getAttribute('aria-valuenow'), '30');
+  // Exercise the new lifecycle controls on the copied career, not the original.
+  await page.locator('.r23-tabs [data-r23-tab=club]').click();
+  assert.deepEqual(await page.locator('.r23-tabs button').allTextContents(), ['Match','Squad','Market','Competition','Club']);
+  await page.locator('[data-r23-act=restart]').click();
+  const restarted=await bytes();
+  assert.equal(restarted[0],expected[0]);
+  const fresh=JSON.parse(JSON.parse(restarted[1]).payload);
+  assert.equal(fresh.round,0); assert.equal(fresh.match,null); assert.equal(fresh.phase,'ready');
+  await page.locator('.r23-tabs [data-r23-tab=club]').click();
+  await page.locator('[data-r23-act=delete]').click();
+  assert.deepEqual(await bytes(),[expected[0],null,null]);
   assert.deepEqual(errors, []);
 });

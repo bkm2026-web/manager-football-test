@@ -1,3 +1,15 @@
+# Manager Football World — R24.1.1 (candidat)
+
+**Start small. Dream big.** Match, Squad, Market, Competition, Club. Administrarea carierei din Club sau Manage career, cu export, restart si stergere confirmata. Restartul recreeaza clubul initial cu acelasi seed. Nu sterge datele site-ului. Interfata standard afiseaza exclusiv carierele curente; recuperarea salvarilor arhivate se face separat, conform `docs/r2411-release.md`. Candidat nepublicat; acceptanta pe site real obligatorie.
+
+---
+
+# Manager Football World — R24.1 (candidat)
+
+**Start small. Dream big.** Prima iteratie de profunzime sportiva peste RC1: cinci formatii, primul 11 si efecte tactice calculate. R22 si carierele locale raman separate. Exporta fiecare slot RC1 inainte de upgrade; o alegere de formatie scrie `mf-r24.1`, format necitibil in RC1. Vezi `docs/r241-release.md`. Candidat nepublicat, testare reala obligatorie.
+
+---
+
 # Manager Football World — 1.0 Beta RC1 (R23.7)
 
 **Start small. Dream big.** Inghet functional peste R23.6.1, cu acelasi motor sportiv si mod clasic R22. Candidat pentru staging, nu aprobare de publicare. Vezi `docs/r237-release.md` si `docs/r237-staging-checklist.md`. Cariere R23 locale: exporta fiecare slot, fara migrare fortata sau Drive R23.

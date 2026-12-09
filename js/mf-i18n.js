@@ -3,6 +3,8 @@
  'use strict';
  const EN=Object.freeze({
   "Carierele tale": "Your careers",
+  "Cariere arhivate": "Archived careers",
+  "Continuă o carieră salvată sau exportă progresul.": "Continue a saved career or export your progress.",
   "Mod clasic · Cariere R22": "Classic mode · R22 careers",
   "Continuă o carieră clasică sau începe una nouă.": "Continue a classic career or start a new one.",
   "Continuă o carieră sau începe una nouă.": "Continue a career or start a new one.",

@@ -1,0 +1,8 @@
+PASS Starting XI shortcut focuses formation selector
+PASS All five formations show correct starters, no change to squad data or RNG
+PASS Mobile formation diagram rendered
+PASS Responsive widths and English presentation preserve formation
+PASS Selected shape is used and shown in live match; no mid-match shape change
+PASS Live match restored byte-for-byte in a fresh page
+PASS Live pressing adjustment preserves formation
+PASS Next fixture retains planned formation but not match-only pressing

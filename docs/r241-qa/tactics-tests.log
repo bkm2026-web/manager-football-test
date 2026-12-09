@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: all five shapes use 11 distinct players on correct roles and retain maximum possible starters
+ok 1 - all five shapes use 11 distinct players on correct roles and retain maximum possible starters
+  ---
+  duration_ms: 115.941257
+  type: 'test'
+  ...
+# Subtest: formation-specific XI validation and explicit recommendations
+ok 2 - formation-specific XI validation and explicit recommendations
+  ---
+  duration_ms: 13.364411
+  type: 'test'
+  ...
+# Subtest: controlled equal-quality squads show model trade-offs without arbitrary formation bonus
+ok 3 - controlled equal-quality squads show model trade-offs without arbitrary formation bonus
+  ---
+  duration_ms: 5.685878
+  type: 'test'
+  ...
+# Subtest: formation affects actual match simulation, with deterministic fast and segmented parity for every shape
+ok 4 - formation affects actual match simulation, with deterministic fast and segmented parity for every shape
+  ---
+  duration_ms: 384.82479
+  type: 'test'
+  ...
+# Subtest: non-default formation substitutions use actual slots and cannot change shape mid-match
+ok 5 - non-default formation substitutions use actual slots and cannot change shape mid-match
+  ---
+  duration_ms: 17.662165
+  type: 'test'
+  ...
+# Subtest: formation persists through a season, retirement, and recruitment replacement
+ok 6 - formation persists through a season, retirement, and recruitment replacement
+  ---
+  duration_ms: 374.10895
+  type: 'test'
+  ...
+# Subtest: cup shape is independent, persists on restore, and uses the same match rules
+ok 7 - cup shape is independent, persists on restore, and uses the same match rules
+  ---
+  duration_ms: 123.414426
+  type: 'test'
+  ...
+# Subtest: new formation save rejects missing version and unknown format; reverting keeps version marker
+ok 8 - new formation save rejects missing version and unknown format; reverting keeps version marker
+  ---
+  duration_ms: 15.774271
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1305.635969

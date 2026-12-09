@@ -33,3 +33,24 @@ body:has(#view .w171home):has(#r23-entry .r23-hero):not(.r23-active) #view .r18-
 @media(min-width:620px){.r23-slot-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.r23-slot-card{grid-template-columns:1fr;grid-template-rows:1fr auto;align-items:start}.r23-slot-card .r23-btn{width:100%}}
 
 .r23-hero [data-r23-act=classic]{display:block;margin-top:.7rem;width:100%;font-size:.85rem}
+
+/* R24.1: compact formation diagram, group-level positions only. */
+.r24-shape{background:#173d2e;border:1px solid #6b947d;border-radius:12px;padding:10px;display:grid;gap:12px;margin:12px 0;overflow:hidden}.r24-shape>div{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}.r24-shape span{max-width:100%;overflow-wrap:anywhere;font-size:12px;line-height:1.2;color:#fff;background:#264e3e;border:1px solid #8cc5a1;border-radius:20px;padding:6px 8px;text-align:center}.r24-shape>div:nth-child(2){border-bottom:1px dashed #7da28d;padding-bottom:12px}
+
+.r24-shape>div{flex-wrap:nowrap}.r24-shape span{min-width:0;flex:0 1 auto;padding:5px 6px;font-size:11px}
+
+/* R24.1.1: only the current careers appear in the normal game. The explicit recovery URL keeps the archived interface. */
+#r23-entry[hidden]{display:none!important}
+body.mf-manager-only:not(.r23-active) #r23-entry{display:block}
+body.mf-manager-only #top,body.mf-manager-only #dock,body.mf-manager-only #gameMenuHome,body.mf-manager-only #view:not(:has(> [role=alert])){display:none!important}
+body.mf-manager-only{padding-bottom:env(safe-area-inset-bottom,0px)!important}
+.r241-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin:1.1rem 0;font-size:.85rem}
+.r241-legal a{color:var(--muted);text-decoration:underline}
+.r23-tabs{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.55fr) minmax(0,.85fr)}
+.r23-tabs .r23-btn{font-size:.78rem;padding:.45rem .15rem;min-height:44px}
+.r23-slot-card [data-r23-act=manage]{width:100%;font-size:.86rem}
+.r241-career-controls{display:grid;gap:.8rem;width:100%;box-sizing:border-box}
+.r241-career-controls>div{border-top:1px solid var(--line);padding-top:.8rem}
+.r241-career-controls .r23-btn{width:100%;margin-top:.4rem}
+.r241-career-controls [data-r23-act=delete]{border-color:#b54739}
+@media(max-width:350px){.r23-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}

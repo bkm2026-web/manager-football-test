@@ -67,7 +67,7 @@
     // unavailable/deleting slots are never mistaken for a new career.
     const cards=[...start.querySelectorAll(':scope > .w171slot')];
     const group=document.createElement('section');group.className='r18-careers';group.setAttribute('aria-labelledby','r18-careers-title');
-    group.innerHTML='<h2 id="r18-careers-title" data-mf-static>Mod clasic · Cariere R22</h2><p class="w171muted" data-mf-static>Continuă o carieră clasică sau începe una nouă.</p><p class="w171muted r21-save-note" data-mf-static>Carierele se salvează în acest browser. Dacă ștergi datele site-ului, le pierzi: păstrează o copie cu Export sau Google Drive.</p><div class="r18-slot-grid"></div>';
+    group.innerHTML='<h2 id="r18-careers-title" data-mf-static>Cariere arhivate</h2><p class="w171muted" data-mf-static>Continuă o carieră salvată sau exportă progresul.</p><p class="w171muted r21-save-note" data-mf-static>Carierele se salvează în acest browser. Dacă ștergi datele site-ului, le pierzi: păstrează o copie cu Export sau Google Drive.</p><div class="r18-slot-grid"></div>';
     if(cards.length){cards[0].before(group);const grid=group.querySelector('.r18-slot-grid');for(const card of [...cards.filter(c=>c.querySelector('[data-action="slotplay"]')),...cards.filter(c=>!c.querySelector('[data-action="slotplay"]'))])grid.append(card);}else start.append(group);
     // Support and profile remain visible, the non-transactional catalog is secondary.
     const e=document.createElement('section');e.className='panel launch-extra launch-start-actions r18-services';

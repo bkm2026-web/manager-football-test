@@ -22,6 +22,7 @@ const mimeTypes = {
 let browser;
 let server;
 let origin;
+const recoveryUrl = value => { const url = new URL(value); url.searchParams.set('recovery', '1'); return url.href; };
 
 before(async () => {
   server = createServer(async (request, response) => {
@@ -80,6 +81,11 @@ test('opens the current game through the legacy preview alias on mobile', { time
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
   await page.goto(`${origin}/start2917p1.html`);
   await page.waitForURL(`${origin}/index.html`);
+  await page.locator('#r23-entry [data-r23-slot]').first().waitFor();
+  assert.equal(await page.locator('#r23-entry [data-r23-slot]').count(), 3);
+  assert.equal(await page.locator('#view').isVisible(), false);
+  assert.equal(await page.locator('[data-r23-act=classic]').count(), 0);
+  await page.goto(recoveryUrl(`${origin}/index.html`));
   const slots = page.locator('#view').getByRole('button', { name: 'Carieră nouă', exact: true });
   await slots.first().waitFor();
   assert.equal(await slots.count(), 3);
@@ -118,7 +124,7 @@ async function selectStudioTab(dialog, term) {
 }
 
 async function createCanadianCareer(page, { slotNumber = 2, navigate = true } = {}) {
-  if (navigate) await page.goto(`${origin}/?error=isolated-test`);
+  if (navigate) await page.goto(recoveryUrl(`${origin}/?error=isolated-test`));
   await page.locator(`[data-action="w171open"][data-slot="${slotNumber}"]`).click();
   for (let step = 1; step <= 5; step++) {
     await page.locator('.w171steps[aria-label="Pas ' + step + ' din 6"]').waitFor();
@@ -408,7 +414,7 @@ test('switches all seven themes, synchronizes their controls and keeps career da
 test('persists a delegated economy policy and transfers demo activations between profiles', { timeout: 90_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 }, { demoActivations: true });
   await createCanadianCareer(page);
-  await page.goto(`${origin}/#mf/club/responsabilitati`);
+  await page.goto(recoveryUrl(`${origin}/#mf/club/responsabilitati`));
   await page.locator('#d241tab').selectOption('limits');
   const policy = page.locator('#mf31economy');
   assert.equal(await policy.inputValue(), 'original');
@@ -441,7 +447,7 @@ test('persists a delegated economy policy and transfers demo activations between
   });
 
   const other = await isolatedPage(t, { width: 1280, height: 800 }, { demoActivations: true });
-  await other.page.goto(origin);
+  await other.page.goto(recoveryUrl(origin));
   await other.page.evaluate(() => mfOpenStore('editions'));
   assert.equal(await other.page.evaluate(() => MFStudio.edition()), 'free');
   const choosing = other.page.waitForEvent('filechooser');
@@ -458,7 +464,7 @@ test('persists a delegated economy policy and transfers demo activations between
 
 test('starts an English career in the lowest English tier and persists GBP display', { timeout: 90_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
-  await page.goto(`${origin}/?error=isolated-test`);
+  await page.goto(recoveryUrl(`${origin}/?error=isolated-test`));
   await page.locator('#mf-language').selectOption('en');
   await page.waitForFunction(() => document.documentElement.lang === 'en');
   await page.locator('#mf-currency').selectOption('GBP');
@@ -629,7 +635,7 @@ test('rejects a truncated import and excludes a second writer in the same profil
   assert.equal(rejected, true);
 
   const second = await page.context().newPage();
-  await second.goto(origin + '/?error=isolated-test');
+  await second.goto(recoveryUrl(origin + '/?error=isolated-test'));
   const blocked = second.getByRole('alert');
   await blocked.waitFor();
   assert.match(await blocked.textContent(), /deja deschis în altă filă/);
@@ -670,7 +676,7 @@ test('confirms import/export to a different slot from the exported gzip data', {
 
 test('opens the game menu and display preferences before selecting a career on desktop', { timeout: 45_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 1280, height: 800 });
-  await page.goto(origin + '/?error=isolated-test');
+  await page.goto(recoveryUrl(origin + '/?error=isolated-test'));
   await page.getByRole('button', { name: 'Meniu joc', exact: true }).click();
   await page.getByRole('heading', { name: 'Joc', exact: true }).waitFor();
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
@@ -964,7 +970,7 @@ test('Drive keeps three slots and account boundaries through failures and restor
       confirmations.push(dialog.message());
       return accept ? dialog.accept() : dialog.dismiss();
     });
-    await page.goto(origin);
+    await page.goto(recoveryUrl(origin));
     await page.locator('#view').getByRole('button', { name: 'Carieră nouă', exact: true }).first().waitFor();
     return { page, errors, confirmations, confirm: value => { accept = value; } };
   }
@@ -1128,7 +1134,7 @@ test('gates season simulation to PRO and cancels without advancing the career', 
     Math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
   });
   const bootStarted = performance.now();
-  await page.goto(origin);
+  await page.goto(recoveryUrl(origin));
   await page.locator('#view').getByRole('button', { name: 'Carieră nouă', exact: true }).first().waitFor();
   const coldStart = performance.now() - bootStarted;
   const measured = await page.evaluate(async () => {
@@ -1289,7 +1295,7 @@ test('opens precise navigation links on Android-sized and desktop layouts', { ti
   await view.getByRole('heading', { name: playerName, exact: true }).waitFor();
 
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(origin + '/' + playerHref);
+  await page.goto(recoveryUrl(origin + '/' + playerHref));
   await view.getByRole('heading', { name: playerName, exact: true }).waitFor();
   await page.locator('.tabs [data-tab="meci"]').click();
   assert.equal(await page.locator('#playbar').isVisible(), false);
@@ -1371,7 +1377,7 @@ test('ignores a stale match-start action after returning to the career slots', {
   assert.ok(audit.stale > 100);
   assert.deepEqual(errors, []);
 
-  await page.goto(origin);
+  await page.goto(recoveryUrl(origin));
   const localCareer = page.locator('[data-action="slotplay"][data-slot="2"]');
   const startMatch = page.locator(':is(#playbar,.st-command) [data-action="play"]').filter({ visible:true });
   await localCareer.or(startMatch).filter({ visible: true }).waitFor();
@@ -1432,7 +1438,7 @@ test('LW32 advice opens beside the relevant action on mobile and desktop', { tim
 
 test('shows mobile points, the whole squad and the real European coefficient breakdown', { timeout: 90_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
-  await page.goto(origin);
+  await page.goto(recoveryUrl(origin));
   await page.locator('#view').getByRole('button', { name: 'Carieră nouă', exact: true }).first().waitFor();
   const fixture = await page.evaluate(()=>{
     slot=2;
@@ -1685,7 +1691,7 @@ test('MON-04 individual products save, survive reload and invalidate modified ch
 
 test('MON-03 extra slot survives offline in FREE with tutorial, records and separate backup', { timeout: 120_000 }, async t => {
   const { page, errors, context } = await isolatedPage(t, { width: 390, height: 844 }, { serviceWorkers: 'allow', demoActivations: true });
-  await page.goto(`${origin}/?error=isolated-test`);
+  await page.goto(recoveryUrl(`${origin}/?error=isolated-test`));
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
   assert.equal(await page.locator('[data-action="w171open"]').count(), 3);
   await page.getByRole('button', { name: 'Magazin MF · demo' }).click();
@@ -1700,7 +1706,7 @@ test('MON-03 extra slot survives offline in FREE with tutorial, records and sepa
   await page.locator('[data-launch-action="complete:start"]').click();
   await page.getByText('1/6 capitole parcurse').waitFor();
   assert.equal(await page.evaluate(() => JSON.stringify(state)), before);
-  await page.goto(`${origin}/#mf/club/realizari`);
+  await page.goto(recoveryUrl(`${origin}/#mf/club/realizari`));
   await page.getByRole('heading', { name: 'Recordurile managerului' }).waitFor();
 
   await page.evaluate(() => MFStudio.setDemo('free'));
@@ -1712,7 +1718,7 @@ test('MON-03 extra slot survives offline in FREE with tutorial, records and sepa
   }));
   assert.deepEqual(persisted, { edition: 'free', slot: 4, storage: true, club: await page.evaluate(() => parseCareer177(cacheSlots.get(4)).teams[0].name) });
   assert.equal((await page.locator('#clubName > span:not([aria-hidden])').textContent()).trim(), clubName);
-  await page.goto(`${origin}/#mf/ghid/diagnostic`);
+  await page.goto(recoveryUrl(`${origin}/#mf/ghid/diagnostic`));
   await page.getByRole('heading', { name: 'Ajutor și diagnostic' }).waitFor();
   await page.getByRole('button', { name: 'Exportă backup separat', exact: true }).click();
   const backup = page.getByRole('dialog', { name: 'Exportă pe alt dispozitiv' });
@@ -1792,7 +1798,7 @@ test('MON-04 challenge catalogue filters, editor entitlement and persisted certi
   await dialog.locator('[data-mf-save]').click();await dialog.locator('[data-mf-confirm]').click();
   await page.waitForFunction(()=>document.querySelector('[data-mf-status]')?.textContent.startsWith('Salvat local:'));
   await dialog.locator('[data-mf-close]').click();
-  await page.goto(`${origin}/#mf/club/provocari`);
+  await page.goto(recoveryUrl(`${origin}/#mf/club/provocari`));
   await page.locator('.mfchallenge-current').waitFor();
   for(const width of [320,390,768,1536]){await page.setViewportSize({width,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);}
   await page.reload();await page.locator('.mfchallenge-current').waitFor();
@@ -1854,7 +1860,7 @@ test('MON-07 Complete saves a Canada expansion and exports one Sandbox profile o
     };
   }, division);
   assert.deepEqual(saved, { edition: 'complete', count: before.count + 2, legs: 4, prize: 1500000, rounds: (before.count + 1) * 4, sandbox: 'sandbox' });
-  await page.goto(`${origin}/#mf/club/profil-global`);
+  await page.goto(recoveryUrl(`${origin}/#mf/club/profil-global`));
   await page.getByRole('heading', { name: 'Profil global al managerului' }).waitFor();
   const downloadPromise = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Exportă profilul' }).click();
@@ -1899,7 +1905,7 @@ test('MON-07 RC2 keeps all demo products usable without displaying commercial pr
   await noPrices(editor);
   await editor.locator('[data-mf-close]').click();
   await page.evaluate(() => MFStudio.setDemo('free'));
-  await page.goto(`${origin}/#mf/club/provocari`);
+  await page.goto(recoveryUrl(`${origin}/#mf/club/provocari`));
   const center = page.locator('#view');
   await center.getByRole('heading', { name: 'Provocări MF' }).waitFor();
   await noPrices(center);

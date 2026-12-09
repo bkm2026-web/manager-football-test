@@ -1,3 +1,21 @@
+# HANDOVER — R24.1.1 / Club si administrarea carierei
+
+Baza exacta R24.1, SHA-256 `4e48aa75b9517b5740eba3258d6a5b6913d4e5a5ba87cf5ef0df7a936f11c721`. Cerinta proprietarului: adauga Club, Delete si Restart, scoate orice referinta vizibila la Classic Mode R22 din interfata standard. Realizat fara modificarea motorului sportiv, a cheilor ori a formatului de salvare. Ruta tehnica separata `index.html?recovery=1` pe aceeasi origine, fara link in interfata. Inainte de productie: exporturi, verificarea carierelor reale, comunicarea rutei de recuperare utilizatorilor existenti, CI si testare telefon/PWA. Nu sterge datele browserului.
+
+Dovezi si limite: `docs/r2411-release.md`, `docs/r2411-qa/`. Static 347/347; R23/R24 105/105; offline/localizare/codec 16/16; Chromium izolat 13/13; update VM 8/8. Navigarea reala spre recuperare a fost blocata, testata separat in VM si cu DOM echivalent. Nu declara PWA/Drive/CI reale validate. Nicio publicare. Urmatorul pas: R24.2, roluri individuale si adversari tactici.
+
+---
+
+# HANDOVER — R24.1 / Profunzime sportiva (prioritate actuala)
+
+**Start small. Dream big.** Baza: R23.7 RC1 livrat (SHA-256 `b14252d94de625fed05a7ce0fc19a7d84874017ce3c514bdd0604ca7198ab17e`). Proprietarul a declarat acceptanta RC1; nu am inspectat independent acceptanta sau starea repo-ului live. Nu publica fara acord. R24.1 ofera cinci formatii, numai pre-meci; AI 4-3-3, roluri de grup GK/DEF/MID/FWD. Marcaj `tacticalVersion:1`, format `mf-r24.1`; backup exportat RC1 pentru downgrade. Nu sterge datele site-ului. R22, economie, piata, Drive, sloturi si catalog nemodificate.
+
+Dovezi: `docs/r241-release.md`, `docs/r241-qa/`, `tests/r241-tactics.test.mjs`, `scripts/check-r241-shapes.mjs`, `scripts/check-r241-browser-isolated.py`, `scripts/check-r241-upgrade.mjs`. Node22: static 347/347, R23/R24 99/99, offline/localizare/codec 16/16, Chromium izolat 8+16, update VM 8/8, 360 stari cariera si 400 meciuri de baza identice cu RC1, laborator 2.000 meciuri. Nu confunda VM si browser injectat cu PWA real. Node24, CI, telefon si Drive reale restante pentru noul candidat.
+
+**Pas concret urmator:** R24.2, roluri fotbalistice si opozitie tactica (adversar AI cu formatii diverse si reactii explicabile); testam daca alegerea jucatorului potrivit si planul managerului schimba coerent fazele, fara formula dominanta sau complexitate administrativa. Inaintea integrarii publice a R24.1: testeaza noul candidat pe telefon, export si restaurare in slot liber, compatibilitatea R22, CI si upgrade. Nu considera user acceptance pe RC1 ca acceptanta R24.1.
+
+---
+
 # HANDOVER — R23.7 / 1.0 Beta RC1
 
 Baza exacta R23.6.1 (SHA-256 `17d7e00649d82e3f4bbd4ee3cf04e51e78c8f48d28160858336b3f51a417fcab`). Inghet functional. Nicio publicare. Urmatorul pas este acceptanta reala din `docs/r237-staging-checklist.md`, nu inca un prototip economic sau sportiv. Dovezi in `docs/r237-qa/`, rezultate si limite in `docs/r237-release.md`. Candidatul complet se compara cu main in PR, staging foloseste pachetul fara CNAME pe origine separata. Node24, Git/CI, migrari, browser/PWA real, Drive clasic autorizat si backup R23 acceptat sunt restante. Nu sterge salvari; R22 ramane clasic; carierele R23 nu sunt migrate in R22.
