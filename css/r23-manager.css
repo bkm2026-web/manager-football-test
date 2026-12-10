@@ -879,7 +879,8 @@ body.mf-manager-only #r23-panel .r24120-drawer .r2482-more{display:none!importan
 /* Facility labels sit beside the illustration, never over the buildings. */
 #r23-panel .r24120-campus{display:flex;flex-direction:column;min-width:0;min-height:0;gap:8px;background:transparent}
 #r23-panel .r24121-campus-scene{position:relative;flex:1;min-height:70px;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#24483d}
-#r23-panel .r24121-campus-scene>svg{position:absolute;width:100%;height:100%;inset:0}
+#r23-panel .r24121-campus-scene,#r23-panel .r24130-shell .r24131-campus-graphic{background-image:url('../assets/mfw-campus-3d.webp');background-repeat:no-repeat;background-position:center;background-size:contain}
+#r23-panel .r24132-campus-caption{font-size:.72rem;color:var(--muted);text-align:center;line-height:1.2}
 #r23-panel .r24121-facilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;flex-shrink:0}
 #r23-panel .r24120-campus-object{min-width:0}
 #r23-panel .r24120-campus-object>.r24112-open{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:44px!important;height:100%;padding:7px 9px!important;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-align:left;white-space:normal;line-height:1.15;font-size:.86rem}
@@ -1419,7 +1420,7 @@ body.mf-manager-only #r23-panel .r24120-drawer .r2482-more{display:none!importan
  #r23-panel .r24130-shell .r24131-club-stat-preview{display:grid;gap:6px;min-width:0;padding:4px 0}
  #r23-panel .r24131-club-stat-preview strong{font-size:clamp(1rem,1.45vw,1.4rem);line-height:1.2;overflow-wrap:anywhere}
  #r23-panel .r24131-club-stat-preview small{color:var(--muted);font-size:.84rem}
- #r23-panel .r24130-shell .r24131-campus-graphic{display:block;width:100%;height:auto;max-height:clamp(52px,calc(100dvh - 640px),126px);object-fit:contain;background:#24483d;border-radius:6px}
+ #r23-panel .r24130-shell .r24131-campus-graphic{display:block;width:100%;height:auto;max-height:clamp(52px,calc(100dvh - 640px),126px);aspect-ratio:16/9;background-color:#24483d;background-size:cover;background-position:center 42%;border-radius:6px}
  #r23-panel .r24130-shell .r24131-campus-preview>span{padding:7px}
  #r23-panel .r24130-shell [data-r2482-screen=club]>.r24112-strip>.r24112-launcher>.r24112-open{height:auto;min-height:44px!important}
  #r23-panel .r24130-shell [data-r2482-screen=club]>.r24112-strip{min-height:0;flex:0 1 auto}
@@ -1431,4 +1432,24 @@ body.mf-manager-only #r23-panel .r24120-drawer .r2482-more{display:none!importan
  #r23-panel .r24130-shell [data-r24106-story]{padding:10px!important}
  #r23-panel .r24130-shell .r24131-club-preview{padding:4px 0 7px}
  #r23-panel .r24130-shell .r24131-club-preview .r24101-crest{max-height:48px!important}
+}
+
+/* R24.13.2: let the campus artwork breathe, with all actions beside it. */
+#r23-panel .r24120-campus-layout{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
+#r23-panel .r24120-campus{gap:4px;justify-content:center}
+#r23-panel .r24121-campus-scene{flex:0 1 auto;width:100%;aspect-ratio:16/9;min-height:0;max-height:calc(100% - 18px);background-color:#101d20;border:0;border-radius:10px}
+#r23-panel .r24120-campus-side{padding:0 4px;gap:8px}
+#r23-panel .r24121-facilities{align-items:stretch}
+@media (min-width:640px) and (orientation:landscape) and (max-height:450px){
+ #r23-panel .r24120-campus-layout{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:10px}
+ #r23-panel .r24120-campus-object>.r24112-open{height:100%;min-height:40px!important}
+}
+@media (orientation:landscape) and (min-width:1000px) and (min-height:540px){
+ #r23-panel .r24120-campus-layout{max-width:1580px;width:100%;margin-inline:auto;align-items:center}
+ #r23-panel .r24120-campus{height:100%;justify-content:center}
+ #r23-panel .r24120-campus-side{height:100%;align-content:start}
+}
+@media (orientation:landscape) and (max-width:639px){
+ #r23-panel .r24120-campus{min-height:0}
+ #r23-panel .r24121-campus-scene{flex:none;max-height:none}
 }

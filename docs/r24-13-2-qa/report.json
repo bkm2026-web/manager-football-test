@@ -1,0 +1,57 @@
+{
+  "release": "R24.13.2",
+  "status": "PASS",
+  "checks": [
+    "Campus 732x292: image decoded, all four details open and close, save unchanged",
+    "Campus 844x390: image decoded, all four details open and close, save unchanged",
+    "Campus 1366x768: image decoded, all four details open and close, save unchanged"
+  ],
+  "layout": [
+    {
+      "viewport": [
+        732,
+        292
+      ],
+      "width": 439.46875,
+      "height": 210,
+      "top": 56.09375,
+      "bottom": 266.09375,
+      "assetWidth": 1672,
+      "assetHeight": 941,
+      "fit": "contain"
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "width": 510,
+      "height": 286.875,
+      "top": 66.65625,
+      "bottom": 353.53125,
+      "assetWidth": 1672,
+      "assetHeight": 941,
+      "fit": "contain"
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "width": 855,
+      "height": 480.9375,
+      "top": 166.125,
+      "bottom": 647.0625,
+      "assetWidth": 1672,
+      "assetHeight": 941,
+      "fit": "contain"
+    }
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, local assets injected, CSP removed, network blocked.",
+    "Stability, Drive and cloud-save scripts excluded; no HTTP/PWA/device claim.",
+    "Geometry is not a usability, accessibility conformance or long-career benchmark."
+  ],
+  "browser": "144.0.7559.96"
+}
