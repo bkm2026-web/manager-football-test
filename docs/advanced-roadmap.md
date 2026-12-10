@@ -25,3 +25,6 @@ Continua cumulativ pe ultima arhiva completa in acelasi joc si aceeasi cariera, 
 R25.10.1 este primul audit, optimizări și retușuri cerut de proprietar, nu milestone 11. Cele zece etape originale rămân neschimbate. Vezi `docs/r25-10-1-release.md` pentru defectul corectat, probe și limite deschise; candidat nepublicat.
 
 R25.10.2 — Advanced Audit II, mentenanță: acoperire defensivă, diagnostic sportiv și economic, retușuri de dezvoltare și rezervă. Vezi `docs/r25-10-2-release.md`. Nu este milestone suplimentar; 10/10 rămân implementate, candidat nepublicat.
+
+
+R25.10.3 — Advanced Audit III: performanță, stocare, memorie și carieră de 30 sezoane. Vezi `docs/r25-10-3-release.md`. Mentenanță, 10/10 milestone-uri neschimbate, nepublicat. Riscul economic și testarea reală PWA/Drive rămân deschise.

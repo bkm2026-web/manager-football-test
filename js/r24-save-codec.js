@@ -38,7 +38,7 @@ function compress(raw){
   literals(n);if(w>output.length)throw Error('storageCodec');
   return JSON.stringify({format:FORMAT,length:n,checksum:checksum(bytes),data:base64(output.subarray(0,w))});
 }
-function expand(raw){
+function expandInfo(raw){
   if(!isCompact(raw)||raw.length>Math.ceil((MAX_BYTES+Math.ceil(MAX_BYTES/128))/3)*4+256)fail();
   let e;try{e=JSON.parse(raw);}catch(err){fail();}
   if(!e||e.format!==FORMAT||!Number.isSafeInteger(e.length)||e.length<1||e.length>MAX_BYTES||typeof e.checksum!=='string'||!/^([0-9a-f]{8})$/.test(e.checksum))fail();
@@ -47,7 +47,8 @@ function expand(raw){
     const n=token-128+4;if(i+2>src.length||w+n>out.length)fail();const d=src[i]|src[i+1]<<8;i+=2;if(!d||d>w)fail();for(let j=0;j<n;j++){out[w]=out[w-d];w++;}
   }}
   if(w!==out.length||checksum(out)!==e.checksum)fail();
-  try{return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(out);}catch(err){fail();}
+  try{return {text:new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(out),bytes:out.length};}catch(err){fail();}
 }
-return Object.freeze({FORMAT,MAX_BYTES,isCompact,compress,expand});
+function expand(raw){return expandInfo(raw).text;}
+return Object.freeze({FORMAT,MAX_BYTES,isCompact,compress,expand,expandInfo});
 });

@@ -1544,3 +1544,8 @@ body.mf-manager-only #r23-panel .r24120-drawer .r2482-more{display:none!importan
 
 /* R25.10.1: allow the planning label to wrap without displacing the currency value. */
 #r23-panel [data-r25101-headroom] dt{min-width:0;overflow-wrap:anywhere;}
+
+/* R25.10.3: shared storage inventory; keep labels and byte counts visually separate. */
+[data-r25103-storage-usage] h4{margin:.65rem 0 .25rem;}
+[data-r25103-storage-usage] .r23-event{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;}
+[data-r25103-storage-usage] .r23-event > :last-child{white-space:nowrap;flex-shrink:0;text-align:right;font-variant-numeric:tabular-nums;}

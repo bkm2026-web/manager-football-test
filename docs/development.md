@@ -1,3 +1,13 @@
+# Manager Football World — R25.10.3 Advanced Audit III
+
+R25.10.3 — Advanced Audit III, candidat nepublicat. Reduce parcurgerile istoricului extern și copiile de navigare, optimizează măsurarea salvărilor, afișează dimensiunile celor trei sloturi și eliberează DOM/referințe la închiderea carierei. Formatele, codec-ul, economia și regulile sportive sunt neschimbate. 160/160 funcționale, 4/4 statice, 30/30 stări istorice, 32/32 geometrie în Chromium izolat; 20 salvări anuale identice, carieră candidat 30 sezoane. Restanțe S30: 32.567 EUR într-un singur traseu QA. HTTP localhost blocat; PWA, cota reală, Drive și dispozitive fizice nevalidate. Vezi `docs/r25-10-3-release.md` și `docs/r25-10-3-qa/`. 10/10 milestone-uri originale rămân neschimbate; fără merge/publicare fără acord explicit.
+
+Reproducere: `npm test`, `npm run test:advanced-long`, `npm run test:browser` (fixture QA inclusă; Python Playwright + Chromium local). Vezi raportul pentru benchmark cu versiunea precedentă și reluarea până la sezonul 30.
+
+Instrucțiunile de versiune de mai jos sunt istorice unde au fost înlocuite.
+
+---
+
 # R25.10.2 — Audit II
 
 `npm test` și `npm run test:advanced-audit` pentru probele curente; `npm run test:browser` sau scriptul separat RO/EN. Vezi `docs/r25-10-2-release.md` pentru baseline, scenariile comparative și compatibilitate. `calibration:1` este marker per meci Advanced nou, nu selector de ediție. Salvările cu meci calibrat folosesc temporar `mf-r25.10.2`; nu forța restaurarea în versiunea veche. Repetă testele relevante și regenerarea cache-ului la modificări runtime. Fără publicare.

@@ -1,0 +1,15 @@
+{
+  "release": "R25.10.3",
+  "status": "FAIL",
+  "checks": [],
+  "layout": [],
+  "pageErrors": [],
+  "memory": [],
+  "limits": [
+    "Headless desktop Chromium, disposable localhost origins; no actual phone, installed app or Drive account.",
+    "JS heap after forced garbage collection is diagnostic, not total browser/device memory.",
+    "Quota result is specific to this browser and origin."
+  ],
+  "browser": "144.0.7559.96",
+  "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:43227/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:43227/index.html\", waiting until \"load\"\n"
+}

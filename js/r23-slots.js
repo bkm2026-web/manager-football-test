@@ -7,7 +7,12 @@ const portable=raw=>Z.isCompact(raw)?Z.expand(raw):raw;
 function parse(text){try{return C.unpack(text);}catch(e){throw Error('save');}}
 function decode(raw){return parse(portable(raw));}
 function compactText(text){const value=Z.compress(text);if(Z.expand(value)!==text)throw Error('storageCodec');return value;}
-function info(raw){const text=portable(raw);return {compact:Z.isCompact(raw),storedBytes:new TextEncoder().encode(raw).length,portableBytes:new TextEncoder().encode(text).length};}
+// Count UTF-8 bytes without allocating a second copy of a potentially large save.
+function utf8Length(text){if(!/[^\x00-\x7f]/.test(text))return text.length;const encoder=new TextEncoder(),buffer=new Uint8Array(32768);let i=0,n=0;while(i<text.length){let end=Math.min(text.length,i+buffer.length);if(end<text.length&&text.charCodeAt(end-1)>=0xd800&&text.charCodeAt(end-1)<=0xdbff&&text.charCodeAt(end)>=0xdc00&&text.charCodeAt(end)<=0xdfff)end--;const {read,written}=encoder.encodeInto(text.slice(i,end),buffer);i+=read;n+=written;}return n;}
+function info(raw){const compact=Z.isCompact(raw),storedBytes=utf8Length(raw);return {compact,storedBytes,portableBytes:compact?Z.expandInfo(raw).bytes:storedBytes};}
+// Raw sizes only, not validation of the other slots or an estimate of browser quota.
+function usage(adapter){const slots=ids.map(id=>{let raw;try{raw=adapter.getItem(key(id));}catch(e){return {id,status:'unavailable',storedBytes:null,codeUnits:null};}return raw===null?{id,status:'empty',storedBytes:0,codeUnits:0}:{id,status:'stored',storedBytes:utf8Length(raw),codeUnits:raw.length};});return {slots,complete:slots.every(s=>s.status!=='unavailable'),storedBytes:slots.reduce((n,s)=>n+(s.storedBytes??0),0),codeUnits:slots.reduce((n,s)=>n+(s.codeUnits??0),0)};}
+
 function forSlot(adapter,id){
   const k=key(id),raw=()=>adapter.getItem(k);
   // Only a single storage key is replaced. Do not overwrite unexpected readback bytes:
@@ -16,7 +21,7 @@ function forSlot(adapter,id){
   function read(){const value=raw();return {raw:value,state:value===null?null:decode(value)};}
   function commit(expected,s){const text=C.pack(s);const value=Z.isCompact(expected)?compactText(text):text;return write(expected,value,s);}
   // Omitted representation preserves the input (legacy API); an explicit Standard/Compact choice is authoritative.
-  function restore(value,compact){if(typeof value!=='string'||value.length>MAX_FILE_BYTES||compact!==undefined&&typeof compact!=='boolean')throw Error('save');if(raw()!==null)throw Error('conflict');const text=portable(value);if(new TextEncoder().encode(text).length>Z.MAX_BYTES)throw Error('save');const s=parse(text);if(compact===false)value=text;else if(compact===true&&!Z.isCompact(value)){const packed=compactText(text);if(packed.length>=value.length)throw Error('storageCodec');value=packed;}return write(null,value,s);}
+  function restore(value,compact){if(typeof value!=='string'||value.length>MAX_FILE_BYTES||compact!==undefined&&typeof compact!=='boolean')throw Error('save');if(raw()!==null)throw Error('conflict');const text=portable(value);if(utf8Length(text)>Z.MAX_BYTES)throw Error('save');const s=parse(text);if(compact===false)value=text;else if(compact===true&&!Z.isCompact(value)){const packed=compactText(text);if(packed.length>=value.length)throw Error('storageCodec');value=packed;}return write(null,value,s);}
   function reencode(expected,compact){
     if(typeof expected!=='string'||raw()!==expected)throw Error('conflict');
     if(typeof compact!=='boolean')throw Error('save');
@@ -43,5 +48,5 @@ function summaryList(adapter,variant,project){
     const summary=Object.freeze({...project(state)});cache.set(id,{raw,variant,project,summary});return {id,status:'occupied',summary:{...summary}};
   });
 }
-return Object.freeze({ids,key,forSlot,list,summaryList,decode,portable,info,isCompact:Z.isCompact,MAX_IMPORT_BYTES:MAX_FILE_BYTES});
+return Object.freeze({ids,key,forSlot,list,summaryList,decode,portable,info,usage,isCompact:Z.isCompact,MAX_IMPORT_BYTES:MAX_FILE_BYTES});
 });
