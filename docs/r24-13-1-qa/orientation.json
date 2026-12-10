@@ -1,0 +1,16 @@
+{
+  "release": "R24.13.1",
+  "status": "PASS",
+  "checks": [
+    "Mandatory gate after rejected orientation request and in founder; no career created by rotation",
+    "Live match state unchanged by portrait lock and landscape resume"
+  ],
+  "layout": [],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, local assets injected, CSP removed, network blocked.",
+    "Stability, Drive and cloud-save scripts excluded; no HTTP/PWA/device claim.",
+    "Geometry is not a usability, accessibility conformance or long-career benchmark."
+  ],
+  "browser": "144.0.7559.96"
+}

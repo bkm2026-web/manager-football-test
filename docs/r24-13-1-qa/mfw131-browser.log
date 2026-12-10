@@ -1,0 +1,12 @@
+
+> test:browser
+> python3 scripts/check-r24-13-1-interface-browser.py . /tmp/mfw-r24131/browser.json
+
+PASS Contract sort and market gain show the deciding metric; profiles open without save changes
+PASS Next financial due date visible in the main view without a write
+PASS Three successive starting-XI changes preserve the starters tab and selected values
+PASS Direct replacement through eligible candidate and return to all starting XI
+PASS Home presents the real score after a played match
+PASS Finance, expiring-contract and sponsor alerts route directly without changing the save
+PASS Focused viewport coverage: eight main sections at six sizes, key screens across eight themes and RO/EN
+PASS Portrait gate blocks menu and profile, Escape cannot bypass, landscape restores context and save; desktop quick navigation works
