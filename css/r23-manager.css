@@ -1453,3 +1453,94 @@ body.mf-manager-only #r23-panel .r24120-drawer .r2482-more{display:none!importan
  #r23-panel .r24120-campus{min-height:0}
  #r23-panel .r24121-campus-scene{flex:none;max-height:none}
 }
+
+/* R25.1: compact development details; presentation only. */
+#r23-panel .r251-sport-profile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 10px;padding:10px;border:1px solid var(--mfw-panel-edge);border-radius:8px;background:var(--surface)}
+#r23-panel .r251-sport-profile>div{display:grid;gap:5px;align-content:start;min-width:0}
+#r23-panel .r251-sport-profile>div:only-child{grid-column:1/-1}
+#r23-panel .r251-sport-profile small,#r23-panel .r251-development-summary small{color:var(--muted);font-size:.76rem;line-height:1.3}
+#r23-panel .r251-skill-values{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:.84rem}
+#r23-panel .r251-skill-values b{color:var(--r2482-accent);font-variant-numeric:tabular-nums;font-size:1.1em}
+#r23-panel .r251-development{display:grid;gap:8px;margin:8px 0;padding:10px;border:1px solid var(--mfw-panel-edge);border-radius:8px;background:var(--surface)}
+#r23-panel .r251-development-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#r23-panel .r251-development-summary>div{min-width:0;display:grid;gap:4px;align-content:start}
+#r23-panel .r251-development-summary b{font-size:.94rem;overflow-wrap:anywhere;line-height:1.25;color:var(--ink)}
+#r23-panel .r251-progress{display:grid;gap:5px}
+#r23-panel .r251-progress>div{display:flex;justify-content:space-between;gap:8px;font-size:.78rem}
+#r23-panel .r251-progress progress{width:100%;height:8px;accent-color:var(--r2482-accent)}
+#r23-panel .r251-development .r23-note{margin:0;line-height:1.35}
+@media (orientation:landscape) and (max-height:430px){#r23-panel .r251-development,#r23-panel .r251-sport-profile{padding:7px;gap:5px;margin:5px 0}#r23-panel .r251-development-summary{gap:5px}#r23-panel .r251-development-summary b{font-size:.86rem}#r23-panel .r251-sport-profile small,#r23-panel .r251-development-summary small{font-size:.7rem}}
+
+#r23-panel .r251-targets{margin:8px 0;padding:8px 10px;border:1px solid var(--mfw-panel-edge);border-radius:8px;background:var(--surface)}
+#r23-panel .r251-targets summary{font-weight:700;cursor:pointer;font-size:.86rem}
+#r23-panel .r251-targets table{width:100%;border-collapse:collapse;table-layout:fixed;margin:8px 0;font-size:.83rem}
+#r23-panel .r251-targets th,#r23-panel .r251-targets td{padding:9px 5px;text-align:right;border-bottom:1px solid var(--mfw-panel-edge);overflow-wrap:anywhere;line-height:1.25;font-variant-numeric:tabular-nums}
+#r23-panel .r251-targets th:first-child,#r23-panel .r251-targets td:first-child{text-align:left;width:26%}
+#r23-panel .r251-targets th{color:var(--muted);font-size:.76rem;font-weight:600}
+#r23-panel .r251-targets tr[data-selected=true]{background:var(--mfw-soft)}
+#r23-panel .r251-targets tr[data-selected=true] td:first-child{color:var(--r2482-accent);font-weight:700}
+#r23-panel .r24114-profile-details [data-r24-player]:has(.r251-development){margin:0;padding:0;border:0}
+#r23-panel .r24114-profile-details [data-r24-player]:has(.r251-development)>.r23-field{margin:0 0 5px}
+@media (orientation:landscape) and (max-height:430px){#r23-panel .r251-development .r23-note{font-size:.73rem;line-height:1.2;margin:0}#r23-panel .r251-targets{margin:4px 0;padding:5px 7px}#r23-panel .r251-targets th,#r23-panel .r251-targets td{padding:5px 3px;font-size:.72rem}#r23-panel .r251-sport-profile{margin:0 0 5px}#r23-panel .r24114-profile-details [data-r24-player]:has(.r251-development)>.r23-field select{min-height:34px!important;padding-top:4px;padding-bottom:4px}}
+/* R25.2 Academy: actual roster table, independent from senior squad and campus. */
+#r23-panel .r252-academy-kpis{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:8px}
+#r23-panel .r252-academy-kpis span{white-space:nowrap;color:var(--muted)}
+#r23-panel .r252-academy-kpis b{color:var(--text);font-size:1.05rem}
+#r23-panel .r252-academy-table{overflow:auto;max-height:none}
+#r23-panel .r252-academy-table table{width:100%;border-collapse:collapse;min-width:0}
+#r23-panel .r252-academy-table th,#r23-panel .r252-academy-table td{padding:5px 6px;text-align:left;white-space:nowrap}
+#r23-panel .r252-academy-table td:first-child{width:100%;white-space:normal;overflow-wrap:anywhere;min-width:95px}
+#r23-panel .r252-academy-table details small{display:block;color:var(--muted);max-width:290px}
+#r23-panel .r252-academy-table .r23-btn{min-height:32px;font-size:.8rem;white-space:nowrap}
+@media (min-width:1000px) and (min-height:540px) and (orientation:landscape){#r23-panel .r24130-shell [data-r2482-screen=club]>.r252-club-strip{grid-template-columns:1fr 2fr 1fr 1fr}}
+@media (max-height:430px) and (orientation:landscape){#r23-panel .r252-academy-table th,#r23-panel .r252-academy-table td{padding:3px 4px;font-size:.75rem}#r23-panel .r252-academy-kpis{gap:4px 12px;font-size:.78rem}#r23-panel .r252-academy-table .r23-btn{min-height:29px;font-size:.74rem}}
+#r23-panel [data-r252-academy] .r24112-dialog-content>h2{display:none}
+#r23-panel .r252-academy-table td:first-child{width:37%}
+#r23-panel .r252-academy-table td:nth-child(2),#r23-panel .r252-academy-table td:nth-child(3),#r23-panel .r252-academy-table td:nth-child(4),#r23-panel .r252-academy-table td:nth-child(5){width:8%}
+@media (max-height:430px) and (orientation:landscape){#r23-panel .r252-academy-content>.r23-note{font-size:.75rem;line-height:1.2;margin:4px 0}}
+
+/* R25.3: training intensity and squad dynamics in existing contextual cards. */
+#r23-panel .r253-dynamics{display:grid;min-width:0;gap:6px;margin:8px 0;padding:10px;border:1px solid var(--mfw-panel-edge);border-radius:8px;background:var(--surface)}
+#r23-panel .r253-dynamics h3{margin:0;font-size:.95rem;color:var(--ink)}
+#r23-panel .r253-dynamics .r23-note,#r23-panel .r253-dynamics .r23-field{margin:0;min-width:0;overflow-wrap:anywhere;line-height:1.35}
+#r23-panel .r253-dynamics select{max-width:100%;min-width:0}
+@media (orientation:landscape) and (max-height:430px){#r23-panel .r253-dynamics{gap:4px;padding:7px;margin:5px 0}#r23-panel .r253-dynamics h3{font-size:.84rem}#r23-panel .r253-dynamics .r23-note{font-size:.73rem;line-height:1.25}}
+
+/* R25.5 match engine: keep secondary sequence details within the existing journal. */
+.r255-engine-status{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:.25rem 0;font-size:.78rem;line-height:1.35}
+.r255-engine-status small{flex:1 1 11rem;min-width:0;overflow-wrap:anywhere}
+.r255-sequence{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.25;margin-top:.18rem}
+
+/* R25.7 discovery: keep the actual shortlist actions visible in compact landscape. */
+#r23-panel [data-r257-discovery] .r23-player-list{grid-template-columns:minmax(0,1fr);gap:0;align-items:stretch}
+#r23-panel [data-r257-discovered]{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;padding:4px 6px;border-bottom:1px solid var(--line);align-self:stretch}
+#r23-panel [data-r257-discovered]>p{min-width:0;margin:0;overflow-wrap:anywhere;font-size:.82rem}
+#r23-panel .r257-discovery-actions{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex-shrink:0;flex-wrap:wrap}
+#r23-panel .r257-discovery-actions .r23-btn{font-size:.77rem;min-height:34px;padding:4px 8px}
+@media(max-width:619px){#r23-panel [data-r257-discovered]{align-items:flex-start;flex-direction:column}#r23-panel .r257-discovery-actions{justify-content:flex-start;flex-shrink:1}}
+
+/* R25.9: project status and staff decisions inside the existing campus. */
+.r259-panel{display:grid;gap:.45rem;min-width:0;border-top:1px solid currentColor;padding:.45rem 0;}
+.r259-panel h3,.r259-panel p{margin:0;}
+.r259-project{min-width:0;}
+.r259-priorities{display:flex;flex-wrap:wrap;gap:.35rem;}
+.r259-priorities button{flex:1 1 auto;min-width:0;white-space:normal;}
+.r259-staff-row{overflow-wrap:anywhere;}
+#r23-panel .r259-campus-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0}
+#r23-panel .r259-campus-links>div{min-width:0}
+#r23-panel .r259-campus-links>div>button{display:grid;gap:3px;white-space:normal;min-width:0;min-height:44px}
+#r23-panel .r259-campus-links>div>button small{font-size:.76em;white-space:normal}
+#r23-panel .r259-campus-note{display:block;white-space:normal}
+#r23-panel [data-r259-projects] [disabled]{opacity:.55;cursor:not-allowed}
+#r23-panel [data-r24112-key='club:r259:staff'] .r246-invest-row{padding:6px 0}
+@media (min-width:1000px){#r23-panel [data-r24112-key='club:r259:staff']>.r24112-dialog-content{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#r23-panel [data-r24112-key='club:r259:staff'] [data-r259-staff]{grid-column:1/-1}}
+#r23-panel .r259-priorities button[aria-pressed=true]{color:var(--r2482-accent-ink);background:var(--r2482-accent);border-color:var(--r2482-accent);opacity:1!important}
+
+/* R25.10: compact, theme-native module inventory */
+.r2510-modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:6px;margin:8px 0;}
+.r2510-modules>div{display:grid;gap:3px;padding:7px;border:1px solid currentColor;border-radius:6px;min-width:0;overflow-wrap:anywhere;}
+.r2510-modules small{font-size:.76em;opacity:.85;}
+[data-r2510-integration] button{max-width:100%;white-space:normal;}
+
+/* R25.10.1: allow the planning label to wrap without displacing the currency value. */
+#r23-panel [data-r25101-headroom] dt{min-width:0;overflow-wrap:anywhere;}

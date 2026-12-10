@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: R25.10 inventory read-only and activation atomic, no finances, historical results or RNG changed
+ok 1 - R25.10 inventory read-only and activation atomic, no finances, historical results or RNG changed
+  ---
+  duration_ms: 64.791378
+  type: 'test'
+  ...
+# Subtest: R25.10 existing choices retained and world waits until next season
+ok 2 - R25.10 existing choices retained and world waits until next season
+  ---
+  duration_ms: 83.958683
+  type: 'test'
+  ...
+# Subtest: R25.10 activation blocked during live, report and cup boundaries; older states not migrated
+ok 3 - R25.10 activation blocked during live, report and cup boundaries; older states not migrated
+  ---
+  duration_ms: 40.037321
+  type: 'test'
+  ...
+# Subtest: R25.10 compact slot activation single write, stale conflict, retry receipt and other slots untouched
+ok 4 - R25.10 compact slot activation single write, stale conflict, retry receipt and other slots untouched
+  ---
+  duration_ms: 53.453437
+  type: 'test'
+  ...
+# Subtest: R25.10 season outlook derives confirmed dates and current payroll; no money, RNG or history changed
+ok 5 - R25.10 season outlook derives confirmed dates and current payroll; no money, RNG or history changed
+  ---
+  duration_ms: 21.194544
+  type: 'test'
+  ...
+# Subtest: R25.10 outlook reflects prepaid project once, signed sponsor and later fixtures, without posting forecast amounts
+ok 6 - R25.10 outlook reflects prepaid project once, signed sponsor and later fixtures, without posting forecast amounts
+  ---
+  duration_ms: 53.284833
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 414.389407

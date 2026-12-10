@@ -1,0 +1,11 @@
+
+> test:browser
+> python3 scripts/check-r25-8-world-browser.py . /tmp/mfw-r258/browser.json
+
+PASS Explicit activation via Competition explorer, no cash or RNG change
+PASS All six English tiers, club roster and read-only navigation
+PASS Real rollover, archive, promoted club in new tier and history; no navigation writes
+PASS Three screen sizes, no horizontal clipping or navigation writes
+PASS ro: all eight themes at 732x292 and 1366x768; no save writes
+PASS en: all eight themes at 732x292 and 1366x768; no save writes
+PASS Close/reopen, world archive retained, no JavaScript errors

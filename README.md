@@ -1,3 +1,75 @@
+# Manager Football World — R25.10.2 Advanced Audit II
+
+Candidat nepublicat de mentenanță pe R25.10.1. Corectează efectul acoperirii defensive în meciurile Advanced noi, păstrează formula meciurilor deja începute și marchează explicit salvările care conțin un meci calibrat. Retușuri: avertisment de progres blocat la intensitate ridicată și diferență proiectată sub rezervă; nu schimbă economia sau limitele de dezvoltare. 157/157 funcționale, 4/4 statice, 30 stări istorice, 16 comenzi de continuare identice, 66 măsurători browser focalizate, 9.216 trasee sportive și 36 sezoane comparative. Risc economic, calibrare reală, dispozitive fizice și PWA/Drive rămân deschise. Vezi `docs/r25-10-2-release.md` și `docs/r25-10-2-qa/`. Cele zece milestone-uri rămân neschimbate; fără publicare/merge fără acord explicit. Instrucțiunile de versiune de mai jos sunt istorice unde au fost înlocuite.
+
+---
+
+# Manager Football World — R25.10.1 Primul audit Advanced
+
+Candidat de mentenanță nepublicat pe R25.10, fără milestone suplimentar. Corectează validarea specializării și intensității profilului de împrumut, reduce calcule repetate ale pieței și istoricului, clarifică inventarul Advanced și scenariul financiar. Formatele de salvare și economia rămân neschimbate. 155/155 funcționale, 4/4 statice, 30 stări istorice, 464 măsurători browser locale, echivalență pe 257 comenzi și 11 proiecții; 12 sezoane comparative de risc financiar. Performanța start/bye este mixtă, calibrarea economică, dispozitivele fizice, PWA/Drive rămân deschise. Vezi `docs/r25-10-1-release.md` și `docs/r25-10-1-qa/`. Păstrează cele zece milestone-uri, toate modulele și documentele istorice; nu publica/merge fără acord explicit. Instrucțiunile de versiune de mai jos sunt istorice unde au fost înlocuite.
+
+---
+
+# Manager Football World – R25.10 Advanced Integration
+
+Toate cele 10 milestone-uri originale sunt implementate in scopul documentat. Candidat nepublicat, nu aprobare de lansare. Panoul Advanced din administrarea carierei activeaza modulele disponibile atomic, fara editie separata; pastreaza formatele si optiunile existente. Proiectie financiara numai citire si avertisment de deficit estimat; nu modifica economia. Probe de integrare pe 16 sezoane Advanced si 10 Basic, cu restante in scenariile Advanced. Vezi `docs/r25-10-release.md`, `docs/advanced-roadmap.md` si `docs/r25-10-qa/`. Nu publica/merge fara acordul explicit al proprietarului; nu inventa o etapa noua si nu declara echilibru multianual complet. Instructiunile de versiune de mai jos sunt istorice acolo unde au fost inlocuite.
+
+---
+
+# Manager Football World - R25.9 Club Development & Staff
+
+Proiecte de infrastructura si personal cu termene, cost unic in registrul financiar, finalizare explicita, specialistii existenti cu identitate stabila si prioritate de pregatire pe grupe de varsta. Campus cu ferestre dedicate. Candidat nepublicat; vezi `docs/r25-9-release.md` si `docs/advanced-roadmap.md` (9 din 10 etape implementate, urmatorul R25.10 Advanced Integration).
+
+---
+
+# Manager Football World - R25.8 Football World
+
+Piramide complete pentru 79 de asociatii, 174 divizii si 2.591 cluburi inclusiv clubul managerului, clasamente anuale externe, promovari/retrogradari, calificare internationala si istoric club. Candidat nepublicat; vezi `docs/r25-8-release.md` si `docs/advanced-roadmap.md` (8 din 10 etape implementate, urmatorul R25.9 Club Development & Staff).
+
+---
+
+# Manager Football World - R25.7 Scouting Network
+
+Descoperire in divizia activa si la liberi, shortlist, misiuni platite de observare/detaliere cu durata sportiva, capacitate dupa nivelul scoutului, intervale de potential datate si registru financiar. Candidat nepublicat; vezi `docs/r25-7-release.md` si `docs/advanced-roadmap.md` (7 din 10 etape implementate, urmatorul R25.8 Football World).
+
+---
+
+# Manager Football World - R25.6 Transfer & Contract System
+
+Negocieri explicite de taxe, salarii si durate pentru acorduri permanente, prelungiri individuale, refuzuri atomice, registru financiar si istoric persistent. Candidat nepublicat; vezi `docs/r25-6-release.md` si `docs/advanced-roadmap.md` (6 din 10 etape implementate, urmatorul R25.7 Scouting Network).
+
+---
+
+# Manager Football World - R25.5 Advanced Match Engine
+
+Motor Advanced cu faze de atac, pase si dueluri efective, statistici din jurnal si AI adaptiv la pauza. Candidat nepublicat; vezi `docs/r25-5-release.md` si `docs/advanced-roadmap.md` (5 din 10 etape implementate, urmatorul R25.6 Transfer & Contract System).
+
+---
+
+# Manager Football World - R25.4 Advanced Tactics
+
+Mentalitate, latime, ritm, posturi secundare efectiv jucabile si interventii live persistente. Candidat nepublicat; vezi `docs/r25-4-release.md` si `docs/advanced-roadmap.md` (4 din 10 etape implementate, urmatorul R25.5 Advanced Match Engine).
+
+---
+
+# Manager Football World - R25.3 Training & Dynamics
+
+Intensitate colectiva si individuala, sarcina reala si energie, personalitate determinista si moral, compatibilitate salvare fara conversie. Candidat nepublicat. Vezi `docs/r25-3-release.md`. Planul original al celor 10 etape: `docs/advanced-roadmap.md`.
+
+---
+
+# Manager Football World - R25.2 Advanced Academy
+
+Lot U20 persistent, formare explicita, dezvoltare la rollover si promovare in lotul seniorilor cu contract/inscriere reala. Aceeasi cariera Advanced, compatibila cu salvarile vechi fara conversie. Candidat nepublicat. Vezi `docs/r25-2-release.md`.
+
+---
+
+# Manager Football World - R25.1 Player Development
+
+Advanced a inceput in aceeasi cariera. Specializare individuala pe atribut, aptitudine de invatare, profil cu puncte forte si comparatii, format nou numai dupa folosirea mecanismului. Candidat nepublicat. Vezi `docs/r25-1-release.md`.
+
+---
+
 # Manager Football World — R24.12.1 Basic Info & Layout
 
 Candidat nepublicat. Acasă cu priorități vizibile, date și destinații contextuale, profiluri clare, scadență financiară la vedere și păstrarea contextului tactic. Verificările locale au trecut; verificarea vizuală în browser este blocată în mediul de livrare. Vezi `docs/r24-12-1-release.md`.

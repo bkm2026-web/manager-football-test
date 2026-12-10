@@ -1,0 +1,6 @@
+PASS Explicit activation, 3 independent instructions persisted, no read-only write
+PASS Real pitch candidate click: defender assigned to midfield with adjusted OVR and identity preserved
+PASS Plan and pitch fit three landscape/desktop dimensions; no read-only writes
+PASS ro: both panels in eight themes at 732x292 and 1366x768, persistence unchanged
+PASS en: both panels in eight themes at 732x292 and 1366x768, persistence unchanged
+PASS Live tempo draft applied only at advance, journal at 15 minutes, restored at 30 minutes

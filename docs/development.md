@@ -1,3 +1,31 @@
+# R25.10.2 — Audit II
+
+`npm test` și `npm run test:advanced-audit` pentru probele curente; `npm run test:browser` sau scriptul separat RO/EN. Vezi `docs/r25-10-2-release.md` pentru baseline, scenariile comparative și compatibilitate. `calibration:1` este marker per meci Advanced nou, nu selector de ediție. Salvările cu meci calibrat folosesc temporar `mf-r25.10.2`; nu forța restaurarea în versiunea veche. Repetă testele relevante și regenerarea cache-ului la modificări runtime. Fără publicare.
+
+---
+
+# R25.10.1 — audit post-Advanced
+
+Rulează `npm test` și probele proporționale din `docs/r25-10-1-release.md`; `npm run test:browser` execută proba de audit (poate fi împărțită RO/EN cu `--language`). `npm run test:advanced-audit -- /cale/catre/MF-Football-World-R25.10-Repo-Complet.zip ROU 3` compară motorul exact anterior. Regenerarea cache după schimbări runtime: `npm run pwa:generate`. Arhivele istorice rămân separate. Nu modifica schema sau formulele economice în numele optimizării fără probe și o decizie documentată. Nu publica.
+
+---
+
+# R25.10 - integrare cumulativa, verificari actuale
+
+```sh
+npm test
+npm run test:browser
+node scripts/check-r25-10-integration-season.mjs AND 42 10 advanced
+node scripts/check-r25-10-integration-season.mjs ROU 73 3 advanced
+node scripts/check-r25-10-integration-season.mjs BRA 19 3 advanced
+node scripts/check-r25-10-integration-season.mjs AND 42 10 basic
+node scripts/check-r25-10-compatibility.mjs /cale/catre/arhive
+```
+
+Regenerarea inventarului offline: `npm run pwa:generate` dupa schimbari runtime. Probele si limitele sunt in `docs/r25-10-release.md`. Browserul necesita Playwright Python si Chromium local (optional `MF_CHROMIUM`). Cele 10 milestone-uri originale sunt implementate, fara publicare. Nu substitui verificari comerciale, pe dispozitive fizice, Drive sau calibrare economica prin aceste probe.
+
+---
+
 # Dezvoltare - verificari esentiale Basic actual
 
 Valabil pentru motorul reconstruit, editia unificata `mf-r24.8.3` si versiunile care continua aceasta arhitectura. Documentatia anterioara este istorica si nu este o lista de conditii de aprobare.
@@ -33,3 +61,41 @@ Pentru R24.11.3, proba browser tintita a finantelor este `python scripts/check-r
 ## R24.12.1 — verificări focalizate de informație
 
 `npm run test:ui-info` verifică proiecțiile Acasă/Finanțe și Lot/Piață folosind sursa curentă și date sintetice. Nu verifică DOM, layout sau focus. `npm run test:browser` indică proba focalizată R24.12.1; raportează BLOCKED dacă executabilul lipsește. Livrarea curentă are 86 teste funcționale trecute și browser BLOCKED. Rapoartele vechi rămân istorice.
+
+
+## R25.2 - Advanced Academy
+
+`npm test` include 97 teste functionale curente (sase noi academy), plus 4 grupe statice. `npm run test:browser` executa proba academiei in Chromium local izolat; vezi `docs/r25-2-qa/`. Probele de rollover sunt incluse in suita curenta. Nu este necesara repetarea automata a testelor istorice.
+
+
+## R25.3 - Training & Dynamics
+
+`npm test` include 104 teste functionale curente (sapte noi dynamics), plus 4 grupe statice. `npm run test:browser` executa proba focalizata R25.3; dovezi in `docs/r25-3-qa/`. Roadmap original de 10 etape: `docs/advanced-roadmap.md`.
+
+
+## R25.4 Advanced Tactics
+
+Plan avansat optional, roluri de camp secundare efective si jurnal de interventie live. Documentatie: `docs/r25-4-release.md`; roadmap: `docs/advanced-roadmap.md`. Verificari: `npm test`, `npm run test:browser`; regenerare cache prin `npm run pwa:generate` la modificari runtime.
+
+
+## R25.5 - Advanced Match Engine
+
+`npm test` include 118 teste functionale curente (sapte noi pentru motor), plus 4 grupe statice. `npm run test:browser` executa proba focalizata R25.5; dovezi in `docs/r25-5-qa/`. Testul de sezon si probele comparate sunt incluse in suita functionala. Roadmap: `docs/advanced-roadmap.md`.
+
+## R25.6 - Transfer & Contract System
+
+`npm test` include 124 teste functionale curente (6 noi), plus 4 grupe statice. `npm run test:browser` executa proba focalizata R25.6; dovezi in `docs/r25-6-qa/`. Pentru rulare separata: `python3 scripts/check-r25-6-market-browser.py . /tmp/mfw-r256/browser.json --language en` (sau `ro`). Vezi `docs/r25-6-release.md` si roadmap-ul integral.
+
+
+## R25.7 - Scouting Network
+
+`npm test` include 132 teste functionale curente (opt noi pentru scouting) si 4 grupe statice. `npm run test:browser` executa proba focalizata R25.7; 210 masuratori de geometrie in Chromium local izolat, dovezi in `docs/r25-7-qa/`. Testul de sezon este inclus in suita functionala. Roadmap: `docs/advanced-roadmap.md`. Regenerare cache: `npm run pwa:generate` la modificari runtime.
+
+## R25.8 - Football World
+
+`npm test` include 140 teste functionale curente (opt noi) si 4 grupe statice. `npm run test:browser` executa proba focalizata R25.8, 210 masuratori in Chromium local izolat, dovezi in `docs/r25-8-qa/`. `node scripts/check-r25-8-world-season.mjs` verifica 10 sezoane naturale AND si toate piramidele externe, numai pentru schimbari relevante de lume/persistenta. Roadmap: `docs/advanced-roadmap.md`. Regenerare cache: `npm run pwa:generate` la modificari runtime.
+
+
+## R25.9 - Club Development & Staff
+
+`npm test` include 146 teste functionale curente (sase noi) si 4 grupe statice. `npm run test:browser` executa proba focalizata R25.9; se poate rula separat `python3 scripts/check-r25-9-club-browser.py . /tmp/mfw-r259/ro/browser.json --language ro` (sau en). Dovezi finale: 266 masuratori in doua rulari locale, `docs/r25-9-qa/`. Testul natural de sezon este inclus in suita functionala. Roadmap: `docs/advanced-roadmap.md`. Regenerare cache: `npm run pwa:generate` la modificari runtime.

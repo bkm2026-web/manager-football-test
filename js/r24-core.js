@@ -12,11 +12,11 @@ const fail=code=>{throw Error(code);};
 const nonempty=x=>typeof x==='string'&&x.length>0&&x.length<=512;
 const integer=x=>Number.isSafeInteger(x)&&x>=0;
 const domains=Object.freeze({
-  match:Object.freeze(['enable-basic','lineup','recommend','formation','plan','start','kickoff','advance','finish','cup-lineup','cup-recommend','cup-formation','cup-plan','cup-kickoff','cup-advance']),
-  squad:Object.freeze(['enable-squad','squad-training','player-training','renew-contract','renew-expiring','enable-management','enable-roster','management-captain','management-delegate','management-read']),
-  market:Object.freeze(['recruit','market-sign','enable-market','enable-terms','market-buy','market-sell','market-free','market-loan','market-watch','management-scout']),
-  competition:Object.freeze(['enable-competition','enable-registration','registration-set','bye','next','season','cup-open','cup-next']),
-  club:Object.freeze(['enable-finance','enable-club','club-invest','club-sponsor']) // founding/restart/delete are session lifecycle, not sporting commands
+  match:Object.freeze(['match-engine-enable','enable-basic','lineup','recommend','formation','plan','start','kickoff','advance','finish','cup-lineup','cup-recommend','cup-formation','cup-plan','cup-kickoff','cup-advance']),
+  squad:Object.freeze(['enable-squad','squad-training','player-training','team-intensity','player-intensity','renew-contract','renew-expiring','enable-management','enable-roster','management-captain','management-delegate','management-read']),
+  market:Object.freeze(['scout-enable','scout-order','market-advanced-enable','recruit','market-sign','enable-market','enable-terms','market-buy','market-sell','market-free','market-loan','market-watch','management-scout']),
+  competition:Object.freeze(['world-enable','enable-competition','enable-registration','registration-set','bye','next','season','cup-open','cup-next']),
+  club:Object.freeze(['advanced-enable','enable-finance','enable-club','club-advanced-enable','club-invest','club-complete','staff-focus','club-sponsor','academy-start','academy-promote']) // founding/restart/delete are session lifecycle, not sporting commands
 });
 const commandDomain=type=>Object.keys(domains).find(k=>domains[k].includes(type))||null;
 // The scope is a session namespace, not a global ID or an authenticated account.
@@ -67,6 +67,7 @@ function fingerprint(i){checkIntent(i);return canonical(i);}
 function facts(before,after,worldId,i){
   const season=C.seasonNumber(before),now=C.seasonNumber(after);
   const out=[{type:'command.applied',domain:commandDomain(i.type),commandId:i.commandId,revision:after.rev}];
+  if(i.type==='advanced-enable')out.push({type:'advanced.enabled',modules:C.advancedIntegration(after).filter(x=>x.active&&!C.advancedIntegration(before).find(b=>b.id===x.id)?.active).map(x=>x.id)});
   const results=(rounds,from,competition)=>{for(let r=from;r<rounds.length;r++)for(const f of rounds[r])out.push({type:'fixture.finalized',fixture:fixtureRef(worldId,season,competition,r,f),result:clone(f)});};
   if(now===season){
     results(after.results,before.results.length,'league:'+before.country+':'+before.tier);
@@ -77,10 +78,13 @@ function facts(before,after,worldId,i){
     for(const t of (after.market?.transfers||[]).slice(previous))recruited(t.in.id,t.out.id,t.cost,t.round,'window');
     if(i.type==='recruit'){const o=before.journey.offers.find(x=>x.player.id===i.payload.id);recruited(o.player.id,i.payload.out,o.cost,before.round,'legacy-preseason');}
   }else out.push({type:'season.started',season:now});
-  if(after.clubBasic){if(!before.clubBasic)out.push({type:'club.enabled'});for(const e of after.clubBasic.events.slice(before.clubBasic?.events.length||0))out.push({type:'club.'+e.kind,club:ref(worldId,'club',after.clubId),event:clone(e)});}
+  if(after.academy&&!before.academy)out.push({type:'academy.started'});if(i.type==='academy-promote')out.push({type:'academy.promoted',player:ref(worldId,'player',i.payload.id)});
+  if(after.clubAdvanced&&!before.clubAdvanced)out.push({type:'club.advanced.enabled'});if(after.clubBasic){if(!before.clubBasic)out.push({type:'club.enabled'});for(const e of after.clubBasic.events.slice(before.clubBasic?.events.length||0))out.push({type:'club.'+e.kind,club:ref(worldId,'club',after.clubId),event:clone(e)});}
+  if(after.worldAdvanced&&!before.worldAdvanced)out.push({type:'world.enabled'});if(after.worldAdvanced&&now!==season)out.push({type:'world.season.archived',season});
   if(after.competitionBasic){if(!before.competitionBasic)out.push({type:'competition.enabled',season:now});if(now!==season)out.push({type:'competition.season.archived',season,country:after.country,domesticDivisions:after.competitionBasic.seasons.at(-1).divisions.length,foreignLeagues:Object.keys(after.competitionBasic.seasons.at(-1).foreign).length});}
   if(after.registrationBasic&&!before.registrationBasic)out.push({type:'registration.enabled',season:now});if(i.type==='registration-set')out.push({type:'registration.changed',competition:i.payload.competition,ids:clone(i.payload.ids)});
-  if(after.marketTerms&&!before.marketTerms)out.push({type:'market.terms.enabled'});
+  if(after.scoutingAdvanced&&!before.scoutingAdvanced)out.push({type:'scouting.enabled'});if(i.type==='scout-order'){const r=after.scoutingAdvanced.assignments.at(-1);out.push({type:'scouting.ordered',id:r.id,player:ref(worldId,'player',r.playerId),dueDay:r.dueDay,cost:r.cost});}
+  if(after.marketTerms&&!before.marketTerms)out.push({type:'market.terms.enabled'});if(after.marketAdvanced){if(!before.marketAdvanced)out.push({type:'market.negotiation.enabled'});for(const r of after.marketAdvanced.renewals.slice(before.marketAdvanced?.renewals.length||0))out.push({type:'squad.contract.renewed',player:ref(worldId,'player',r.id),record:clone(r)});}
   if(after.rosterBasic){if(!before.rosterBasic)out.push({type:'roster.enabled'});for(const d of after.rosterBasic.aiDeals.slice(before.rosterBasic?.aiDeals.length||0))out.push({type:'market.ai.exchange',deal:clone(d)});}
   if(after.marketBasic){if(!before.marketBasic)out.push({type:'market.enabled'});for(const d of after.marketBasic.deals.slice(before.marketBasic?.deals.length||0))out.push({type:'market.deal',club:ref(worldId,'club',after.clubId),deal:clone(d)});if(now!==season)for(const d of (before.marketBasic?.deals||[]).filter(d=>d.season===season&&d.kind==='loan'))out.push({type:'market.loan.returned',dealId:d.id,season:now});}
   if(after.basic){const old=C.calendarClock(before),next=C.calendarClock(after);if(next.day!==old.day)out.push({type:'calendar.advanced',fromDay:old.day,toDay:next.day,season:next.season});const a=before.basic?.availability||{},b=after.basic.availability;for(const id of new Set([...Object.keys(a),...Object.keys(b)]))if(JSON.stringify(a[id]||null)!==JSON.stringify(b[id]||null))out.push({type:'player.availability.changed',player:ref(worldId,'player',id),before:a[id]?clone(a[id]):null,after:b[id]?clone(b[id]):null});}
@@ -139,6 +143,7 @@ function query(s,request,context){
     case 'match':value={clock:clock(s,worldId),lineup:cup?cup.lineup:s.lineup,plan:m?m[m.home.id===C.USER?'home':'away'].plan:cup?cup.plan:s.tactics,score:m?M.score(m):null};break;
     case 'squad':value={clubId:s.clubId,players:C.user(s).players,lineup:s.lineup,availability:Object.fromEntries(C.user(s).players.map(p=>[p.id,C.availability(s,p.id)])),...(s.squad?{management:C.squad(s)}:{})};break;
     case 'market':value=C.market(s);break;
+    case 'academy':value=C.academy(s);break;
     case 'league':value={league:C.leagueView(s,request.country,request.season,request.tier),...(request.season===C.seasonNumber(s)&&request.clubId?{club:C.clubView(s,request.country,request.clubId)}:{})};break;
     case 'competition':value={...(s.registrationBasic?{registration:C.registration(s)}:{}),...(s.competitionBasic?{national:C.competitionBasic(s)}:{}),calendar:C.calendar(s),table:C.table(s),summary:C.summary(s),results:s.results,history:s.journey?.history||[],international:{next:C.worldView(s).next,history:s.world?.history||[],current:c?{kind:c.kind||'world',status:c.status,rounds:c.rounds,teams:c.teams.map(t=>({id:t.id,name:t.name,country:t.country}))}:null}};break;
     case 'club':{const finance=s.finance?C.finance(s):null;const {budget,initial}=s.marketBasic?{budget:finance.available,initial:finance.openingCash}:C.market(s);value={clubId:s.clubId,name:C.user(s).name,manager:s.manager,overview:C.overview(s),summary:C.summary(s),budget:{budget,initial},...(finance?{finance}:{}),...(s.clubBasic?{development:C.clubBasic(s)}:{}),won:(s.world?.history||[]).filter(h=>h.winner===C.USER).length+(s.competitionBasic&&c?.status==='complete'&&c.rounds.at(-1)?.[0]?.winner===C.USER?1:0)};break;}

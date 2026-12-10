@@ -1,6 +1,64 @@
+# Manager Football World — R25.10.2 Advanced Audit II
+
+Candidat nepublicat de mentenanță pe R25.10.1. Corectează efectul acoperirii defensive în meciurile Advanced noi, păstrează formula meciurilor deja începute și marchează explicit salvările care conțin un meci calibrat. Retușuri: avertisment de progres blocat la intensitate ridicată și diferență proiectată sub rezervă; nu schimbă economia sau limitele de dezvoltare. 157/157 funcționale, 4/4 statice, 30 stări istorice, 16 comenzi de continuare identice, 66 măsurători browser focalizate, 9.216 trasee sportive și 36 sezoane comparative. Risc economic, calibrare reală, dispozitive fizice și PWA/Drive rămân deschise. Vezi `docs/r25-10-2-release.md` și `docs/r25-10-2-qa/`. Cele zece milestone-uri rămân neschimbate; fără publicare/merge fără acord explicit. Instrucțiunile de versiune de mai jos sunt istorice unde au fost înlocuite.
+
+---
+
+# Manager Football World — R25.10.1 Primul audit Advanced
+
+Candidat de mentenanță nepublicat pe R25.10, fără milestone suplimentar. Corectează validarea specializării și intensității profilului de împrumut, reduce calcule repetate ale pieței și istoricului, clarifică inventarul Advanced și scenariul financiar. Formatele de salvare și economia rămân neschimbate. 155/155 funcționale, 4/4 statice, 30 stări istorice, 464 măsurători browser locale, echivalență pe 257 comenzi și 11 proiecții; 12 sezoane comparative de risc financiar. Performanța start/bye este mixtă, calibrarea economică, dispozitivele fizice, PWA/Drive rămân deschise. Vezi `docs/r25-10-1-release.md` și `docs/r25-10-1-qa/`. Păstrează cele zece milestone-uri, toate modulele și documentele istorice; nu publica/merge fără acord explicit. Instrucțiunile de versiune de mai jos sunt istorice unde au fost înlocuite.
+
+---
+
+# Manager Football World – R25.10 Advanced Integration
+
+Toate cele 10 milestone-uri originale sunt implementate in scopul documentat. Candidat nepublicat, nu aprobare de lansare. Panoul Advanced din administrarea carierei activeaza modulele disponibile atomic, fara editie separata; pastreaza formatele si optiunile existente. Proiectie financiara numai citire si avertisment de deficit estimat; nu modifica economia. Probe de integrare pe 16 sezoane Advanced si 10 Basic, cu restante in scenariile Advanced. Vezi `docs/r25-10-release.md`, `docs/advanced-roadmap.md` si `docs/r25-10-qa/`. Nu publica/merge fara acordul explicit al proprietarului; nu inventa o etapa noua si nu declara echilibru multianual complet. Instructiunile de versiune de mai jos sunt istorice acolo unde au fost inlocuite.
+
+---
+
+# Current Advanced milestone - R25.9
+
+R25.9 Club Development & Staff is implemented; next R25.10 Advanced Integration. Preserve the ten owner-confirmed stages in `docs/advanced-roadmap.md`, all cumulative mechanics, same career, no new approval gate, no publication/merge without explicit permission. `club-advanced-enable` explicitly activates `clubAdvanced.version:1` and save `mf-r25.9`. On opt-in, `club-invest` creates a prepaid project (one facility and one staff category), `club-complete` applies level only after due day and only in ready league phase without current cup, without second debit. Preserve old investments and dated scouting receipts. `staff-focus` uses real training progress and recovery, coach level required, +/-10 percentage points according to age group; no new payroll. Preserve the existing ledger, historical results, IDs, compact/standard exports, three slots and all earlier formats. R25.10 should verify cumulative integration and durability; report actual evidence and outstanding scope. See `docs/r25-9-release.md`. Run `npm test`, `npm run test:browser` for current relevant changes, regenerate cache on runtime changes. Earlier release instructions below are historical where superseded.
+
+---
+
+# Current Advanced milestone - R25.8
+
+R25.8 Football World is implemented; next R25.9 Club Development & Staff. Preserve the ten owner-confirmed stages in `docs/advanced-roadmap.md`, all cumulative mechanics, same career, no new approval gate, no publication/merge without explicit permission. `world-enable` explicitly activates `worldAdvanced.version:1` only at season start; save `mf-r25.8`. The existing top-tier foreign archives plus new lower-tier tables determine promotion/relegation and future cup entry, independent of the manager RNG. Never rewrite pre-activation archives or invent historical tiers. Preserve foreign IDs and deterministic projected rosters, earlier formats, finance and scouting semantics. See `docs/r25-8-release.md`. Run `npm test` and focused `npm run test:browser`; use `node scripts/check-r25-8-world-season.mjs` for relevant world durability changes, regenerate cache on runtime changes. Earlier release instructions below are historical where superseded.
+
+---
+
+# Current Advanced milestone - R25.7
+
+R25.7 Scouting Network is implemented; next R25.8 Football World. Preserve all ten owner-confirmed stages in `docs/advanced-roadmap.md`, all cumulative mechanics, same career, no new approval gate, no publication/merge without explicit permission. `scout-enable` explicitly activates `scoutingAdvanced.version:1` and save `mf-r25.7`; preserve older formats and receipts. Eligible active-division and free-agent discovery uses the existing watchlist and market offers; scouting orders are paid, dated snapshots unlocked by the sporting clock. Preserve capacity by existing scout staff level, seasonal limits, historical reports, no RNG, atomic refusal and one-to-one financial ledger reconciliation. No global discovery, AI scouting or youth scouting yet. See `docs/r25-7-release.md`. Run `npm test` and focused `npm run test:browser`, regenerate cache inventory on runtime changes. Earlier release instructions below are historical where superseded.
+
+---
+
+# Current Advanced milestone - R25.6
+
+R25.6 Transfer & Contract System is implemented; next R25.7 Scouting Network. Preserve all ten owner-confirmed stages in `docs/advanced-roadmap.md`, all cumulative mechanics, same career, no new approval gate, no publication/merge without explicit permission. `market-advanced-enable` explicitly activates `marketAdvanced.version:1` and save `mf-r25.6`; preserve older formats and receipts. Permanent transfers negotiate fees/wages, individual renewals carry dated terms; loan terms unchanged. Maintain atomic refusals, cash and payroll reconciliation, eligibility, three slots and compact/standard export. See `docs/r25-6-release.md`. Run `npm test` and focused `npm run test:browser`, regenerate cache inventory on runtime changes. Earlier release instructions below are historical where superseded.
+
+---
+
+# Current Advanced milestone - R25.5
+
+R25.5 Advanced Match Engine is implemented; next R25.6 Transfer & Contract System. Preserve all ten owner-confirmed stages in `docs/advanced-roadmap.md`, all cumulative mechanics, same career, no new approval gate, no publication/merge without explicit permission. Explicit pre-match `match-engine-enable` sets `matchEngineVersion:1` and save `mf-r25.5`; future full matches carry `engineVersion:1`, `aiSides`, 36 sampled attack sequences per 90 minutes and deterministic half-time AI changes. Old match/save formats remain readable without migration. Keep existing legal substitutions, incident and registration rules, secondary roles, academy, training, finance and save semantics. See `docs/r25-5-release.md`. Run `npm test` and focused `npm run test:browser` for relevant changes; regenerate cache inventory on runtime changes. Earlier release instructions below are historical where superseded.
+
+---
+
+# Current Advanced milestone - R25.4
+
+R25.4 Advanced Tactics is implemented, next R25.5 Advanced Match Engine. Preserve all ten owner-confirmed stages in `docs/advanced-roadmap.md`, all earlier cumulative mechanics, same career, no new approval gate, no publication/merge without explicit permission. Explicit preparation-plan activation sets `advancedTacticsVersion:1`, plan `advancedVersion:1`, save `mf-r25.4`; read earlier formats without migration. Neutral instructions preserve existing match behavior with natural XI. Secondary field roles use actual lineup slots and factor 0.90; natural identity and registration remain unchanged. Live instructions apply only when continuing at existing 15-minute breaks and are journaled; no live formation change. See `docs/r25-4-release.md`. Run `npm test`, focused `npm run test:browser` for relevant changes, regenerate cache inventory on runtime changes. Earlier release instructions below are historical where superseded.
+
+---
+
+# Current Advanced milestone - R25.3
+
+The owner reconfirmed all 10 Advanced milestones in `docs/advanced-roadmap.md`. That roadmap supersedes historical milestone names and scopes. R25.3 is Training & Dynamics, implemented, next R25.4 Advanced Tactics. Preserve cumulative mechanics and all 10 stages, update roadmap on each release, no new approval gates, no publication/merge without explicit permission. Explicit intensity activates `squad.dynamics.version:1` and save `mf-r25.3`; keep R24.8.3/R25.1/R25.2 readable without conversion or writes. Team/player intensity uses real energy and training units, high load falls back below 60% energy, recovery overrides, stable player personality adjusts existing morale only. See `docs/r25-3-release.md`. Current checks: `npm test` and focused `npm run test:browser`.
+
 # Manager Football World - current development scope
 
-Work only on the reconstructed manager career and the current unified Basic edition. Use the supplied candidate archive as the base when no Git checkout is available; record its SHA-256. Keep a single Basic edition for new UI careers and eight free interface themes, selectable in the main menu. Preserve existing careers, local save keys, IDs and progress; no automatic conversion or deletion. Keep existing entry aliases, free sporting features, RO/EN, offline assets and Drive/OAuth configuration intact unless explicitly asked otherwise.
+Work on the reconstructed manager career and its unified foundation; the owner has explicitly approved Advanced starting R25.1. Historical Basic-only scope below is superseded by this decision. Use the supplied candidate archive as the base when no Git checkout is available; record its SHA-256. Keep one unified career and no edition selector for new UI careers and eight free interface themes, selectable in the main menu. Preserve existing careers, local save keys, IDs and progress; no automatic conversion or deletion. Keep existing entry aliases, free sporting features, RO/EN, offline assets and Drive/OAuth configuration intact unless explicitly asked otherwise.
 
 ## Visual direction / current scope
 
@@ -33,3 +91,8 @@ R24.13 Basic Visual Edition: owner-requested visual composition refinement, shor
 R24.13.1 owner decision supersedes all earlier Portrait fallback instructions: landscape only, mandatory portrait rotation gate across entry, founder and career; no automatic reload or save writes on orientation change. Desktop has its own horizontal quick navigation and workspace, short landscape retains retractable navigation. Preserve eight themes and Basic engine/save semantics. Targeted current browser and orientation tests, no new approval gate. Do not publish without approval.
 
 R24.13.2 owner-requested visual-only campus patch before R25: original local 3D-style WebP illustration, live facility data and existing investment commands beside the illustration, landscape-only unchanged. Owner approved moving to Advanced after this visual adjustment; no Advanced mechanics in this patch. Targeted campus browser scenario and static essentials only. Preserve existing careers and full historical documentation. Do not publish without approval.
+
+R25.1 - Player Development: explicit attribute-focused training, deterministic learning aptitude, role-derived sport profile and read-only alternate OVR estimates; no eligibility change. New format `mf-r25.1` only upon choosing a specialized focus, existing saves readable without conversion or writes. Preserve the current match/economic kernel, profile full-screen, mandatory landscape, eight themes and campus artwork. Current focused browser scenario `scripts/check-r25-1-development-browser.py`; five new current tests include one natural season. Advanced is approved, next R25.2 Advanced Academy. Personality/dynamics R25.3 and actual secondary-position eligibility R25.4 are not implemented. No new approval gates, no publication without explicit owner approval.
+
+
+R25.2 - Advanced Academy: separate persistent eight-player U20 squad, explicit activation and promotion, deterministic isolated intake, annual age/development, existing senior wages, roster limits, registration and resale rules. New format `mf-r25.2` only on academy-start, retain older formats without rewrite. Basic senior rollover replacements remain unchanged. Current focused browser scenario `scripts/check-r25-2-academy-browser.py`; six new functional tests include natural rollover to S2 and cohort aging to S4. Next R25.3 Personality & Dynamics. No publication or merge without explicit owner approval.

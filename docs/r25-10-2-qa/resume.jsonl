@@ -1,0 +1,5 @@
+{"kind":"league","phase":15,"steps":5,"status":"PASS","bytes":140854}
+{"kind":"league","phase":45,"steps":3,"status":"PASS","bytes":140854}
+{"kind":"cup","phase":15,"steps":5,"status":"PASS","bytes":185724}
+{"kind":"cup","phase":45,"steps":3,"status":"PASS","bytes":185724}
+{"status":"PASS","identicalCommands":16,"newEnvelope":"mf-r25.10.2","oldReaderRefuses":true}

@@ -18,6 +18,7 @@ function post(f,id,day,kind,amount,policy){if(!integer(amount)||(!amount&&kind!=
 function advance(before,after,action,Q){if(!before.finance)return;const f=after.finance,day=B.clock(before).day,next=B.clock(after).day;
  if(day!==f.throughDay||next<day)fail();
  const clubMoney=H.finance(after);
+ if(action.type==='scout-order'){const r=after.scoutingAdvanced?.assignments.at(-1);if(!r||r.cost>available(before))throw Error('budget');post(f,r.id,day,'scouting',-r.cost);}
  if(action.type==='club-invest'){const e=clubMoney.get('club-invest:'+after.clubBasic.events.length);if(!e||-e.amount>available(before))throw Error('budget');post(f,e.id,e.day,e.kind,e.amount);}
  if(action.type==='market-sign'||action.type==='recruit'){
    const offer=action.type==='market-sign'?after.market.transfers.at(-1):before.journey.offers.find(o=>o.player.id===action.id);
@@ -52,6 +53,7 @@ function validate(s){if(s.finance===undefined)return;const f=s.finance,clock=B.c
  const records=s.squad?.payroll||[],payroll=new Map(records.filter(r=>r.paid>0).map(r=>[r.day,r.paid])),dues=new Map(records.map((r,i)=>[r.day,{...r,prior:i?records[i-1].arrears:0}]));
  const deals=new Map((s.marketBasic?.deals||[]).filter(d=>d.amount!==0).map(d=>['trade:'+d.id,d]));
  const clubMoney=H.finance(s);
+ const scouting=new Map((s.scoutingAdvanced?.assignments||[]).map(r=>[r.id,r]));
  const currentFixtures=new Map(B.calendar(s).filter(x=>x.result?.home===s.clubId).map(x=>[x.id,x]));
  const signings=new Map([...(s.journey?.history||[]).flatMap(h=>h.transfers||[]),...(s.market?.transfers||[])].map(t=>[t.in.id,t.cost]));
  for(const e of f.entries){if(!e||typeof e.id!=='string'||e.id.length>512||seen.has(e.id)||!integer(e.day)||e.day<last||e.day>f.throughDay||!integer(e.amount)||(!e.amount&&e.kind!=='operations')||(e.policy!==undefined&&(e.kind!=='support'||e.policy!==2||!s.basicEdition)))fail();seen.add(e.id);last=e.day;const expectedClub=clubMoney.get(e.id);if(expectedClub){if(e.day!==expectedClub.day||e.kind!==expectedClub.kind||e.amount!==expectedClub.amount)fail();clubMoney.delete(e.id);}if(['recruitment','transferPurchase','loanFee','clubInvestment'].includes(e.kind)&&-e.amount>Math.max(0,balance))fail();balance+=e.amount;if(!nonnegative(balance))fail();
@@ -77,12 +79,30 @@ function validate(s){if(s.finance===undefined)return;const f=s.finance,clock=B.c
    else if(e.kind==='leaguePrize'){const match=/^prize:(\d+)$/.exec(e.id),r=match&&s.journey?.history[Number(match[1])-1];if(!r||Number(match[1])!==Math.floor((e.day-1)/B.SEASON_DAYS)+1||e.amount!==prize(r,s))fail();}
    else if(e.kind==='recruitment'){const id=e.id.slice(8);if(!e.id.startsWith('recruit:'+s.clubId+':')||e.amount>=0)fail();if(id.startsWith(s.clubId+':m')&&signings.get(id)!==-e.amount)fail();}
    else if(['transferPurchase','transferSale','loanFee'].includes(e.kind)){const d=deals.get(e.id);if(!d||d.amount!==e.amount||d.day!==e.day||e.kind!==({purchase:'transferPurchase',sale:'transferSale',loan:'loanFee'})[d.kind])fail();deals.delete(e.id);}
+   else if(e.kind==='scouting'){const r=scouting.get(e.id);if(!r||e.day!==r.day||e.amount!==-r.cost)fail();scouting.delete(e.id);}
    else if(['clubInvestment','sponsorIncome','sponsorWin'].includes(e.kind)){if(!expectedClub)fail();}
    else fail();
  }
- if(clubMoney.size||deals.size||payroll.size||balance!==f.balance||periods.size!==Math.floor(f.throughDay/PERIOD)-Math.floor(f.openingDay/PERIOD)||[...periods.values()].some(n=>n!==2))fail();
+ if(clubMoney.size||deals.size||payroll.size||scouting.size||balance!==f.balance||periods.size!==Math.floor(f.throughDay/PERIOD)-Math.floor(f.openingDay/PERIOD)||[...periods.values()].some(n=>n!==2))fail();
 }
 function view(s){if(!s.finance)return null;const f=s.finance,clock=B.clock(s),start=(clock.season-1)*B.SEASON_DAYS+1;let income=0,expense=0;for(const e of f.entries)if(e.day>=start){if(e.amount>0)income+=e.amount;else expense-=e.amount;}
  const due=(Math.floor(f.throughDay/PERIOD)+1)*PERIOD,contract=H.view(s)?.sponsor,operationsArrears=operatingDebt(f),periodExpense=OPERATIONS+(s.squad?Object.values(s.squad.players).reduce((n,p)=>n+p.wage,0):0);return {version:VERSION,balance:f.balance,available:available(s),reserve:periodExpense+(s.squad?.arrears||0)+operationsArrears,operationsArrears,openingCash:f.openingCash,seasonIncome:income,seasonExpense:expense,nextDueDay:due,nextDueSeason:Math.floor((due-1)/B.SEASON_DAYS)+1,nextDueSeasonDay:(due-1)%B.SEASON_DAYS+1,periodIncome:support(s)+(contract&&Math.floor((due-1)/B.SEASON_DAYS)+1===contract.expiresSeason?contract.period:0),periodExpense,...(s.squad?{wageArrears:s.squad.arrears}:{}),recent:f.entries.slice(-8).reverse().map(e=>({...e}))};}
-return Object.freeze({VERSION,PERIOD,SUPPORT,OPERATIONS,boundary,enable,advance,validate,view,available,gate,prize});
+// R25.10: fixed-input planning scenario, not a financial ledger or a prediction of results.
+// Only the present season, confirmed league home fixtures and existing recurring terms.
+function outlook(s){
+ if(!s.finance||s.basicEdition!==1||!s.clubBasic)return null;
+ const f=view(s),c=H.view(s),clock=B.clock(s),end=clock.season*B.SEASON_DAYS;
+ const days=[];let receipts=0,costs=0,home=0,dues=0;
+ const ticket=2*Math.min(c.capacity,c.supporters); // Unified Basic/Advanced ticket price in r24-club.
+ for(const x of B.calendar(s))if(x.competition==='league'&&x.fixture?.home===s.clubId&&!x.result&&x.day>=clock.day&&x.day<=end){home++;receipts+=ticket;days.push({day:x.day,order:1,amount:ticket});}
+ let arrears=f.operationsArrears+(f.wageArrears||0);
+ for(let d=f.nextDueDay;d<=end;d+=PERIOD){const income=support(s)+(c.sponsor&&c.sponsor.day<d?c.sponsor.period:0),cost=f.periodExpense+arrears;arrears=0;dues++;receipts+=income;costs+=cost;days.push({day:d,order:0,amount:income-cost});}
+ // If there is no further due before rollover, existing arrears still count as an obligation.
+ if(arrears){costs+=arrears;days.push({day:end,order:0,amount:-arrears});}
+ days.sort((a,b)=>a.day-b.day||a.order-b.order);
+ let cash=f.balance,low=cash,lowDay=clock.day;
+ for(const e of days){cash+=e.amount;if(cash<low){low=cash;lowDay=e.day;}}
+ return {throughDay:end,home,dues,receipts,costs,net:receipts-costs,closing:cash,low,lowDay,shortfall:Math.max(0,-low)};
+}
+return Object.freeze({VERSION,PERIOD,SUPPORT,OPERATIONS,boundary,enable,advance,validate,view,outlook,available,gate,prize});
 });

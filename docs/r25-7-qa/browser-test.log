@@ -1,0 +1,12 @@
+
+> test:browser
+> python3 scripts/check-r25-7-scouting-browser.py . /tmp/mfw-r257/browser.json
+
+PASS Explicit activation, no charge, new version
+PASS Real discovery filters and shortlist command expose additional eligible offer
+PASS Paid initial assignment via profile, pending estimate concealed and exact ledger posting
+PASS Restored pending state; sporting clock reveals report; contextual link and detailed UI order
+PASS Three screen sizes; no horizontal clipping or navigation writes
+PASS ro: all eight themes at 732x292 and 1366x768; no save writes
+PASS en: all eight themes at 732x292 and 1366x768; no save writes
+PASS Close/reopen, both paid assignments retained, no JavaScript errors

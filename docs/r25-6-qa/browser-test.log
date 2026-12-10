@@ -1,0 +1,8 @@
+PASS Opt-in activation via UI, new save format
+PASS Rejected club offer does not write or debit cash
+PASS Real UI negotiated purchase, salary and duration saved
+PASS Individual contract renewal via UI
+PASS Three screen sizes; no horizontal clipping or navigation writes
+PASS ro: all eight themes at 732x292 and 1366x768; no save writes
+PASS en: all eight themes at 732x292 and 1366x768; no save writes
+PASS Deal history, close/reopen and persisted salary
