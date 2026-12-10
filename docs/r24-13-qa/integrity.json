@@ -1,0 +1,43 @@
+{
+  "baseSha256": "c061c416a77defc696eb53a2625e28bce6d490711ff0c019f17a28ac0cfd1ad4",
+  "baseFiles": 1590,
+  "missing": [],
+  "changed": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "HANDOVER.md",
+    "css/r23-manager.css",
+    "index.html",
+    "js/r23-manager-ui.js",
+    "manifest.webmanifest",
+    "package.json",
+    "scripts/check-r24-12-1-render-info.mjs",
+    "start.html",
+    "sw.js"
+  ],
+  "protectedFilesUnchanged": 50,
+  "added": [
+    "docs/r24-13-qa/1366-home.png",
+    "docs/r24-13-qa/732-club.png",
+    "docs/r24-13-qa/732-finance.png",
+    "docs/r24-13-qa/732-home.png",
+    "docs/r24-13-qa/732-market.png",
+    "docs/r24-13-qa/732-match.png",
+    "docs/r24-13-qa/732-messages.png",
+    "docs/r24-13-qa/732-profile.png",
+    "docs/r24-13-qa/732-squad.png",
+    "docs/r24-13-qa/732-table.png",
+    "docs/r24-13-qa/basic.log",
+    "docs/r24-13-qa/browser.json",
+    "docs/r24-13-qa/home-result-landscape.png",
+    "docs/r24-13-qa/integrity.json",
+    "docs/r24-13-qa/match-live-landscape.png",
+    "docs/r24-13-qa/players.json",
+    "docs/r24-13-qa/render-info.json",
+    "docs/r24-13-qa/static-final.log",
+    "docs/r24-13-qa/tactics-landscape.png",
+    "docs/r24-13-qa/ui-info.log",
+    "docs/r24-13-release.md",
+    "scripts/check-r24-13-interface-browser.py"
+  ]
+}

@@ -1,0 +1,13 @@
+
+> pwa:generate
+> node scripts/pwa-release.mjs
+
+
+> check:static
+> node scripts/check-basic-project.mjs
+
+PASS Current startup entry (35 loaded scripts; current alias checked once)
+PASS Local runtime resources (60 unique local files read so far)
+PASS JavaScript syntax (36 files + 1 inline scripts, no execution)
+PASS Current cache inventory (62 asset digests in one comparison)
+Static essentials: 4/4 control groups PASS; 63 unique files read. No historical or live-browser tests.

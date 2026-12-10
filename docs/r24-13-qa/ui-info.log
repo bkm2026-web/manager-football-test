@@ -1,0 +1,126 @@
+
+> test:ui-info
+> node scripts/check-r24-12-1-render-info.mjs . /tmp/mfw-render-info.json && node scripts/check-r24-12-1-players.cjs . /tmp/mfw-players.json
+
+{
+  "status": "PASS",
+  "kind": "source-extracted rendering semantics; no DOM/browser",
+  "node": "v22.16.0",
+  "source": "/tmp/mfw13/js/r23-manager-ui.js",
+  "sourceSha256": "8f50b35f2ce08c5625f684a115ee29b70be4cad955fc6390bbe84720bfb7a799",
+  "checks": [
+    {
+      "name": "Ready Home and header show the current fixture and navigation-only action (RO/EN)",
+      "status": "PASS",
+      "evidence": {
+        "phase": "ready",
+        "opponent": "FC Densuș",
+        "noScoreBeforeKickoff": true
+      }
+    },
+    {
+      "name": "Live Home and header use the active match score and resume action (RO/EN)",
+      "status": "PASS",
+      "evidence": {
+        "phase": "live",
+        "minute": 15,
+        "ownSide": "home",
+        "score": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Played home fixture retains the played opponent and own-club-first score, not the next fixture (RO/EN)",
+      "status": "PASS",
+      "evidence": {
+        "round": 1,
+        "ownSide": "home",
+        "playedOpponent": "FC Densuș",
+        "nextOpponent": "ROU:4:1",
+        "canonicalScore": [
+          1,
+          4
+        ],
+        "displayedScore": "1–4"
+      }
+    },
+    {
+      "name": "Played away fixture retains the played opponent and own-club-first score, not the next fixture (RO/EN)",
+      "status": "PASS",
+      "evidence": {
+        "round": 3,
+        "ownSide": "away",
+        "playedOpponent": "FC Vama Buzăului",
+        "nextOpponent": "ROU:4:9",
+        "canonicalScore": [
+          0,
+          2
+        ],
+        "displayedScore": "2–0"
+      }
+    },
+    {
+      "name": "Advancing after the report removes the old score and restores next-fixture preparation",
+      "status": "PASS",
+      "evidence": {
+        "phase": "ready",
+        "opponent": "FC Cristian",
+        "clearedPriorScore": true
+      }
+    },
+    {
+      "name": "Funded finance summary reconciles cash, periodic income, obligations and optional reserve (RO/EN)",
+      "status": "PASS",
+      "evidence": {
+        "cash": 26000,
+        "income": 1100,
+        "operations": 1500,
+        "wages": 374,
+        "totalDue": 1874,
+        "dueDay": 30
+      }
+    },
+    {
+      "name": "Validated low-cash fixture shows a real shortfall without subtracting an optional reserve (RO/EN)",
+      "status": "PASS",
+      "evidence": {
+        "fixture": "Valid C.create career with opening cash set to zero before any transaction; C.validate passed",
+        "cash": 0,
+        "income": 1100,
+        "totalDue": 1874,
+        "shortfall": 774
+      }
+    },
+    {
+      "name": "Synthetic arrears view renders both debts once and reconciles the due total (RO/EN)",
+      "status": "PASS",
+      "evidence": {
+        "fixture": "Renderer-only synthetic finance view; no claim of validated saved career",
+        "operationsArrears": 400,
+        "wageArrears": 1239,
+        "totalDue": 3513,
+        "shortfall": 1813
+      }
+    }
+  ],
+  "limits": [
+    "No browser execution, geometry, focus, touch targets, theme contrast or native-dialog certification.",
+    "Three real league fixtures only; no season or economy calibration rerun.",
+    "Arrears rendering scenario is an explicitly synthetic finance view, not a validated career fixture."
+  ],
+  "localStorageWrites": 0,
+  "realLeagueFixturesPlayed": 3,
+  "passed": 8,
+  "failed": 0
+}
+PASS ro squad overview uses individual energy, actual form/morale/contract and neutral readonly output
+PASS ro role and contract scopes retain exact readmodel fields
+PASS ro OVR gain equals displayed league reference and selection does not reorder comparisons
+PASS en squad overview uses individual energy, actual form/morale/contract and neutral readonly output
+PASS en role and contract scopes retain exact readmodel fields
+PASS en OVR gain equals displayed league reference and selection does not reorder comparisons
+PASS Incoming loan context excludes borrowed player from expiring-own-contracts and preserves underlying state
+PASS Injury and deferred suspension are distinguished without inventing exclusion
+PASS No read-only view writes local storage

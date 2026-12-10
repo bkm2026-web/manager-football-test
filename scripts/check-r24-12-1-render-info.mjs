@@ -37,7 +37,7 @@ const memory = {
 const store = L.forSlot(memory, 1);
 function ui(language) {
   const sandbox = vm.createContext({ C, M, store, root: { MFWCalendar: B, MFWFinance: F, MFI18n: { getLanguage: () => language } }, nativeHistory: [], tab: 'home' });
-  const constants = ['lang', 'tr', 'esc', 'role', 'button', 'notice', 'euro', 'cupActive', 'cupName', 'navIcons'];
+  const constants = ['lang', 'tr', 'esc', 'role', 'button', 'notice', 'euro', 'cupActive', 'cupName', 'navIcons', 'playerRoles'];
   const functions = ['sportingDate', 'contextLink', 'briefingContext', 'briefingLink', 'navIcon', 'crest', 'slotContext', 'dashLink', 'dashHead', 'dashForm', 'homeMatchContext', 'dashboard', 'careerHeader', 'financePanel'];
   vm.runInContext(constants.map(constantSource).join('\n') + '\n' + functions.map(functionSource).join('\n') + '\n globalThis.ui = { homeMatchContext, dashboard, careerHeader, financePanel, euro, sportingDate };', sandbox);
   return sandbox.ui;
@@ -59,7 +59,7 @@ function checkHeader(view, state, expectedLabel) {
 }
 function checkBoard(view, state, expectedOpponent, expectedScore, expectedSide) {
   const html = view.dashboard(state);
-  const teams = html.match(/<div class="r2482-match-teams">([\s\S]*?)<\/div><div class="r2482-match-actions">/)?.[1];
+  const teams = html.match(/<div class="r2482-match-teams">([\s\S]*?)<\/div><div class="r24130-match-form">/)?.[1];
   assert.ok(teams, 'Home match board exists');
   assert.ok(teams.includes(C.user(state).name), 'Home board includes own club');
   assert.ok(teams.includes(expectedOpponent.name), 'Home board includes the applicable opponent');
