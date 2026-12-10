@@ -1,0 +1,13 @@
+{
+  "release": "R24.12.1",
+  "status": "BLOCKED",
+  "checks": [],
+  "layout": [],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, local assets injected, CSP removed, network blocked.",
+    "Stability, Drive and cloud-save scripts excluded; no HTTP/PWA/device claim.",
+    "Geometry is not a usability, accessibility conformance or long-career benchmark."
+  ],
+  "error": "BrowserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     playwright install                                     ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+}

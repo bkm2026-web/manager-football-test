@@ -1,6 +1,7 @@
-# Manager Football World — R24.12 Native Game Interface
+# Manager Football World — R24.12.1 Basic Info & Layout
 
-Candidat nepublicat. Antet universal, meniu retractabil, dashboard modular, teren tactic si campus 2D interactiv. Vezi `docs/r24-12-release.md`.
+Candidat nepublicat. Acasă cu priorități vizibile, date și destinații contextuale, profiluri clare, scadență financiară la vedere și păstrarea contextului tactic. Verificările locale au trecut; verificarea vizuală în browser este blocată în mediul de livrare. Vezi `docs/r24-12-1-release.md`.
+
 
 ---
 

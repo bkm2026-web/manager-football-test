@@ -1,0 +1,252 @@
+{
+  "release": "R24.12.1",
+  "date": "2026-12-10",
+  "status": "FUNCTIONAL_PASS_VISUAL_BLOCKED",
+  "base_archive_sha256": "d85f11873a9ae0848e2b906ab83e49654123688a15b696731c68d3df041113d5",
+  "node": "v24.22.3",
+  "static": {
+    "passed": 4,
+    "failed": 0,
+    "pwa_asset_digests": 62
+  },
+  "functional": {
+    "passed": 86,
+    "failed": 0,
+    "new_context_tests_included": 5
+  },
+  "targeted": {
+    "home_finance": {
+      "status": "PASS",
+      "kind": "source-extracted rendering semantics; no DOM/browser",
+      "node": "v24.22.3",
+      "source": "/workspace/scratch/1b308ea9723d/mfw121/js/r23-manager-ui.js",
+      "sourceSha256": "4abd6fc9deb482902001e4d5fbf87bd16667f5b22bffd9325d086c5d328448a3",
+      "checks": [
+        {
+          "name": "Ready Home and header show the current fixture and navigation-only action (RO/EN)",
+          "status": "PASS",
+          "evidence": {
+            "phase": "ready",
+            "opponent": "FC Densuș",
+            "noScoreBeforeKickoff": true
+          }
+        },
+        {
+          "name": "Live Home and header use the active match score and resume action (RO/EN)",
+          "status": "PASS",
+          "evidence": {
+            "phase": "live",
+            "minute": 15,
+            "ownSide": "home",
+            "score": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "name": "Played home fixture retains the played opponent and own-club-first score, not the next fixture (RO/EN)",
+          "status": "PASS",
+          "evidence": {
+            "round": 1,
+            "ownSide": "home",
+            "playedOpponent": "FC Densuș",
+            "nextOpponent": "ROU:4:1",
+            "canonicalScore": [
+              1,
+              4
+            ],
+            "displayedScore": "1–4"
+          }
+        },
+        {
+          "name": "Played away fixture retains the played opponent and own-club-first score, not the next fixture (RO/EN)",
+          "status": "PASS",
+          "evidence": {
+            "round": 3,
+            "ownSide": "away",
+            "playedOpponent": "FC Vama Buzăului",
+            "nextOpponent": "ROU:4:9",
+            "canonicalScore": [
+              0,
+              2
+            ],
+            "displayedScore": "2–0"
+          }
+        },
+        {
+          "name": "Advancing after the report removes the old score and restores next-fixture preparation",
+          "status": "PASS",
+          "evidence": {
+            "phase": "ready",
+            "opponent": "FC Cristian",
+            "clearedPriorScore": true
+          }
+        },
+        {
+          "name": "Funded finance summary reconciles cash, periodic income, obligations and optional reserve (RO/EN)",
+          "status": "PASS",
+          "evidence": {
+            "cash": 26000,
+            "income": 1100,
+            "operations": 1500,
+            "wages": 374,
+            "totalDue": 1874,
+            "dueDay": 30
+          }
+        },
+        {
+          "name": "Validated low-cash fixture shows a real shortfall without subtracting an optional reserve (RO/EN)",
+          "status": "PASS",
+          "evidence": {
+            "fixture": "Valid C.create career with opening cash set to zero before any transaction; C.validate passed",
+            "cash": 0,
+            "income": 1100,
+            "totalDue": 1874,
+            "shortfall": 774
+          }
+        },
+        {
+          "name": "Synthetic arrears view renders both debts once and reconciles the due total (RO/EN)",
+          "status": "PASS",
+          "evidence": {
+            "fixture": "Renderer-only synthetic finance view; no claim of validated saved career",
+            "operationsArrears": 400,
+            "wageArrears": 1239,
+            "totalDue": 3513,
+            "shortfall": 1813
+          }
+        }
+      ],
+      "limits": [
+        "No browser execution, geometry, focus, touch targets, theme contrast or native-dialog certification.",
+        "Three real league fixtures only; no season or economy calibration rerun.",
+        "Arrears rendering scenario is an explicitly synthetic finance view, not a validated career fixture."
+      ],
+      "localStorageWrites": 0,
+      "realLeagueFixturesPlayed": 3,
+      "passed": 8,
+      "failed": 0
+    },
+    "players": {
+      "checks": [
+        "ro squad overview uses individual energy, actual form/morale/contract and neutral readonly output",
+        "ro role and contract scopes retain exact readmodel fields",
+        "ro OVR gain equals displayed league reference and selection does not reorder comparisons",
+        "en squad overview uses individual energy, actual form/morale/contract and neutral readonly output",
+        "en role and contract scopes retain exact readmodel fields",
+        "en OVR gain equals displayed league reference and selection does not reorder comparisons",
+        "Incoming loan context excludes borrowed player from expiring-own-contracts and preserves underlying state",
+        "Injury and deferred suspension are distinguished without inventing exclusion",
+        "No read-only view writes local storage"
+      ],
+      "limits": [
+        "Node VM with UI output/helper projections and real engine state; no DOM/layout/browser execution",
+        "Uses integrated UI sportingDate; date boundary assertions are in basic-current-context.test.mjs"
+      ],
+      "writes": 0
+    }
+  },
+  "browser": {
+    "release": "R24.12.1",
+    "status": "BLOCKED",
+    "checks": [],
+    "layout": [],
+    "pageErrors": [],
+    "limits": [
+      "Synthetic localStorage, local assets injected, CSP removed, network blocked.",
+      "Stability, Drive and cloud-save scripts excluded; no HTTP/PWA/device claim.",
+      "Geometry is not a usability, accessibility conformance or long-career benchmark."
+    ],
+    "error": "BrowserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     playwright install                                     ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+  },
+  "integrity": {
+    "base": "R24.12",
+    "files": [
+      {
+        "file": "js/r23-career.js",
+        "unchanged": true,
+        "sha256": "64a145f9605f2ef71296cdc869481c9c6a90c0376615bdf28e0687072fb184d3"
+      },
+      {
+        "file": "js/r23-match.js",
+        "unchanged": true,
+        "sha256": "2c0a2b3e5d5f54da0d6892e59445f2cee3ed4d5b85ecd66b4f5aea9db0d5fd1c"
+      },
+      {
+        "file": "js/r23-catalog.js",
+        "unchanged": true,
+        "sha256": "044619deda60febe58f06cce515915bcfda2cefcac771502ee9fba36c14b751e"
+      },
+      {
+        "file": "js/r24-calendar.js",
+        "unchanged": true,
+        "sha256": "57b615adeabc2b462727fa8983440bcce6c1f10afcd0d1a557fd3afb420f87ca"
+      },
+      {
+        "file": "js/r24-club.js",
+        "unchanged": true,
+        "sha256": "7feec80f5b79ba868579b31dccc9ca78405059a534a78c7e45c9ed488919d188"
+      },
+      {
+        "file": "js/r24-finance.js",
+        "unchanged": true,
+        "sha256": "ac835ea928f7d49a2d37aaa07b0d87df9e2c446f2e4d258e4d28965bc41e4782"
+      },
+      {
+        "file": "js/r24-squad.js",
+        "unchanged": true,
+        "sha256": "a1caf982dd9f5158097837a59990d550e78db74bb3aaed10d8ff638539efe363"
+      },
+      {
+        "file": "js/r24-market.js",
+        "unchanged": true,
+        "sha256": "d39548480e4d23e9ae0687f3f311449b728a966bd416fa9d819190d189bd5397"
+      },
+      {
+        "file": "js/r24-competition.js",
+        "unchanged": true,
+        "sha256": "4b964932c6d835e600a62260b6307543489e52a9193ad8e10657b75a99e0625d"
+      },
+      {
+        "file": "js/r24-core.js",
+        "unchanged": true,
+        "sha256": "58e2af9390c265b5130bca76babfbf95282c3c414519fe0e274009aa707010b0"
+      },
+      {
+        "file": "js/r23-slots.js",
+        "unchanged": true,
+        "sha256": "e1e08a826fd457188ff8201f9e8b23e21e23627a2549c0559039cf2317e44efb"
+      },
+      {
+        "file": "js/r24-save-codec.js",
+        "unchanged": true,
+        "sha256": "4503f13691eeb0c946903bce648a10c93cd21c7835f906d7db14fe6546ab67ae"
+      },
+      {
+        "file": "js/r24-local-session.js",
+        "unchanged": true,
+        "sha256": "e3006160143369830a0caabcc5f41f67c0837f8dc2bfa9541114be8b95277a8e"
+      },
+      {
+        "file": "js/drive-config.js",
+        "unchanged": true,
+        "sha256": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684"
+      }
+    ]
+  },
+  "limits": [
+    "No new browser geometry, native dialog, focus, touch, theme contrast or screenshot evidence.",
+    "Chromium unavailable; official installation returned HTTP 403.",
+    "Automatic approval review denied Cloud Browser localhost access due to private-project disclosure to an unconfirmed external service. No bypass or retry.",
+    "Historical R24.12 screenshots/reports do not certify R24.12.1.",
+    "No physical-device, PWA-install or Drive sync test performed.",
+    "No Advanced feature or economy/engine/save/schema change."
+  ],
+  "packaging": {
+    "application_source_assets_scripts_tests": "complete",
+    "textual_documentation": "included",
+    "current_qa": "included",
+    "historical_binary_screenshots_and_reports": "not duplicated"
+  }
+}

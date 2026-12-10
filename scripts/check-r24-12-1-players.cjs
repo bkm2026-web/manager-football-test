@@ -1,0 +1,36 @@
+const fs=require('node:fs');
+const vm=require('node:vm');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const base=path.resolve(process.argv[2]||'.');
+const reportFile=path.resolve(process.argv[3]||'/tmp/mfw-players.json');
+const C=require(base+'/js/r23-career.js');
+const M=require(base+'/js/r23-match.js');
+const S=require(base+'/js/r23-slots.js');
+const L=require(base+'/js/r24-local-session.js');
+const catalog=require(base+'/js/r23-catalog.js');
+const memory=new Map();let writes=0,language='ro';
+const el={hidden:false,classList:{add(){},remove(){}},setAttribute(){}};
+const ctx={console,URLSearchParams,MFR23Career:C,MFR23Match:M,MFR23Catalog:catalog,MFR23Slots:S,MFWLocalSession:L,MFI18n:{getLanguage:()=>language},location:{search:''},localStorage:{getItem:k=>memory.get(k)??null,setItem:(k,v)=>{writes++;memory.set(k,v)},removeItem:k=>{writes++;memory.delete(k)}},document:{getElementById:()=>el,body:{classList:{add(){},remove(){}}},querySelector:()=>null}};
+vm.createContext(ctx);
+let src=fs.readFileSync(base+'/js/r23-manager-ui.js','utf8');
+src=src.slice(0,src.indexOf("\nentry.addEventListener('click'"));
+src+=`\nroot.qa={squad,basicMarketPanel,playerRowColumns,playerRowValue,playerRowDescription,playerReadiness,playerProfileOverview,setSquadContext,referencePlayers,squadMatches,set(s,options={}){current={state:s};if(options.filter!==undefined)squadFilter=options.filter;if(options.sort!==undefined)squadSort=options.sort;if(options.marketView!==undefined)marketView=options.marketView;if(options.marketSort!==undefined)marketSort=options.marketSort;if(options.draftMarket!==undefined)draftMarket=options.draftMarket;if(options.draftYears!==undefined)draftYears=options.draftYears;},get(){return {squadFilter,squadSort,marketView,marketSort,draftMarket,draftYears}}};})(globalThis);`;
+vm.runInContext(src,ctx,{filename:'r23-manager-ui.js'});
+const ui=ctx.qa,checks=[];
+const check=(name,fn)=>{fn();checks.push(name);console.log('PASS',name);};
+const opts={country:'AND',seed:42,manager:'QA',name:'FC UI',color:'#15803d',clubBasic:true,managementVersion:1,rosterVersion:1,termsVersion:1,registrationVersion:1,balanceVersion:1,basicEdition:1};
+let s=C.create(opts);
+const decode=str=>str.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+const rows=html=>[...html.matchAll(/data-r24121-row="([^"]+)"/g)].map(m=>JSON.parse(decode(m[1])));
+for(const lang of ['ro','en']){
+ language=lang;ui.set(s,{filter:'all',sort:'position'});const raw=JSON.stringify(s),html=ui.squad(s),r=rows(html).filter(r=>r.kind==='squad');
+ check(lang+' squad overview uses individual energy, actual form/morale/contract and neutral readonly output',()=>{assert.equal(r.length,18);assert.ok(html.includes('data-r24121-player-status'));assert.ok(html.includes('r24121-profile-facts'));assert.ok(!html.includes(lang==='ro'?'Energie lot':'Squad energy'));assert.ok(!html.includes('undefined'));assert.equal(JSON.stringify(s),raw);assert.equal(r[0].energy,C.user(s).players.find(p=>p.name===r[0].name).energy);});
+ check(lang+' role and contract scopes retain exact readmodel fields',()=>{ui.set(s,{filter:'GK',sort:'position'});assert.equal(rows(ui.squad(s)).length,2);ui.setSquadContext('contracts');assert.equal(ui.get().squadFilter,'expiring');assert.equal(ui.get().squadSort,'contract');const expected=C.user(s).players.filter(p=>s.squad.players[p.id].expires===C.seasonNumber(s)&&!C.marketLoan(s,p.id));assert.equal(rows(ui.squad(s)).length,expected.length);ui.set(s,{filter:'all'});const row=rows(ui.squad(s))[0];assert.deepEqual(Array.from(ui.playerRowColumns(row)),['name','role','expires','ovr','wage','status']);assert.equal(ui.playerRowValue(row,'expires'),'S'+row.expires);assert.ok(ui.playerRowDescription(row).includes(lang==='ro'?'Contract până':'Contract through'));});
+ check(lang+' OVR gain equals displayed league reference and selection does not reorder comparisons',()=>{ui.set(s,{marketView:'club',marketSort:'gain',draftMarket:{},draftYears:{}});const v=C.market(s),html=ui.basicMarketPanel(s,v),r=rows(html).filter(x=>x.kind==='offer'),refs=ui.referencePlayers(s);assert.ok(r.length);assert.ok(html.includes('data-r24121-list-note'));for(const x of r){const ref=refs[x.role];assert.equal(x.gain,x.ovr-M.quality(ref));assert.equal(x.referenceName,ref.name);assert.deepEqual(Array.from(ui.playerRowColumns(x)),['name','role','ovr','gain','fee','club']);}for(let i=1;i<r.length;i++)assert.ok(r[i-1].gain>=r[i].gain);const offer=v.offers.find(o=>o.clubId&&o.releases.some(x=>x.id!==refs[o.player.role]?.id));assert.ok(offer);const replacement=offer.releases.find(x=>x.id!==refs[offer.player.role]?.id);ui.set(s,{draftMarket:{[offer.player.id]:replacement.id},draftYears:{[offer.player.id]:3}});const changed=ui.basicMarketPanel(s,v),next=rows(changed).filter(x=>x.kind==='offer');assert.deepEqual(next,r);assert.ok(changed.includes(lang==='ro'?'Ordonarea listei folosește':'List ordering uses'));assert.ok(changed.includes('<option value="3" selected>'));assert.equal(ui.get().draftYears[offer.player.id],3);assert.equal(JSON.stringify(s),raw);});
+}
+language='ro';
+check('Incoming loan context excludes borrowed player from expiring-own-contracts and preserves underlying state',()=>{const v=C.market(s),offer=v.offers.find(o=>o.canLoanIn&&o.loanFee<=v.budget);assert.ok(offer);const n=C.command(s,{type:'market-loan',mode:'expand',id:offer.player.id,quote:offer.quote});const before=JSON.stringify(n);ui.set(n);ui.setSquadContext('loans');const borrowed=rows(ui.squad(n));assert.equal(borrowed.length,1);assert.equal(borrowed[0].loan,true);ui.setSquadContext('contracts');const expiring=rows(ui.squad(n));assert.ok(expiring.every(r=>!r.loan));ui.setSquadContext('player',{id:offer.player.id});assert.equal(ui.get().squadFilter,'all');assert.ok(rows(ui.squad(n)).some(r=>r.loan));assert.equal(JSON.stringify(n),before);});
+check('Injury and deferred suspension are distinguished without inventing exclusion',()=>{const n=structuredClone(s),p=C.user(n).players[0],day=C.calendarClock(n).day;n.basic.availability[p.id]={until:day+7,league:0,national:0,international:0};const a=ui.playerReadiness(n,p);assert.equal(a.eligible,false);assert.ok(a.detail.includes('Accidentat'));assert.ok(ui.squadMatches(n,p,C.squad(n),'unavailable'));delete n.basic.availability[p.id];n.registrationBasic.deferred[p.id]={league:1,national:0,international:0};const b=ui.playerReadiness(n,p);assert.equal(b.eligible,true);assert.ok(b.detail.includes('Eligibil'));assert.ok(b.detail.includes('așteptare'));});
+check('No read-only view writes local storage',()=>assert.equal(writes,0));
+fs.writeFileSync(reportFile,JSON.stringify({checks,limits:['Node VM with UI output/helper projections and real engine state; no DOM/layout/browser execution','Uses integrated UI sportingDate; date boundary assertions are in basic-current-context.test.mjs'],writes},null,2));

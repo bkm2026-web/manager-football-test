@@ -1,0 +1,113 @@
+{
+  "status": "PASS",
+  "kind": "source-extracted rendering semantics; no DOM/browser",
+  "node": "v24.22.3",
+  "source": "/workspace/scratch/1b308ea9723d/mfw121/js/r23-manager-ui.js",
+  "sourceSha256": "4abd6fc9deb482902001e4d5fbf87bd16667f5b22bffd9325d086c5d328448a3",
+  "checks": [
+    {
+      "name": "Ready Home and header show the current fixture and navigation-only action (RO/EN)",
+      "status": "PASS",
+      "evidence": {
+        "phase": "ready",
+        "opponent": "FC Densuș",
+        "noScoreBeforeKickoff": true
+      }
+    },
+    {
+      "name": "Live Home and header use the active match score and resume action (RO/EN)",
+      "status": "PASS",
+      "evidence": {
+        "phase": "live",
+        "minute": 15,
+        "ownSide": "home",
+        "score": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Played home fixture retains the played opponent and own-club-first score, not the next fixture (RO/EN)",
+      "status": "PASS",
+      "evidence": {
+        "round": 1,
+        "ownSide": "home",
+        "playedOpponent": "FC Densuș",
+        "nextOpponent": "ROU:4:1",
+        "canonicalScore": [
+          1,
+          4
+        ],
+        "displayedScore": "1–4"
+      }
+    },
+    {
+      "name": "Played away fixture retains the played opponent and own-club-first score, not the next fixture (RO/EN)",
+      "status": "PASS",
+      "evidence": {
+        "round": 3,
+        "ownSide": "away",
+        "playedOpponent": "FC Vama Buzăului",
+        "nextOpponent": "ROU:4:9",
+        "canonicalScore": [
+          0,
+          2
+        ],
+        "displayedScore": "2–0"
+      }
+    },
+    {
+      "name": "Advancing after the report removes the old score and restores next-fixture preparation",
+      "status": "PASS",
+      "evidence": {
+        "phase": "ready",
+        "opponent": "FC Cristian",
+        "clearedPriorScore": true
+      }
+    },
+    {
+      "name": "Funded finance summary reconciles cash, periodic income, obligations and optional reserve (RO/EN)",
+      "status": "PASS",
+      "evidence": {
+        "cash": 26000,
+        "income": 1100,
+        "operations": 1500,
+        "wages": 374,
+        "totalDue": 1874,
+        "dueDay": 30
+      }
+    },
+    {
+      "name": "Validated low-cash fixture shows a real shortfall without subtracting an optional reserve (RO/EN)",
+      "status": "PASS",
+      "evidence": {
+        "fixture": "Valid C.create career with opening cash set to zero before any transaction; C.validate passed",
+        "cash": 0,
+        "income": 1100,
+        "totalDue": 1874,
+        "shortfall": 774
+      }
+    },
+    {
+      "name": "Synthetic arrears view renders both debts once and reconciles the due total (RO/EN)",
+      "status": "PASS",
+      "evidence": {
+        "fixture": "Renderer-only synthetic finance view; no claim of validated saved career",
+        "operationsArrears": 400,
+        "wageArrears": 1239,
+        "totalDue": 3513,
+        "shortfall": 1813
+      }
+    }
+  ],
+  "limits": [
+    "No browser execution, geometry, focus, touch targets, theme contrast or native-dialog certification.",
+    "Three real league fixtures only; no season or economy calibration rerun.",
+    "Arrears rendering scenario is an explicitly synthetic finance view, not a validated career fixture."
+  ],
+  "localStorageWrites": 0,
+  "realLeagueFixturesPlayed": 3,
+  "passed": 8,
+  "failed": 0
+}
