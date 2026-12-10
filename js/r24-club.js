@@ -1,8 +1,8 @@
 /* Club Basic: one financial ledger, durable sporting events, deterministic development. */
 (function(root,factory){const n=typeof module!=='undefined'&&module.exports;const api=factory(n?require('./r24-calendar.js'):root.MFWCalendar);if(n)module.exports=api;else root.MFWClub=api;})(globalThis,function(B){
 'use strict';
-const VERSION=1,RESERVE=1500,PERIOD=30;
-const spendable=s=>Math.max(0,s.finance.balance-RESERVE-(s.basicEdition?(s.squad?.arrears||0):0));
+const VERSION=1,PERIOD=30;
+const spendable=s=>Math.max(0,s.finance.balance);
 const specs=Object.freeze({stadium:{initial:1,max:5,cost:4000},academy:{initial:1,max:5,cost:3000},training:{initial:1,max:5,cost:2500},medical:{initial:1,max:5,cost:2200},coach:{initial:0,max:3,cost:2000},physio:{initial:0,max:3,cost:1800},scout:{initial:0,max:3,cost:1800}});
 const sponsors=Object.freeze({local:{period:400,win:0,perReputation:3},performance:{period:200,win:250,perReputation:2}});
 const offer=(plan,reputation,s)=>s?.basicEdition?{plan,period:(plan==='local'?250:125)+reputation,win:plan==='local'?0:125}:{plan,period:sponsors[plan].period+sponsors[plan].perReputation*reputation,win:sponsors[plan].win};
@@ -57,5 +57,5 @@ function validate(s){if(s.clubBasic===undefined)return;const c=s.clubBasic,clock
 }
 function finance(s){return model(s)?.money||new Map();}
 function view(s){if(!s.clubBasic)return null;const m=model(s),c=s.clubBasic,day=B.clock(s).day,contract=m.contracts.get(yr(day));return {levels:{...m.levels},capacity:capacity(m.levels),supporters:m.fans,stadiumProjection:m.levels.stadium<specs.stadium.max?stadiumProjection(capacity(m.levels),m.fans,ticketPrice(s),price('stadium',m.levels)):null,reputation:m.reputation,lastAttendance:m.lastAttendance,canManage:mutable(s),investments:Object.keys(specs).map(k=>({target:k,level:m.levels[k],max:specs[k].max,cost:m.levels[k]<specs[k].max?price(k,m.levels):null,affordable:m.levels[k]<specs[k].max&&price(k,m.levels)<=spendable(s)})),sponsor:contract?{...contract,expiresSeason:yr(day)}:null,sponsors:Object.keys(sponsors).map(plan=>offer(plan,m.reputation,s)),recentInvestments:c.events.filter(e=>e.kind==='investment').slice(-5).reverse(),trainingBonus:(m.levels.training-1)*10+m.levels.coach*10,injuryReduction:(m.levels.medical-1)+m.levels.physio*2,academyBonus:(m.levels.academy-1)*2,scoutingLevel:m.levels.scout};}
-return Object.freeze({VERSION,RESERVE,spendable,stadiumProjection,boundary,enable,command,advance,validate,finance,view});
+return Object.freeze({VERSION,spendable,stadiumProjection,boundary,enable,command,advance,validate,finance,view});
 });

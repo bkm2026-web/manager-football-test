@@ -1,0 +1,561 @@
+{
+  "release": "R24.11.3",
+  "status": "PASS",
+  "published": false,
+  "base": "MF-Football-World-R24.11.2-Candidat.zip",
+  "baseSha256": "0a6edcbe795878013b985d0d92315848879d025266c8285881f23af4f971c2ed",
+  "static": {
+    "passed": 4,
+    "total": 4,
+    "assets": 62
+  },
+  "basic": {
+    "passed": 81,
+    "total": 81,
+    "failed": 0
+  },
+  "season": {
+    "unified": true,
+    "scope": "Natural command paths; no synthetic edits; old/new policies share seed and initial conditions, sporting outcomes may diverge",
+    "country": "AND",
+    "seed": 2026,
+    "edition": "calibrated",
+    "policy": "active",
+    "terms": true,
+    "count": 1,
+    "status": "PASS",
+    "seasons": [
+      {
+        "season": 1,
+        "tier": 2,
+        "rank": 8,
+        "clubs": 9,
+        "gf": 20,
+        "ga": 24,
+        "balance": 39155,
+        "arrears": 0,
+        "roster": 22,
+        "afterReturn": 23,
+        "deals": [
+          {
+            "kind": "purchase",
+            "mode": "expand",
+            "amount": -9050
+          },
+          {
+            "kind": "free",
+            "mode": "expand",
+            "amount": 0
+          },
+          {
+            "kind": "free",
+            "mode": "expand",
+            "amount": 0
+          },
+          {
+            "kind": "free",
+            "mode": "expand",
+            "amount": 0
+          },
+          {
+            "kind": "free",
+            "mode": "expand",
+            "amount": 0
+          },
+          {
+            "kind": "loan",
+            "mode": "outbound",
+            "amount": 388
+          },
+          {
+            "kind": "loan",
+            "mode": "expand",
+            "amount": -1620
+          },
+          {
+            "kind": "sale",
+            "mode": "reduce",
+            "amount": 4525
+          },
+          {
+            "kind": "free",
+            "mode": "expand",
+            "amount": 0
+          },
+          {
+            "kind": "loan",
+            "mode": "outbound",
+            "amount": 450
+          },
+          {
+            "kind": "loan",
+            "mode": "exchange",
+            "amount": -710
+          }
+        ],
+        "loanIn": 1,
+        "loanOut": 2,
+        "blocked": 5,
+        "carried": 0,
+        "aiExchanges": 2,
+        "commands": 93,
+        "aiContracts": 324,
+        "aiWages": 92000,
+        "aiArrears": 0,
+        "bytes": 168875,
+        "compactBytes": 56378
+      }
+    ],
+    "commands": 93,
+    "compactChecks": 2,
+    "minuteChecks": 16,
+    "finalStorage": {
+      "bytes": 179478,
+      "compactBytes": 68682
+    }
+  },
+  "browser": {
+    "browser": "Chromium, injected runtime assets; actual DOM clicks and computed layout",
+    "checks": [
+      "RO investment: one risk confirmation, cancel preserves exact save, accept can spend to zero",
+      "EN transfer: quote at exact cash, cancel preserves save, accept debits to zero",
+      "Financial distress visible in 32 combinations (8 themes, RO/EN, small landscape and laptop)"
+    ],
+    "pageErrors": [],
+    "limits": [
+      "Synthetic localStorage, CSP removed, network blocked",
+      "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+    ],
+    "layout": [
+      {
+        "language": "ro",
+        "theme": "classic",
+        "doc": 360,
+        "w": 740,
+        "h": 360,
+        "bottom": 354,
+        "scroll": 295,
+        "client": 295,
+        "noticeBottom": 225,
+        "noticeScroll": 35,
+        "noticeClient": 35
+      },
+      {
+        "language": "ro",
+        "theme": "modern",
+        "doc": 360,
+        "w": 740,
+        "h": 360,
+        "bottom": 354,
+        "scroll": 295,
+        "client": 295,
+        "noticeBottom": 225,
+        "noticeScroll": 35,
+        "noticeClient": 35
+      },
+      {
+        "language": "ro",
+        "theme": "mobile",
+        "doc": 360,
+        "w": 740,
+        "h": 360,
+        "bottom": 354,
+        "scroll": 295,
+        "client": 295,
+        "noticeBottom": 225,
+        "noticeScroll": 35,
+        "noticeClient": 35
+      },
+      {
+        "language": "ro",
+        "theme": "elite",
+        "doc": 360,
+        "w": 740,
+        "h": 360,
+        "bottom": 354,
+        "scroll": 295,
+        "client": 295,
+        "noticeBottom": 225,
+        "noticeScroll": 35,
+        "noticeClient": 35
+      },
+      {
+        "language": "ro",
+        "theme": "minimal",
+        "doc": 360,
+        "w": 740,
+        "h": 360,
+        "bottom": 354,
+        "scroll": 295,
+        "client": 295,
+        "noticeBottom": 225,
+        "noticeScroll": 35,
+        "noticeClient": 35
+      },
+      {
+        "language": "ro",
+        "theme": "retro",
+        "doc": 360,
+        "w": 740,
+        "h": 360,
+        "bottom": 354,
+        "scroll": 295,
+        "client": 295,
+        "noticeBottom": 225,
+        "noticeScroll": 35,
+        "noticeClient": 35
+      },
+      {
+        "language": "ro",
+        "theme": "stadium",
+        "doc": 360,
+        "w": 740,
+        "h": 360,
+        "bottom": 354,
+        "scroll": 295,
+        "client": 295,
+        "noticeBottom": 225,
+        "noticeScroll": 35,
+        "noticeClient": 35
+      },
+      {
+        "language": "ro",
+        "theme": "compact",
+        "doc": 360,
+        "w": 740,
+        "h": 360,
+        "bottom": 354,
+        "scroll": 295,
+        "client": 295,
+        "noticeBottom": 225,
+        "noticeScroll": 35,
+        "noticeClient": 35
+      },
+      {
+        "language": "ro",
+        "theme": "classic",
+        "doc": 768,
+        "w": 1366,
+        "h": 768,
+        "bottom": 762,
+        "scroll": 677,
+        "client": 677,
+        "noticeBottom": 233,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "ro",
+        "theme": "modern",
+        "doc": 768,
+        "w": 1366,
+        "h": 768,
+        "bottom": 762,
+        "scroll": 677,
+        "client": 677,
+        "noticeBottom": 233,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "ro",
+        "theme": "mobile",
+        "doc": 768,
+        "w": 1366,
+        "h": 768,
+        "bottom": 762,
+        "scroll": 677,
+        "client": 677,
+        "noticeBottom": 233,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "ro",
+        "theme": "elite",
+        "doc": 768,
+        "w": 1366,
+        "h": 768,
+        "bottom": 762,
+        "scroll": 677,
+        "client": 677,
+        "noticeBottom": 233,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "ro",
+        "theme": "minimal",
+        "doc": 768,
+        "w": 1366,
+        "h": 768,
+        "bottom": 762,
+        "scroll": 677,
+        "client": 677,
+        "noticeBottom": 233,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "ro",
+        "theme": "retro",
+        "doc": 768,
+        "w": 1366,
+        "h": 768,
+        "bottom": 762,
+        "scroll": 677,
+        "client": 677,
+        "noticeBottom": 233,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "ro",
+        "theme": "stadium",
+        "doc": 768,
+        "w": 1366,
+        "h": 768,
+        "bottom": 762,
+        "scroll": 677,
+        "client": 677,
+        "noticeBottom": 233,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "ro",
+        "theme": "compact",
+        "doc": 768,
+        "w": 1366,
+        "h": 768,
+        "bottom": 762,
+        "scroll": 677,
+        "client": 677,
+        "noticeBottom": 233,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "en",
+        "theme": "classic",
+        "doc": 360,
+        "w": 740,
+        "h": 360,
+        "bottom": 354,
+        "scroll": 295,
+        "client": 295,
+        "noticeBottom": 207,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "en",
+        "theme": "modern",
+        "doc": 360,
+        "w": 740,
+        "h": 360,
+        "bottom": 354,
+        "scroll": 295,
+        "client": 295,
+        "noticeBottom": 207,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "en",
+        "theme": "mobile",
+        "doc": 360,
+        "w": 740,
+        "h": 360,
+        "bottom": 354,
+        "scroll": 295,
+        "client": 295,
+        "noticeBottom": 207,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "en",
+        "theme": "elite",
+        "doc": 360,
+        "w": 740,
+        "h": 360,
+        "bottom": 354,
+        "scroll": 295,
+        "client": 295,
+        "noticeBottom": 207,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "en",
+        "theme": "minimal",
+        "doc": 360,
+        "w": 740,
+        "h": 360,
+        "bottom": 354,
+        "scroll": 295,
+        "client": 295,
+        "noticeBottom": 207,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "en",
+        "theme": "retro",
+        "doc": 360,
+        "w": 740,
+        "h": 360,
+        "bottom": 354,
+        "scroll": 295,
+        "client": 295,
+        "noticeBottom": 225,
+        "noticeScroll": 35,
+        "noticeClient": 35
+      },
+      {
+        "language": "en",
+        "theme": "stadium",
+        "doc": 360,
+        "w": 740,
+        "h": 360,
+        "bottom": 354,
+        "scroll": 295,
+        "client": 295,
+        "noticeBottom": 207,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "en",
+        "theme": "compact",
+        "doc": 360,
+        "w": 740,
+        "h": 360,
+        "bottom": 354,
+        "scroll": 295,
+        "client": 295,
+        "noticeBottom": 207,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "en",
+        "theme": "classic",
+        "doc": 768,
+        "w": 1366,
+        "h": 768,
+        "bottom": 762,
+        "scroll": 677,
+        "client": 677,
+        "noticeBottom": 233,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "en",
+        "theme": "modern",
+        "doc": 768,
+        "w": 1366,
+        "h": 768,
+        "bottom": 762,
+        "scroll": 677,
+        "client": 677,
+        "noticeBottom": 233,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "en",
+        "theme": "mobile",
+        "doc": 768,
+        "w": 1366,
+        "h": 768,
+        "bottom": 762,
+        "scroll": 677,
+        "client": 677,
+        "noticeBottom": 233,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "en",
+        "theme": "elite",
+        "doc": 768,
+        "w": 1366,
+        "h": 768,
+        "bottom": 762,
+        "scroll": 677,
+        "client": 677,
+        "noticeBottom": 233,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "en",
+        "theme": "minimal",
+        "doc": 768,
+        "w": 1366,
+        "h": 768,
+        "bottom": 762,
+        "scroll": 677,
+        "client": 677,
+        "noticeBottom": 233,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "en",
+        "theme": "retro",
+        "doc": 768,
+        "w": 1366,
+        "h": 768,
+        "bottom": 762,
+        "scroll": 677,
+        "client": 677,
+        "noticeBottom": 233,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "en",
+        "theme": "stadium",
+        "doc": 768,
+        "w": 1366,
+        "h": 768,
+        "bottom": 762,
+        "scroll": 677,
+        "client": 677,
+        "noticeBottom": 233,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      },
+      {
+        "language": "en",
+        "theme": "compact",
+        "doc": 768,
+        "w": 1366,
+        "h": 768,
+        "bottom": 762,
+        "scroll": 677,
+        "client": 677,
+        "noticeBottom": 233,
+        "noticeScroll": 17,
+        "noticeClient": 17
+      }
+    ],
+    "confirmations": [
+      "Risc financiar: sold după decizie 0 EUR. Rezervă recomandată (30 zile + restanțe) 1.913 EUR. Diferență față de rezervă 1.913 EUR. Deficit estimat după venitul periodic: 813 EUR. Continui?",
+      "Risc financiar: sold după decizie 0 EUR. Rezervă recomandată (30 zile + restanțe) 1.913 EUR. Diferență față de rezervă 1.913 EUR. Deficit estimat după venitul periodic: 813 EUR. Continui?",
+      "Financial risk: cash after decision €0. Recommended reserve (30 days + arrears) €1,954. Reserve gap €1,954. Estimated shortfall after periodic income: €854. Continue?",
+      "Financial risk: cash after decision €0. Recommended reserve (30 days + arrears) €1,954. Reserve gap €1,954. Estimated shortfall after periodic income: €854. Continue?"
+    ]
+  },
+  "limits": [
+    "Browser uses synthetic storage and injected assets; no physical device or PWA/HTTP/Drive test.",
+    "Natural season is one country (AND), seed 2026; no exhaustive multi-year calibration.",
+    "The low-cash GIB stress and UI scenarios use synthetic opening cash, then actual commands.",
+    "Regular fixed periodic revenue remains; no added bailout, insolvency or bankruptcy system.",
+    "Existing ledgers retained; previous release may not read saves after new financial transactions."
+  ]
+}

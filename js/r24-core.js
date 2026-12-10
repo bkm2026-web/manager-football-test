@@ -105,8 +105,8 @@ function briefing(s){
   if(finance){
     if(finance.wageArrears>0)add('wage-arrears','wage-arrears','club',{amount:finance.wageArrears,dueDay:finance.nextDueDay,dueSeason:finance.nextDueSeason,dueSeasonDay:finance.nextDueSeasonDay});
     // Conservative cash warning; expected gate receipts are not guaranteed.
-    const shortfall=Math.max(0,finance.periodExpense+(finance.wageArrears||0)-finance.balance-finance.periodIncome);
-    if(shortfall)add('next-due','next-due','club',{amount:shortfall,dueDay:finance.nextDueDay,dueSeason:finance.nextDueSeason,dueSeasonDay:finance.nextDueSeasonDay});
+    const shortfall=Math.max(0,finance.reserve-finance.balance-finance.periodIncome);
+    if(shortfall||finance.operationsArrears>0)add('next-due','next-due','club',{amount:shortfall,operationsArrears:finance.operationsArrears,dueDay:finance.nextDueDay,dueSeason:finance.nextDueSeason,dueSeasonDay:finance.nextDueSeasonDay});
   }
   if(q){
     const expiring=players.filter(p=>q.players[p.id].expires===season&&!C.marketLoan(s,p.id));

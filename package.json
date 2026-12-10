@@ -7,7 +7,7 @@
     "test:basic": "node --test tests/basic-current-*.test.mjs tests/r2483-unified.test.mjs tests/mf-interface.test.mjs tests/global-currency.test.mjs",
     "test:unit": "npm run test:basic",
     "test:engine": "npm run test:basic",
-    "test:browser": "python3 scripts/check-r24-11-2-compact-isolated.py . /tmp/mfw-basic-browser/browser.json",
+    "test:browser": "python3 scripts/check-r24-12-native-isolated.py . /tmp/mfw-native/browser.json && python3 scripts/check-r24-11-4-founder-isolated.py . /tmp/mfw-founder/browser.json",
     "test:season": "node scripts/check-basic-season.mjs",
     "test": "npm run check:static && npm run test:basic"
   },

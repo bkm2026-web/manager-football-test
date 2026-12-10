@@ -1,0 +1,3420 @@
+{
+  "browser": "Chromium, injected runtime assets; actual DOM clicks and computed layout",
+  "checks": [],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ],
+  "layout": [
+    {
+      "w": 732,
+      "theme": "classic",
+      "lang": "ro",
+      "step": "menu",
+      "h": 292,
+      "bottom": 250.09375,
+      "doc": 292,
+      "scroll": 217,
+      "client": 217
+    },
+    {
+      "w": 732,
+      "theme": "classic",
+      "lang": "ro",
+      "step": "identity",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "classic",
+      "lang": "ro",
+      "step": "badge",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "classic",
+      "lang": "ro",
+      "step": "colors",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "classic",
+      "lang": "ro",
+      "step": "kits",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "modern",
+      "lang": "ro",
+      "step": "menu",
+      "h": 292,
+      "bottom": 250.09375,
+      "doc": 292,
+      "scroll": 217,
+      "client": 217
+    },
+    {
+      "w": 732,
+      "theme": "modern",
+      "lang": "ro",
+      "step": "identity",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "modern",
+      "lang": "ro",
+      "step": "badge",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "modern",
+      "lang": "ro",
+      "step": "colors",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "modern",
+      "lang": "ro",
+      "step": "kits",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "mobile",
+      "lang": "ro",
+      "step": "menu",
+      "h": 292,
+      "bottom": 250.09375,
+      "doc": 292,
+      "scroll": 217,
+      "client": 217
+    },
+    {
+      "w": 732,
+      "theme": "mobile",
+      "lang": "ro",
+      "step": "identity",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "mobile",
+      "lang": "ro",
+      "step": "badge",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "mobile",
+      "lang": "ro",
+      "step": "colors",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "mobile",
+      "lang": "ro",
+      "step": "kits",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "elite",
+      "lang": "ro",
+      "step": "menu",
+      "h": 292,
+      "bottom": 250.09375,
+      "doc": 292,
+      "scroll": 217,
+      "client": 217
+    },
+    {
+      "w": 732,
+      "theme": "elite",
+      "lang": "ro",
+      "step": "identity",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "elite",
+      "lang": "ro",
+      "step": "badge",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "elite",
+      "lang": "ro",
+      "step": "colors",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "elite",
+      "lang": "ro",
+      "step": "kits",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "minimal",
+      "lang": "ro",
+      "step": "menu",
+      "h": 292,
+      "bottom": 250.09375,
+      "doc": 292,
+      "scroll": 217,
+      "client": 217
+    },
+    {
+      "w": 732,
+      "theme": "minimal",
+      "lang": "ro",
+      "step": "identity",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "minimal",
+      "lang": "ro",
+      "step": "badge",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "minimal",
+      "lang": "ro",
+      "step": "colors",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "minimal",
+      "lang": "ro",
+      "step": "kits",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "retro",
+      "lang": "ro",
+      "step": "menu",
+      "h": 292,
+      "bottom": 277.421875,
+      "doc": 292,
+      "scroll": 244,
+      "client": 244
+    },
+    {
+      "w": 732,
+      "theme": "retro",
+      "lang": "ro",
+      "step": "identity",
+      "h": 292,
+      "bottom": 273.640625,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 269.640625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "retro",
+      "lang": "ro",
+      "step": "badge",
+      "h": 292,
+      "bottom": 273.640625,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 269.640625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "retro",
+      "lang": "ro",
+      "step": "colors",
+      "h": 292,
+      "bottom": 273.640625,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 269.640625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "retro",
+      "lang": "ro",
+      "step": "kits",
+      "h": 292,
+      "bottom": 273.640625,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 269.640625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "stadium",
+      "lang": "ro",
+      "step": "menu",
+      "h": 292,
+      "bottom": 250.09375,
+      "doc": 292,
+      "scroll": 217,
+      "client": 217
+    },
+    {
+      "w": 732,
+      "theme": "stadium",
+      "lang": "ro",
+      "step": "identity",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "stadium",
+      "lang": "ro",
+      "step": "badge",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "stadium",
+      "lang": "ro",
+      "step": "colors",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "stadium",
+      "lang": "ro",
+      "step": "kits",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "compact",
+      "lang": "ro",
+      "step": "menu",
+      "h": 292,
+      "bottom": 250.09375,
+      "doc": 292,
+      "scroll": 217,
+      "client": 217
+    },
+    {
+      "w": 732,
+      "theme": "compact",
+      "lang": "ro",
+      "step": "identity",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "compact",
+      "lang": "ro",
+      "step": "badge",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "compact",
+      "lang": "ro",
+      "step": "colors",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "compact",
+      "lang": "ro",
+      "step": "kits",
+      "h": 292,
+      "bottom": 277.546875,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "classic",
+      "lang": "en",
+      "step": "menu",
+      "h": 292,
+      "bottom": 250.09375,
+      "doc": 292,
+      "scroll": 217,
+      "client": 217
+    },
+    {
+      "w": 732,
+      "theme": "classic",
+      "lang": "en",
+      "step": "identity",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "classic",
+      "lang": "en",
+      "step": "badge",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "classic",
+      "lang": "en",
+      "step": "colors",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "classic",
+      "lang": "en",
+      "step": "kits",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "modern",
+      "lang": "en",
+      "step": "menu",
+      "h": 292,
+      "bottom": 250.09375,
+      "doc": 292,
+      "scroll": 217,
+      "client": 217
+    },
+    {
+      "w": 732,
+      "theme": "modern",
+      "lang": "en",
+      "step": "identity",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "modern",
+      "lang": "en",
+      "step": "badge",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "modern",
+      "lang": "en",
+      "step": "colors",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "modern",
+      "lang": "en",
+      "step": "kits",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "mobile",
+      "lang": "en",
+      "step": "menu",
+      "h": 292,
+      "bottom": 250.09375,
+      "doc": 292,
+      "scroll": 217,
+      "client": 217
+    },
+    {
+      "w": 732,
+      "theme": "mobile",
+      "lang": "en",
+      "step": "identity",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "mobile",
+      "lang": "en",
+      "step": "badge",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "mobile",
+      "lang": "en",
+      "step": "colors",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "mobile",
+      "lang": "en",
+      "step": "kits",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "elite",
+      "lang": "en",
+      "step": "menu",
+      "h": 292,
+      "bottom": 250.09375,
+      "doc": 292,
+      "scroll": 217,
+      "client": 217
+    },
+    {
+      "w": 732,
+      "theme": "elite",
+      "lang": "en",
+      "step": "identity",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "elite",
+      "lang": "en",
+      "step": "badge",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "elite",
+      "lang": "en",
+      "step": "colors",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "elite",
+      "lang": "en",
+      "step": "kits",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "minimal",
+      "lang": "en",
+      "step": "menu",
+      "h": 292,
+      "bottom": 250.09375,
+      "doc": 292,
+      "scroll": 217,
+      "client": 217
+    },
+    {
+      "w": 732,
+      "theme": "minimal",
+      "lang": "en",
+      "step": "identity",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "minimal",
+      "lang": "en",
+      "step": "badge",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "minimal",
+      "lang": "en",
+      "step": "colors",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "minimal",
+      "lang": "en",
+      "step": "kits",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "retro",
+      "lang": "en",
+      "step": "menu",
+      "h": 292,
+      "bottom": 258.34375,
+      "doc": 292,
+      "scroll": 225,
+      "client": 225
+    },
+    {
+      "w": 732,
+      "theme": "retro",
+      "lang": "en",
+      "step": "identity",
+      "h": 292,
+      "bottom": 272.015625,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 268.015625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "retro",
+      "lang": "en",
+      "step": "badge",
+      "h": 292,
+      "bottom": 272.015625,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 268.015625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "retro",
+      "lang": "en",
+      "step": "colors",
+      "h": 292,
+      "bottom": 272.015625,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 268.015625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "retro",
+      "lang": "en",
+      "step": "kits",
+      "h": 292,
+      "bottom": 272.015625,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 268.015625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "stadium",
+      "lang": "en",
+      "step": "menu",
+      "h": 292,
+      "bottom": 250.09375,
+      "doc": 292,
+      "scroll": 217,
+      "client": 217
+    },
+    {
+      "w": 732,
+      "theme": "stadium",
+      "lang": "en",
+      "step": "identity",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "stadium",
+      "lang": "en",
+      "step": "badge",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "stadium",
+      "lang": "en",
+      "step": "colors",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "stadium",
+      "lang": "en",
+      "step": "kits",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "compact",
+      "lang": "en",
+      "step": "menu",
+      "h": 292,
+      "bottom": 250.09375,
+      "doc": 292,
+      "scroll": 217,
+      "client": 217
+    },
+    {
+      "w": 732,
+      "theme": "compact",
+      "lang": "en",
+      "step": "identity",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "compact",
+      "lang": "en",
+      "step": "badge",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "compact",
+      "lang": "en",
+      "step": "colors",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 732,
+      "theme": "compact",
+      "lang": "en",
+      "step": "kits",
+      "h": 292,
+      "bottom": 277.53125,
+      "doc": 292,
+      "scroll": 203,
+      "client": 203,
+      "submit": 273.53125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "classic",
+      "lang": "ro",
+      "step": "menu",
+      "h": 360,
+      "bottom": 332.140625,
+      "doc": 360,
+      "scroll": 299,
+      "client": 299
+    },
+    {
+      "w": 740,
+      "theme": "classic",
+      "lang": "ro",
+      "step": "identity",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "classic",
+      "lang": "ro",
+      "step": "badge",
+      "h": 360,
+      "bottom": 355.171875,
+      "doc": 360,
+      "scroll": 250,
+      "client": 250,
+      "submit": 351.171875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "classic",
+      "lang": "ro",
+      "step": "colors",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "classic",
+      "lang": "ro",
+      "step": "kits",
+      "h": 360,
+      "bottom": 341.546875,
+      "doc": 360,
+      "scroll": 236,
+      "client": 236,
+      "submit": 337.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "modern",
+      "lang": "ro",
+      "step": "menu",
+      "h": 360,
+      "bottom": 332.140625,
+      "doc": 360,
+      "scroll": 299,
+      "client": 299
+    },
+    {
+      "w": 740,
+      "theme": "modern",
+      "lang": "ro",
+      "step": "identity",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "modern",
+      "lang": "ro",
+      "step": "badge",
+      "h": 360,
+      "bottom": 355.171875,
+      "doc": 360,
+      "scroll": 250,
+      "client": 250,
+      "submit": 351.171875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "modern",
+      "lang": "ro",
+      "step": "colors",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "modern",
+      "lang": "ro",
+      "step": "kits",
+      "h": 360,
+      "bottom": 341.546875,
+      "doc": 360,
+      "scroll": 236,
+      "client": 236,
+      "submit": 337.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "mobile",
+      "lang": "ro",
+      "step": "menu",
+      "h": 360,
+      "bottom": 332.140625,
+      "doc": 360,
+      "scroll": 299,
+      "client": 299
+    },
+    {
+      "w": 740,
+      "theme": "mobile",
+      "lang": "ro",
+      "step": "identity",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "mobile",
+      "lang": "ro",
+      "step": "badge",
+      "h": 360,
+      "bottom": 355.171875,
+      "doc": 360,
+      "scroll": 250,
+      "client": 250,
+      "submit": 351.171875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "mobile",
+      "lang": "ro",
+      "step": "colors",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "mobile",
+      "lang": "ro",
+      "step": "kits",
+      "h": 360,
+      "bottom": 341.546875,
+      "doc": 360,
+      "scroll": 236,
+      "client": 236,
+      "submit": 337.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "elite",
+      "lang": "ro",
+      "step": "menu",
+      "h": 360,
+      "bottom": 332.140625,
+      "doc": 360,
+      "scroll": 299,
+      "client": 299
+    },
+    {
+      "w": 740,
+      "theme": "elite",
+      "lang": "ro",
+      "step": "identity",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "elite",
+      "lang": "ro",
+      "step": "badge",
+      "h": 360,
+      "bottom": 355.171875,
+      "doc": 360,
+      "scroll": 250,
+      "client": 250,
+      "submit": 351.171875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "elite",
+      "lang": "ro",
+      "step": "colors",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "elite",
+      "lang": "ro",
+      "step": "kits",
+      "h": 360,
+      "bottom": 341.546875,
+      "doc": 360,
+      "scroll": 236,
+      "client": 236,
+      "submit": 337.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "minimal",
+      "lang": "ro",
+      "step": "menu",
+      "h": 360,
+      "bottom": 332.140625,
+      "doc": 360,
+      "scroll": 299,
+      "client": 299
+    },
+    {
+      "w": 740,
+      "theme": "minimal",
+      "lang": "ro",
+      "step": "identity",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "minimal",
+      "lang": "ro",
+      "step": "badge",
+      "h": 360,
+      "bottom": 355.171875,
+      "doc": 360,
+      "scroll": 250,
+      "client": 250,
+      "submit": 351.171875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "minimal",
+      "lang": "ro",
+      "step": "colors",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "minimal",
+      "lang": "ro",
+      "step": "kits",
+      "h": 360,
+      "bottom": 341.546875,
+      "doc": 360,
+      "scroll": 236,
+      "client": 236,
+      "submit": 337.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "retro",
+      "lang": "ro",
+      "step": "menu",
+      "h": 360,
+      "bottom": 317.265625,
+      "doc": 360,
+      "scroll": 284,
+      "client": 284
+    },
+    {
+      "w": 740,
+      "theme": "retro",
+      "lang": "ro",
+      "step": "identity",
+      "h": 360,
+      "bottom": 330.125,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 326.125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "retro",
+      "lang": "ro",
+      "step": "badge",
+      "h": 360,
+      "bottom": 353.765625,
+      "doc": 360,
+      "scroll": 244,
+      "client": 244,
+      "submit": 349.765625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "retro",
+      "lang": "ro",
+      "step": "colors",
+      "h": 360,
+      "bottom": 330.125,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 326.125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "retro",
+      "lang": "ro",
+      "step": "kits",
+      "h": 360,
+      "bottom": 342.4375,
+      "doc": 360,
+      "scroll": 233,
+      "client": 233,
+      "submit": 338.4375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "stadium",
+      "lang": "ro",
+      "step": "menu",
+      "h": 360,
+      "bottom": 332.140625,
+      "doc": 360,
+      "scroll": 299,
+      "client": 299
+    },
+    {
+      "w": 740,
+      "theme": "stadium",
+      "lang": "ro",
+      "step": "identity",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "stadium",
+      "lang": "ro",
+      "step": "badge",
+      "h": 360,
+      "bottom": 355.171875,
+      "doc": 360,
+      "scroll": 250,
+      "client": 250,
+      "submit": 351.171875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "stadium",
+      "lang": "ro",
+      "step": "colors",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "stadium",
+      "lang": "ro",
+      "step": "kits",
+      "h": 360,
+      "bottom": 341.546875,
+      "doc": 360,
+      "scroll": 236,
+      "client": 236,
+      "submit": 337.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "compact",
+      "lang": "ro",
+      "step": "menu",
+      "h": 360,
+      "bottom": 332.140625,
+      "doc": 360,
+      "scroll": 299,
+      "client": 299
+    },
+    {
+      "w": 740,
+      "theme": "compact",
+      "lang": "ro",
+      "step": "identity",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "compact",
+      "lang": "ro",
+      "step": "badge",
+      "h": 360,
+      "bottom": 355.171875,
+      "doc": 360,
+      "scroll": 250,
+      "client": 250,
+      "submit": 351.171875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "compact",
+      "lang": "ro",
+      "step": "colors",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "compact",
+      "lang": "ro",
+      "step": "kits",
+      "h": 360,
+      "bottom": 341.546875,
+      "doc": 360,
+      "scroll": 236,
+      "client": 236,
+      "submit": 337.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "classic",
+      "lang": "en",
+      "step": "menu",
+      "h": 360,
+      "bottom": 332.140625,
+      "doc": 360,
+      "scroll": 299,
+      "client": 299
+    },
+    {
+      "w": 740,
+      "theme": "classic",
+      "lang": "en",
+      "step": "identity",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "classic",
+      "lang": "en",
+      "step": "badge",
+      "h": 360,
+      "bottom": 355.171875,
+      "doc": 360,
+      "scroll": 250,
+      "client": 250,
+      "submit": 351.171875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "classic",
+      "lang": "en",
+      "step": "colors",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "classic",
+      "lang": "en",
+      "step": "kits",
+      "h": 360,
+      "bottom": 341.546875,
+      "doc": 360,
+      "scroll": 236,
+      "client": 236,
+      "submit": 337.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "modern",
+      "lang": "en",
+      "step": "menu",
+      "h": 360,
+      "bottom": 332.140625,
+      "doc": 360,
+      "scroll": 299,
+      "client": 299
+    },
+    {
+      "w": 740,
+      "theme": "modern",
+      "lang": "en",
+      "step": "identity",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "modern",
+      "lang": "en",
+      "step": "badge",
+      "h": 360,
+      "bottom": 355.171875,
+      "doc": 360,
+      "scroll": 250,
+      "client": 250,
+      "submit": 351.171875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "modern",
+      "lang": "en",
+      "step": "colors",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "modern",
+      "lang": "en",
+      "step": "kits",
+      "h": 360,
+      "bottom": 341.546875,
+      "doc": 360,
+      "scroll": 236,
+      "client": 236,
+      "submit": 337.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "mobile",
+      "lang": "en",
+      "step": "menu",
+      "h": 360,
+      "bottom": 332.140625,
+      "doc": 360,
+      "scroll": 299,
+      "client": 299
+    },
+    {
+      "w": 740,
+      "theme": "mobile",
+      "lang": "en",
+      "step": "identity",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "mobile",
+      "lang": "en",
+      "step": "badge",
+      "h": 360,
+      "bottom": 355.171875,
+      "doc": 360,
+      "scroll": 250,
+      "client": 250,
+      "submit": 351.171875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "mobile",
+      "lang": "en",
+      "step": "colors",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "mobile",
+      "lang": "en",
+      "step": "kits",
+      "h": 360,
+      "bottom": 341.546875,
+      "doc": 360,
+      "scroll": 236,
+      "client": 236,
+      "submit": 337.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "elite",
+      "lang": "en",
+      "step": "menu",
+      "h": 360,
+      "bottom": 332.140625,
+      "doc": 360,
+      "scroll": 299,
+      "client": 299
+    },
+    {
+      "w": 740,
+      "theme": "elite",
+      "lang": "en",
+      "step": "identity",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "elite",
+      "lang": "en",
+      "step": "badge",
+      "h": 360,
+      "bottom": 355.171875,
+      "doc": 360,
+      "scroll": 250,
+      "client": 250,
+      "submit": 351.171875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "elite",
+      "lang": "en",
+      "step": "colors",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "elite",
+      "lang": "en",
+      "step": "kits",
+      "h": 360,
+      "bottom": 341.546875,
+      "doc": 360,
+      "scroll": 236,
+      "client": 236,
+      "submit": 337.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "minimal",
+      "lang": "en",
+      "step": "menu",
+      "h": 360,
+      "bottom": 332.140625,
+      "doc": 360,
+      "scroll": 299,
+      "client": 299
+    },
+    {
+      "w": 740,
+      "theme": "minimal",
+      "lang": "en",
+      "step": "identity",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "minimal",
+      "lang": "en",
+      "step": "badge",
+      "h": 360,
+      "bottom": 355.171875,
+      "doc": 360,
+      "scroll": 250,
+      "client": 250,
+      "submit": 351.171875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "minimal",
+      "lang": "en",
+      "step": "colors",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "minimal",
+      "lang": "en",
+      "step": "kits",
+      "h": 360,
+      "bottom": 341.546875,
+      "doc": 360,
+      "scroll": 236,
+      "client": 236,
+      "submit": 337.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "retro",
+      "lang": "en",
+      "step": "menu",
+      "h": 360,
+      "bottom": 310.515625,
+      "doc": 360,
+      "scroll": 278,
+      "client": 278
+    },
+    {
+      "w": 740,
+      "theme": "retro",
+      "lang": "en",
+      "step": "identity",
+      "h": 360,
+      "bottom": 330.125,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 326.125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "retro",
+      "lang": "en",
+      "step": "badge",
+      "h": 360,
+      "bottom": 353.765625,
+      "doc": 360,
+      "scroll": 244,
+      "client": 244,
+      "submit": 349.765625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "retro",
+      "lang": "en",
+      "step": "colors",
+      "h": 360,
+      "bottom": 330.125,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 326.125,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "retro",
+      "lang": "en",
+      "step": "kits",
+      "h": 360,
+      "bottom": 353.375,
+      "doc": 360,
+      "scroll": 244,
+      "client": 244,
+      "submit": 349.375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "stadium",
+      "lang": "en",
+      "step": "menu",
+      "h": 360,
+      "bottom": 332.140625,
+      "doc": 360,
+      "scroll": 299,
+      "client": 299
+    },
+    {
+      "w": 740,
+      "theme": "stadium",
+      "lang": "en",
+      "step": "identity",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "stadium",
+      "lang": "en",
+      "step": "badge",
+      "h": 360,
+      "bottom": 355.171875,
+      "doc": 360,
+      "scroll": 250,
+      "client": 250,
+      "submit": 351.171875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "stadium",
+      "lang": "en",
+      "step": "colors",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "stadium",
+      "lang": "en",
+      "step": "kits",
+      "h": 360,
+      "bottom": 341.546875,
+      "doc": 360,
+      "scroll": 236,
+      "client": 236,
+      "submit": 337.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "compact",
+      "lang": "en",
+      "step": "menu",
+      "h": 360,
+      "bottom": 332.140625,
+      "doc": 360,
+      "scroll": 299,
+      "client": 299
+    },
+    {
+      "w": 740,
+      "theme": "compact",
+      "lang": "en",
+      "step": "identity",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "compact",
+      "lang": "en",
+      "step": "badge",
+      "h": 360,
+      "bottom": 355.171875,
+      "doc": 360,
+      "scroll": 250,
+      "client": 250,
+      "submit": 351.171875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "compact",
+      "lang": "en",
+      "step": "colors",
+      "h": 360,
+      "bottom": 326.234375,
+      "doc": 360,
+      "scroll": 221,
+      "client": 221,
+      "submit": 322.234375,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 740,
+      "theme": "compact",
+      "lang": "en",
+      "step": "kits",
+      "h": 360,
+      "bottom": 341.546875,
+      "doc": 360,
+      "scroll": 236,
+      "client": 236,
+      "submit": 337.546875,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "classic",
+      "lang": "ro",
+      "step": "menu",
+      "h": 768,
+      "bottom": 427.109375,
+      "doc": 768,
+      "scroll": 362,
+      "client": 362
+    },
+    {
+      "w": 1366,
+      "theme": "classic",
+      "lang": "ro",
+      "step": "identity",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "classic",
+      "lang": "ro",
+      "step": "badge",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "classic",
+      "lang": "ro",
+      "step": "colors",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "classic",
+      "lang": "ro",
+      "step": "kits",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "modern",
+      "lang": "ro",
+      "step": "menu",
+      "h": 768,
+      "bottom": 427.109375,
+      "doc": 768,
+      "scroll": 362,
+      "client": 362
+    },
+    {
+      "w": 1366,
+      "theme": "modern",
+      "lang": "ro",
+      "step": "identity",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "modern",
+      "lang": "ro",
+      "step": "badge",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "modern",
+      "lang": "ro",
+      "step": "colors",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "modern",
+      "lang": "ro",
+      "step": "kits",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "mobile",
+      "lang": "ro",
+      "step": "menu",
+      "h": 768,
+      "bottom": 427.109375,
+      "doc": 768,
+      "scroll": 362,
+      "client": 362
+    },
+    {
+      "w": 1366,
+      "theme": "mobile",
+      "lang": "ro",
+      "step": "identity",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "mobile",
+      "lang": "ro",
+      "step": "badge",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "mobile",
+      "lang": "ro",
+      "step": "colors",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "mobile",
+      "lang": "ro",
+      "step": "kits",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "elite",
+      "lang": "ro",
+      "step": "menu",
+      "h": 768,
+      "bottom": 427.109375,
+      "doc": 768,
+      "scroll": 362,
+      "client": 362
+    },
+    {
+      "w": 1366,
+      "theme": "elite",
+      "lang": "ro",
+      "step": "identity",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "elite",
+      "lang": "ro",
+      "step": "badge",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "elite",
+      "lang": "ro",
+      "step": "colors",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "elite",
+      "lang": "ro",
+      "step": "kits",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "minimal",
+      "lang": "ro",
+      "step": "menu",
+      "h": 768,
+      "bottom": 427.109375,
+      "doc": 768,
+      "scroll": 362,
+      "client": 362
+    },
+    {
+      "w": 1366,
+      "theme": "minimal",
+      "lang": "ro",
+      "step": "identity",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "minimal",
+      "lang": "ro",
+      "step": "badge",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "minimal",
+      "lang": "ro",
+      "step": "colors",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "minimal",
+      "lang": "ro",
+      "step": "kits",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "retro",
+      "lang": "ro",
+      "step": "menu",
+      "h": 768,
+      "bottom": 485.109375,
+      "doc": 768,
+      "scroll": 424,
+      "client": 424
+    },
+    {
+      "w": 1366,
+      "theme": "retro",
+      "lang": "ro",
+      "step": "identity",
+      "h": 768,
+      "bottom": 685.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 676.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "retro",
+      "lang": "ro",
+      "step": "badge",
+      "h": 768,
+      "bottom": 685.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 676.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "retro",
+      "lang": "ro",
+      "step": "colors",
+      "h": 768,
+      "bottom": 685.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 676.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "retro",
+      "lang": "ro",
+      "step": "kits",
+      "h": 768,
+      "bottom": 685.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 676.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "stadium",
+      "lang": "ro",
+      "step": "menu",
+      "h": 768,
+      "bottom": 427.109375,
+      "doc": 768,
+      "scroll": 362,
+      "client": 362
+    },
+    {
+      "w": 1366,
+      "theme": "stadium",
+      "lang": "ro",
+      "step": "identity",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "stadium",
+      "lang": "ro",
+      "step": "badge",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "stadium",
+      "lang": "ro",
+      "step": "colors",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "stadium",
+      "lang": "ro",
+      "step": "kits",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "compact",
+      "lang": "ro",
+      "step": "menu",
+      "h": 768,
+      "bottom": 427.109375,
+      "doc": 768,
+      "scroll": 362,
+      "client": 362
+    },
+    {
+      "w": 1366,
+      "theme": "compact",
+      "lang": "ro",
+      "step": "identity",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "compact",
+      "lang": "ro",
+      "step": "badge",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "compact",
+      "lang": "ro",
+      "step": "colors",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "compact",
+      "lang": "ro",
+      "step": "kits",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "classic",
+      "lang": "en",
+      "step": "menu",
+      "h": 768,
+      "bottom": 427.109375,
+      "doc": 768,
+      "scroll": 362,
+      "client": 362
+    },
+    {
+      "w": 1366,
+      "theme": "classic",
+      "lang": "en",
+      "step": "identity",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "classic",
+      "lang": "en",
+      "step": "badge",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "classic",
+      "lang": "en",
+      "step": "colors",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "classic",
+      "lang": "en",
+      "step": "kits",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "modern",
+      "lang": "en",
+      "step": "menu",
+      "h": 768,
+      "bottom": 427.109375,
+      "doc": 768,
+      "scroll": 362,
+      "client": 362
+    },
+    {
+      "w": 1366,
+      "theme": "modern",
+      "lang": "en",
+      "step": "identity",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "modern",
+      "lang": "en",
+      "step": "badge",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "modern",
+      "lang": "en",
+      "step": "colors",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "modern",
+      "lang": "en",
+      "step": "kits",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "mobile",
+      "lang": "en",
+      "step": "menu",
+      "h": 768,
+      "bottom": 427.109375,
+      "doc": 768,
+      "scroll": 362,
+      "client": 362
+    },
+    {
+      "w": 1366,
+      "theme": "mobile",
+      "lang": "en",
+      "step": "identity",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "mobile",
+      "lang": "en",
+      "step": "badge",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "mobile",
+      "lang": "en",
+      "step": "colors",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "mobile",
+      "lang": "en",
+      "step": "kits",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "elite",
+      "lang": "en",
+      "step": "menu",
+      "h": 768,
+      "bottom": 427.109375,
+      "doc": 768,
+      "scroll": 362,
+      "client": 362
+    },
+    {
+      "w": 1366,
+      "theme": "elite",
+      "lang": "en",
+      "step": "identity",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "elite",
+      "lang": "en",
+      "step": "badge",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "elite",
+      "lang": "en",
+      "step": "colors",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "elite",
+      "lang": "en",
+      "step": "kits",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "minimal",
+      "lang": "en",
+      "step": "menu",
+      "h": 768,
+      "bottom": 427.109375,
+      "doc": 768,
+      "scroll": 362,
+      "client": 362
+    },
+    {
+      "w": 1366,
+      "theme": "minimal",
+      "lang": "en",
+      "step": "identity",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "minimal",
+      "lang": "en",
+      "step": "badge",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "minimal",
+      "lang": "en",
+      "step": "colors",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "minimal",
+      "lang": "en",
+      "step": "kits",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "retro",
+      "lang": "en",
+      "step": "menu",
+      "h": 768,
+      "bottom": 485.109375,
+      "doc": 768,
+      "scroll": 424,
+      "client": 424
+    },
+    {
+      "w": 1366,
+      "theme": "retro",
+      "lang": "en",
+      "step": "identity",
+      "h": 768,
+      "bottom": 685.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 676.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "retro",
+      "lang": "en",
+      "step": "badge",
+      "h": 768,
+      "bottom": 685.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 676.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "retro",
+      "lang": "en",
+      "step": "colors",
+      "h": 768,
+      "bottom": 685.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 676.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "retro",
+      "lang": "en",
+      "step": "kits",
+      "h": 768,
+      "bottom": 685.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 676.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "stadium",
+      "lang": "en",
+      "step": "menu",
+      "h": 768,
+      "bottom": 427.109375,
+      "doc": 768,
+      "scroll": 362,
+      "client": 362
+    },
+    {
+      "w": 1366,
+      "theme": "stadium",
+      "lang": "en",
+      "step": "identity",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "stadium",
+      "lang": "en",
+      "step": "badge",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "stadium",
+      "lang": "en",
+      "step": "colors",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "stadium",
+      "lang": "en",
+      "step": "kits",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "compact",
+      "lang": "en",
+      "step": "menu",
+      "h": 768,
+      "bottom": 427.109375,
+      "doc": 768,
+      "scroll": 362,
+      "client": 362
+    },
+    {
+      "w": 1366,
+      "theme": "compact",
+      "lang": "en",
+      "step": "identity",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "compact",
+      "lang": "en",
+      "step": "badge",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "compact",
+      "lang": "en",
+      "step": "colors",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    },
+    {
+      "w": 1366,
+      "theme": "compact",
+      "lang": "en",
+      "step": "kits",
+      "h": 768,
+      "bottom": 689.90625,
+      "doc": 768,
+      "scroll": 482,
+      "client": 482,
+      "submit": 680.90625,
+      "fieldsOverflow": [
+        0
+      ]
+    }
+  ],
+  "failures": []
+}

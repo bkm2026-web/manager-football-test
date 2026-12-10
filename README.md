@@ -1,3 +1,21 @@
+# Manager Football World — R24.12 Native Game Interface
+
+Candidat nepublicat. Antet universal, meniu retractabil, dashboard modular, teren tactic si campus 2D interactiv. Vezi `docs/r24-12-release.md`.
+
+---
+
+# Manager Football World — R24.11.4 Landscape Native Design
+
+Candidat nepublicat. Liste interactive pe un rand, profiluri full-screen, meci pe doua zone, Landscape prioritar si desktop adaptiv. Vezi `docs/r24-11-4-release.md`.
+
+---
+
+# Manager Football World — R24.11.3 Financial Freedom
+
+Candidat nepublicat. Fara rezerva obligatorie, buget real, avertizare inaintea riscului, restante operationale/salariale si prudenta AI dinamica. Landscape First, One Screen si cele opt teme pastrate. Vezi `docs/r24-11-3-release.md`.
+
+---
+
 # Manager Football World - R24.11 Create Your Football World
 
 Candidat nepublicat. Identitate vizuala personalizabila la fondare: sigla, text, culori, echipamente acasa/deplasare, previzualizare live. Desktop compact si sectiuni pentru telefon. Restaurare separata in meniul carierelor. O singura editie Basic, opt teme gratuite. Vezi `docs/r24-11-release.md`.
