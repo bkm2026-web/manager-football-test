@@ -1,0 +1,15 @@
+PASS en live 2D animation moves with saved clock fixed at 5 min
+PASS en all 8 themes: pitch and controls within viewport
+PASS en playback controls are read-only
+PASS en pitch focus restores the controls without writing
+PASS en live formation and individual duty committed at 5-minute boundary
+PASS en full simulation resolves and replay leaves final save unchanged
+PASS ro live 2D animation moves with saved clock fixed at 5 min
+PASS ro all 8 themes: pitch and controls within viewport
+PASS ro playback controls are read-only
+PASS ro pitch focus restores the controls without writing
+PASS ro live formation and individual duty committed at 5-minute boundary
+PASS ro full simulation resolves and replay leaves final save unchanged
+PASS Full match button from pre-match settles the round
+PASS Explicit auto advances one 5-minute segment; disabling prevents further commits
+PASS Suspension stops playback and automatic commits

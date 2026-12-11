@@ -125,7 +125,7 @@
       page._mfwReveal=()=>select(i);
     });
     let selected=0,desktop=false;
-    function updatePages(){const paired=desktop&&((key==='finance:main'&&pages.length===2)||(key==='manage'&&pages.some(p=>p.dataset.r251032Page==='storage')&&['overview','storage'].includes(pages[selected].dataset.r251032Page))||(key==='club:workspace'&&pages.length>1));
+    function updatePages(){const paired=desktop&&((key==='finance:main'&&pages.length===2)||(key==='manage'&&pages.some(p=>p.dataset.r251032Page==='storage')&&['overview','storage'].includes(pages[selected].dataset.r251032Page))||(key==='club:workspace'&&pages.length>1&&!pages[selected].querySelector('[data-r251032-pages="academy:workspace"]')));
       const secondary=key==='finance:main'?1:key==='manage'?pages.findIndex(p=>p.dataset.r251032Page==='storage'):selected===0?1:selected;
       host.classList.toggle('mfw-adaptive-paired',!!paired);body.classList.toggle('mfw-adaptive-pair-body',!!paired);
       pages.forEach((p,j)=>{const visible=paired?(j===0||j===secondary):j===selected;p.hidden=!visible;p.setAttribute('role',paired?'region':'tabpanel');buttons[j].setAttribute('aria-selected',String(j===selected));buttons[j].setAttribute('aria-pressed',String(j===selected));buttons[j].tabIndex=j===selected?0:-1;});

@@ -1,0 +1,5 @@
+{"country":"ROU","benchmark":{"baseMs":84.50233600000001,"candidateMs":128.69290300000011,"baseStandard":424571,"baseCompact":121526,"standardBytes":885462,"compactBytes":220198},"equalSeniorRound":true}
+{"status":"START","country":"ROU","seed":73,"years":2,"domesticAcademies":63,"initial":{"standardBytes":822885,"compactBytes":198558}}
+{"season":1,"country":"ROU","rounds":26,"matches":156,"goals":439,"goalsPerMatch":2.8141025641025643,"userGames":24,"userGoals":29,"playersUsed":17,"userGains":89,"graduates":0,"seniorCash":30428,"standardBytes":941672,"compactBytes":263942,"elapsedMs":4666}
+{"season":2,"country":"ROU","rounds":26,"matches":156,"goals":434,"goalsPerMatch":2.782051282051282,"userGames":24,"userGoals":32,"playersUsed":18,"userGains":89,"graduates":73,"seniorCash":36578,"standardBytes":1069463,"compactBytes":331851,"elapsedMs":4661}
+{"status":"PASS","country":"ROU","years":2,"allMatches":312,"commands":114,"graduates":73}

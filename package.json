@@ -30,7 +30,19 @@
     "test:adaptive-ui": "python3 scripts/check-r25-10-7-adaptive.py . /tmp/mfw-adaptive/report.json",
     "test:adaptive-smoke": "python3 scripts/check-r25-10-7-adaptive.py . /tmp/mfw-adaptive-smoke/report.json --smoke",
     "test:device": "python3 scripts/check-r25-10-8-device.py . /tmp/mfw-device/report.json",
-    "test:device-session": "python3 scripts/check-r25-10-8-session.py ."
+    "test:device-session": "python3 scripts/check-r25-10-8-session.py .",
+    "test:spatial": "node --test tests/basic-current-spatial-match.test.mjs",
+    "test:spatial-browser": "python3 scripts/check-r25-10-9-browser.py . /tmp/mfw-spatial-browser/report.json",
+    "test:spatial-audit": "node scripts/check-r25-10-9-spatial-audit.mjs 128",
+    "test:spatial-compat": "node scripts/check-r25-10-9-compat.mjs /mnt/data",
+    "test:training": "node --test tests/basic-current-training-evolution.test.mjs",
+    "test:training-audit": "node scripts/check-r25-10-10-training-audit.mjs 128",
+    "test:training-browser": "python3 scripts/check-r25-10-10-training-browser.py . /tmp/mfw110/browser.json",
+    "test:training-compat": "node scripts/check-r25-10-10-compat.mjs /mnt/data",
+    "test:youth": "node --test tests/basic-current-youth-evolution.test.mjs",
+    "test:youth-audit": "node scripts/check-r25-10-11-youth-audit.mjs ROU 2 73",
+    "test:youth-browser": "python3 scripts/check-r25-10-11-youth-browser.py . /tmp/mfw111/browser/report.json",
+    "test:youth-compat": "node scripts/check-r25-10-11-compat.mjs /mnt/data"
   },
   "devDependencies": {
     "playwright-core": "1.65.2"

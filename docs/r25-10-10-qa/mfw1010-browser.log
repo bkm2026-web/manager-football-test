@@ -1,0 +1,10 @@
+NAV ['Team preparation', 'Manager tools']
+PASS en: seven sessions; all eight themes, no save mutation on navigation
+PASS en: actual weekly session change writes one revision
+PROFILE ['← Back', 'Expand menu', 'Overview', 'Attributes', 'Development', 'Contract', 'Team plan▾', 'Team intensity▾', 'Choose message▾']
+PASS en: individual conversation commits once; cooldown enforced
+NAV ['Pregătirea echipei', 'Instrumentele managerului']
+PASS ro: seven sessions; all eight themes, no save mutation on navigation
+PASS ro: actual weekly session change writes one revision
+PROFILE ['← Înapoi', 'Restrânge meniul', 'Profil', 'Atribute', 'Dezvoltare', 'Contract', 'Planul echipei▾', 'Intensitatea echipei▾', 'Alege mesajul▾']
+PASS ro: individual conversation commits once; cooldown enforced

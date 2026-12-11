@@ -82,3 +82,45 @@
 .r25108-lock-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .r25108-lock-actions .r23-btn{min-height:44px;width:auto;flex:0 1 auto}
 @media (max-height:320px) and (orientation:landscape){.r25108-lock-dialog{padding:10px}.r25108-lock-dialog p{margin-bottom:8px}}
+
+/* R25.10.9 | MFW spatial match centre. One pitch, no decorative extra cards. */
+body.mf-manager-only #r23-panel .r24112-screen[data-r2482-screen=match]>.mfw109-room.r24114-match-layout{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)!important;gap:8px!important;overflow:hidden}
+body.mf-manager-only #r23-panel .mfw109-room>.mfw109-board{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch;justify-content:stretch;gap:5px!important;padding:5px!important;min-height:0;overflow:hidden!important;background:linear-gradient(145deg,#102c29,#071b22);color:#eaf4e9;border:1px solid #426459}
+#r23-panel .mfw109-score{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto;align-items:center;gap:5px;min-width:0;font-size:clamp(.65rem,1.4vw,.9rem)}
+#r23-panel .mfw109-score>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;text-align:center}
+#r23-panel .mfw109-score>small{font-size:.68rem;white-space:nowrap;color:#c2d7cf}
+#r23-panel .mfw109-score>.r24102-score-value{font-size:clamp(1rem,2.1vw,1.7rem)!important;line-height:1.05;white-space:nowrap;color:#f5fff0}
+#r23-panel .mfw109-field-wrap{position:relative;min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#102821;border-radius:6px;overflow:hidden}
+#r23-panel .mfw109-field-wrap>canvas{display:block;width:100%;height:100%;min-width:0;min-height:0;max-height:none;object-fit:contain;touch-action:pan-y}
+#r23-panel .mfw109-overlay{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;padding:2px 6px;background:#102821;color:#f0f8e9;font-size:clamp(.61rem,1.1vw,.8rem);line-height:1.25}
+#r23-panel .mfw109-overlay span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#r23-panel .mfw109-overlay b{color:#d9f76d;white-space:nowrap}
+#r23-panel .mfw109-transport{display:flex;align-items:center;gap:4px;min-width:0;flex-wrap:wrap;font-size:.73rem}
+#r23-panel .mfw109-transport button{appearance:none;min-height:30px;min-width:30px;padding:3px 6px;border:1px solid #59776a;border-radius:5px;background:#19372f;color:#f3fff0;font:inherit;font-weight:650;cursor:pointer;line-height:1}
+#r23-panel .mfw109-transport button[aria-pressed=true]{background:#d9f76d;color:#12291c;border-color:#d9f76d}
+#r23-panel .mfw109-transport button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#r23-panel .mfw109-transport [data-mfw109-progress]{margin-left:auto;color:#b8d5c9;white-space:nowrap}
+#r23-panel .mfw109-board>.r24121-match-glance{display:none!important}
+#r23-panel .mfw109-room>.r24114-match-controls{overflow-y:auto;min-height:0;align-self:stretch;touch-action:pan-y;overscroll-behavior:contain}
+#r23-panel .mfw109-decisions select{max-width:100%}
+:root[data-mfw-split=true] body.mf-manager-only #r23-panel .r24112-screen[data-r2482-screen=match]>.mfw109-room.mfw-adaptive-match-split{grid-template-columns:minmax(0,1.9fr) minmax(0,.8fr) minmax(0,.85fr)!important;gap:10px!important}
+@media (max-height:430px){
+ #r23-panel .mfw109-score>small{font-size:.6rem}
+ #r23-panel .mfw109-transport button{min-height:29px;min-width:29px;padding:2px 5px}
+ body.mf-manager-only #r23-panel .r24112-screen[data-r2482-screen=match]>.mfw109-room.r24114-match-layout{padding:4px!important;gap:5px!important}
+ #r23-panel .mfw109-room>.mfw109-board{padding:3px!important;gap:3px!important}
+ #r23-panel .mfw109-room .r24114-match-controls h2{font-size:.78rem;margin:0!important}
+}
+/* The short-landscape playback controls use the spare side strip, preserving pitch height. */
+#r23-panel .mfw109-chain[aria-pressed=true]{border-color:#86d99a;background:#254b35;color:#e5ffbd}
+body.mf-manager-only #r23-panel .r24112-screen[data-r2482-screen=match]>.mfw109-room.mfw109-focus{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+#r23-panel .mfw109-room.mfw109-focus>.r24114-match-controls,#r23-panel .mfw109-room.mfw109-focus>.mfw-adaptive-context{display:none!important}
+#r23-panel .mfw109-room.mfw109-focus>.mfw109-board{grid-column:1!important;grid-row:1!important}
+@media (max-height:430px){
+ body.mf-manager-only #r23-panel .mfw109-room>.mfw109-board{grid-template-columns:minmax(0,1fr) 40px;grid-template-rows:auto minmax(0,1fr);gap:3px!important}
+ #r23-panel .mfw109-score{grid-column:1/-1;grid-row:1}
+ #r23-panel .mfw109-field-wrap{grid-column:1;grid-row:2}
+ #r23-panel .mfw109-transport{grid-column:2;grid-row:2;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:center;gap:2px;overflow:auto;overscroll-behavior:contain}
+ #r23-panel .mfw109-transport button{min-width:0;min-height:23px;padding:2px;font-size:.67rem}
+ #r23-panel .mfw109-transport [data-mfw109-progress]{margin:0;text-align:center;font-size:.62rem}
+}

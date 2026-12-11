@@ -1,0 +1,11 @@
+// Controlled paired seeds, identical players/energy/plan; only preparation differs.
+import M from '../js/r23-match.js';
+import assert from 'node:assert/strict';
+const n=Number(process.argv[2]||128);if(!Number.isInteger(n)||n<1||n>2048)throw Error('seed count');
+const plan={...M.defaults,...M.advancedDefaults};
+function team(id,prep){return {id,name:id,players:['GK','GK',...Array(5).fill('DEF'),...Array(6).fill('MID'),...Array(5).fill('FWD')].map((role,i)=>({id:`${id}:${i}`,name:`${id} ${i}`,role,age:25,pace:55,pass:55,defend:55,finish:55,save:55,stamina:65,energy:100,minutes:0,apps:0,goals:0,preparation:{...prep}}))};}
+const neutral={technique:55,decisions:55,composure:55,sharpness:70,load:20};
+const presets={neutral,ready:{...neutral,sharpness:95,load:10},overloaded:{...neutral,sharpness:40,load:95},technical:{...neutral,technique:85,decisions:85,composure:85}};
+const totals={};
+for(const [label,p] of Object.entries(presets)){const a=totals[label]={n,goals:0,against:0,shots:0,passes:0,completed:0,xg:0,injuries:0,wins:0,draws:0,losses:0};for(let i=1;i<=n;i++){const h=team('H',p),v=team('A',neutral),seed=Math.imul(i,2654435761)>>>0||1;let m=M.create(h,v,M.recommend(h.players,plan),M.recommend(v.players,plan),plan,plan,seed,{home:{blocked:[],restricted:[]},away:{blocked:[],restricted:[]}},2,{version:1,calibration:1,spatial:1,managedId:'H'});const full=M.advance(m,'full');M.validateBasic(full);const s=M.stats(full),x=s.home;for(const k of ['goals','shots','passes','completed','xg','injuries'])a[k]+=x[k];a.against+=s.away.goals;a.wins+=+(x.goals>s.away.goals);a.draws+=+(x.goals===s.away.goals);a.losses+=+(x.goals<s.away.goals);if(i<=8){let live=m;while(M.minute(live)<90)live=M.advance(live,'live');assert.deepEqual(live,full);}}console.log(JSON.stringify({label,...a,passRate:a.completed/a.passes,goalsPerMatch:a.goals/n}));}
+assert.ok(totals.ready.completed/totals.ready.passes>totals.overloaded.completed/totals.overloaded.passes);assert.ok(totals.overloaded.injuries>totals.ready.injuries);assert.ok(totals.technical.completed/totals.technical.passes>totals.neutral.completed/totals.neutral.passes);console.log(JSON.stringify({status:'PASS',matches:n*4,identicalModes:32}));

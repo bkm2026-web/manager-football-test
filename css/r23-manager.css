@@ -1625,3 +1625,21 @@ body.mf-manager-only #r23-panel .r24120-drawer .r2482-more{display:none!importan
  #r23-panel .r24114-match-layout>.r24102-board:has(.r23-clock) .r2411-match-kit{width:31px;max-width:31px}
  #r23-panel .r24114-match-layout>.r24102-board:has(.r23-clock) .r23-clock{margin:2px 0}
 }
+
+/* R25.10.10: training inside existing team/player panels. */
+.mfw110-week,.mfw110-player{min-width:0;display:grid;gap:6px;margin-block:6px}.mfw110-week h4{margin:0}.mfw110-metrics{display:flex;flex-wrap:wrap;gap:5px 12px}.mfw110-metrics span{white-space:normal;font-size:.92em}.mfw110-metrics b{color:inherit}.mfw110-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:5px}.mfw110-days .r23-field{min-width:0;margin:0}.mfw110-days .r251031-picker-trigger{width:100%;min-width:0;text-overflow:ellipsis;overflow:hidden}.mfw110-week p,.mfw110-player p{margin-block:2px}.mfw110-player .r23-field{min-width:0}
+
+#r23-panel .mfw110-days .r23-field{display:flex;flex-direction:column;align-items:stretch;gap:2px}#r23-panel .mfw110-days .mfw110-day-label{display:block!important;visibility:visible!important;font-size:.72rem;line-height:1.2;flex-shrink:0}.mfw110-metrics small{font-size:.82em;opacity:.85}
+
+/* R25.10.11: compact, scrollable U20 workspace using the shared side rail. */
+#r23-panel .mfw111-academy{min-width:0;min-height:0}#r23-panel .mfw111-youth-toolbar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:0 0 6px;font-size:.88rem}#r23-panel .mfw111-youth-toolbar .r23-field{display:flex;align-items:center;gap:5px;margin:0;min-width:0}#r23-panel .mfw111-youth-list table,#r23-panel .mfw111-youth-standings table{width:100%;border-collapse:collapse;min-width:0}#r23-panel .mfw111-youth-list td,#r23-panel .mfw111-youth-list th,#r23-panel .mfw111-youth-standings th,#r23-panel .mfw111-youth-standings td{padding:5px 6px;font-size:.8rem;white-space:nowrap}#r23-panel .mfw111-youth-list td:first-child{width:auto;min-width:98px;white-space:normal}#r23-panel .mfw111-youth-list td:nth-child(4){width:auto}#r23-panel .mfw111-youth-list small{display:block;color:var(--muted);font-size:.72rem}#r23-panel .mfw111-youth-list .r251031-picker-trigger{max-width:145px;min-width:80px}#r23-panel .mfw111-youth-standings td:nth-child(2){width:100%;white-space:normal}#r23-panel .mfw111-own{background:color-mix(in srgb,var(--accent,#4ade80) 15%,transparent);font-weight:700}#r23-panel .mfw111-archive{display:grid;gap:4px;padding:5px 0}#r23-panel .mfw111-academy .r251032-page{min-width:0;min-height:0}#r23-panel .mfw111-academy .r23-table-wrap{max-height:none;overflow:auto}#r23-panel .mfw111-youth-toolbar small{font-size:.76rem!important;display:inline!important;visibility:visible!important}@media(max-height:430px) and (orientation:landscape){#r23-panel .mfw111-youth-list td,#r23-panel .mfw111-youth-list th,#r23-panel .mfw111-youth-standings th,#r23-panel .mfw111-youth-standings td{padding:3px 4px;font-size:.72rem}#r23-panel .mfw111-youth-toolbar{font-size:.76rem}#r23-panel .mfw111-youth-list .r251031-picker-trigger{max-width:104px;min-width:70px}#r23-panel .mfw111-youth-list td:first-child{min-width:85px}}
+/* Academy gets the whole content workspace on desktop; keep its rail fixed while
+   the selected page scrolls, rather than scrolling the entire nested workspace. */
+#r23-panel [data-r251032-pages="club:workspace"]>.r251032-pages-body:has(>.r251032-page:not([hidden]) .mfw111-academy){overflow:hidden!important}
+#r23-panel [data-r251032-pages="club:workspace"]>.r251032-pages-body>.r251032-page:has(.mfw111-academy){height:100%;min-height:0;overflow:hidden!important}
+#r23-panel [data-r251032-pages="club:workspace"] .r251041-inline-content[data-r252-academy]:has(.mfw111-academy){display:flex!important;flex-direction:column;height:100%!important;min-height:0;overflow:hidden!important}
+#r23-panel .mfw111-academy{flex:1 1 0;min-height:0;height:100%;--r251032-rail:clamp(110px,10vw,145px)}
+#r23-panel .mfw111-academy.r251032-collapsed{--r251032-rail:42px}
+#r23-panel .mfw111-academy>.r251032-pages-body{height:100%;min-height:0;max-height:100%;overflow:auto!important}
+#r23-panel .mfw111-academy .r251032-page-nav>.r23-btn[aria-selected=false]{background:transparent;color:var(--ink)}
+#r23-panel .mfw111-youth-list td:first-child{width:37%}
