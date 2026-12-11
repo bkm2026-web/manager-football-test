@@ -1,0 +1,32 @@
+PASS ro compact 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS ro eight groups, 32 clubs, 16 qualifiers
+PASS ro all seven rounds, 63 matches
+PASS ro continental quotas and complete rankings
+PASS ro annual Intercontinental, five matches and two byes
+PASS ro historical eight-club competition retained
+PASS ro unavailable edition, no fabricated results or slot writes
+PASS en compact 667x280: 10 primary controls, chooser, no horizontal overflow
+PASS en eight groups, 32 clubs, 16 qualifiers
+PASS en all seven rounds, 63 matches
+PASS en continental quotas and complete rankings
+PASS en annual Intercontinental, five matches and two byes
+PASS en historical eight-club competition retained
+PASS en unavailable edition, no fabricated results or slot writes
+PASS AI-only World archive available
+PASS group loss permits next matchday through actual button
+PASS ro classic 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en classic 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro modern 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en modern 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro mobile 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en mobile 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro elite 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en elite 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro minimal 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en minimal 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro retro 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en retro 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro stadium 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en stadium 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro compact 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en compact 844x390: 10 primary controls, chooser, no horizontal overflow

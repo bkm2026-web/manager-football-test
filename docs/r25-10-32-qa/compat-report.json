@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "commands": 163,
+  "identicalStates": 167,
+  "restores": 334,
+  "liveContinuations": 3,
+  "adoptions": 4,
+  "oldReaderRejects": 4,
+  "cases": [
+    {
+      "fixture": "adopted",
+      "season": 3
+    },
+    {
+      "fixture": "national-closed",
+      "season": 3
+    },
+    {
+      "fixture": "continental-closed",
+      "season": 3
+    },
+    {
+      "fixture": "CAN-strong-2",
+      "season": 4
+    }
+  ]
+}

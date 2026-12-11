@@ -1,0 +1,406 @@
+{
+  "status": "PASS",
+  "checks": [
+    "ro classic timeline navigation, exact group/knockout counts, compact codec and slot preservation",
+    "en classic timeline navigation, exact group/knockout counts, compact codec and slot preservation",
+    "ro modern timeline navigation, exact group/knockout counts, compact codec and slot preservation",
+    "en modern timeline navigation, exact group/knockout counts, compact codec and slot preservation",
+    "ro mobile timeline navigation, exact group/knockout counts, compact codec and slot preservation",
+    "en mobile timeline navigation, exact group/knockout counts, compact codec and slot preservation",
+    "ro elite timeline navigation, exact group/knockout counts, compact codec and slot preservation",
+    "en elite timeline navigation, exact group/knockout counts, compact codec and slot preservation",
+    "ro minimal timeline navigation, exact group/knockout counts, compact codec and slot preservation",
+    "en minimal timeline navigation, exact group/knockout counts, compact codec and slot preservation",
+    "ro retro timeline navigation, exact group/knockout counts, compact codec and slot preservation",
+    "en retro timeline navigation, exact group/knockout counts, compact codec and slot preservation",
+    "ro stadium timeline navigation, exact group/knockout counts, compact codec and slot preservation",
+    "en stadium timeline navigation, exact group/knockout counts, compact codec and slot preservation",
+    "ro compact timeline navigation, exact group/knockout counts, compact codec and slot preservation",
+    "en compact timeline navigation, exact group/knockout counts, compact codec and slot preservation",
+    "en 667x280 expanded rail, no save mutation",
+    "ro 1366x768 expanded rail, no save mutation"
+  ],
+  "geometry": [
+    {
+      "lang": "ro",
+      "theme": "classic",
+      "viewport": [
+        732,
+        292
+      ],
+      "controls": 8,
+      "content": {
+        "left": 60,
+        "top": 164,
+        "right": 718,
+        "bottom": 5213.9375,
+        "width": 658,
+        "height": 5049.9375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "theme": "classic",
+      "viewport": [
+        844,
+        390
+      ],
+      "controls": 8,
+      "content": {
+        "left": 60,
+        "top": 164,
+        "right": 830,
+        "bottom": 5213.9375,
+        "width": 770,
+        "height": 5049.9375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "theme": "modern",
+      "viewport": [
+        732,
+        292
+      ],
+      "controls": 8,
+      "content": {
+        "left": 60,
+        "top": 164,
+        "right": 718,
+        "bottom": 5213.9375,
+        "width": 658,
+        "height": 5049.9375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "theme": "modern",
+      "viewport": [
+        844,
+        390
+      ],
+      "controls": 8,
+      "content": {
+        "left": 60,
+        "top": 164,
+        "right": 830,
+        "bottom": 5213.9375,
+        "width": 770,
+        "height": 5049.9375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "theme": "mobile",
+      "viewport": [
+        732,
+        292
+      ],
+      "controls": 8,
+      "content": {
+        "left": 60,
+        "top": 164,
+        "right": 718,
+        "bottom": 5213.9375,
+        "width": 658,
+        "height": 5049.9375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "theme": "mobile",
+      "viewport": [
+        844,
+        390
+      ],
+      "controls": 8,
+      "content": {
+        "left": 60,
+        "top": 164,
+        "right": 830,
+        "bottom": 5213.9375,
+        "width": 770,
+        "height": 5049.9375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "theme": "elite",
+      "viewport": [
+        732,
+        292
+      ],
+      "controls": 8,
+      "content": {
+        "left": 60,
+        "top": 164,
+        "right": 718,
+        "bottom": 5213.9375,
+        "width": 658,
+        "height": 5049.9375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "theme": "elite",
+      "viewport": [
+        844,
+        390
+      ],
+      "controls": 8,
+      "content": {
+        "left": 60,
+        "top": 164,
+        "right": 830,
+        "bottom": 5213.9375,
+        "width": 770,
+        "height": 5049.9375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "theme": "minimal",
+      "viewport": [
+        732,
+        292
+      ],
+      "controls": 8,
+      "content": {
+        "left": 60,
+        "top": 164,
+        "right": 718,
+        "bottom": 5213.9375,
+        "width": 658,
+        "height": 5049.9375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "theme": "minimal",
+      "viewport": [
+        844,
+        390
+      ],
+      "controls": 8,
+      "content": {
+        "left": 60,
+        "top": 164,
+        "right": 830,
+        "bottom": 5213.9375,
+        "width": 770,
+        "height": 5049.9375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "theme": "retro",
+      "viewport": [
+        732,
+        292
+      ],
+      "controls": 8,
+      "content": {
+        "left": 60,
+        "top": 164,
+        "right": 718,
+        "bottom": 5213.9375,
+        "width": 658,
+        "height": 5049.9375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "theme": "retro",
+      "viewport": [
+        844,
+        390
+      ],
+      "controls": 8,
+      "content": {
+        "left": 60,
+        "top": 164,
+        "right": 830,
+        "bottom": 5213.9375,
+        "width": 770,
+        "height": 5049.9375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "theme": "stadium",
+      "viewport": [
+        732,
+        292
+      ],
+      "controls": 8,
+      "content": {
+        "left": 60,
+        "top": 164,
+        "right": 718,
+        "bottom": 5213.9375,
+        "width": 658,
+        "height": 5049.9375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "theme": "stadium",
+      "viewport": [
+        844,
+        390
+      ],
+      "controls": 8,
+      "content": {
+        "left": 60,
+        "top": 164,
+        "right": 830,
+        "bottom": 5213.9375,
+        "width": 770,
+        "height": 5049.9375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "controls": 8,
+      "content": {
+        "left": 60,
+        "top": 164,
+        "right": 718,
+        "bottom": 5213.9375,
+        "width": 658,
+        "height": 5049.9375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "theme": "compact",
+      "viewport": [
+        844,
+        390
+      ],
+      "controls": 8,
+      "content": {
+        "left": 60,
+        "top": 164,
+        "right": 830,
+        "bottom": 5213.9375,
+        "width": 770,
+        "height": 5049.9375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "theme": "compact",
+      "viewport": [
+        667,
+        280
+      ],
+      "controls": 8,
+      "content": {
+        "left": 138,
+        "top": 164,
+        "right": 653,
+        "bottom": 5670.0625,
+        "width": 515,
+        "height": 5506.0625,
+        "viewportWidth": 667,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "theme": "compact",
+      "viewport": [
+        1366,
+        768
+      ],
+      "controls": 8,
+      "content": {
+        "left": 210.3125,
+        "top": 195.453125,
+        "right": 1312.6875,
+        "bottom": 5667.578125,
+        "width": 1102.375,
+        "height": 5472.125,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    }
+  ],
+  "errors": [],
+  "limits": "Chromium local injection, synthetic storage, touch emulation; physical Android and PWA not tested",
+  "browser": "144.0.7559.96"
+}

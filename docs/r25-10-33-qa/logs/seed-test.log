@@ -1,0 +1,66 @@
+TAP version 13
+# Background audit {"records":7,"matches":222,"elapsedMs":4542,"bytes":486469}
+# Managed audit {"winner":"ESP:1:3","userMatches":2,"backgroundMatches":223,"archiveBytes":597936,"compactBytes":233526}
+# Subtest: Continental governance: prior season entitlement, six regions, 8 competitions, all quota places unique
+ok 1 - Continental governance: prior season entitlement, six regions, 8 competitions, all quota places unique
+  ---
+  duration_ms: 3880.805706
+  type: 'test'
+  ...
+# Subtest: Continental preliminary: every team enters a real knockout bracket; byes have no fixtures
+ok 2 - Continental preliminary: every team enters a real knockout bracket; byes have no fixtures
+  ---
+  duration_ms: 0.608376
+  type: 'test'
+  ...
+# Subtest: Continental background: complete real results, all non-managed tournaments, deterministic archive and calendar
+ok 3 - Continental background: complete real results, all non-managed tournaments, deterministic archive and calendar
+  ---
+  duration_ms: 4554.873931
+  type: 'test'
+  ...
+# Subtest: Continental managed tournament: full pool, live/full parity, archive after elimination, mandatory follow-ons
+ok 4 - Continental managed tournament: full pool, live/full parity, archive after elimination, mandatory follow-ons
+  ---
+  duration_ms: 2864.058529
+  type: 'test'
+  ...
+# Subtest: Global governance: cycle is anchored in canonical continental editions; exact quotas and no double entry
+ok 5 - Global governance: cycle is anchored in canonical continental editions; exact quotas and no double entry
+  ---
+  duration_ms: 1139.228079
+  type: 'test'
+  ...
+# Subtest: Global calendar: every catalog division fits all 21 post-league windows in one season
+ok 6 - Global calendar: every catalog division fits all 21 post-league windows in one season
+  ---
+  duration_ms: 0.797795
+  type: 'test'
+  ...
+# Subtest: Global archives: annual 6-champion cup, 32-club groups and round-of-16 draw, all results canonical
+ok 7 - Global archives: annual 6-champion cup, 32-club groups and round-of-16 draw, all results canonical
+  ---
+  duration_ms: 6.133953
+  type: 'test'
+  ...
+# Subtest: Global match: live and fast use the same engine, group loss does not eliminate early
+ok 8 - Global match: live and fast use the same engine, group loss does not eliminate early
+  ---
+  duration_ms: 2616.487643
+  type: 'test'
+  ...
+# Subtest: Global validation rejects missing AI edition, foreign draw alteration, group shootout and false qualifier
+ok 9 - Global validation rejects missing AI edition, foreign draw alteration, group shootout and false qualifier
+  ---
+  duration_ms: 88.82815
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11447.711367

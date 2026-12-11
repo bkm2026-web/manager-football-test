@@ -1,0 +1,5 @@
+PASS ai-archived
+PASS managed-archived
+PASS managed-ready
+PASS managed-report
+{"status":"PASS","commands":157,"identicalStates":161,"restores":322,"liveContinuations":4,"adoptions":4,"oldReaderRejects":4,"cases":[{"fixture":"ai-archived","season":7},{"fixture":"managed-archived","season":7},{"fixture":"managed-ready","season":6},{"fixture":"managed-report","season":6}]}

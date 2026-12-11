@@ -1,0 +1,16 @@
+PASS ro compact 732x292: 4 compact entry points, menus, targets, cancel/focus, three exact saves
+PASS ro squad: actual filter and sort, restored full roster, focus
+PASS ro market: actual filter and sort
+ro [{'id': 'rail-toggle', 't': 'Extinde meniul'}, {'id': 'club', 't': 'Cluburi'}, {'id': 'negotiations', 't': 'Negocieri'}, {'id': 'free', 't': 'Liberi'}, {'id': 'sell', 't': 'Vânzări'}, {'id': 'loans', 't': 'Împr. ieșire'}, {'id': 'watch', 't': 'Urmăriți'}, {'id': 'history', 't': 'Istoric'}, {'id': 'scouting', 't': 'Scouting'}, {'id': 'reports', 't': 'Rapoarte'}, {'id': 'action-9', 't': 'Buget și reguli'}, {'id': 'action-11', 't': 'Analiză'}, {'id': 'action-12', 't': 'Negocieri avansate'}]
+PASS ro market: all 9 destinations and original budget dialog, focus
+PASS ro club: actual pages, campus, rail preference toggle
+PASS ro finances: both actual pages, all three saves byte-identical
+PASS ro desktop resize: original direct controls preserved
+PASS en compact 667x280: 4 compact entry points, menus, targets, cancel/focus, three exact saves
+PASS en squad: actual filter and sort, restored full roster, focus
+PASS en market: actual filter and sort
+en [{'id': 'rail-toggle', 't': 'Collapse menu'}, {'id': 'club', 't': 'Clubs'}, {'id': 'negotiations', 't': 'Negotiations'}, {'id': 'free', 't': 'Free agents'}, {'id': 'sell', 't': 'Sales'}, {'id': 'loans', 't': 'Loans out'}, {'id': 'watch', 't': 'Watchlist'}, {'id': 'history', 't': 'History'}, {'id': 'scouting', 't': 'Scouting'}, {'id': 'reports', 't': 'Reports'}, {'id': 'action-9', 't': 'Budget & rules'}, {'id': 'action-11', 't': 'Analysis'}, {'id': 'action-12', 't': 'Advanced negotiations'}]
+PASS en market: all 9 destinations and original budget dialog, focus
+PASS en club: actual pages, campus, rail preference toggle
+PASS en finances: both actual pages, all three saves byte-identical
+PASS en desktop resize: original direct controls preserved

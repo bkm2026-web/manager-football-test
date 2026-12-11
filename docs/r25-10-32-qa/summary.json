@@ -1,0 +1,88 @@
+{
+  "functional": {
+    "passed": 281,
+    "total": 281
+  },
+  "static": {
+    "passed": 4,
+    "total": 4
+  },
+  "dedicated": {
+    "passed": 5,
+    "total": 5
+  },
+  "browser": {
+    "checks": 32,
+    "geometries": 18,
+    "themes": 8
+  },
+  "worker": {
+    "passed": 11,
+    "total": 11
+  },
+  "compatibility": {
+    "status": "PASS",
+    "commands": 163,
+    "identicalStates": 167,
+    "restores": 334,
+    "liveContinuations": 3,
+    "adoptions": 4,
+    "oldReaderRejects": 4,
+    "cases": [
+      {
+        "fixture": "adopted",
+        "season": 3
+      },
+      {
+        "fixture": "national-closed",
+        "season": 3
+      },
+      {
+        "fixture": "continental-closed",
+        "season": 3
+      },
+      {
+        "fixture": "CAN-strong-2",
+        "season": 4
+      }
+    ]
+  },
+  "careers": {
+    "uniqueSeasons": 10,
+    "exactSeasonReplays": 1,
+    "seniorLeagueMatches": 738,
+    "u20Matches": 738,
+    "governedContinentalMatchesIncludingEuropeanSuperCup": 2512,
+    "intercontinentalEditions": 6,
+    "intercontinentalMatches": 30,
+    "clubWorldEditions": 2,
+    "clubWorldMatches": 126,
+    "allArchivedCupMatchesThroughSeason5": 2770,
+    "fixtures": [
+      {
+        "country": "CAN",
+        "seed": 42,
+        "strongQA": true,
+        "standardBytes": 1041759,
+        "compactBytes": 457219,
+        "clubWorldWinner": "ENG:1:4",
+        "clubWorldGroupDraws": 14,
+        "managedWorldMatches": 3
+      },
+      {
+        "country": "AND",
+        "seed": 99,
+        "strongQA": false,
+        "standardBytes": 1132157,
+        "compactBytes": 480355,
+        "clubWorldWinner": "ESP:1:6",
+        "clubWorldGroupDraws": 9,
+        "managedWorldMatches": 0
+      }
+    ]
+  },
+  "unchangedSHA256": {
+    "js/r23-match.js": "710d51530d44ed2a3cf37c0fd4ad784e4f21876413b92c809695ca939d74a6a9",
+    "js/r24-save-codec.js": "e3b6673139671425935dd9dc62c6232312bf5ed12aafee03695c611b74de07e2"
+  }
+}

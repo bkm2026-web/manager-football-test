@@ -81,7 +81,8 @@
   function showInRail(container,target) {
     if(!container?.isConnected||!target?.isConnected)return;
     const a=container.getBoundingClientRect(),b=target.getBoundingClientRect();
-    if(b.top<a.top+4)container.scrollTop-=a.top+4-b.top;
+    const shortcut=container.querySelector(':scope > .mfw128-shortcut'),inset=shortcut?.getClientRects().length?shortcut.getBoundingClientRect().height+4:0;
+    if(b.top<a.top+4+inset)container.scrollTop-=a.top+4+inset-b.top;
     else if(b.bottom>a.bottom-4)container.scrollTop+=b.bottom-a.bottom+4;
   }
   function keepSelected(container,target) {
@@ -233,7 +234,40 @@
     const chain=[];for(let p=target;p;p=p.parentElement)if(p.hasAttribute?.('data-r251032-page'))chain.unshift(p);
     for(const p of chain)if(p.hidden)p._mfwReveal?.();
   }
-  function enhance(panel) {markedPages(panel);profileTabs(panel);filters(panel);navigationWorkspaces(panel);detailPages(panel);sync();}
+  // R25.10.28: on short landscape screens, expose all secondary destinations
+  // and list filters without scrolling the rail or cramming the toolbar.
+  // The original controls remain authoritative; these menus never write a save.
+  function quickMenu(panel,key,title,options) {
+    const launch=document.createElement('button');launch.type='button';launch.className='r23-btn mfw128-shortcut';launch.dataset.mfw128Shortcut=key;launch.setAttribute('aria-label',title);launch.setAttribute('aria-haspopup','dialog');launch.setAttribute('aria-expanded','false');launch.title=title;
+    launch.append(icon(key==='filters'?'filter':'overview'));const caption=document.createElement('span');caption.textContent=title;launch.append(caption);
+    const focusBack=(source)=>{const target=panel.querySelector(`[data-mfw128-shortcut="${key}"]`);if(target?.getClientRects().length)target.focus({preventScroll:true});else if(source?.isConnected&&source.getClientRects().length)source.focus({preventScroll:true});};
+    launch.addEventListener('click',()=>{
+      if(!launch.isConnected||panel.querySelector('dialog.mfw128-menu[open]'))return;
+      const entries=options().filter(x=>x.button?.isConnected&&!x.button.hidden);
+      if(!entries.length)return;
+      const d=document.createElement('dialog');d.className='mfw128-menu';d.setAttribute('aria-label',title);
+      const head=document.createElement('header'),h=document.createElement('h2'),back=document.createElement('button');h.textContent=title;back.type='button';back.className='r23-btn';back.textContent=tr('Închide','Close');head.append(h,back);d.append(head);
+      const grid=document.createElement('div');grid.className='mfw128-menu-grid';d.append(grid);let chosen=null;
+      for(const entry of entries){const source=entry.button,b=document.createElement('button');b.type='button';b.className='r23-btn mfw128-option';b.disabled=source.disabled;b.dataset.mfw128Option=entry.id;const label=document.createElement('span');label.textContent=entry.label;const glyph=source.querySelector('svg');if(glyph){const copy=glyph.cloneNode(true);copy.setAttribute('aria-hidden','true');b.append(copy);}b.append(label);if(entry.selected){b.dataset.selected='true';b.setAttribute('aria-current','true');}if(entry.id==='rail-toggle')head.insertBefore(b,back);else grid.append(b);b.addEventListener('click',()=>{if(source.disabled||!source.isConnected)return;chosen=source;d.close();source.click();root.requestAnimationFrame(()=>{const dialogs=[...panel.querySelectorAll('dialog[open]')].filter(x=>x!==d),top=dialogs.at(-1);if(top)top.addEventListener('close',()=>{if(!panel.querySelector('dialog[open]'))focusBack(source);},{once:true});else focusBack(source);});});}
+      back.addEventListener('click',()=>d.close());d.addEventListener('close',()=>{d.remove();launch.setAttribute('aria-expanded','false');if(!chosen)focusBack();});panel.append(d);launch.setAttribute('aria-expanded','true');d.showModal();(grid.querySelector('[data-selected=true]:not(:disabled)')||grid.querySelector('button:not(:disabled)')||back).focus({preventScroll:true});
+    });return launch;
+  }
+  function compactShortcuts(panel){
+    const screen=panel.querySelector('.r2482-screen');if(!screen)return;
+    const page=screen.dataset.r2482Screen;
+    const rail=page==='market'?screen.querySelector(':scope > .r251032-market-rail'):page==='club'?screen.querySelector(':scope > .r251032-section-rail'):page==='finance'?screen.querySelector('[data-r251032-pages="finance:main"] > .r251032-section-rail'):null;
+    if(rail&&!rail.querySelector(':scope > [data-mfw128-shortcut]')){
+      const toggle=rail.querySelector(':scope > [data-r251032-toggle]');if(toggle){const title=tr('Secțiuni','Sections');const menu=quickMenu(panel,'sections',title,()=>[...rail.querySelectorAll(':scope > .r251032-page-nav > button, :scope > .r251032-market-nav > button, :scope > .r251041-rail-action > button')].map((button,i)=>({button,id:button.dataset.r24View||button.dataset.r251032PageButton||'action-'+i,label:button.getAttribute('aria-label')||button.title||button.textContent.trim(),selected:button.getAttribute('aria-selected')==='true'||button.getAttribute('aria-pressed')==='true'})).concat([{button:toggle,id:'rail-toggle',label:toggle.getAttribute('aria-label')}])) ;rail.classList.add('mfw128-section-shortcuts');toggle.before(menu);}
+    }
+    if(!['squad','market'].includes(page))return;
+    const toolbar=screen.querySelector('.r24114-list-toolbar'),group=toolbar?.querySelector(':scope > .r251041-inline-filters');if(!group||group.querySelectorAll('.r251031-picker-trigger').length<2||toolbar.querySelector('[data-mfw128-shortcut="filters"]'))return;
+    const menu=quickMenu(panel,'filters',tr('Filtre și ordine','Filters & sort'),()=>[...group.querySelectorAll('.r251031-picker-trigger')].map((button,i)=>({button,id:'filter-'+i,label:button.getAttribute('aria-label')||button.textContent.trim()})));
+    const fields=[...group.querySelectorAll('select')],summary=fields.map(s=>s.selectedOptions[0]?.textContent).filter(Boolean).join(' · ');
+    if(summary){menu.title=tr('Filtre și ordine','Filters & sort')+': '+summary;menu.setAttribute('aria-label',menu.title);}
+    if(fields.some(s=>s.selectedIndex>0)){menu.querySelector('span').textContent=tr('Filtre active','Active filters');menu.dataset.mfw128Active='true';}
+    group.dataset.mfw128FilterSource='';group.before(menu);
+  }
+  function enhance(panel) {markedPages(panel);profileTabs(panel);filters(panel);navigationWorkspaces(panel);detailPages(panel);sync();compactShortcuts(panel);}
   root.addEventListener('storage',e=>{if(e.key===preferenceKey||e.key===sectionPreferenceKey){preference=null;sectionPreference=null;sync();}});
   root.addEventListener('resize',sync);
   root.MFWWorkspace=Object.freeze({career,enhance,reveal,sync,reset:()=>{selections.clear();root.MFWAdaptive?.reset();},preferenceKey});

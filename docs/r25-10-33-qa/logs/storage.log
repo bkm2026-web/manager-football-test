@@ -1,0 +1,7 @@
+PASS three actual compact slot restores and exact exports under 5 Mi code units
+PASS quota failure while converting long compact to standard is atomic
+PASS stale session cannot alter any slot
+PASS corrupt compact restore leaves empty slot untouched
+PASS 5 MiB UTF-16 quota modeled independently; failed write preserves confirmed slots
+PASS same checkpoint data does not fit all three slots with legacy compact representation
+{"status":"PASS","checks":6,"limit":5242880,"slots":[{"year":10,"standard":2039344,"legacy":892215,"deflate":534132,"legacyMs":99.61343699999998,"compressMs":124.49245200000001,"expandMs":50.20654300000001},{"year":25,"standard":4758869,"legacy":2115907,"deflate":1266856,"legacyMs":114.48505999999998,"compressMs":199.56746500000008,"expandMs":93.53257299999996},{"year":50,"standard":9281699,"legacy":4147003,"deflate":2480980,"legacyMs":192.1700310000001,"compressMs":309.6521130000001,"expandMs":90.06441100000029}],"usage":{"slots":[{"id":1,"status":"stored","storedBytes":534132,"codeUnits":534132},{"id":2,"status":"stored","storedBytes":1266856,"codeUnits":1266856},{"id":3,"status":"stored","storedBytes":2480980,"codeUnits":2480980}],"complete":true,"storedBytes":4281968,"codeUnits":4281968},"totalWithKeys":4282041,"utf16Fit":2,"utf16Used":3602072,"legacyFit":2,"limits":"Synthetic adapter; physical quota and actual browser persistence not measured."}

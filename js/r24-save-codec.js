@@ -3,11 +3,11 @@
  * copied bytes followed by a little-endian 16-bit backward distance.
  * No dependency, no asynchronous API or gameplay state. Bounds precede allocation.
  */
-(function(root,factory){const api=factory();if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.MFWLocalCodec=api;})(globalThis,function(){
+(function(root,factory){const node=typeof module!=='undefined'&&module.exports;const api=factory(node?require('./vendor/pako-1.0.11.min.js'):root.pako);if(node)module.exports=api;else root.MFWLocalCodec=api;})(globalThis,function(Deflate){
 'use strict';
-const FORMAT='mfw-local-lz1', MAX_BYTES=16*1024*1024;
+const FORMAT='mfw-local-lz1', DEFLATE_FORMAT='mfw-local-deflate1', MAX_BYTES=16*1024*1024;
 const prefix='{"format":"'+FORMAT+'",';
-const isCompact=raw=>typeof raw==='string'&&raw.startsWith(prefix);
+const isCompact=raw=>typeof raw==='string'&&(raw.startsWith(prefix)||raw.startsWith('{"format":"'+DEFLATE_FORMAT+'",'));
 const fail=()=>{throw Error('save');};
 function checksum(bytes){let h=2166136261;for(let i=0;i<bytes.length;i++)h=Math.imul(h^bytes[i],16777619);return (h>>>0).toString(16).padStart(8,'0');}
 // Use native byte/base64 conversion where available; keep legacy browsers lossless.
@@ -22,6 +22,21 @@ function from64(text,length){
   const out=new Uint8Array(binary.length);for(let i=0;i<out.length;i++)out[i]=binary.charCodeAt(i);return out;
 }
 function compress(raw){
+  // New career editions only: portable JSON and its checksum are unchanged.
+  // Legacy saves retain their exact prior encoder and both envelopes decode.
+  if(typeof raw==='string'&&raw.startsWith('{"format":"mf-r25.10.33",'))return compressDeflate(raw);
+  return compressLegacy(raw);
+}
+function compressDeflate(raw){
+  if(typeof raw!=='string'||raw.length>MAX_BYTES)throw Error('storageLimit');
+  const bytes=new TextEncoder().encode(raw),n=bytes.length;if(!n||n>MAX_BYTES)throw Error('storageLimit');
+  if(!Deflate?.deflate)throw Error('storageCodec');
+  const compressed=Deflate.deflate(bytes,{level:3});
+  // The old decoder is available if an incompressible payload exceeds the bound.
+  if(compressed.length>n+Math.ceil(n/128))return compressLegacy(raw);
+  return JSON.stringify({format:DEFLATE_FORMAT,length:n,checksum:checksum(bytes),data:base64(compressed)});
+}
+function compressLegacy(raw){
   if(typeof raw!=='string'||raw.length>MAX_BYTES)throw Error('storageLimit');
   const bytes=new TextEncoder().encode(raw),n=bytes.length;if(!n||n>MAX_BYTES)throw Error('storageLimit');
   // Worst case: one literal token per 128 bytes. Short literal blocks caused by matches
@@ -45,8 +60,8 @@ function compress(raw){
 function expandInfo(raw){
   if(!isCompact(raw)||raw.length>Math.ceil((MAX_BYTES+Math.ceil(MAX_BYTES/128))/3)*4+256)fail();
   let e;try{e=JSON.parse(raw);}catch(err){fail();}
-  if(!e||e.format!==FORMAT||!Number.isSafeInteger(e.length)||e.length<1||e.length>MAX_BYTES||typeof e.checksum!=='string'||!/^([0-9a-f]{8})$/.test(e.checksum))fail();
-  const src=from64(e.data,e.length),out=new Uint8Array(e.length);let i=0,w=0;
+  if(!e||![FORMAT,DEFLATE_FORMAT].includes(e.format)||!Number.isSafeInteger(e.length)||e.length<1||e.length>MAX_BYTES||typeof e.checksum!=='string'||!/^([0-9a-f]{8})$/.test(e.checksum))fail();
+  const src=from64(e.data,e.length),out=new Uint8Array(e.length);if(e.format===DEFLATE_FORMAT)return expandDeflate(e,src,out);let i=0,w=0;
   while(i<src.length){const token=src[i++];if(token<128){const n=token+1;if(i+n>src.length||w+n>out.length)fail();out.set(src.subarray(i,i+n),w);w+=n;i+=n;}else{
     const n=token-128+4;if(i+2>src.length||w+n>out.length)fail();const d=src[i]|src[i+1]<<8;i+=2;if(!d||d>w)fail();// Long non-overlapping copies can use a native bulk operation. For
     // overlapping LZ references expand the pattern progressively; a single
@@ -56,6 +71,10 @@ function expandInfo(raw){
   if(w!==out.length||checksum(out)!==e.checksum)fail();
   try{return {text:new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(out),bytes:out.length};}catch(err){fail();}
 }
+// Inflate incrementally into the declared bounded output. Reject trailing,
+// incomplete and corrupt streams, including oversized expansion attempts.
+function expandDeflate(e,src,out){let w=0;try{if(!Deflate?.Inflate)fail();const inf=new Deflate.Inflate({windowBits:15,chunkSize:32768});inf.onData=chunk=>{if(w+chunk.length>out.length)fail();out.set(chunk,w);w+=chunk.length;};if(!inf.push(src,false)||!inf.ended||inf.err!==0||inf.strm.avail_in!==0||w!==out.length||checksum(out)!==e.checksum)fail();return {text:new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(out),bytes:w};}catch(err){fail();}}
 function expand(raw){return expandInfo(raw).text;}
-return Object.freeze({FORMAT,MAX_BYTES,isCompact,compress,expand,expandInfo});
+
+return Object.freeze({FORMAT,DEFLATE_FORMAT,MAX_BYTES,isCompact,compress,expand,expandInfo});
 });

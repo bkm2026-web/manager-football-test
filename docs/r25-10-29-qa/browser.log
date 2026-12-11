@@ -1,0 +1,34 @@
+PASS ro compact 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS ro senior standings, completed and future fixtures
+PASS ro senior qualification, stats and rules
+PASS ro U20 standings and fixtures
+PASS ro external synchronized league with actual round projection
+PASS ro domestic and continental super cups distinguished; planned world formats not playable
+PASS ro calendar, registration, explorer and exact saves
+PASS en compact 667x280: 10 primary controls, chooser, no horizontal overflow
+PASS en senior standings, completed and future fixtures
+PASS en senior qualification, stats and rules
+PASS en U20 standings and fixtures
+PASS en external synchronized league with actual round projection
+PASS en domestic and continental super cups distinguished; planned world formats not playable
+PASS en calendar, registration, explorer and exact saves
+PASS ro classic 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en classic 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro modern 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en modern 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro mobile 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en mobile 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro elite 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en elite 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro minimal 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en minimal 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro retro 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en retro 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro stadium 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en stadium 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro compact 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en compact 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro compact 1366x768: 10 primary controls, chooser, no horizontal overflow
+PASS Archived national cup, entrants, history link: exact saved results
+PASS Archived world cup, actual qualifier records, exact saved states
+PASS Current national cup: confirmed draw without premature scores

@@ -1,0 +1,9 @@
+{"year":6,"country":"CAN","tier":1,"commands":44,"league":72,"cupMatches":327,"minGap":4,"standard":1224258,"compact":325216,"durationMs":7804,"medianCommandMs":92,"maxCommandMs":3246,"rss":192356352}
+PASS seeded live/full 7 regional
+PASS seeded live/full 7 intercontinental
+{"year":7,"country":"CAN","tier":1,"commands":60,"league":72,"cupMatches":327,"minGap":4,"standard":1412239,"compact":374704,"durationMs":11331,"medianCommandMs":67,"maxCommandMs":3194,"rss":248123392}
+PASS seeded live/full 8 regional
+{"year":8,"country":"CAN","tier":1,"commands":51,"league":72,"cupMatches":327,"minGap":4,"standard":1595518,"compact":424252,"durationMs":8917,"medianCommandMs":77,"maxCommandMs":2674,"rss":304959488}
+PASS seeded live/full 9 regional
+PASS seeded live/full 9 club-world
+{"year":9,"country":"CAN","tier":1,"commands":52,"league":72,"cupMatches":390,"minGap":4,"standard":1795133,"compact":477476,"durationMs":12264,"medianCommandMs":105,"maxCommandMs":2896,"rss":306106368}

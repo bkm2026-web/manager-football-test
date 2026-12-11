@@ -10,7 +10,7 @@ const fields=['matchRealismVersion','chanceQualityVersion','progressionVersion',
 const oldFields=['matchRealism','chanceQuality','progression','teamShape','keeperSupport','unified'];
 const go=(s,type,p={})=>C.commandCurrent(s,{type,...p}),old=(s,type,p={})=>C.command(s,{type,...p});
 function ready(s=C.createCurrent(opts),fn=go){while(!C.fixture(s)){s=fn(s,'bye');s=fn(s,'next');}return s;}
-function policy(s){for(const k of fields)assert.equal(s[k],1);assert.equal(JSON.parse(C.pack(s)).format,'mf-r25.10.25');}
+function policy(s){for(const k of fields)assert.equal(s[k],1);assert.equal(JSON.parse(C.pack(s)).format,s.globalGovernanceFromSeason?'mf-r25.10.32':s.continentalGovernanceFromSeason?'mf-r25.10.31':s.domesticGovernanceFromSeason?'mf-r25.10.30':'mf-r25.10.25');}
 function matchPolicy(m,venue='league'){assert.equal(m.venue,venue);for(const k of ['realismVersion',...fields.slice(1)])assert.equal(m[k],1);M.validateBasic(m);}
 function portable(s){let raw=C.pack(s);assert.equal(C.pack(C.unpack(raw)),raw);assert.equal(C.pack(C.unpack(Z.expand(Z.compress(raw)))),raw);return C.unpack(raw);}
 function memory(){const d=new Map();let fail=false,writes=0;return {getItem:k=>d.get(k)??null,setItem:(k,v)=>{if(fail)throw Error('quota');writes++;d.set(k,v);},removeItem:k=>d.delete(k),writes:()=>writes,fail:v=>fail=v};}

@@ -1,0 +1,24 @@
+{
+  "baseline": "MF-Football-World-R25.10.28-Repo-Complet.zip",
+  "baselineSha256": "48330e42b5187e5eed7c53ab47b706a14403f34ffc206713430646c872afe2ee",
+  "runtimeCompared": 58,
+  "runtimeIdentical": 51,
+  "runtimeChanged": [
+    "css/r23-manager.css",
+    "index.html",
+    "js/r23-career.js",
+    "js/r23-manager-ui.js",
+    "manifest.webmanifest",
+    "start.html",
+    "sw.js"
+  ],
+  "unchangedCritical": [
+    "js/r23-match.js",
+    "js/r24-competition.js",
+    "js/r24-calendar.js",
+    "js/r24-save-codec.js",
+    "js/r24-finance.js",
+    "js/r24-market.js",
+    "js/r24-local-session.js"
+  ]
+}

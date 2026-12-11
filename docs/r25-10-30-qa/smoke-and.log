@@ -1,0 +1,63 @@
+league 1 AND 2 1 { season: 1, day: 120, seasonDay: 120, competition: 'league' }
+draw national [
+  [ 'AND:2:3', undefined, undefined ],
+  [ 'AND:1:9', undefined, undefined ],
+  [ 'AND:2:6', undefined, undefined ],
+  [ 'AND:1:4', undefined, undefined ],
+  [ 'AND:2:4', undefined, undefined ],
+  [ 'AND:1:6', undefined, undefined ],
+  [ 'AND:2:8', undefined, undefined ],
+  [ 'r23:club', undefined, undefined ]
+]
+winner national r23:club [ 'federation' ]
+draw federation [
+  [ 'NED:1:1', 3, undefined ],
+  [ 'r23:club', undefined, 'nationalCup' ],
+  [ 'GRE:1:12', 3, undefined ],
+  [ 'SRB:1:3', 4, undefined ],
+  [ 'TUR:1:2', 3, undefined ],
+  [ 'SRB:1:8', 3, undefined ],
+  [ 'WAL:1:4', 3, undefined ],
+  [ 'HUN:1:5', 3, undefined ]
+]
+winner federation r23:club [ 'super' ]
+draw super [
+  [ 'r23:club', undefined, 'nationalCup' ],
+  [ 'HUN:1:3', 1, undefined ]
+]
+winner super r23:club []
+berths [
+  { id: 'AND:1:1', kind: 'elite', source: 'league', rank: 1 },
+  { id: 'r23:club', kind: 'federation', source: 'nationalCup' },
+  { id: 'AND:1:2', kind: 'horizon', source: 'league', rank: 2 }
+]
+rollover { season: 2, day: 366, seasonDay: 1, competition: 'national' } [ 'AND:1:1', 'r23:club' ] national-super super
+played super [ 'AND:1:1', 'r23:club' ] { season: 2, day: 371, seasonDay: 6, competition: 'league' } r23:club
+{
+  type: 'next',
+  more: {},
+  year: 2,
+  round: 1,
+  phase: 'report',
+  cup: undefined,
+  cupStatus: undefined,
+  day: { season: 2, day: 371, seasonDay: 6, competition: 'league' },
+  next: []
+}
+/tmp/mfw130/smoke.cjs:3
+function go(type,more={}){try{s=C.commandCurrent(s,{type,...more});return s;}catch(e){console.error({type,more,year:C.seasonNumber(s),round:s.round,phase:s.phase,cup:s.world?.current?.kind,cupStatus:s.world?.current?.status,day:C.calendarClock(s),next:C.worldNavigation(s).next});require('fs').writeFileSync('/tmp/mfw130/failure.json',C.pack(s));throw e;}}
+                                                                                                                                                                                                                                                                                                                                                          ^
+
+Error: state
+    at bad (/tmp/mfw130/repo/js/r23-career.js:6:22)
+    at validateModernEntries (/tmp/mfw130/repo/js/r23-career.js:326:795)
+    at validateWorld (/tmp/mfw130/repo/js/r23-career.js:353:1022)
+    at validate (/tmp/mfw130/repo/js/r23-career.js:565:11508)
+    at command (/tmp/mfw130/repo/js/r23-career.js:563:975)
+    at Object.commandCurrent (/tmp/mfw130/repo/js/r23-career.js:500:24)
+    at go (/tmp/mfw130/smoke.cjs:3:35)
+    at Object.<anonymous> (/tmp/mfw130/smoke.cjs:7:117)
+    at Module._compile (node:internal/modules/cjs/loader:1730:14)
+    at Object..js (node:internal/modules/cjs/loader:1895:10)
+
+Node.js v22.16.0

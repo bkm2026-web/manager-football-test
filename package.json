@@ -116,7 +116,18 @@
     "test:unified-policy-browser": "python3 scripts/check-r25-10-25-browser.py . /tmp/mfw125-browser/report.json",
     "test:unified-policy-loopback": "python3 scripts/check-r25-10-25-loopback.py . /tmp/mfw125-loopback.json",
     "test:compact-match-browser": "python3 scripts/check-r25-10-26-browser.py . /tmp/mfw126-browser/report.json",
-    "test:compact-match-edge": "python3 scripts/check-r25-10-26-browser.py . /tmp/mfw126-browser/edge.json --edge"
+    "test:compact-match-edge": "python3 scripts/check-r25-10-26-browser.py . /tmp/mfw126-browser/edge.json --edge",
+    "test:competition-center": "node --test tests/basic-current-competition-center.test.mjs",
+    "test:competition-center-browser": "python3 scripts/check-r25-10-29-browser.py . /tmp/mfw129-browser/report.json",
+    "test:competition-center-compat": "node scripts/check-r25-10-29-compat.mjs /mnt/data/MF-Football-World-R25.10.28-Repo-Complet.zip /tmp/mfw129-compat",
+    "test:domestic-governance": "node --test tests/basic-current-domestic-governance.test.mjs",
+    "test:global-governance": "node --test tests/basic-current-global-governance.test.mjs",
+    "test:global-browser": "python3 scripts/check-r25-10-32-browser.py . /tmp/mfw132-browser/report.json",
+    "test:global-compat": "node scripts/check-r25-10-32-compat.mjs",
+    "test:global-cycle": "node scripts/check-r25-10-32-cycle.cjs docs/r25-10-32-qa/fixtures/managed-cycle-start.json /tmp/mfw132-cycle docs/r25-10-32-qa/fixtures/managed-archived.json",
+    "test:calendar-scalability": "node --test tests/basic-current-calendar-scalability.test.mjs",
+    "test:calendar-long": "node --expose-gc scripts/check-r25-10-33-long.cjs docs/r25-10-32-qa/fixtures/ai-archived.json 50 /tmp/mfw133-long",
+    "test:calendar-browser": "python3 scripts/check-r25-10-33-browser.py . /tmp/mfw133-calendar/report.json"
   },
   "devDependencies": {
     "playwright-core": "1.65.2"

@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: Calendar governance: all 174 catalog divisions reserve 21 windows at least three days apart, within 365 days
+ok 1 - Calendar governance: all 174 catalog divisions reserve 21 windows at least three days apart, within 365 days
+  ---
+  duration_ms: 5.850303
+  type: 'test'
+  ...
+# Subtest: Calendar governance: new draws respect pots and seeded byes; no new sports results for historical editions
+ok 2 - Calendar governance: new draws respect pots and seeded byes; no new sports results for historical editions
+  ---
+  duration_ms: 85.092956
+  type: 'test'
+  ...
+# Subtest: Calendar governance: timeline uses authoritative dates, rounds, senior and youth results; viewing does not write state
+ok 3 - Calendar governance: timeline uses authoritative dates, rounds, senior and youth results; viewing does not write state
+  ---
+  duration_ms: 140.308722
+  type: 'test'
+  ...
+# Subtest: Calendar governance: historical order and marker tampering rejected
+ok 4 - Calendar governance: historical order and marker tampering rejected
+  ---
+  duration_ms: 80.367789
+  type: 'test'
+  ...
+# Subtest: Lossless bounded codec: new envelope exact, legacy readable and corrupt streams rejected
+ok 5 - Lossless bounded codec: new envelope exact, legacy readable and corrupt streams rejected
+  ---
+  duration_ms: 487.06834
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1043.540218

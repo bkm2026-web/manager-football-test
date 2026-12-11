@@ -1,0 +1,200 @@
+{
+  "status": "PASS",
+  "checks": [
+    "ro compact 732x292: 4 compact entry points, menus, targets, cancel/focus, three exact saves",
+    "ro squad: actual filter and sort, restored full roster, focus",
+    "ro market: actual filter and sort",
+    "ro market: all 9 destinations and original budget dialog, focus",
+    "ro club: actual pages, campus, rail preference toggle",
+    "ro finances: both actual pages, all three saves byte-identical",
+    "ro desktop resize: original direct controls preserved",
+    "en compact 667x280: 4 compact entry points, menus, targets, cancel/focus, three exact saves",
+    "en squad: actual filter and sort, restored full roster, focus",
+    "en market: actual filter and sort",
+    "en market: all 9 destinations and original budget dialog, focus",
+    "en club: actual pages, campus, rail preference toggle",
+    "en finances: both actual pages, all three saves byte-identical",
+    "en desktop resize: original direct controls preserved"
+  ],
+  "geometry": [
+    {
+      "lang": "ro",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "launcher": {
+        "left": 439.546875,
+        "top": 70.234375,
+        "right": 568.0625,
+        "bottom": 114.234375,
+        "width": 128.515625,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 2
+    },
+    {
+      "lang": "ro",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "launcher": {
+        "left": 57,
+        "top": 62.234375,
+        "right": 92,
+        "bottom": 106.234375,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 13
+    },
+    {
+      "lang": "ro",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "launcher": {
+        "left": 57,
+        "top": 62.234375,
+        "right": 92,
+        "bottom": 106.234375,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 6
+    },
+    {
+      "lang": "ro",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "finance",
+      "launcher": {
+        "left": 65,
+        "top": 70.234375,
+        "right": 100,
+        "bottom": 114.234375,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 3
+    },
+    {
+      "lang": "en",
+      "theme": "compact",
+      "viewport": [
+        667,
+        280
+      ],
+      "tab": "squad",
+      "launcher": {
+        "left": 385.125,
+        "top": 70.234375,
+        "right": 504.046875,
+        "bottom": 114.234375,
+        "width": 118.921875,
+        "height": 44,
+        "viewportWidth": 667,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 2
+    },
+    {
+      "lang": "en",
+      "theme": "compact",
+      "viewport": [
+        667,
+        280
+      ],
+      "tab": "market",
+      "launcher": {
+        "left": 135,
+        "top": 62.234375,
+        "right": 248,
+        "bottom": 106.234375,
+        "width": 113,
+        "height": 44,
+        "viewportWidth": 667,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 13
+    },
+    {
+      "lang": "en",
+      "theme": "compact",
+      "viewport": [
+        667,
+        280
+      ],
+      "tab": "club",
+      "launcher": {
+        "left": 135,
+        "top": 62.234375,
+        "right": 248,
+        "bottom": 106.234375,
+        "width": 113,
+        "height": 44,
+        "viewportWidth": 667,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 6
+    },
+    {
+      "lang": "en",
+      "theme": "compact",
+      "viewport": [
+        667,
+        280
+      ],
+      "tab": "finance",
+      "launcher": {
+        "left": 143,
+        "top": 70.234375,
+        "right": 256,
+        "bottom": 114.234375,
+        "width": 113,
+        "height": 44,
+        "viewportWidth": 667,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 3
+    }
+  ],
+  "errors": [],
+  "limits": "Chromium with injected exact local JS/CSS, simulated storage, touch emulation; physical Android and real PWA not tested",
+  "browser": "144.0.7559.96"
+}
