@@ -16,7 +16,7 @@ const domains=Object.freeze({
   squad:Object.freeze(['enable-squad','squad-training','player-training','team-intensity','player-intensity','renew-contract','renew-expiring','enable-management','enable-roster','management-captain','management-delegate','management-read']),
   market:Object.freeze(['scout-enable','scout-order','market-advanced-enable','recruit','market-sign','enable-market','enable-terms','market-buy','market-sell','market-free','market-loan','market-watch','management-scout']),
   competition:Object.freeze(['world-enable','enable-competition','enable-registration','registration-set','bye','next','season','cup-open','cup-next']),
-  club:Object.freeze(['advanced-enable','enable-finance','enable-club','club-advanced-enable','club-invest','club-complete','staff-focus','club-sponsor','academy-start','academy-promote']) // founding/restart/delete are session lifecycle, not sporting commands
+  club:Object.freeze(['advanced-enable','enable-finance','enable-club','club-advanced-enable','club-invest','club-complete','club-downsize','staff-focus','club-sponsor','academy-start','academy-promote']) // founding/restart/delete are session lifecycle, not sporting commands
 });
 const commandDomain=type=>Object.keys(domains).find(k=>domains[k].includes(type))||null;
 // The scope is a session namespace, not a global ID or an authenticated account.

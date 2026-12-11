@@ -1,10 +1,10 @@
 /* R25.10.3.2 — presentation-only navigation. Original controls remain authoritative. */
 (function (root) {
   'use strict';
-  const preferenceKey = 'mf.interface.sidebar.v1';
+  const preferenceKey = 'mf.interface.sidebar.v1', sectionPreferenceKey='mf.interface.section-sidebar.v1';
   const selections = new Map();
   let serial = 0;
-  let preference = null;
+  let preference = null, sectionPreference=null;
   const tr = (ro, en) => root.MFI18n?.getLanguage() === 'en' ? en : ro;
   const paths = {
     menu: 'M4 6h16M4 12h16M4 18h16',
@@ -40,24 +40,23 @@
     const p = document.createElementNS(svg.namespaceURI, 'path');
     p.setAttribute('d', paths[name] || paths.overview);svg.append(p);return svg;
   }
-  function collapsed() {
-    if (preference !== null) return preference;
-    try {const value = root.localStorage.getItem(preferenceKey);if (value === 'collapsed' || value === 'expanded') return preference = value === 'collapsed';} catch {}
-    return root.matchMedia('(max-width: 900px)').matches;
+  function collapsed(main=true) {
+    const cached=main?preference:sectionPreference;if(cached!==null)return cached;
+    try{const value=root.localStorage.getItem(main?preferenceKey:sectionPreferenceKey);if(value==='collapsed'||value==='expanded'){if(main)preference=value==='collapsed';else sectionPreference=value==='collapsed';return value==='collapsed';}}catch{}
+    return main?root.matchMedia('(max-width: 900px)').matches:false;
   }
   function sync() {
-    const value = collapsed();
-    for (const el of document.querySelectorAll('[data-r251032-collapsible]')) el.classList.toggle('r251032-collapsed',value);
-    for (const b of document.querySelectorAll('[data-r251032-toggle]')) {
-      const label = value ? tr('Extinde meniul','Expand menu') : tr('Restrânge meniul','Collapse menu');
-      b.setAttribute('aria-expanded',String(!value));b.setAttribute('aria-label',label);b.title=label;
-      const shape=b.querySelector('svg');if(shape)shape.replaceWith(icon(value?'expand':'collapse'));
-      const text=b.querySelector('.r251032-nav-label');if(text)text.textContent=label;
+    for(const el of document.querySelectorAll('[data-r251032-collapsible]'))el.classList.toggle('r251032-collapsed',collapsed(el.classList.contains('r251032-shell')));
+    for(const b of document.querySelectorAll('[data-r251032-toggle]')){
+      const owner=b.closest('[data-r251032-collapsible]'),value=collapsed(owner?.classList.contains('r251032-shell'));
+      const label=value?tr('Extinde meniul','Expand menu'):tr('Restrânge meniul','Collapse menu');b.setAttribute('aria-expanded',String(!value));b.setAttribute('aria-label',label);b.title=label;
+      const shape=b.querySelector('svg');if(shape)shape.replaceWith(icon(value?'expand':'collapse'));const text=b.querySelector('.r251032-nav-label');if(text)text.textContent=label;
     }
   }
-  function toggle() {
-    preference=!collapsed();
-    try {root.localStorage.setItem(preferenceKey,preference?'collapsed':'expanded');} catch {}
+  function toggle(event) {
+    const owner=event.currentTarget.closest('[data-r251032-collapsible]'),main=owner?.classList.contains('r251032-shell'),value=!collapsed(main);
+    if(main)preference=value;else sectionPreference=value;
+    try{root.localStorage.setItem(main?preferenceKey:sectionPreferenceKey,value?'collapsed':'expanded');}catch{}
     sync();
   }
   function toggleButton() {
@@ -113,11 +112,12 @@
     keyboard(side);sync();keepSelected(side,nav.querySelector('[aria-current="page"]'));
   }
   function makePages(host,groups,key) {
-    groups=groups.filter(g=>g.nodes.length);if(!groups.length||host.dataset.r251032Ready!==undefined)return;
+    groups=groups.filter(g=>g.nodes?.length);if(!groups.length||host.dataset.r251032Ready!==undefined)return;
     host.dataset.r251032Ready='';host.dataset.r251032Pages=key;host.dataset.r251032Collapsible='';host.classList.add('r251032-section-layout');
     const aside=rail(tr('Secțiuni','Sections')),nav=document.createElement('nav'),body=document.createElement('div');
     nav.className='r251032-page-nav';nav.setAttribute('role','tablist');nav.setAttribute('aria-orientation','vertical');nav.setAttribute('aria-label',tr('Secțiuni','Sections'));body.className='r251032-pages-body';
     const prefix='r251032-pages-'+(++serial),buttons=[],pages=[];
+    const actions=groups.filter(g=>g.action);groups=groups.filter(g=>!g.action);
     groups.forEach((g,i)=>{
       const page=g.page||document.createElement('section');page.classList.add('r251032-page');page.dataset.r251032Page=g.id||String(i);page.id=prefix+'-'+i;page.setAttribute('role','tabpanel');page.setAttribute('tabindex','0');
       if(!g.page)page.append(...g.nodes);
@@ -128,6 +128,7 @@
     host._mfwSelectPage=id=>{const i=pages.findIndex(p=>p.dataset.r251032Page===id);if(i>=0)select(i);};
     nav.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){const i=buttons.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length;select(next);buttons[next].focus({preventScroll:true});}});
     host.addEventListener('click',e=>{const b=e.target.closest('[data-r251032-page-link]');if(b){const owner=b.closest('[data-r251032-pages]');if(owner===host){e.preventDefault();host._mfwSelectPage(b.dataset.r251032PageLink);}}});
+    for(const g of actions){const wrapper=g.nodes[0],b=wrapper.querySelector(':scope > button');if(!b)continue;wrapper.classList.add('r251041-rail-action');b.replaceChildren(document.createTextNode(g.label));decorate(b,g.icon||'overview',g.label);nav.append(wrapper);}
     aside.append(nav);host.replaceChildren(aside,body);const saved=selections.get(key);select(Math.max(0,pages.findIndex(p=>p.dataset.r251032Page===saved)));sync();
   }
   function markedPages(panel) {
@@ -155,24 +156,47 @@
       const trigger=label.querySelector('.r251031-picker-trigger');if(trigger&&!trigger.classList.contains('r251032-filter-trigger')){const kind=label.querySelector('[data-r24104-squad-sort],[data-r24104-market-sort]')||/sort|ordon/i.test(text)?'sort':label.querySelector('[data-r257-club]')||/club/i.test(text)?'club':'filter';trigger.prepend(icon(kind));trigger.classList.add('r251032-filter-trigger');trigger.title=trigger.getAttribute('aria-label')||text;}
     }
   }
+  function railAction(side,wrapper,label,kind){const b=wrapper?.querySelector(':scope > .r24112-open');if(!b)return;wrapper.classList.add('r251041-rail-action');b.replaceChildren(document.createTextNode(label));decorate(b,kind,label);side.append(wrapper);}
   function filters(panel) {
     const screen=panel.querySelector('.r2482-screen');if(!screen||screen.classList.contains('r251032-market-workspace'))return;
     const marketTabs=screen.querySelector('.r24104-market-tabs');
     if(screen.dataset.r2482Screen==='market'&&marketTabs){
       const body=document.createElement('div');body.className='r251032-market-body';body.append(...screen.childNodes);
-      const side=rail(tr('Piață și filtre','Market & filters'));side.classList.add('r251032-market-rail');
-      marketTabs.classList.add('r251032-market-nav');
+      const side=rail(tr('Piață și filtre','Market & filters'));side.classList.add('r251032-market-rail');marketTabs.classList.add('r251032-market-nav');
       for(const b of marketTabs.querySelectorAll('[data-r24-view]'))decorate(b,b.dataset.r24View);
       side.append(marketTabs);
-      for(const f of body.querySelectorAll('.r24114-list-toolbar > .r24104-filters,.r24114-list-toolbar > .r23-market-filter')){filterControls(f);side.append(f);}
+      // Filters stay above the table; navigation uses the side, not a second toolbar.
+      for(const f of body.querySelectorAll('.r24114-list-toolbar > .r24104-filters,.r24114-list-toolbar > .r23-market-filter')){filterControls(f);f.classList.add('r251041-inline-filters');}
       for(const b of body.querySelectorAll('.r24114-market-select,.r251031-market-trigger'))b.hidden=true;
-      screen.classList.add('r251032-market-workspace');screen.dataset.r251032Collapsible='';screen.append(side,body);keyboard(marketTabs);keepSelected(side,marketTabs.querySelector('[aria-pressed="true"]'));
+      const tools=body.querySelector('.r24130-market-inline');if(tools)railAction(side,tools,tr('Buget și reguli','Budget & rules'),'finance');
+      const toolbar=body.querySelector('.r24114-list-toolbar');const analysis=toolbar?.querySelector(':scope > .r24112-open');if(analysis){const d=body.querySelector('dialog[data-r24112-key^="market:listinfo:"]');if(d){const wrap=document.createElement('div');wrap.append(analysis,d);railAction(side,wrap,tr('Analiză','Analysis'),'attributes');}}
+      const strip=body.querySelector(':scope > .r24112-strip');if(strip){for(const wrap of [...strip.children]){const title=wrap.querySelector(':scope > dialog')?.getAttribute('aria-label');if(title)railAction(side,wrap,title,'contract');}if(!strip.children.length)strip.remove();}
+      screen.classList.add('r251032-market-workspace','r251041-market');screen.dataset.r251032Collapsible='';screen.append(side,body);keyboard(side);keepSelected(side,marketTabs.querySelector('[aria-pressed="true"]'));
     }else{
-      for(const host of screen.querySelectorAll('.r24112-list-panel:not(.r251032-filter-layout):has(> .r23-player-list)')){
-        const toolbar=host.querySelector(':scope > .r24114-list-toolbar'),f=toolbar?.querySelector('.r24104-filters,.r23-market-filter');if(!f)continue;
-        const side=rail(tr('Filtre și ordine','Filters & sorting'));side.classList.add('r251032-filter-rail');filterControls(f);side.append(f);host.classList.add('r251032-filter-layout');host.dataset.r251032Collapsible='';toolbar.after(side);
-      }
+      for(const toolbar of screen.querySelectorAll('.r24114-list-toolbar')){const f=toolbar.querySelector('.r24104-filters,.r23-market-filter');if(!f)continue;filterControls(f);f.classList.add('r251041-inline-filters');toolbar.classList.add('r251041-inline-toolbar');}
     }
+  }
+  // Reuse the original launcher content as pages. Keep the hidden dialog stub for
+  // section jumps and leave large tactical/Campus tools in their original modal.
+  function launcherGroups(host,strip,key,initial=[]){
+    if(!strip)return;const groups=[...initial],inline=[];
+    for(const [i,wrapper] of [...strip.children].entries()){
+      const d=wrapper.querySelector(':scope > dialog.r24112-dialog'),trigger=wrapper.querySelector(':scope > .r24112-open'),content=d?.querySelector(':scope > .r24112-dialog-content');if(!d||!trigger||!content)continue;
+      const id=d.dataset.r24112Key||key+':'+i,title=(wrapper.matches('[data-r246-club]')?'MFW Campus':d.getAttribute('aria-label'))||trigger.textContent.trim().replace(/\s*›\s*$/,'');
+      const glyph=wrapper.matches('[data-r246-club]')?'club':wrapper.matches('[data-r246-sponsor]')?'contract':wrapper.matches('[data-r252-academy]')?'development':wrapper.matches('.r2482-finance-link')?'finance':['overview','reports','history','attributes','club','calendar'][i%6];
+      if(wrapper.matches('[data-r246-club],#r24-formation,.r24112-identity-tile')||content.querySelector('.r24120-campus-layout,.r24120-tactics-layout')){groups.push({label:title,icon:glyph,nodes:[wrapper],action:true});continue;}
+      wrapper.classList.remove('r23-card','r24112-launcher');wrapper.classList.add('r251041-inline-content');trigger.hidden=true;d.classList.add('r251041-inline-stub');d.hidden=true;wrapper.append(...content.childNodes);
+      groups.push({id,label:title,icon:glyph,nodes:[wrapper]});inline.push([d,id]);
+    }
+    if(!groups.some(g=>!g.action))return;
+    host.classList.add('r251041-launcher-workspace');makePages(host,groups,key);
+    for(const [d,id] of inline){d._mfwInlineReveal=()=>{const parent=d.parentElement.closest('dialog:not(.r251041-inline-stub)');if(parent&&!parent.open)parent._mfwOpen?.();host._mfwSelectPage(id);};d._mfwOpen=d._mfwInlineReveal;}
+  }
+  function navigationWorkspaces(panel){
+    const club=panel.querySelector('[data-r2482-screen="club"]');if(club){const strip=club.querySelector(':scope > .r24112-strip'),main=club.querySelector(':scope > .r24112-main'),identity=club.querySelector(':scope > .r24112-identity-tile');if(strip&&main){
+      const story=main.querySelector(':scope > dialog[data-r24112-key="club:story"]'),button=main.querySelector(':scope > .r24112-open');if(story&&button){const wrap=document.createElement('section');wrap.className='r24112-launcher';wrap.append(button,story);strip.prepend(wrap);}
+      if(identity)strip.prepend(identity);launcherGroups(club,strip,'club:workspace',[{id:'overview',label:tr('Rezumat','Overview'),icon:'overview',nodes:[main]}]);}}
+    for(const d of panel.querySelectorAll('dialog[data-r24112-key="match:more"],dialog[data-r24112-key="table:sections"],dialog[data-r24112-key="squad:team-actions"]')){const content=d.querySelector(':scope > .r24112-dialog-content'),strip=content?.querySelector(':scope > .r24112-strip');if(strip){d.classList.add('r251032-detail-dialog');launcherGroups(content,strip,'sections:'+d.dataset.r24112Key);}}
   }
   // Split only semantic sibling blocks. Original form and transaction ancestors stay intact.
   function semanticGroups(target) {
@@ -187,8 +211,8 @@
     return groups.filter(g=>g.nodes.some(n=>n.nodeType===1&&!n.matches('h2,h3')||n.nodeType===3&&n.textContent.trim()));
   }
   function detailPages(panel) {
-    for(const d of panel.querySelectorAll('.r24112-dialog:not(.r24114-profile-dialog)')){
-      const content=d.querySelector(':scope > .r24112-dialog-content');if(!content||content.querySelector('.r251032-section-layout')||content.querySelector('.r24120-tactics-layout,.r24120-campus-layout'))continue;
+    for(const d of panel.querySelectorAll('.r24112-dialog:not(.r24114-profile-dialog):not(.r251041-inline-stub)')){
+      const content=d.querySelector(':scope > .r24112-dialog-content');if(!content||content.classList.contains('r251032-section-layout')||content.querySelector('.r251032-section-layout')||content.querySelector('.r24120-tactics-layout,.r24120-campus-layout'))continue;
       let target=content;
       const elements=[...content.children];if(elements.length===1&&elements[0].matches('section,div,details')&&!elements[0].matches('.r24112-strip'))target=elements[0];
       const groups=semanticGroups(target);if(groups.length>1){d.classList.add('r251032-detail-dialog');makePages(target,groups,'detail:'+d.dataset.r24112Key);target.classList.add('r251032-detail-pages');}
@@ -202,8 +226,8 @@
     const chain=[];for(let p=target;p;p=p.parentElement)if(p.hasAttribute?.('data-r251032-page'))chain.unshift(p);
     for(const p of chain)if(p.hidden)p._mfwReveal?.();
   }
-  function enhance(panel) {markedPages(panel);profileTabs(panel);filters(panel);detailPages(panel);sync();}
-  root.addEventListener('storage',e=>{if(e.key===preferenceKey){preference=null;sync();}});
+  function enhance(panel) {markedPages(panel);profileTabs(panel);filters(panel);navigationWorkspaces(panel);detailPages(panel);sync();}
+  root.addEventListener('storage',e=>{if(e.key===preferenceKey||e.key===sectionPreferenceKey){preference=null;sectionPreference=null;sync();}});
   root.addEventListener('resize',sync);
   root.MFWWorkspace=Object.freeze({career,enhance,reveal,reset:()=>selections.clear(),preferenceKey});
 })(globalThis);

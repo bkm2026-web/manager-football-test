@@ -23,7 +23,7 @@ function forSlot(adapter,id,{autoAdvanced=false}={}){
     if(store.raw()!==expectedRaw)throw Error('conflict');
     const state=parsed||S.decode(expectedRaw),result=K.execute(state,i,context);
     const next=autoAdvanced?C.prepareAdvanced(result.nextState,false):result.nextState;
-    if(next!==result.nextState){const prior=C.advancedIntegration(result.nextState);result.facts.push({type:'advanced.enabled',modules:C.advancedIntegration(next).filter(x=>x.active&&!prior.find(y=>y.id===x.id)?.active).map(x=>x.id)});}
+    if(next!==result.nextState){const prior=C.advancedIntegration(result.nextState),modules=C.advancedIntegration(next).filter(x=>x.active&&!prior.find(y=>y.id===x.id)?.active).map(x=>x.id);if(modules.length)result.facts.push({type:'advanced.enabled',modules});if(next.finance?.economyStartDay!==undefined&&result.nextState.finance?.economyStartDay===undefined)result.facts.push({type:'finance.policyUpdated',day:next.finance.economyStartDay,version:3});if(next.marketBasic?.aiAccounts?.unifiedFromDay!==undefined&&result.nextState.marketBasic?.aiAccounts?.unifiedFromDay===undefined)result.facts.push({type:'finance.domesticUnified',day:next.marketBasic.aiAccounts.unifiedFromDay});}
     const confirmed=store.commit(expectedRaw,next);
     receipts.set(i.commandId,fingerprint);last={id:i.commandId,expected:expectedRaw,raw:confirmed.raw,revision:confirmed.state.rev,facts:JSON.stringify(result.facts)};
     // Only the latest receipt retains save bytes. Older IDs remain reserved until the session closes.

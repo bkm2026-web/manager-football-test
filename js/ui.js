@@ -603,7 +603,7 @@ const render2910Base=render;render=function(){if(!state){document.body.classList
 window.addEventListener('beforeunload',e=>{if(!noSave&&(savePending176.size||saveQueues176.size||saveFailedRefs176.size)){e.preventDefault();e.returnValue='';}});
 
 applyPerformance29();
-document.title='Manager Fotbal';
+document.title='MFW – Manager Football World';
 {
  const core=document.getElementById('mf-engine');
  const source=core.src?'importScripts('+JSON.stringify(core.src)+');':core.textContent;

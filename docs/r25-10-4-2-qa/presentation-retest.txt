@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: EUR unchanged and other currencies explicitly approximate
+ok 1 - EUR unchanged and other currencies explicitly approximate
+  ---
+  duration_ms: 21.9888
+  type: 'test'
+  ...
+# Subtest: invalid preferences fall back and negative balances preserve sign
+ok 2 - invalid preferences fall back and negative balances preserve sign
+  ---
+  duration_ms: 0.326784
+  type: 'test'
+  ...
+# Subtest: eight themes retain all seven approved IDs and default
+ok 3 - eight themes retain all seven approved IDs and default
+  ---
+  duration_ms: 6.476747
+  type: 'test'
+  ...
+# Subtest: each theme persists only its own preference, independently of saves
+ok 4 - each theme persists only its own preference, independently of saves
+  ---
+  duration_ms: 12.208169
+  type: 'test'
+  ...
+# Subtest: invalid saved or requested theme falls back to modern
+ok 5 - invalid saved or requested theme falls back to modern
+  ---
+  duration_ms: 2.863449
+  type: 'test'
+  ...
+# Subtest: storage failure keeps selection in memory
+ok 6 - storage failure keeps selection in memory
+  ---
+  duration_ms: 1.22972
+  type: 'test'
+  ...
+# Subtest: both assets are offline and loaded by both active pages
+ok 7 - both assets are offline and loaded by both active pages
+  ---
+  duration_ms: 0.847548
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 163.442912

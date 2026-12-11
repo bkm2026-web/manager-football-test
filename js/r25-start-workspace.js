@@ -24,6 +24,8 @@
   button.disabled=select.disabled;
   button.setAttribute('aria-label',label+': '+selected);
   button.title=label+': '+selected;
+  const themeLabel=select.closest('label')?.querySelector('[data-mf-interface-label]');
+  if(themeLabel&&themeLabel.textContent!==label)themeLabel.textContent=label;
  }
  function closePicker(restore=true) {
   if(!activePicker)return;
@@ -37,7 +39,7 @@
  function openPicker(select,button) {
   closePicker(false);
   const dialog=doc.createElement('dialog');
-  dialog.className='r251032-global-picker';
+  dialog.className='r251032-global-picker';dialog.dataset.r251041Select=select.id;
   dialog.dataset.mfLanguage='';
   const header=doc.createElement('header'),title=doc.createElement('h2'),back=doc.createElement('button');
   title.id='r251032-global-picker-title';title.textContent=labelFor(select);

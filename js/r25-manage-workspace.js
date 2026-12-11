@@ -15,7 +15,7 @@
   }
 
   function render(options) {
-    const { tr, esc, button, damaged = false, advancedHtml = '', storageHtml = '', summary = {} } = options;
+    const { tr, esc, button, damaged = false, storageHtml = '', summary = {} } = options;
     const t = (ro, en) => esc(tr(ro, en));
     const name = summary.name || tr('Administrarea carierei', 'Manage career');
     const manager = [summary.manager, summary.country].filter(Boolean).join(' · ');
@@ -48,7 +48,6 @@
       + '<div class="r251032-manage-pages" data-r251032-pages="manage">'
       + overview
       + (!damaged && storageHtml ? page('storage', tr('Stocare', 'Storage'), 'storage', storageHtml) : '')
-      + (!damaged && advancedHtml ? page('advanced', 'Advanced', 'club', advancedHtml) : '')
       + restore + '</div></section>';
   }
 

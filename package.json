@@ -14,7 +14,12 @@
     "test:advanced-season": "node scripts/check-r25-10-integration-season.mjs",
     "test:advanced-audit": "node scripts/check-r25-10-2-match-audit.mjs . 512 1",
     "test:advanced-long": "node --expose-gc scripts/check-r25-10-3-long-career.mjs . AND 42 20 /tmp/mfw-audit3/long",
-    "test:touch": "python3 scripts/check-r25-10-3-2-ui-browser.py . /tmp/mfw-ui-touch/report.json --navigation-only --touch"
+    "test:touch": "python3 scripts/check-r25-10-3-2-ui-browser.py . /tmp/mfw-ui-touch/report.json --navigation-only --touch",
+    "test:economy": "node scripts/check-r25-10-4-economy.mjs . AND 73 10 steady /tmp/mfw-economy",
+    "test:economy-browser": "python3 scripts/check-r25-10-4-economy-browser.py . /tmp/mfw-economy-browser/report.json",
+    "test:patch-browser": "python3 scripts/check-r25-10-4-1-ui.py . /tmp/mfw-1041-ui/report.json",
+    "test:unification": "node --test tests/basic-current-unification.test.mjs",
+    "test:brand": "python3 scripts/check-r25-10-4-2-brand.py . /tmp/mfw-brand/report.json"
   },
   "devDependencies": {
     "playwright-core": "1.65.2"

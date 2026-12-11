@@ -1,0 +1,2712 @@
+{
+  "release": "R25.10.4.2",
+  "status": "PASS",
+  "checks": [
+    "Start wordmark and browser title",
+    "Manage career wordmark; unchanged save",
+    "Eight career routes show MFW, no career write",
+    "Brand stays visible with independent collapsed navigation",
+    "Preparation dialog brand in existing header",
+    "Academy label retains actual academy content",
+    "ro 732x292: themes and brand placement",
+    "ro 844x390: themes and brand placement",
+    "ro 1366x768: themes and brand placement",
+    "en 732x292: themes and brand placement",
+    "en 844x390: themes and brand placement",
+    "en 1366x768: themes and brand placement",
+    "Shared brand survives actual half-time and full-time transitions"
+  ],
+  "geometry": [
+    {
+      "language": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "classic",
+      "management": {
+        "left": 541.296875,
+        "top": 6.890625,
+        "right": 725,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "modern",
+      "management": {
+        "left": 541.296875,
+        "top": 6.890625,
+        "right": 725,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "mobile",
+      "management": {
+        "left": 541.296875,
+        "top": 6.890625,
+        "right": 725,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "elite",
+      "management": {
+        "left": 541.296875,
+        "top": 6.890625,
+        "right": 725,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "minimal",
+      "management": {
+        "left": 541.296875,
+        "top": 6.890625,
+        "right": 725,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "retro",
+      "management": {
+        "left": 493.203125,
+        "top": 6.890625,
+        "right": 725,
+        "bottom": 22.890625,
+        "width": 231.796875,
+        "height": 16,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 147,
+        "top": 34.515625,
+        "right": 168.125,
+        "bottom": 45.921875,
+        "width": 21.125,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 90.59375,
+        "right": 180.71875,
+        "bottom": 102.34375,
+        "width": 27.71875,
+        "height": 11.75,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 147,
+        "top": 34.515625,
+        "right": 168.125,
+        "bottom": 45.921875,
+        "width": 21.125,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "stadium",
+      "management": {
+        "left": 541.296875,
+        "top": 6.890625,
+        "right": 725,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "compact",
+      "management": {
+        "left": 541.296875,
+        "top": 6.890625,
+        "right": 725,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 147,
+        "top": 34.34375,
+        "right": 175.640625,
+        "bottom": 45.75,
+        "width": 28.640625,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 2
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 86.078125,
+        "right": 188.46875,
+        "bottom": 97.828125,
+        "width": 35.46875,
+        "height": 11.75,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "marketHeader": {
+        "left": 147,
+        "top": 34.34375,
+        "right": 175.640625,
+        "bottom": 45.75,
+        "width": 28.640625,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 2
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "classic",
+      "management": {
+        "left": 653.296875,
+        "top": 6.890625,
+        "right": 837,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "modern",
+      "management": {
+        "left": 653.296875,
+        "top": 6.890625,
+        "right": 837,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "mobile",
+      "management": {
+        "left": 653.296875,
+        "top": 6.890625,
+        "right": 837,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "elite",
+      "management": {
+        "left": 653.296875,
+        "top": 6.890625,
+        "right": 837,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "minimal",
+      "management": {
+        "left": 653.296875,
+        "top": 6.890625,
+        "right": 837,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "retro",
+      "management": {
+        "left": 605.203125,
+        "top": 6.890625,
+        "right": 837,
+        "bottom": 22.890625,
+        "width": 231.796875,
+        "height": 16,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 151,
+        "top": 34.515625,
+        "right": 172.125,
+        "bottom": 45.921875,
+        "width": 21.125,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 86.40625,
+        "right": 180.71875,
+        "bottom": 98.15625,
+        "width": 27.71875,
+        "height": 11.75,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 151,
+        "top": 34.515625,
+        "right": 172.125,
+        "bottom": 45.921875,
+        "width": 21.125,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "stadium",
+      "management": {
+        "left": 653.296875,
+        "top": 6.890625,
+        "right": 837,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "compact",
+      "management": {
+        "left": 653.296875,
+        "top": 6.890625,
+        "right": 837,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 151,
+        "top": 34.34375,
+        "right": 179.640625,
+        "bottom": 45.75,
+        "width": 28.640625,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 2
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 86.078125,
+        "right": 188.46875,
+        "bottom": 97.828125,
+        "width": 35.46875,
+        "height": 11.75,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "marketHeader": {
+        "left": 151,
+        "top": 34.34375,
+        "right": 179.640625,
+        "bottom": 45.75,
+        "width": 28.640625,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 2
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "classic",
+      "management": {
+        "left": 1172.296875,
+        "top": 17.890625,
+        "right": 1356,
+        "bottom": 34.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 218.3125,
+        "top": 104.578125,
+        "right": 251.015625,
+        "bottom": 116.84375,
+        "width": 32.703125,
+        "height": 12.265625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "marketHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "modern",
+      "management": {
+        "left": 1172.296875,
+        "top": 17.890625,
+        "right": 1356,
+        "bottom": 34.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 218.3125,
+        "top": 104.578125,
+        "right": 251.015625,
+        "bottom": 116.84375,
+        "width": 32.703125,
+        "height": 12.265625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "marketHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "mobile",
+      "management": {
+        "left": 1172.296875,
+        "top": 17.890625,
+        "right": 1356,
+        "bottom": 34.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 218.3125,
+        "top": 104.578125,
+        "right": 251.015625,
+        "bottom": 116.84375,
+        "width": 32.703125,
+        "height": 12.265625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "marketHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "elite",
+      "management": {
+        "left": 1172.296875,
+        "top": 17.890625,
+        "right": 1356,
+        "bottom": 34.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 218.3125,
+        "top": 104.578125,
+        "right": 251.015625,
+        "bottom": 116.84375,
+        "width": 32.703125,
+        "height": 12.265625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "marketHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "minimal",
+      "management": {
+        "left": 1172.296875,
+        "top": 17.890625,
+        "right": 1356,
+        "bottom": 34.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 218.3125,
+        "top": 104.578125,
+        "right": 251.015625,
+        "bottom": 116.84375,
+        "width": 32.703125,
+        "height": 12.265625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "marketHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "retro",
+      "management": {
+        "left": 1124.203125,
+        "top": 17.890625,
+        "right": 1356,
+        "bottom": 33.890625,
+        "width": 231.796875,
+        "height": 16,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 214.4375,
+        "bottom": 56.640625,
+        "width": 21.125,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 218.3125,
+        "top": 104.578125,
+        "right": 246.984375,
+        "bottom": 116.84375,
+        "width": 28.671875,
+        "height": 12.265625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "marketHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 214.4375,
+        "bottom": 56.640625,
+        "width": 21.125,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "stadium",
+      "management": {
+        "left": 1172.296875,
+        "top": 17.890625,
+        "right": 1356,
+        "bottom": 34.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 218.3125,
+        "top": 104.578125,
+        "right": 251.015625,
+        "bottom": 116.84375,
+        "width": 32.703125,
+        "height": 12.265625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "marketHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "compact",
+      "management": {
+        "left": 1172.296875,
+        "top": 17.890625,
+        "right": 1356,
+        "bottom": 34.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 221.953125,
+        "bottom": 56.640625,
+        "width": 28.640625,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 2
+      },
+      "matchBoard": {
+        "left": 218.3125,
+        "top": 104.578125,
+        "right": 255.046875,
+        "bottom": 116.84375,
+        "width": 36.734375,
+        "height": 12.265625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "marketHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 221.953125,
+        "bottom": 56.640625,
+        "width": 28.640625,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 2
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "classic",
+      "management": {
+        "left": 541.296875,
+        "top": 6.890625,
+        "right": 725,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "modern",
+      "management": {
+        "left": 541.296875,
+        "top": 6.890625,
+        "right": 725,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "mobile",
+      "management": {
+        "left": 541.296875,
+        "top": 6.890625,
+        "right": 725,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "elite",
+      "management": {
+        "left": 541.296875,
+        "top": 6.890625,
+        "right": 725,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "minimal",
+      "management": {
+        "left": 541.296875,
+        "top": 6.890625,
+        "right": 725,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "retro",
+      "management": {
+        "left": 493.203125,
+        "top": 6.890625,
+        "right": 725,
+        "bottom": 22.890625,
+        "width": 231.796875,
+        "height": 16,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 147,
+        "top": 34.515625,
+        "right": 168.125,
+        "bottom": 45.921875,
+        "width": 21.125,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 86.40625,
+        "right": 180.71875,
+        "bottom": 98.15625,
+        "width": 27.71875,
+        "height": 11.75,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 147,
+        "top": 34.515625,
+        "right": 168.125,
+        "bottom": 45.921875,
+        "width": 21.125,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "stadium",
+      "management": {
+        "left": 541.296875,
+        "top": 6.890625,
+        "right": 725,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 147,
+        "top": 34.1875,
+        "right": 171.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "compact",
+      "management": {
+        "left": 541.296875,
+        "top": 6.890625,
+        "right": 725,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 147,
+        "top": 34.34375,
+        "right": 175.640625,
+        "bottom": 45.75,
+        "width": 28.640625,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 2
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 86.078125,
+        "right": 188.46875,
+        "bottom": 97.828125,
+        "width": 35.46875,
+        "height": 11.75,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "marketHeader": {
+        "left": 147,
+        "top": 34.34375,
+        "right": 175.640625,
+        "bottom": 45.75,
+        "width": 28.640625,
+        "height": 11.40625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 2
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "classic",
+      "management": {
+        "left": 653.296875,
+        "top": 6.890625,
+        "right": 837,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "modern",
+      "management": {
+        "left": 653.296875,
+        "top": 6.890625,
+        "right": 837,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "mobile",
+      "management": {
+        "left": 653.296875,
+        "top": 6.890625,
+        "right": 837,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "elite",
+      "management": {
+        "left": 653.296875,
+        "top": 6.890625,
+        "right": 837,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "minimal",
+      "management": {
+        "left": 653.296875,
+        "top": 6.890625,
+        "right": 837,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "retro",
+      "management": {
+        "left": 605.203125,
+        "top": 6.890625,
+        "right": 837,
+        "bottom": 22.890625,
+        "width": 231.796875,
+        "height": 16,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 151,
+        "top": 34.515625,
+        "right": 172.125,
+        "bottom": 45.921875,
+        "width": 21.125,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 86.40625,
+        "right": 180.71875,
+        "bottom": 98.15625,
+        "width": 27.71875,
+        "height": 11.75,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 151,
+        "top": 34.515625,
+        "right": 172.125,
+        "bottom": 45.921875,
+        "width": 21.125,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "stadium",
+      "management": {
+        "left": 653.296875,
+        "top": 6.890625,
+        "right": 837,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 85.765625,
+        "right": 184.59375,
+        "bottom": 97.515625,
+        "width": 31.59375,
+        "height": 11.75,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "marketHeader": {
+        "left": 151,
+        "top": 34.1875,
+        "right": 175.875,
+        "bottom": 45.59375,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "compact",
+      "management": {
+        "left": 653.296875,
+        "top": 6.890625,
+        "right": 837,
+        "bottom": 23.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 151,
+        "top": 34.34375,
+        "right": 179.640625,
+        "bottom": 45.75,
+        "width": 28.640625,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 2
+      },
+      "matchBoard": {
+        "left": 153,
+        "top": 86.078125,
+        "right": 188.46875,
+        "bottom": 97.828125,
+        "width": 35.46875,
+        "height": 11.75,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "marketHeader": {
+        "left": 151,
+        "top": 34.34375,
+        "right": 179.640625,
+        "bottom": 45.75,
+        "width": 28.640625,
+        "height": 11.40625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 2
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "classic",
+      "management": {
+        "left": 1172.296875,
+        "top": 17.890625,
+        "right": 1356,
+        "bottom": 34.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 218.3125,
+        "top": 104.578125,
+        "right": 251.015625,
+        "bottom": 116.84375,
+        "width": 32.703125,
+        "height": 12.265625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "marketHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "modern",
+      "management": {
+        "left": 1172.296875,
+        "top": 17.890625,
+        "right": 1356,
+        "bottom": 34.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 218.3125,
+        "top": 104.578125,
+        "right": 251.015625,
+        "bottom": 116.84375,
+        "width": 32.703125,
+        "height": 12.265625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "marketHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "mobile",
+      "management": {
+        "left": 1172.296875,
+        "top": 17.890625,
+        "right": 1356,
+        "bottom": 34.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 218.3125,
+        "top": 104.578125,
+        "right": 251.015625,
+        "bottom": 116.84375,
+        "width": 32.703125,
+        "height": 12.265625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "marketHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "elite",
+      "management": {
+        "left": 1172.296875,
+        "top": 17.890625,
+        "right": 1356,
+        "bottom": 34.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 218.3125,
+        "top": 104.578125,
+        "right": 251.015625,
+        "bottom": 116.84375,
+        "width": 32.703125,
+        "height": 12.265625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "marketHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "minimal",
+      "management": {
+        "left": 1172.296875,
+        "top": 17.890625,
+        "right": 1356,
+        "bottom": 34.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 218.3125,
+        "top": 104.578125,
+        "right": 251.015625,
+        "bottom": 116.84375,
+        "width": 32.703125,
+        "height": 12.265625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "marketHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "retro",
+      "management": {
+        "left": 1124.203125,
+        "top": 17.890625,
+        "right": 1356,
+        "bottom": 33.890625,
+        "width": 231.796875,
+        "height": 16,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 214.4375,
+        "bottom": 56.640625,
+        "width": 21.125,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 218.3125,
+        "top": 104.578125,
+        "right": 246.984375,
+        "bottom": 116.84375,
+        "width": 28.671875,
+        "height": 12.265625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "marketHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 214.4375,
+        "bottom": 56.640625,
+        "width": 21.125,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "stadium",
+      "management": {
+        "left": 1172.296875,
+        "top": 17.890625,
+        "right": 1356,
+        "bottom": 34.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "matchBoard": {
+        "left": 218.3125,
+        "top": 104.578125,
+        "right": 251.015625,
+        "bottom": 116.84375,
+        "width": 32.703125,
+        "height": 12.265625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "marketHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 218.1875,
+        "bottom": 56.640625,
+        "width": 24.875,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      }
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "compact",
+      "management": {
+        "left": 1172.296875,
+        "top": 17.890625,
+        "right": 1356,
+        "bottom": 34.890625,
+        "width": 183.703125,
+        "height": 17,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "matchHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 221.953125,
+        "bottom": 56.640625,
+        "width": 28.640625,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 2
+      },
+      "matchBoard": {
+        "left": 218.3125,
+        "top": 104.578125,
+        "right": 255.046875,
+        "bottom": 116.84375,
+        "width": 36.734375,
+        "height": 12.265625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 1
+      },
+      "marketHeader": {
+        "left": 193.3125,
+        "top": 45.234375,
+        "right": 221.953125,
+        "bottom": 56.640625,
+        "width": 28.640625,
+        "height": 11.40625,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 2
+      }
+    }
+  ],
+  "errors": [],
+  "limits": "Local HTML/CSS/JS injection, no network, no production storage, no actual PWA install or physical Android.",
+  "browser": "144.0.7559.96"
+}

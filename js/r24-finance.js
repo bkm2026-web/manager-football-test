@@ -5,7 +5,25 @@ const VERSION=1, PERIOD=30, SUPPORT=2000, OPERATIONS=1500;
 const legacySupport=(s,cash)=>s.basicEdition?Math.max(1100,OPERATIONS-cash):s.balanceVersion===1?1500:SUPPORT;
 // R24.11.3: ordinary periodic revenue remains, but no cash-dependent rescue top-up.
 const support=s=>s.basicEdition?1100:legacySupport(s,0);
-const operatingDebt=f=>f.entries.reduce((debt,e)=>e.kind==='operations'?debt+OPERATIONS+e.amount:debt,0);
+// Audit IV: a dated ruleset, never a cash-dependent bailout. Historical league size and
+// tier are used for each due day, including dues settled at season rollover.
+const yearOf=day=>Math.floor((day-1)/B.SEASON_DAYS)+1;
+const policyActive=(s,day)=>s.finance?.economyStartDay!==undefined&&day>s.finance.economyStartDay;
+const economyBoundary=s=>!!(s.basicEdition===1&&s.finance&&s.clubBasic&&s.finance.economyStartDay===undefined&&s.phase==='ready'&&!s.world?.current);
+function enableEconomy(s){if(!economyBoundary(s))throw Error('financeBoundary');s.finance.economyStartDay=B.clock(s).day;}
+// Same league terms and cash settlement for every persistent domestic club.
+function leagueTerms(tier,clubs,upkeep=0){const factor=Math.max(0,4-tier),base=OPERATIONS+100*factor;return {income:1400+25*Math.max(0,14-(clubs-1))+125*factor,operating:base+upkeep,base,upkeep};}
+function payObligation(cash,billed,arrears){const paid=Math.min(cash,billed+arrears);return {paid,balance:cash-paid,arrears:billed+arrears-paid};}
+function commercialTerms(s,tier,clubs,day){const year=yearOf(day),start=(year-1)*B.SEASON_DAYS,end=year*B.SEASON_DAYS,first=Math.floor(start/PERIOD),n=Math.floor(end/PERIOD)-first,i=Math.floor(day/PERIOD)-first,base=H.commercialBaseline(s,tier),total=base.gate*(clubs-1);return {sponsor:base.sponsor,gate:Math.floor(total*i/n)-Math.floor(total*(i-1)/n)};}
+// Read-only baseline projection, also used by domestic AI settlement. External
+// clubs have no persistent cash journal; never invent their balance or debt.
+function clubProjection(s,tier,clubs,day,payroll=0,upkeep=0){const core=leagueTerms(tier,clubs,upkeep),commercial=commercialTerms(s,tier,clubs,day),receipts=core.income+commercial.sponsor+commercial.gate;return {...core,...commercial,receipts,payroll,expenses:core.operating+payroll,net:receipts-core.operating-payroll};}
+function periodTerms(s){const upkeep=H.upkeepSchedule(s),current=B.clock(s).season;return day=>{
+ if(!policyActive(s,day))return {income:support(s),operating:OPERATIONS,base:OPERATIONS,upkeep:0};
+ const year=yearOf(day),league=year<current?s.journey.history[year-1]:{tier:s.tier,clubs:s.teams.length};
+ return leagueTerms(league.tier,league.clubs,upkeep(day));
+};}
+const operatingDebt=(s,terms=periodTerms(s))=>s.finance.entries.reduce((debt,e)=>e.kind==='operations'?debt+terms(e.day).operating+e.amount:debt,0);
 const integer=n=>Number.isSafeInteger(n), nonnegative=n=>integer(n)&&n>=0;
 const fail=()=>{throw Error('financeState');};
 const boundary=s=>!!s.basic&&!s.finance&&['ready','complete'].includes(s.phase)&&(!s.world?.current||s.world.current.status==='complete');
@@ -13,7 +31,7 @@ const available=H.spendable;
 const gate=(tier,competition)=>competition!=='league'?2000:600+200*Math.max(0,6-tier);
 const prize=(r,s)=>s?.basicEdition?500+200*(r.clubs-r.rank):1000+500*(r.clubs-r.rank);
 function enable(s,cash){if(!boundary(s))throw Error('financeBoundary');if(!nonnegative(cash))fail();const day=B.clock(s).day;s.finance={version:VERSION,openingDay:day,openingCash:cash,balance:cash,throughDay:day,entries:[]};}
-function post(f,id,day,kind,amount,policy){if(!integer(amount)||(!amount&&kind!=='operations')||!nonnegative(f.balance+amount))fail();f.entries.push({id,day,kind,amount,...(policy===2?{policy}: {})});f.balance+=amount;}
+function post(f,id,day,kind,amount,policy){if(!integer(amount)||(!amount&&kind!=='operations')||!nonnegative(f.balance+amount))fail();f.entries.push({id,day,kind,amount,...(policy===2||policy===3?{policy}: {})});f.balance+=amount;}
 // All changes are part of the same cloned career command. No write on query.
 function advance(before,after,action,Q){if(!before.finance)return;const f=after.finance,day=B.clock(before).day,next=B.clock(after).day;
  if(day!==f.throughDay||next<day)fail();
@@ -36,38 +54,40 @@ function advance(before,after,action,Q){if(!before.finance)return;const f=after.
  }
  // Absolute-day periodic dues, including time between seasons. No retroactive billing.
  if(Math.floor(next/PERIOD)>Math.floor(day/PERIOD)){
-  let debt=operatingDebt(f);
+  const terms=periodTerms(after);let debt=operatingDebt(after,terms);
   for(let d=(Math.floor(day/PERIOD)+1)*PERIOD;d<=next;d+=PERIOD){
-   post(f,'support:'+d,d,'support',support(after),after.basicEdition?2:undefined);
+   const t=terms(d);post(f,'support:'+d,d,'support',t.income,policyActive(after,d)?3:after.basicEdition?2:undefined);
    const sponsor=clubMoney.get('club-sponsor:'+d);if(sponsor)post(f,sponsor.id,d,sponsor.kind,sponsor.amount);
-   const paidOperations=Math.min(f.balance,OPERATIONS+debt);debt+=OPERATIONS-paidOperations;
+   const settlement=payObligation(f.balance,t.operating,debt),paidOperations=settlement.paid;debt=settlement.arrears;
    post(f,'operations:'+d,d,'operations',-paidOperations);
-   if(before.squad){const paid=Q.bill(before,after,d,f.balance);if(paid)post(f,'wages:'+d,d,'wages',-paid);}
+   if(before.squad){const paid=Q.bill(before,after,d,f.balance,payObligation);if(paid)post(f,'wages:'+d,d,'wages',-paid);}
   }
  }
  f.throughDay=next;
 }
 function validate(s){if(s.finance===undefined)return;const f=s.finance,clock=B.clock(s);
  if(!s.basic||!f||f.version!==VERSION||!nonnegative(f.openingCash)||!integer(f.openingDay)||f.openingDay<1||f.openingDay>clock.day||f.throughDay!==clock.day||!nonnegative(f.balance)||!Array.isArray(f.entries)||s.market&&(s.market.budget!==0)||s.journey&&s.journey.budget!==0)fail();
- let balance=f.openingCash,last=f.openingDay,operatingArrears=0,revised=false;const seen=new Set(),periods=new Map();
+ if(f.economyStartDay!==undefined&&(!s.basicEdition||!s.clubBasic||!integer(f.economyStartDay)||f.economyStartDay<Math.max(f.openingDay,s.clubBasic.openingDay)||f.economyStartDay>clock.day))fail();
+ const terms=periodTerms(s);let balance=f.openingCash,last=f.openingDay,operatingArrears=0,revised=false;const seen=new Set(),periods=new Map();
  const records=s.squad?.payroll||[],payroll=new Map(records.filter(r=>r.paid>0).map(r=>[r.day,r.paid])),dues=new Map(records.map((r,i)=>[r.day,{...r,prior:i?records[i-1].arrears:0}]));
  const deals=new Map((s.marketBasic?.deals||[]).filter(d=>d.amount!==0).map(d=>['trade:'+d.id,d]));
  const clubMoney=H.finance(s);
  const scouting=new Map((s.scoutingAdvanced?.assignments||[]).map(r=>[r.id,r]));
  const currentFixtures=new Map(B.calendar(s).filter(x=>x.result?.home===s.clubId).map(x=>[x.id,x]));
  const signings=new Map([...(s.journey?.history||[]).flatMap(h=>h.transfers||[]),...(s.market?.transfers||[])].map(t=>[t.in.id,t.cost]));
- for(const e of f.entries){if(!e||typeof e.id!=='string'||e.id.length>512||seen.has(e.id)||!integer(e.day)||e.day<last||e.day>f.throughDay||!integer(e.amount)||(!e.amount&&e.kind!=='operations')||(e.policy!==undefined&&(e.kind!=='support'||e.policy!==2||!s.basicEdition)))fail();seen.add(e.id);last=e.day;const expectedClub=clubMoney.get(e.id);if(expectedClub){if(e.day!==expectedClub.day||e.kind!==expectedClub.kind||e.amount!==expectedClub.amount)fail();clubMoney.delete(e.id);}if(['recruitment','transferPurchase','loanFee','clubInvestment'].includes(e.kind)&&-e.amount>Math.max(0,balance))fail();balance+=e.amount;if(!nonnegative(balance))fail();
+ for(const e of f.entries){if(!e||typeof e.id!=='string'||e.id.length>512||seen.has(e.id)||!integer(e.day)||e.day<last||e.day>f.throughDay||!integer(e.amount)||(!e.amount&&e.kind!=='operations')||(e.policy!==undefined&&(e.kind!=='support'||![2,3].includes(e.policy)||!s.basicEdition)))fail();seen.add(e.id);last=e.day;const expectedClub=clubMoney.get(e.id);if(expectedClub){if(e.day!==expectedClub.day||e.kind!==expectedClub.kind||e.amount!==expectedClub.amount)fail();clubMoney.delete(e.id);}if(['recruitment','transferPurchase','loanFee','clubInvestment'].includes(e.kind)&&-e.amount>Math.max(0,balance))fail();balance+=e.amount;if(!nonnegative(balance))fail();
    if(e.kind==='support'||e.kind==='operations'){
     if(e.day<=f.openingDay||e.day%PERIOD||e.id!==e.kind+':'+e.day)fail();
     const prior=periods.get(e.day)||0;
     if(e.kind==='support'){
-     if(prior!==0||revised&&e.policy!==2)fail();
-     revised=revised||e.policy===2;
-     if(e.amount!==(revised?support(s):legacySupport(s,balance-e.amount)))fail();
+     const active=policyActive(s,e.day);
+     if(prior!==0||(active?e.policy!==3:e.policy===3||revised&&e.policy!==2))fail();
+     revised=revised||e.policy===2||e.policy===3;
+     if(e.amount!==(active?terms(e.day).income:revised?support(s):legacySupport(s,balance-e.amount)))fail();
     }else{
      if(prior!==1)fail();
-     const expected=revised?-Math.min(balance-e.amount,OPERATIONS+operatingArrears):-OPERATIONS;
-     if(e.amount!==expected)fail();operatingArrears+=OPERATIONS+e.amount;
+     const cost=terms(e.day).operating,expected=revised?-Math.min(balance-e.amount,cost+operatingArrears):-OPERATIONS;
+     if(e.amount!==expected)fail();operatingArrears+=cost+e.amount;
      if(!nonnegative(operatingArrears))fail();
      const r=dues.get(e.day);if(r&&r.paid!==Math.min(balance,r.billed+r.prior))fail();
     }
@@ -86,17 +106,17 @@ function validate(s){if(s.finance===undefined)return;const f=s.finance,clock=B.c
  if(clubMoney.size||deals.size||payroll.size||scouting.size||balance!==f.balance||periods.size!==Math.floor(f.throughDay/PERIOD)-Math.floor(f.openingDay/PERIOD)||[...periods.values()].some(n=>n!==2))fail();
 }
 function view(s){if(!s.finance)return null;const f=s.finance,clock=B.clock(s),start=(clock.season-1)*B.SEASON_DAYS+1;let income=0,expense=0;for(const e of f.entries)if(e.day>=start){if(e.amount>0)income+=e.amount;else expense-=e.amount;}
- const due=(Math.floor(f.throughDay/PERIOD)+1)*PERIOD,contract=H.view(s)?.sponsor,operationsArrears=operatingDebt(f),periodExpense=OPERATIONS+(s.squad?Object.values(s.squad.players).reduce((n,p)=>n+p.wage,0):0);return {version:VERSION,balance:f.balance,available:available(s),reserve:periodExpense+(s.squad?.arrears||0)+operationsArrears,operationsArrears,openingCash:f.openingCash,seasonIncome:income,seasonExpense:expense,nextDueDay:due,nextDueSeason:Math.floor((due-1)/B.SEASON_DAYS)+1,nextDueSeasonDay:(due-1)%B.SEASON_DAYS+1,periodIncome:support(s)+(contract&&Math.floor((due-1)/B.SEASON_DAYS)+1===contract.expiresSeason?contract.period:0),periodExpense,...(s.squad?{wageArrears:s.squad.arrears}:{}),recent:f.entries.slice(-8).reverse().map(e=>({...e}))};}
+ const due=(Math.floor(f.throughDay/PERIOD)+1)*PERIOD,contract=H.view(s)?.sponsor,terms=periodTerms(s),t=terms(due),operationsArrears=operatingDebt(s,terms),periodWages=s.squad?Object.values(s.squad.players).reduce((n,p)=>n+p.wage,0):0,periodExpense=t.operating+periodWages,sponsorIncome=contract&&yearOf(due)===contract.expiresSeason?contract.period:0;return {version:VERSION,balance:f.balance,available:available(s),reserve:periodExpense+(s.squad?.arrears||0)+operationsArrears,operationsArrears,openingCash:f.openingCash,seasonIncome:income,seasonExpense:expense,nextDueDay:due,nextDueSeason:Math.floor((due-1)/B.SEASON_DAYS)+1,nextDueSeasonDay:(due-1)%B.SEASON_DAYS+1,periodIncome:t.income+sponsorIncome,periodExpense,...(f.economyStartDay!==undefined?{economyStartDay:f.economyStartDay,centralIncome:t.income,sponsorIncome,periodOperatingCost:t.operating,operatingBase:t.base,upkeep:t.upkeep,periodWages,periodNet:t.income+sponsorIncome-periodExpense}:{}),...(s.squad?{wageArrears:s.squad.arrears}:{}),recent:f.entries.slice(-8).reverse().map(e=>({...e}))};}
 // R25.10: fixed-input planning scenario, not a financial ledger or a prediction of results.
 // Only the present season, confirmed league home fixtures and existing recurring terms.
 function outlook(s){
  if(!s.finance||s.basicEdition!==1||!s.clubBasic)return null;
- const f=view(s),c=H.view(s),clock=B.clock(s),end=clock.season*B.SEASON_DAYS;
+ const f=view(s),c=H.view(s),clock=B.clock(s),end=clock.season*B.SEASON_DAYS,terms=periodTerms(s);
  const days=[];let receipts=0,costs=0,home=0,dues=0;
  const ticket=2*Math.min(c.capacity,c.supporters); // Unified Basic/Advanced ticket price in r24-club.
  for(const x of B.calendar(s))if(x.competition==='league'&&x.fixture?.home===s.clubId&&!x.result&&x.day>=clock.day&&x.day<=end){home++;receipts+=ticket;days.push({day:x.day,order:1,amount:ticket});}
  let arrears=f.operationsArrears+(f.wageArrears||0);
- for(let d=f.nextDueDay;d<=end;d+=PERIOD){const income=support(s)+(c.sponsor&&c.sponsor.day<d?c.sponsor.period:0),cost=f.periodExpense+arrears;arrears=0;dues++;receipts+=income;costs+=cost;days.push({day:d,order:0,amount:income-cost});}
+ for(let d=f.nextDueDay;d<=end;d+=PERIOD){const t=terms(d),income=t.income+(c.sponsor&&c.sponsor.day<d?c.sponsor.period:0),cost=t.operating+(f.periodWages??f.periodExpense-OPERATIONS)+arrears;arrears=0;dues++;receipts+=income;costs+=cost;days.push({day:d,order:0,amount:income-cost});}
  // If there is no further due before rollover, existing arrears still count as an obligation.
  if(arrears){costs+=arrears;days.push({day:end,order:0,amount:-arrears});}
  days.sort((a,b)=>a.day-b.day||a.order-b.order);
@@ -104,5 +124,5 @@ function outlook(s){
  for(const e of days){cash+=e.amount;if(cash<low){low=cash;lowDay=e.day;}}
  return {throughDay:end,home,dues,receipts,costs,net:receipts-costs,closing:cash,low,lowDay,shortfall:Math.max(0,-low)};
 }
-return Object.freeze({VERSION,PERIOD,SUPPORT,OPERATIONS,boundary,enable,advance,validate,view,outlook,available,gate,prize});
+return Object.freeze({VERSION,PERIOD,SUPPORT,OPERATIONS,leagueTerms,payObligation,commercialTerms,clubProjection,economyBoundary,enableEconomy,boundary,enable,advance,validate,view,outlook,available,gate,prize});
 });

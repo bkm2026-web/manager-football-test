@@ -1589,3 +1589,39 @@ body.mf-manager-only #r23-panel .r24120-drawer .r2482-more{display:none!importan
  #r23-panel .r251031-picker-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
  #r23-panel .r251031-picker-trigger{min-height:32px;padding:3px 6px;font-size:.78rem}
 }
+
+/* Audit IV: compact secondary cost-control action, no change to workspace navigation. */
+#r23-panel .r25104-invest-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px;max-width:100%;}
+#r23-panel .r25104-invest-actions button{min-width:0;width:auto;max-width:100%;}
+/* Recurring amounts remain visible together in the short landscape detail view. */
+@media (min-width:640px) and (orientation:landscape) and (max-height:500px){
+ #r23-panel [data-r25104-economy]{margin:6px 0;}
+ #r23-panel [data-r25104-economy]>div{padding:5px 0;gap:8px;}
+}
+
+/* R25.10.4.2 — visible product signature, integrated in existing rows. */
+#r23-panel .r251042-brand-mark{display:inline-block;flex:none;color:var(--ink,#edf5ef);font-family:inherit;font-weight:800;font-size:inherit;line-height:1.05;letter-spacing:.045em;white-space:nowrap;vertical-align:baseline}
+#r23-panel .r24120-brand .r251042-career-subtitle{display:flex!important;align-items:baseline;gap:4px;min-width:0;max-width:100%}
+#r23-panel .r251042-section-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#r23-panel .r24112-dialog-head .r251042-dialog-brand{font-size:.76rem;margin-inline-start:auto;border-inline-start:1px solid var(--line);padding-inline-start:7px;opacity:.92}
+#r23-panel .r24112-dialog-head h2{min-width:0;overflow-wrap:anywhere}
+#r23-panel .r251042-match-brand{display:flex;align-items:center;gap:5px;min-width:0;flex:1 1 0}
+#r23-panel .r251042-match-brand>.r251042-brand-mark{color:#d9f76d;border-inline-end:1px solid #8eae9580;padding-inline-end:5px}
+#r23-panel .r251042-match-brand>span:last-child{min-width:0;overflow-wrap:anywhere}
+#r23-panel .r24102-board-meta>strong{flex:none}
+#r23-panel .r24130-shell .r24102-board{background-image:linear-gradient(180deg,#07151b88,#0b2529bd 64%,#123c27bd),url('../assets/mfw-stadium-signage.svg'),url('../assets/mfw-founding-tunnel.webp');background-size:cover,cover,cover;background-position:center,center 50%,center 50%}
+@media (max-width:700px){#r23-panel .r24112-dialog-head .r251042-dialog-brand{font-size:.65rem;padding-inline-start:4px}}
+/* Keep the scoreboard content in flow at short landscape heights. If a long
+   club name or journal row needs more room, scroll within the board, never
+   let a compressed scoreline cover the phase label or clock. */
+#r23-panel .r24114-match-layout>.r24102-board{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;justify-content:flex-start;scrollbar-width:thin}
+#r23-panel .r24114-match-layout>.r24102-board>*{flex-shrink:0;min-width:0}
+#r23-panel .r24114-match-layout>.r24102-board .r24102-scoreline{flex:1 0 auto;min-height:min-content;align-content:center}
+@media (orientation:landscape) and (max-height:350px){
+ #r23-panel .r24114-match-layout>.r24102-board:has(.r23-clock){gap:3px;padding:7px!important}
+ #r23-panel .r24114-match-layout>.r24102-board:has(.r23-clock) .r24102-scoreline{padding:3px 0!important}
+ #r23-panel .r24114-match-layout>.r24102-board:has(.r23-clock) .r24102-team{gap:2px}
+ #r23-panel .r24114-match-layout>.r24102-board:has(.r23-clock) .r24102-team .r24101-crest{width:32px!important;max-width:32px!important;max-height:38px!important}
+ #r23-panel .r24114-match-layout>.r24102-board:has(.r23-clock) .r2411-match-kit{width:31px;max-width:31px}
+ #r23-panel .r24114-match-layout>.r24102-board:has(.r23-clock) .r23-clock{margin:2px 0}
+}

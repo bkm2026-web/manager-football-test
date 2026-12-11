@@ -1,0 +1,29 @@
+{
+  "release": "R25.10.4",
+  "status": "PASS",
+  "checks": [
+    "ro classic five recurring amounts, themed dialog and no save writes",
+    "ro modern five recurring amounts, themed dialog and no save writes",
+    "ro mobile five recurring amounts, themed dialog and no save writes",
+    "ro elite five recurring amounts, themed dialog and no save writes",
+    "ro minimal five recurring amounts, themed dialog and no save writes",
+    "ro retro five recurring amounts, themed dialog and no save writes",
+    "ro stadium five recurring amounts, themed dialog and no save writes",
+    "ro compact five recurring amounts, themed dialog and no save writes",
+    "ro cancel reduction: byte-identical save",
+    "ro actual confirmed reduction: upkeep -25, no refund, history intact",
+    "en classic five recurring amounts, themed dialog and no save writes",
+    "en modern five recurring amounts, themed dialog and no save writes",
+    "en mobile five recurring amounts, themed dialog and no save writes",
+    "en elite five recurring amounts, themed dialog and no save writes",
+    "en minimal five recurring amounts, themed dialog and no save writes",
+    "en retro five recurring amounts, themed dialog and no save writes",
+    "en stadium five recurring amounts, themed dialog and no save writes",
+    "en compact five recurring amounts, themed dialog and no save writes",
+    "en cancel reduction: byte-identical save",
+    "en actual confirmed reduction: upkeep -25, no refund, history intact"
+  ],
+  "errors": [],
+  "limitations": "Injected runtime, synthetic localStorage, blocked network, emulated landscape; not physical Android or installed PWA.",
+  "browser": "144.0.7559.96"
+}

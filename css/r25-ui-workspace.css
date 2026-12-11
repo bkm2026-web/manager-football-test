@@ -94,3 +94,56 @@ body.mf-manager-only #r23-panel .r24114-list-view.r251032-filter-layout{display:
  .r251032-market-body .r24114-list-toolbar{flex-wrap:nowrap}
 }
 @media(prefers-reduced-motion:no-preference){.r251032-rail-item{transition:background .12s,color .12s}}
+
+/* R25.10.4.1: one bounded scroller per list, independent rails, compact controls. */
+#r23-panel .r251041-inline-stub,#r23-panel .r251041-inline-content>button[hidden]{display:none!important}
+#r23-panel .r251032-career-rail,#r23-panel .r251032-section-rail,#r23-panel .r251032-pages-body,#r23-panel .r23-player-list,#r23-panel .r23-table-wrap,#r23-panel .r24114-message-list,#r23-panel .r24112-dialog-content{touch-action:pan-y;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scroll-padding-bottom:6px}
+#r23-panel .r23-table-wrap,#r23-panel .r23-player-list{touch-action:pan-x pan-y}
+#r23-panel .r251032-career-rail,#r23-panel .r251032-section-rail{align-items:stretch;overflow-x:hidden;overflow-y:auto!important;min-height:0;max-height:100%;padding-bottom:6px}
+#r23-panel .r251032-main-nav,#r23-panel .r251032-rail-footer,#r23-panel .r251032-page-nav,#r23-panel .r251032-market-nav{flex:0 0 auto!important;min-height:0;height:auto!important;max-height:none!important}
+#r23-panel .r251032-career-rail .r251032-rail-item,#r23-panel .r251032-section-rail .r251032-rail-item,#r23-panel .r251032-section-rail .r251032-rail-toggle{flex:0 0 auto!important}
+#r23-panel .r251041-rail-action{padding:0!important;margin:0!important;border:0!important;background:none!important;display:block!important;min-width:0;flex:0 0 auto!important;min-height:0!important;height:auto!important;max-width:none!important}
+#r23-panel .r251041-rail-action>.r251032-rail-item{width:100%!important;min-width:0!important;white-space:normal!important;text-align:left!important}
+#r23-panel .r251041-rail-action>button>span{min-width:0;overflow-wrap:anywhere}
+#r23-panel .r251032-collapsed>.r251032-section-rail .r251041-rail-action .r251032-rail-item{justify-content:center!important;gap:0!important;padding:5px!important}
+body.mf-manager-only #r23-panel .r251032-market-body>.r24112-list-panel{display:flex!important;flex-direction:column!important;flex:1 1 0!important;align-items:stretch!important;min-width:0!important;min-height:0!important;max-height:100%!important;height:auto!important;overflow:hidden!important;padding:5px!important;gap:4px!important}
+body.mf-manager-only #r23-panel .r251032-market-body>.r24112-list-panel>.r23-player-list,body.mf-manager-only #r23-panel .r24112-list-panel>.r23-table-wrap,body.mf-manager-only #r23-panel .r24112-list-panel>.r23-player-list{flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:auto!important;align-content:start!important;grid-auto-rows:max-content;scrollbar-width:thin}
+#r23-panel .r251032-market-body{min-height:0!important;max-height:100%;height:100%;overflow:hidden!important}
+#r23-panel .r251032-market-body>.r24112-list-panel>.r24114-list-toolbar:empty{display:none!important}
+#r23-panel .r251041-inline-toolbar,#r23-panel .r251041-market .r24114-list-toolbar{flex:0 0 auto!important;min-height:0!important;height:auto!important;max-height:none!important;padding:3px!important;gap:4px!important}
+#r23-panel .r251041-inline-filters{display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:wrap!important;width:auto!important;max-width:100%!important;min-width:0!important;gap:4px!important;margin:0!important}
+#r23-panel .r251041-inline-filters .r23-field{width:auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:3px!important;font-size:11px!important}
+#r23-panel .r251041-inline-filters .r251032-filter-trigger{width:auto!important;min-height:34px!important;padding:4px 6px!important;font-size:11px!important;gap:4px!important}
+#r23-panel .r251041-inline-filters .r251032-filter-label{display:none}
+#r23-panel .r251041-inline-filters .r251032-icon{width:15px;height:15px;flex-basis:15px}
+body.mf-manager-only #r23-panel .r251041-launcher-workspace.r251032-section-layout{align-items:stretch!important;align-content:stretch!important;height:100%;min-height:0;max-height:100%;padding:0!important;overflow:hidden!important;grid-template-areas:none!important}
+#r23-panel .r251041-launcher-workspace>.r251032-pages-body{height:100%;max-height:100%;overflow:auto!important;padding:5px!important}
+#r23-panel .r251041-launcher-workspace .r251041-inline-content{display:block!important;min-width:0!important;max-width:100%;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:3px!important;background:transparent!important;border:0!important}
+#r23-panel .r251041-launcher-workspace .r251041-inline-content>.r23-table-wrap{max-height:none!important;overflow-x:auto;overflow-y:visible}
+#r23-panel .r251041-launcher-workspace .r251032-page>.r24112-main{height:auto!important;max-height:none!important;min-height:0!important;margin:0!important;overflow:visible!important}
+#r23-panel .r251041-launcher-workspace .r251032-page>.r24112-main .r24112-open{width:auto!important;min-height:34px!important}
+@media (orientation:landscape) and (max-height:500px){
+ [data-r251032-collapsible]{--r251032-rail:120px}
+ [data-r251032-collapsible].r251032-collapsed{--r251032-rail:42px}
+ #r23-panel .r251032-rail-item,#r23-panel .r251032-rail-toggle,#r23-panel .r251032-market-nav>.r251032-rail-item{min-height:34px!important;padding:5px 5px!important;gap:6px;font-size:11px!important}
+ #r23-panel .r251032-rail-item .r251032-icon,#r23-panel .r251032-rail-toggle .r251032-icon{width:17px;height:17px;flex-basis:17px}
+ #r23-panel .r251032-main-nav,#r23-panel .r251032-page-nav,#r23-panel .r251032-market-nav,#r23-panel .r251032-rail-footer{gap:2px!important}
+ #r23-panel .r251032-section-rail{gap:3px;padding:3px}
+ #r23-panel .r251032-rail-toggle .r251032-nav-label{font-size:10px}
+ #r23-panel .r251041-inline-toolbar h2{flex:1 1 100px!important}
+}
+#r23-panel .r251041-rail-action>:not(button):not(dialog){display:none!important}
+#r23-panel [data-r251032-pages="club:workspace"] [data-r251032-page="overview"]>.r24112-main{padding:7px!important;border:0!important;background:none!important}
+#r23-panel [data-r251032-pages="club:workspace"] .r24131-club-preview{display:flex!important;align-items:center;gap:8px;padding:3px 0 7px!important}
+#r23-panel [data-r251032-pages="club:workspace"] .r24131-club-preview .r24101-crest{width:37px!important;height:43px!important;flex:none}
+#r23-panel [data-r251032-pages="club:workspace"] .r24131-club-preview>div{min-width:0}
+#r23-panel [data-r251032-pages="club:workspace"] .r24131-club-preview strong{display:block;font-size:1rem}
+#r23-panel [data-r251032-pages="club:workspace"] .r24131-club-preview small{color:var(--muted);font-size:.75rem}
+#r23-panel [data-r251032-pages="club:workspace"] .r24106-league-summary{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(95px,1fr))!important;gap:2px!important;margin:4px 0!important}
+#r23-panel [data-r251032-pages="club:workspace"] .r24106-league-summary>div{background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;min-height:0!important;padding:5px!important;display:flex!important;flex-direction:column;justify-content:center;gap:2px!important}
+#r23-panel [data-r251032-pages="club:workspace"] .r24106-league-summary>div b,#r23-panel [data-r251032-pages="club:workspace"] .r24106-league-summary>div strong{font-size:.95rem!important;line-height:1.15!important}
+#r23-panel [data-r251032-pages="club:workspace"] .r24106-league-summary small,#r23-panel [data-r251032-pages="club:workspace"] .r24106-league-summary span{font-size:.72rem!important;line-height:1.15!important}
+/* Non-table Market views (history, scouting, empty lists) scroll their content,
+   not a clipped parent. Actual tables keep their dedicated bounded scroller. */
+body.mf-manager-only #r23-panel .r251032-market-body:not(:has(> .r24112-list-panel > .r23-player-list)){overflow-y:auto!important;touch-action:pan-y;overscroll-behavior-y:contain}
+body.mf-manager-only #r23-panel .r251032-market-body>.r24112-list-panel:not(:has(> .r23-player-list)){flex:0 0 auto!important;max-height:none!important;overflow:visible!important}

@@ -1,0 +1,13 @@
+PASS Start wordmark and browser title
+PASS Manage career wordmark; unchanged save
+PASS Eight career routes show MFW, no career write
+PASS Brand stays visible with independent collapsed navigation
+PASS Preparation dialog brand in existing header
+PASS Academy label retains actual academy content
+PASS ro 732x292: themes and brand placement
+PASS ro 844x390: themes and brand placement
+PASS ro 1366x768: themes and brand placement
+PASS en 732x292: themes and brand placement
+PASS en 844x390: themes and brand placement
+PASS en 1366x768: themes and brand placement
+PASS Shared brand survives actual half-time and full-time transitions

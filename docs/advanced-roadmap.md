@@ -42,3 +42,21 @@ R25.10.2 — Advanced Audit II, mentenanță: acoperire defensivă, diagnostic s
 R25.10.3 — Advanced Audit III: performanță, stocare, memorie și carieră de 30 sezoane. Vezi `docs/r25-10-3-release.md`. Mentenanță, 10/10 milestone-uri neschimbate, nepublicat. Riscul economic și testarea reală PWA/Drive rămân deschise.
 
 R25.10.3.1 — UI/UX Fix & Polish, solicitată după capturile Android: corecții de layout și derulare, pickere compacte, Advanced implicit la fondare și activare automată sigură în carierele unificate existente. Nu adaugă un milestone. Vezi `docs/r25-10-3-1-release.md`. Candidat nepublicat; urmează Audit IV economic după acceptarea corecțiilor pe telefon.
+
+
+### R25.10.4 — Advanced Audit IV, economie și sustenabilitate
+
+Implementat, candidat nepublicat pe R25.10.3.2. Politică economică datată, întreținere și redresare, AI domestic prudent, simulări comparative și regresie UI. 172/172 teste; limite de distribuție/validare fizică rămase. Vezi [raport](r25-10-4-release.md). Cele zece milestone-uri Advanced originale nu se schimbă. R25.10.5 propus pentru audit final și validare de distribuție.
+
+
+## R25.10.4.1 — retuș UI/UX și unificare economică domestică
+
+Candidat cumulativ nepublicat. Înlocuiește prezentarea tehnică Advanced Modules din Manage Career, repară scrollul Market/Squad/Leagues/railuri, mută filtrele Lot/Piață în antet, folosește submeniuri retractabile pentru Club, pregătire, competiții și acțiunile lotului, compactează selectorul temelor. Registrele AI domestice trec automat la decontarea comună cu managerul, fără alocări anuale artificiale după markerul `unifiedFromDay`; soldurile/contractele/istoricul vechi rămân neschimbate. `mf-r25.10.4.1` refuzat de cititorii vechi. Exportă backup înainte de continuare. AI extern are proiecție, nu registru persistent; AI domestic nu are investiții autonome/fan events/sponsori dinamici. Nu prezenta economia globală complet persistentă drept finalizată. Păstrează toate mecanicile Advanced, cele 8 teme, RO/EN, șase monede, trei sloturi și Campus. Probe noi: 176/176 funcționale, 4/4 statice, 30/30 istorice, 33 comenzi identice cu baza înainte de migrare, 192 măsurători UI, 5 gesturi derulare, 5 verificări comenzi mutate, 8 sezoane în 2 cariere. Detalii: [raport](r25-10-4-1-release.md), `docs/r25-10-4-1-qa/`. Nu publica fără aprobare.
+
+
+Etapă de mentenanță, nu milestone nou. Economie externă complet persistentă, hardware Android și PWA/Drive rămân de validat; R25.10.5 rămâne auditul final.
+
+
+## R25.10.4.2 — identitate de brand
+
+Mentenanță de prezentare, nu milestone Advanced nou. MFW – Manager Football World devine identitatea vizibilă consecventă în joc. Se păstrează cele zece etape originale, motorul, economia și salvările. Vezi [raportul R25.10.4.2](r25-10-4-2-release.md). Următoarea etapă: R25.10.5 – Advanced Final Audit & Validation.
