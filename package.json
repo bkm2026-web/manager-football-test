@@ -28,7 +28,9 @@
     "test:rc-performance": "node scripts/check-r25-10-6-performance.mjs",
     "test:rc-browser": "python3 scripts/check-r25-10-6-browser.py",
     "test:adaptive-ui": "python3 scripts/check-r25-10-7-adaptive.py . /tmp/mfw-adaptive/report.json",
-    "test:adaptive-smoke": "python3 scripts/check-r25-10-7-adaptive.py . /tmp/mfw-adaptive-smoke/report.json --smoke"
+    "test:adaptive-smoke": "python3 scripts/check-r25-10-7-adaptive.py . /tmp/mfw-adaptive-smoke/report.json --smoke",
+    "test:device": "python3 scripts/check-r25-10-8-device.py . /tmp/mfw-device/report.json",
+    "test:device-session": "python3 scripts/check-r25-10-8-session.py ."
   },
   "devDependencies": {
     "playwright-core": "1.65.2"

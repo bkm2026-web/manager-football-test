@@ -687,7 +687,9 @@ function manageSave(damaged){
  const s=current?.state,u=s?C.user(s):null,q=!damaged&&typeof current?.raw==='string'?S.info(current.raw):null;
  return root.MFWManageWorkspace.render({tr,esc,button,damaged,storageHtml:damaged?'':storagePanel(q),summary:{name:u?.name,manager:s?.manager,country:s?countryLabel(countryOf(s)):'',tier:s?.tier,season:s?C.seasonNumber(s):null,sizeLabel:q?(q.storedBytes/1024).toFixed(1)+' KiB':'',slotId,crestHtml:u?crest(u.name,s.color,true,s.identity):''}});
 }
-function download(){try{const stored=current?.raw;if(typeof stored!=='string')return;const raw=current?.state?S.portable(stored):stored;const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`MFW-slot-${slotId}-career.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(e){error=errorLabel(e);render();}}
+function download(){try{const stored=current?.raw;if(typeof stored!=='string')return false;const raw=current?.state?S.portable(stored):stored;const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`MFW-slot-${slotId}-career.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return true;}catch(e){error=errorLabel(e);render();return false;}}
+// Read-only export of the confirmed open copy, including after a lost writer lock.
+root.MFWCareerBackup=Object.freeze({available:()=>typeof current?.raw==='string',export:download});
 function deleteCareer(){if(typeof current?.raw!=='string')return;const who=current.state?C.user(current.state).name:tr('copia deteriorată','the damaged copy');if(!root.confirm(tr(`Ștergi ${who} din slotul ${slotId}? Exportă mai întâi o copie. Acțiunea nu poate fi anulată.`,`Delete ${who} from slot ${slotId}? Export a copy first. This cannot be undone.`)))return;try{assertWritable();store.remove(current.raw);close();}catch(e){error=errorLabel(e);render();}}
 function restartCareer(){if(!current?.state||typeof current.raw!=='string')return;const who=C.user(current.state).name;if(!root.confirm(tr(`Reîncepi cariera ${who} din slotul ${slotId}, de la sezonul 1? Tot progresul se pierde. Exportă o copie înainte.`,`Restart ${who} in slot ${slotId}, from season 1? All progress will be lost. Export a backup first.`)))return;try{assertWritable();current=store.restart(current.raw,true);session++;error='';tab='home';draftPlan=null;draftSubs={};draftMarket={};draftYears={};marketFilter='all';marketSort='gain';squadFilter='all';squadSort='position';render();root.scrollTo(0,0);}catch(e){error=errorLabel(e);render();}}
 entry.addEventListener('click',e=>{const b=e.target.closest('[data-r23-act]');if(!b)return;if(b.dataset.r23Act==='open')open(Number(b.dataset.r23Slot));else if(b.dataset.r23Act==='manage'){open(Number(b.dataset.r23ManageSlot),'manage');}});
@@ -704,6 +706,12 @@ panel.addEventListener('pointerdown',e=>{const nav=panel.querySelector('.r2482-e
 panel.addEventListener('keydown',e=>{if(e.key==='Escape'){const nav=panel.querySelector('.r2482-expanded');if(nav){nav.classList.remove('r2482-expanded');const b=nav.querySelector('.r2482-more');b.setAttribute('aria-expanded','false');b.focus();}}});
 document.getElementById('mf-language')?.addEventListener('change',()=>{if(active&&!current?.state&&!loadFailed)readFounder();entryText();render();});
 document.getElementById('mf-currency')?.addEventListener('change',()=>{queueMicrotask(()=>render());});
-root.addEventListener('storage',e=>{if(e.key===null||S.ids.some(id=>S.key(id)===e.key)){if(active&&(e.key===null||e.key===store.key)){stale=true;error=tr('Altă filă a modificat salvarea. Exportă copia deschisă dacă ai nevoie, apoi redeschide cariera.','Another tab changed the save. Export the open copy if needed, then reopen the career.');render();}else entryText();}});
+// Suspended mobile tabs may not receive storage events promptly. Compare the
+// raw confirmed value on resume; do not silently replace the open career or
+// re-run validation/render on unchanged resumes.
+function verifyOpenSlot(){if(!active||!store||stale)return;let changed;try{changed=store.raw()!==current?.raw;}catch(_){changed=true;}if(!changed)return;stale=true;error=tr('Salvarea locală s-a schimbat sau nu este accesibilă. Exportă copia deschisă dacă ai nevoie, apoi redeschide cariera.','The local save changed or is inaccessible. Export the open copy if needed, then reopen the career.');render();}
+root.addEventListener('storage',e=>{if(e.key===null||S.ids.some(id=>S.key(id)===e.key)){if(active&&(e.key===null||e.key===store.key))verifyOpenSlot();else entryText();}});
+root.addEventListener('pageshow',e=>{if(e.persisted)verifyOpenSlot();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verifyOpenSlot();});
 entryText();
 })(globalThis);

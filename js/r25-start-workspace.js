@@ -15,7 +15,7 @@
  }
  function measure() {
   const bar=doc.querySelector('.mf-language-bar');
-  if(bar && bar.getBoundingClientRect().height>0)doc.documentElement.style.setProperty('--r251032-preferences-height',Math.ceil(bar.getBoundingClientRect().height)+'px');
+  if(bar){const height=Math.ceil(bar.getBoundingClientRect().height);if(height>0){const value=height+'px',style=doc.documentElement.style;if(style.getPropertyValue('--r251032-preferences-height')!==value)style.setProperty('--r251032-preferences-height',value);}}
  }
  function sync(select,button) {
   const label=labelFor(select),selected=select.selectedOptions[0]?.textContent.trim()||'';

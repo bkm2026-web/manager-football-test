@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Exact previous/current runtime comparison of 80 unchanged resize events",
+    "3 repeated sessions with 4x CPU throttle, 1366x768: 4 screens/session, no remaining panel DOM or save changes"
+  ],
+  "errors": [],
+  "resizeComparison": {
+    "R25.10.7": {
+      "gate": 320,
+      "style": 0,
+      "events": 80,
+      "synchronousMs": 59.600000001490116
+    },
+    "R25.10.8": {
+      "gate": 0,
+      "style": 0,
+      "events": 80,
+      "synchronousMs": 6.399999998509884
+    }
+  },
+  "sessions": [
+    {
+      "platform": "desktop",
+      "viewport": [
+        1366,
+        768
+      ],
+      "cycle": 1,
+      "cpuThrottle": 4,
+      "openMs": 1150.6,
+      "navigationMs": {
+        "squad": 2267.7,
+        "market": 1769.5,
+        "finance": 529.7,
+        "club": 494.0
+      },
+      "panelNodesAfterClose": 0
+    },
+    {
+      "platform": "desktop",
+      "viewport": [
+        1366,
+        768
+      ],
+      "cycle": 2,
+      "cpuThrottle": 4,
+      "openMs": 401.4,
+      "navigationMs": {
+        "squad": 1632.8,
+        "market": 1435.6,
+        "finance": 284.6,
+        "club": 394.6
+      },
+      "panelNodesAfterClose": 0
+    },
+    {
+      "platform": "desktop",
+      "viewport": [
+        1366,
+        768
+      ],
+      "cycle": 3,
+      "cpuThrottle": 4,
+      "openMs": 424.8,
+      "navigationMs": {
+        "squad": 1765.0,
+        "market": 1576.6,
+        "finance": 326.0,
+        "club": 420.9
+      },
+      "panelNodesAfterClose": 0
+    }
+  ],
+  "limits": "Chromium local injection, synthetic storage and CDP CPU throttle. Timing is local, not Android physical performance, FPS, battery or total memory.",
+  "browser": "144.0.7559.96"
+}

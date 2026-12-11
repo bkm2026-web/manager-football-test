@@ -1,17 +1,17 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.7";
-const SIGNATURE = "d0d114244742a839524c3d142c0fb0d84bc08722c8df5796d95f81e11cbd52af";
+const RELEASE = "3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.8";
+const SIGNATURE = "c5ef8a022d27c4428209b36fc07f14c81ce01d3d80245f464195e20df31b4106";
 const ASSET_HASHES = {
   "js/r25-adaptive-workspace.js": "240f41cbc5addc6567c76fa31153e16764db1ee6deda62790e374f581eda1c95",
-  "css/r25-adaptive-workspace.css": "6f2fc9f201ad9d00ab7837097238e4683a7f6f42ff18a97f8d2335d798c0e75a",
+  "css/r25-adaptive-workspace.css": "4a535397f7f1217de2cfb6a7cb300cf582e6215b3f6f8ad6751771b424120a20",
   "js/r25-ui-workspace.js": "196e6a6f883e2dbad56ec25c1a84e281787017b0bb629f90ccb4a2a4a2e4b606",
   "css/r25-ui-workspace.css": "2c5497af685652045b0206aa811e4c0a8e7c5545105b2f70b407b137c4b0ede4",
   "js/r25-manage-workspace.js": "8e88d524cdd86df7299d203865b9b971059383541bbed9f1f6ff9575b6c746f2",
   "css/r25-manage-workspace.css": "40d18b0992cd614db075a95e72e3950c9d121011f6666c543e39b6faf3ccb00b",
-  "js/r25-start-workspace.js": "cd67fa90db5dd2961c6e6d0485bceceb34f4c1d0e24e2664c3cdbe214160b199",
+  "js/r25-start-workspace.js": "248e217d687e824d413d7dd7f5a549202f5c0198259a3e9fd0c1a0a8ae7c85de",
   "css/r25-start-workspace.css": "829fec6e99dd0a82d212c175212cd5fb35e90d97fde2bd7aab427c7cefc85c78",
-  "js/mf-landscape.js": "10aa9cfe66d4b97ce33b6a886bbf2fd61cdf1396771c21eeaed3d8d56f25a5e7",
+  "js/mf-landscape.js": "5f56a7b48f77ede0aee55ba035f80f3d6535cf13a5ca198a89622ed5a58292c3",
   "assets/mfw-stadium-signage.svg": "c5ef5e30f2d6824ab64fddbd2e82f672c01f00dbfd44ae7f4a2169ce753c65a4",
   "assets/mfw-tunnel.svg": "490e85b5e9123463a942e1ff3ba63fb045342f7909c62e68ca3166b127cbd753",
   "assets/mfw-founding-tunnel.webp": "ba29a96585b3adf5b4e7624d6cd0fab9cbdeaad142de8e297f67f97da59ed6dc",
@@ -30,11 +30,11 @@ const ASSET_HASHES = {
   "js/r23-slots.js": "416456d73125b3cd001bd0030a120608b4010a062f19b622cd826bbe3fb9db82",
   "js/r24-core.js": "515158f0b9a672ecd445042bc9bf9a08138aa8c810d8a44f98be040a9b133723",
   "js/r24-local-session.js": "750416cdf0ce7b9690296a3994ed4ce24ae494c8d95c8941ae14a28331305d04",
-  "js/r23-manager-ui.js": "6e56d0d9b77f3888ec20d6ccc502f544dc8aef49d23752d3818319d560b04d0d",
+  "js/r23-manager-ui.js": "dd64d0ba3c1e866dc9ac014d11930669eb445f5cd5cc6901d1a488f3176f2969",
   "privacy.html": "f9b60e405a124b9e8b8fadf87d06b2feb59b5308443c5b4d32eafbb959b6c602",
   "terms.html": "470e1e89820404051be72067171b6b3958a1af2a1ec9ca2e14d13f0e81fba5cf",
-  "index.html": "c20d3fab3f54e636e67904dd299273156b56bf38438bd8038d44194db8aa7863",
-  "start.html": "c20d3fab3f54e636e67904dd299273156b56bf38438bd8038d44194db8aa7863",
+  "index.html": "e9dfc68d2708dd7af96503cf88d9fed0d52a01d94aec5977c15e18782038feb8",
+  "start.html": "e9dfc68d2708dd7af96503cf88d9fed0d52a01d94aec5977c15e18782038feb8",
   "js/mf-global-rankings.js": "8165d4ec9452e8be081122dbf00e167f527aa0b3d3342c26baea2d0a50911b81",
   "css/mf-global-rankings.css": "e535e6a22ff63b31ddf376d4890d40569f1746d190d200e166241a7fa0584b7b",
   "js/mf-legacy.js": "59649bb5f945d70c422039f4c1f424bf432b42c974638cc599eaf420f50c9973",
@@ -55,9 +55,9 @@ const ASSET_HASHES = {
   "js/ui.js": "6a5b0cd6812725600748d50bcb9f36dbf0a0af66860aac744a80d768dab9c521",
   "js/world-editor.js": "7685d85e7d2952ae6b12c3ae1e5bc3bba9d076fd7464fbe9d1d33231a1561d75",
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
-  "js/stability.js": "a23994a95f68159f710549e3dc08fc4cb05725768e8c28e898eb629f7872effb",
+  "js/stability.js": "3d524ff86679cd1fbe76ea0f359fb1dc82f25e30cceca1262a93d401a7a3c7f7",
   "js/cloud-save.js": "6d718c41feaa60d61533e8f97386b32a780e19342163f24d8e8b40743aace301",
-  "manifest.webmanifest": "2f89fc5d257b813dff50d084222f356acc57a5677f400d9b9d25068c8f87caac",
+  "manifest.webmanifest": "bc364d16a64bc455cdb0ba8e8fd07c99d34711c90cb5e6c29eff140dd82ea57a",
   "icon-192.png": "7e18d49b97116e915858b417a520755b4e1c84962833197c4ba74ac81b13c488",
   "icon-512.png": "474cc61b02598128821586def73ff948badcfb29f970e4c844a4c790d4512156",
   "icon-maskable-512.png": "474cc61b02598128821586def73ff948badcfb29f970e4c844a4c790d4512156",

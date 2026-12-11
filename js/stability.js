@@ -6,29 +6,54 @@ const LOCK='manager-fotbal-e12-writer', LEASE='mf-writer2915-lease';
 let writer=false, leaseToken=null, updating=false, booted=false, reg=null, banner=null, updateTimer=null;
 let watched=null, requestedWorker=null, checking=null, updateFailed=false, statusRevision=0;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
+// A current career must never hide the lock warning behind the legacy #view.
+// A modal keeps navigation and old forms inaccessible, without discarding the
+// last confirmed copy held by the current career. Portrait gating still applies.
+const words=(ro,en)=>window.MFI18n?.getLanguage()==='en'?en:ro;
 function showBlocked(text){
+  if(!recoveryMode){
+    let node=document.getElementById('mfw-writer-block');
+    if(!node){
+      node=document.createElement('dialog');node.id='mfw-writer-block';node.className='r25108-lock-dialog';node.setAttribute('aria-labelledby','mfw-writer-title');node.setAttribute('aria-describedby','mfw-writer-message');
+      node.addEventListener('cancel',e=>e.preventDefault());
+      const h=document.createElement('h2');h.id='mfw-writer-title';h.textContent='MFW – Manager Football World';
+      const msg=document.createElement('p');msg.id='mfw-writer-message';msg.setAttribute('role','alert');
+      const actions=document.createElement('div');actions.className='r25108-lock-actions';
+      const retry=document.createElement('button');retry.type='button';retry.className='r23-btn';retry.textContent=words('Reîncearcă','Retry');retry.onclick=()=>location.reload();actions.append(retry);
+      if(window.MFWCareerBackup?.available()){
+        const backup=document.createElement('button');backup.type='button';backup.className='r23-btn';backup.textContent=words('Exportă copia deschisă','Export open copy');backup.onclick=()=>{if(!window.MFWCareerBackup.export())msg.textContent=words('Exportul nu a reușit. Nu șterge datele browserului.','Export failed. Do not clear browser data.');};actions.append(backup);
+      }
+      node.append(h,msg,actions);document.body.append(node);
+    }
+    node.querySelector('#mfw-writer-message').textContent=text;
+    for(const id of ['r23-entry','r23-panel']){const el=document.getElementById(id);if(el)el.inert=true;}
+    for(const d of document.querySelectorAll('dialog[open]'))if(d!==node&&d.id!=='mf-landscape-gate')try{d.close();}catch(_){}
+    if(!node.open)node.showModal();
+    const gate=document.getElementById('mf-landscape-gate');if(gate?.open){gate.close();gate.showModal();}
+    return;
+  }
   const node=document.createElement('section');node.className='panel';node.setAttribute('role','alert');
   const h=document.createElement('h2');h.textContent='MFW – Manager Football World';const msg=document.createElement('p');msg.textContent=text;
-  const retry=document.createElement('button');retry.type='button';retry.className='btn big';retry.textContent='Reîncearcă';retry.onclick=()=>location.reload();node.append(h,msg,retry);
-  if(booted&&state){const exportBtn=document.createElement('button');exportBtn.className='btn ghost big';exportBtn.textContent='Exportă progresul din această filă';exportBtn.onclick=()=>downloadCareer();node.append(exportBtn);}
-  // Invalidate all old controls rather than letting an unlocked page mutate careers.
+  const retry=document.createElement('button');retry.type='button';retry.className='btn big';retry.textContent=words('Reîncearcă','Retry');retry.onclick=()=>location.reload();node.append(h,msg,retry);
+  if(booted&&state){const exportBtn=document.createElement('button');exportBtn.className='btn ghost big';exportBtn.textContent=words('Exportă progresul din această filă','Export progress from this tab');exportBtn.onclick=()=>downloadCareer();node.append(exportBtn);}
   document.getElementById('top').hidden=true;document.getElementById('dock').hidden=true;document.getElementById('view').replaceChildren(node);
   for(const d of document.querySelectorAll('dialog[open]'))try{d.close();}catch(_){}
 }
-function lose(){if(!writer)return;writer=false;try{pauseAuto23(false);stopReplay();}catch(_){}showBlocked('Jocul este deschis în altă filă. Pentru a proteja carierele, închide celelalte file și reîncearcă.');}
+const otherTab=()=>words('Jocul este deschis în altă filă sau accesul la salvări a expirat. Închide celelalte file și reîncearcă.','MFW is open in another tab or save access has expired. Close other tabs and retry.');
+function lose(){if(!writer)return;writer=false;if(recoveryMode)try{pauseAuto23(false);stopReplay();}catch(_){}showBlocked(otherTab());}
 function lease(){try{return JSON.parse(localStorage.getItem(LEASE)||'null');}catch(_){return null;}}
 function leaseOwn(){if(!leaseToken)return true;const l=lease();return l?.token===leaseToken&&l.until>Date.now();}
-window.mfCanPlay2915=()=>writer&&!updating&&leaseOwn();
+window.mfCanPlay2915=()=>{if(writer&&!leaseOwn())lose();return writer&&!updating;};
 window.mfAssertWriter2915=()=>{if(!writer||!leaseOwn()){lose();throw Error('Salvarea este blocată în această filă.');}};
 const recoveryMode=new URLSearchParams(location.search).get('recovery')==='1';
 async function begin(){writer=true;try{if(recoveryMode){await bootE12();booted=true;}}catch(e){writer=false;showBlocked('Jocul nu a putut citi salvările. Nu șterge datele browserului. Reîncearcă.');throw e;}}
 window.mfBoot2915=async()=>{
- if(navigator.locks?.request){try{await navigator.locks.request(LOCK,{mode:'exclusive',ifAvailable:true},async lock=>{if(!lock){showBlocked('Jocul este deja deschis în altă filă. Închide acea filă și reîncearcă.');return;}await begin();await new Promise(()=>{});});}catch(e){writer=false;showBlocked('Nu am putut obține acces exclusiv la salvări. Reîncearcă.');}return;}
+ if(navigator.locks?.request){try{await navigator.locks.request(LOCK,{mode:'exclusive',ifAvailable:true},async lock=>{if(!lock){showBlocked(otherTab());return;}await begin();await new Promise(()=>{});});}catch(e){writer=false;showBlocked(words('Nu am putut obține acces exclusiv la salvări. Reîncearcă.','Could not obtain exclusive save access. Retry.'));}return;}
  // Older browsers: advisory lease. Never silently take over a live lease.
- try{const old=lease();if(old&&old.until>Date.now()){showBlocked('Jocul este deja deschis în altă filă. Închide acea filă și reîncearcă.');return;}leaseToken=(crypto.randomUUID?.()||Date.now()+':'+Math.random());localStorage.setItem(LEASE,JSON.stringify({token:leaseToken,until:Date.now()+120000}));await wait(100);if(!leaseOwn()){showBlocked('Altă filă a deschis jocul. Reîncearcă.');return;}await begin();
+ try{const old=lease();if(old&&old.until>Date.now()){showBlocked(otherTab());return;}leaseToken=(crypto.randomUUID?.()||Date.now()+':'+Math.random());localStorage.setItem(LEASE,JSON.stringify({token:leaseToken,until:Date.now()+120000}));await wait(100);if(!leaseOwn()){showBlocked(otherTab());return;}await begin();
  const refresh=()=>{if(!writer)return;if(!leaseOwn()){lose();return;}try{localStorage.setItem(LEASE,JSON.stringify({token:leaseToken,until:Date.now()+120000}));}catch(_){lose();}};
- setInterval(refresh,20000);window.addEventListener('storage',e=>{if(e.key===LEASE&&!leaseOwn())lose();});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh();});window.addEventListener('pagehide',e=>{if(!e.persisted&&!savePending176.size&&!saveSnapshots177.size&&!saveQueues176.size&&leaseOwn())try{localStorage.removeItem(LEASE);}catch(_){}});
- }catch(_){writer=false;showBlocked('Stocarea necesară protecției salvărilor nu este disponibilă. Reîncearcă într-un browser compatibil.');}
+ setInterval(refresh,20000);window.addEventListener('storage',e=>{if(e.key===LEASE&&!leaseOwn())lose();});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh();});window.addEventListener('pageshow',refresh);window.addEventListener('pagehide',e=>{if(!e.persisted&&writer&&(!recoveryMode||!savePending176.size&&!saveSnapshots177.size&&!saveQueues176.size)&&leaseOwn())try{localStorage.removeItem(LEASE);writer=false;}catch(_){}});
+ }catch(_){writer=false;showBlocked(words('Stocarea necesară protecției salvărilor nu este disponibilă. Reîncearcă într-un browser compatibil.','Storage for save protection is unavailable. Retry in a compatible browser.'));}
 };
 // Flush until quiescent, including new work queued during an earlier snapshot.
 window.mfAwaitLocal2915=async(strict=true)=>{window.mfAssertWriter2915();if(!recoveryMode)return;for(let i=0;i<12;i++){flushCareer176();const q=[...saveQueues176.values()];if(q.length)await Promise.allSettled(q);await wait(0);if(!savePending176.size&&!saveSnapshots177.size&&!saveQueues176.size){if(strict&&saveFailures176.size)throw Error('O salvare locală nu a reușit.');window.mfAssertWriter2915();return;}}throw Error('Salvarea locală este încă în curs.');};
@@ -119,9 +144,16 @@ function watchInstall(){
  });
 }
 
+let lastUpdateCheck=-Infinity;
+function automaticCheck(){
+ const elapsed=Date.now()-lastUpdateCheck;
+ if(!reg||updating||document.visibilityState!=='visible'||!navigator.onLine||elapsed>=0&&elapsed<300000)return;
+ return checkUpdates();
+}
 function checkUpdates(){
  if(checking)return checking;
  if(!navigator.onLine)return inspect();
+ lastUpdateCheck=Date.now();
  updateFailed=false;
  checking=reg.update().catch(()=>{updateFailed=true;}).finally(()=>{
   checking=null;
@@ -165,11 +197,12 @@ window.mfSetupOffline2915=async()=>{
    try{await checkUpdates();}
    finally{button.disabled=false;}
   });
-  addEventListener('online',checkUpdates);
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')void checkUpdates();});
-  setInterval(()=>{if(document.visibilityState==='visible')void checkUpdates();},300000);
+  addEventListener('online',automaticCheck);
+  document.addEventListener('visibilitychange',automaticCheck);
+  window.addEventListener('pageshow',automaticCheck);
+  setInterval(automaticCheck,300000);
   void inspect();
-  if(reg.active)void checkUpdates();
+  if(reg.active)void automaticCheck();
  }catch(_){
   setReleaseStatus('unavailable');
   offlineState298='Accesul offline nu este încă pregătit.';

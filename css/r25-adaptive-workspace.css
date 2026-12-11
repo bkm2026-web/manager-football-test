@@ -73,3 +73,12 @@
 #r23-panel .mfw-adaptive-forecast{border-top:1px solid var(--line);padding-top:12px;min-width:0}
 #r23-panel .mfw-adaptive-forecast .mfw-adaptive-note{margin:8px 0}
 :root[data-mfw-split=true] body.mf-manager-only.r251032-start-enabled:not(.r23-active) .mf-language-bar{grid-template-columns:minmax(140px,220px) minmax(125px,200px) minmax(230px,320px);justify-content:end}
+
+/* R25.10.8: save-access interruption; no extra persistent cards. */
+.r25108-lock-dialog{box-sizing:border-box;width:min(560px,calc(100% - 24px));max-width:calc(100% - 24px);max-height:calc(100% - 24px);margin:auto;padding:16px;border:1px solid var(--mfw-panel-edge,var(--line));border-radius:12px;background:var(--surface);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.r25108-lock-dialog::backdrop{background:rgba(0,0,0,.72)}
+.r25108-lock-dialog h2{margin:0 0 8px;font-size:clamp(1rem,3vw,1.4rem);line-height:1.2}
+.r25108-lock-dialog p{margin:0 0 12px;line-height:1.4}
+.r25108-lock-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.r25108-lock-actions .r23-btn{min-height:44px;width:auto;flex:0 1 auto}
+@media (max-height:320px) and (orientation:landscape){.r25108-lock-dialog{padding:10px}.r25108-lock-dialog p{margin-bottom:8px}}
