@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: Unified policy: a new career has one fixed ruleset; legacy flags rejected without mutation
+ok 1 - Unified policy: a new career has one fixed ruleset; legacy flags rejected without mutation
+  ---
+  duration_ms: 470.35918
+  type: 'test'
+  ...
+# Subtest: Unified policy: league match identical to fully enabled .24; both venues fair, live/full and replay deterministic
+ok 2 - Unified policy: league match identical to fully enabled .24; both venues fair, live/full and replay deterministic
+  ---
+  duration_ms: 1826.937506
+  type: 'test'
+  ...
+# Subtest: Unified policy: accepted semiautomatic suggestions reproduce automatic sport in league and neutral cup
+ok 3 - Unified policy: accepted semiautomatic suggestions reproduce automatic sport in league and neutral cup
+  ---
+  duration_ms: 246.790176
+  type: 'test'
+  ...
+# Subtest: Unified policy: old active round is byte identical until next, migration preserves history, finance and RNG
+ok 4 - Unified policy: old active round is byte identical until next, migration preserves history, finance and RNG
+  ---
+  duration_ms: 6501.340225
+  type: 'test'
+  ...
+# Subtest: Unified policy: real season and cup use same fixed rules, including neutral venue and rollover
+ok 5 - Unified policy: real season and cup use same fixed rules, including neutral venue and rollover
+  ---
+  duration_ms: 2493.859522
+  type: 'test'
+  ...
+# Subtest: Unified policy: authoritative slot migration atomic; old options rejected through both apply and submit; restart current
+ok 6 - Unified policy: authoritative slot migration atomic; old options rejected through both apply and submit; restart current
+  ---
+  duration_ms: 202.12226
+  type: 'test'
+  ...
+# Subtest: Unified policy: original Basic saves migrate even before world economy; pre-Basic archives cannot start a second current engine
+ok 7 - Unified policy: original Basic saves migrate even before world economy; pre-Basic archives cannot start a second current engine
+  ---
+  duration_ms: 54.48867
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11947.437791

@@ -1,0 +1,98 @@
+PASS AND 25003 natural legacy
+PASS AND 25003 natural unified
+PASS ROU 25003 natural legacy
+PASS ROU 25003 natural unified
+PASS ENG 25003 natural legacy
+PASS ENG 25003 natural unified
+PASS GER 25003 natural legacy
+PASS GIB 25003 natural legacy
+PASS GER 25003 natural unified
+PASS GIB 25003 natural unified
+PASS AND 25004 upper legacy
+PASS AND 25004 upper unified
+PASS ROU 25004 upper legacy
+PASS ROU 25004 upper unified
+PASS ENG 25004 upper legacy
+PASS ENG 25004 upper unified
+PASS GIB 25004 upper legacy
+PASS GER 25004 upper unified
+PASS GER 25004 upper legacy
+PASS GIB 25004 upper unified
+{
+  "legacy": {
+    "league": {
+      "n": 1776,
+      "goals": 3.1227477477477477,
+      "draws": 25.28153153153153,
+      "zero": 7.31981981981982,
+      "home": 42.45495495495496,
+      "away": 32.263513513513516,
+      "large": 18.46846846846847,
+      "firstLost": 10.874848116646415,
+      "halfLost": 5.431034482758621,
+      "shots": 29.6722972972973
+    },
+    "youth": {
+      "n": 1776,
+      "goals": 3.295045045045045,
+      "draws": 34.96621621621622,
+      "zero": 7.657657657657658,
+      "home": 32.1509009009009,
+      "away": 32.88288288288288,
+      "large": 8.22072072072072,
+      "firstLost": 15.792682926829269,
+      "halfLost": 9.435897435897436,
+      "shots": 28.78828828828829
+    },
+    "cup": {
+      "n": 114,
+      "goals": 3.824561403508772,
+      "draws": 14.912280701754385,
+      "zero": 2.6315789473684212,
+      "home": 47.36842105263158,
+      "away": 37.719298245614034,
+      "large": 36.8421052631579,
+      "firstLost": 14.414414414414415,
+      "halfLost": 6.25,
+      "shots": 31.92982456140351
+    }
+  },
+  "unified": {
+    "league": {
+      "n": 1776,
+      "goals": 3.1227477477477477,
+      "draws": 25.28153153153153,
+      "zero": 7.31981981981982,
+      "home": 42.45495495495496,
+      "away": 32.263513513513516,
+      "large": 18.46846846846847,
+      "firstLost": 10.874848116646415,
+      "halfLost": 5.431034482758621,
+      "shots": 29.6722972972973
+    },
+    "youth": {
+      "n": 1776,
+      "goals": 3.212274774774775,
+      "draws": 24.0990990990991,
+      "zero": 5.123873873873874,
+      "home": 43.07432432432432,
+      "away": 32.82657657657658,
+      "large": 18.46846846846847,
+      "firstLost": 13.47181008902077,
+      "halfLost": 6.948109058927001,
+      "shots": 30.62725225225225
+    },
+    "cup": {
+      "n": 106,
+      "goals": 3.952830188679245,
+      "draws": 17.92452830188679,
+      "zero": 3.7735849056603774,
+      "home": 41.509433962264154,
+      "away": 40.56603773584906,
+      "large": 38.679245283018865,
+      "firstLost": 5.882352941176471,
+      "halfLost": 3.75,
+      "shots": 32.5188679245283
+    }
+  }
+}

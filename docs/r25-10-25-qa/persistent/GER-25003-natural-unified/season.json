@@ -1,0 +1,186 @@
+{
+  "status": "PASS",
+  "country": "GER",
+  "tier": 4,
+  "seed": 25003,
+  "start": "natural",
+  "kind": "unified",
+  "openingHash": "25c0197ea5b60cf092eb1290bec2f51d99c0864a7343a6bb7c1937d6fda1c8e9",
+  "created": {
+    "league": 156,
+    "cup": 7,
+    "youth": 156
+  },
+  "done": {
+    "league": 156,
+    "cup": 7,
+    "youth": 156
+  },
+  "cupManagers": 2,
+  "summary": {
+    "season": 1,
+    "tier": 4,
+    "rank": 13,
+    "clubs": 13,
+    "played": 24,
+    "points": 20,
+    "wins": 4,
+    "draws": 8,
+    "losses": 12,
+    "gf": 24,
+    "ga": 43,
+    "to": 4,
+    "promotionPlaces": 2,
+    "relegationPlaces": 0
+  },
+  "table": [
+    {
+      "id": "GER:4:5",
+      "name": "GER Regional 4-05",
+      "p": 24,
+      "w": 16,
+      "d": 4,
+      "l": 4,
+      "gf": 37,
+      "ga": 14,
+      "pts": 52
+    },
+    {
+      "id": "GER:4:7",
+      "name": "GER Regional 4-07",
+      "p": 24,
+      "w": 15,
+      "d": 6,
+      "l": 3,
+      "gf": 46,
+      "ga": 24,
+      "pts": 51
+    },
+    {
+      "id": "GER:4:4",
+      "name": "GER Regional 4-04",
+      "p": 24,
+      "w": 14,
+      "d": 6,
+      "l": 4,
+      "gf": 49,
+      "ga": 24,
+      "pts": 48
+    },
+    {
+      "id": "GER:4:6",
+      "name": "GER Regional 4-06",
+      "p": 24,
+      "w": 12,
+      "d": 10,
+      "l": 2,
+      "gf": 47,
+      "ga": 24,
+      "pts": 46
+    },
+    {
+      "id": "GER:4:1",
+      "name": "GER Regional 4-01",
+      "p": 24,
+      "w": 9,
+      "d": 8,
+      "l": 7,
+      "gf": 27,
+      "ga": 24,
+      "pts": 35
+    },
+    {
+      "id": "GER:4:2",
+      "name": "GER Regional 4-02",
+      "p": 24,
+      "w": 6,
+      "d": 11,
+      "l": 7,
+      "gf": 17,
+      "ga": 18,
+      "pts": 29
+    },
+    {
+      "id": "GER:4:8",
+      "name": "GER Regional 4-08",
+      "p": 24,
+      "w": 6,
+      "d": 7,
+      "l": 11,
+      "gf": 19,
+      "ga": 29,
+      "pts": 25
+    },
+    {
+      "id": "GER:4:11",
+      "name": "GER Regional 4-11",
+      "p": 24,
+      "w": 6,
+      "d": 7,
+      "l": 11,
+      "gf": 21,
+      "ga": 33,
+      "pts": 25
+    },
+    {
+      "id": "GER:4:10",
+      "name": "GER Regional 4-10",
+      "p": 24,
+      "w": 5,
+      "d": 9,
+      "l": 10,
+      "gf": 24,
+      "ga": 36,
+      "pts": 24
+    },
+    {
+      "id": "GER:4:3",
+      "name": "GER Regional 4-03",
+      "p": 24,
+      "w": 5,
+      "d": 7,
+      "l": 12,
+      "gf": 25,
+      "ga": 38,
+      "pts": 22
+    },
+    {
+      "id": "GER:4:9",
+      "name": "GER Regional 4-09",
+      "p": 24,
+      "w": 5,
+      "d": 6,
+      "l": 13,
+      "gf": 29,
+      "ga": 50,
+      "pts": 21
+    },
+    {
+      "id": "GER:4:12",
+      "name": "GER Regional 4-12",
+      "p": 24,
+      "w": 3,
+      "d": 11,
+      "l": 10,
+      "gf": 22,
+      "ga": 30,
+      "pts": 20
+    },
+    {
+      "id": "r23:club",
+      "name": "Unified Season QA",
+      "p": 24,
+      "w": 4,
+      "d": 8,
+      "l": 12,
+      "gf": 24,
+      "ga": 43,
+      "pts": 20
+    }
+  ],
+  "cash": 28344,
+  "saveBytes": 919187,
+  "compactBytes": 258598,
+  "finalHash": "f8840d645b2f4e121b2fc597021f9c972349b8d6d462d9231580ef7b629b71a0",
+  "restores": 2
+}

@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: Progression: Auto and AI equal on both sides; live equals full and actual geometry matches
+ok 1 - Progression: Auto and AI equal on both sides; live equals full and actual geometry matches
+  ---
+  duration_ms: 5167.911982
+  type: 'test'
+  ...
+# Subtest: Progression: Semi approvals reproduce Auto; neutral and forged version rejected
+ok 2 - Progression: Semi approvals reproduce Auto; neutral and forged version rejected
+  ---
+  duration_ms: 1418.724379
+  type: 'test'
+  ...
+# Subtest: Progression: explicit safe boundary, independent context flag, save replay and core fact
+ok 3 - Progression: explicit safe boundary, independent context flag, save replay and core fact
+  ---
+  duration_ms: 3191.603393
+  type: 'test'
+  ...
+# Subtest: Progression: senior league only, AI-only rounds, cup and U20 unaffected, season rollover
+ok 4 - Progression: senior league only, AI-only rounds, cup and U20 unaffected, season rollover
+  ---
+  duration_ms: 8080.757567
+  type: 'test'
+  ...
+# Subtest: Organization audit: baseline is the original module; all experimental variants are separate and replayable
+ok 5 - Organization audit: baseline is the original module; all experimental variants are separate and replayable
+  ---
+  duration_ms: 711.167328
+  type: 'test'
+  ...
+# Subtest: Organization audit: diagnostics are read-only and reconcile the same actual journal and replay geometry
+ok 6 - Organization audit: diagnostics are read-only and reconcile the same actual journal and replay geometry
+  ---
+  duration_ms: 755.425045
+  type: 'test'
+  ...
+# Subtest: Organization pilot: 32 Auto/AI sporting identities and 32 step/full identities in both contexts
+ok 7 - Organization pilot: 32 Auto/AI sporting identities and 32 step/full identities in both contexts
+  ---
+  duration_ms: 4630.042224
+  type: 'test'
+  ...
+# Subtest: Organization pilot: 8 Semi approvals reproduce Auto with no recommendation mutation
+ok 8 - Organization pilot: 8 Semi approvals reproduce Auto with no recommendation mutation
+  ---
+  duration_ms: 1277.095218
+  type: 'test'
+  ...
+# Subtest: Organization QA opening states: five valid top-tier fixtures in the original save reader, both encodings
+ok 9 - Organization QA opening states: five valid top-tier fixtures in the original save reader, both encodings
+  ---
+  duration_ms: 2704.475627
+  type: 'test'
+  ...
+# Subtest: Selective GK audit: baseline is the original module; all experimental variants are separate and replayable
+ok 10 - Selective GK audit: baseline is the original module; all experimental variants are separate and replayable
+  ---
+  duration_ms: 2346.283152
+  type: 'test'
+  ...
+# Subtest: Selective GK audit: diagnostics are read-only and reconcile the same actual journal and replay geometry
+ok 11 - Selective GK audit: diagnostics are read-only and reconcile the same actual journal and replay geometry
+  ---
+  duration_ms: 1261.982384
+  type: 'test'
+  ...
+# Subtest: Selective GK candidate: 32 Auto/AI sporting identities and 32 step/full identities in both contexts
+ok 12 - Selective GK candidate: 32 Auto/AI sporting identities and 32 step/full identities in both contexts
+  ---
+  duration_ms: 4379.502764
+  type: 'test'
+  ...
+# Subtest: Selective GK candidate: 8 Semi approvals reproduce Auto with no recommendation mutation
+ok 13 - Selective GK candidate: 8 Semi approvals reproduce Auto with no recommendation mutation
+  ---
+  duration_ms: 1681.459218
+  type: 'test'
+  ...
+# Subtest: Selective GK QA opening states: five valid top-tier fixtures in the original save reader, both encodings
+ok 14 - Selective GK QA opening states: five valid top-tier fixtures in the original save reader, both encodings
+  ---
+  duration_ms: 2199.312777
+  type: 'test'
+  ...
+# Subtest: Keeper support and save distribution: role-safe, geometry-consistent, no immediate return loop
+ok 15 - Keeper support and save distribution: role-safe, geometry-consistent, no immediate return loop
+  ---
+  duration_ms: 1975.832744
+  type: 'test'
+  ...
+# Subtest: Team/GK audit: baseline is the original module; all experimental variants are separate and replayable
+ok 16 - Team/GK audit: baseline is the original module; all experimental variants are separate and replayable
+  ---
+  duration_ms: 1405.551289
+  type: 'test'
+  ...
+# Subtest: Team/GK audit: diagnostics are read-only and reconcile the same actual journal and replay geometry
+ok 17 - Team/GK audit: diagnostics are read-only and reconcile the same actual journal and replay geometry
+  ---
+  duration_ms: 2483.427631
+  type: 'test'
+  ...
+# Subtest: Team/GK pilot: 32 Auto/AI sporting identities and 32 step/full identities in both contexts
+ok 18 - Team/GK pilot: 32 Auto/AI sporting identities and 32 step/full identities in both contexts
+  ---
+  duration_ms: 4267.538369
+  type: 'test'
+  ...
+# Subtest: Team/GK pilot: 8 Semi approvals reproduce Auto with no recommendation mutation
+ok 19 - Team/GK pilot: 8 Semi approvals reproduce Auto with no recommendation mutation
+  ---
+  duration_ms: 690.086537
+  type: 'test'
+  ...
+# Subtest: Team/GK QA opening states: five valid top-tier fixtures in the original save reader, both encodings
+ok 20 - Team/GK QA opening states: five valid top-tier fixtures in the original save reader, both encodings
+  ---
+  duration_ms: 1425.353581
+  type: 'test'
+  ...
+# Subtest: Keeper support and save distribution: role-safe, geometry-consistent, no immediate return loop
+ok 21 - Keeper support and save distribution: role-safe, geometry-consistent, no immediate return loop
+  ---
+  duration_ms: 914.72308
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21839.721224

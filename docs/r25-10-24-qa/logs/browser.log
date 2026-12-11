@@ -1,0 +1,7 @@
+PASS en: keeper support explicitly off by default
+PASS en: default full simulation preserves .23 rules
+PASS en: explicit activation equals authoritative command, new version persists
+PASS ro: keeper support explicitly off by default
+PASS ro: default full simulation preserves .23 rules
+PASS ro: explicit activation equals authoritative command, new version persists
+PASS Cup: keeper support selection not offered

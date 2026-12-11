@@ -68,9 +68,12 @@ function facts(before,after,worldId,i){
   const season=C.seasonNumber(before),now=C.seasonNumber(after);
   const out=[{type:'command.applied',domain:commandDomain(i.type),commandId:i.commandId,revision:after.rev}];
   if(['start','kickoff','cup-kickoff'].includes(i.type)&&i.payload.assistantMode!==undefined)out.push({type:'match.assistant.selected',mode:i.payload.assistantMode});if(i.payload.acceptAssistant===true)out.push({type:'match.assistant.accepted',minute:clock(before,worldId).minute});
+  if(after.unifiedMatchVersion===1&&before.unifiedMatchVersion!==1)out.push({type:'match.policy.consolidated',version:1});
   if(after.matchRealismVersion===1&&before.matchRealismVersion!==1)out.push({type:'match.realism.enabled',version:1});
   if(after.chanceQualityVersion===1&&before.chanceQualityVersion!==1)out.push({type:'match.chance-quality.enabled',version:1});
   if(after.progressionVersion===1&&before.progressionVersion!==1)out.push({type:'match.progression.enabled',version:1});
+  if(after.teamShapeVersion===1&&before.teamShapeVersion!==1)out.push({type:'match.team-shape.enabled',version:1});
+  if(after.keeperSupportVersion===1&&before.keeperSupportVersion!==1)out.push({type:'match.keeper-support.enabled',version:1});
   if(i.type==='advanced-enable')out.push({type:'advanced.enabled',modules:C.advancedIntegration(after).filter(x=>x.active&&!C.advancedIntegration(before).find(b=>b.id===x.id)?.active).map(x=>x.id)});
   const results=(rounds,from,competition)=>{for(let r=from;r<rounds.length;r++)for(const f of rounds[r])out.push({type:'fixture.finalized',fixture:fixtureRef(worldId,season,competition,r,f),result:clone(f)});};
   if(now===season){
@@ -103,6 +106,19 @@ function execute(s,i,context){
   const next=C.command(s,{...clone(i.payload),type:i.type});
   if(next.rev!==s.rev+1)fail('state');
   return {nextState:next,facts:facts(s,next,i.worldId,i)};
+}
+// The app uses this authoritative entry; historical execute() remains for legacy fixtures.
+function executeCurrent(s,i,context){
+ checkIntent(i);if(!s)fail('state');owner(s,i.worldId,context);if(i.expectedRevision!==s.rev)fail('conflict');
+ const next=C.commandCurrent(s,{...clone(i.payload),type:i.type});if(next.rev!==s.rev+1)fail('state');
+ const out=facts(s,next,i.worldId,i);
+ const modules=(C.advancedIntegration(next)||[]).filter(x=>x.active&&!(C.advancedIntegration(s)||[]).find(y=>y.id===x.id)?.active).map(x=>x.id);
+ if(modules.length&&i.type!=='advanced-enable')out.push({type:'advanced.enabled',modules});
+ if(next.worldEvolution?.balanceFromDay!==undefined&&s.worldEvolution?.balanceFromDay===undefined)out.push({type:'world.balance.enabled',day:next.worldEvolution.balanceFromDay});
+ if(next.finance?.economyStartDay!==undefined&&s.finance?.economyStartDay===undefined)out.push({type:'finance.policyUpdated',day:next.finance.economyStartDay,version:3});
+ if(next.marketBasic?.aiAccounts?.unifiedFromDay!==undefined&&s.marketBasic?.aiAccounts?.unifiedFromDay===undefined)out.push({type:'finance.domesticUnified',day:next.marketBasic.aiAccounts.unifiedFromDay});
+ if(['start','kickoff','cup-kickoff'].includes(i.type)&&i.payload.assistantMode===undefined&&(next.match||next.world?.current?.match)?.assistantMode==='auto')out.push({type:'match.assistant.selected',mode:'auto'});
+ return {nextState:next,facts:out};
 }
 // Read-only management briefing. Derived from authoritative facts, never from visits,
 // wall-clock time or future RNG. No separate inbox/save schema or hidden auto-actions.
@@ -161,5 +177,5 @@ function queryValidated(s,request,context){
   }
   return clone({worldId,revision:s.rev,rulesetVersion:s.registrationBasic?'r24.7d4-registration':s.managementBasic?'r24.7d-management':s.clubBasic?'r24.6-basic':s.competitionBasic?'r24.5-basic':s.marketBasic?'r24.4-basic':s.squad?'r24.3b-basic':s.finance?'r24.3a-basic':s.basic?'r24.2b-basic':'r24.1-legacy',...value});
 }
-return Object.freeze({RULES,PROTOCOL,FOUNDER,domains,commandDomain,ref,authority,legacyAuthority,clock,intent,fingerprint,execute,query,snapshotReader});
+return Object.freeze({RULES,PROTOCOL,FOUNDER,domains,commandDomain,ref,authority,legacyAuthority,clock,intent,fingerprint,execute,executeCurrent,query,snapshotReader});
 });

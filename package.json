@@ -94,7 +94,27 @@
     "test:progression-pilot": "python3 scripts/check-r25-10-22-batch.py ../r251021 /tmp/mfw122/pilot pilot",
     "test:progression-holdout": "python3 scripts/check-r25-10-22-batch.py ../r251021 /tmp/mfw122/holdout holdout combined,def,gk",
     "test:progression-persistent": "python3 scripts/check-r25-10-22-persistent.py ../r251021 /tmp/mfw122/persistent combined 4",
-    "test:progression-production": "python3 scripts/check-r25-10-22-production.py . /tmp/mfw122/production combined 4"
+    "test:progression-production": "python3 scripts/check-r25-10-22-production.py . /tmp/mfw122/production combined 4",
+    "test:team-shape": "node --test tests/basic-current-team-shape.test.mjs",
+    "test:team-shape-pilot": "python3 scripts/check-r25-10-23-batch.py . /tmp/mfw123-reproduce/pilot pilot",
+    "test:team-shape-holdout": "python3 scripts/check-r25-10-23-batch.py . /tmp/mfw123-reproduce/holdout holdout keeper-return,compact",
+    "test:team-shape-persistent": "python3 scripts/check-r25-10-23-persistent.py . /tmp/mfw123-reproduce/persistent compact 4",
+    "test:team-shape-summary": "python3 scripts/summarize-r25-10-21.py /tmp/mfw123-reproduce /tmp/mfw123-reproduce/summary.json",
+    "test:team-shape-browser": "python3 scripts/check-r25-10-23-browser.py . /tmp/mfw123-reproduce/browser/report.json",
+    "test:team-shape-compat": "node scripts/check-r25-10-23-compat.mjs",
+    "test:keeper-support": "node --test tests/basic-current-keeper-support.test.mjs",
+    "test:keeper-support-compat": "node scripts/check-r25-10-24-compat.mjs",
+    "test:keeper-support-browser": "python3 scripts/check-r25-10-24-browser.py . /tmp/mfw124-reproduce/browser/report.json",
+    "test:final-third-pilot": "python3 scripts/check-r25-10-24-batch.py . /tmp/mfw124-reproduce/pilot pilot && python3 scripts/check-r25-10-24-batch.py . /tmp/mfw124-reproduce/refined-pilot refined-pilot",
+    "test:final-third-holdout": "python3 scripts/check-r25-10-24-batch.py . /tmp/mfw124-reproduce/holdout holdout attack-lane,lane,keeper-micro",
+    "test:final-third-persistent": "python3 scripts/check-r25-10-24-persistent.py . /tmp/mfw124-reproduce/persistent attack-lane 4 24004",
+    "test:keeper-support-persistent": "python3 scripts/check-r25-10-24-persistent.py . /tmp/mfw124-reproduce/keeper-persistent keeper-micro 4 24006",
+    "test:keeper-support-production": "python3 scripts/check-r25-10-24-production.py . /tmp/mfw124-reproduce/production /tmp/mfw124-reproduce/keeper-persistent 4",
+    "test:final-third-summary": "python3 scripts/summarize-r25-10-24.py /tmp/mfw124-reproduce /tmp/mfw124-reproduce/summary.json",
+    "test:unified-policy": "node --test tests/basic-current-unified-match-policy.test.mjs",
+    "test:unified-policy-compat": "node scripts/check-r25-10-25-compat.mjs",
+    "test:unified-policy-browser": "python3 scripts/check-r25-10-25-browser.py . /tmp/mfw125-browser/report.json",
+    "test:unified-policy-loopback": "python3 scripts/check-r25-10-25-loopback.py . /tmp/mfw125-loopback.json"
   },
   "devDependencies": {
     "playwright-core": "1.65.2"

@@ -1,0 +1,9 @@
+PASS AND-24006-ctx0-fixture-keeper-micro 90
+PASS ROU-24006-ctx0-fixture-keeper-micro 240
+PASS ENG-24006-ctx0-fixture-keeper-micro 380
+PASS GIB-24006-ctx0-fixture-keeper-micro 110
+PASS GER-24006-ctx0-fixture-keeper-micro 306
+PASS AND-24006-ctx0-natural-keeper-micro 72
+PASS GIB-24006-ctx1-fixture-keeper-micro 110
+PASS ROU-24006-ctx1-fixture-keeper-micro 240
+PASS ROU-24006-ctx0-natural-keeper-micro 156

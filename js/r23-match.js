@@ -36,7 +36,7 @@ function recommend(players,formation='4-3-3',preferred=[],preserveSlots=false){c
  }
  return required.map(role=>{const p=players.filter(p=>p.role===role&&!used.has(p.id)).sort((a,b)=>Number(preferred.includes(b.id))-Number(preferred.includes(a.id))||(quality(b)*(0.65+0.35*b.energy/100))-(quality(a)*(0.65+0.35*a.energy/100))||a.id.localeCompare(b.id))[0];if(!p)throw Error('lineup');used.add(p.id);return p.id;});}
 function makeSide(team,xi,plan){return {id:team.id,name:team.name,players:clone(team.players),xi:checkXI(team.players,xi,plan),plan:checkPlan(plan),used:xi.slice(),subs:0};}
-function create(home,away,homeXI,awayXI,homePlan,awayPlan,seed,basic,balanceVersion,engine){if(engine!==undefined&&(!basic||balanceVersion!==2||engine.version!==1||engine.calibration!==undefined&&engine.calibration!==1||engine.spatial!==undefined&&(engine.spatial!==1||engine.calibration!==1)||typeof engine.managedId!=='string'||!engine.managedId))throw Error('matchEngine');if(balanceVersion!==undefined&&(![1,2].includes(balanceVersion)||!basic))throw Error('balanceVersion');if(home.id===away.id)throw Error('teams');const m={rng:seed>>>0||1,home:makeSide(home,homeXI,homePlan),away:makeSide(away,awayXI,awayPlan),half:0,events:[]};if(balanceVersion!==undefined)m.balanceVersion=balanceVersion;if(engine){m.engineVersion=1;if(engine.calibration===1)m.calibration=1;m.aiSides=['home','away'].filter(k=>m[k].id!==engine.managedId);for(const k of m.aiSides)m[k].plan=checkPlan(engine.realism===1?{...advancedDefaults,...m[k].plan}:{...m[k].plan,...advancedDefaults});}if(basic){m.basic=1;for(const k of ['home','away']){const t=m[k];t.blocked=basic[k].blocked.slice();t.restricted=basic[k].restricted.slice();if(basic[k].absentRoles?.length)t.absentRoles=basic[k].absentRoles.slice();t.inactive=[];if(t.xi.some(id=>t.blocked.includes(id)))throw Error('eligibility');}}if(engine?.assistantMode!==undefined){if(engine.spatial!==1||!['auto','semi'].includes(engine.assistantMode)||m.aiSides.length!==1)throw Error('assistantMode');m.assistantMode=engine.assistantMode;}if(engine?.realism!==undefined||engine?.venue!==undefined){if(engine.realism!==1||engine.spatial!==1||!['league','neutral'].includes(engine.venue))throw Error('matchRealism');m.realismVersion=1;m.venue=engine.venue;}if(engine?.chanceQuality!==undefined){if(engine.chanceQuality!==1||m.realismVersion!==1||m.venue!=='league'||engine.spatial!==1)throw Error('chanceQuality');m.chanceQualityVersion=1;}if(engine?.progression!==undefined){if(engine.progression!==1||m.realismVersion!==1||m.venue!=='league'||engine.spatial!==1)throw Error('progression');m.progressionVersion=1;}if(engine?.spatial===1){if(m.home.plan.advancedVersion!==1||m.away.plan.advancedVersion!==1)throw Error('matchEngine');spatialInit(m);}return m;}
+function create(home,away,homeXI,awayXI,homePlan,awayPlan,seed,basic,balanceVersion,engine){if(engine?.unified!==undefined){if(engine.unified!==1||engine.version!==1||engine.spatial!==1||engine.calibration!==1||engine.realism!==1||!['league','neutral'].includes(engine.venue)||['chanceQuality','progression','teamShape','keeperSupport'].some(k=>Object.hasOwn(engine,k)))throw Error('matchPolicy');engine={...engine,chanceQuality:1,progression:1,teamShape:1,keeperSupport:1};}if(engine!==undefined&&(!basic||balanceVersion!==2||engine.version!==1||engine.calibration!==undefined&&engine.calibration!==1||engine.spatial!==undefined&&(engine.spatial!==1||engine.calibration!==1)||typeof engine.managedId!=='string'||!engine.managedId))throw Error('matchEngine');if(balanceVersion!==undefined&&(![1,2].includes(balanceVersion)||!basic))throw Error('balanceVersion');if(home.id===away.id)throw Error('teams');const m={rng:seed>>>0||1,home:makeSide(home,homeXI,homePlan),away:makeSide(away,awayXI,awayPlan),half:0,events:[]};if(balanceVersion!==undefined)m.balanceVersion=balanceVersion;if(engine){m.engineVersion=1;if(engine.calibration===1)m.calibration=1;m.aiSides=['home','away'].filter(k=>m[k].id!==engine.managedId);for(const k of m.aiSides)m[k].plan=checkPlan(engine.realism===1?{...advancedDefaults,...m[k].plan}:{...m[k].plan,...advancedDefaults});}if(basic){m.basic=1;for(const k of ['home','away']){const t=m[k];t.blocked=basic[k].blocked.slice();t.restricted=basic[k].restricted.slice();if(basic[k].absentRoles?.length)t.absentRoles=basic[k].absentRoles.slice();t.inactive=[];if(t.xi.some(id=>t.blocked.includes(id)))throw Error('eligibility');}}if(engine?.assistantMode!==undefined){if(engine.spatial!==1||!['auto','semi'].includes(engine.assistantMode)||m.aiSides.length!==1)throw Error('assistantMode');m.assistantMode=engine.assistantMode;}if(engine?.realism!==undefined||engine?.venue!==undefined){if(engine.realism!==1||engine.spatial!==1||!['league','neutral'].includes(engine.venue))throw Error('matchRealism');m.realismVersion=1;m.venue=engine.venue;}if(engine?.chanceQuality!==undefined){if(engine.chanceQuality!==1||m.realismVersion!==1||(m.venue!=='league'&&engine.unified!==1)||engine.spatial!==1)throw Error('chanceQuality');m.chanceQualityVersion=1;}if(engine?.progression!==undefined){if(engine.progression!==1||m.realismVersion!==1||(m.venue!=='league'&&engine.unified!==1)||engine.spatial!==1)throw Error('progression');m.progressionVersion=1;}if(engine?.teamShape!==undefined){if(engine.teamShape!==1||m.progressionVersion!==1||m.realismVersion!==1||(m.venue!=='league'&&engine.unified!==1)||engine.spatial!==1)throw Error('teamShape');m.teamShapeVersion=1;}if(engine?.keeperSupport!==undefined){if(engine.keeperSupport!==1||m.teamShapeVersion!==1||m.progressionVersion!==1||m.realismVersion!==1||(m.venue!=='league'&&engine.unified!==1)||engine.spatial!==1)throw Error('keeperSupport');m.keeperSupportVersion=1;}if(engine?.unified===1)m.unifiedMatchVersion=1;if(engine?.spatial===1){if(m.home.plan.advancedVersion!==1||m.away.plan.advancedVersion!==1)throw Error('matchEngine');spatialInit(m);}return m;}
 function on(s){return s.xi.filter(id=>!s.inactive?.includes(id)).map(id=>s.players.find(p=>p.id===id));}
 function effective(p,k){const base=p[k]*(0.7+0.3*p.energy/100)*(k==='energy'?1:(p.conditionFactor??1)),x=p.preparation;if(!x||k==='energy')return base;const skill=k==='pass'?(x.technique+x.decisions)/2:k==='defend'?x.decisions:k==='finish'||k==='save'?x.composure:k==='pace'?x.technique:50;return base*clamp(1+(skill-50)/420+(x.sharpness-70)/600-Math.max(0,x.load-45)/420,.80,1.18);}
 function validPreparation(x){return !!x&&Object.keys(x).length===5&&['technique','decisions','composure'].every(k=>Number.isInteger(x[k])&&x[k]>=15&&x[k]<=95)&&['sharpness','load'].every(k=>Number.isInteger(x[k])&&x[k]>=0&&x[k]<=100);}
@@ -157,9 +157,34 @@ function spatialPositions(s,k,ball,owner,possessing){
  else{const support=positions.filter(x=>x.role!=='GK'&&x.id!==owner&&x.duty!=='defend').sort((a,b)=>distance(a.at,ball)-distance(b.at,ball)||a.slot-b.slot).slice(0,2);for(let i=0;i<support.length;i++){const q=support[i],dest=toWorld(k,progress(k,ball[0])+(i?95:-85),ball[1]+(q.at[1]<ball[1]?-100:100)),d=distance(q.at,dest),step=Math.min(q.duty==='support'?75:45,d*.30);if(d>0)q.at=point(q.at[0]+(dest[0]-q.at[0])*step/d,q.at[1]+(dest[1]-q.at[1])*step/d);}}
  return positions;
 }
+// R25.10.23: versioned support geometry. Neither historical positions nor the
+// original RNG stream are modified when the rule is absent.
+// R25.10.24: versioned GK-only build support.
+function keeperBuildSupport(ps,s,k,ball,owner){
+ const b=progress(k,ball[0]),carrier=ps.find(q=>q.id===owner);
+ if(!carrier)return ps;
+ const move=(q,x,y,dx,dy)=>{if(q.id!==owner)q.at=toWorld(k,progress(k,q.at[0])+clamp(x-progress(k,q.at[0]),-dx,dx),q.at[1]+clamp(y-q.at[1],-dy,dy));};
+ if(carrier.role==='GK'&&b<175&&s.plan.build!=='direct'){
+  // One non-attacking defender shows for a short/medium outlet. Selection
+  // remains the .22 policy. The remaining defenders keep their assignments.
+  const back=ps.filter(q=>q.role==='DEF'&&q.duty!=='attack').sort((a,z)=>distance(a.at,ball)-distance(z.at,ball)||a.slot-z.slot)[0];
+  if(back){const lateral=back.at[1]<300?-1:1;move(back,b+115,clamp(ball[1]+lateral*112,45,555),105,55);}
+ }
+ return ps;
+}
+function teamPositions(m,s,k,ball,owner,possessing,transition=false){
+ if(m.keeperSupportVersion===1&&possessing)return keeperBuildSupport(spatialPositions(s,k,ball,owner,possessing,transition),s,k,ball,owner);
+ const ps=spatialPositions(s,k,ball,owner,possessing,transition);if(m.teamShapeVersion!==1||possessing)return ps;
+ const b=progress(k,ball[0]),closest=spatialNearest(ps.filter(q=>q.role!=='GK'),ball);
+ for(const q of ps){if(q===closest||q.role==='GK'||q.duty==='attack'&&q.role==='FWD')continue;const x=progress(k,q.at[0]);
+  const delta=q.role==='DEF'?clamp((b-260)*.10,0,24):q.role==='MID'?-clamp((450-b)*.06,0,22):q.role==='FWD'?-30:0;
+  if(q.id!==owner)q.at=toWorld(k,x+delta,q.at[1]+(300-q.at[1])*.04);
+ }
+ return ps;
+}
 function spatialNearest(ps,at){return ps.reduce((best,p)=>!best||distance(p.at,at)<distance(best.at,at)?p:best,null);}
 function spatialPlayer(s,id,slot){const p=s.players.find(x=>x.id===id),r=shapeRoles(shapeOf(s.plan))[slot];return p.role===r?p:{...p,conditionFactor:(p.conditionFactor??1)*.9};}
-function spatialKick(m,k,center=false){const s=m[k],a=spatialPositions(s,k,[500,300],null,true),target=center?[500,300]:toWorld(k,60,300),p=center?spatialNearest(a.filter(x=>x.role!=='GK'),target):a.find(x=>x.role==='GK')||spatialNearest(a,target);m.flow={side:k,player:p.id,at:target};}
+function spatialKick(m,k,center=false){const s=m[k],a=teamPositions(m,s,k,[500,300],null,true),target=center?[500,300]:toWorld(k,60,300),p=center?spatialNearest(a.filter(x=>x.role!=='GK'),target):a.find(x=>x.role==='GK')||spatialNearest(a,target);m.flow={side:k,player:p.id,at:target};}
 function spatialInit(m){m.spatialVersion=1;m.origin={rng:m.rng,sides:Object.fromEntries(['home','away'].map(k=>{const s=m[k];return [k,{xi:s.xi.slice(),plan:copyPlan(s.plan),restricted:s.restricted.slice(),energy:s.players.map(p=>p.energy),minutes:s.players.map(p=>p.minutes||0)}];}))};m.orders=[];spatialKick(m,'home',true);}
 // R25.10.18 experimental league calibration: initial XI strength contextualizes
 // finishing at lower levels; local defender skill moderates pressure. No score,
@@ -188,13 +213,28 @@ function progressiveOutlet(m,k,s,opp,carrier,actor,ball,p,gap,candidates,opposit
  let chosen=best,rank=score(best)+(gk?9:13);for(const q of candidates){if(q===best)continue;const v=score(q);if(v>rank){rank=v;chosen=q;}}return chosen;
 }
 const progressionFlags=Object.freeze({"gk":true,"def":true,"mid":true,"fwd":true});
+// Select an alternative only when it is a clearly safer forward outlet.
+function keeperDistribution(m,k,s,opp,carrier,actor,ball,p,candidates,opposition,best){
+ if(carrier.role!=='GK'||p>=175||s.plan.build==='direct')return best;
+ const evaluate=q=>{const travel=distance(ball,q.at),forward=progress(k,q.at[0])-p,near=spatialNearest(opposition,q.at),space=distance(near.at,q.at),marker=spatialPlayer(opp,near.id,near.slot),receiver=spatialPlayer(s,q.id,q.slot),dx=q.at[0]-ball[0],dy=q.at[1]-ball[1],l=dx*dx+dy*dy;let clear=100;
+  if(l>0)for(const z of opposition){if(z.role==='GK')continue;const u=((z.at[0]-ball[0])*dx+(z.at[1]-ball[1])*dy)/l;if(u>.12&&u<.88)clear=Math.min(clear,Math.hypot(z.at[0]-ball[0]-u*dx,z.at[1]-ball[1]-u*dy));}
+  const expected=clamp(.90+(effective(actor,'pass')-effective(marker,'defend'))/240+(effective(receiver,'pace')-effective(marker,'pace'))/450-(travel-130)/1500+(space-55)/780-(opp.plan.press==='high'?.07:opp.plan.press==='low'?-.025:0)-(s.plan.tempo==='quick'?.025:0)+(m.realismVersion===1&&m.venue==='league'?(k==='home'?.018:-.018):0),.38,.98);
+  return {travel,forward,space,clear,expected};};
+ const before=evaluate(best);let chosen=best,rank=-Infinity;
+ if(before.travel<=360)return best;
+ for(const q of candidates){if(q===best)continue;const a=evaluate(q);
+  if(q.role!=='DEF'&&q.role!=='MID'||a.travel>360||a.forward<65||a.clear<45||a.space<80||a.expected<.80||a.expected-before.expected<(s.plan.build==='short'?.10:.17))continue;
+  const v=a.expected*180+a.forward*.12+a.clear*.35-a.travel*.05;if(v>rank){rank=v;chosen=q;}
+ }
+ return chosen;
+}
 function spatialPossession(m,t){
  const k=m.flow.side,op=otherSide(k),s=m[k],opp=m[op];let ball=m.flow.at.slice();
- let own=spatialPositions(s,k,ball,m.flow.player,true);let carrier=own.find(p=>p.id===m.flow.player)||spatialNearest(own,ball);const pitch={start:ball.slice(),owner:carrier.id,steps:[],end:'retained'};let passer=null;
+ let own=teamPositions(m,s,k,ball,m.flow.player,true);let carrier=own.find(p=>p.id===m.flow.player)||spatialNearest(own,ball);const pitch={start:ball.slice(),owner:carrier.id,steps:[],end:'retained'};let passer=null;
  const limit=s.plan.tempo==='quick'?5:s.plan.tempo==='slow'?3:4;
  const regain=(who,at)=>{m.flow={side:op,player:who.id,at:at.slice()};pitch.end='interception';};
  for(let i=0;i<limit;i++){
-  own=spatialPositions(s,k,ball,carrier.id,true);const opposition=spatialPositions(opp,op,ball,null,false);carrier=own.find(p=>p.id===carrier.id);const actor=spatialPlayer(s,carrier.id,carrier.slot),p=progress(k,ball[0]),nearest=spatialNearest(opposition,ball),def=spatialPlayer(opp,nearest.id,nearest.slot),gap=distance(nearest.at,ball),goalPoint=toWorld(k,988,300);
+  own=teamPositions(m,s,k,ball,carrier.id,true);const opposition=teamPositions(m,opp,op,ball,null,false);carrier=own.find(p=>p.id===carrier.id);const actor=spatialPlayer(s,carrier.id,carrier.slot),p=progress(k,ball[0]),nearest=spatialNearest(opposition,ball),def=spatialPlayer(opp,nearest.id,nearest.slot),gap=distance(nearest.at,ball),goalPoint=toWorld(k,988,300);
   // The actual shot location, angle, pressure and goalkeeper quality govern xG.
   const shotProb=p>725?clamp(.075+(p-725)/760+(effective(actor,'finish')-50)/520+(s.plan.mentality==='attacking'?.045:s.plan.mentality==='defensive'?-.025:0),.045,.56):p>660?.012:0;
   if(carrier.role!=='GK'&&rand(m)<shotProb){
@@ -218,6 +258,7 @@ function spatialPossession(m,t){
   for(const q of candidates){const d=distance(ball,q.at),forward=progress(k,q.at[0])-p,near=spatialNearest(opposition,q.at),space=distance(near.at,q.at),ideal=s.plan.build==='direct'?240:s.plan.build==='short'?105:170;
    const v=forward*.53-Math.abs(d-ideal)*.37+space*.33+(q.duty==='support'?18:0)+(q.duty==='attack'?12:0)+(s.plan.width==='wide'?Math.abs(q.at[1]-300)*.12:0)+rand(m)*55;if(v>rank){rank=v;best=q;}}
   if(m.progressionVersion===1)best=progressiveOutlet(m,k,s,opp,carrier,actor,ball,p,gap,candidates,opposition,best,progressionFlags);
+  if(m.keeperSupportVersion===1)best=keeperDistribution(m,k,s,opp,carrier,actor,ball,p,candidates,opposition,best);
   const q=best,marker=spatialNearest(opposition,q.at),receiver=spatialPlayer(s,q.id,q.slot),d=spatialPlayer(opp,marker.id,marker.slot),travel=distance(ball,q.at),space=distance(marker.at,q.at);
   const prob=clamp(.90+(effective(actor,'pass')-effective(d,'defend'))/240+(effective(receiver,'pace')-effective(d,'pace'))/450-(travel-130)/1500+(space-55)/780-(opp.plan.press==='high'?.07:opp.plan.press==='low'?-.025:0)-(s.plan.tempo==='quick'?.025:0)+(m.realismVersion===1&&m.venue==='league'?(k==='home'?.018:-.018):0),.38,.98);
   const ok=rand(m)<prob;pitch.steps.push({kind:'pass',actor:carrier.id,target:q.id,defender:marker.id,from:ball.slice(),to:q.at.slice(),ok});if(!ok){regain(marker,q.at);break;}passer=carrier.id;carrier=q;ball=q.at.slice();
@@ -304,13 +345,16 @@ function spatialStats(m,k){const events=m.events.filter(e=>e.pitch&&e.side===k),
 function validateSpatial(m){
  const bad=()=>{throw Error('state');};if(m.spatialVersion!==1||m.engineVersion!==1||m.basic!==1||m.balanceVersion!==2||m.calibration!==1||!m.origin||!Array.isArray(m.orders)||m.orders.length>17||!Number.isInteger(m.origin.rng)||m.origin.rng<1||m.origin.rng>4294967295||!Array.isArray(m.aiSides)||m.aiSides.length<1||m.aiSides.length>2||new Set(m.aiSides).size!==m.aiSides.length||m.aiSides.some(k=>!['home','away'].includes(k)))bad();
  if(m.realismVersion!==undefined&&(m.realismVersion!==1||!['league','neutral'].includes(m.venue))||m.realismVersion===undefined&&m.venue!==undefined)bad();
- if(m.chanceQualityVersion!==undefined&&(m.chanceQualityVersion!==1||m.realismVersion!==1||m.venue!=='league'))bad();
- if(m.progressionVersion!==undefined&&(m.progressionVersion!==1||m.realismVersion!==1||m.venue!=='league'))bad();
+ if(m.chanceQualityVersion!==undefined&&(m.chanceQualityVersion!==1||m.realismVersion!==1||(m.venue!=='league'&&m.unifiedMatchVersion!==1)))bad();
+ if(m.progressionVersion!==undefined&&(m.progressionVersion!==1||m.realismVersion!==1||(m.venue!=='league'&&m.unifiedMatchVersion!==1)))bad();
+ if(m.teamShapeVersion!==undefined&&(m.teamShapeVersion!==1||m.progressionVersion!==1||m.realismVersion!==1||(m.venue!=='league'&&m.unifiedMatchVersion!==1)))bad();
+ if(m.keeperSupportVersion!==undefined&&(m.keeperSupportVersion!==1||m.teamShapeVersion!==1||(m.venue!=='league'&&m.unifiedMatchVersion!==1)))bad();
+ if(m.unifiedMatchVersion!==undefined&&(m.unifiedMatchVersion!==1||m.realismVersion!==1||m.chanceQualityVersion!==1||m.progressionVersion!==1||m.teamShapeVersion!==1||m.keeperSupportVersion!==1))bad();
  const t=minute(m);if(!Number.isInteger(t)||t<0||t>90||t%5||m.half!==Math.floor(t/45)||!Array.isArray(m.events)||m.events.length>900)bad();
  const allPlayers=[...(m.home?.players||[]),...(m.away?.players||[])],prepared=allPlayers.some(p=>p.preparation!==undefined);if(prepared&&allPlayers.some(p=>!validPreparation(p.preparation)))bad();
  const teams={},o=m.origin.sides;for(const k of ['home','away']){const s=m[k],z=o?.[k];if(!s||!Array.isArray(s.players)||!z||!Array.isArray(z.energy)||!Array.isArray(z.minutes)||z.energy.length!==s.players.length||z.minutes.length!==s.players.length||z.energy.some(v=>!Number.isFinite(v)||v<0||v>100)||z.minutes.some(v=>!Number.isSafeInteger(v)||v<0)||!Array.isArray(z.restricted)||!Array.isArray(s.blocked)||s.players.some(p=>p.conditionFactor!==undefined&&(!Number.isFinite(p.conditionFactor)||p.conditionFactor<.94||p.conditionFactor>1.06)))bad();const ids=new Set(s.players.map(p=>p.id));if(ids.size!==s.players.length||new Set(z.restricted).size!==z.restricted.length||new Set(s.blocked).size!==s.blocked.length||z.restricted.some(id=>!ids.has(id))||s.blocked.some(id=>!ids.has(id)||!z.restricted.includes(id)))bad();teams[k]={id:s.id,name:s.name,players:s.players.map((p,i)=>({...p,energy:z.energy[i],minutes:z.minutes[i]}))};}
  const managed=['home','away'].find(k=>!m.aiSides.includes(k));if(m.assistantMode!==undefined&&(!managed||!['auto','semi'].includes(m.assistantMode)))bad();const basic=Object.fromEntries(['home','away'].map(k=>[k,{blocked:m[k].blocked,restricted:o[k].restricted,absentRoles:m[k].absentRoles}]));
- const r=create(teams.home,teams.away,o.home.xi,o.away.xi,o.home.plan,o.away.plan,m.origin.rng,basic,2,{version:1,calibration:1,spatial:1,managedId:managed?m[managed].id:'__ai__',...(m.assistantMode?{assistantMode:m.assistantMode}:{}),...(m.realismVersion===1?{realism:1,venue:m.venue}:{}),...(m.chanceQualityVersion===1?{chanceQuality:1}:{}),...(m.progressionVersion===1?{progression:1}:{})});
+ const r=create(teams.home,teams.away,o.home.xi,o.away.xi,o.home.plan,o.away.plan,m.origin.rng,basic,2,{version:1,calibration:1,spatial:1,managedId:managed?m[managed].id:'__ai__',...(m.assistantMode?{assistantMode:m.assistantMode}:{}),...(m.realismVersion===1?{realism:1,venue:m.venue}:{}),...(m.unifiedMatchVersion===1?{unified:1}:{...(m.chanceQualityVersion===1?{chanceQuality:1}:{}),...(m.progressionVersion===1?{progression:1}:{}),...(m.teamShapeVersion===1?{teamShape:1}:{}),...(m.keeperSupportVersion===1?{keeperSupport:1}:{})})});
  let last=0;for(const order of m.orders){if(!managed||order.side!==managed||!Number.isInteger(order.minute)||order.minute<=last||order.minute>t||order.minute%5)bad();spatialRun(r,order.minute,true);spatialCoach(r,order.side,order.plan,order.changes,order.duties);r.orders.push(clone(order));last=order.minute;}
  if(t>last)spatialRun(r,t,m.minute!==undefined);if(m.minute===undefined)delete r.minute;
  // Compare structural content, independent of JSON property ordering.
@@ -321,7 +365,7 @@ function validateSpatial(m){
 // at each actual journal event, then generate the same positions used by physics.
 function spatialFrames(m,{from=0,highlights=false}={}){if(m.spatialVersion!==1)return [];const sides={};for(const k of ['home','away'])sides[k]={xi:m.origin.sides[k].xi.slice(),plan:copyPlan(m.origin.sides[k].plan),inactive:[],duties:{}};const frames=[],goals=[0,0];
  for(const e of m.events){const s=sides[e.side],op=otherSide(e.side);
-  if((e.pitch||e.pitchSet)&&e.minute>from&&(!highlights||e.type==='shot'))for(const step of (e.pitch?e.pitch.steps:[e.pitchSet])){const positions={};for(const k of ['home','away'])positions[k]=spatialPositions(sides[k],k,step.from,k===e.side?step.actor:null,k===e.side);frames.push({minute:e.minute,side:e.side,kind:step.kind,actor:step.actor,target:step.target??null,defender:step.defender,from:step.from,to:step.to,ok:step.ok,outcome:step.kind==='shot'?e.outcome:null,source:e.source||null,score:goals.slice(),positions});}
+  if((e.pitch||e.pitchSet)&&e.minute>from&&(!highlights||e.type==='shot'))for(const step of (e.pitch?e.pitch.steps:[e.pitchSet])){const positions={};for(const k of ['home','away'])positions[k]=teamPositions(m,sides[k],k,step.from,k===e.side?step.actor:null,k===e.side);frames.push({minute:e.minute,side:e.side,kind:step.kind,actor:step.actor,target:step.target??null,defender:step.defender,from:step.from,to:step.to,ok:step.ok,outcome:step.kind==='shot'?e.outcome:null,source:e.source||null,score:goals.slice(),positions});}
   if(e.type==='shot'&&e.outcome==='goal')goals[e.side==='home'?0:1]++;
   if(e.type==='sub'){s.xi[s.xi.indexOf(e.out)]=e.in;}else if(e.type==='injury'||e.type==='card'&&e.card==='red')s.inactive.push(e.player);else if(e.type==='reform'){s.xi=e.xi.slice();s.plan=checkPlan({...s.plan,formation:e.to});}else if(e.type==='tactic')s.plan[e.key]=e.to;else if(e.type==='duty')s.duties[e.player]=e.to;
  }
@@ -329,7 +373,7 @@ function spatialFrames(m,{from=0,highlights=false}={}){if(m.spatialVersion!==1)r
 }
 
 function validateBasic(m){
- if(m.spatialVersion!==undefined)return validateSpatial(m);if(m.progressionVersion!==undefined||m.chanceQualityVersion!==undefined||m.realismVersion!==undefined||m.venue!==undefined||m.assistantMode!==undefined||m.origin!==undefined||m.orders!==undefined||m.flow!==undefined||['home','away'].some(k=>m[k]?.players?.some(p=>p.preparation!==undefined)))throw Error('state');
+ if(m.spatialVersion!==undefined)return validateSpatial(m);if(m.unifiedMatchVersion!==undefined||m.keeperSupportVersion!==undefined||m.teamShapeVersion!==undefined||m.progressionVersion!==undefined||m.chanceQualityVersion!==undefined||m.realismVersion!==undefined||m.venue!==undefined||m.assistantMode!==undefined||m.origin!==undefined||m.orders!==undefined||m.flow!==undefined||['home','away'].some(k=>m[k]?.players?.some(p=>p.preparation!==undefined)))throw Error('state');
  if(m.calibration!==undefined&&(m.engineVersion!==1||m.calibration!==1))throw Error('state');
  if(m.balanceVersion!==undefined&&(![1,2].includes(m.balanceVersion)||m.basic!==1))throw Error('state');if(m.engineVersion!==undefined&&(m.engineVersion!==1||m.basic!==1||m.balanceVersion!==2||!Array.isArray(m.aiSides)||m.aiSides.length<1||new Set(m.aiSides).size!==m.aiSides.length||m.aiSides.some(k=>!['home','away'].includes(k)||m[k]?.plan?.advancedVersion!==1))||m.engineVersion===undefined&&m.aiSides!==undefined)throw Error('state');if(m.basic===undefined)return null;if(m.basic!==1)throw Error('state');
  const bad=()=>{throw Error('state');},keys=['home','away'],active={},xi={},used={},ended={},yellow={},minutes={home:0,away:0};let last=0;const attacks=new Map(),aiSubs=new Set(),initial={};

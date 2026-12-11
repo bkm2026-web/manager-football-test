@@ -1,0 +1,138 @@
+[
+  {
+    "phase": "holdout",
+    "context": 0,
+    "variant": "attack-lane",
+    "matchesEach": 288,
+    "checks": {
+      "draw": true,
+      "zero": true,
+      "goals": true,
+      "transition": true,
+      "entries": true,
+      "firstScorerLoss": true,
+      "halfLeaderLoss": true,
+      "cover": true,
+      "margin": true,
+      "forward": true,
+      "finalBlocked": true,
+      "overallBlocked": true,
+      "finalCompletion": true,
+      "finalShots": true
+    },
+    "pass": true
+  },
+  {
+    "phase": "holdout",
+    "context": 0,
+    "variant": "lane",
+    "matchesEach": 288,
+    "checks": {
+      "draw": true,
+      "zero": true,
+      "goals": true,
+      "transition": true,
+      "entries": true,
+      "firstScorerLoss": true,
+      "halfLeaderLoss": true,
+      "cover": true,
+      "margin": true,
+      "finalBlocked": false,
+      "forward": true,
+      "finalCompletion": true,
+      "finalShots": true
+    },
+    "pass": false
+  },
+  {
+    "phase": "holdout",
+    "context": 0,
+    "variant": "keeper-micro",
+    "matchesEach": 288,
+    "checks": {
+      "draw": true,
+      "zero": true,
+      "goals": true,
+      "transition": true,
+      "entries": true,
+      "firstScorerLoss": true,
+      "halfLeaderLoss": true,
+      "cover": true,
+      "margin": true,
+      "short": true,
+      "medium": true,
+      "gkPass": true,
+      "forward": true,
+      "finalShots": true
+    },
+    "pass": true
+  },
+  {
+    "phase": "holdout",
+    "context": 1,
+    "variant": "attack-lane",
+    "matchesEach": 288,
+    "checks": {
+      "draw": true,
+      "zero": true,
+      "goals": true,
+      "transition": true,
+      "entries": true,
+      "firstScorerLoss": true,
+      "halfLeaderLoss": true,
+      "cover": true,
+      "margin": true,
+      "forward": true,
+      "finalBlocked": true,
+      "overallBlocked": true,
+      "finalCompletion": true,
+      "finalShots": true
+    },
+    "pass": true
+  },
+  {
+    "phase": "holdout",
+    "context": 1,
+    "variant": "lane",
+    "matchesEach": 288,
+    "checks": {
+      "draw": true,
+      "zero": true,
+      "goals": true,
+      "transition": true,
+      "entries": true,
+      "firstScorerLoss": true,
+      "halfLeaderLoss": true,
+      "cover": true,
+      "margin": true,
+      "finalBlocked": false,
+      "forward": true,
+      "finalCompletion": true,
+      "finalShots": true
+    },
+    "pass": false
+  },
+  {
+    "phase": "holdout",
+    "context": 1,
+    "variant": "keeper-micro",
+    "matchesEach": 288,
+    "checks": {
+      "draw": true,
+      "zero": true,
+      "goals": true,
+      "transition": true,
+      "entries": true,
+      "firstScorerLoss": true,
+      "halfLeaderLoss": true,
+      "cover": true,
+      "margin": true,
+      "short": true,
+      "medium": true,
+      "gkPass": true,
+      "forward": true,
+      "finalShots": true
+    },
+    "pass": true
+  }
+]

@@ -1,0 +1,7 @@
+PASS en: Manage preserves historical bytes; open automatically adopts the sole policy; retired selectors absent
+PASS en: default automatic full match equals authoritative current command
+PASS en: semiautomatic control retains the same match rules
+PASS ro: Manage preserves historical bytes; open automatically adopts the sole policy; retired selectors absent
+PASS ro: default automatic full match equals authoritative current command
+PASS ro: semiautomatic control retains the same match rules
+PASS Cup: same engine, neutral venue, no selector
