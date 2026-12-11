@@ -1,0 +1,640 @@
+{
+  "status": "PASS",
+  "checks": [
+    "ro: actual language/currency/theme selection; save isolation",
+    "ro: actual exported file is exact portable JSON",
+    "ro: cancelled restart and delete preserve both careers",
+    "ro: compact conversion preserves JSON and other slots",
+    "ro: corrupt file rejected; actual backup restored into empty slot 3",
+    "ro: 2 full sessions, 8 sections each, 4x CPU throttle, no write, no leftover panel DOM",
+    "en: actual language/currency/theme selection; save isolation",
+    "en: actual exported file is exact portable JSON",
+    "en: cancelled restart and delete preserve both careers",
+    "en: compact conversion preserves JSON and other slots",
+    "en: corrupt file rejected; actual backup restored into empty slot 3",
+    "en: 2 full sessions, 8 sections each, 4x CPU throttle, no write, no leftover panel DOM"
+  ],
+  "errors": [],
+  "navigation": [
+    {
+      "lang": "ro",
+      "cycle": 1,
+      "tab": "home",
+      "ms": 315.8,
+      "geometry": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "cycle": 1,
+      "tab": "match",
+      "ms": 400.8,
+      "geometry": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "cycle": 1,
+      "tab": "squad",
+      "ms": 1623.5,
+      "geometry": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "cycle": 1,
+      "tab": "market",
+      "ms": 1567.3,
+      "geometry": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "cycle": 1,
+      "tab": "finance",
+      "ms": 543.7,
+      "geometry": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "cycle": 1,
+      "tab": "table",
+      "ms": 426.9,
+      "geometry": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "cycle": 1,
+      "tab": "club",
+      "ms": 509.2,
+      "geometry": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "cycle": 1,
+      "tab": "messages",
+      "ms": 286.5,
+      "geometry": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "cycle": 2,
+      "tab": "home",
+      "ms": 365.4,
+      "geometry": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "cycle": 2,
+      "tab": "match",
+      "ms": 316.1,
+      "geometry": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "cycle": 2,
+      "tab": "squad",
+      "ms": 1401.7,
+      "geometry": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "cycle": 2,
+      "tab": "market",
+      "ms": 916.2,
+      "geometry": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "cycle": 2,
+      "tab": "finance",
+      "ms": 244.8,
+      "geometry": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "cycle": 2,
+      "tab": "table",
+      "ms": 274.5,
+      "geometry": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "cycle": 2,
+      "tab": "club",
+      "ms": 360.7,
+      "geometry": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "ro",
+      "cycle": 2,
+      "tab": "messages",
+      "ms": 268.1,
+      "geometry": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "cycle": 1,
+      "tab": "home",
+      "ms": 299.7,
+      "geometry": {
+        "left": 199.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1139.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "cycle": 1,
+      "tab": "match",
+      "ms": 417.3,
+      "geometry": {
+        "left": 199.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1139.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "cycle": 1,
+      "tab": "squad",
+      "ms": 1530.2,
+      "geometry": {
+        "left": 199.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1139.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "cycle": 1,
+      "tab": "market",
+      "ms": 989.3,
+      "geometry": {
+        "left": 199.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1139.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "cycle": 1,
+      "tab": "finance",
+      "ms": 306.1,
+      "geometry": {
+        "left": 199.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1139.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "cycle": 1,
+      "tab": "table",
+      "ms": 306.4,
+      "geometry": {
+        "left": 199.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1139.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "cycle": 1,
+      "tab": "club",
+      "ms": 469.0,
+      "geometry": {
+        "left": 199.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1139.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "cycle": 1,
+      "tab": "messages",
+      "ms": 257.4,
+      "geometry": {
+        "left": 199.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1139.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "cycle": 2,
+      "tab": "home",
+      "ms": 300.0,
+      "geometry": {
+        "left": 199.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1139.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "cycle": 2,
+      "tab": "match",
+      "ms": 286.6,
+      "geometry": {
+        "left": 199.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1139.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "cycle": 2,
+      "tab": "squad",
+      "ms": 1094.0,
+      "geometry": {
+        "left": 199.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1139.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "cycle": 2,
+      "tab": "market",
+      "ms": 841.8,
+      "geometry": {
+        "left": 199.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1139.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "cycle": 2,
+      "tab": "finance",
+      "ms": 322.0,
+      "geometry": {
+        "left": 199.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1139.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "cycle": 2,
+      "tab": "table",
+      "ms": 307.7,
+      "geometry": {
+        "left": 199.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1139.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "cycle": 2,
+      "tab": "club",
+      "ms": 457.7,
+      "geometry": {
+        "left": 199.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1139.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "lang": "en",
+      "cycle": 2,
+      "tab": "messages",
+      "ms": 319.2,
+      "geometry": {
+        "left": 199.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1139.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "lang": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "cycle": 1,
+      "openMs": 264.1,
+      "panelNodesAfterClose": 0
+    },
+    {
+      "lang": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "cycle": 2,
+      "openMs": 263.6,
+      "panelNodesAfterClose": 0
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1366,
+        768
+      ],
+      "cycle": 1,
+      "openMs": 258.3,
+      "panelNodesAfterClose": 0
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1366,
+        768
+      ],
+      "cycle": 2,
+      "openMs": 238.3,
+      "panelNodesAfterClose": 0
+    }
+  ],
+  "limits": "Chromium DOM, injected actual local resources, synthetic storage and 4x CDP CPU throttle; no physical device or PWA.",
+  "browser": "144.0.7559.96"
+}

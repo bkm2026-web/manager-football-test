@@ -1,0 +1,5 @@
+PASS Current startup entry (39 loaded scripts; current alias checked once)
+PASS Local runtime resources (70 unique local files read so far)
+PASS JavaScript syntax (40 files + 1 inline scripts, no execution)
+PASS Current cache inventory (72 asset digests in one comparison)
+Static essentials: 4/4 control groups PASS; 73 unique files read. No historical or live-browser tests.

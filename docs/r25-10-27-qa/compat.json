@@ -1,0 +1,271 @@
+{
+  "status": "PASS",
+  "archive": "MF-Football-World-R25.10.24-Repo-Complet.zip",
+  "restores": 104,
+  "continuations": 14,
+  "cupContinuations": 2,
+  "adoptions": 22,
+  "retired": 70,
+  "cases": [
+    {
+      "country": "AND",
+      "label": "opening-ready",
+      "format": "mf-r25.10.14"
+    },
+    {
+      "country": "AND",
+      "label": "league-live-0",
+      "format": "mf-r25.10.15"
+    },
+    {
+      "country": "AND",
+      "label": "league-half-0",
+      "format": "mf-r25.10.15"
+    },
+    {
+      "country": "AND",
+      "label": "league-report-0",
+      "format": "mf-r25.10.15"
+    },
+    {
+      "country": "AND",
+      "label": "league-live-1",
+      "format": "mf-r25.10.16"
+    },
+    {
+      "country": "AND",
+      "label": "league-half-1",
+      "format": "mf-r25.10.16"
+    },
+    {
+      "country": "AND",
+      "label": "league-report-1",
+      "format": "mf-r25.10.16"
+    },
+    {
+      "country": "AND",
+      "label": "league-live-2",
+      "format": "mf-r25.10.18"
+    },
+    {
+      "country": "AND",
+      "label": "league-half-2",
+      "format": "mf-r25.10.18"
+    },
+    {
+      "country": "AND",
+      "label": "league-report-2",
+      "format": "mf-r25.10.18"
+    },
+    {
+      "country": "AND",
+      "label": "league-live-3",
+      "format": "mf-r25.10.22"
+    },
+    {
+      "country": "AND",
+      "label": "league-half-3",
+      "format": "mf-r25.10.22"
+    },
+    {
+      "country": "AND",
+      "label": "league-report-3",
+      "format": "mf-r25.10.22"
+    },
+    {
+      "country": "AND",
+      "label": "league-live-4",
+      "format": "mf-r25.10.23"
+    },
+    {
+      "country": "AND",
+      "label": "league-half-4",
+      "format": "mf-r25.10.23"
+    },
+    {
+      "country": "AND",
+      "label": "league-report-4",
+      "format": "mf-r25.10.23"
+    },
+    {
+      "country": "AND",
+      "label": "league-live-5",
+      "format": "mf-r25.10.24"
+    },
+    {
+      "country": "AND",
+      "label": "league-half-5",
+      "format": "mf-r25.10.24"
+    },
+    {
+      "country": "AND",
+      "label": "league-report-5",
+      "format": "mf-r25.10.24"
+    },
+    {
+      "country": "AND",
+      "label": "league-live-6",
+      "format": "mf-r25.10.24"
+    },
+    {
+      "country": "AND",
+      "label": "league-half-6",
+      "format": "mf-r25.10.24"
+    },
+    {
+      "country": "AND",
+      "label": "league-report-6",
+      "format": "mf-r25.10.24"
+    },
+    {
+      "country": "AND",
+      "label": "cup-ready",
+      "format": "mf-r25.10.24"
+    },
+    {
+      "country": "AND",
+      "label": "cup-live",
+      "format": "mf-r25.10.24"
+    },
+    {
+      "country": "AND",
+      "label": "cup-report",
+      "format": "mf-r25.10.24"
+    },
+    {
+      "country": "ROU",
+      "label": "opening-ready",
+      "format": "mf-r25.10.14"
+    },
+    {
+      "country": "ROU",
+      "label": "league-live-0",
+      "format": "mf-r25.10.15"
+    },
+    {
+      "country": "ROU",
+      "label": "league-half-0",
+      "format": "mf-r25.10.15"
+    },
+    {
+      "country": "ROU",
+      "label": "league-report-0",
+      "format": "mf-r25.10.15"
+    },
+    {
+      "country": "ROU",
+      "label": "league-live-1",
+      "format": "mf-r25.10.16"
+    },
+    {
+      "country": "ROU",
+      "label": "league-half-1",
+      "format": "mf-r25.10.16"
+    },
+    {
+      "country": "ROU",
+      "label": "league-report-1",
+      "format": "mf-r25.10.16"
+    },
+    {
+      "country": "ROU",
+      "label": "league-live-2",
+      "format": "mf-r25.10.18"
+    },
+    {
+      "country": "ROU",
+      "label": "league-half-2",
+      "format": "mf-r25.10.18"
+    },
+    {
+      "country": "ROU",
+      "label": "league-report-2",
+      "format": "mf-r25.10.18"
+    },
+    {
+      "country": "ROU",
+      "label": "league-live-3",
+      "format": "mf-r25.10.22"
+    },
+    {
+      "country": "ROU",
+      "label": "league-half-3",
+      "format": "mf-r25.10.22"
+    },
+    {
+      "country": "ROU",
+      "label": "league-report-3",
+      "format": "mf-r25.10.22"
+    },
+    {
+      "country": "ROU",
+      "label": "league-live-4",
+      "format": "mf-r25.10.23"
+    },
+    {
+      "country": "ROU",
+      "label": "league-half-4",
+      "format": "mf-r25.10.23"
+    },
+    {
+      "country": "ROU",
+      "label": "league-report-4",
+      "format": "mf-r25.10.23"
+    },
+    {
+      "country": "ROU",
+      "label": "league-live-5",
+      "format": "mf-r25.10.24"
+    },
+    {
+      "country": "ROU",
+      "label": "league-half-5",
+      "format": "mf-r25.10.24"
+    },
+    {
+      "country": "ROU",
+      "label": "league-report-5",
+      "format": "mf-r25.10.24"
+    },
+    {
+      "country": "ROU",
+      "label": "league-live-6",
+      "format": "mf-r25.10.24"
+    },
+    {
+      "country": "ROU",
+      "label": "league-half-6",
+      "format": "mf-r25.10.24"
+    },
+    {
+      "country": "ROU",
+      "label": "league-report-6",
+      "format": "mf-r25.10.24"
+    },
+    {
+      "country": "ROU",
+      "label": "cup-ready",
+      "format": "mf-r25.10.24"
+    },
+    {
+      "country": "ROU",
+      "label": "cup-live",
+      "format": "mf-r25.10.24"
+    },
+    {
+      "country": "ROU",
+      "label": "cup-report",
+      "format": "mf-r25.10.24"
+    },
+    {
+      "country": "AND",
+      "label": "docs/r25-10-3-qa/fixture-AND-20.json",
+      "format": "mf-r25.9"
+    },
+    {
+      "country": "AND",
+      "label": "docs/r25-10-5-qa/fixtures/and-50-input.json",
+      "format": "mf-r25.10.4"
+    }
+  ]
+}

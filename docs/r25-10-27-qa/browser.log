@@ -1,0 +1,12 @@
+PASS ro: actual language/currency/theme selection; save isolation
+PASS ro: actual exported file is exact portable JSON
+PASS ro: cancelled restart and delete preserve both careers
+PASS ro: compact conversion preserves JSON and other slots
+PASS ro: corrupt file rejected; actual backup restored into empty slot 3
+PASS ro: 2 full sessions, 8 sections each, 4x CPU throttle, no write, no leftover panel DOM
+PASS en: actual language/currency/theme selection; save isolation
+PASS en: actual exported file is exact portable JSON
+PASS en: cancelled restart and delete preserve both careers
+PASS en: compact conversion preserves JSON and other slots
+PASS en: corrupt file rejected; actual backup restored into empty slot 3
+PASS en: 2 full sessions, 8 sections each, 4x CPU throttle, no write, no leftover panel DOM
