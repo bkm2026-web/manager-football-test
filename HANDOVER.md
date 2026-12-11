@@ -1,3 +1,43 @@
+# Predare R25.10.3.2 — Advanced UI/UX Redesign
+
+**Implementare cumulativă; candidat nepublicat.** Bază: R25.10.3.1, SHA-256 `43c2ab5ed35d0ad9ac4c650743fd60c6c2880a2555d2d9ea2572094d3ac2cc4d`, 1.935 fișiere în arhiva sursă. Versiunea curentă păstrează istoricul, cele trei sloturi, Advanced implicit, opt teme, RO/EN, șase monede, orientarea landscape obligatorie și imaginea Campus.
+
+## Ce s-a implementat
+
+- Start compact: identitatea vizuală existentă, trei cariere și setări globale, cu etichete scurte pentru continuare, administrare, creare și restaurare.
+- Administrare compactă: identitate și indicatori în antet, patru acțiuni principale, subpagini pentru stocare, inventarul Advanced și restaurare.
+- Navigare reutilizabilă: meniu lateral global și meniuri interioare retractabile, pictograme cu etichete sau numai pictograme; conținutul folosește lățimea eliberată.
+- Profiluri, filtre, detalii financiare, pregătirea meciului și Campus: secțiuni selectabile cu comenzile și nodurile originale păstrate.
+- Selectoare globale tematice pentru limbă, monedă și toate cele opt interfețe; select-urile originale rămân sursa valorii și a handler-elor de schimbare.
+
+## Puncte de integrare
+
+`js/r25-ui-workspace.js` expune `MFWWorkspace.career`, `enhance`, `reveal` și `reset`. Preferința `mf.interface.sidebar.v1` are valorile `collapsed` și `expanded`; în lipsa unei preferințe, meniul este restrâns la lățimi de cel mult 900 px. Această cheie este independentă de cariere. Selecția subpaginii se păstrează în memorie la reafișare și se resetează la deschiderea/închiderea carierei. `reveal` face vizibilă pagina părinte înainte de deschiderea unui context intern.
+
+`js/r25-manage-workspace.js` generează numai prezentarea administrării. Comenzile `export`, `restart`, `delete`, `storage-standard` și `storage-compact` continuă să folosească handler-ele existente. Copiile deteriorate și importul în slotul gol rămân în fluxurile de recuperare originale.
+
+`js/r25-start-workspace.js` compactează intrarea și adaugă proxy-uri tematice pentru selectoarele globale. Schimbările trec prin evenimentele `input`/`change` ale controalelor sursă; selectarea valorii deja active nu emite o schimbare suplimentară. Dialogul restabilește focusul și se închide cu Escape. Cele trei module au foi CSS separate, încărcate după stilurile istorice.
+
+## Dovezi și limite
+
+Verificarea finală `npm test`, după regenerarea inventarului PWA și ultimele corecții runtime, a încheiat **165/165** teste funcționale și **4/4** grupe statice; jurnalul este `docs/r25-10-3-2-qa/npm-test.log`. Raportul principal `docs/r25-10-3-2-qa/ui-browser.json` consemnează **PASS**, Chromium **156.0.8078.129**, **14 verificări**, **104 măsurători** și **0 erori de pagină**. Matricea include Start și Administrare în RO/EN, opt teme, la 732×292, 844×390 și 1366×768. Navigarea, preferințele și anularea restartului/ștergerii păstrează octeții salvărilor în scenariile verificate.
+
+Probele finale suplimentare consemnează **10 verificări de navigare** și **12 verificări cu atingere emulată**, inclusiv reafișarea profilului unei oferte după schimbarea unei selecții, păstrarea subpaginii și octeții salvărilor identici. Vezi [raportul de versiune](docs/r25-10-3-2-release.md). Rapoartele istorice nu se adună la rezultatele versiunii curente. Browserul este automatizat cu resurse locale și stocare sintetică; Android fizic, Drive, cota reală și instalarea/actualizarea PWA offline nu au fost validate prin aceste probe.
+
+Reproducere: `npm test`, `npm run test:browser`, `npm run test:touch`; setează `MF_CHROMIUM` dacă executabilul Chromium nu este în locația implicită. La schimbări runtime, regenerează inventarul cu `npm run pwa:generate` înaintea verificării statice finale.
+
+Nu s-a efectuat publicare sau merge. Roadmap-ul original rămâne 10/10; această livrare este mentenanța UI/UX cerută de proprietar, fără un milestone sau checkpoint suplimentar.
+
+---
+
+# Manager Football World — R25.10.3.1 UI/UX Fix & Polish
+
+Candidat nepublicat, la cererea proprietarului după capturile Android R25.10.2. Corectează suprapunerea Standings și fluxul de derulare Squad, retușează comenzile pre-match și introduce picker tematic compact în panoul carierei. Advanced este implicit în carierele noi; cele existente unificate se actualizează automat la limita sportivă sigură, fără debit/RNG/reset, fără rescrierea meciurilor începute; lumea la început de sezon. Administrarea/exportul înainte de joc sunt read-only; exportă o copie pentru compatibilitate înapoi. Motorul istoric și formatele sunt păstrate. 165/165 funcționale, 4/4 statice, 30/30 stări istorice, 129/129 măsurători browser, 4/4 probe tactile emulate. Nu confunda emularea cu testul Android fizic. Vezi `docs/r25-10-3-1-release.md` și `docs/r25-10-3-1-qa/`. Mentenanță, 10/10 milestone-uri originale, fără publicare/merge; Audit IV economic rămâne următorul după acceptarea UI/UX.
+
+Reproducere: `npm test`, `npm run test:browser`, `npm run test:touch`. Instrucțiunile istorice de activare manuală sunt înlocuite de politica de mai sus în interfața curentă; rămân valabile în API-ul istoric pentru reproducerea testelor.
+
+---
+
 # Manager Football World — R25.10.3 Advanced Audit III
 
 R25.10.3 — Advanced Audit III, candidat nepublicat. Reduce parcurgerile istoricului extern și copiile de navigare, optimizează măsurarea salvărilor, afișează dimensiunile celor trei sloturi și eliberează DOM/referințe la închiderea carierei. Formatele, codec-ul, economia și regulile sportive sunt neschimbate. 160/160 funcționale, 4/4 statice, 30/30 stări istorice, 32/32 geometrie în Chromium izolat; 20 salvări anuale identice, carieră candidat 30 sezoane. Restanțe S30: 32.567 EUR într-un singur traseu QA. HTTP localhost blocat; PWA, cota reală, Drive și dispozitive fizice nevalidate. Vezi `docs/r25-10-3-release.md` și `docs/r25-10-3-qa/`. 10/10 milestone-uri originale rămân neschimbate; fără merge/publicare fără acord explicit.

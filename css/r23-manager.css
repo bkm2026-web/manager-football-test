@@ -1549,3 +1549,43 @@ body.mf-manager-only #r23-panel .r24120-drawer .r2482-more{display:none!importan
 [data-r25103-storage-usage] h4{margin:.65rem 0 .25rem;}
 [data-r25103-storage-usage] .r23-event{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;}
 [data-r25103-storage-usage] .r23-event > :last-child{white-space:nowrap;flex-shrink:0;text-align:right;font-variant-numeric:tabular-nums;}
+
+/* R25.10.3.1: home detail modals are independent, intrinsically sized flows.
+   No card-grid row sizing or flex shrinking inside the scrollable sheet. */
+#r23-panel .r251031-home-detail[open]{height:100dvh;max-height:100dvh;box-sizing:border-box}
+#r23-panel .r251031-home-detail>.r251031-flow{display:flex!important;flex-direction:column;flex:1 1 0;align-items:stretch;justify-content:flex-start;min-height:0;max-height:100%;overflow:auto!important;overscroll-behavior:contain;touch-action:pan-y;padding:0 2px max(8px,env(safe-area-inset-bottom));scroll-padding-bottom:12px;gap:6px}
+#r23-panel .r251031-flow>*{flex:0 0 auto!important;min-height:0;max-width:100%;position:relative;inset:auto;transform:none}
+#r23-panel .r251031-flow>.r23-table-wrap{height:auto!important;max-height:none!important;overflow-x:auto;overflow-y:hidden;display:block!important;contain:none}
+#r23-panel .r251031-flow>.r2482-list-row{display:flex!important;height:auto!important;min-height:38px;flex-shrink:0!important}
+#r23-panel .r251031-flow>.r2482-list-row>.r23-btn{flex:0 0 auto;min-height:40px}
+#r23-panel .r251031-flow>h3,#r23-panel .r251031-flow>p{margin:4px 0!important;line-height:1.35}
+/* Pre-match controls can exceed the available Android viewport: scroll from the top,
+   never center an overflowing column (which clips its first actions). */
+#r23-panel .r24130-shell .r24114-match-controls{justify-content:flex-start;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;min-height:0;max-height:100%;scroll-padding-bottom:10px;padding-bottom:8px}
+#r23-panel .r24114-match-controls>*{flex:0 0 auto!important;min-width:0}
+#r23-panel .r24114-match-controls>.r24102-actions{min-height:max-content}
+/* One themed, keyboard-accessible picker for the entire career; the source select
+   remains the single source of truth for all existing command handlers. */
+#r23-panel select.r251031-native-select{display:none!important}
+#r23-panel .r251031-picker-trigger{display:inline-flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;max-width:100%;min-height:36px;padding:5px 9px;border:1px solid var(--mfw-panel-edge,var(--line));border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;white-space:normal}
+#r23-panel .r251031-picker-trigger>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#r23-panel .r251031-picker-trigger>span:last-child{flex:none;color:var(--r2482-accent,var(--ink))}
+#r23-panel .r251031-picker-trigger:disabled{opacity:.55}
+#r23-panel .r251031-market-trigger{display:none}
+#r23-panel .r251031-picker{position:fixed;inset:0;margin:auto;width:min(620px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));height:max-content;padding:10px;box-sizing:border-box;overflow:hidden;border:1px solid var(--mfw-panel-edge,var(--line));border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:0 12px 40px #0006;z-index:10000}
+#r23-panel .r251031-picker[open]{display:flex;flex-direction:column;gap:8px}
+#r23-panel .r251031-picker::backdrop{background:#0009}
+#r23-panel .r251031-picker>header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto;border-bottom:1px solid var(--line);padding-bottom:6px}
+#r23-panel .r251031-picker h2{margin:0!important;font-size:1rem;overflow-wrap:anywhere;min-width:0}
+#r23-panel .r251031-picker>input{flex:0 0 auto;min-height:36px;width:100%;box-sizing:border-box}
+#r23-panel .r251031-picker-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));align-content:start;gap:6px;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:2px}
+#r23-panel .r251031-option{min-height:44px!important;height:auto;min-width:0;padding:6px 8px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;text-align:left;color:var(--ink);background:var(--bg);border:1px solid var(--mfw-panel-edge,var(--line));border-radius:8px;font-size:.85rem}
+#r23-panel .r251031-option[aria-pressed=true]{color:var(--r2482-accent-ink);background:var(--r2482-accent);border-color:var(--r2482-accent);font-weight:700}
+#r23-panel .r251031-option[aria-pressed=true]::before{content:'✓ ';font-weight:bold}
+#r23-panel .r251031-option:focus-visible,#r23-panel .r251031-picker-trigger:focus-visible{outline:2px solid var(--r2482-accent);outline-offset:2px}
+@media (min-width:640px) and (orientation:landscape) and (max-height:500px){
+ #r23-panel .r251031-market-trigger{display:inline-flex;grid-column:3;grid-row:1;max-width:145px;flex:0 1 auto}
+ #r23-panel .r251031-picker{width:min(620px,calc(100vw - 24px));gap:5px;padding:7px}
+ #r23-panel .r251031-picker-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ #r23-panel .r251031-picker-trigger{min-height:32px;padding:3px 6px;font-size:.78rem}
+}

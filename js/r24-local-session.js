@@ -5,7 +5,7 @@
   if(node)module.exports=api;else root.MFWLocalSession=api;
 })(globalThis,function(C,S,K){
 'use strict';
-function forSlot(adapter,id){
+function forSlot(adapter,id,{autoAdvanced=false}={}){
   const store=S.forSlot(adapter,id), worldId='local:slot:'+id;
   const authority=K.legacyAuthority(worldId), context=authority.context(K.FOUNDER);
   // Receipts only for the life of this session; durable online deduplication is future work.
@@ -22,7 +22,9 @@ function forSlot(adapter,id){
     }
     if(store.raw()!==expectedRaw)throw Error('conflict');
     const state=parsed||S.decode(expectedRaw),result=K.execute(state,i,context);
-    const confirmed=store.commit(expectedRaw,result.nextState);
+    const next=autoAdvanced?C.prepareAdvanced(result.nextState,false):result.nextState;
+    if(next!==result.nextState){const prior=C.advancedIntegration(result.nextState);result.facts.push({type:'advanced.enabled',modules:C.advancedIntegration(next).filter(x=>x.active&&!prior.find(y=>y.id===x.id)?.active).map(x=>x.id)});}
+    const confirmed=store.commit(expectedRaw,next);
     receipts.set(i.commandId,fingerprint);last={id:i.commandId,expected:expectedRaw,raw:confirmed.raw,revision:confirmed.state.rev,facts:JSON.stringify(result.facts)};
     // Only the latest receipt retains save bytes. Older IDs remain reserved until the session closes.
     return {...confirmed,revision:confirmed.state.rev,facts:result.facts,replayed:false};

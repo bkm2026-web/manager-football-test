@@ -1,3 +1,33 @@
+# R25.10.3.2 — Advanced UI/UX Redesign
+
+**Implementat; candidat nepublicat.** Continuare cumulativă pe R25.10.3.1, la cererea proprietarului.
+
+### Interfață și navigare
+
+- Start și cardurile celor trei cariere au compoziție compactă și comenzi scurte, păstrând monograma, artwork-ul și sloganul existente.
+- Administrarea carierei are antet compact și patru carduri de acțiune: export, stocare, restart, ștergere. Informațiile detaliate se accesează prin subpaginile Stocare, Advanced și Restaurare.
+- Meniu lateral retractabil pentru cele opt ecrane ale carierei și componentă reutilizabilă pentru subpagini, profiluri și detalii. Starea pictograme/pictograme cu etichete se sincronizează și se salvează în preferința separată `mf.interface.sidebar.v1`.
+- Filtrele și navigarea Transferuri/Scouting, secțiunile profilului, pregătirea meciului, Finanțe și Campus folosesc spațiul lateral și păstrează comenzile originale.
+- Selectoare globale tematice pentru limbă, monedă și interfață, cu stare selectată, tastatură, Escape și revenirea focusului. Opt teme, RO/EN și șase monede păstrate.
+- Deschiderea unui context intern dezvăluie subpagina necesară; selecția secțiunii supraviețuiește reafișării în aceeași sesiune.
+- Resursele noilor module sunt înregistrate în intrările aplicației și inventarul PWA al versiunii.
+
+### Compatibilitate și verificare
+
+Motorul sportiv, formulele economice și formatele salvărilor păstrează implementarea existentă. Advanced rămâne implicit, fără comutatoare tehnice noi. Acțiunile de restart, ștergere și format local păstrează confirmările și handler-ele existente. Modificările de navigare nu sunt comenzi sportive.
+
+Regresia funcțională de integrare: **165/165**. Raportul principal browser: **104 măsurători**, **14 verificări**, **0 erori JavaScript**, cu verificarea identității octeților salvărilor la navigare. Rezultatele finale ale validării, inclusiv retușurile ulterioare de layout, sunt documentate în `docs/r25-10-3-2-release.md` și `docs/r25-10-3-2-qa/`. Emularea nu constituie test pe Android fizic sau validare Drive/PWA offline. Fără publicare sau merge; cele zece milestone-uri originale sunt păstrate.
+
+---
+
+# Manager Football World — R25.10.3.1 UI/UX Fix & Polish
+
+Candidat nepublicat, la cererea proprietarului după capturile Android R25.10.2. Corectează suprapunerea Standings și fluxul de derulare Squad, retușează comenzile pre-match și introduce picker tematic compact în panoul carierei. Advanced este implicit în carierele noi; cele existente unificate se actualizează automat la limita sportivă sigură, fără debit/RNG/reset, fără rescrierea meciurilor începute; lumea la început de sezon. Administrarea/exportul înainte de joc sunt read-only; exportă o copie pentru compatibilitate înapoi. Motorul istoric și formatele sunt păstrate. 165/165 funcționale, 4/4 statice, 30/30 stări istorice, 129/129 măsurători browser, 4/4 probe tactile emulate. Nu confunda emularea cu testul Android fizic. Vezi `docs/r25-10-3-1-release.md` și `docs/r25-10-3-1-qa/`. Mentenanță, 10/10 milestone-uri originale, fără publicare/merge; Audit IV economic rămâne următorul după acceptarea UI/UX.
+
+Reproducere: `npm test`, `npm run test:browser`, `npm run test:touch`. Instrucțiunile istorice de activare manuală sunt înlocuite de politica de mai sus în interfața curentă; rămân valabile în API-ul istoric pentru reproducerea testelor.
+
+---
+
 # Manager Football World — R25.10.3 Advanced Audit III
 
 R25.10.3 — Advanced Audit III, candidat nepublicat. Reduce parcurgerile istoricului extern și copiile de navigare, optimizează măsurarea salvărilor, afișează dimensiunile celor trei sloturi și eliberează DOM/referințe la închiderea carierei. Formatele, codec-ul, economia și regulile sportive sunt neschimbate. 160/160 funcționale, 4/4 statice, 30/30 stări istorice, 32/32 geometrie în Chromium izolat; 20 salvări anuale identice, carieră candidat 30 sezoane. Restanțe S30: 32.567 EUR într-un singur traseu QA. HTTP localhost blocat; PWA, cota reală, Drive și dispozitive fizice nevalidate. Vezi `docs/r25-10-3-release.md` și `docs/r25-10-3-qa/`. 10/10 milestone-uri originale rămân neschimbate; fără merge/publicare fără acord explicit.

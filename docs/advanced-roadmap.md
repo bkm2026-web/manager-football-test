@@ -1,3 +1,15 @@
+# Manager Football World — Advanced Roadmap, R25.10.3.2
+
+**Cele 10 milestone-uri originale rămân implementate.** R25.10.3.2 — **Advanced UI/UX Redesign** este mentenanța de interfață cerută de proprietar, implementată ca livrare cumulativă, candidat nepublicat. Nu este milestone 11 și nu schimbă ordinea, numele sau scopul celor zece etape din tabelul original de mai jos.
+
+Start și Administrare sunt compacte; navigarea laterală globală și internă este retractabilă, cu preferință separată de salvări; selectorii globali pentru limbă, monedă și temă folosesc prezentarea jocului. Cele opt teme, RO/EN, șase monede, trei sloturi, landscape obligatoriu, desktop, artwork-ul Campus și politica Advanced implicit sunt păstrate. Interfața folosește motorul, economia și formatele existente.
+
+Regresia funcțională de integrare are 165/165 teste trecute, iar raportul principal browser acoperă 104 măsurători, inclusiv matricea Start/Administrare și cele opt secțiuni ale carierei, cu verificarea conservării octeților salvării. Dovezile finale și limitele sunt în `docs/r25-10-3-2-release.md`. QA automatizat și emularea nu certifică dispozitivul Android fizic, Drive sau PWA offline.
+
+Audit IV economic rămâne lucrarea de mentenanță economică deja identificată; acest redesign nu o declară realizată și nu introduce un checkpoint nou. Nu s-a publicat și nu s-a făcut merge. Istoricul roadmap-ului este păstrat integral mai jos.
+
+---
+
 # Manager Football World - Advanced Roadmap
 
 Planul original de 10 milestone-uri, reconfirmat explicit de proprietar dupa R25.2. Acesta este planul curent si sursa de adevar pentru ordinea si denumirile etapelor Advanced. Documentele istorice raman neschimbate; denumirea istorica Personality & Dynamics este inlocuita de R25.3 Training & Dynamics.
@@ -28,3 +40,5 @@ R25.10.2 — Advanced Audit II, mentenanță: acoperire defensivă, diagnostic s
 
 
 R25.10.3 — Advanced Audit III: performanță, stocare, memorie și carieră de 30 sezoane. Vezi `docs/r25-10-3-release.md`. Mentenanță, 10/10 milestone-uri neschimbate, nepublicat. Riscul economic și testarea reală PWA/Drive rămân deschise.
+
+R25.10.3.1 — UI/UX Fix & Polish, solicitată după capturile Android: corecții de layout și derulare, pickere compacte, Advanced implicit la fondare și activare automată sigură în carierele unificate existente. Nu adaugă un milestone. Vezi `docs/r25-10-3-1-release.md`. Candidat nepublicat; urmează Audit IV economic după acceptarea corecțiilor pe telefon.

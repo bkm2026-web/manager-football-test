@@ -1,0 +1,101 @@
+{
+  "release": "R25.10.3.1",
+  "status": "PASS",
+  "checks": [
+    "touch taps select outgoing loans; read-only navigation leaves save identical"
+  ],
+  "layout": [
+    {
+      "kind": "standings",
+      "viewport": [
+        732,
+        292
+      ],
+      "before": {
+        "top": 0,
+        "height": 228,
+        "total": 372,
+        "viewport": [
+          732,
+          292
+        ],
+        "touch": 1
+      },
+      "after": {
+        "top": 144,
+        "max": 144
+      }
+    },
+    {
+      "kind": "squad",
+      "viewport": [
+        732,
+        292
+      ],
+      "before": {
+        "top": 0,
+        "height": 228,
+        "total": 296,
+        "viewport": [
+          732,
+          292
+        ],
+        "touch": 1
+      },
+      "after": {
+        "top": 68,
+        "max": 68
+      }
+    },
+    {
+      "kind": "standings",
+      "viewport": [
+        844,
+        390
+      ],
+      "before": {
+        "top": 0,
+        "height": 326,
+        "total": 372,
+        "viewport": [
+          844,
+          390
+        ],
+        "touch": 1
+      },
+      "after": {
+        "top": 46,
+        "max": 46
+      }
+    },
+    {
+      "kind": "squad",
+      "viewport": [
+        844,
+        390
+      ],
+      "before": {
+        "top": 0,
+        "height": 326,
+        "total": 326,
+        "viewport": [
+          844,
+          390
+        ],
+        "touch": 1
+      },
+      "after": {
+        "top": 0,
+        "max": 0
+      }
+    }
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, local assets injected, CSP removed, network blocked.",
+    "Stability, Drive and cloud-save scripts excluded; no HTTP/PWA/device claim.",
+    "Geometry is not a usability, accessibility conformance or long-career benchmark.",
+    "Checks home modal overflow, scroll reachability, custom selectors, real founding and automatic activation."
+  ],
+  "browser": "144.0.7559.96"
+}

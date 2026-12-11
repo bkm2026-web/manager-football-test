@@ -1,0 +1,139 @@
+/* R25.10.3.2 — compact careers and global presentation controls.
+ * Source selects keep their existing handlers. This module never accesses saves. */
+(function (root) {
+ 'use strict';
+ const doc=root.document;
+ if (!doc || root.MFWStartWorkspace) return;
+ const english=()=>root.MFI18n?.getLanguage()==='en';
+ const tr=(ro,en)=>english()?en:ro;
+ const proxies=new WeakMap();
+ let scheduled=false, activePicker=null, initialized=false;
+ function labelFor(select) {
+  if(select.id==='mf-language')return tr('Limbă','Language');
+  if(select.id==='mf-currency')return tr('Monedă','Currency');
+  return tr('Temă interfață','Interface theme');
+ }
+ function measure() {
+  const bar=doc.querySelector('.mf-language-bar');
+  if(bar && bar.getBoundingClientRect().height>0)doc.documentElement.style.setProperty('--r251032-preferences-height',Math.ceil(bar.getBoundingClientRect().height)+'px');
+ }
+ function sync(select,button) {
+  const label=labelFor(select),selected=select.selectedOptions[0]?.textContent.trim()||'';
+  const value=button.querySelector('[data-r251032-value]');
+  if(value.textContent!==selected)value.textContent=selected;
+  button.disabled=select.disabled;
+  button.setAttribute('aria-label',label+': '+selected);
+  button.title=label+': '+selected;
+ }
+ function closePicker(restore=true) {
+  if(!activePicker)return;
+  const {dialog,button}=activePicker;
+  activePicker=null;
+  button.setAttribute('aria-expanded','false');
+  if(dialog.open)dialog.close();
+  dialog.remove();
+  if(restore && button.isConnected)button.focus({preventScroll:true});
+ }
+ function openPicker(select,button) {
+  closePicker(false);
+  const dialog=doc.createElement('dialog');
+  dialog.className='r251032-global-picker';
+  dialog.dataset.mfLanguage='';
+  const header=doc.createElement('header'),title=doc.createElement('h2'),back=doc.createElement('button');
+  title.id='r251032-global-picker-title';title.textContent=labelFor(select);
+  dialog.setAttribute('aria-labelledby',title.id);
+  back.type='button';back.className='r251032-picker-close';back.textContent=tr('Închide','Close');
+  back.addEventListener('click',()=>closePicker());header.append(title,back);
+  const choices=doc.createElement('div');choices.className='r251032-global-options';
+  choices.setAttribute('role','group');choices.setAttribute('aria-label',labelFor(select));
+  const buttons=[];
+  for(const option of select.options){
+   const choice=doc.createElement('button');choice.type='button';choice.className='r251032-global-option';
+   choice.dataset.r251032Value=option.value;choice.textContent=option.textContent;
+   choice.disabled=option.disabled || !!option.closest('optgroup')?.disabled;
+   choice.setAttribute('aria-pressed',String(option.selected));
+   if(select.matches('[data-mf-interface-select]'))choice.dataset.themePreview=option.value;
+   choice.addEventListener('click',()=>{
+    const changed=select.value!==option.value;
+    select.value=option.value;
+    closePicker(false);
+    if(changed){select.dispatchEvent(new root.Event('input',{bubbles:true}));select.dispatchEvent(new root.Event('change',{bubbles:true}));}
+    schedule();
+    root.queueMicrotask(()=>{if(button.isConnected)button.focus({preventScroll:true});});
+   });
+   choices.append(choice);buttons.push(choice);
+  }
+  if(buttons.length>12){
+   const search=doc.createElement('input');search.type='search';search.placeholder=tr('Caută opțiunea','Search options');search.setAttribute('aria-label',search.placeholder);
+   search.addEventListener('input',()=>{const query=search.value.toLocaleLowerCase();buttons.forEach(b=>b.hidden=!b.textContent.toLocaleLowerCase().includes(query));});
+   dialog.append(header,search,choices);
+  }else dialog.append(header,choices);
+  choices.addEventListener('keydown',event=>{
+   const keys=['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End'];if(!keys.includes(event.key))return;
+   const visible=buttons.filter(b=>!b.disabled&&!b.hidden),current=visible.indexOf(doc.activeElement);
+   if(!visible.length)return;event.preventDefault();
+   const forward=event.key==='ArrowDown'||event.key==='ArrowRight';
+   const index=event.key==='Home'?0:event.key==='End'?visible.length-1:(current+(forward?1:-1)+visible.length)%visible.length;
+   visible[index].focus();
+  });
+  dialog.addEventListener('cancel',event=>{event.preventDefault();closePicker();});
+  dialog.addEventListener('close',()=>{if(activePicker?.dialog===dialog)closePicker();});
+  dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closePicker();});
+  doc.body.append(dialog);activePicker={dialog,button};button.setAttribute('aria-expanded','true');dialog.showModal();
+  (buttons.find(b=>b.getAttribute('aria-pressed')==='true'&&!b.disabled)||buttons.find(b=>!b.disabled)||back).focus({preventScroll:true});
+ }
+ function enhanceSelect(select) {
+  let button=proxies.get(select);
+  if(button?.isConnected){sync(select,button);return;}
+  if(!select.id)select.id='mf-interface-theme';
+  select.classList.add('r251032-global-native');select.tabIndex=-1;select.setAttribute('aria-hidden','true');
+  button=doc.createElement('button');button.type='button';button.className='r251032-global-trigger';
+  button.dataset.r251032GlobalSelect=select.id;button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-expanded','false');
+  const value=doc.createElement('span');value.dataset.r251032Value='';
+  const arrow=doc.createElement('span');arrow.className='r251032-picker-chevron';arrow.textContent='⌄';arrow.setAttribute('aria-hidden','true');button.append(value,arrow);
+  select.after(button);proxies.set(select,button);button.addEventListener('click',()=>openPicker(select,button));select.addEventListener('change',schedule);sync(select,button);
+  const label=select.closest('label')||doc.querySelector('label[for="'+select.id+'"]');
+  if(label){button.id=select.id+'-picker';if(label.htmlFor)label.htmlFor=button.id;}
+ }
+ function compactEntry() {
+  const entry=doc.getElementById('r23-entry');if(!entry)return;
+  entry.classList.add('r251032-entry');
+  for(const card of entry.querySelectorAll('.r23-slot-card')){
+   const saved=card.classList.contains('r249-saved'),empty=card.classList.contains('r249-empty');
+   const primary=card.querySelector('[data-r23-slot]'),manage=card.querySelector('[data-r23-manage-slot]');
+   const name=card.querySelector('h3');
+   const kicker=card.querySelector('.r23-kicker');
+   if(name && kicker && !card.querySelector('.r251032-slot-heading')){
+    const heading=doc.createElement('div');heading.className='r251032-slot-heading';name.before(heading);heading.append(name,kicker);
+   }
+   if(empty && name){const text=tr('Carieră nouă','New career');if(name.textContent!==text)name.textContent=text;}
+   if(primary){const text=saved?tr('Continuă','Continue'):empty?tr('Creează','Create'):tr('Verifică','Check');if(primary.textContent!==text)primary.textContent=text;primary.setAttribute('aria-label',text+' · '+(name?.textContent||''));}
+   if(manage){const text=saved?tr('Gestionează','Manage'):tr('Restaurează','Restore');if(manage.textContent!==text)manage.textContent=text;manage.setAttribute('aria-label',text+' · '+(name?.textContent||''));}
+   for(const br of card.querySelectorAll('.r23-note br'))br.replaceWith(doc.createTextNode(' · '));
+   for(const node of card.querySelectorAll('h3,.r23-note,.r23-slot-next'))node.title=node.textContent.trim();
+  }
+  const help=entry.querySelector('.r24112-entry-help');
+  if(help){const text=tr('Salvări și ajutor','Saves & help');if(help.textContent!==text)help.textContent=text;}
+ }
+ function refresh() {
+  scheduled=false;
+  doc.body?.classList.add('r251032-start-enabled');
+  for(const select of doc.querySelectorAll('.mf-language-bar select'))enhanceSelect(select);
+  compactEntry();measure();
+ }
+ function schedule(){if(!scheduled){scheduled=true;root.queueMicrotask(refresh);}}
+ function init(){
+  if(initialized)return;initialized=true;refresh();
+  const entry=doc.getElementById('r23-entry'),bar=doc.querySelector('.mf-language-bar');
+  if(entry)new root.MutationObserver(schedule).observe(entry,{childList:true});
+  if(bar){
+   new root.MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches('select,.mf-interface-setting')||n.querySelector('select')))))schedule();}).observe(bar,{childList:true,subtree:true});
+   if(root.ResizeObserver)new root.ResizeObserver(measure).observe(bar);
+  }
+  new root.MutationObserver(schedule).observe(doc.documentElement,{attributes:true,attributeFilter:['lang','data-mf-interface']});
+  doc.addEventListener('change',event=>{if(event.target.closest?.('.mf-language-bar'))schedule();});
+  root.addEventListener('resize',measure);
+ }
+ root.MFWStartWorkspace=Object.freeze({refresh,closePicker});
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})(window);

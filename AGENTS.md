@@ -1,3 +1,27 @@
+# Manager Football World — R25.10.3.2 Advanced UI/UX Redesign
+
+R25.10.3.2 este implementarea de interfață cerută de proprietar pe baza R25.10.3.1: **candidat cumulativ nepublicat**, Start și Administrare compacte, meniu lateral retractabil global și intern, selectoare globale tematice. Păstrează cele opt teme, RO/EN, cele șase monede, cele trei sloturi, artwork-ul original, landscape obligatoriu, desktop și Advanced implicit din R25.10.3.1. Nu modifica formulele sportive, economia sau schemele salvărilor în numele acestui redesign.
+
+Componentele curente sunt `js/r25-ui-workspace.js`, `js/r25-manage-workspace.js`, `js/r25-start-workspace.js` și foile CSS cu aceleași nume. `mf.interface.sidebar.v1` este exclusiv o preferință de prezentare, independentă de salvări; nu o introduce în starea carierei. Păstrează comenzile și controalele originale în profiluri, tranzacții și contexte interne. Deschiderea unui context trebuie să facă vizibilă subpagina părinte. Selecția secțiunilor este temporară, iar preferința de restrângere este persistentă.
+
+Administrarea/exportul rămân numai citire până la o comandă explicită a utilizatorului. Restartul, ștergerea și schimbarea formatului local păstrează confirmările existente. Nu adăuga pași de activare pentru fiecare modul Advanced sau un selector de ediție. Păstrează integral documentația și probele istorice.
+
+Probe de integrare executate: `test:basic` **165/165**, primele grupe statice **4/4**; raportul principal browser are **104 măsurători** pentru Start/Administrare și opt ecrane, cu salvări identice la navigare. Pentru rezultatele finale după ajustările CSS, citește `docs/r25-10-3-2-release.md` și raportul curent din `docs/r25-10-3-2-qa/`. Nu reutiliza numerele de teste istorice ca dovezi noi. QA automatizat/emulat nu confirmă Android fizic, Drive, quota reală sau instalare/actualizare PWA offline.
+
+Verificare proporțională: `npm test` pentru candidatul final; `npm run test:browser` pentru navigarea și geometria interfeței; `npm run test:touch` pentru scenariile tactile existente în noul script. Regenerarea inventarului după modificări runtime se face cu `npm run pwa:generate`. Nu extinde automat la simulări economice sau campanii istorice pentru schimbări de prezentare.
+
+Cele zece milestone-uri originale rămân neschimbate. Fără publicare sau merge fără autorizare explicită, fără un checkpoint suplimentar pentru lucrarea deja cerută. Instrucțiunile istorice despre activare manuală, meniul în drawer și selectorii globali neschimbați sunt depășite de implementarea curentă în măsura în care descriu interfața actuală.
+
+---
+
+# Manager Football World — R25.10.3.1 UI/UX Fix & Polish
+
+Candidat nepublicat, la cererea proprietarului după capturile Android R25.10.2. Corectează suprapunerea Standings și fluxul de derulare Squad, retușează comenzile pre-match și introduce picker tematic compact în panoul carierei. Advanced este implicit în carierele noi; cele existente unificate se actualizează automat la limita sportivă sigură, fără debit/RNG/reset, fără rescrierea meciurilor începute; lumea la început de sezon. Administrarea/exportul înainte de joc sunt read-only; exportă o copie pentru compatibilitate înapoi. Motorul istoric și formatele sunt păstrate. 165/165 funcționale, 4/4 statice, 30/30 stări istorice, 129/129 măsurători browser, 4/4 probe tactile emulate. Nu confunda emularea cu testul Android fizic. Vezi `docs/r25-10-3-1-release.md` și `docs/r25-10-3-1-qa/`. Mentenanță, 10/10 milestone-uri originale, fără publicare/merge; Audit IV economic rămâne următorul după acceptarea UI/UX.
+
+Reproducere: `npm test`, `npm run test:browser`, `npm run test:touch`. Instrucțiunile istorice de activare manuală sunt înlocuite de politica de mai sus în interfața curentă; rămân valabile în API-ul istoric pentru reproducerea testelor.
+
+---
+
 # Manager Football World — R25.10.3 Advanced Audit III
 
 R25.10.3 — Advanced Audit III, candidat nepublicat. Reduce parcurgerile istoricului extern și copiile de navigare, optimizează măsurarea salvărilor, afișează dimensiunile celor trei sloturi și eliberează DOM/referințe la închiderea carierei. Formatele, codec-ul, economia și regulile sportive sunt neschimbate. 160/160 funcționale, 4/4 statice, 30/30 stări istorice, 32/32 geometrie în Chromium izolat; 20 salvări anuale identice, carieră candidat 30 sezoane. Restanțe S30: 32.567 EUR într-un singur traseu QA. HTTP localhost blocat; PWA, cota reală, Drive și dispozitive fizice nevalidate. Vezi `docs/r25-10-3-release.md` și `docs/r25-10-3-qa/`. 10/10 milestone-uri originale rămân neschimbate; fără merge/publicare fără acord explicit.
