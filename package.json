@@ -114,7 +114,9 @@
     "test:unified-policy": "node --test tests/basic-current-unified-match-policy.test.mjs",
     "test:unified-policy-compat": "node scripts/check-r25-10-25-compat.mjs",
     "test:unified-policy-browser": "python3 scripts/check-r25-10-25-browser.py . /tmp/mfw125-browser/report.json",
-    "test:unified-policy-loopback": "python3 scripts/check-r25-10-25-loopback.py . /tmp/mfw125-loopback.json"
+    "test:unified-policy-loopback": "python3 scripts/check-r25-10-25-loopback.py . /tmp/mfw125-loopback.json",
+    "test:compact-match-browser": "python3 scripts/check-r25-10-26-browser.py . /tmp/mfw126-browser/report.json",
+    "test:compact-match-edge": "python3 scripts/check-r25-10-26-browser.py . /tmp/mfw126-browser/edge.json --edge"
   },
   "devDependencies": {
     "playwright-core": "1.65.2"

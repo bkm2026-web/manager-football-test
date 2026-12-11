@@ -1,0 +1,19 @@
+PASS ro 732x292: 8 themes, all four main buttons + help reachable, no command/board scroll, 3 slots unchanged
+PASS ro 732: simulation, help, assistant, preparation and starting XI accessible; no write
+PASS ro 732: cancel confirmation is read-only, semiautomatic full match equals authoritative command
+PASS en 732x292: 8 themes, all four main buttons + help reachable, no command/board scroll, 3 slots unchanged
+PASS en 732: simulation, help, assistant, preparation and starting XI accessible; no write
+PASS en 732: cancel confirmation is read-only, semiautomatic full match equals authoritative command
+PASS ro 844x390: 8 themes, all four main buttons + help reachable, no command/board scroll, 3 slots unchanged
+PASS ro 844: simulation, help, assistant, preparation and starting XI accessible; no write
+PASS ro 844: cancel confirmation is read-only, semiautomatic full match equals authoritative command
+PASS en 1024x600: 8 themes, all four main buttons + help reachable, no command/board scroll, 3 slots unchanged
+PASS en 1024: simulation, help, assistant, preparation and starting XI accessible; no write
+PASS en 1024: cancel confirmation is read-only, semiautomatic full match equals authoritative command
+PASS ro 1366x768: 8 themes, all four main buttons + help reachable, no command/board scroll, 3 slots unchanged
+PASS ro 1366: simulation, help, assistant, preparation and starting XI accessible; no write
+PASS ro 1366: cancel confirmation is read-only, semiautomatic full match equals authoritative command
+PASS en 1920x1080: 8 themes, all four main buttons + help reachable, no command/board scroll, 3 slots unchanged
+PASS en 1920: simulation, help, assistant, preparation and starting XI accessible; no write
+PASS en 1920: cancel confirmation is read-only, semiautomatic full match equals authoritative command
+PASS kickoff live auto: play equals authoritative command

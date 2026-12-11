@@ -478,6 +478,40 @@ function automaticAdvancedUI(s){if(s?.basicEdition!==1)return;
  }
  const world=panel.querySelector('[data-r258-activate]');if(world)world.innerHTML=`<b>${tr('Lumea Advanced','Advanced world')}</b>${notice(tr('Activare automată la începutul unui sezon, fără rescrierea istoricului.','Automatic activation at season start, without rewriting history.'))}`;
 }
+// R25.10.26: move the authoritative pre-match controls into a four-action centre.
+// No new sporting command, persistence setting, or duplicate form is introduced.
+function compactPrematch(main,controls){
+ const actions=controls.querySelector(':scope > .r24102-actions'),picker=controls.querySelector(':scope > [data-mfw115-picker]'),prep=controls.querySelector(':scope > .r24114-match-more');
+ const play=actions?.querySelector(':scope > [data-mfw109-auto="all"]'),select=picker?.querySelector('[data-mfw115-mode]');
+ const simulation=actions?[...actions.querySelectorAll(':scope > button')].filter(b=>b!==play&&b.dataset.r23Act!=='prepare-shape'):[];
+ if(!play||!select||!prep||!simulation.length)return;
+ const prepButton=prep.querySelector(':scope > button'),prepDialog=prep.querySelector(':scope > dialog');if(!prepButton||!prepDialog)return;
+ const note=actions.querySelector(':scope > .r23-note'),engine=controls.querySelector(':scope > .r255-engine-status,:scope > .r23-note');
+ const grid=document.createElement('div');grid.className='mfw126-commands';grid.setAttribute('role','group');grid.setAttribute('aria-label',tr('Comenzi înainte de meci','Pre-match commands'));
+ const paths={play:'m8 5 12 7-12 7z',simulate:'m4 5 8 7-8 7zm9 0 8 7-8 7z',prepare:'M7 3h10v3h3v15H4V6h3zm1 0v5h8V3M8 12h8m-8 4h8',assistant:'M12 3v3m-7 4h14v10H5zM8 14h.01M16 14h.01M9 17h6M2 12v5m20-5v5',info:'M12 11v6m0-10h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z'};
+ function decorate(b,key,label){b.classList.add('mfw126-command');b.dataset.mfw126Command=key;b.replaceChildren();const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))svg.setAttribute(k,v);const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',paths[key]);svg.append(path);const text=document.createElement('span');text.textContent=label;b.append(svg,text);b.setAttribute('aria-label',label);return b;}
+ function launch(key,label){const b=document.createElement('button');b.type='button';b.className='r23-btn';b.setAttribute('aria-haspopup','dialog');return decorate(b,key,label);}
+ decorate(play,'play',tr('Meci 2D','Live 2D'));grid.append(play);
+ const sim=launch('simulate',tr('Simulare','Simulation'));grid.append(sim);
+ const sd=compactDialog('match:simulate',tr('Simulare','Simulation'),simulation,controls,sim);sd.classList.add('mfw126-quick-dialog');
+ // Reuse the existing preparation workspace, including the original XI/formation
+ // dialog and every analysis/club section. The former direct XI shortcut is redundant.
+ decorate(prepButton,'prepare',tr('Pregătire','Preparation'));prepButton.setAttribute('aria-haspopup','dialog');grid.append(prepButton);controls.append(prepDialog);prep.remove();
+ const assistant=launch('assistant','');grid.append(assistant);
+ const shortMode=v=>v==='auto'?'Auto':v==='semi'?'Semi':tr('Manual','Manual');
+ const choices=document.createElement('div');choices.className='mfw126-assistant-options';choices.setAttribute('role','group');choices.setAttribute('aria-label',tr('Mod asistent tactic','Tactical assistant mode'));
+ // The select remains the one value read by the kickoff handler; its visible
+ // representation is now three direct options rather than a nested picker.
+ select.dataset.r251031Native='';select.hidden=true;select.closest('label').hidden=true;
+ const options=[...select.options].map(o=>{const b=document.createElement('button');b.type='button';b.className='r23-btn';b.dataset.mfw126Mode=o.value;b.textContent=o.textContent;b.addEventListener('click',()=>{select.value=o.value;select.dispatchEvent(new Event('change',{bubbles:true}));ad.close();});choices.append(b);return b;});
+ picker.prepend(choices);const ad=compactDialog('match:assistant',tr('Asistent tactic','Tactical assistant'),[picker],controls,assistant);ad.classList.add('mfw126-quick-dialog','mfw126-assistant-dialog');
+ function syncAssistant(){const title=tr('Asistent','Assistant')+': '+shortMode(select.value);assistant.querySelector('span').textContent=title;assistant.setAttribute('aria-label',tr('Asistent tactic','Tactical assistant')+': '+assistantLabel(select.value));assistant.title=assistant.getAttribute('aria-label');for(const b of options)b.setAttribute('aria-pressed',String(b.dataset.mfw126Mode===select.value));}
+ select.addEventListener('change',syncAssistant);syncAssistant();
+ const info=launch('info',tr('Ajutor meci','Match help'));info.classList.add('mfw126-info');info.title=info.getAttribute('aria-label');info.querySelector('span').className='mfw126-sr-only';grid.append(info);
+ const helpNodes=[engine,note].filter(Boolean);if(!helpNodes.length){const p=document.createElement('p');p.textContent=tr('MFW Match Engine 2D','MFW Match Engine 2D');helpNodes.push(p);}
+ const hd=compactDialog('match:help',tr('Ajutor meci','Match help'),helpNodes,controls,info);hd.classList.add('mfw126-quick-dialog');
+ actions.remove();controls.querySelector(':scope > h2')?.remove();controls.prepend(grid);main.classList.add('mfw126-prematch');
+}
 function compactLayout(){
  const screen=panel.querySelector('.r2482-screen');if(!screen)return;
  const page=screen.dataset.r2482Screen;screen.classList.add('r24112-screen');
@@ -532,7 +566,7 @@ function compactLayout(){
   const key=page+':section:'+(el.id||i);el.classList.add('r24112-launcher');const d=compactSection(el,key,title);if(el.matches('[data-r247d-inbox],[data-r247-briefing]')){const history=d?.querySelector('details');if(history)history.open=true;}
  }
  if(main){main.classList.add('r24112-main');if(page==='squad'||page==='table'||page==='messages')main.classList.add('r24112-list-panel');}
- if(page==='match'&&main){const note=main.querySelector('.r24102-actions .r23-note');if(note){const wrap=document.createElement('div');wrap.className='r24112-launcher';note.before(wrap);wrap.append(note);compactSection(wrap,'match:help',tr('Ajutor meci','Match help'));}for(const [i,el] of [...main.children].entries())if(el.matches('.r24102-analysis,.r23-contributors,.r24102-contributions')){const title=el.matches('.r24102-analysis')?tr('Statistici și evenimente','Stats & events'):titleOf(el,tr('Contribuții individuale','Player contributions'));const wrap=document.createElement('div');wrap.className='r24112-launcher';screen.append(wrap);wrap.append(el);if(el.tagName==='DETAILS')el.open=true;compactSection(wrap,'match:analysis:'+i,title);}
+ if(page==='match'&&main){const note=main.querySelector('.r24102-actions .r23-note');if(note&&!main.matches('[data-r24102-state=ready]:has([data-mfw115-picker])')){const wrap=document.createElement('div');wrap.className='r24112-launcher';note.before(wrap);wrap.append(note);compactSection(wrap,'match:help',tr('Ajutor meci','Match help'));}for(const [i,el] of [...main.children].entries())if(el.matches('.r24102-analysis,.r23-contributors,.r24102-contributions')){const title=el.matches('.r24102-analysis')?tr('Statistici și evenimente','Stats & events'):titleOf(el,tr('Contribuții individuale','Player contributions'));const wrap=document.createElement('div');wrap.className='r24112-launcher';screen.append(wrap);wrap.append(el);if(el.tagName==='DETAILS')el.open=true;compactSection(wrap,'match:analysis:'+i,title);}
   if(main.matches('[data-r24102-state=live],[data-r24102-state=final]'))main.classList.add('r24112-match-live');}
  if(page==='home'){
   const dash=screen.querySelector('.r2482-dashboard');if(dash)for(const [i,el] of [...dash.children].entries()){
@@ -572,6 +606,7 @@ function compactLayout(){
    for(const node of [...main.children])if(node!==board)controls.append(node);
    const strip=screen.querySelector(':scope > .r24112-strip');if(strip){const holder=document.createElement('div');holder.className='r24114-match-more';const launch=compactButton(tr('Analiză și pregătire','Analysis & preparation'));holder.append(launch);compactDialog('match:more',tr('Analiză și pregătire','Analysis & preparation'),[strip],holder,launch);controls.append(holder);}
    main.append(controls);main.classList.add('r24114-match-layout');
+   if(main.dataset.r24102State==='ready'&&controls.querySelector('[data-mfw115-picker]'))compactPrematch(main,controls);
   }
  }
  if(page==='home')for(const el of screen.querySelectorAll('.r24112-home-card .r24112-dialog .r2482-card-head')){const link=el.querySelector('button');if(link&&/^(Detalii|Details)$/.test(link.textContent.trim()))link.textContent=tr('Deschide secțiunea','Open section');}
