@@ -1,0 +1,6 @@
+{"managedId":"H","mode":"manual","n":128,"homeWins":29,"draws":43,"awayWins":56,"homeGoals":165,"awayGoals":219,"homeSubs":27,"awaySubs":176}
+{"managedId":"A","mode":"manual","n":128,"homeWins":46,"draws":45,"awayWins":37,"homeGoals":205,"awayGoals":215,"homeSubs":188,"awaySubs":22}
+{"managedId":"__ai__","mode":"both-ai","n":128,"homeWins":36,"draws":53,"awayWins":39,"homeGoals":210,"awayGoals":228,"homeSubs":183,"awaySubs":182}
+{"managedId":"H","mode":"auto","n":128,"homeWins":36,"draws":53,"awayWins":39,"homeGoals":210,"awayGoals":228,"homeSubs":183,"awaySubs":182}
+{"managedId":"A","mode":"auto","n":128,"homeWins":36,"draws":53,"awayWins":39,"homeGoals":210,"awayGoals":228,"homeSubs":183,"awaySubs":182}
+{"status":"PASS","seeds":128,"archivedManualAndAIUnchanged":384,"automaticExactBothAI":256,"simulations":1024,"archive":"MF-Football-World-R25.10.14-Repo-Complet.zip"}

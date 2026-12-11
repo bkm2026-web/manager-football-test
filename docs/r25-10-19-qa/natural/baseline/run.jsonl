@@ -1,0 +1,6 @@
+{"country":"AND","seed":17001,"season":1,"tier":2,"rank":5,"to":2,"matches":72,"ms":3801}
+{"country":"AND","seed":17001,"season":2,"tier":2,"rank":3,"to":2,"matches":72,"ms":3406}
+{"country":"AND","seed":17001,"season":3,"tier":2,"rank":4,"to":2,"matches":72,"ms":2864}
+{"country":"AND","seed":17001,"season":4,"tier":2,"rank":1,"to":1,"matches":72,"ms":3297}
+{"country":"AND","seed":17001,"season":5,"tier":1,"rank":8,"to":1,"matches":90,"ms":4074}
+{"status":"PASS","country":"AND","seed":17001,"years":5,"variant":"baseline","contextual":false,"matches":378,"elapsedMs":17480}

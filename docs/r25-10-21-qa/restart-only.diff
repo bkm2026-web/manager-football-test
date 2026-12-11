@@ -1,0 +1,89 @@
+--- runtime/r23-match.js
++++ qa/restart-only.js
+@@ -140,7 +140,8 @@
+ const progress=(k,x)=>k==='home'?x:1000-x;
+ const toWorld=(k,x,y)=>point(k==='home'?x:1000-x,y);
+ const copyPlan=p=>checkPlan(p);
+-function spatialPositions(s,k,ball,owner,possessing){
++function turnoverTransition(previous,side,t){return t!==46&&!!previous&&previous.minute===t-1&&previous.side!==side&&previous.pitch?.end==='interception';}
++function spatialPositions(s,k,ball,owner,possessing,transition=false){
+  const slots=shapeRoles(shapeOf(s.plan)),n={};for(const r of slots)n[r]=(n[r]||0)+1;
+  const index={},p=s.plan,shift=(progress(k,ball[0])-500)*.20,depth=p.line==='high'?45:p.line==='low'?-45:0,ment=p.mentality==='attacking'?28:p.mentality==='defensive'?-28:0,wide=p.width==='wide'?1.16:p.width==='narrow'?.77:1;
+  const positions=s.xi.flatMap((id,i)=>{const r=slots[i],j=index[r]||0;index[r]=j+1;if(s.inactive.includes(id))return [];
+@@ -149,11 +150,20 @@
+   // Stagger the lines: wide defenders overlap, midfielders form passing
+   // triangles, central forwards lead the attack. Ball-side support shifts.
+   const stagger=r==='DEF'?(possessing?edge*48:edge*19):r==='MID'?(j%2?34:-25)+edge*14:r==='FWD'?(1-edge)*45-20:0;
+-  const x=r==='GK'?base+shift*.16:base+shift+depth+ment+(possessing?22:-20)+dutyShift+stagger;
+-  const y=r==='GK'?300+(ball[1]-300)*.12:300+lateral*240*wide+(ball[1]-300)*(possessing?.16:.26);
++  const link=possessing&&r==='MID'?clamp((progress(k,ball[0])-500)*.20,-65,65)+(j%2?24:-24):0;
++  const run=possessing&&r==='FWD'?(j===Math.floor((n[r]-1)/2)?(progress(k,ball[0])<570?-28:progress(k,ball[0])<760?12:2):clamp((progress(k,ball[0])-420)*.07,0,25)):0;
++  const squeeze=!possessing?(r==='DEF'?30+clamp((progress(k,ball[0])-350)*.07,-20,35):r==='FWD'?-42:0):0;
++  const burst=transition?(possessing?(r==='FWD'?18:r==='MID'?22:0):(r==='MID'?-24:r==='FWD'?-30:0)):0;
++  const x=r==='GK'?base+shift*.16:base+shift+depth+ment+(possessing?22:-20)+dutyShift+stagger+link+run+squeeze+burst;
++  const defensiveScale=!possessing?(r==='DEF'?.86:r==='MID'?.90:1):1;
++  const y=r==='GK'?300+(ball[1]-300)*.12:300+lateral*240*wide*defensiveScale+(ball[1]-300)*(possessing?.16:r==='DEF'?.38:.30);
+   return [{id,slot:i,role:r,duty,at:id===owner?ball.slice():toWorld(k,x,y)}];
+  });
+- if(!possessing){const candidates=positions.filter(x=>x.role!=='GK').sort((a,b)=>distance(a.at,ball)-distance(b.at,ball)||a.slot-b.slot);for(let i=0;i<Math.min(2,candidates.length);i++){const q=candidates[i],d=distance(q.at,ball),step=Math.min(i?42:95,d*(i?.19:p.press==='high'?.44:p.press==='low'?.19:.31));if(d>0)q.at=point(q.at[0]+(ball[0]-q.at[0])*step/d,q.at[1]+(ball[1]-q.at[1])*step/d);}}
++ if(!possessing){const candidates=positions.filter(x=>x.role!=='GK').sort((a,b)=>distance(a.at,ball)-distance(b.at,ball)||a.slot-b.slot);
++  // If the closest presser is a defender, prefer a nearby midfield/forward cover player to pulling out two defenders.
++  if(candidates[0]?.role==='DEF'&&candidates[1]?.role==='DEF'){const j=candidates.findIndex((q,i)=>i>1&&q.role!=='DEF'&&distance(q.at,ball)<=distance(candidates[1].at,ball)+105);if(j>1)[candidates[1],candidates[j]]=[candidates[j],candidates[1]];}
++  if(candidates.length){const q=candidates[0],d=distance(q.at,ball),step=Math.min(q.role==='DEF'?56:92,d*(transition&&p.press==='high'&&d<=155?.57:p.press==='high'?.46:p.press==='low'?.18:.30));if(d>0)q.at=point(q.at[0]+(ball[0]-q.at[0])*step/d,q.at[1]+(ball[1]-q.at[1])*step/d);}
++  if(candidates.length>1){const screen=toWorld(k,progress(k,ball[0])-100,ball[1]+(ball[1]<300?52:-52));const cover=candidates.slice(1).filter(q=>q.role!=='DEF'||progress(k,q.at[0])>=progress(k,ball[0])-145);const q=(cover.length?cover:candidates.slice(1)).sort((a,b)=>distance(a.at,screen)-distance(b.at,screen)||a.slot-b.slot)[0];const d=distance(q.at,screen),step=Math.min(48,d*.26);if(d>0)q.at=point(q.at[0]+(screen[0]-q.at[0])*step/d,q.at[1]+(screen[1]-q.at[1])*step/d);}}
+  else{const support=positions.filter(x=>x.role!=='GK'&&x.id!==owner&&x.duty!=='defend').sort((a,b)=>distance(a.at,ball)-distance(b.at,ball)||a.slot-b.slot).slice(0,2);for(let i=0;i<support.length;i++){const q=support[i],dest=toWorld(k,progress(k,ball[0])+(i?95:-85),ball[1]+(q.at[1]<ball[1]?-100:100)),d=distance(q.at,dest),step=Math.min(q.duty==='support'?75:45,d*.30);if(d>0)q.at=point(q.at[0]+(dest[0]-q.at[0])*step/d,q.at[1]+(dest[1]-q.at[1])*step/d);}}
+  return positions;
+ }
+@@ -173,10 +183,11 @@
+ function spatialPossession(m,t){
+  const k=m.flow.side,op=otherSide(k),s=m[k],opp=m[op];let ball=m.flow.at.slice();
+  let own=spatialPositions(s,k,ball,m.flow.player,true);let carrier=own.find(p=>p.id===m.flow.player)||spatialNearest(own,ball);const pitch={start:ball.slice(),owner:carrier.id,steps:[],end:'retained'};let passer=null;
++ const previous=m.events.findLast(e=>e.pitch||e.pitchSet),transition=turnoverTransition(previous,k,t);
+  const limit=s.plan.tempo==='quick'?5:s.plan.tempo==='slow'?3:4;
+  const regain=(who,at)=>{m.flow={side:op,player:who.id,at:at.slice()};pitch.end='interception';};
+  for(let i=0;i<limit;i++){
+-  own=spatialPositions(s,k,ball,carrier.id,true);const opposition=spatialPositions(opp,op,ball,null,false);carrier=own.find(p=>p.id===carrier.id);const actor=spatialPlayer(s,carrier.id,carrier.slot),p=progress(k,ball[0]),nearest=spatialNearest(opposition,ball),def=spatialPlayer(opp,nearest.id,nearest.slot),gap=distance(nearest.at,ball),goalPoint=toWorld(k,988,300);
++  own=spatialPositions(s,k,ball,carrier.id,true,transition&&i<2);const opposition=spatialPositions(opp,op,ball,null,false,transition&&i<2);carrier=own.find(p=>p.id===carrier.id);const actor=spatialPlayer(s,carrier.id,carrier.slot),p=progress(k,ball[0]),nearest=spatialNearest(opposition,ball),def=spatialPlayer(opp,nearest.id,nearest.slot),gap=distance(nearest.at,ball),goalPoint=toWorld(k,988,300);
+   // The actual shot location, angle, pressure and goalkeeper quality govern xG.
+   const shotProb=p>725?clamp(.075+(p-725)/760+(effective(actor,'finish')-50)/520+(s.plan.mentality==='attacking'?.045:s.plan.mentality==='defensive'?-.025:0),.045,.56):p>660?.012:0;
+   if(carrier.role!=='GK'&&rand(m)<shotProb){
+@@ -187,20 +198,23 @@
+    pitch.steps.push({kind:'shot',actor:carrier.id,defender:keeper.id,from:ball.slice(),to:dest.slice(),ok:outcome==='goal'});pitch.end='shot';
+    const assist=passer&&passer!==carrier.id?passer:null;
+    m.events.push({type:'shot',minute:t,side:k,player:carrier.id,passer:assist,keeper:keeper.id,outcome,xg,pitch});
+-   spatialKick(m,op,outcome==='goal');return;
++   if(outcome==='save'&&keeper.role==='GK')m.flow={side:op,player:keeper.id,at:keeper.at.slice()};else spatialKick(m,op,outcome==='goal');return;
+   }
+   const carryChance=carrier.role==='GK'?0:clamp(.13+(effective(actor,'pace')-effective(def,'pace'))/260+(s.plan.build==='direct'?.07:0)+(carrier.duty==='attack'?.06:0),.07,.35);
+   if(rand(m)<carryChance){const next=toWorld(k,Math.min(970,p+45+effective(actor,'pace')*.95),ball[1]+(300-ball[1])*.16),marker=spatialNearest(opposition,next),d=spatialPlayer(opp,marker.id,marker.slot),success=rand(m)<clamp(.76+(effective(actor,'pace')-effective(d,'defend'))/170+(distance(marker.at,next)-70)/600-(opp.plan.press==='high'?.055:0),.32,.96);
+    pitch.steps.push({kind:'dribble',actor:carrier.id,defender:marker.id,from:ball.slice(),to:next,ok:success});if(!success){regain(marker,next);break;}ball=next;continue;
+   }
+   const candidates=own.filter(x=>x.id!==carrier.id&&x.role!=='GK');
++  const laneClearance=target=>{const dx=target[0]-ball[0],dy=target[1]-ball[1],len2=dx*dx+dy*dy;if(len2<1)return 100;let clear=100;for(const rival of opposition){if(rival.role==='GK')continue;const u=((rival.at[0]-ball[0])*dx+(rival.at[1]-ball[1])*dy)/len2;if(u<=.12||u>=.88)continue;clear=Math.min(clear,Math.hypot(rival.at[0]-ball[0]-u*dx,rival.at[1]-ball[1]-u*dy));}return clear;};
+   // All candidate positions are the ones displayed by the renderer. Select a
+   // receiver by progress, open passing lane, tactical preference and duty.
+   let best=null,rank=-Infinity;
+   for(const q of candidates){const d=distance(ball,q.at),forward=progress(k,q.at[0])-p,near=spatialNearest(opposition,q.at),space=distance(near.at,q.at),ideal=s.plan.build==='direct'?240:s.plan.build==='short'?105:170;
+-   const v=forward*.53-Math.abs(d-ideal)*.37+space*.33+(q.duty==='support'?18:0)+(q.duty==='attack'?12:0)+(s.plan.width==='wide'?Math.abs(q.at[1]-300)*.12:0)+rand(m)*55;if(v>rank){rank=v;best=q;}}
++   let v=forward*.45-Math.abs(d-ideal)*.37+space*.30+laneClearance(q.at)*.36+(q.role==='MID'&&p<675&&forward>-90?14:0)+(q.duty==='support'?18:0)+(q.duty==='attack'?12:0)+(q.role==='FWD'&&p>=500&&forward>0?clamp((space-45)*.07,0,10):0)+(transition&&i<2&&forward>0&&q.role!=='DEF'?Math.min(16,forward*.09):0)+(passer&&q.id!==passer&&q.role==='MID'&&forward>0?7:0)+(s.plan.width==='wide'?Math.abs(q.at[1]-300)*.12:0)+rand(m)*55;
++   if(v>rank){rank=v;best=q;}}
+   const q=best,marker=spatialNearest(opposition,q.at),receiver=spatialPlayer(s,q.id,q.slot),d=spatialPlayer(opp,marker.id,marker.slot),travel=distance(ball,q.at),space=distance(marker.at,q.at);
+-  const prob=clamp(.90+(effective(actor,'pass')-effective(d,'defend'))/240+(effective(receiver,'pace')-effective(d,'pace'))/450-(travel-130)/1500+(space-55)/780-(opp.plan.press==='high'?.07:opp.plan.press==='low'?-.025:0)-(s.plan.tempo==='quick'?.025:0)+(m.realismVersion===1&&m.venue==='league'?(k==='home'?.018:-.018):0),.38,.98);
++  const lanePenalty=.065*clamp((45-laneClearance(q.at))/45,0,1);
++  const prob=clamp(.90-lanePenalty+(effective(actor,'pass')-effective(d,'defend'))/240+(effective(receiver,'pace')-effective(d,'pace'))/450-(travel-130)/1500+(space-55)/780-(opp.plan.press==='high'?.07:opp.plan.press==='low'?-.025:0)-(s.plan.tempo==='quick'?.025:0)+(m.realismVersion===1&&m.venue==='league'?(k==='home'?.018:-.018):0),.38,.98);
+   const ok=rand(m)<prob;pitch.steps.push({kind:'pass',actor:carrier.id,target:q.id,defender:marker.id,from:ball.slice(),to:q.at.slice(),ok});if(!ok){regain(marker,q.at);break;}passer=carrier.id;carrier=q;ball=q.at.slice();
+  }
+  if(pitch.end==='retained')m.flow={side:k,player:carrier.id,at:ball.slice()};m.events.push({type:pitch.end==='retained'?'possession':'turnover',minute:t,side:k,pitch});
+@@ -299,9 +313,10 @@
+ }
+ // Read-only visualization: reconstruct XI, tactical shape and individual duty
+ // at each actual journal event, then generate the same positions used by physics.
+-function spatialFrames(m,{from=0,highlights=false}={}){if(m.spatialVersion!==1)return [];const sides={};for(const k of ['home','away'])sides[k]={xi:m.origin.sides[k].xi.slice(),plan:copyPlan(m.origin.sides[k].plan),inactive:[],duties:{}};const frames=[],goals=[0,0];
++function spatialFrames(m,{from=0,highlights=false}={}){if(m.spatialVersion!==1)return [];const sides={};for(const k of ['home','away'])sides[k]={xi:m.origin.sides[k].xi.slice(),plan:copyPlan(m.origin.sides[k].plan),inactive:[],duties:{}};const frames=[],goals=[0,0];let previous=null;
+  for(const e of m.events){const s=sides[e.side],op=otherSide(e.side);
+-  if((e.pitch||e.pitchSet)&&e.minute>from&&(!highlights||e.type==='shot'))for(const step of (e.pitch?e.pitch.steps:[e.pitchSet])){const positions={};for(const k of ['home','away'])positions[k]=spatialPositions(sides[k],k,step.from,k===e.side?step.actor:null,k===e.side);frames.push({minute:e.minute,side:e.side,kind:step.kind,actor:step.actor,target:step.target??null,defender:step.defender,from:step.from,to:step.to,ok:step.ok,outcome:step.kind==='shot'?e.outcome:null,source:e.source||null,score:goals.slice(),positions});}
++  if((e.pitch||e.pitchSet)&&e.minute>from&&(!highlights||e.type==='shot'))for(const [i,step] of (e.pitch?e.pitch.steps:[e.pitchSet]).entries()){const positions={};for(const k of ['home','away'])positions[k]=spatialPositions(sides[k],k,step.from,k===e.side?step.actor:null,k===e.side,!!e.pitch&&i<2&&turnoverTransition(previous,e.side,e.minute));frames.push({minute:e.minute,side:e.side,kind:step.kind,actor:step.actor,target:step.target??null,defender:step.defender,from:step.from,to:step.to,ok:step.ok,outcome:step.kind==='shot'?e.outcome:null,source:e.source||null,score:goals.slice(),positions});}
++  if(e.pitch||e.pitchSet)previous=e;
+   if(e.type==='shot'&&e.outcome==='goal')goals[e.side==='home'?0:1]++;
+   if(e.type==='sub'){s.xi[s.xi.indexOf(e.out)]=e.in;}else if(e.type==='injury'||e.type==='card'&&e.card==='red')s.inactive.push(e.player);else if(e.type==='reform'){s.xi=e.xi.slice();s.plan=checkPlan({...s.plan,formation:e.to});}else if(e.type==='tactic')s.plan[e.key]=e.to;else if(e.type==='duty')s.duties[e.player]=e.to;
+  }

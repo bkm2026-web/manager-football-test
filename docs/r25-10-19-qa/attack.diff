@@ -1,0 +1,21 @@
+--- a/js/r23-match.js
++++ b/js/r23-match.js
+@@ -149,7 +149,8 @@
+   // Stagger the lines: wide defenders overlap, midfielders form passing
+   // triangles, central forwards lead the attack. Ball-side support shifts.
+   const stagger=r==='DEF'?(possessing?edge*48:edge*19):r==='MID'?(j%2?34:-25)+edge*14:r==='FWD'?(1-edge)*45-20:0;
+-  const x=r==='GK'?base+shift*.16:base+shift+depth+ment+(possessing?22:-20)+dutyShift+stagger;
++  const run=possessing&&r==='FWD'?(j===Math.floor((n[r]-1)/2)?(progress(k,ball[0])<570?-62:progress(k,ball[0])<760?24:5):clamp((progress(k,ball[0])-420)*.15,0,55)):0;
++  const x=r==='GK'?base+shift*.16:base+shift+depth+ment+(possessing?22:-20)+dutyShift+stagger+run;
+   const y=r==='GK'?300+(ball[1]-300)*.12:300+lateral*240*wide+(ball[1]-300)*(possessing?.16:.26);
+   return [{id,slot:i,role:r,duty,at:id===owner?ball.slice():toWorld(k,x,y)}];
+  });
+@@ -198,7 +199,7 @@
+   // receiver by progress, open passing lane, tactical preference and duty.
+   let best=null,rank=-Infinity;
+   for(const q of candidates){const d=distance(ball,q.at),forward=progress(k,q.at[0])-p,near=spatialNearest(opposition,q.at),space=distance(near.at,q.at),ideal=s.plan.build==='direct'?240:s.plan.build==='short'?105:170;
+-   const v=forward*.53-Math.abs(d-ideal)*.37+space*.33+(q.duty==='support'?18:0)+(q.duty==='attack'?12:0)+(s.plan.width==='wide'?Math.abs(q.at[1]-300)*.12:0)+rand(m)*55;if(v>rank){rank=v;best=q;}}
++   const v=forward*.53-Math.abs(d-ideal)*.37+space*.33+(q.duty==='support'?18:0)+(q.duty==='attack'?12:0)+(q.role==='FWD'&&p>=500&&forward>0?clamp((space-45)*.15,0,22):0)+(s.plan.width==='wide'?Math.abs(q.at[1]-300)*.12:0)+rand(m)*55;if(v>rank){rank=v;best=q;}}
+   const q=best,marker=spatialNearest(opposition,q.at),receiver=spatialPlayer(s,q.id,q.slot),d=spatialPlayer(opp,marker.id,marker.slot),travel=distance(ball,q.at),space=distance(marker.at,q.at);
+   const prob=clamp(.90+(effective(actor,'pass')-effective(d,'defend'))/240+(effective(receiver,'pace')-effective(d,'pace'))/450-(travel-130)/1500+(space-55)/780-(opp.plan.press==='high'?.07:opp.plan.press==='low'?-.025:0)-(s.plan.tempo==='quick'?.025:0)+(m.realismVersion===1&&m.venue==='league'?(k==='home'?.018:-.018):0),.38,.98);
+   const ok=rand(m)<prob;pitch.steps.push({kind:'pass',actor:carrier.id,target:q.id,defender:marker.id,from:ball.slice(),to:q.at.slice(),ok});if(!ok){regain(marker,q.at);break;}passer=carrier.id;carrier=q;ball=q.at.slice();

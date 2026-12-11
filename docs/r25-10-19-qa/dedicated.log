@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: Organization audit: baseline is the original module; all experimental variants are separate and replayable
+ok 1 - Organization audit: baseline is the original module; all experimental variants are separate and replayable
+  ---
+  duration_ms: 595.6751
+  type: 'test'
+  ...
+# Subtest: Organization audit: diagnostics are read-only and reconcile the same actual journal and replay geometry
+ok 2 - Organization audit: diagnostics are read-only and reconcile the same actual journal and replay geometry
+  ---
+  duration_ms: 588.153171
+  type: 'test'
+  ...
+# Subtest: Organization pilot: 32 Auto/AI sporting identities and 32 step/full identities in both contexts
+ok 3 - Organization pilot: 32 Auto/AI sporting identities and 32 step/full identities in both contexts
+  ---
+  duration_ms: 1737.75209
+  type: 'test'
+  ...
+# Subtest: Organization pilot: 8 Semi approvals reproduce Auto with no recommendation mutation
+ok 4 - Organization pilot: 8 Semi approvals reproduce Auto with no recommendation mutation
+  ---
+  duration_ms: 568.068609
+  type: 'test'
+  ...
+# Subtest: Organization QA opening states: five valid top-tier fixtures in the original save reader, both encodings
+ok 5 - Organization QA opening states: five valid top-tier fixtures in the original save reader, both encodings
+  ---
+  duration_ms: 1336.402948
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5062.81593

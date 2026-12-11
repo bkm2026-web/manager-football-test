@@ -1,0 +1,18 @@
+{
+  "candidate": "selective-risk-context",
+  "lockedAfterPilot": true,
+  "holdoutSeeds": [21002,21003],
+  "persistentSeed": 21004,
+  "criteria": {
+    "allReplayAndCareerChecksPass": true,
+    "pooledDrawIncreaseMaxPercentagePoints": 2.5,
+    "pooledZeroZeroIncreaseMaxPercentagePoints": 2.5,
+    "pooledGoalsPerMatchChangeMaxAbsolute": 0.35,
+    "pooledTransitionShotDecreaseMaxPercentagePoints": 1.5,
+    "localCoverMinimumRatioToBaseline": 0.9,
+    "keeperReturnReductionMinimumVersusTeamGK": 0.35,
+    "keeperCompletionNotLowerThanBaseline": true,
+    "allKeeperBandsObserved": true
+  },
+  "note": "Engineering guardrails, not empirical football targets. Apply separately to contexts and persistent tiers; also inspect cohorts, margins, reversals, progression. Passing does not by itself certify realism or authorize publication."
+}

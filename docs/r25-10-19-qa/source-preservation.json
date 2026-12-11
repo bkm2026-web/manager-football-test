@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "previousFiles": 2672,
+  "changedFiles": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "HANDOVER.docx",
+    "HANDOVER.md",
+    "README.md",
+    "docs/advanced-roadmap.md",
+    "package.json"
+  ],
+  "newFilesIncludingThisReport": 224,
+  "missingFiles": []
+}

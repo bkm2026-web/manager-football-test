@@ -1,0 +1,2 @@
+{"status":"PASS","path":"docs/r25-10-3-qa/fixture-AND-20.json","opening":21,"completed":21,"nextSeason":22,"commands":40,"leagueMatches":16,"cups":1,"youthMatches":72,"originalBytes":1964590,"migratedBytes":2107329,"finalBytes":2205677,"compactBytes":1156087,"elapsedMs":12999}
+{"status":"PASS","path":"docs/r25-10-5-qa/fixtures/and-50-input.json","opening":51,"completed":51,"nextSeason":52,"commands":40,"leagueMatches":16,"cups":1,"youthMatches":72,"originalBytes":4673040,"migratedBytes":4815759,"finalBytes":4915360,"compactBytes":2665171,"elapsedMs":18879}

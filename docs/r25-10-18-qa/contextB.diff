@@ -1,0 +1,12 @@
+--- a/js/r23-match.js
++++ b/js/r23-match.js
+@@ -172,7 +172,8 @@
+   const shotProb=p>725?clamp(.075+(p-725)/760+(effective(actor,'finish')-50)/520+(s.plan.mentality==='attacking'?.045:s.plan.mentality==='defensive'?-.025:0),.045,.56):p>660?.012:0;
+   if(carrier.role!=='GK'&&rand(m)<shotProb){
+    const keeper=opposition.find(x=>x.role==='GK')||opposition[0],gk=spatialPlayer(opp,keeper.id,keeper.slot),cover=opposition.filter(x=>x.role==='DEF'&&distance(x.at,ball)<170).length;
+-   const xg=Number(clamp(.043+(p-650)/1180-Math.abs(ball[1]-300)/2400+(effective(actor,'finish')-50)/540-(effective(gk,'save')-50)/620+(gap-80)/1300-cover*.014,.018,.55).toFixed(3));
++   const strength=k=>{const side=m[k],xi=m.origin.sides[k].xi;return xi.reduce((sum,id)=>sum+quality(side.players.find(p=>p.id===id)),0)/11;};const hq=strength('home'),aq=strength('away');const context=m.realismVersion===1&&m.venue==='league'?.028*clamp((65-Math.max(hq,aq))/20,0,1)*clamp(1-Math.abs(hq-aq)/12,0,1)+.012*clamp((55-def.defend)/30,-1,1)*clamp((170-gap)/120,0,1):0;
++   const xg=Number(clamp(.043+context+(p-650)/1180-Math.abs(ball[1]-300)/2400+(effective(actor,'finish')-50)/540-(effective(gk,'save')-50)/620+(gap-80)/1300-cover*.014,.018,.55).toFixed(3));
+    const v=rand(m),outcome=v<xg?'goal':v<clamp(.50+(effective(actor,'finish')-50)/150,.25,.83)?'save':'miss';
+    const dest=outcome==='miss'?toWorld(k,988,ball[1]<300?177:423):outcome==='save'?keeper.at:goalPoint;
+    pitch.steps.push({kind:'shot',actor:carrier.id,defender:keeper.id,from:ball.slice(),to:dest.slice(),ok:outcome==='goal'});pitch.end='shot';

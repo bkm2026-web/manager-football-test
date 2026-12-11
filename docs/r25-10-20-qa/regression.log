@@ -1,0 +1,1593 @@
+
+> test
+> npm run check:static && npm run test:basic
+
+
+> check:static
+> node scripts/check-basic-project.mjs
+
+PASS Current startup entry (39 loaded scripts; current alias checked once)
+PASS Local runtime resources (70 unique local files read so far)
+PASS JavaScript syntax (40 files + 1 inline scripts, no execution)
+PASS Current cache inventory (72 asset digests in one comparison)
+Static essentials: 4/4 control groups PASS; 73 unique files read. No historical or live-browser tests.
+
+> test:basic
+> node --test tests/basic-current-*.test.mjs tests/r2483-unified.test.mjs tests/mf-interface.test.mjs tests/global-currency.test.mjs
+
+TAP version 13
+# R25.2 AND: 18 league rounds, national cup, S2 intake 8/8, 19 seniors
+# R25.2 cohort: original unpromoted players leave at age 20, new intake S4, two historical promotions retained
+# Subtest: R25.2 old Basic and R25.1 read unchanged; intake explicit, reproducible, detached, no senior cost or RNG
+ok 1 - R25.2 old Basic and R25.1 read unchanged; intake explicit, reproducible, detached, no senior cost or RNG
+  ---
+  duration_ms: 587.749639
+  type: 'test'
+  ...
+# Subtest: R25.2 promotion is atomic: same identity, attributes and potential; real senior wage and registration, no fee
+ok 2 - R25.2 promotion is atomic: same identity, attributes and potential; real senior wage and registration, no fee
+  ---
+  duration_ms: 167.170121
+  type: 'test'
+  ...
+# Subtest: R25.2 mixed deals, loan reservations, capacity, competition caps and promotion history remain consistent
+ok 3 - R25.2 mixed deals, loan reservations, capacity, competition caps and promotion history remain consistent
+  ---
+  duration_ms: 981.017836
+  type: 'test'
+  ...
+# Subtest: R25.2 compact/local commands, owner projection, malformed academy or promotion history rejected
+ok 4 - R25.2 compact/local commands, owner projection, malformed academy or promotion history rejected
+  ---
+  duration_ms: 377.903704
+  type: 'test'
+  ...
+# Subtest: R25.2 natural season: promoted player plays and earns wages, cup and league archive preserve identity, new intake and growth
+ok 5 - R25.2 natural season: promoted player plays and earns wages, cup and league archive preserve identity, new intake and growth
+  ---
+  duration_ms: 2401.927147
+  type: 'test'
+  ...
+# Subtest: R25.2 cohort aging at 20, S2 promotion after mixed arrival, historical resale threshold and identity survive to S4
+ok 6 - R25.2 cohort aging at 20, S2 promotion after mixed arrival, historical resale threshold and identity survive to S4
+  ---
+  duration_ms: 6004.907235
+  type: 'test'
+  ...
+# Subtest: adaptive presentation uses both dimensions and primary pointer, not device name
+ok 7 - adaptive presentation uses both dimensions and primary pointer, not device name
+  ---
+  duration_ms: 0.852097
+  type: 'test'
+  ...
+# Subtest: split panes are disabled when desktop window is narrow or low
+ok 8 - split panes are disabled when desktop window is narrow or low
+  ---
+  duration_ms: 0.137658
+  type: 'test'
+  ...
+# Subtest: AUD-01 reciprocal loan preserves Advanced specialisation and individual intensity through compact restore and real season rollover
+ok 9 - AUD-01 reciprocal loan preserves Advanced specialisation and individual intensity through compact restore and real season rollover
+  ---
+  duration_ms: 3485.952684
+  type: 'test'
+  ...
+# Subtest: AUD-02 outbound loan preserves Advanced selection and rejects impossible saved profile
+ok 10 - AUD-02 outbound loan preserves Advanced selection and rejects impossible saved profile
+  ---
+  duration_ms: 2955.479871
+  type: 'test'
+  ...
+# Subtest: AUD-03 market projections are detached and ownership index agrees with legacy lookup across loan modes
+ok 11 - AUD-03 market projections are detached and ownership index agrees with legacy lookup across loan modes
+  ---
+  duration_ms: 141.874705
+  type: 'test'
+  ...
+# Subtest: R25.10 inventory read-only and activation atomic, no finances, historical results or RNG changed
+ok 12 - R25.10 inventory read-only and activation atomic, no finances, historical results or RNG changed
+  ---
+  duration_ms: 290.169109
+  type: 'test'
+  ...
+# Subtest: R25.10 existing choices retained and world waits until next season
+ok 13 - R25.10 existing choices retained and world waits until next season
+  ---
+  duration_ms: 247.291232
+  type: 'test'
+  ...
+# Subtest: R25.10 activation blocked during live, report and cup boundaries; older states not migrated
+ok 14 - R25.10 activation blocked during live, report and cup boundaries; older states not migrated
+  ---
+  duration_ms: 192.788927
+  type: 'test'
+  ...
+# Subtest: R25.10 compact slot activation single write, stale conflict, retry receipt and other slots untouched
+ok 15 - R25.10 compact slot activation single write, stale conflict, retry receipt and other slots untouched
+  ---
+  duration_ms: 198.537447
+  type: 'test'
+  ...
+# Subtest: R25.10 season outlook derives confirmed dates and current payroll; no money, RNG or history changed
+ok 16 - R25.10 season outlook derives confirmed dates and current payroll; no money, RNG or history changed
+  ---
+  duration_ms: 41.089847
+  type: 'test'
+  ...
+# Subtest: R25.10 outlook reflects prepaid project once, signed sponsor and later fixtures, without posting forecast amounts
+ok 17 - R25.10 outlook reflects prepaid project once, signed sponsor and later fixtures, without posting forecast amounts
+  ---
+  duration_ms: 180.895898
+  type: 'test'
+  ...
+# R25.5 natural match stats {
+#   home: {
+#     attacks: 19,
+#     passes: 35,
+#     completed: 27,
+#     entries: 11,
+#     interceptions: 3,
+#     stops: 3,
+#     shots: 8,
+#     onTarget: 2,
+#     goals: 0,
+#     xg: 0.88,
+#     yellow: 0,
+#     red: 0,
+#     injuries: 2,
+#     setPieces: 2
+#   },
+#   away: {
+#     attacks: 17,
+#     passes: 33,
+#     completed: 30,
+#     entries: 14,
+#     interceptions: 8,
+#     stops: 5,
+#     shots: 11,
+#     onTarget: 5,
+#     goals: 0,
+#     xg: 1.58,
+#     yellow: 1,
+#     red: 0,
+#     injuries: 0,
+#     setPieces: 0
+#   }
+# }
+# R25.5 96-seed matched samples: {
+#   strong: {
+#     attacks: 2361,
+#     passes: 4620,
+#     completed: 4438,
+#     entries: 2179,
+#     shots: 1793,
+#     goals: 284,
+#     xg: 293.5
+#   },
+#   weak: {
+#     attacks: 1606,
+#     passes: 3026,
+#     completed: 2557,
+#     entries: 1137,
+#     shots: 1077,
+#     goals: 104,
+#     xg: 89.15
+#   },
+#   press: {
+#     attacks: 1537,
+#     passes: 2744,
+#     completed: 2120,
+#     entries: 913,
+#     shots: 896,
+#     goals: 86,
+#     xg: 76.86
+#   },
+#   low: {
+#     attacks: 1678,
+#     passes: 3099,
+#     completed: 2607,
+#     entries: 1186,
+#     shots: 1060,
+#     goals: 79,
+#     xg: 85.61
+#   },
+#   base: {
+#     attacks: 1622,
+#     passes: 2981,
+#     completed: 2450,
+#     entries: 1091,
+#     shots: 1041,
+#     goals: 101,
+#     xg: 88.26
+#   },
+#   legacy: {
+#     attacks: 0,
+#     passes: 0,
+#     completed: 0,
+#     entries: 0,
+#     shots: 1050,
+#     goals: 85,
+#     xg: 85.35
+#   }
+# }
+# R25.5 AI sample { lead: 21, trail: 20, fatigue: 60, sub: 60 }
+# R25.5 natural AND { played: 16, cups: 1, cupMatches: 2, season: 2 }
+# Subtest: R25.5 old formats remain byte-stable, activation explicit, compact restore and old live match completes
+ok 18 - R25.5 old formats remain byte-stable, activation explicit, compact restore and old live match completes
+  ---
+  duration_ms: 551.051023
+  type: 'test'
+  ...
+# Subtest: R25.5 discrete phases, actual participant IDs, exact stats, fast/step parity and restore
+ok 19 - R25.5 discrete phases, actual participant IDs, exact stats, fast/step parity and restore
+  ---
+  duration_ms: 393.773967
+  type: 'test'
+  ...
+# Subtest: R25.5 attacking route and live instruction changes affect subsequent phases, never past journal
+ok 20 - R25.5 attacking route and live instruction changes affect subsequent phases, never past journal
+  ---
+  duration_ms: 123.897177
+  type: 'test'
+  ...
+# Subtest: R25.5 measured passing quality and pressing influence phases over identical seed sets
+ok 21 - R25.5 measured passing quality and pressing influence phases over identical seed sets
+  ---
+  duration_ms: 8128.529024
+  type: 'test'
+  ...
+# Subtest: R25.5 half-time AI reacts to lead/trail and fatigue, legal subs, no duplicate execution
+ok 22 - R25.5 half-time AI reacts to lead/trail and fatigue, legal subs, no duplicate execution
+  ---
+  duration_ms: 610.926787
+  type: 'test'
+  ...
+# Subtest: R25.5 validator rejects version and journal tampering including phase participants and impossible sequences
+ok 23 - R25.5 validator rejects version and journal tampering including phase participants and impossible sequences
+  ---
+  duration_ms: 104.550802
+  type: 'test'
+  ...
+# Subtest: R25.5 cumulative natural league, national cup and rollover, actual advanced journal
+ok 24 - R25.5 cumulative natural league, national cup and rollover, actual advanced journal
+  ---
+  duration_ms: 2291.597796
+  type: 'test'
+  ...
+# Audit II xG per attack {
+#   old: [ 0.07719055793991418, 0.07717521902377976, 0.077227143437627 ],
+#   now: [ 0.08613099870298316, 0.07746205170975817, 0.06973898989899006 ]
+# }
+# Subtest: Audit II defensive coverage creates a real conditional trade-off for identical attributes and seed sets
+ok 25 - Audit II defensive coverage creates a real conditional trade-off for identical attributes and seed sets
+  ---
+  duration_ms: 3274.425863
+  type: 'test'
+  ...
+# Subtest: Audit II new Advanced fixtures are versioned, Basic remains unmarked, compact/standard resume identical
+ok 26 - Audit II new Advanced fixtures are versioned, Basic remains unmarked, compact/standard resume identical
+  ---
+  duration_ms: 642.467619
+  type: 'test'
+  ...
+# Subtest: Audit III chronological foreign lookup equals independent reconstruction, including pre-activation and rewind
+ok 27 - Audit III chronological foreign lookup equals independent reconstruction, including pre-activation and rewind
+  ---
+  duration_ms: 6583.164918
+  type: 'test'
+  ...
+# Subtest: Audit III navigation does not copy entire archives, preserves old projection and returns detached actions
+ok 28 - Audit III navigation does not copy entire archives, preserves old projection and returns detached actions
+  ---
+  duration_ms: 774.308608
+  type: 'test'
+  ...
+# Subtest: Audit III exact UTF-8 size, raw-only shared slot accounting, incomplete reads and no writes
+ok 29 - Audit III exact UTF-8 size, raw-only shared slot accounting, incomplete reads and no writes
+  ---
+  duration_ms: 20.339403
+  type: 'test'
+  ...
+# Subtest: Audit IV dated income and operating terms: all 9 modules, same opening funds, distinct tiers/schedules, independent of cash
+ok 30 - Audit IV dated income and operating terms: all 9 modules, same opening funds, distinct tiers/schedules, independent of cash
+  ---
+  duration_ms: 2725.368592
+  type: 'test'
+  ...
+# Subtest: Audit IV migration of mature legacy save is read-only until explicit safe prepare; only future periods use policy 3
+ok 31 - Audit IV migration of mature legacy save is read-only until explicit safe prepare; only future periods use policy 3
+  ---
+  duration_ms: 3087.508599
+  type: 'test'
+  ...
+# Subtest: Audit IV migration is deferred through match/report; local session applies one safe commit and records policy fact
+ok 32 - Audit IV migration is deferred through match/report; local session applies one safe commit and records policy fact
+  ---
+  duration_ms: 432.55551
+  type: 'test'
+  ...
+# Subtest: Audit IV upkeep starts only on future dues after completion, downsizing preserves paid history, and scout orders retain original level
+ok 33 - Audit IV upkeep starts only on future dues after completion, downsizing preserves paid history, and scout orders retain original level
+  ---
+  duration_ms: 1913.809532
+  type: 'test'
+  ...
+# Subtest: Audit IV coach downsizing resets focus, disallows incompatible pending upgrades and does not refund; rehire works
+ok 34 - Audit IV coach downsizing resets focus, disallows incompatible pending upgrades and does not refund; rehire works
+  ---
+  duration_ms: 592.581613
+  type: 'test'
+  ...
+# Subtest: Audit IV legacy arrears are neither cancelled nor double charged; fixed support and future debts replay exactly
+ok 35 - Audit IV legacy arrears are neither cancelled nor double charged; fixed support and future debts replay exactly
+  ---
+  duration_ms: 499.410154
+  type: 'test'
+  ...
+# Subtest: Audit IV reserves domestic AI cash, keeps signed prices, offers cheapest free option without leaking potential
+ok 36 - Audit IV reserves domestic AI cash, keeps signed prices, offers cheapest free option without leaking potential
+  ---
+  duration_ms: 53.505063
+  type: 'test'
+  ...
+# Subtest: R25.10.3.1 production founding activates all nine modules at revision zero, free of charge and without RNG changes
+ok 37 - R25.10.3.1 production founding activates all nine modules at revision zero, free of charge and without RNG changes
+  ---
+  duration_ms: 1455.510115
+  type: 'test'
+  ...
+# Subtest: R25.10.3.1 safe upgrade is pure, atomic and idempotent; retains prior focus, tactics, and both other slots
+ok 38 - R25.10.3.1 safe upgrade is pure, atomic and idempotent; retains prior focus, tactics, and both other slots
+  ---
+  duration_ms: 231.986841
+  type: 'test'
+  ...
+# Subtest: R25.10.3.1 existing live match remains byte identical through final whistle; activation waits for ready; one write at next
+ok 39 - R25.10.3.1 existing live match remains byte identical through final whistle; activation waits for ready; one write at next
+  ---
+  duration_ms: 174.593878
+  type: 'test'
+  ...
+# Subtest: R25.10.3.1 deferred world starts naturally after first season; prior external archive stays unchanged
+ok 40 - R25.10.3.1 deferred world starts naturally after first season; prior external archive stays unchanged
+  ---
+  duration_ms: 6339.860582
+  type: 'test'
+  ...
+# Subtest: R25.10.3.1 restart creates default Advanced in one commit; legacy recovery API stays untouched
+ok 41 - R25.10.3.1 restart creates default Advanced in one commit; legacy recovery API stays untouched
+  ---
+  duration_ms: 82.198941
+  type: 'test'
+  ...
+# R25.9 two projects { coachDays: 14, stadiumDays: 28, paid: 6000, capacity: 1000 }
+# R25.9 staff training after two rounds {
+#   youth: [
+#     1, 1, 1, 1, 1,
+#     1, 1, 1, 1, 1
+#   ],
+#   senior: [ 1, 1, 1, 1 ]
+# }
+# R25.9 rollover { season: 2, projects: 3, academyLevel: 2, injuryReduction: 3 }
+# Subtest: R25.9 opt-in preserves R25.8, existing staff, finance and RNG; stable names; compact session restore
+ok 42 - R25.9 opt-in preserves R25.8, existing staff, finance and RNG; stable names; compact session restore
+  ---
+  duration_ms: 257.604718
+  type: 'test'
+  ...
+# Subtest: R25.9 two concurrent prepaid projects, no early benefit, safe completion, no double debit
+ok 43 - R25.9 two concurrent prepaid projects, no early benefit, safe completion, no double debit
+  ---
+  duration_ms: 429.318941
+  type: 'test'
+  ...
+# Subtest: R25.9 staff priority redistributes real training progress with same match RNG and bounded rates
+ok 44 - R25.9 staff priority redistributes real training progress with same match RNG and bounded rates
+  ---
+  duration_ms: 231.827865
+  type: 'test'
+  ...
+# Subtest: R25.9 scouting assignment uses completed level and keeps previous dated reports valid
+ok 45 - R25.9 scouting assignment uses completed level and keeps previous dated reports valid
+  ---
+  duration_ms: 190.52697
+  type: 'test'
+  ...
+# Subtest: R25.9 forged projects, marker, completion and ledger rejected; insufficient cash and live phase atomic
+ok 46 - R25.9 forged projects, marker, completion and ledger rejected; insufficient cash and live phase atomic
+  ---
+  duration_ms: 201.454146
+  type: 'test'
+  ...
+# Subtest: R25.9 projects persist across natural season and national cup with earlier Advanced mechanics enabled
+ok 47 - R25.9 projects persist across natural season and national cup with earlier Advanced mechanics enabled
+  ---
+  duration_ms: 745.06676
+  type: 'test'
+  ...
+# Subtest: sporting dates agree across the season boundary in RO and EN
+ok 48 - sporting dates agree across the season boundary in RO and EN
+  ---
+  duration_ms: 16.380625
+  type: 'test'
+  ...
+# Subtest: calendar separates one renewal from a reciprocal loan and preserves the save
+ok 49 - calendar separates one renewal from a reciprocal loan and preserves the save
+  ---
+  duration_ms: 99.27489
+  type: 'test'
+  ...
+# Subtest: briefing routes money to finance and missing registration to the exact player list
+ok 50 - briefing routes money to finance and missing registration to the exact player list
+  ---
+  duration_ms: 51.470781
+  type: 'test'
+  ...
+# Subtest: historical injury keeps its recorded date and distinguishes current recovery
+ok 51 - historical injury keeps its recorded date and distinguishes current recovery
+  ---
+  duration_ms: 33.471952
+  type: 'test'
+  ...
+# Subtest: saved scouting report opens a current offer, then the squad profile after signing
+ok 52 - saved scouting report opens a current offer, then the squad profile after signing
+  ---
+  duration_ms: 120.715275
+  type: 'test'
+  ...
+# Subtest: Contextual league rule: identical AI and Auto both sides, bounded shot probabilities and replay
+ok 53 - Contextual league rule: identical AI and Auto both sides, bounded shot probabilities and replay
+  ---
+  duration_ms: 1855.928856
+  type: 'test'
+  ...
+# Subtest: Contextual rule: Semi approvals reproduce Auto, tampering and neutral activation rejected
+ok 54 - Contextual rule: Semi approvals reproduce Auto, tampering and neutral activation rejected
+  ---
+  duration_ms: 438.337033
+  type: 'test'
+  ...
+# Subtest: Contextual rule: opt-in at safe league boundary, no automatic adoption, save replay and core fact
+ok 55 - Contextual rule: opt-in at safe league boundary, no automatic adoption, save replay and core fact
+  ---
+  duration_ms: 1121.749376
+  type: 'test'
+  ...
+# Subtest: Contextual rule: senior league only, AI-only rounds, cup and U20 unaffected, season rollover
+ok 56 - Contextual rule: senior league only, AI-only rounds, cup and U20 unaffected, season rollover
+  ---
+  duration_ms: 3547.877697
+  type: 'test'
+  ...
+# R25.1 natural AND season: 18 league rounds, 5 development/cup commands, 3 attribute gains, max 3/3, rollover S2
+# Subtest: R25.1 profiles derive actual strengths and alternate OVR without unlocking positions or rewriting saves
+ok 57 - R25.1 profiles derive actual strengths and alternate OVR without unlocking positions or rewriting saves
+  ---
+  duration_ms: 82.767149
+  type: 'test'
+  ...
+# Subtest: R25.1 explicit specialized focus upgrades format only on commit; invalid role/team focus and malformed marker rejected
+ok 58 - R25.1 explicit specialized focus upgrades format only on commit; invalid role/team focus and malformed marker rejected
+  ---
+  duration_ms: 151.435257
+  type: 'test'
+  ...
+# Subtest: R25.1 real sporting day advances specialized target, aptitude adds progress and the chosen attribute reaches the match snapshot
+ok 59 - R25.1 real sporting day advances specialized target, aptitude adds progress and the chosen attribute reaches the match snapshot
+  ---
+  duration_ms: 289.259391
+  type: 'test'
+  ...
+# Subtest: R25.1 age, seasonal gain cap, attribute cap, OVR potential and injury are respected
+ok 60 - R25.1 age, seasonal gain cap, attribute cap, OVR potential and injury are respected
+  ---
+  duration_ms: 279.89076
+  type: 'test'
+  ...
+# Subtest: R25.1 natural season with specialized training and rollover; same ID retains aptitude, no fourth training gain
+ok 61 - R25.1 natural season with specialized training and rollover; same ID retains aptitude, no fourth training gain
+  ---
+  duration_ms: 828.811915
+  type: 'test'
+  ...
+# R25.3 natural AND: 3 gains; minimum graduate energy 46.05; cup and S2 rollover
+# Subtest: R25.3 inactive read-only projections and explicit activation preserve R24.8.3/R25.1/R25.2 and codec
+ok 62 - R25.3 inactive read-only projections and explicit activation preserve R24.8.3/R25.1/R25.2 and codec
+  ---
+  duration_ms: 190.534076
+  type: 'test'
+  ...
+# Subtest: R25.3 local compact selection, no-op, individual override, invalid modes and markers
+ok 63 - R25.3 local compact selection, no-op, individual override, invalid modes and markers
+  ---
+  duration_ms: 160.1657
+  type: 'test'
+  ...
+# Subtest: R25.3 actual healthy sporting days trade training units for energy, individual intensity overrides team
+ok 64 - R25.3 actual healthy sporting days trade training units for energy, individual intensity overrides team
+  ---
+  duration_ms: 228.332553
+  type: 'test'
+  ...
+# Subtest: R25.3 recovery supersedes intensity; injury stops workload; age cap retains workload but not gains
+ok 65 - R25.3 recovery supersedes intensity; injury stops workload; age cap retains workload but not gains
+  ---
+  duration_ms: 239.257508
+  type: 'test'
+  ...
+# Subtest: R25.3 personality changes morale from a real settled fixture without changing that fixture, reacts once
+ok 66 - R25.3 personality changes morale from a real settled fixture without changing that fixture, reacts once
+  ---
+  duration_ms: 100.000135
+  type: 'test'
+  ...
+# Subtest: R25.3 natural season with academy graduate, high intensity, national cup and rollover
+ok 67 - R25.3 natural season with academy graduate, high intensity, national cup and rollover
+  ---
+  duration_ms: 1084.554727
+  type: 'test'
+  ...
+# Subtest: R25.3 intense falls back to light below 60 energy at the training interval, no free high-load gain
+ok 68 - R25.3 intense falls back to light below 60 energy at the training interval, no free high-load gain
+  ---
+  duration_ms: 98.099841
+  type: 'test'
+  ...
+# Subtest: Same OVR: public expected growth premium and age depreciation, progressive bounded wage, no hidden potential leak
+ok 69 - Same OVR: public expected growth premium and age depreciation, progressive bounded wage, no hidden potential leak
+  ---
+  duration_ms: 53.461387
+  type: 'test'
+  ...
+# Subtest: New quote and transaction reconcile price, payroll agreement, counterparty and reserve; stale pricing or changed receipt rejected
+ok 70 - New quote and transaction reconcile price, payroll agreement, counterparty and reserve; stale pricing or changed receipt rejected
+  ---
+  duration_ms: 53.269086
+  type: 'test'
+  ...
+# Subtest: Prior current-Basic receipt and active wages load unchanged; a new deal uses revision 2 without rewriting earlier entries
+ok 71 - Prior current-Basic receipt and active wages load unchanged; a new deal uses revision 2 without rewriting earlier entries
+  ---
+  duration_ms: 29.444491
+  type: 'test'
+  ...
+# Subtest: Full cash is spendable; reserve and arrears remain advisory; investment cannot exceed cash
+ok 72 - Full cash is spendable; reserve and arrears remain advisory; investment cannot exceed cash
+  ---
+  duration_ms: 18.063015
+  type: 'test'
+  ...
+# Subtest: Investment can consume the last 1500 EUR without negative cash and survives save roundtrip
+ok 73 - Investment can consume the last 1500 EUR without negative cash and survives save roundtrip
+  ---
+  duration_ms: 33.194253
+  type: 'test'
+  ...
+# Subtest: Stadium projection uses capacity, current league/cup demand and fixed ticket only; it is read-only and not guaranteed payback
+ok 74 - Stadium projection uses capacity, current league/cup demand and fixed ticket only; it is read-only and not guaranteed payback
+  ---
+  duration_ms: 14.522409
+  type: 'test'
+  ...
+# Subtest: Transfers and inbound loans may use exact available cash; no transaction can spend beyond cash
+ok 75 - Transfers and inbound loans may use exact available cash; no transaction can spend beyond cash
+  ---
+  duration_ms: 48.526265
+  type: 'test'
+  ...
+# Subtest: Natural fixture commands accumulate operating and wage arrears after a last-euro investment and repay from later gate revenue
+ok 76 - Natural fixture commands accumulate operating and wage arrears after a last-euro investment and repay from later gate revenue
+  ---
+  duration_ms: 648.073686
+  type: 'test'
+  ...
+# Subtest: Current R24.11.2 save with prior monthly rescue income opens byte-for-byte; only future periods use the new policy
+ok 77 - Current R24.11.2 save with prior monthly rescue income opens byte-for-byte; only future periods use the new policy
+  ---
+  duration_ms: 197.099375
+  type: 'test'
+  ...
+# Subtest: AI buyer reserves its own net payroll shortfall and arrears, not a fixed 1500 EUR
+ok 78 - AI buyer reserves its own net payroll shortfall and arrears, not a fixed 1500 EUR
+  ---
+  duration_ms: 10.449849
+  type: 'test'
+  ...
+# Subtest: visual identity is optional, copied, validated and has no sporting or economic effect
+ok 79 - visual identity is optional, copied, validated and has no sporting or economic effect
+  ---
+  duration_ms: 167.295982
+  type: 'test'
+  ...
+# Subtest: identity survives standard/compact import, local commands and restart; other slots remain untouched
+ok 80 - identity survives standard/compact import, local commands and restart; other slots remain untouched
+  ---
+  duration_ms: 207.430015
+  type: 'test'
+  ...
+# Subtest: invalid cosmetic enums, colours, version and unexpected data are rejected
+ok 81 - invalid cosmetic enums, colours, version and unexpected data are rejected
+  ---
+  duration_ms: 8.755021
+  type: 'test'
+  ...
+# Subtest: R25.10.14: migration preserves paid investment rows and every previous field except the dated marker and revision
+ok 82 - R25.10.14: migration preserves paid investment rows and every previous field except the dated marker and revision
+  ---
+  duration_ms: 2264.517093
+  type: 'test'
+  ...
+# Subtest: R25.10.14: mixed old/new policy history replays after season rollover and future investment
+ok 83 - R25.10.14: mixed old/new policy history replays after season rollover and future investment
+  ---
+  duration_ms: 10796.414646
+  type: 'test'
+  ...
+# Subtest: R25.10.14: reserve rule changes future AI investments only, no senior RNG, youth results or manager ledger changes before cutover
+ok 84 - R25.10.14: reserve rule changes future AI investments only, no senior RNG, youth results or manager ledger changes before cutover
+  ---
+  duration_ms: 7959.199406
+  type: 'test'
+  ...
+# Subtest: R25.10.14: local session defers activation through live and report, commits one migration and keeps stale commands atomic
+ok 85 - R25.10.14: local session defers activation through live and report, commits one migration and keeps stale commands atomic
+  ---
+  duration_ms: 4884.344998
+  type: 'test'
+  ...
+# Subtest: B01 unified edition founds all 79 associations and keeps exact standard/compact portable identity
+ok 86 - B01 unified edition founds all 79 associations and keeps exact standard/compact portable identity
+  ---
+  duration_ms: 2697.936974
+  type: 'test'
+  ...
+# Subtest: B05/B25 conservative current-catalog calendar bound: injuries from legal matches expire by next season
+ok 87 - B05/B25 conservative current-catalog calendar bound: injuries from legal matches expire by next season
+  ---
+  duration_ms: 0.873638
+  type: 'test'
+  ...
+# Subtest: B17/B18 explicit standard restore of a compact import is standard; omitted mode retains compatibility; no career rewrite
+ok 88 - B17/B18 explicit standard restore of a compact import is standard; omitted mode retains compatibility; no career rewrite
+  ---
+  duration_ms: 24.699424
+  type: 'test'
+  ...
+# Subtest: B18/B38 explicit standard import can fail quota without writing; retry compact preserves original payload and other slot
+ok 89 - B18/B38 explicit standard import can fail quota without writing; retry compact preserves original payload and other slot
+  ---
+  duration_ms: 11.136891
+  type: 'test'
+  ...
+# Subtest: B42/B45 all current owner projections reject a second actor and foreign scope; public view detached and no RNG disclosure
+ok 90 - B42/B45 all current owner projections reject a second actor and foreign scope; public view detached and no RNG disclosure
+  ---
+  duration_ms: 64.834257
+  type: 'test'
+  ...
+# Subtest: B03/B17/B43 latest edition rapid vs segmented with no intervention and mid-match cross-representation restore
+ok 91 - B03/B17/B43 latest edition rapid vs segmented with no intervention and mid-match cross-representation restore
+  ---
+  duration_ms: 114.977347
+  type: 'test'
+  ...
+# Subtest: B30 watchlist, persistent sourced scouting estimate, sport-day quote expiry and rejection are integrated in latest edition
+ok 92 - B30 watchlist, persistent sourced scouting estimate, sport-day quote expiry and rejection are integrated in latest edition
+  ---
+  duration_ms: 229.033162
+  type: 'test'
+  ...
+# Subtest: locale preference and browser defaults
+ok 93 - locale preference and browser defaults
+  ---
+  duration_ms: 26.51266
+  type: 'test'
+  ...
+# Subtest: language changes are separate from save storage
+ok 94 - language changes are separate from save storage
+  ---
+  duration_ms: 29.474841
+  type: 'test'
+  ...
+# Subtest: starting captain preparation factor increases by 0.005 (capped), benched captain does not, no persistent stat bonus
+ok 95 - starting captain preparation factor increases by 0.005 (capped), benched captain does not, no persistent stat bonus
+  ---
+  duration_ms: 186.272104
+  type: 'test'
+  ...
+# Subtest: training delegation uses same recommendation, does not spend, explicit team plan switches to manual
+ok 96 - training delegation uses same recommendation, does not spend, explicit team plan switches to manual
+  ---
+  duration_ms: 87.944811
+  type: 'test'
+  ...
+# Subtest: lineup delegation recomputes when preparing, preserves manual confirmation and skips kickoff changes
+ok 97 - lineup delegation recomputes when preparing, preserves manual confirmation and skips kickoff changes
+  ---
+  duration_ms: 65.406149
+  type: 'test'
+  ...
+# Subtest: persistent inbox is owner-only and detached; explicit read/replay changes only metadata
+ok 98 - persistent inbox is owner-only and detached; explicit read/replay changes only metadata
+  ---
+  duration_ms: 109.549753
+  type: 'test'
+  ...
+# Subtest: invalid manager state/version, duplicate message/report, false future date, absent captain rejected
+ok 99 - invalid manager state/version, duplicate message/report, false future date, absent captain rejected
+  ---
+  duration_ms: 106.03533
+  type: 'test'
+  ...
+# Subtest: rapid vs detailed: same state, deterministic inbox IDs, captain and delegation enabled
+ok 100 - rapid vs detailed: same state, deterministic inbox IDs, captain and delegation enabled
+  ---
+  duration_ms: 144.457176
+  type: 'test'
+  ...
+# active graduate discovery observations 7
+# Subtest: R25.10.12: R25.10.11 migration is read-only until ready, preserves original domain and format
+ok 101 - R25.10.12: R25.10.11 migration is read-only until ready, preserves original domain and format
+  ---
+  duration_ms: 2581.089637
+  type: 'test'
+  ...
+# Subtest: R25.10.12: multi-round free proposal, persistence, no mutation before confirmation, audit and repeat rejection
+ok 102 - R25.10.12: multi-round free proposal, persistence, no mutation before confirmation, audit and repeat rejection
+  ---
+  duration_ms: 2108.644011
+  type: 'test'
+  ...
+# Subtest: R25.10.12: purchase commits identity, seller AI cash, owner contract, wages and one financial entry
+ok 103 - R25.10.12: purchase commits identity, seller AI cash, owner contract, wages and one financial entry
+  ---
+  duration_ms: 808.544943
+  type: 'test'
+  ...
+# Subtest: R25.10.12: competing real sale buyers, select alternative with own quote, exact settlement and cancelled competitors
+ok 104 - R25.10.12: competing real sale buyers, select alternative with own quote, exact settlement and cancelled competitors
+  ---
+  duration_ms: 507.051877
+  type: 'test'
+  ...
+# Subtest: R25.10.12: stale quote, tamper, cancel, expiry, no sporting RNG impact, insufficient funds
+ok 105 - R25.10.12: stale quote, tamper, cancel, expiry, no sporting RNG impact, insufficient funds
+  ---
+  duration_ms: 2109.941085
+  type: 'test'
+  ...
+# Subtest: R25.10.12: discovery uncertainty narrows after paid observation, no pending disclosure and no read write
+ok 106 - R25.10.12: discovery uncertainty narrows after paid observation, no pending disclosure and no read write
+  ---
+  duration_ms: 3157.861334
+  type: 'test'
+  ...
+# Subtest: R25.10.12: natural academy graduates retain potential and ownership; active graduates discoverable
+ok 107 - R25.10.12: natural academy graduates retain potential and ownership; active graduates discoverable
+  ---
+  duration_ms: 14643.244896
+  type: 'test'
+  ...
+# Subtest: all five shapes use 11 distinct players on correct roles and retain maximum possible starters
+ok 108 - all five shapes use 11 distinct players on correct roles and retain maximum possible starters
+  ---
+  duration_ms: 409.123611
+  type: 'test'
+  ...
+# Subtest: formation-specific XI validation and explicit recommendations
+ok 109 - formation-specific XI validation and explicit recommendations
+  ---
+  duration_ms: 58.064532
+  type: 'test'
+  ...
+# Subtest: controlled equal-quality squads show model trade-offs without arbitrary formation bonus
+ok 110 - controlled equal-quality squads show model trade-offs without arbitrary formation bonus
+  ---
+  duration_ms: 4.831944
+  type: 'test'
+  ...
+# Subtest: formation affects actual match simulation, with deterministic fast and segmented parity for every shape
+ok 111 - formation affects actual match simulation, with deterministic fast and segmented parity for every shape
+  ---
+  duration_ms: 1646.328709
+  type: 'test'
+  ...
+# Subtest: non-default formation substitutions use actual slots and cannot change shape mid-match
+ok 112 - non-default formation substitutions use actual slots and cannot change shape mid-match
+  ---
+  duration_ms: 111.317872
+  type: 'test'
+  ...
+# R25.6 natural AND { matches: 16, cups: 1, season: 2, payroll: 12 }
+# Subtest: R25.6 explicit activation, legacy format and prior receipts unchanged; compact restore
+ok 113 - R25.6 explicit activation, legacy format and prior receipts unchanged; compact restore
+  ---
+  duration_ms: 784.878728
+  type: 'test'
+  ...
+# Subtest: R25.6 accepted purchase posts negotiated fee once and binds wage and duration
+ok 114 - R25.6 accepted purchase posts negotiated fee once and binds wage and duration
+  ---
+  duration_ms: 321.854815
+  type: 'test'
+  ...
+# Subtest: R25.6 refusals and expired quotes atomic; free agent wage negotiation
+ok 115 - R25.6 refusals and expired quotes atomic; free agent wage negotiation
+  ---
+  duration_ms: 446.466014
+  type: 'test'
+  ...
+# Subtest: R25.6 negotiated sale and fixed-wage replacement, unchanged loan terms
+ok 116 - R25.6 negotiated sale and fixed-wage replacement, unchanged loan terms
+  ---
+  duration_ms: 199.555095
+  type: 'test'
+  ...
+# Subtest: R25.6 individually negotiated renewal preserves cash, rejects stale terms and bulk bypass
+ok 117 - R25.6 individually negotiated renewal preserves cash, rejects stale terms and bulk bypass
+  ---
+  duration_ms: 124.105204
+  type: 'test'
+  ...
+# Subtest: R25.6 cumulative league, cup, rollover, real payroll and renewal after rollover
+ok 118 - R25.6 cumulative league, cup, rollover, real payroll and renewal after rollover
+  ---
+  duration_ms: 3572.749931
+  type: 'test'
+  ...
+# Subtest: Organization audit: baseline is the original module; all experimental variants are separate and replayable
+ok 119 - Organization audit: baseline is the original module; all experimental variants are separate and replayable
+  ---
+  duration_ms: 755.331998
+  type: 'test'
+  ...
+# Subtest: Organization audit: diagnostics are read-only and reconcile the same actual journal and replay geometry
+ok 120 - Organization audit: diagnostics are read-only and reconcile the same actual journal and replay geometry
+  ---
+  duration_ms: 1222.663394
+  type: 'test'
+  ...
+# Subtest: Organization pilot: 32 Auto/AI sporting identities and 32 step/full identities in both contexts
+ok 121 - Organization pilot: 32 Auto/AI sporting identities and 32 step/full identities in both contexts
+  ---
+  duration_ms: 4390.140678
+  type: 'test'
+  ...
+# Subtest: Organization pilot: 8 Semi approvals reproduce Auto with no recommendation mutation
+ok 122 - Organization pilot: 8 Semi approvals reproduce Auto with no recommendation mutation
+  ---
+  duration_ms: 1065.456675
+  type: 'test'
+  ...
+# Subtest: Organization QA opening states: five valid top-tier fixtures in the original save reader, both encodings
+ok 123 - Organization QA opening states: five valid top-tier fixtures in the original save reader, both encodings
+  ---
+  duration_ms: 3386.920867
+  type: 'test'
+  ...
+# Subtest: Scoped registration index preserves transfers, AI swaps, loan expiry and chronological order
+ok 124 - Scoped registration index preserves transfers, AI swaps, loan expiry and chronological order
+  ---
+  duration_ms: 2.112199
+  type: 'test'
+  ...
+# Subtest: Club projection uses the same cash, reserve, arrears and market budget without mutating state
+ok 125 - Club projection uses the same cash, reserve, arrears and market budget without mutating state
+  ---
+  duration_ms: 380.43069
+  type: 'test'
+  ...
+# Subtest: Owned read snapshot returns the same projections, detaches results and retains per-request authority
+ok 126 - Owned read snapshot returns the same projections, detaches results and retains per-request authority
+  ---
+  duration_ms: 292.007662
+  type: 'test'
+  ...
+# Subtest: codec preserves exact UTF-8 bytes including escaped JSON and international characters
+ok 127 - codec preserves exact UTF-8 bytes including escaped JSON and international characters
+  ---
+  duration_ms: 397.467748
+  type: 'test'
+  ...
+# Subtest: deterministic fuzz of literal lengths, backreferences, boundary sizes and repeated data
+ok 128 - deterministic fuzz of literal lengths, backreferences, boundary sizes and repeated data
+  ---
+  duration_ms: 506.317967
+  type: 'test'
+  ...
+# Subtest: malformed token, checksum, excessive decoded length, truncated or invalid base64 are rejected
+ok 129 - malformed token, checksum, excessive decoded length, truncated or invalid base64 are rejected
+  ---
+  duration_ms: 12.099898
+  type: 'test'
+  ...
+# Subtest: current save is not rewritten just by reading or listing; explicit conversion is reversible byte for byte
+ok 130 - current save is not rewritten just by reading or listing; explicit conversion is reversible byte for byte
+  ---
+  duration_ms: 245.870482
+  type: 'test'
+  ...
+# Subtest: compact and standard storage paths produce identical career, RNG, revision and facts, including live progression from minute 15 to 30
+ok 131 - compact and standard storage paths produce identical career, RNG, revision and facts, including live progression from minute 15 to 30
+  ---
+  duration_ms: 700.463655
+  type: 'test'
+  ...
+# Subtest: quota failure, ignored write and stale expected bytes preserve old save on compact or revert
+ok 132 - quota failure, ignored write and stale expected bytes preserve old save on compact or revert
+  ---
+  duration_ms: 150.3406
+  type: 'test'
+  ...
+# Subtest: compact command failed write and retry exactly once, receipt replay, other slot unchanged
+ok 133 - compact command failed write and retry exactly once, receipt replay, other slot unchanged
+  ---
+  duration_ms: 220.656157
+  type: 'test'
+  ...
+# Subtest: invalid compact payload cannot become an occupied or empty slot; exportable damaged bytes remain
+ok 134 - invalid compact payload cannot become an occupied or empty slot; exportable damaged bytes remain
+  ---
+  duration_ms: 158.583518
+  type: 'test'
+  ...
+# Subtest: portable export restores exact prior format, compressed export accepted, restart preserves storage mode
+ok 135 - portable export restores exact prior format, compressed export accepted, restart preserves storage mode
+  ---
+  duration_ms: 187.568553
+  type: 'test'
+  ...
+# Subtest: valid compact restore rejects invalid inner career and nested compression
+ok 136 - valid compact restore rejects invalid inner career and nested compression
+  ---
+  duration_ms: 112.598404
+  type: 'test'
+  ...
+# Subtest: codec load precedes slots on both active pages and is included in hashed offline inventory
+ok 137 - codec load precedes slots on both active pages and is included in hashed offline inventory
+  ---
+  duration_ms: 1.191477
+  type: 'test'
+  ...
+# Subtest: portable backup can be explicitly restored directly in compact form when standard form would exceed a simulated quota
+ok 138 - portable backup can be explicitly restored directly in compact form when standard form would exceed a simulated quota
+  ---
+  duration_ms: 101.990348
+  type: 'test'
+  ...
+# Subtest: sale repairs registration before XI; suspended keeper stays restricted; funds and input unchanged
+ok 139 - sale repairs registration before XI; suspended keeper stays restricted; funds and input unchanged
+  ---
+  duration_ms: 358.479362
+  type: 'test'
+  ...
+# Subtest: outbound loan uses same repair path and retains owner contract
+ok 140 - outbound loan uses same repair path and retains owner contract
+  ---
+  duration_ms: 81.699663
+  type: 'test'
+  ...
+# Subtest: same individual training preserves progress; real change resets it
+ok 141 - same individual training preserves progress; real change resets it
+  ---
+  duration_ms: 293.930456
+  type: 'test'
+  ...
+# Subtest: local unchanged selections skip writes, manual takeover still commits, explicit receipt preserved
+ok 142 - local unchanged selections skip writes, manual takeover still commits, explicit receipt preserved
+  ---
+  duration_ms: 404.751429
+  type: 'test'
+  ...
+# Subtest: menu summaries reuse exact bytes only; same revision replacement, corruption, empty and denied storage invalidate; opening revalidates
+ok 143 - menu summaries reuse exact bytes only; same revision replacement, corruption, empty and denied storage invalidate; opening revalidates
+  ---
+  duration_ms: 124.787495
+  type: 'test'
+  ...
+# Subtest: manager notices order contracts before individual absences; market status matches full read model
+ok 144 - manager notices order contracts before individual absences; market status matches full read model
+  ---
+  duration_ms: 587.19245
+  type: 'test'
+  ...
+# Subtest: Realism: four distinct styles; Auto and AI use identical policy and supplied initial plans on both sides
+ok 145 - Realism: four distinct styles; Auto and AI use identical policy and supplied initial plans on both sides
+  ---
+  duration_ms: 7967.644062
+  type: 'test'
+  ...
+# Subtest: Realism: live, half and full exact; semi acceptance reproduces Auto and advice does not consume RNG
+ok 146 - Realism: live, half and full exact; semi acceptance reproduces Auto and advice does not consume RNG
+  ---
+  duration_ms: 6496.902914
+  type: 'test'
+  ...
+# Subtest: Realism: explicit venue and rules version replay; invalid markers or journal changes rejected
+ok 147 - Realism: explicit venue and rules version replay; invalid markers or journal changes rejected
+  ---
+  duration_ms: 5082.905556
+  type: 'test'
+  ...
+# Subtest: Realism career adoption only on safe kickoff, all modes, marker persists and standard/compact save replay
+ok 148 - Realism career adoption only on safe kickoff, all modes, marker persists and standard/compact save replay
+  ---
+  duration_ms: 7646.681374
+  type: 'test'
+  ...
+# Subtest: Realism league and national cup integration: neutral cup venue, continued save, and AI-only rounds
+ok 149 - Realism league and national cup integration: neutral cup venue, continued save, and AI-only rounds
+  ---
+  duration_ms: 9864.409138
+  type: 'test'
+  ...
+# Subtest: three distinct caps, registration list query is detached; changes to one list do not mutate ownership or RNG
+ok 150 - three distinct caps, registration list query is detached; changes to one list do not mutate ownership or RNG
+  ---
+  duration_ms: 595.139741
+  type: 'test'
+  ...
+# Subtest: unregistered players cannot start or substitute; match roster, minutes, pack and resume are consistent
+ok 151 - unregistered players cannot start or substitute; match roster, minutes, pack and resume are consistent
+  ---
+  duration_ms: 329.443822
+  type: 'test'
+  ...
+# Subtest: window lock, mid-season edit and rollover reset do not rewrite history
+ok 152 - window lock, mid-season edit and rollover reset do not rewrite history
+  ---
+  duration_ms: 3031.607338
+  type: 'test'
+  ...
+# Subtest: national cup uses its separate match roster and keeps zero-minute excluded players in archive
+ok 153 - national cup uses its separate match roster and keeps zero-minute excluded players in archive
+  ---
+  duration_ms: 3231.63056
+  type: 'test'
+  ...
+# Subtest: invalid registration, reserve or contract tampering rejected; compact command commit retries exactly once
+ok 154 - invalid registration, reserve or contract tampering rejected; compact command commit retries exactly once
+  ---
+  duration_ms: 475.348384
+  type: 'test'
+  ...
+# Subtest: Normal MFW boot retains exclusive writer but does not open unrelated legacy storage; explicit recovery does
+ok 155 - Normal MFW boot retains exclusive writer but does not open unrelated legacy storage; explicit recovery does
+  ---
+  duration_ms: 13.949848
+  type: 'test'
+  ...
+# Subtest: A denied writer lock blocks normal and recovery startup
+ok 156 - A denied writer lock blocks normal and recovery startup
+  ---
+  duration_ms: 16.295077
+  type: 'test'
+  ...
+# Subtest: Current cloud wrapper starts writer/PWA setup without reading legacy cloud links or polling
+ok 157 - Current cloud wrapper starts writer/PWA setup without reading legacy cloud links or polling
+  ---
+  duration_ms: 1.697101
+  type: 'test'
+  ...
+# R25.7 natural AND { matches: 16, cups: 1, season: 2, paidAssignments: 13 }
+# Subtest: R25.7 explicit activation, legacy format and free dated report unchanged; compact restore
+ok 158 - R25.7 explicit activation, legacy format and free dated report unchanged; compact restore
+  ---
+  duration_ms: 725.10857
+  type: 'test'
+  ...
+# Subtest: R25.7 discovery exposes more real eligible targets, watchlist makes a legal market offer
+ok 159 - R25.7 discovery exposes more real eligible targets, watchlist makes a legal market offer
+  ---
+  duration_ms: 206.905614
+  type: 'test'
+  ...
+# Subtest: R25.7 paid assignment and completion by sporting day, precise dated range and no query mutation
+ok 160 - R25.7 paid assignment and completion by sporting day, precise dated range and no query mutation
+  ---
+  duration_ms: 758.076984
+  type: 'test'
+  ...
+# Subtest: R25.7 existing specialist levels increase capacity and reduce duration, independent fees; rejects tampering
+ok 161 - R25.7 existing specialist levels increase capacity and reduce duration, independent fees; rejects tampering
+  ---
+  duration_ms: 371.90921
+  type: 'test'
+  ...
+# Subtest: R25.7 insufficient cash and live match reject atomically; purchase is independent of scouting
+ok 162 - R25.7 insufficient cash and live match reject atomically; purchase is independent of scouting
+  ---
+  duration_ms: 346.221471
+  type: 'test'
+  ...
+# Subtest: R25.7 cumulative match engine, cup and rollover preserve scouting ledger, completed reports and seasonal cap
+ok 163 - R25.7 cumulative match engine, cup and rollover preserve scouting ledger, completed reports and seasonal cap
+  ---
+  duration_ms: 4520.712272
+  type: 'test'
+  ...
+# Subtest: R25.7 paid report survives purchase while pending, remains a dated snapshot and fee is verified
+ok 164 - R25.7 paid report survives purchase while pending, remains a dated snapshot and fee is verified
+  ---
+  duration_ms: 310.503561
+  type: 'test'
+  ...
+# Subtest: R25.7 scouting uses no match randomness and does not change results on otherwise identical funded careers
+ok 165 - R25.7 scouting uses no match randomness and does not change results on otherwise identical funded careers
+  ---
+  duration_ms: 487.55598
+  type: 'test'
+  ...
+# Subtest: Spatial engine: 32 seeds, full / 5 minute / half views share identical journal, result and RNG
+ok 166 - Spatial engine: 32 seeds, full / 5 minute / half views share identical journal, result and RNG
+  ---
+  duration_ms: 4617.034508
+  type: 'test'
+  ...
+# Subtest: Spatial live tactical changes use actual positions and replay validates complete event journal
+ok 167 - Spatial live tactical changes use actual positions and replay validates complete event journal
+  ---
+  duration_ms: 365.349055
+  type: 'test'
+  ...
+# Subtest: Production league: instant full, interval continuation and compact restore settle identically
+ok 168 - Production league: instant full, interval continuation and compact restore settle identically
+  ---
+  duration_ms: 3558.873712
+  type: 'test'
+  ...
+# Subtest: Production season and national cup: full and segmented settlement, promotion rollover and portable saves
+ok 169 - Production season and national cup: full and segmented settlement, promotion rollover and portable saves
+  ---
+  duration_ms: 7410.341049
+  type: 'test'
+  ...
+# Subtest: AI preparation uses five existing shapes, eligible players and no mutation or RNG draw
+ok 170 - AI preparation uses five existing shapes, eligible players and no mutation or RNG draw
+  ---
+  duration_ms: 201.824764
+  type: 'test'
+  ...
+# Subtest: AI chooses defence-heavy available squad and rests pressing when tired
+ok 171 - AI chooses defence-heavy available squad and rests pressing when tired
+  ---
+  duration_ms: 69.872644
+  type: 'test'
+  ...
+# Subtest: Refined rules preserve real energy costs and strengthen attacking presence trade-off
+ok 172 - Refined rules preserve real energy costs and strengthen attacking presence trade-off
+  ---
+  duration_ms: 28.413412
+  type: 'test'
+  ...
+# Subtest: A match already in progress under previous rules completes under its saved match revision; next match uses refined rules
+ok 173 - A match already in progress under previous rules completes under its saved match revision; next match uses refined rules
+  ---
+  duration_ms: 167.570602
+  type: 'test'
+  ...
+# Subtest: National cup forecasts the actual selected formation and preserves match version on restore
+ok 174 - National cup forecasts the actual selected formation and preserves match version on restore
+  ---
+  duration_ms: 1940.75554
+  type: 'test'
+  ...
+# Subtest: Automatic assistant: 32 seeds on both sides are journal-identical to AI vs AI; no changes to initial XI or plan
+ok 175 - Automatic assistant: 32 seeds on both sides are journal-identical to AI vs AI; no changes to initial XI or plan
+  ---
+  duration_ms: 4400.661427
+  type: 'test'
+  ...
+# Subtest: Automatic assistant: full, live, and half views replay identically; manual overrides permitted and validated
+ok 176 - Automatic assistant: full, live, and half views replay identically; manual overrides permitted and validated
+  ---
+  duration_ms: 1079.217718
+  type: 'test'
+  ...
+# Subtest: Semi assistant: advice is a read-only proposal; accept uses same policy; ignore remains exactly manual
+ok 177 - Semi assistant: advice is a read-only proposal; accept uses same policy; ignore remains exactly manual
+  ---
+  duration_ms: 9213.344275
+  type: 'test'
+  ...
+# Subtest: League: explicit choice, quick/full vs segmented exact, save marker, compact round trip, legacy manual mode unchanged
+ok 178 - League: explicit choice, quick/full vs segmented exact, save marker, compact round trip, legacy manual mode unchanged
+  ---
+  duration_ms: 3721.337972
+  type: 'test'
+  ...
+# Subtest: League semi: accept via authoritative command, rejects mixed/invalid payload; local facts and rollback
+ok 179 - League semi: accept via authoritative command, rejects mixed/invalid payload; local facts and rollback
+  ---
+  duration_ms: 1428.077955
+  type: 'test'
+  ...
+# Subtest: National cup: assisted live and full match settle identically; choice survives season rollover
+ok 180 - National cup: assisted live and full match settle identically; choice survives season rollover
+  ---
+  duration_ms: 11683.458146
+  type: 'test'
+  ...
+# R25.4 isolated 64-seed samples: {
+#   defensive: { shots: 718, xg: 51.050000000000004 },
+#   attacking: { shots: 744, xg: 67.59 },
+#   quick: { shots: 770, xg: 56.55 },
+#   slow: { shots: 700, xg: 62.420000000000016 },
+#   narrow: { shots: 744, xg: 60.30000000000001 },
+#   wide: { shots: 722, xg: 64.14000000000001 }
+# }
+# R25.4 natural AND: league, 1 cup competition(s), S2 rollover
+# Subtest: R25.4 old formats and read-only previews remain byte-stable; explicit activation and compact restore
+ok 181 - R25.4 old formats and read-only previews remain byte-stable; explicit activation and compact restore
+  ---
+  duration_ms: 1307.826616
+  type: 'test'
+  ...
+# Subtest: R25.4 plan/marker boundaries reject invalid instructions, downgrade and mid-match activation
+ok 182 - R25.4 plan/marker boundaries reject invalid instructions, downgrade and mid-match activation
+  ---
+  duration_ms: 82.809669
+  type: 'test'
+  ...
+# Subtest: R25.4 actual secondary XI uses assigned position and a 10% adaptation factor; natural role and attributes remain unchanged
+ok 183 - R25.4 actual secondary XI uses assigned position and a 10% adaptation factor; natural role and attributes remain unchanged
+  ---
+  duration_ms: 158.051447
+  type: 'test'
+  ...
+# Subtest: R25.4 neutral natural-position match is identical to old rules; tempo actually trades energy and chances
+ok 184 - R25.4 neutral natural-position match is identical to old rules; tempo actually trades energy and chances
+  ---
+  duration_ms: 1002.956043
+  type: 'test'
+  ...
+# Subtest: R25.4 live instructions and secondary substitutions are journaled and restored; no retroactive result
+ok 185 - R25.4 live instructions and secondary substitutions are journaled and restored; no retroactive result
+  ---
+  duration_ms: 264.707134
+  type: 'test'
+  ...
+# Subtest: R25.4 eligibility and repair preserve unaffected secondary slots; registration limits still use natural positions
+ok 186 - R25.4 eligibility and repair preserve unaffected secondary slots; registration limits still use natural positions
+  ---
+  duration_ms: 108.023838
+  type: 'test'
+  ...
+# Subtest: R25.4 cumulative natural season, national cup and rollover retain advanced tactics and earlier systems
+ok 187 - R25.4 cumulative natural season, national cup and rollover retain advanced tactics and earlier systems
+  ---
+  duration_ms: 3463.996934
+  type: 'test'
+  ...
+# Subtest: Team/GK audit: baseline is the original module; all experimental variants are separate and replayable
+ok 188 - Team/GK audit: baseline is the original module; all experimental variants are separate and replayable
+  ---
+  duration_ms: 1935.672734
+  type: 'test'
+  ...
+# Subtest: Team/GK audit: diagnostics are read-only and reconcile the same actual journal and replay geometry
+ok 189 - Team/GK audit: diagnostics are read-only and reconcile the same actual journal and replay geometry
+  ---
+  duration_ms: 2308.013294
+  type: 'test'
+  ...
+# Subtest: Team/GK pilot: 32 Auto/AI sporting identities and 32 step/full identities in both contexts
+ok 190 - Team/GK pilot: 32 Auto/AI sporting identities and 32 step/full identities in both contexts
+  ---
+  duration_ms: 5284.891148
+  type: 'test'
+  ...
+# Subtest: Team/GK pilot: 8 Semi approvals reproduce Auto with no recommendation mutation
+ok 191 - Team/GK pilot: 8 Semi approvals reproduce Auto with no recommendation mutation
+  ---
+  duration_ms: 1531.510104
+  type: 'test'
+  ...
+# Subtest: Team/GK QA opening states: five valid top-tier fixtures in the original save reader, both encodings
+ok 192 - Team/GK QA opening states: five valid top-tier fixtures in the original save reader, both encodings
+  ---
+  duration_ms: 3451.087526
+  type: 'test'
+  ...
+# Subtest: Keeper support and save distribution: role-safe, geometry-consistent, no immediate return loop
+ok 193 - Keeper support and save distribution: role-safe, geometry-consistent, no immediate return loop
+  ---
+  duration_ms: 1687.671071
+  type: 'test'
+  ...
+# Subtest: Training evolution: automatic safe migration, unchanged old data, no RNG or financial charge; invalid state rejected
+ok 194 - Training evolution: automatic safe migration, unchanged old data, no RNG or financial charge; invalid state rejected
+  ---
+  duration_ms: 568.374601
+  type: 'test'
+  ...
+# Subtest: Training evolution: distinct weekly programmes, no progress without sporting time; injury, overload and rest
+ok 195 - Training evolution: distinct weekly programmes, no progress without sporting time; injury, overload and rest
+  ---
+  duration_ms: 2775.585672
+  type: 'test'
+  ...
+# Subtest: Training evolution: meaningful age limits, skills evolve independently, individual talks cannot be repeated
+ok 196 - Training evolution: meaningful age limits, skills evolve independently, individual talks cannot be repeated
+  ---
+  duration_ms: 3090.766757
+  type: 'test'
+  ...
+# Subtest: Training evolution: same spatial snapshot in all match modes; no edits during live match; replay rejects malformed preparation
+ok 197 - Training evolution: same spatial snapshot in all match modes; no edits during live match; replay rejects malformed preparation
+  ---
+  duration_ms: 1330.892778
+  type: 'test'
+  ...
+# Subtest: Training evolution: season, cup sporting days and annual reset; contracted wages preserved, new profiles valid
+ok 198 - Training evolution: season, cup sporting days and annual reset; contracted wages preserved, new profiles valid
+  ---
+  duration_ms: 8521.910473
+  type: 'test'
+  ...
+# Subtest: Training evolution: local Core commands, facts, compact storage, repeated selection and rejected talk are atomic
+ok 199 - Training evolution: local Core commands, facts, compact storage, repeated selection and rejected talk are atomic
+  ---
+  duration_ms: 540.324793
+  type: 'test'
+  ...
+# Subtest: Unified domestic AI monthly settlement: same terms for every tier, explicit operations before payroll, exact cash and debt
+ok 200 - Unified domestic AI monthly settlement: same terms for every tier, explicit operations before payroll, exact cash and debt
+  ---
+  duration_ms: 3649.240824
+  type: 'test'
+  ...
+# Subtest: Legacy months and balances remain unchanged on safe migration; next months use the unified rules
+ok 201 - Legacy months and balances remain unchanged on safe migration; next months use the unified rules
+  ---
+  duration_ms: 3774.402245
+  type: 'test'
+  ...
+# Subtest: Rollover uses actual rank prize in each division instead of annual grant, and promotion changes the future terms
+ok 202 - Rollover uses actual rank prize in each division instead of annual grant, and promotion changes the future terms
+  ---
+  duration_ms: 8365.919982
+  type: 'test'
+  ...
+# Subtest: Domestic accounts are actual, external clubs use the same read-only projection without fictitious cash
+ok 203 - Domestic accounts are actual, external clubs use the same read-only projection without fictitious cash
+  ---
+  duration_ms: 158.005133
+  type: 'test'
+  ...
+# academy upgrades over two seasons: 34
+# Subtest: R25.10.13: migration preserves historical rows, defers live matches and mid-season foreign progress
+ok 204 - R25.10.13: migration preserves historical rows, defers live matches and mid-season foreign progress
+  ---
+  duration_ms: 1156.331313
+  type: 'test'
+  ...
+# Subtest: R25.10.13: foreign progress is deterministic, read only and ends at the archived table
+ok 205 - R25.10.13: foreign progress is deterministic, read only and ends at the archived table
+  ---
+  duration_ms: 5736.73727
+  type: 'test'
+  ...
+# Subtest: R25.10.13: AI academy spend, upkeep and replay across two seasons
+ok 206 - R25.10.13: AI academy spend, upkeep and replay across two seasons
+  ---
+  duration_ms: 9297.626658
+  type: 'test'
+  ...
+# Subtest: R25.10.13: staff contract fee, future salary, skill scope, single signing and expiry
+ok 207 - R25.10.13: staff contract fee, future salary, skill scope, single signing and expiry
+  ---
+  duration_ms: 7757.551103
+  type: 'test'
+  ...
+# R25.8 season 1 {
+#   externalDivisions: 172,
+#   promotions: 188,
+#   relegations: 188,
+#   saveBytes: 203899
+# }
+# R25.8 season 2 {
+#   externalDivisions: 172,
+#   promotions: 188,
+#   relegations: 188,
+#   saveBytes: 297363
+# }
+# R25.8 elite entrants { foreign: 7, promoted: 1 }
+# Subtest: R25.8 explicit season-start activation, legacy save unchanged, no RNG or financial impact and compact restore
+ok 208 - R25.8 explicit season-start activation, legacy save unchanged, no RNG or financial impact and compact restore
+  ---
+  duration_ms: 520.76159
+  type: 'test'
+  ...
+# Subtest: R25.8 complete catalog coverage and detached profiles without hidden potential or writes
+ok 209 - R25.8 complete catalog coverage and detached profiles without hidden potential or writes
+  ---
+  duration_ms: 71.508163
+  type: 'test'
+  ...
+# Subtest: R25.8 two natural season rollovers, exact pyramids and movement conservation across every foreign association
+ok 210 - R25.8 two natural season rollovers, exact pyramids and movement conservation across every foreign association
+  ---
+  duration_ms: 5483.848313
+  type: 'test'
+  ...
+# Subtest: R25.8 promoted club identity, projected players and league history persist, top-tier ranking uses new membership
+ok 211 - R25.8 promoted club identity, projected players and league history persist, top-tier ranking uses new membership
+  ---
+  duration_ms: 12.480311
+  type: 'test'
+  ...
+# Subtest: R25.8 malformed version, wrong archive membership and tampered results rejected
+ok 212 - R25.8 malformed version, wrong archive membership and tampered results rejected
+  ---
+  duration_ms: 218.08302
+  type: 'test'
+  ...
+# Subtest: R25.8 opt-in in season 2 keeps Basic archives and first-tier results; no invented lower league history
+ok 213 - R25.8 opt-in in season 2 keeps Basic archives and first-tier results; no invented lower league history
+  ---
+  duration_ms: 4662.292932
+  type: 'test'
+  ...
+# Subtest: R25.8 first-season opt-in leaves domestic sporting RNG and first-tier foreign results unchanged
+ok 214 - R25.8 first-season opt-in leaves domestic sporting RNG and first-tier foreign results unchanged
+  ---
+  duration_ms: 3618.658433
+  type: 'test'
+  ...
+# Subtest: R25.8 actual international entrants use the promoted top-tier membership and archived ranking
+ok 215 - R25.8 actual international entrants use the promoted top-tier membership and archived ranking
+  ---
+  duration_ms: 8888.627337
+  type: 'test'
+  ...
+# {"country":"AND","season":1,"youthGames":72,"ownGoals":16,"graduates":0,"bytes":359735}
+# {"country":"AND","season":2,"youthGames":72,"ownGoals":16,"graduates":23,"bytes":464730}
+# {"country":"AND","season":3,"youthGames":72,"ownGoals":19,"graduates":17,"bytes":568120}
+# Subtest: R25.10.11: automatic migration expands original academy, all domestic academies persist; initial senior state and RNG unchanged
+ok 216 - R25.10.11: automatic migration expands original academy, all domestic academies persist; initial senior state and RNG unchanged
+  ---
+  duration_ms: 428.506856
+  type: 'test'
+  ...
+# Subtest: R25.10.11: spatial U20 results settle only once; full/live identical, youth choices independent of senior sporting RNG
+ok 217 - R25.10.11: spatial U20 results settle only once; full/live identical, youth choices independent of senior sporting RNG
+  ---
+  duration_ms: 2500.894978
+  type: 'test'
+  ...
+# Subtest: R25.10.11: compact local transaction, focus selection and no-op, promotion retains youth profile and salary
+ok 218 - R25.10.11: compact local transaction, focus selection and no-op, promotion retains youth profile and salary
+  ---
+  duration_ms: 757.040906
+  type: 'test'
+  ...
+# Subtest: R25.10.11: rejects forged youth records, invalid schedule, duplicate IDs and missing marker
+ok 219 - R25.10.11: rejects forged youth records, invalid schedule, duplicate IDs and missing marker
+  ---
+  duration_ms: 781.622089
+  type: 'test'
+  ...
+# Subtest: R25.10.11: natural multi-season academy, real AI senior graduates and contracts, archived youth stats and age-out
+ok 220 - R25.10.11: natural multi-season academy, real AI senior graduates and contracts, archived youth stats and age-out
+  ---
+  duration_ms: 19025.224024
+  type: 'test'
+  ...
+# Subtest: EUR unchanged and other currencies explicitly approximate
+ok 221 - EUR unchanged and other currencies explicitly approximate
+  ---
+  duration_ms: 79.561372
+  type: 'test'
+  ...
+# Subtest: invalid preferences fall back and negative balances preserve sign
+ok 222 - invalid preferences fall back and negative balances preserve sign
+  ---
+  duration_ms: 0.342641
+  type: 'test'
+  ...
+# Subtest: eight themes retain all seven approved IDs and default
+ok 223 - eight themes retain all seven approved IDs and default
+  ---
+  duration_ms: 10.297429
+  type: 'test'
+  ...
+# Subtest: each theme persists only its own preference, independently of saves
+ok 224 - each theme persists only its own preference, independently of saves
+  ---
+  duration_ms: 24.799787
+  type: 'test'
+  ...
+# Subtest: invalid saved or requested theme falls back to modern
+ok 225 - invalid saved or requested theme falls back to modern
+  ---
+  duration_ms: 19.395836
+  type: 'test'
+  ...
+# Subtest: storage failure keeps selection in memory
+ok 226 - storage failure keeps selection in memory
+  ---
+  duration_ms: 0.651363
+  type: 'test'
+  ...
+# Subtest: both assets are offline and loaded by both active pages
+ok 227 - both assets are offline and loaded by both active pages
+  ---
+  duration_ms: 0.674387
+  type: 'test'
+  ...
+# Subtest: Unified founding includes all Basic extensions, with no rules picker in the ordinary UI
+ok 228 - Unified founding includes all Basic extensions, with no rules picker in the ordinary UI
+  ---
+  duration_ms: 471.386809
+  type: 'test'
+  ...
+# Subtest: 79 associations found the unified edition and every domestic club has exactly 18 real contracts before any transfer
+ok 229 - 79 associations found the unified edition and every domestic club has exactly 18 real contracts before any transfer
+  ---
+  duration_ms: 5551.602764
+  type: 'test'
+  ...
+# Subtest: New sponsor, prize, ticket and sale/loan terms are consistent; old edition remains available for existing saves
+ok 230 - New sponsor, prize, ticket and sale/loan terms are consistent; old edition remains available for existing saves
+  ---
+  duration_ms: 263.64024
+  type: 'test'
+  ...
+# Subtest: Ordinary periodic revenue does not rescue cash shortage; unpaid operations and wages remain due
+ok 231 - Ordinary periodic revenue does not rescue cash shortage; unpaid operations and wages remain due
+  ---
+  duration_ms: 37.235698
+  type: 'test'
+  ...
+# Subtest: Every 30-day AI payroll posts actual contracted wages once and reconciles every club cash, including inactive divisions
+ok 232 - Every 30-day AI payroll posts actual contracted wages once and reconciles every club cash, including inactive divisions
+  ---
+  duration_ms: 309.171224
+  type: 'test'
+  ...
+# Subtest: Incoming loan preserves AI ownership and excludes the original AI salary from its payroll until return; outgoing loan charges borrower
+ok 233 - Incoming loan preserves AI ownership and excludes the original AI salary from its payroll until return; outgoing loan charges borrower
+  ---
+  duration_ms: 1497.068187
+  type: 'test'
+  ...
+# Subtest: Active contracts keep signed wages and expiry through a rollover, expiring contracts renew, AI trades change employer
+ok 234 - Active contracts keep signed wages and expiry through a rollover, expiring contracts renew, AI trades change employer
+  ---
+  duration_ms: 3216.876112
+  type: 'test'
+  ...
+# Subtest: A national ban cannot block a league ban on the same position; activate only current competition and keep queue
+ok 235 - A national ban cannot block a league ban on the same position; activate only current competition and keep queue
+  ---
+  duration_ms: 80.529123
+  type: 'test'
+  ...
+# Subtest: Active league suspension is served by an actual club match even if player is unregistered; bye never serves it
+ok 236 - Active league suspension is served by an actual club match even if player is unregistered; bye never serves it
+  ---
+  duration_ms: 222.416108
+  type: 'test'
+  ...
+# Subtest: Loan return preserves both same-position suspensions and serves them in successive league appearances
+ok 237 - Loan return preserves both same-position suspensions and serves them in successive league appearances
+  ---
+  duration_ms: 934.935118
+  type: 'test'
+  ...
+# Subtest: New standard and compact saves round-trip, restart retains unified rules; old saved edition remains unchanged
+ok 238 - New standard and compact saves round-trip, restart retains unified rules; old saved edition remains unchanged
+  ---
+  duration_ms: 97.701889
+  type: 'test'
+  ...
+1..238
+# tests 238
+# suites 0
+# pass 238
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 140587.519216

@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "careers": 10,
+  "seasons": 20,
+  "matches": 2576,
+  "cases": [
+    {
+      "career": "AND-18004",
+      "seasons": 2,
+      "matches": 144,
+      "sportingRowsEqual": true,
+      "seasonRowsEqual": true
+    },
+    {
+      "career": "AND-18005",
+      "seasons": 2,
+      "matches": 144,
+      "sportingRowsEqual": true,
+      "seasonRowsEqual": true
+    },
+    {
+      "career": "ROU-18004",
+      "seasons": 2,
+      "matches": 288,
+      "sportingRowsEqual": true,
+      "seasonRowsEqual": true
+    },
+    {
+      "career": "ROU-18005",
+      "seasons": 2,
+      "matches": 312,
+      "sportingRowsEqual": true,
+      "seasonRowsEqual": true
+    },
+    {
+      "career": "ENG-18004",
+      "seasons": 2,
+      "matches": 312,
+      "sportingRowsEqual": true,
+      "seasonRowsEqual": true
+    },
+    {
+      "career": "ENG-18005",
+      "seasons": 2,
+      "matches": 312,
+      "sportingRowsEqual": true,
+      "seasonRowsEqual": true
+    },
+    {
+      "career": "GER-18004",
+      "seasons": 2,
+      "matches": 312,
+      "sportingRowsEqual": true,
+      "seasonRowsEqual": true
+    },
+    {
+      "career": "GER-18005",
+      "seasons": 2,
+      "matches": 312,
+      "sportingRowsEqual": true,
+      "seasonRowsEqual": true
+    },
+    {
+      "career": "GIB-18004",
+      "seasons": 2,
+      "matches": 220,
+      "sportingRowsEqual": true,
+      "seasonRowsEqual": true
+    },
+    {
+      "career": "GIB-18005",
+      "seasons": 2,
+      "matches": 220,
+      "sportingRowsEqual": true,
+      "seasonRowsEqual": true
+    }
+  ]
+}

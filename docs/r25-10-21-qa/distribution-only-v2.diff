@@ -1,0 +1,34 @@
+--- runtime/r23-match.js
++++ qa/distribution-only-v2.js
+@@ -194,11 +194,30 @@
+    pitch.steps.push({kind:'dribble',actor:carrier.id,defender:marker.id,from:ball.slice(),to:next,ok:success});if(!success){regain(marker,next);break;}ball=next;continue;
+   }
+   const candidates=own.filter(x=>x.id!==carrier.id&&x.role!=='GK');
++  const laneClearance=target=>{const dx=target[0]-ball[0],dy=target[1]-ball[1],len2=dx*dx+dy*dy;if(len2<1)return 100;let clear=100;for(const rival of opposition){if(rival.role==='GK')continue;const u=((rival.at[0]-ball[0])*dx+(rival.at[1]-ball[1])*dy)/len2;if(u<=.12||u>=.88)continue;clear=Math.min(clear,Math.hypot(rival.at[0]-ball[0]-u*dx,rival.at[1]-ball[1]-u*dy));}return clear;};
++  const previous=m.events.findLast(e=>e.pitch||e.pitchSet),transition=t!==46&&!!previous&&previous.minute===t-1&&previous.side!==k&&previous.pitch?.end==='interception';
+   // All candidate positions are the ones displayed by the renderer. Select a
+   // receiver by progress, open passing lane, tactical preference and duty.
++  const freeSpace=q=>distance(spatialNearest(opposition,q.at).at,q.at);
++  const useful=candidates.some(q=>progress(k,q.at[0])-p>=65&&distance(q.at,ball)<=320&&laneClearance(q.at)>=62&&freeSpace(q)>=110);
++  const lateral=candidates.some(q=>progress(k,q.at[0])-p>=-20&&distance(q.at,ball)<=155&&laneClearance(q.at)>=65&&freeSpace(q)>=130);
++  const recentKeeper=previous?.side===k&&previous?.minute===t-1&&previous.pitch?.steps.some(z=>own.some(q=>q.role==='GK'&&(z.actor===q.id||z.target===q.id)));
++  const outlet=(!useful&&!lateral&&gap<135&&p<333&&!(transition&&i<2)&&!recentKeeper)?own.find(q=>q.role==='GK'&&q.id!==carrier.id&&p-progress(k,q.at[0])>=20&&distance(q.at,ball)<=300&&laneClearance(q.at)>=50&&freeSpace(q)>=95&&!pitch.steps.some(z=>z.actor===q.id||z.target===q.id)):null;
+   let best=null,rank=-Infinity;
+   for(const q of candidates){const d=distance(ball,q.at),forward=progress(k,q.at[0])-p,near=spatialNearest(opposition,q.at),space=distance(near.at,q.at),ideal=s.plan.build==='direct'?240:s.plan.build==='short'?105:170;
+-   const v=forward*.53-Math.abs(d-ideal)*.37+space*.33+(q.duty==='support'?18:0)+(q.duty==='attack'?12:0)+(s.plan.width==='wide'?Math.abs(q.at[1]-300)*.12:0)+rand(m)*55;if(v>rank){rank=v;best=q;}}
++   let v=forward*.53-Math.abs(d-ideal)*.37+space*.33+(q.duty==='support'?18:0)+(q.duty==='attack'?12:0)+(s.plan.width==='wide'?Math.abs(q.at[1]-300)*.12:0)+rand(m)*55;
++   if(carrier.role==='GK'){
++    // Estimate the actual pass probability, not simply distance. Three
++    // bands (<=180, <=360, >360). Long open outlets remain useful in
++    // direct play or under pressure. No new RNG draws for GK selection.
++    const receiver=spatialPlayer(s,q.id,q.slot),marker=spatialPlayer(opp,near.id,near.slot),clear=laneClearance(q.at);
++    const expected=clamp(.90-.065*clamp((45-clear)/45,0,1)+(effective(actor,'pass')-effective(marker,'defend'))/240+(effective(receiver,'pace')-effective(marker,'pace'))/450-(d-130)/1500+(space-55)/780-(opp.plan.press==='high'?.07:opp.plan.press==='low'?-.025:0)-(s.plan.tempo==='quick'?.025:0),.38,.98);
++    const short=d<=180,medium=d<=360,direct=s.plan.build==='direct',urgent=gap<95;
++    const preference=direct?(short?-15:medium?12:20):s.plan.build==='short'?(short?32:medium?12:-16):(short?12:medium?20:-8);
++    v=expected*160+forward*(direct||urgent?.16:.085)+clear*.20+preference-(urgent&&short&&space<95?36:0)+(q.role==='DEF'&&!direct?8:0);
++   }
++   if(v>rank){rank=v;best=q;}}
++  if(outlet)best=outlet;
+   const q=best,marker=spatialNearest(opposition,q.at),receiver=spatialPlayer(s,q.id,q.slot),d=spatialPlayer(opp,marker.id,marker.slot),travel=distance(ball,q.at),space=distance(marker.at,q.at);
+   const prob=clamp(.90+(effective(actor,'pass')-effective(d,'defend'))/240+(effective(receiver,'pace')-effective(d,'pace'))/450-(travel-130)/1500+(space-55)/780-(opp.plan.press==='high'?.07:opp.plan.press==='low'?-.025:0)-(s.plan.tempo==='quick'?.025:0)+(m.realismVersion===1&&m.venue==='league'?(k==='home'?.018:-.018):0),.38,.98);
+   const ok=rand(m)<prob;pitch.steps.push({kind:'pass',actor:carrier.id,target:q.id,defender:marker.id,from:ball.slice(),to:q.at.slice(),ok});if(!ok){regain(marker,q.at);break;}passer=carrier.id;carrier=q;ball=q.at.slice();

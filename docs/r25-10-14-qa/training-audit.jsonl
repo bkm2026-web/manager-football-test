@@ -1,0 +1,5 @@
+{"label":"neutral","n":128,"goals":198,"against":206,"shots":1915,"passes":11193,"completed":8745,"xg":185.79999999999993,"injuries":18,"wins":40,"draws":38,"losses":50,"passRate":0.7812918788528544,"goalsPerMatch":1.546875}
+{"label":"ready","n":128,"goals":208,"against":201,"shots":2122,"passes":11296,"completed":8948,"xg":218.55999999999992,"injuries":25,"wins":39,"draws":50,"losses":39,"passRate":0.7921388101983002,"goalsPerMatch":1.625}
+{"label":"overloaded","n":128,"goals":102,"against":260,"shots":1437,"passes":10129,"completed":7364,"xg":107.43,"injuries":58,"wins":9,"draws":25,"losses":94,"passRate":0.7270214236351071,"goalsPerMatch":0.796875}
+{"label":"technical","n":128,"goals":207,"against":195,"shots":2145,"passes":11543,"completed":9281,"xg":232.96999999999997,"injuries":27,"wins":43,"draws":41,"losses":44,"passRate":0.8040370787490254,"goalsPerMatch":1.6171875}
+{"status":"PASS","matches":512,"identicalModes":32}

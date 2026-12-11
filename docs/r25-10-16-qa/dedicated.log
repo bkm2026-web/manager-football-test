@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: Realism: four distinct styles; Auto and AI use identical policy and supplied initial plans on both sides
+ok 1 - Realism: four distinct styles; Auto and AI use identical policy and supplied initial plans on both sides
+  ---
+  duration_ms: 5033.886595
+  type: 'test'
+  ...
+# Subtest: Realism: live, half and full exact; semi acceptance reproduces Auto and advice does not consume RNG
+ok 2 - Realism: live, half and full exact; semi acceptance reproduces Auto and advice does not consume RNG
+  ---
+  duration_ms: 3140.914874
+  type: 'test'
+  ...
+# Subtest: Realism: explicit venue and rules version replay; invalid markers or journal changes rejected
+ok 3 - Realism: explicit venue and rules version replay; invalid markers or journal changes rejected
+  ---
+  duration_ms: 2297.52794
+  type: 'test'
+  ...
+# Subtest: Realism career adoption only on safe kickoff, all modes, marker persists and standard/compact save replay
+ok 4 - Realism career adoption only on safe kickoff, all modes, marker persists and standard/compact save replay
+  ---
+  duration_ms: 4733.718598
+  type: 'test'
+  ...
+# Subtest: Realism league and national cup integration: neutral cup venue, continued save, and AI-only rounds
+ok 5 - Realism league and national cup integration: neutral cup venue, continued save, and AI-only rounds
+  ---
+  duration_ms: 6383.932813
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21971.827327

@@ -1,0 +1,54 @@
+{
+  "version": "pilot",
+  "count": 2000,
+  "validated": 2000,
+  "cohorts": [
+    [
+      "equal",
+      1000
+    ],
+    [
+      "gap5",
+      1000
+    ],
+    [
+      "gap10",
+      1000
+    ],
+    [
+      "gap20",
+      1000
+    ],
+    [
+      "tactics",
+      2000
+    ],
+    [
+      "fatigue",
+      1000
+    ],
+    [
+      "AND",
+      1500
+    ],
+    [
+      "ROU",
+      1500
+    ]
+  ],
+  "uniqueSeeds": true,
+  "hashes": {
+    "r23-match.js": "5f3ab91e4790ad267293033ed8d8cfe0b1e9ee0d96fc97323d6a365f862166b5",
+    "r23-career.js": "b3bc2d91a23bf9e75b2ec18001b6f786f492db61583b8f2c153d8fef0ef6b762"
+  },
+  "seconds": 24.723,
+  "rosterSeeds": [
+    42,
+    73,
+    101,
+    271,
+    509
+  ],
+  "mode": "auto",
+  "workers": 2
+}

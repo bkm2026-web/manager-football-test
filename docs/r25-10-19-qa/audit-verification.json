@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "pilotJournalCount": 1296,
+  "holdoutJournalCount": 2160,
+  "holdoutConditionPairs": 1080,
+  "holdoutUniqueScenarios": 540,
+  "persistentSeniorCount": 7512,
+  "persistentYouthCount": 7512,
+  "persistentSeasons": 40,
+  "topTierSeasons": 32,
+  "seniorTotal": 10968,
+  "seasonEndRestoreCount": 80,
+  "openingRestoreCount": 10
+}

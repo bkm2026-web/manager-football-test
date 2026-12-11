@@ -37,7 +37,7 @@ function advance(before,after,action,Q){if(!before.finance)return;const f=after.
  if(day!==f.throughDay||next<day)fail();
  const clubMoney=H.finance(after);
  if(action.type==='scout-order'){const r=after.scoutingAdvanced?.assignments.at(-1);if(!r||r.cost>available(before))throw Error('budget');post(f,r.id,day,'scouting',-r.cost);}
- if(action.type==='club-invest'){const e=clubMoney.get('club-invest:'+after.clubBasic.events.length);if(!e||-e.amount>available(before))throw Error('budget');post(f,e.id,e.day,e.kind,e.amount);}
+ if(action.type==='club-invest'||action.type==='staff-contract'){const e=clubMoney.get('club-invest:'+after.clubBasic.events.length);if(!e||-e.amount>available(before))throw Error('budget');post(f,e.id,e.day,e.kind,e.amount);}
  if(action.type==='market-sign'||action.type==='recruit'){
    const offer=action.type==='market-sign'?after.market.transfers.at(-1):before.journey.offers.find(o=>o.player.id===action.id);
    if(!offer||!nonnegative(offer.cost)||offer.cost>available(before))throw Error('budget');

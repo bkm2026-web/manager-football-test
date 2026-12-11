@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "baseline_sha256": "7e13d2632ec7a8e0aa3e2d0fb132912e9b1b46c58ab694ca83bc92f1f80342d7",
+  "variants": [
+    "decision",
+    "quality"
+  ],
+  "seasons": 10,
+  "seed": 17000,
+  "countries": [
+    "AND",
+    "ROU",
+    "ENG",
+    "GER",
+    "GIB"
+  ],
+  "experimental_only": true
+}

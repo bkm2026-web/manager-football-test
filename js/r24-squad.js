@@ -61,7 +61,7 @@ function trainDay(s,p,v,day,healthy,allowBase){const x=v.training,selected=v.foc
  if(focus==='recovery'||focus==='rest'){x.load=Math.max(0,x.load-(focus==='recovery'?9:6));x.sharpness=Math.max(0,x.sharpness-(focus==='rest'?2:1));p.energy=Math.min(100,p.energy+(focus==='recovery'?4:2));return;}
  const intensive=mode==='intense',light=mode==='light',overload=x.load>=70||p.energy<55;const units=overload?1:light?1:intensive?3:2;
  x.load=M.clamp(x.load+(session==='fitness'?3:1)+(intensive?5:light?-4:1),0,100);x.sharpness=M.clamp(x.sharpness+(overload?0:session==='tactical'?3:2),0,100);p.energy=M.clamp(Number((p.energy+(overload||light?1:intensive?-2:-1)).toFixed(2)),0,100);
- const attr=trainingAttribute(p,focus);const rate=s.clubBasic?s.clubBasic.levels.training-1+H.coachRate(s,p):0,points=units+Math.floor(day*rate/10)-Math.floor((day-1)*rate/10)+(skillFocus(focus)===aptitude(s,p)&&day%4===0?1:0);
+ const attr=trainingAttribute(p,focus);const rate=s.clubBasic?s.clubBasic.levels.training-1+H.coachRate(s,p,day):0,points=units+Math.floor(day*rate/10)-Math.floor((day-1)*rate/10)+(skillFocus(focus)===aptitude(s,p)&&day%4===0?1:0);
  if(allowBase&&attr&&!gainBlock(p,v,attr)&&(session!=='fitness'||attr==='stamina')){v.progress+=points;if(v.progress>=INTERVAL){v.progress-=INTERVAL;p[attr]++;v.gains++;}}
  const mental=session==='technical'?'technique':session==='tactical'?'decisions':session==='team'?'composure':null;
  if(mental&&!overload&&p.age<36&&x.gains<4&&x[mental]<Math.min(95,Math.max(v.potential+5,attributesOf(p)[mental]+(p.age<=23?12:6)))){x.xp[mental]+=units;if(x.xp[mental]>=INTERVAL){x.xp[mental]-=INTERVAL;x[mental]++;x.gains++;}}

@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "archive": "MF-Football-World-R25.10.21-Repo-Complet.zip",
+  "restores": 48,
+  "continuations": 4,
+  "adoptions": 2,
+  "cases": [
+    {
+      "country": "AND",
+      "label": "opening",
+      "format": "mf-r25.10.14"
+    },
+    {
+      "country": "AND",
+      "label": "league-ready",
+      "format": "mf-r25.10.14"
+    },
+    {
+      "country": "AND",
+      "label": "league-live-5",
+      "format": "mf-r25.10.16"
+    },
+    {
+      "country": "AND",
+      "label": "league-half",
+      "format": "mf-r25.10.16"
+    },
+    {
+      "country": "AND",
+      "label": "league-report",
+      "format": "mf-r25.10.16"
+    },
+    {
+      "country": "AND",
+      "label": "next-ready",
+      "format": "mf-r25.10.16"
+    },
+    {
+      "country": "AND",
+      "label": "mid-season",
+      "format": "mf-r25.10.16"
+    },
+    {
+      "country": "AND",
+      "label": "league-complete",
+      "format": "mf-r25.10.16"
+    },
+    {
+      "country": "AND",
+      "label": "cup-ready",
+      "format": "mf-r25.10.16"
+    },
+    {
+      "country": "AND",
+      "label": "cup-live",
+      "format": "mf-r25.10.16"
+    },
+    {
+      "country": "AND",
+      "label": "cup-report",
+      "format": "mf-r25.10.16"
+    },
+    {
+      "country": "ROU",
+      "label": "opening",
+      "format": "mf-r25.10.14"
+    },
+    {
+      "country": "ROU",
+      "label": "league-ready",
+      "format": "mf-r25.10.14"
+    },
+    {
+      "country": "ROU",
+      "label": "league-live-5",
+      "format": "mf-r25.10.18"
+    },
+    {
+      "country": "ROU",
+      "label": "league-half",
+      "format": "mf-r25.10.18"
+    },
+    {
+      "country": "ROU",
+      "label": "league-report",
+      "format": "mf-r25.10.18"
+    },
+    {
+      "country": "ROU",
+      "label": "next-ready",
+      "format": "mf-r25.10.18"
+    },
+    {
+      "country": "ROU",
+      "label": "mid-season",
+      "format": "mf-r25.10.18"
+    },
+    {
+      "country": "ROU",
+      "label": "league-complete",
+      "format": "mf-r25.10.18"
+    },
+    {
+      "country": "ROU",
+      "label": "cup-ready",
+      "format": "mf-r25.10.18"
+    },
+    {
+      "country": "ROU",
+      "label": "cup-live",
+      "format": "mf-r25.10.18"
+    },
+    {
+      "country": "ROU",
+      "label": "cup-report",
+      "format": "mf-r25.10.18"
+    },
+    {
+      "file": "docs/r25-10-3-qa/fixture-AND-20.json",
+      "season": 21
+    },
+    {
+      "file": "docs/r25-10-5-qa/fixtures/and-50-input.json",
+      "season": 51
+    }
+  ]
+}

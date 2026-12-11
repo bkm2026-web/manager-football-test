@@ -1,0 +1,8 @@
+holdout 0 combined True {'draws': True, 'zeroZero': True, 'goals': True, 'transitionShots': True, 'entries': True, 'componentImprovement': True}
+holdout 0 def True {'draws': True, 'zeroZero': True, 'goals': True, 'transitionShots': True, 'entries': True, 'componentImprovement': True}
+holdout 0 gk True {'draws': True, 'zeroZero': True, 'goals': True, 'transitionShots': True, 'entries': True, 'componentImprovement': True}
+holdout 1 combined True {'draws': True, 'zeroZero': True, 'goals': True, 'transitionShots': True, 'entries': True, 'componentImprovement': True}
+holdout 1 def False {'draws': False, 'zeroZero': True, 'goals': True, 'transitionShots': True, 'entries': True, 'componentImprovement': True}
+holdout 1 gk True {'draws': True, 'zeroZero': True, 'goals': True, 'transitionShots': True, 'entries': True, 'componentImprovement': True}
+persistent 0 combined True {'draws': True, 'zeroZero': True, 'goals': True, 'transitionShots': True, 'entries': True, 'componentImprovement': True}
+persistent 1 combined True {'draws': True, 'zeroZero': True, 'goals': True, 'transitionShots': True, 'entries': True, 'componentImprovement': True}

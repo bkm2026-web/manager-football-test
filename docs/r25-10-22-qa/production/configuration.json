@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "candidate": "combined",
+  "jobs": [
+    [
+      "AND",
+      22004,
+      1,
+      "combined",
+      0,
+      "fixture"
+    ],
+    [
+      "ROU",
+      22004,
+      1,
+      "combined",
+      0,
+      "fixture"
+    ],
+    [
+      "ENG",
+      22004,
+      1,
+      "combined",
+      0,
+      "fixture"
+    ],
+    [
+      "GER",
+      22004,
+      1,
+      "combined",
+      0,
+      "fixture"
+    ],
+    [
+      "GIB",
+      22004,
+      1,
+      "combined",
+      0,
+      "fixture"
+    ],
+    [
+      "ROU",
+      22004,
+      1,
+      "combined",
+      1,
+      "fixture"
+    ],
+    [
+      "GIB",
+      22004,
+      1,
+      "combined",
+      1,
+      "fixture"
+    ],
+    [
+      "AND",
+      22004,
+      1,
+      "combined",
+      0,
+      "natural"
+    ],
+    [
+      "ROU",
+      22004,
+      1,
+      "combined",
+      0,
+      "natural"
+    ]
+  ],
+  "seasons": 9,
+  "matches": 1704,
+  "youthMatches": 1704,
+  "cupMatches": 41,
+  "careers": 9,
+  "restorations": 18,
+  "openingHashesEqual": true
+}
