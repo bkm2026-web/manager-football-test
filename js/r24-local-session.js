@@ -42,7 +42,8 @@ function forSlot(adapter,id,{autoAdvanced=false}={}){
     return commitIntent(expectedRaw,i,state);
   }
   function view(state,name,params={}){return K.query(state,{...params,worldId,view:name},context);}
-  return Object.freeze({...store,worldId,context,submit,apply,view,
+  function snapshotView(state){const reader=K.snapshotReader(state,context);return (name,params={})=>reader({...params,worldId,view:name});}
+  return Object.freeze({...store,worldId,context,submit,apply,view,snapshotView,
     readView(name){const {state}=store.read();if(!state)throw Error('state');return view(state,name);},
     commit:reset(store.commit),restore:reset(store.restore),restart:reset(store.restart),reencode:reset(store.reencode),remove:reset(store.remove)});
 }

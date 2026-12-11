@@ -1,0 +1,75 @@
+/* R25.10.7: independent layout policy, shared theme tokens and authoritative controls. */
+:root:is([data-mfw-layout=mobile-compact],[data-mfw-layout=mobile-extended]) [data-r251032-collapsible]{--r251032-rail:120px}
+:root:is([data-mfw-layout=mobile-compact],[data-mfw-layout=mobile-extended]) [data-r251032-collapsible].r251032-collapsed{--r251032-rail:42px}
+:root[data-mfw-layout=mobile-compact] #r23-panel .r251032-rail-item,:root[data-mfw-layout=mobile-compact] #r23-panel .r251032-rail-toggle{min-height:36px!important}
+:root[data-mfw-layout=mobile-compact] #r23-panel .r24114-list-toolbar{gap:4px!important;flex-wrap:wrap}
+:root[data-mfw-layout=mobile-compact] #r23-panel .r24114-player-table{scrollbar-gutter:auto}
+:root[data-mfw-layout=tablet] [data-r251032-collapsible]{--r251032-rail:132px}
+:root[data-mfw-layout=tablet] [data-r251032-collapsible].r251032-collapsed{--r251032-rail:46px}
+/* Pointer-first desktops get more persistent navigation, not a scaled phone. */
+:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) .r251032-shell{--r251032-rail:166px}
+:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) .r251032-shell.r251032-collapsed{--r251032-rail:48px}
+:root[data-mfw-layout=desktop-wide] .r251032-shell:not(.r251032-collapsed){--r251032-rail:184px}
+:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) #r23-panel .r251032-rail-item{min-height:38px!important}
+:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) #r23-panel .r24130-home.r24121-home{max-height:none}
+:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) #r23-panel .r24130-shell .r24120-finance-main{max-height:none}
+:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) #r23-panel .r24130-shell .r24114-match-layout{max-height:none}
+:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) #r23-panel .r24130-shell .r24114-message-list{max-height:none}
+/* Large workspaces: reuse original pages side by side, with independent scroll. */
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-pair-body{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch;gap:12px;padding:8px!important;overflow:hidden!important}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-pair-body>.r251032-page{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:7px;scrollbar-width:thin}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-pair-body>.r251032-page+ .r251032-page:not([hidden]){border-left:1px solid var(--line)}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-paired[data-r251032-pages="finance:main"]{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-paired[data-r251032-pages="finance:main"]>.r251032-section-rail{display:none!important}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-paired[data-r251032-pages="finance:main"] .r24120-finance-summary{display:flex!important;flex-direction:column;align-items:stretch;gap:12px}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-paired[data-r251032-pages="finance:main"] .r24120-finance-ledger{display:flex!important;flex-direction:column;gap:12px;min-height:0;height:100%}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-paired[data-r251032-pages="finance:main"] .r24120-ledger-list{max-height:none;min-height:0;flex:1 1 auto}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-paired[data-r251032-pages="manage"] .r251032-manage-actions{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-rows:auto;height:auto}
+/* Docked, read-only context. The existing profile dialog retains every form. */
+#r23-panel .mfw-adaptive-pane{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);display:flex;flex-direction:column;gap:10px;align-items:stretch}
+#r23-panel .mfw-adaptive-pane>*{flex-shrink:0;min-width:0;max-width:100%;margin:0}
+#r23-panel .mfw-adaptive-heading{font-size:.76rem;letter-spacing:.04em;color:var(--muted);font-weight:650}
+#r23-panel .mfw-adaptive-player-name{font-size:clamp(1.05rem,1.5vw,1.45rem);overflow-wrap:anywhere;line-height:1.15}
+#r23-panel .mfw-adaptive-facts{display:grid;gap:0;margin:0;padding:0}
+#r23-panel .mfw-adaptive-facts>div{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.8rem;align-items:start}
+#r23-panel .mfw-adaptive-facts dt{color:var(--muted);overflow-wrap:anywhere}
+#r23-panel .mfw-adaptive-facts dd{margin:0;text-align:right;font-weight:650;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#r23-panel .mfw-adaptive-note{font-size:.78rem;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+#r23-panel .mfw-adaptive-events{list-style:none;padding:0;font-size:.79rem;line-height:1.3}
+#r23-panel .mfw-adaptive-events>li{padding:7px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#r23-panel .mfw-adaptive-open{width:auto;min-height:36px!important;align-self:stretch;font-size:.82rem!important;white-space:normal!important}
+:root[data-mfw-split=true] body.mf-manager-only #r23-panel .r24130-shell .mfw-adaptive-player-split{display:grid!important;grid-template-columns:minmax(0,1fr) clamp(220px,19vw,340px)!important;grid-template-rows:auto minmax(0,1fr)!important;gap:10px!important;align-items:stretch;min-height:0;overflow:hidden!important}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-player-split>.r24114-list-toolbar{grid-column:1/-1;min-width:0}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-player-split>.r24114-player-table{grid-column:1;grid-row:2;height:100%!important;min-height:0!important;overflow:auto!important}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-player-pane{grid-column:2;grid-row:2}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-player-split .r24114-player-line[aria-pressed=true]{background:var(--mfw-soft)!important;outline:1px solid var(--r2482-accent);outline-offset:-1px}
+/* Grid column sizing follows the actual remaining workspace, not the viewport. */
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-player-split>.r24114-player-table{--player-columns:minmax(115px,2fr) 42px 38px 40px minmax(66px,.9fr) minmax(82px,1fr) 12px}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-player-split>.r24114-player-table[data-r24121-view=market-gain]{--player-columns:minmax(115px,2fr) 38px 36px 44px minmax(72px,1fr) minmax(82px,1fr) 12px}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-player-split>.r24114-player-table[data-r24121-view=squad-contracts]{--player-columns:minmax(115px,2fr) 38px 42px 38px minmax(76px,1fr) minmax(82px,1fr) 12px}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-player-split .r24114-list-heading,:root[data-mfw-split=true] #r23-panel .mfw-adaptive-player-split .r24114-player-line{gap:5px!important;padding-inline:7px!important;min-width:520px;font-size:.81rem!important}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-player-split .r24130-energy-track{display:none}
+:root[data-mfw-split=true] body.mf-manager-only #r23-panel .r24130-shell .mfw-adaptive-league-split{display:grid!important;grid-template-columns:minmax(0,1fr) clamp(210px,19vw,330px)!important;grid-template-rows:auto minmax(0,1fr)!important;gap:10px!important;min-height:0;overflow:hidden}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-league-split>.r24114-league-toolbar{grid-column:1/-1}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-league-split>.r23-table-wrap{grid-column:1;grid-row:2;min-height:0;max-height:none!important;height:100%;overflow:auto}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-league-split>.mfw-adaptive-context{grid-column:2;grid-row:2}
+:root[data-mfw-split=true] body.mf-manager-only #r23-panel .r24112-screen[data-r2482-screen=match]>.mfw-adaptive-match-split{grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr) minmax(0,.85fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:12px!important}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-match-split>.mfw-adaptive-context{grid-column:3;grid-row:1}
+/* Start is a career dashboard on large desktops, not three tall stretched rows. */
+@media (min-width:1600px) and (min-height:700px){
+ :root[data-mfw-split=true] body.mf-manager-only.r251032-start-enabled:not(.r23-active) #r23-entry.r251032-entry{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)!important;max-width:2180px!important;margin-inline:auto!important;gap:24px!important;padding:24px!important;align-items:center}
+ :root[data-mfw-split=true] body.mf-manager-only #r23-entry.r251032-entry .r249-hero{height:min(100%,480px);align-self:center}
+ :root[data-mfw-split=true] #r23-entry.r251032-entry .r249-careers{height:auto;max-height:100%;grid-template-rows:auto auto auto;align-self:center;gap:14px!important}
+ :root[data-mfw-split=true] #r23-entry.r251032-entry .r23-slot-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:auto!important;gap:12px!important}
+ :root[data-mfw-split=true] body.mf-manager-only #r23-entry.r251032-entry .r249-careers .r23-slot-card{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;align-content:space-between;align-items:start;min-height:210px!important;padding:15px!important;gap:20px!important}
+ :root[data-mfw-split=true] #r23-entry.r251032-entry .r249-slot-title{flex-wrap:wrap;align-items:center;gap:12px}
+ :root[data-mfw-split=true] #r23-entry.r251032-entry .r249-slot-info .r23-note,:root[data-mfw-split=true] #r23-entry.r251032-entry .r23-slot-next{white-space:normal;overflow-wrap:anywhere}
+ :root[data-mfw-split=true] #r23-entry.r251032-entry .r249-slot-actions{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+@media (prefers-reduced-motion:reduce){#r23-panel .r251032-rail-item,#r23-panel .r251032-rail-toggle{transition:none!important}}
+
+:root[data-mfw-split=true] #r23-panel [data-r251032-pages="club:workspace"]>.mfw-adaptive-pair-body{grid-template-columns:clamp(170px,19vw,270px) minmax(0,1fr)}
+:root[data-mfw-split=true] #r23-panel .mfw-adaptive-match-split>.mfw-adaptive-context{height:100%;max-height:100%;box-sizing:border-box;align-self:stretch;justify-content:flex-start;overflow:auto}
+#r23-panel .mfw-adaptive-forecast{border-top:1px solid var(--line);padding-top:12px;min-width:0}
+#r23-panel .mfw-adaptive-forecast .mfw-adaptive-note{margin:8px 0}
+:root[data-mfw-split=true] body.mf-manager-only.r251032-start-enabled:not(.r23-active) .mf-language-bar{grid-template-columns:minmax(140px,220px) minmax(125px,200px) minmax(230px,320px);justify-content:end}

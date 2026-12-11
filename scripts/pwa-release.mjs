@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const pwaAssets = [
+  'js/r25-adaptive-workspace.js', 'css/r25-adaptive-workspace.css',
   'js/r25-ui-workspace.js', 'css/r25-ui-workspace.css', 'js/r25-manage-workspace.js', 'css/r25-manage-workspace.css', 'js/r25-start-workspace.js', 'css/r25-start-workspace.css',
   'js/mf-landscape.js', 'assets/mfw-stadium-signage.svg', 'assets/mfw-tunnel.svg', 'assets/mfw-founding-tunnel.webp', 'assets/mfw-campus-3d.webp', 'css/r23-manager.css', 'js/r23-catalog.js', 'js/r23-match.js', 'js/r24-calendar.js', 'js/r24-club.js', 'js/r24-finance.js', 'js/r24-squad.js', 'js/r24-market.js', 'js/r24-competition.js', 'js/r23-career.js', 'js/r24-save-codec.js', 'js/r23-slots.js', 'js/r24-core.js', 'js/r24-local-session.js', 'js/r23-manager-ui.js',
   'privacy.html', 'terms.html',

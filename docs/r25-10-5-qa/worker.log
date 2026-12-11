@@ -1,0 +1,11 @@
+PASS exact previous archive installs and activates
+PASS previous navigation works offline without fetching
+PASS mixed deployment rejected; old cache intact
+PASS verified candidate waits for explicit activation; previous cache retained
+PASS offline legacy alias and versioned assets do not mix
+PASS missing completion marker blocks activation and uses previous verified release
+PASS online repair reverifies unconfirmed bytes before restoring marker
+PASS missing resource falls back to coherent previous assets
+PASS verified missing asset repair restores current release
+PASS activation does not delete unrelated caches
+{"status":"PASS","checks":10,"previous":"3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.4.2","current":"3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.5","networkCalls":235,"limits":"VM with simulated CacheStorage/fetch; not a physical browser installation"}

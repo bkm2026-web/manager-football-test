@@ -10,10 +10,14 @@ const prefix='{"format":"'+FORMAT+'",';
 const isCompact=raw=>typeof raw==='string'&&raw.startsWith(prefix);
 const fail=()=>{throw Error('save');};
 function checksum(bytes){let h=2166136261;for(let i=0;i<bytes.length;i++)h=Math.imul(h^bytes[i],16777619);return (h>>>0).toString(16).padStart(8,'0');}
-function base64(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s);}
+// Use native byte/base64 conversion where available; keep legacy browsers lossless.
+function base64(bytes){if(typeof bytes.toBase64==='function')return bytes.toBase64();let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s);}
 function from64(text,length){
   if(typeof text!=='string'||text.length%4||text.length>Math.ceil((length+Math.ceil(length/128))/3)*4)fail();
   if(!/^[A-Za-z0-9+/]*={0,2}$/.test(text))fail();
+  // The lexical and length checks above apply to both decoders. Native loose
+  // mode has the same padding behavior as atob (including unused pad bits).
+  if(typeof Uint8Array.fromBase64==='function'){try{return Uint8Array.fromBase64(text);}catch(e){fail();}}
   let binary;try{binary=atob(text);}catch(e){fail();}
   const out=new Uint8Array(binary.length);for(let i=0;i<out.length;i++)out[i]=binary.charCodeAt(i);return out;
 }
@@ -44,7 +48,10 @@ function expandInfo(raw){
   if(!e||e.format!==FORMAT||!Number.isSafeInteger(e.length)||e.length<1||e.length>MAX_BYTES||typeof e.checksum!=='string'||!/^([0-9a-f]{8})$/.test(e.checksum))fail();
   const src=from64(e.data,e.length),out=new Uint8Array(e.length);let i=0,w=0;
   while(i<src.length){const token=src[i++];if(token<128){const n=token+1;if(i+n>src.length||w+n>out.length)fail();out.set(src.subarray(i,i+n),w);w+=n;i+=n;}else{
-    const n=token-128+4;if(i+2>src.length||w+n>out.length)fail();const d=src[i]|src[i+1]<<8;i+=2;if(!d||d>w)fail();for(let j=0;j<n;j++){out[w]=out[w-d];w++;}
+    const n=token-128+4;if(i+2>src.length||w+n>out.length)fail();const d=src[i]|src[i+1]<<8;i+=2;if(!d||d>w)fail();// Long non-overlapping copies can use a native bulk operation. For
+    // overlapping LZ references expand the pattern progressively; a single
+    // copyWithin would incorrectly read unwritten bytes.
+    if(n>=32&&d>=n){out.copyWithin(w,w-d,w-d+n);w+=n;}else if(n>=32&&d===1){out.fill(out[w-1],w,w+n);w+=n;}else{const end=w+n;while(w<end){out[w]=out[w-d];w++;}}
   }}
   if(w!==out.length||checksum(out)!==e.checksum)fail();
   try{return {text:new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(out),bytes:out.length};}catch(err){fail();}

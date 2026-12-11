@@ -1,0 +1,36 @@
+{
+  "status": "PASS_COMPLETED_GROUPS",
+  "geometry": 814,
+  "configurations": 176,
+  "viewport_pointer_language_groups": 22,
+  "screen_counts": {
+    "start": 176,
+    "squad": 176,
+    "market": 176,
+    "finance": 176,
+    "home": 22,
+    "table": 22,
+    "club": 22,
+    "match": 22,
+    "messages": 22
+  },
+  "themes": [
+    "classic",
+    "compact",
+    "elite",
+    "minimal",
+    "mobile",
+    "modern",
+    "retro",
+    "stadium"
+  ],
+  "profiles": [
+    "desktop",
+    "desktop-wide",
+    "mobile-compact",
+    "mobile-extended",
+    "tablet"
+  ],
+  "errors": 0,
+  "note": "One English desktop run stopped progressing after three completed viewport groups; terminated and remaining 2560x1440 and 3440x1440 retried successfully in fresh Chromium contexts. Not physical hardware."
+}

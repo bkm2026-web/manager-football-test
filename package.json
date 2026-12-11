@@ -19,7 +19,16 @@
     "test:economy-browser": "python3 scripts/check-r25-10-4-economy-browser.py . /tmp/mfw-economy-browser/report.json",
     "test:patch-browser": "python3 scripts/check-r25-10-4-1-ui.py . /tmp/mfw-1041-ui/report.json",
     "test:unification": "node --test tests/basic-current-unification.test.mjs",
-    "test:brand": "python3 scripts/check-r25-10-4-2-brand.py . /tmp/mfw-brand/report.json"
+    "test:brand": "python3 scripts/check-r25-10-4-2-brand.py . /tmp/mfw-brand/report.json",
+    "test:final-worker": "node scripts/check-r25-10-5-worker.mjs",
+    "test:final-update-ui": "python3 scripts/check-r25-10-5-update-ui.py . /tmp/mfw-final-update/report.json",
+    "test:final-compat": "node scripts/check-r25-10-5-patch-compat.mjs",
+    "test:final-storage": "node scripts/check-r25-10-5-storage.mjs",
+    "test:rc-worker": "node scripts/check-r25-10-6-worker.mjs",
+    "test:rc-performance": "node scripts/check-r25-10-6-performance.mjs",
+    "test:rc-browser": "python3 scripts/check-r25-10-6-browser.py",
+    "test:adaptive-ui": "python3 scripts/check-r25-10-7-adaptive.py . /tmp/mfw-adaptive/report.json",
+    "test:adaptive-smoke": "python3 scripts/check-r25-10-7-adaptive.py . /tmp/mfw-adaptive-smoke/report.json --smoke"
   },
   "devDependencies": {
     "playwright-core": "1.65.2"

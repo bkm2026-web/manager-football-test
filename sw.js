@@ -1,13 +1,15 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.4.2";
-const SIGNATURE = "0d0fc64cb728553d12042203ad7d7dd6e6ae49106e3ba725fca257abd74cfec3";
+const RELEASE = "3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.7";
+const SIGNATURE = "d0d114244742a839524c3d142c0fb0d84bc08722c8df5796d95f81e11cbd52af";
 const ASSET_HASHES = {
-  "js/r25-ui-workspace.js": "d81b05d126f7529fe25d369762697a1b70eecd6a9627facda293fe7ea9ddd57c",
+  "js/r25-adaptive-workspace.js": "240f41cbc5addc6567c76fa31153e16764db1ee6deda62790e374f581eda1c95",
+  "css/r25-adaptive-workspace.css": "6f2fc9f201ad9d00ab7837097238e4683a7f6f42ff18a97f8d2335d798c0e75a",
+  "js/r25-ui-workspace.js": "196e6a6f883e2dbad56ec25c1a84e281787017b0bb629f90ccb4a2a4a2e4b606",
   "css/r25-ui-workspace.css": "2c5497af685652045b0206aa811e4c0a8e7c5545105b2f70b407b137c4b0ede4",
   "js/r25-manage-workspace.js": "8e88d524cdd86df7299d203865b9b971059383541bbed9f1f6ff9575b6c746f2",
   "css/r25-manage-workspace.css": "40d18b0992cd614db075a95e72e3950c9d121011f6666c543e39b6faf3ccb00b",
-  "js/r25-start-workspace.js": "f118a18d497321960cbd58a4f1039b08985f39f2ee031db1612ba8271241059f",
+  "js/r25-start-workspace.js": "cd67fa90db5dd2961c6e6d0485bceceb34f4c1d0e24e2664c3cdbe214160b199",
   "css/r25-start-workspace.css": "829fec6e99dd0a82d212c175212cd5fb35e90d97fde2bd7aab427c7cefc85c78",
   "js/mf-landscape.js": "10aa9cfe66d4b97ce33b6a886bbf2fd61cdf1396771c21eeaed3d8d56f25a5e7",
   "assets/mfw-stadium-signage.svg": "c5ef5e30f2d6824ab64fddbd2e82f672c01f00dbfd44ae7f4a2169ce753c65a4",
@@ -22,17 +24,17 @@ const ASSET_HASHES = {
   "js/r24-finance.js": "25251106bd0fd0060c4e305b0da3a2790198f8100bef5e7cfe0d251e621f893e",
   "js/r24-squad.js": "26b28b2094f62a341c84111f7dfe02fd5a3ac7131aaf3911e69073d72bf384e4",
   "js/r24-market.js": "ae953ca5f68485c8d0e6c4ae2e52f3cc39b902c1b14eed049b041964e7ba0629",
-  "js/r24-competition.js": "3eb0c20efe5387d8cdf58a3312cfe949a822f290747d545c3cb1a0f39585364d",
+  "js/r24-competition.js": "2b5a88e9255371c52556d3841899d0c366b9b9caaf426aae51426af4b2cefc6b",
   "js/r23-career.js": "a7874508f5cefba498429316986d56c5ec13d895071440048bc0dbb25f3c1763",
-  "js/r24-save-codec.js": "45a5ec64c4972f2e21f49756cd08fe16f7725eb72d35d6b5d75fc86bdbe00362",
+  "js/r24-save-codec.js": "e3b6673139671425935dd9dc62c6232312bf5ed12aafee03695c611b74de07e2",
   "js/r23-slots.js": "416456d73125b3cd001bd0030a120608b4010a062f19b622cd826bbe3fb9db82",
-  "js/r24-core.js": "12540751dbcbec26ff4149f29acca8e1e90b360427993f17654e67d852fb5c39",
-  "js/r24-local-session.js": "94080cf2f7e943a60f1d6a6bd523a1cfc2353cf9f552db19d6cbd4ebd6213185",
-  "js/r23-manager-ui.js": "c21000070564904038548cd8090bcb64454293b425add7aacf616a365ecc8e32",
+  "js/r24-core.js": "515158f0b9a672ecd445042bc9bf9a08138aa8c810d8a44f98be040a9b133723",
+  "js/r24-local-session.js": "750416cdf0ce7b9690296a3994ed4ce24ae494c8d95c8941ae14a28331305d04",
+  "js/r23-manager-ui.js": "6e56d0d9b77f3888ec20d6ccc502f544dc8aef49d23752d3818319d560b04d0d",
   "privacy.html": "f9b60e405a124b9e8b8fadf87d06b2feb59b5308443c5b4d32eafbb959b6c602",
   "terms.html": "470e1e89820404051be72067171b6b3958a1af2a1ec9ca2e14d13f0e81fba5cf",
-  "index.html": "77ebc6ee5a0d8cf894122e3e16a0c59ad7c7ae60bc71fa3c4d7aca00babae9c0",
-  "start.html": "77ebc6ee5a0d8cf894122e3e16a0c59ad7c7ae60bc71fa3c4d7aca00babae9c0",
+  "index.html": "c20d3fab3f54e636e67904dd299273156b56bf38438bd8038d44194db8aa7863",
+  "start.html": "c20d3fab3f54e636e67904dd299273156b56bf38438bd8038d44194db8aa7863",
   "js/mf-global-rankings.js": "8165d4ec9452e8be081122dbf00e167f527aa0b3d3342c26baea2d0a50911b81",
   "css/mf-global-rankings.css": "e535e6a22ff63b31ddf376d4890d40569f1746d190d200e166241a7fa0584b7b",
   "js/mf-legacy.js": "59649bb5f945d70c422039f4c1f424bf432b42c974638cc599eaf420f50c9973",
@@ -46,16 +48,16 @@ const ASSET_HASHES = {
   "css/game.css": "1dcc1ee21537a793dd8e4d5670e742927448f7acb846b84aee205d5ecc327af3",
   "css/mf-interface.css": "1250dac218f429ce8af21be7b72693360c946de62f4ac0bbf7641f52548e4d22",
   "js/mf-interface.js": "e740ddb6b6a2983e700fc4fcc503c04891467bb672d009d75418ddb58e11de03",
-  "js/mf-i18n.js": "cec302ea863a7492489394ef3b2252e074fee005bbc61d761d8b192ae5fb4ea0",
-  "js/mf-money.js": "15554bb45cd146bf5ba3af8de01677a643a9f8731a879cd2fd781955194ab5f3",
+  "js/mf-i18n.js": "d159933d021ef372a6f7f216039ba70d57eb188b016fbf46bf7eb1597d600e6f",
+  "js/mf-money.js": "0541171f6321005519eb54adc5f5015cf02e99acda5269caaa1a301119891b98",
   "js/mf-challenges.js": "d8a9db5e1ab30da0c34ed6b4f7966db6bcf2649bc367489a9e91e16568b2d49c",
   "js/engine.js": "53cd9d639a3bde28c4b920513f4f8a90aa06ef6cd5542ee761fae585b87c658b",
   "js/ui.js": "6a5b0cd6812725600748d50bcb9f36dbf0a0af66860aac744a80d768dab9c521",
   "js/world-editor.js": "7685d85e7d2952ae6b12c3ae1e5bc3bba9d076fd7464fbe9d1d33231a1561d75",
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
-  "js/stability.js": "964e903a84e6eb899df2deeae6ae86512ba1665315d97506b77fe21fd4f7e358",
-  "js/cloud-save.js": "c41d85e14da35c4e501457d6667df2de0880c796f0441dcfd76d3d1795b971a7",
-  "manifest.webmanifest": "885b0219fd0a96313bfca18d570377171eadd4123ce4257c641115f61a08b0af",
+  "js/stability.js": "a23994a95f68159f710549e3dc08fc4cb05725768e8c28e898eb629f7872effb",
+  "js/cloud-save.js": "6d718c41feaa60d61533e8f97386b32a780e19342163f24d8e8b40743aace301",
+  "manifest.webmanifest": "2f89fc5d257b813dff50d084222f356acc57a5677f400d9b9d25068c8f87caac",
   "icon-192.png": "7e18d49b97116e915858b417a520755b4e1c84962833197c4ba74ac81b13c488",
   "icon-512.png": "474cc61b02598128821586def73ff948badcfb29f970e4c844a4c790d4512156",
   "icon-maskable-512.png": "474cc61b02598128821586def73ff948badcfb29f970e4c844a4c790d4512156",
@@ -102,6 +104,13 @@ const navigations = new Map([
   [url('terms.html'), url('terms.html')],
 ]);
 
+async function matchesRelease(asset,response) {
+  if (!response || !response.ok || response.redirected) return false;
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', await response.clone().arrayBuffer()));
+  const hex = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
+  return hex === assets.get(asset);
+}
+
 async function verifiedFetch(asset) {
   const request = new URL(asset);
   request.searchParams.set('v', RELEASE);
@@ -110,9 +119,7 @@ async function verifiedFetch(asset) {
   try {
     const response = await fetch(request, { cache: 'no-store', signal: controller.signal });
     if (!response.ok || response.redirected) throw Error('Resursă indisponibilă: ' + asset);
-    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', await response.clone().arrayBuffer()));
-    const hex = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
-    if (hex !== assets.get(asset)) throw Error('Versiune diferită: ' + asset);
+    if (!await matchesRelease(asset,response)) throw Error('Versiune diferită: ' + asset);
     return response;
   } finally {
     clearTimeout(timer);
@@ -123,6 +130,10 @@ async function complete(name) {
   if (!await caches.has(name)) return false;
   const cache = await caches.open(name);
   let required = [...assets.keys()];
+  if (name === CACHE) {
+    const confirmed = await cache.match(marker);
+    if (!confirmed || await confirmed.text() !== SIGNATURE) return false;
+  }
   if (name !== CACHE) {
     const inventory = await cache.match(inventoryMarker);
     try {
@@ -146,8 +157,13 @@ function repairRelease() {
   if (repairTask) return repairTask;
   repairTask = (async () => {
     const cache = await caches.open(CACHE);
+    const confirmed = await cache.match(marker);
+    // Without a matching completion marker, existing bytes have not been
+    // certified as a coherent release. Reverify every asset before marking ready.
+    const trusted = confirmed && await confirmed.text() === SIGNATURE;
+    if (!trusted) await cache.delete(marker);
     const missing = await Promise.all([...assets.keys()].map(async asset =>
-      await cache.match(asset) ? null : asset,
+      trusted && await cache.match(asset) ? null : asset,
     ));
     // Repair one verified resource at a time to bound memory on mobile.
     for (const asset of missing.filter(Boolean)) await cache.put(asset, await verifiedFetch(asset));
@@ -174,7 +190,17 @@ async function installRelease() {
   // The new worker cannot activate until installation succeeds.
   const cache = await caches.open(CACHE);
   try {
-    for (const asset of assets.keys()) await cache.put(asset, await verifiedFetch(asset));
+    // Reuse unchanged resources from the previous complete release, after a
+    // fresh hash against THIS inventory. Only one response is in flight;
+    // corrupted or changed bytes fall back to the verified network fetch.
+    const previous = await previousComplete();
+    const source = previous ? await caches.open(previous) : null;
+    for (const asset of assets.keys()) {
+      let cached;
+      try { cached = source && await source.match(asset); if (!await matchesRelease(asset,cached)) cached=null; }
+      catch (_) { cached=null; }
+      await cache.put(asset, cached || await verifiedFetch(asset));
+    }
     await recordRelease(cache);
   } catch (error) {
     await caches.delete(CACHE);
@@ -242,7 +268,7 @@ async function navigate(key, event) {
     const repaired = await cache.match(key);
     if (repaired) return repaired;
   } catch (_) {}
-  return new Response('Manager Fotbal: conectează-te la internet și redeschide jocul. Nu șterge datele site-ului.', {
+  return new Response('MFW – Manager Football World: conectează-te la internet și redeschide jocul. Nu șterge datele site-ului. / Reconnect and reopen the game. Do not clear site data.', {
     status: 503,
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
@@ -256,7 +282,11 @@ async function assetResponse(asset, version, clientId) {
     if (!previous || version && PREFIX + version !== previous) return Response.error();
     cacheName = previous;
   }
-  const cached = await caches.match(asset, { cacheName });
+  // A missing/mismatched completion marker invalidates trust in current
+  // cache bytes even for tabs already loaded. Never serve unverified bytes.
+  const confirmed = cacheName === CACHE ? await caches.match(marker, { cacheName }) : null;
+  const trusted = cacheName !== CACHE || confirmed && await confirmed.text() === SIGNATURE;
+  const cached = trusted ? await caches.match(asset, { cacheName }) : null;
   if (cached) return cached;
   // A tab with older HTML must never receive this release's script or stylesheet.
   if (cacheName !== CACHE) return Response.error();

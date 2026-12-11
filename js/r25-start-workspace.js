@@ -115,7 +115,22 @@
    for(const node of card.querySelectorAll('h3,.r23-note,.r23-slot-next'))node.title=node.textContent.trim();
   }
   const help=entry.querySelector('.r24112-entry-help');
-  if(help){const text=tr('Salvări și ajutor','Saves & help');if(help.textContent!==text)help.textContent=text;}
+  if(help){
+   const release=root.MFWRelease, state=release?.status();
+   const text=state?.waiting?tr('Actualizare MFW','MFW update'):tr('Salvări și ajutor','Saves & help');
+   if(help.textContent!==text)help.textContent=text;
+   if(release){
+    const dialog=help.closest('.r249-careers')?.querySelector('dialog.r24112-menu-dialog');
+    const body=dialog?.querySelector('.r24112-dialog-content');
+    if(body){
+     let area=body.querySelector('[data-r25105-release]');
+     if(!area){area=doc.createElement('section');area.dataset.r25105Release='';const status=doc.createElement('p');status.className='r23-note';status.dataset.r25105Status='';status.setAttribute('role','status');const action=doc.createElement('button');action.type='button';action.className='r23-btn';action.dataset.r25105Update='';action.addEventListener('click',async()=>{const current=release.status();if(current.waiting){dialog.close();await release.apply();}else{await release.check();}schedule();});area.append(status,action);body.append(area);}
+     const states={ready:tr('MFW este disponibil offline.','MFW is ready offline.'),preparing:tr('Accesul offline se pregătește.','Offline access is being prepared.'),checking:tr('Se verifică actualizările…','Checking for updates…'),waiting:tr('Versiune MFW nouă disponibilă. Exportă o copie înainte de actualizare.','A new MFW version is available. Export a backup before updating.'),applying:tr('Se actualizează MFW…','Updating MFW…'),failed:tr('Actualizarea nu s-a confirmat. Verifică salvările și reîncearcă.','Update not confirmed. Check backups and retry.'),locked:tr('Închide celelalte file MFW și reîncearcă.','Close other MFW tabs and retry.'),busy:tr('Închide ferestrele deschise și reîncearcă.','Close open dialogs and retry.'),offline:tr('Ești offline. Verifică actualizările când ai internet.','You are offline. Check for updates when connected.'),unavailable:tr('Instalarea offline nu este disponibilă momentan. Salvările locale nu sunt modificate.','Offline installation is currently unavailable. Local saves are unchanged.')};
+     area.querySelector('[data-r25105-status]').textContent=states[state.state]||states.preparing;
+     const action=area.querySelector('[data-r25105-update]');action.textContent=state.waiting?tr('Actualizează MFW','Update MFW'):tr('Verifică actualizări','Check updates');action.disabled=state.updating||state.state==='checking';
+    }
+   }
+  }
  }
  function refresh() {
   scheduled=false;
@@ -134,7 +149,7 @@
   }
   new root.MutationObserver(schedule).observe(doc.documentElement,{attributes:true,attributeFilter:['lang','data-mf-interface']});
   doc.addEventListener('change',event=>{if(event.target.closest?.('.mf-language-bar'))schedule();});
-  root.addEventListener('resize',measure);
+  root.addEventListener('resize',measure);root.addEventListener('mfw-release-status',schedule);
  }
  root.MFWStartWorkspace=Object.freeze({refresh,closePicker});
  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();

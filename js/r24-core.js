@@ -130,8 +130,13 @@ function briefing(s){
 }
 // Public and owner read models contain no live opponent plan or RNG. The old local
 // presentation still has the full save for its legacy match/detail components.
-function query(s,request,context){
-  C.validate(s);scope(request?.worldId,context);
+function query(s,request,context){C.validate(s);return queryValidated(s,request,context);}
+// One owned snapshot for a synchronous group of reads. Never expose the
+// snapshot itself; every result is detached and authority checked as before.
+// Public query and every command still validate their own inputs.
+function snapshotReader(s,context){const snapshot=clone(s);C.validate(snapshot);return request=>queryValidated(snapshot,request,context);}
+function queryValidated(s,request,context){
+  scope(request?.worldId,context);
   const worldId=request.worldId, view=request.view;
   if(view==='public')return clone({worldId,revision:s.rev,season:C.seasonNumber(s),country:s.country,tier:s.tier,clubs:s.teams.map(t=>({id:t.id,name:t.name})),table:C.table(s),results:s.results});
   owner(s,worldId,context);
@@ -151,5 +156,5 @@ function query(s,request,context){
   }
   return clone({worldId,revision:s.rev,rulesetVersion:s.registrationBasic?'r24.7d4-registration':s.managementBasic?'r24.7d-management':s.clubBasic?'r24.6-basic':s.competitionBasic?'r24.5-basic':s.marketBasic?'r24.4-basic':s.squad?'r24.3b-basic':s.finance?'r24.3a-basic':s.basic?'r24.2b-basic':'r24.1-legacy',...value});
 }
-return Object.freeze({RULES,PROTOCOL,FOUNDER,domains,commandDomain,ref,authority,legacyAuthority,clock,intent,fingerprint,execute,query});
+return Object.freeze({RULES,PROTOCOL,FOUNDER,domains,commandDomain,ref,authority,legacyAuthority,clock,intent,fingerprint,execute,query,snapshotReader});
 });

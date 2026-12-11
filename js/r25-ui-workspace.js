@@ -43,7 +43,7 @@
   function collapsed(main=true) {
     const cached=main?preference:sectionPreference;if(cached!==null)return cached;
     try{const value=root.localStorage.getItem(main?preferenceKey:sectionPreferenceKey);if(value==='collapsed'||value==='expanded'){if(main)preference=value==='collapsed';else sectionPreference=value==='collapsed';return value==='collapsed';}}catch{}
-    return main?root.matchMedia('(max-width: 900px)').matches:false;
+    const profile=root.MFWAdaptive?.profile();return profile?profile.startsWith('mobile'):main?root.matchMedia('(max-width: 900px)').matches:false;
   }
   function sync() {
     for(const el of document.querySelectorAll('[data-r251032-collapsible]'))el.classList.toggle('r251032-collapsed',collapsed(el.classList.contains('r251032-shell')));
@@ -124,7 +124,14 @@
       const b=document.createElement('button');b.type='button';b.className='r23-btn';b.dataset.r251032PageButton=page.dataset.r251032Page;b.textContent=g.label;decorate(b,g.icon||['overview','attributes','development','contract'][i%4]);b.id=prefix+'-tab-'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls',page.id);page.setAttribute('aria-labelledby',b.id);b.addEventListener('click',()=>select(i));buttons.push(b);pages.push(page);nav.append(b);body.append(page);
       page._mfwReveal=()=>select(i);
     });
-    function select(i) {i=Math.max(0,Math.min(i,pages.length-1));selections.set(key,pages[i].dataset.r251032Page);pages.forEach((p,j)=>{p.hidden=i!==j;buttons[j].setAttribute('aria-selected',String(i===j));buttons[j].setAttribute('aria-pressed',String(i===j));buttons[j].tabIndex=i===j?0:-1;});body.scrollTop=0;keepSelected(aside,buttons[i]);}
+    let selected=0,desktop=false;
+    function updatePages(){const paired=desktop&&((key==='finance:main'&&pages.length===2)||(key==='manage'&&pages.some(p=>p.dataset.r251032Page==='storage')&&['overview','storage'].includes(pages[selected].dataset.r251032Page))||(key==='club:workspace'&&pages.length>1));
+      const secondary=key==='finance:main'?1:key==='manage'?pages.findIndex(p=>p.dataset.r251032Page==='storage'):selected===0?1:selected;
+      host.classList.toggle('mfw-adaptive-paired',!!paired);body.classList.toggle('mfw-adaptive-pair-body',!!paired);
+      pages.forEach((p,j)=>{const visible=paired?(j===0||j===secondary):j===selected;p.hidden=!visible;p.setAttribute('role',paired?'region':'tabpanel');buttons[j].setAttribute('aria-selected',String(j===selected));buttons[j].setAttribute('aria-pressed',String(j===selected));buttons[j].tabIndex=j===selected?0:-1;});
+    }
+    function select(i) {selected=Math.max(0,Math.min(i,pages.length-1));selections.set(key,pages[selected].dataset.r251032Page);updatePages();body.scrollTop=0;keepSelected(aside,buttons[selected]);}
+    host._mfwAdaptiveLayout=value=>{desktop=!!value;updatePages();};
     host._mfwSelectPage=id=>{const i=pages.findIndex(p=>p.dataset.r251032Page===id);if(i>=0)select(i);};
     nav.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){const i=buttons.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length;select(next);buttons[next].focus({preventScroll:true});}});
     host.addEventListener('click',e=>{const b=e.target.closest('[data-r251032-page-link]');if(b){const owner=b.closest('[data-r251032-pages]');if(owner===host){e.preventDefault();host._mfwSelectPage(b.dataset.r251032PageLink);}}});
@@ -229,5 +236,5 @@
   function enhance(panel) {markedPages(panel);profileTabs(panel);filters(panel);navigationWorkspaces(panel);detailPages(panel);sync();}
   root.addEventListener('storage',e=>{if(e.key===preferenceKey||e.key===sectionPreferenceKey){preference=null;sectionPreference=null;sync();}});
   root.addEventListener('resize',sync);
-  root.MFWWorkspace=Object.freeze({career,enhance,reveal,reset:()=>selections.clear(),preferenceKey});
+  root.MFWWorkspace=Object.freeze({career,enhance,reveal,sync,reset:()=>{selections.clear();root.MFWAdaptive?.reset();},preferenceKey});
 })(globalThis);

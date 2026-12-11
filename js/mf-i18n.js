@@ -3332,7 +3332,7 @@
   }finally{const queued=pending;pending=null;for(const [node,fields] of queued)for(const [attribute,translator] of fields)update(node,attribute,translator);}
  }
  function boot(){
-  doc.addEventListener('change',e=>{if(e.target?.id!=='mf-language')return;const before=lang;setLanguage(e.target.value);syncSelector(true);try{if(before!==lang&&typeof root.render==='function'){if(typeof root.syncDraft171==='function')root.syncDraft171();root.render();}}finally{apply();}},true);
+  doc.addEventListener('change',e=>{if(e.target?.id!=='mf-language')return;const before=lang;setLanguage(e.target.value);syncSelector(true);try{if(before!==lang&&!doc.body.classList.contains('mf-manager-only')&&typeof root.render==='function'){if(typeof root.syncDraft171==='function')root.syncDraft171();root.render();}}finally{apply();}},true);
   syncSelector(true);
   apply();
   // A translation's own writes do not require another full DOM scan.

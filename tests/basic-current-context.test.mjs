@@ -22,8 +22,8 @@ const store=L.forSlot(memory,1);
 function ui(language='ro',view=store){
  const sandbox=vm.createContext({C,M,root:{MFWCalendar:B},store:view,language,calendarAll:false});
  vm.runInContext(`const lang=()=>language;const tr=(ro,en)=>lang()==='en'?en:ro;`+
-  ['esc','role','button','notice','euro','cupName','sportingDateTag'].map(constantSource).join('\n')+'\n'+
-  ['sportingDate','contextLink','briefingContext','briefingLink','playerIdentity','managerBriefing','calendarPanel','managerInbox','scoutingReports'].map(functionSource).join('\n')+'\n'+
+  ['esc','role','button','notice','euroFormats','euro','cupName','sportingDateTag'].map(constantSource).join('\n')+'\n'+
+  'let paintReads=null;\n'+['readView','sportingDate','contextLink','briefingContext','briefingLink','playerIdentity','managerBriefing','calendarPanel','managerInbox','scoutingReports'].map(functionSource).join('\n')+'\n'+
   'globalThis.ui={sportingDate,contextLink,briefingContext,briefingLink,managerBriefing,calendarPanel,managerInbox,scoutingReports};',sandbox);
  return sandbox.ui;
 }

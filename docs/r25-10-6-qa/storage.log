@@ -1,0 +1,8 @@
+PASS Standard and compact long-career bytes round-trip exactly
+PASS Restore standard in empty slot and measure bytes
+PASS Compact re-encoding preserves exact export
+PASS Second long compact career rejected atomically under simulated limit
+PASS Failed representation change preserves all confirmed slot bytes
+PASS Stale command cannot alter any confirmed slot
+PASS All slot exports remain intact after quota and conflict errors
+{"status":"PASS","checks":7,"completedSeasons":50,"portableBytes":4673040,"compactBytes":2581723,"portableUnits":4671613,"compactUnits":2581723,"simulatedQuotaCodeUnits":5242880,"limits":"Synthetic adapter; real browser quota not measured."}

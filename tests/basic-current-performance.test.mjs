@@ -29,3 +29,12 @@ test('Club projection uses the same cash, reserve, arrears and market budget wit
  function check(){const raw=C.pack(s),market=C.market(s),q=K.query(s,{worldId,view:'club'},context);assert.deepEqual(q.budget,{budget:market.budget,initial:market.initial});assert.deepEqual(q.finance,C.finance(s));q.finance.balance=-1;assert.equal(C.pack(s),raw);}
  check();const offer=C.market(s).offers.find(o=>o.clubId&&o.canBuy&&o.cost<=C.market(s).budget);assert.ok(offer);s=C.command(s,{type:'market-buy',mode:'expand',id:offer.player.id,quote:offer.quote,years:2});check();
 });
+
+test('Owned read snapshot returns the same projections, detaches results and retains per-request authority',()=>{
+ const s=C.create({country:'AND',seed:42,manager:'QA',name:'FC Snapshot',color:'#15803d',clubBasic:true,managementVersion:1,rosterVersion:1,termsVersion:1,registrationVersion:1,balanceVersion:1,basicEdition:1,advancedDefaults:true});
+ const worldId='local:slot:1',context=K.legacyAuthority(worldId).context(K.FOUNDER),raw=C.pack(s),reader=K.snapshotReader(s,context);
+ for(const view of ['public','club','squad','market','academy','briefing','management','match','competition']){const request={worldId,view},expected=K.query(s,request,context);assert.deepEqual(reader(request),expected);const result=reader(request);result.revision=-99;assert.deepEqual(reader(request),expected);}
+ assert.throws(()=>reader({worldId:'local:slot:2',view:'club'}),/scope/);assert.throws(()=>reader({worldId,view:'unknown'}),/query/);
+ const club=reader({worldId,view:'club'});s.finance.balance=-1;assert.deepEqual(reader({worldId,view:'club'}),club);assert.throws(()=>K.query(s,{worldId,view:'club'},context));assert.throws(()=>K.snapshotReader(s,context));
+ assert.equal(C.pack(C.unpack(raw)),raw);
+});

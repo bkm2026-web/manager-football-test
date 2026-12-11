@@ -1,6 +1,9 @@
 /* MF 2.9.15 Google Drive stability. Local play never depends on Google. */
 (() => {
 'use strict';
+// Advanced careers do not use the historical Drive adapter. Keep it available
+// in explicit recovery without polling or opening legacy storage on normal Start.
+if(new URLSearchParams(location.search).get('recovery')!=='1')return;
 const cfg=window.MF_DRIVE_CONFIG||{}, SCOPE='https://www.googleapis.com/auth/drive.appdata', SDK='https://accounts.google.com/gsi/client', API='https://www.googleapis.com/drive/v3', UPLOAD='https://www.googleapis.com/upload/drive/v3/files', MARK='mf2914-drive1', PREMIUM_MARK='mf2914-drive2';
 const cloudMark=n=>n<=3?MARK:PREMIUM_MARK;
 const key='mf-drive2914-links:'+String(cfg.clientId||''), slots=[1,2,3,4,5,6], limit=4*1024*1024, uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

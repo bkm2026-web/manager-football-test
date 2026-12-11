@@ -1,0 +1,4 @@
+{"season":1,"commands":63,"leagueMatches":16,"cupMatches":2,"cash":48516,"sha256":"dac0facc877019fb823cc2a41544a8e97d6d1c36bd45bc62fe6e4093b73524f6"}
+{"season":2,"commands":126,"leagueMatches":32,"cupMatches":4,"cash":56916,"sha256":"65f8af344a058071cf408a17d99f441c70c43cf19c4d2ab33c2a1d92b0a7ff6f"}
+{"season":51,"commands":189,"leagueMatches":48,"cupMatches":6,"cash":66917,"sha256":"c6f0a8da43b1f2bd911ffade386d27b2b7fe44044fb5d3777b0918b47499fac2"}
+{"status":"PASS","commands":189,"leagueMatches":48,"cupMatches":6,"seasons":3,"scope":"two fresh seasons and season 51; exact state per command and standard/compact bytes per year"}
