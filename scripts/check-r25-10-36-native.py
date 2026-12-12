@@ -10,11 +10,16 @@ ap.add_argument('root', type=Path)
 ap.add_argument('baseline', type=Path)
 ap.add_argument('report', type=Path)
 ap.add_argument('--chromium', default=os.environ.get('MF_CHROMIUM', '/usr/bin/chromium'))
+ap.add_argument('--baseline-release', default='3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.35')
+ap.add_argument('--candidate-release', default='3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36')
 a = ap.parse_args()
+if a.baseline_release == a.candidate_release:
+    ap.error('baseline and candidate release must differ')
 root = a.root.resolve()
 out = a.report.resolve()
 out.parent.mkdir(parents=True, exist_ok=True)
 r = {'status': 'RUNNING', 'checks': [], 'errors': [], 'limits': 'Disposable local Chromium, real loopback HTTP and native APIs; no public origin, no Android/PWA install UI acceptance.', 'physicalReleaseGate': 'HOLD'}
+r['expectedReleases'] = {'baseline': a.baseline_release, 'candidate': a.candidate_release}
 keys = ['mf.r23.1.preview.career', 'mf.r23.1.preview.career.2', 'mf.r23.1.preview.career.3']
 sha = lambda b: hashlib.sha256(b).hexdigest()
 
@@ -38,7 +43,7 @@ def close_panel(p):
     p.locator('#r23-entry').wait_for(state='visible')
 
 def ready(p, suffix, db=False):
-    probes = [('release', 's=>document.querySelector(\'meta[name="mf-release"]\')?.content.endsWith(s)', suffix), ('writer and slot', '()=>window.mfCanPlay2915?.() && document.querySelector(\'#r23-entry [data-r23-manage-slot="1"]\')', None)]
+    probes = [('release', 's=>document.querySelector(\'meta[name="mf-release"]\')?.content===s', suffix), ('writer and slot', '()=>window.mfCanPlay2915?.() && document.querySelector(\'#r23-entry [data-r23-manage-slot="1"]\')', None)]
     if db:
         probes.append(('native storage', '()=>window.MFWCareerStorageStatus?.mode()==="indexeddb" && !MFWCareerStorageStatus.pending()', None))
     probes.append(('offline cache', '()=>!!navigator.serviceWorker.controller && MFWRelease.status().state==="ready"', None))
@@ -73,10 +78,10 @@ try:
         work = Path(tmp)
         stages = [work / f'r{i}' for i in [35, 36]]
         r['staging'] = []
-        for source, dest, suffix in zip([a.baseline.resolve(), root], stages, ['r25.10.35', 'r25.10.36']):
+        for source, dest, suffix in zip([a.baseline.resolve(), root], stages, [a.baseline_release, a.candidate_release]):
             build = subprocess.run(['node', str(source / 'scripts/build-r25-10-27-staging.mjs'), str(source), str(dest)], check=True, capture_output=True, text=True)
             meta = json.loads(build.stdout)
-            assert meta['release'].endswith(suffix), meta
+            assert meta['release'] == suffix, (suffix, meta)
             r['staging'].append({'release': meta['release'], 'files': meta['files']})
         fixtures = [root / f'docs/r25-10-33-qa/fixtures/season-{i}.json' for i in [10, 25, 50]]
         expected = [sha(x.read_bytes()) for x in fixtures]
@@ -118,10 +123,10 @@ try:
                 assert seeded in [2, 3]
                 r['seededLegacySlots'] = seeded
                 p.goto(origin + '/index.html', wait_until='domcontentloaded', timeout=30000)
-                ready(p, 'r25.10.35', True)
+                ready(p, a.baseline_release, True)
                 native = records(p)
                 assert [x['raw'] for x in native] == compact[:seeded] + [None] * (3 - seeded)
-                ok('Exact .35 boots real IndexedDB and Service Worker from a disposable profile')
+                ok(f'Exact {a.baseline_release} boots real IndexedDB and Service Worker from a disposable profile')
                 if seeded == 2:
                     p.locator('#r23-entry [data-r23-manage-slot="3"]').click()
                     p.locator('[data-r23-import]').set_input_files(str(fixtures[2]))
@@ -131,10 +136,10 @@ try:
                 ok('Three mature careers confirmed in native IndexedDB (10/25/50 seasons)')
                 before = records(p)
                 current[0] = stages[1]
-                activate(p, 'r25.10.36')
+                activate(p, a.candidate_release)
                 assert records(p) == before
                 r['update36Ms'] = round((time.perf_counter() - t) * 1000)
-                ok('Actual .35 to .36 explicit PWA update retains all active and prior records')
+                ok(f'Actual {a.baseline_release} to {a.candidate_release} explicit PWA update retains all active and prior records')
                 other = setup_page(ctx)
                 other.goto(origin + '/index.html', wait_until='domcontentloaded')
                 other.locator('#mfw-writer-block[open]').wait_for(state='visible')
@@ -151,7 +156,7 @@ try:
                 ok('Mature 50-season navigation is read-only')
                 ctx.set_offline(True)
                 p.reload(wait_until='domcontentloaded', timeout=60000)
-                ready(p, 'r25.10.36', True)
+                ready(p, a.candidate_release, True)
                 assert records(p) == before
                 ok('Real offline reload via native Service Worker and IndexedDB')
                 p.locator('#r23-entry [data-r23-slot="1"]').click()
@@ -173,7 +178,7 @@ try:
                     restored_page.close()
                 p = setup_page(ctx)
                 p.goto(origin + '/index.html', wait_until='domcontentloaded', timeout=60000)
-                ready(p, 'r25.10.36', True)
+                ready(p, a.candidate_release, True)
                 assert records(p) == after
                 ok('Native browser process/profile restart retains offline progress')
                 p.locator('#r23-entry [data-r23-manage-slot="1"]').click()

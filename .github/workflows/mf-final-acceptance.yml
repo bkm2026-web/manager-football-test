@@ -140,3 +140,130 @@ jobs:
           path: ${{ runner.temp }}/mfw-browser/
           retention-days: 14
           if-no-files-found: warn
+
+  landscape-ui:
+    name: G02-G03 - landscape gate and full UI matrices
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare browser
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/mfw-g02"
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          echo "MF_CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
+      - name: Run landscape acceptance without weakening target assertions
+        shell: bash
+        run: |
+          set +e
+          QA="$RUNNER_TEMP/mfw-g02"
+          {
+            echo "candidate=$(git -C candidate rev-parse HEAD)"
+            echo "harness=$(git -C harness rev-parse HEAD)"
+            node --version
+            python --version
+            python -m pip show playwright
+            "$MF_CHROMIUM" --version
+          } | tee "$QA/environment.log"
+          [[ "$(git -C candidate rev-parse HEAD)" == "$CANDIDATE_SHA" && "$(git -C harness rev-parse HEAD)" == "$GITHUB_SHA" ]] || exit 1
+          printf 'suite\texit_code\n' > "$QA/results.tsv"
+          failed=0
+          suite() {
+            local name="$1"
+            shift
+            "$@" 2>&1 | tee "$QA/$name.log"
+            local -a codes=("${PIPESTATUS[@]}")
+            printf '%s\t%s\n' "$name" "${codes[0]}" >> "$QA/results.tsv"
+            if (( codes[0] != 0 || codes[1] != 0 )); then failed=1; fi
+          }
+          suite ui python harness/scripts/check-r25-10-36-ui.py candidate "$QA/ui" --landscape-only
+          suite menus python harness/scripts/check-r25-10-36-pass3.py candidate "$QA/menus" --landscape-only
+          cat "$QA/results.tsv"
+          exit "$failed"
+      - name: Preserve UI evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mfw-g02-ui-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mfw-g02/
+          retention-days: 14
+          if-no-files-found: warn
+
+  native-update:
+    name: G04 - native .35 to exact HOTFIX 6 (partial gate)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: f24f93ccbbdbcfde71e82afca5c65f0d9c70c778
+          path: baseline35
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare browser
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/mfw-native"
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          echo "MF_CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
+      - name: Native loopback HTTP update on disposable profile
+        shell: bash
+        run: |
+          set +e
+          QA="$RUNNER_TEMP/mfw-native"
+          {
+            echo "candidate=$(git -C candidate rev-parse HEAD)"
+            echo "harness=$(git -C harness rev-parse HEAD)"
+            echo "baseline=$(git -C baseline35 rev-parse HEAD)"
+            node --version
+            python --version
+            python -m pip show playwright
+            "$MF_CHROMIUM" --version
+          } | tee "$QA/environment.log"
+          [[ "$(git -C candidate rev-parse HEAD)" == "$CANDIDATE_SHA" && "$(git -C harness rev-parse HEAD)" == "$GITHUB_SHA" && "$(git -C baseline35 rev-parse HEAD)" == "f24f93ccbbdbcfde71e82afca5c65f0d9c70c778" ]] || exit 1
+          python harness/scripts/check-r25-10-36-native.py candidate baseline35 "$QA/native.json" --baseline-release '3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.35' --candidate-release '3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6' 2>&1 | tee "$QA/native.log"
+          codes=("${PIPESTATUS[@]}")
+          printf 'suite\texit_code\nnative-update\t%s\n' "${codes[0]}" > "$QA/results.tsv"
+          if (( codes[1] != 0 )); then exit 1; fi
+          exit "${codes[0]}"
+      - name: Preserve native evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mfw-g04-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mfw-native/
+          retention-days: 14
+          if-no-files-found: warn

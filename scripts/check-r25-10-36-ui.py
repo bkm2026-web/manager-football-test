@@ -9,12 +9,14 @@ import json
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from lib.mfw_acceptance_orientation import rotation_gate
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("root", type=Path)
 parser.add_argument("out", type=Path)
 parser.add_argument("--baseline", action="store_true")
 parser.add_argument("--quick", action="store_true")
+parser.add_argument("--landscape-only", action="store_true", help="Test portrait as a rotation gate, not a playable workspace")
 args = parser.parse_args()
 root, out = args.root.resolve(), args.out.resolve()
 out.mkdir(parents=True, exist_ok=True)
@@ -27,7 +29,8 @@ viewports = [(360, 800), (390, 844), (732, 292), (800, 360), (844, 390),
 routes = ("table", "home", "match", "squad", "market", "finance", "club", "messages")
 report = {"mode": "baseline" if args.baseline else "candidate",
           "fixture": {"country": "ROU", "club": "Q", "season": 1, "seed": 42},
-          "measurements": [], "interactions": [], "pageErrors": []}
+          "measurements": [], "interactions": [], "orientation": [], "pageErrors": [],
+          "landscapeOnly": args.landscape_only, "touchTargetPolicy": "44px historical minimum; compact exceptions require physical acceptance"}
 
 geometry = """() => {
  const screen=document.querySelector('#r23-panel .r251032-shell>.r2482-screen');
@@ -110,15 +113,20 @@ def interaction(page, base):
     assert page.locator("[data-mfw133-timeline]").is_visible()
     assert slots(page) == base
     report["interactions"].append("Fixtures, step selector, chooser, history and calendar; save bytes unchanged")
-    page.set_viewport_size({"width": 390, "height": 844})
+    viewport = {"width": 732, "height": 292} if args.landscape_only else {"width": 390, "height": 844}
+    page.set_viewport_size(viewport)
     competition(page, "level", "national", True)
     standings = page.locator(".mfw129-table-wrap")
     assert standings.locator("th").count() == 10
     standings.focus()
-    page.keyboard.press("ArrowRight")
-    page.wait_for_function("() => document.activeElement.matches('.mfw129-table-wrap') && document.activeElement.scrollLeft > 0")
+    overflow = standings.evaluate("e=>e.scrollWidth>e.clientWidth+1")
+    if overflow or not args.landscape_only:
+        page.keyboard.press("ArrowRight")
+        page.wait_for_function("() => document.activeElement.matches('.mfw129-table-wrap') && document.activeElement.scrollLeft > 0")
+    else:
+        assert standings.evaluate("e=>document.activeElement===e")
     assert slots(page) == base
-    report["interactions"].append("All ten standings columns accessible by keyboard at 390px; save bytes unchanged")
+    report["interactions"].append(f"All ten standings columns accessible at {viewport['width']}px; keyboard scroll when needed; save bytes unchanged")
 
 
 try:
@@ -142,6 +150,11 @@ try:
             base = slots(page)
             page.locator('#r23-entry [data-r23-slot="1"]').click()
             for width, height in ([(732, 292)] if args.baseline else viewports):
+                if args.landscape_only and height > width:
+                    tab(page, "home", True)
+                    report["orientation"].append(dict(theme=theme, **rotation_gate(
+                        page, (width, height), (732, 292), lang, "home", slots, base, out)))
+                    continue
                 page.set_viewport_size({"width": width, "height": height})
                 for route in (("table",) if args.baseline else routes):
                     tab(page, route)
