@@ -74,7 +74,7 @@ try:
                     open_route(page, 'club')
                     for portrait in ((360, 800), (390, 844)):
                         report['orientation'].append(dict(theme=theme, **rotation_gate(
-                            page, portrait, (732, 292), lang, 'club', slots, before, args.output)))
+                            page, portrait, (732, 292), lang, 'club', slots, before, args.output / f'{lang}-{theme}')))
                 viewports = ((732, 292), (800, 360), (1366, 768)) if args.landscape_only else ((732, 292), (390, 844), (1366, 768))
                 for width, height in viewports:
                     page.set_viewport_size({'width': width, 'height': height})
@@ -122,7 +122,10 @@ try:
                 context.close()
                 print(f'{lang}/{theme}: {len(report["cases"])} real workspace cases', flush=True)
         assert not report['pageErrors'], report['pageErrors']
-        report['status'] = 'FAIL' if report['targetViolations'] else 'PASS'
+        if args.landscape_only:
+            assert len(report['orientation']) == 2 * len(themes) * 2
+            assert len(report['cases']) == 2 * len(themes) * 3 * len(routes)
+        report['status'] = 'FAIL' if report['targetViolations'] or any(x['status'] != 'PASS' for x in report['orientation']) else 'PASS'
 except Exception as error:
     report['status'] = 'FAIL'
     report['error'] = str(error)

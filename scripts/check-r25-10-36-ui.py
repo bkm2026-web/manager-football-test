@@ -153,7 +153,7 @@ try:
                 if args.landscape_only and height > width:
                     tab(page, "home", True)
                     report["orientation"].append(dict(theme=theme, **rotation_gate(
-                        page, (width, height), (732, 292), lang, "home", slots, base, out)))
+                        page, (width, height), (732, 292), lang, "home", slots, base, out / f"{lang}-{theme}")))
                     continue
                 page.set_viewport_size({"width": width, "height": height})
                 for route in (("table",) if args.baseline else routes):
@@ -169,6 +169,10 @@ try:
             print(f"{lang}/{theme}: {len(report['measurements'])} samples", flush=True)
         browser.close()
     failures = sum(bool(x["issues"]) for x in report["measurements"])
+    failures += sum(x["status"] != "PASS" for x in report["orientation"])
+    if args.landscape_only and not args.baseline:
+        assert len(report["orientation"]) == len(cases) * 2
+        assert len(report["measurements"]) == len(cases) * 6 * len(routes)
     report["status"] = "BASELINE" if args.baseline else ("FAIL" if failures or report["pageErrors"] else "PASS")
 except Exception as error:
     report["status"] = "FAIL"

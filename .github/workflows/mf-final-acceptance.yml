@@ -193,6 +193,7 @@ jobs:
             printf '%s\t%s\n' "$name" "${codes[0]}" >> "$QA/results.tsv"
             if (( codes[0] != 0 || codes[1] != 0 )); then failed=1; fi
           }
+          suite navigation python harness/scripts/check-mfw-g09-navigation.py candidate "$QA/navigation.json"
           suite ui python harness/scripts/check-r25-10-36-ui.py candidate "$QA/ui" --landscape-only
           suite menus python harness/scripts/check-r25-10-36-pass3.py candidate "$QA/menus" --landscape-only
           cat "$QA/results.tsv"
