@@ -22,7 +22,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   regression:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -37,9 +37,11 @@ jobs:
       - name: Full current static and unit suite
         run: npm test
       - name: Service worker VM
-        run: npm run test:rc-worker
+        run: |
+          git worktree add --detach /tmp/mfw-worker-r251035 f24f93ccbbdbcfde71e82afca5c65f0d9c70c778
+          npm run test:rc-worker -- /tmp/mfw-worker-r251035 .
   ui:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -61,7 +63,7 @@ jobs:
           path: /tmp/mfw-aeii01-ui/
           if-no-files-found: warn
   native:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4

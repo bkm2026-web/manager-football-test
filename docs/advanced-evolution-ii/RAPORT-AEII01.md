@@ -15,3 +15,13 @@ Workflow .github/workflows/aeii01-baseline.yml, numai ramura Advanced, permisiun
 
 ## Gate-uri încă OPEN
 Regresie candidat, matrice UI, audit subpagini, criterii tactile fizice, A01–A12 HTTPS Android, lanțul .33→.34→.35→HF6 (arhiva .34 nu a fost identificată în istoricul consultat), S50 pe telefon, rollback. Workflow-ul nu certifică aceste probe fizice. Nu trece la AEII-02 fără baseline acceptat. Producție HOLD.
+
+## CI run 49001566275 — rezultate reale pentru 6c50d770b2a487696a7937aba5f237d2e1edffc4
+
+Sursa: https://github.com/bkm2026-web/manager-football-test/actions/runs/49001566275
+- Identitate runtime: PASS.
+- npm test: PASS, static 4/4 (79 fișiere citite), Node 301/301, 0 eșecuri/anulări/skip. Cele patru probe AEII sunt incluse (subtestele 25–28). Node v22.23.5.
+- Worker VM: NOT RUN, scriptul cere PREVIOUS_ROOT CURRENT_ROOT; invocarea CI inițială nu le-a furnizat. Nu este un eșec al workerului măsurat.
+- UI și native: NOT RUN, Playwright 1.51.0 instalat, dar instalarea Chromium a eșuat pe ubuntu26.04-x64 (ubuntu-latest). Nu există rezultate de browser pentru acest run.
+- Run general FAILURE din cele trei erori de pregătire/invocare.
+- Remediere: ubuntu-24.04 explicit, worktree separat .35 autentic pentru testul Worker VM și transmiterea ambelor argumente. Nicio modificare la runtime, aserțiuni sau salvări. CI trebuie retestat.

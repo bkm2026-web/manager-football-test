@@ -8,7 +8,8 @@ Comenzi din checkout integral:
 ```sh
 npm run test:aeii-baseline
 npm test
-npm run test:rc-worker
+git worktree add --detach /tmp/mfw-worker-r251035 f24f93ccbbdbcfde71e82afca5c65f0d9c70c778
+npm run test:rc-worker -- /tmp/mfw-worker-r251035 .
 npm run test:aeii-ui
 git worktree add --detach /tmp/mfw-r251035 f24f93ccbbdbcfde71e82afca5c65f0d9c70c778
 python3 scripts/check-r25-10-36-native.py . /tmp/mfw-r251035 /tmp/mfw-aeii01-native.json --candidate-release 3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6
@@ -16,3 +17,5 @@ python3 scripts/check-r25-10-36-native.py . /tmp/mfw-r251035 /tmp/mfw-aeii01-nat
 Browser: Python Playwright și Chromium aprobat; MF_CHROMIUM sau --chromium pentru testele care cer executabil. Folosește un director worktree nou dacă există deja. Nu utiliza profilele personale și nu șterge date de site.
 
 NEXT: investighează rezultate CI, remediază doar pe dovezi, audit semantic + UI real, acceptare fizică A01–A12 din docs/r25-10-35-release-gate.md, adaptate candidatului actual fără eliminarea probelor. Recuperează .34 autentic pentru lanțul complet, nu substitui .35 drept .34. Menține HOLD la lipsa dovezilor. Doar după acceptarea AEII-01 începe AEII-02: Calendar & Sporting Time Advanced. Nicio publicare/merge; nu modifica Test sau schema de salvare în acest checkpoint.
+
+Dovadă: run 49001566275, static 4/4 și Node 301/301 pentru runtime identic cu Test/HF6. Fixul CI fixează Ubuntu 24.04 pentru Playwright 1.51 și transmite rădăcinile obligatorii Worker VM. Verifică noua rulare înainte de a declara worker sau browser PASS.
