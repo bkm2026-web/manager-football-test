@@ -25,3 +25,13 @@ Sursa: https://github.com/bkm2026-web/manager-football-test/actions/runs/4900156
 - UI și native: NOT RUN, Playwright 1.51.0 instalat, dar instalarea Chromium a eșuat pe ubuntu26.04-x64 (ubuntu-latest). Nu există rezultate de browser pentru acest run.
 - Run general FAILURE din cele trei erori de pregătire/invocare.
 - Remediere: ubuntu-24.04 explicit, worktree separat .35 autentic pentru testul Worker VM și transmiterea ambelor argumente. Nicio modificare la runtime, aserțiuni sau salvări. CI trebuie retestat.
+
+## CI run 49001980874 — rezultate pentru 51f9216e4c6d1fdf37799616c657c0d732d075e0
+
+Sursa: https://github.com/bkm2026-web/manager-football-test/actions/runs/49001980874
+- Regression: SUCCESS. Node 301/301, static 4/4, identitatea runtime PASS.
+- Worker VM: 11/11 PASS. Actualizare .35 → HOTFIX6: 13 resurse descărcate din 78, 937065 bytes din 5173027 bytes. Cache anterior coerent, refuz al amestecului, reparare și fallback validate în VM, nu pe dispozitiv fizic.
+- UI: SUCCESS. Scriptul impune 512 măsurători (8 rute x 4 viewports x 8 teme x 2 limbi), zero erori, zero pagini suspecte în eșantionul măsurat și blocare portrait. Artefact aeii01-ui ID 16628950091. Nu este un audit exhaustiv al tuturor subpaginilor sau al accesibilității tactile.
+- Native: FAIL după 2 probe confirmate (pornire .35 IndexedDB + Service Worker reale; trei salvări S10/S25/S50 verificate portabil). Blocaj la așteptarea activării update-ului: Playwright wait_for_function refuzat de CSP, unsafe-eval interzis. Artefact ID 16628332273.
+- Corecție exclusiv harness: înlocuirea celor cinci apeluri wait_for_function cu polling via page.evaluate, aceleași predicate, timeout-uri explicite, fără bypass_csp și fără schimbare de CSP sau runtime. Excepțiile JavaScript nu sunt ignorate. Necesită rerulare; nu se declară migrarea completă PASS.
+- Rămân OPEN: acceptarea nativă completă, lanțul .33/.34/.35/HF6, A01–A12 fizic, audit complet subpagini, rollback și aprobarea producției.

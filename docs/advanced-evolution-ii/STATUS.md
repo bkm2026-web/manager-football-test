@@ -8,3 +8,6 @@ Ramură: advanced-evolution-ii.
 - AEII-02 ... AEII-17: PLANNED / dependențe OPEN.
 - Runtime HOTFIX 6 neschimbat. Test/producție neatinse. Producție HOLD.
 - NEXT: rezultate CI, corecții dovedite, validare reală CX și nativă A01–A12. Nu considera pregătirea testelor drept trecerea lor.
+
+## Checkpoint 3
+Run 49001980874: regression SUCCESS (301/301 + 4/4 static), worker VM 11/11, UI matrix SUCCESS, native FAIL după 2 probe reale. Corectat polling-ul harness-ului pentru CSP, fără a slăbi securitatea. NEXT: verifică următorul run, finalizează native și auditul integral. AEII-01 OPEN; AEII-02 dependent; producție HOLD.

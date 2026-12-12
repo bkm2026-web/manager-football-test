@@ -41,6 +41,18 @@ def close_panel(p):
     loc.click()
     p.locator('#r23-entry').wait_for(state='visible')
 
+def wait_condition(p, predicate, *, arg=None, timeout=60000):
+    """Poll the original predicate via CDP evaluation, without page-side string eval.
+    Keep the deployed CSP intact. Do not retry arbitrary JS exceptions.
+    """
+    deadline = time.monotonic() + timeout / 1000
+    while True:
+        if p.evaluate(predicate, arg):
+            return
+        if time.monotonic() >= deadline:
+            raise TimeoutError(f"Condition not satisfied within {timeout}ms: {predicate}")
+        time.sleep(0.1)
+
 def ready(p, suffix, db=False):
     release_check = 's=>document.querySelector(\'meta[name="mf-release"]\')?.content===s' if a.candidate_release is not None and suffix == candidate else 's=>document.querySelector(\'meta[name="mf-release"]\')?.content.endsWith(s)'
     probes = [('release', release_check, suffix), ('writer and slot', '()=>window.mfCanPlay2915?.() && document.querySelector(\'#r23-entry [data-r23-manage-slot="1"]\')', None)]
@@ -49,7 +61,7 @@ def ready(p, suffix, db=False):
     probes.append(('offline cache', '()=>!!navigator.serviceWorker.controller && MFWRelease.status().state==="ready"', None))
     for label, check, arg in probes:
         try:
-            p.wait_for_function(check, arg=arg, timeout=60000)
+            wait_condition(p, check, arg=arg, timeout=60000)
         except Exception as error:
             diagnostic = p.evaluate("() => ({release:window.MFWRelease?.status(),writer:window.mfCanPlay2915?.(),mode:window.MFWCareerStorageStatus?.mode(),controller:!!navigator.serviceWorker?.controller,block:document.querySelector('#mfw-writer-message')?.textContent})")
             raise RuntimeError(f'{label} for {suffix}: {diagnostic}') from error
@@ -70,7 +82,7 @@ def setup_page(ctx):
 
 def activate(p, suffix):
     p.evaluate('()=>MFWRelease.check()')
-    p.wait_for_function('()=>MFWRelease.status().waiting', timeout=90000)
+    wait_condition(p, '()=>MFWRelease.status().waiting', timeout=90000)
     assert p.evaluate('()=>MFWRelease.apply()') is True
     ready(p, suffix, True)
 try:
@@ -131,7 +143,7 @@ try:
                 if seeded == 2:
                     p.locator('#r23-entry [data-r23-manage-slot="3"]').click()
                     p.locator('[data-r23-import]').set_input_files(str(fixtures[2]))
-                    p.wait_for_function('()=>!MFWCareerStorageStatus.pending() && MFWCareerBackup.available()')
+                    wait_condition(p, '()=>!MFWCareerStorageStatus.pending() && MFWCareerBackup.available()')
                     close_panel(p)
                 check_portable(p, records(p), expected)
                 ok('Three mature careers confirmed in native IndexedDB (10/25/50 seasons)')
@@ -165,7 +177,7 @@ try:
                 p.locator('[data-r23-act="bye"]:visible').first.wait_for(state='visible')
                 expected_next = p.evaluate('r=>MFR23Career.pack(MFR23Career.commandCurrent(MFR23Slots.decode(r),{type:"bye"}))', before[0]['raw'])
                 p.locator('[data-r23-act="bye"]:visible').first.click()
-                p.wait_for_function('()=>!MFWCareerStorageStatus.pending()')
+                wait_condition(p, '()=>!MFWCareerStorageStatus.pending()')
                 after = records(p)
                 assert after[0]['previous'] == before[0]['raw']
                 assert after[1:] == before[1:]
@@ -189,7 +201,7 @@ try:
                 assert sha(Path(ev.value.path()).read_bytes()) == expected[0]
                 ok('Actual download of prior confirmed portable JSON')
                 p.locator('[data-r23-act="recover-previous"]:visible').click()
-                p.wait_for_function('()=>!MFWCareerStorageStatus.pending()')
+                wait_condition(p, '()=>!MFWCareerStorageStatus.pending()')
                 restored = records(p)
                 assert restored[0] == {'raw': before[0]['raw'], 'previous': after[0]['raw']}
                 assert restored[1:] == before[1:]
