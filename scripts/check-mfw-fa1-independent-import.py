@@ -74,7 +74,18 @@ try:
      for i,f in enumerate(files,1):
       before=records(p);t=time.monotonic()
       p.locator(f'#r23-entry [data-r23-manage-slot="{i}"]').click()
-      p.locator('[data-r247b-import-compact]').select_option(mode)
+      # The application deliberately hides its native select and exposes a
+      # real accessible picker. Choose through the user-facing dialog.
+      select=p.locator('#r23-panel select[data-r247b-import-compact]')
+      option_text=select.locator(f'option[value="{mode}"]').text_content().strip()
+      trigger=p.locator('#r23-panel select[data-r247b-import-compact] + button.r251031-picker-trigger')
+      trigger.wait_for(state='visible')
+      trigger.click()
+      picker=p.locator('dialog.r251031-picker[open]')
+      picker.wait_for(state='visible')
+      picker.get_by_role('button',name=option_text,exact=True).click()
+      picker.wait_for(state='hidden')
+      assert select.input_value()==mode, 'Visible picker did not select the requested storage representation'
       p.locator('[data-r23-import]').set_input_files(str(f))
       p.locator('.r251032-career-rail').wait_for(state='visible')
       p.wait_for_function('()=>!MFWCareerStorageStatus.pending()')
