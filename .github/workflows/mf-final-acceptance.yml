@@ -1,0 +1,142 @@
+# G01: baseline acceptance only. Never deploy from this workflow.
+name: MF final acceptance - baseline
+on:
+  push:
+    branches: [Test, qa-final-acceptance-pass1]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mf-final-acceptance-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # First QA branch is deliberately pinned to the original HOTFIX 6.
+  # Test pushes use their exact event SHA. Retarget before testing a new QA candidate.
+  CANDIDATE_SHA: ${{ github.ref_name == 'qa-final-acceptance-pass1' && '3786990485dad095a5a1e379dee6ce1657613abf' || github.sha }}
+  PASS3_SHA: 258693dc0d4a0361eaa5432e4846b654cc1abb85
+
+jobs:
+  core:
+    name: G01 - static, Node, storage and worker VM
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PASS3_SHA }}
+          path: pass3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run exact candidate without regenerating the PWA
+        working-directory: candidate
+        shell: bash
+        run: |
+          set +e
+          QA="$RUNNER_TEMP/mfw-core"
+          mkdir -p "$QA"
+          {
+            echo "candidate=$(git rev-parse HEAD)"
+            echo "baseline=$(git -C ../pass3 rev-parse HEAD)"
+            echo "workflow_sha=$GITHUB_SHA"
+            node --version
+            npm --version
+            git status --short
+          } | tee "$QA/environment.log"
+          if [[ "$(git rev-parse HEAD)" != "$CANDIDATE_SHA" || "$(git -C ../pass3 rev-parse HEAD)" != "$PASS3_SHA" ]]; then
+            echo "SHA mismatch" | tee "$QA/error.log"
+            exit 1
+          fi
+          printf 'suite\texit_code\n' > "$QA/results.tsv"
+          failed=0
+          suite() {
+            local name="$1"
+            shift
+            "$@" 2>&1 | tee "$QA/$name.log"
+            local -a codes=("${PIPESTATUS[@]}")
+            printf '%s\t%s\n' "$name" "${codes[0]}" >> "$QA/results.tsv"
+            if (( codes[0] != 0 || codes[1] != 0 )); then failed=1; fi
+          }
+          suite npm-test npm test
+          suite storage-release-gate npm run test:storage-release-gate
+          suite storage-mature npm run test:storage-mature
+          suite worker-vm npm run test:rc-worker -- ../pass3 .
+          if [[ -f /tmp/mfw135-mature.json ]]; then
+            cp /tmp/mfw135-mature.json "$QA/"
+          fi
+          git status --short | tee "$QA/git-status-after.log"
+          cat "$QA/results.tsv"
+          exit "$failed"
+      - name: Preserve core evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mfw-g01-core-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mfw-core/
+          retention-days: 14
+          if-no-files-found: warn
+
+  browser-model:
+    name: G01 - Chromium storage model (not native)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare browser environment
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/mfw-browser"
+          python -m pip install playwright 2>&1 | tee "$RUNNER_TEMP/mfw-browser/install-playwright.log"
+          python -m playwright install --with-deps chromium 2>&1 | tee "$RUNNER_TEMP/mfw-browser/install-chromium.log"
+          echo "MF_CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
+      - name: Run existing model harness unchanged
+        working-directory: candidate
+        shell: bash
+        run: |
+          set +e
+          QA="$RUNNER_TEMP/mfw-browser"
+          {
+            echo "candidate=$(git rev-parse HEAD)"
+            echo "workflow_sha=$GITHUB_SHA"
+            node --version
+            python --version
+            python -m pip show playwright
+            "$MF_CHROMIUM" --version
+          } | tee "$QA/environment.log"
+          if [[ "$(git rev-parse HEAD)" != "$CANDIDATE_SHA" ]]; then
+            echo "SHA mismatch" | tee "$QA/error.log"
+            exit 1
+          fi
+          npm run test:storage-release-browser 2>&1 | tee "$QA/storage-release-browser.log"
+          codes=("${PIPESTATUS[@]}")
+          printf 'suite\texit_code\nstorage-release-browser\t%s\n' "${codes[0]}" > "$QA/results.tsv"
+          if [[ -f /tmp/mfw135-browser/report.json ]]; then
+            cp /tmp/mfw135-browser/report.json "$QA/storage-model.json"
+          fi
+          if (( codes[1] != 0 )); then exit 1; fi
+          exit "${codes[0]}"
+      - name: Preserve browser evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mfw-g01-browser-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mfw-browser/
+          retention-days: 14
+          if-no-files-found: warn
