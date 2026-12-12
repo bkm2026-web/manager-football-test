@@ -486,3 +486,70 @@ body.mf-manager-only #r23-panel .mfw109-room .mfw115-assistant {
     flex: 0 0 auto;
   }
 }
+
+/* CX5 Hotfix 5 - compact list command bars, not the dialogs they open. */
+body.mf-manager-only #r23-panel .r251032-shell :is(.r24114-list-toolbar,.r24114-league-toolbar) {
+  --mfw-list-command-height: 34px;
+  box-sizing: border-box;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  flex: 0 0 auto !important;
+  align-items: center;
+  align-content: start;
+  flex-wrap: wrap !important;
+  padding: 1px 3px 2px !important;
+  gap: 3px !important;
+}
+body.mf-manager-only #r23-panel .r251032-shell :is(.r24114-list-toolbar,.r24114-league-toolbar) > :is(h2,h3) {
+  flex: 1 1 auto !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+body.mf-manager-only #r23-panel .r251032-shell :is(.r24114-list-toolbar,.r24114-league-toolbar) > .r24120-team-actions {
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body.mf-manager-only #r23-panel .r251032-shell :is(.r24114-list-toolbar,.r24114-league-toolbar) > :is(button.r23-btn,button.r24112-open,button.mfw128-shortcut),
+body.mf-manager-only #r23-panel .r251032-shell :is(.r24114-list-toolbar,.r24114-league-toolbar) > :is(.r24120-team-actions,.r24130-market-inline) > :is(button.r23-btn,button.r24112-open,button.mfw128-shortcut),
+body.mf-manager-only #r23-panel .r251032-shell :is(.r24114-list-toolbar,.r24114-league-toolbar) > :is(.r24104-filters,.r251041-inline-filters,.r23-market-filter) :is(button.r251031-picker-trigger,button.r251032-filter-trigger,select:not(.r251031-native-select)) {
+  box-sizing: border-box;
+  min-height: var(--mfw-list-command-height) !important;
+  min-block-size: var(--mfw-list-command-height) !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-inline-size: 0 !important;
+  max-inline-size: 100%;
+  inline-size: auto !important;
+  width: auto !important;
+  flex: 0 1 auto;
+  margin: 0 !important;
+  padding: 1px 6px !important;
+  gap: 3px !important;
+  line-height: 1.15;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: 5px;
+}
+body.mf-manager-only #r23-panel .r251032-shell :is(.r24114-list-toolbar,.r24114-league-toolbar) > :is(button.r23-btn,button.r24112-open,button.mfw128-shortcut) svg {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  flex-basis: 14px;
+}
+body.mf-manager-only #r23-panel .r251032-shell .r24114-list-view {
+  row-gap: 3px !important;
+}
+@media (orientation: landscape) and (max-height: 450px) {
+  body.mf-manager-only #r23-panel .r251032-shell :is(.r24114-list-toolbar,.r24114-league-toolbar) {
+    --mfw-list-command-height: 28px;
+    padding: 0 2px 1px !important;
+    gap: 2px !important;
+  }
+}
