@@ -27,6 +27,7 @@ try:
     d=p.locator('dialog[data-r24112-key="club:facility:stadium"][open]');d.wait_for()
     row=d.locator('[data-r24121-facility="stadium"]');level=row.locator('.r24121-level')
     assert level.inner_text()=='Basic → Medium',level.inner_text()
+    assert row.locator('[data-mfw-rule3-current] b').inner_text() in ('500 seats','500 locuri')
     order=row.locator('[data-r23-act="club-invest"]');order.scroll_into_view_if_needed()
     assert order.is_enabled()
     questions=[]

@@ -23,8 +23,10 @@ try:
     before=raw(p)
     p.locator('#r23-entry [data-r23-slot="1"]').tap()
     p.locator('.r251032-career-rail [data-r23-tab="club"]').tap()
-    p.locator('[data-r246-sponsor] > .r24112-open:visible').tap()
-    panel=p.locator('dialog[open]:has([data-mfw-commercial-context])')
+    # Sponsors is an inline page in the current Club workspace, not a modal.
+    host=p.locator('[data-r251032-pages="club:workspace"]')
+    host.locator('[data-r251032-page-button="club:section:r246-sponsors"]').tap()
+    panel=p.locator('#r246-sponsors:visible')
     panel.wait_for();offers=panel.locator('[data-mfw-commercial-offer]')
     assert offers.count()==3
     assert [o.get_attribute('data-mfw-commercial-offer') for o in offers.all()]==['local','attendance','performance']
@@ -40,7 +42,8 @@ try:
     p.wait_for_function('k=>MFR23Career.unpack(localStorage.getItem(k)).clubBasic.events.some(e=>e.kind==="sponsor"&&e.plan==="attendance")',arg=h.SLOT_KEYS[0])
     new=state(p);assert new['rev']==old['rev']+1 and new['finance']==old['finance']
     assert raw(p)[1:]==before[1:] and json.loads(raw(p)[0])['format']=='mf-r25.10.40-commercial1'
-    panel=p.locator('dialog[open]:has([data-mfw-commercial-active])');panel.wait_for()
+    panel=p.locator('#r246-sponsors:visible');panel.wait_for()
+    panel.locator('[data-mfw-commercial-active]').wait_for()
     assert panel.locator('[data-mfw-commercial-received]').count()==1
     assert panel.locator('[data-r23-act="club-sponsor"]').count()==0
     p.screenshot(path=str(out.parent/('rule3-commercial-'+lang+'.png')))
