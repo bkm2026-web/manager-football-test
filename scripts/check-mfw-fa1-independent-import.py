@@ -1,7 +1,7 @@
 """A01 supplementary: import actual prior CI exports into fresh native profiles.
 No production data, no .33/.34 historical chain or physical Android claim.
 """
-import argparse, hashlib, http.server, json, os, subprocess, tempfile, threading, time
+import argparse, hashlib, http.server, json, os, re, subprocess, tempfile, threading, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ap=argparse.ArgumentParser(description=__doc__)
@@ -83,7 +83,54 @@ try:
       trigger.click()
       picker=p.locator('dialog.r251031-picker[open]')
       picker.wait_for(state='visible')
-      picker.get_by_role('button',name=option_text,exact=True).click()
+      options=picker.locator('.r251031-picker-grid > button.r251031-option')
+      snapshot=options.evaluate_all("""es=>es.map(e=>({text:e.textContent.trim(),pressed:e.getAttribute('aria-pressed'),disabled:e.disabled,before:getComputedStyle(e,'::before').content,visible:!!e.getClientRects().length}))""")
+      report.setdefault('pickerDiagnostics',[]).append({'mode':mode,'slot':i,'requestedText':option_text,'options':snapshot,'aria':picker.aria_snapshot()})
+      persist()
+      # The selected option may include a generated checkmark in its accessible
+      # name. Match its exact real label, then use an ordinary visible click.
+      option=options.filter(has_text=re.compile(r'^\s*'+re.escape(option_text)+r'\s*
+      assert select.input_value()==mode, 'Visible picker did not select the requested storage representation'
+      p.locator('[data-r23-import]').set_input_files(str(f))
+      p.locator('.r251032-career-rail').wait_for(state='visible')
+      p.wait_for_function('()=>!MFWCareerStorageStatus.pending()')
+      after=records(p)
+      assert all(after[j]==before[j] for j in range(3) if j!=i-1)
+      assert after[i-1]['previous'] is None
+      assert digests(p,after)[i-1]==expected[i-1]
+      assert p.evaluate('r=>MFR23Slots.isCompact(r)',after[i-1]['raw'])==(mode=='compact')
+      close(p);assert records(p)==after
+      row={'mode':mode,'slot':i,'sha256':expected[i-1],'bytes':f.stat().st_size,'importMs':round((time.monotonic()-t)*1000)}
+      report['slots'].append(row);ok('Independent UI import and exact record isolation',**row)
+     rows=records(p);assert digests(p,rows)==expected
+     for i in range(1,4):
+      p.locator(f'#r23-entry [data-r23-manage-slot="{i}"]').click()
+      p.locator('[data-r251032-page-button="overview"]').click()
+      with p.expect_download(timeout=60000) as ev:p.locator('[data-r251032-page="overview"] [data-r23-act="export"]:visible').click()
+      assert sha(Path(ev.value.path()).read_bytes())==expected[i-1]
+      close(p);assert records(p)==rows
+     ok('Three real UI re-exports match source bytes',mode=mode)
+     ctx.set_offline(True);p.reload(wait_until='domcontentloaded');ready(p);assert records(p)==rows
+     ok('Offline reload retains three imported careers',mode=mode)
+    finally:ctx.close()
+    ctx,p=launch()
+    try:
+     ctx.set_offline(True);p.goto(origin+'/index.html',wait_until='domcontentloaded');ready(p)
+     assert records(p)==rows and digests(p,records(p))==expected
+     ok('Offline process/profile restart retains exact imported records',mode=mode)
+    finally:ctx.close()
+  finally:server.shutdown();server.server_close()
+ assert len(report['slots'])==6 and not report['pageErrors'],report['pageErrors']
+ report['status']='PASS'
+except Exception as e:
+ report['status']='BLOCKED' if 'ERR_BLOCKED_BY_ADMINISTRATOR' in str(e) else 'FAIL'
+ report['failure']=str(e);print(report['status'],str(e),flush=True)
+finally:persist()
+raise SystemExit({'PASS':0,'BLOCKED':2}.get(report['status'],1))
+))
+      assert option.count()==1, (option_text,snapshot)
+      assert option.is_visible() and option.is_enabled(),(option_text,snapshot)
+      option.click(timeout=10000)
       picker.wait_for(state='hidden')
       assert select.input_value()==mode, 'Visible picker did not select the requested storage representation'
       p.locator('[data-r23-import]').set_input_files(str(f))
