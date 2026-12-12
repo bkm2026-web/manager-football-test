@@ -14,3 +14,6 @@ Exact c32b1fd3276a2fdb5edbad196de6d25c32693789: [49023160730](https://github.com
 
 ## NEXT
 Inspect new targeted results and Pages. If a failure, distinguish actual defect from test locator or viewport assumption, fix only relevant issue in Test. Verify on physical Android without clearing site data; export three slots if needed. Then continue Staff → Campus/stadium → supporters/commercial. Keep game simple, actions meaningful, no administrative mandatory tasks, no extra branches. Handover after each stage. Do not merge experimental Advanced branch or repeat full acceptance matrices for a CSS correction.
+
+## Confirmat
+CI 49024224417 SUCCESS (static, Node 9/9, generator/staging, dialoguri 12/12, growth 6/6, Market/scouting RO/EN patru grupe practice). Pages 49024223137 SUCCESS. Physical Android OPEN. P1 închis în scopul probelor punctuale. Continuare [P2A](HANDOVER-P2A.md).

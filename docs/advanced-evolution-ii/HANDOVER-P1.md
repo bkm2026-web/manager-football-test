@@ -31,3 +31,6 @@ Vezi [Handover hotfix dialogfix1](HANDOVER-P1-DIALOGFIX1.md): patru dialoguri cu
 
 ## Actualizare confirmată 12.12.2026
 Etapa 1 și dialogfix1: CI 49023160730 ambele joburi SUCCESS, static 4/4, Node 9/9, generator/staging PASS; UI 12/12 acțiuni dialog și 6/6 trasee growth RO/EN; Pages 49023159592 SUCCESS. Vezi [scouting hotfix](HANDOVER-P1-SCOUTFIX1.md) pentru defectul ulterior, release-ul curent și NEXT. Nu considera acest PASS o acceptare Android sau de producție.
+
+## Închidere P1
+Commit bee85bdd5d928dde443a1e5ef0eac10d205f5aae: CI 49024224417 SUCCESS, Pages 49024223137 SUCCESS. Dialoguri, Growth și Market/Scouting au trecut probele punctuale RO/EN. Physical Android rămâne deschis. Următoarea etapă [P2A — specialist medical](HANDOVER-P2A.md).

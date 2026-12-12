@@ -24,7 +24,7 @@ function from64(text,length){
 function compress(raw){
   // New career editions only: portable JSON and its checksum are unchanged.
   // Legacy saves retain their exact prior encoder and both envelopes decode.
-  if(typeof raw==='string'&&raw.startsWith('{"format":"mf-r25.10.33",'))return compressDeflate(raw);
+  if(typeof raw==='string'&&['mf-r25.10.33','mf-r25.10.37-staff1'].some(format=>raw.startsWith('{"format":"'+format+'",')))return compressDeflate(raw);
   return compressLegacy(raw);
 }
 function compressDeflate(raw){
