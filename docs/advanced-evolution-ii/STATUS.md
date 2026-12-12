@@ -17,3 +17,6 @@ Run 49002911751: regression SUCCESS, native FAIL după 2 probe. CSP păstrat; ha
 
 ## Checkpoint 5
 Native desktop loopback .35→HF6: PASS 10/10 (run 49003360021, job 150725083014). Adăugată verificarea directă .33→HF6, încă neexecutată; .34 autentic indisponibil în istoricul consultat. Census/acceptare semantică, Android HTTPS A01–A12 și lanț complet rămân OPEN. AEII-01 OPEN, AEII-02 design ready. Producție HOLD.
+
+## Checkpoint 6
+CI 49003360021 complet verde. Census structural PASS, dar numai 4 tranziții; auditul semantic și fizic OPEN. Census extins, așteaptă rezultate. AEII-02 nu a început runtime. Producție HOLD.

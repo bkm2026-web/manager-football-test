@@ -1,9 +1,10 @@
 """AEII-01 generated-page census and safe DOM navigation, not device acceptance.
 
 Uses real current UI, a disposable synthetic career and the existing injection
-harness. Only main routes and generated tab buttons are activated. Sporting and
-destructive commands are never clicked. Pre-rendered closed dialogs are
-inventoried, not claimed exercised. Semantic usefulness requires manual review.
+harness. Main routes, generated tabs and the existing compact-dialog navigation
+API are exercised. Sporting and destructive commands are never clicked.
+Dialog reachability here is not a physical trigger-tap test. Semantic usefulness
+requires manual review.
 """
 import argparse
 import importlib.util
@@ -24,7 +25,7 @@ spec=importlib.util.spec_from_file_location("helpers",root/"scripts/check-r25-10
 helpers=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(helpers)
 routes=("home","match","squad","market","finance","table","club","messages")
-report={"status":"RUNNING","scope":"Rendered DOM census, RO/EN compact 844x390, synthetic storage; generated tabs only",
+report={"status":"RUNNING","scope":"Rendered DOM census, RO/EN compact 844x390, synthetic storage; generated tabs and compact-dialog open/back",
         "semanticGate":"OPEN_MANUAL_REVIEW","samples":[],"errors":[],"pageErrors":[]}
 
 def persist():
@@ -50,7 +51,7 @@ audit="""() => {
  const hosts=[...screen.querySelectorAll('[data-r251032-pages]')];
  const tabButtons=h=>[...h.querySelectorAll(':scope > .r251032-section-rail > .r251032-page-nav > button[data-r251032-page-button]')];
  const scopeName=h=>h.dataset.r251032Pages||'(unnamed)';
- const pageTargets=[],broken=[],review=[],transitions=[],seen=new Set();
+ const pageTargets=[],broken=[],review=[],transitions=[],dialogTransitions=[],dialogSkipped=[],seen=new Set();
  for(const h of hosts){
   const key=scopeName(h),names=new Set(),contents=new Map();
   for(const b of tabButtons(h)){
@@ -79,21 +80,58 @@ audit="""() => {
    // allows census of collapsed rails; physical tap geometry is separate.
    b.click();
    const selected=b.getAttribute('aria-selected')==='true',revealed=!p.hidden&&!p.closest('[hidden]');
-   transitions.push({key:scopeName(h),label:label(b),selected,revealed});
+   const content=describe(p);
+   transitions.push({key:scopeName(h),label:label(b),selected,revealed,content});
    if(!selected||!revealed)broken.push({key:scopeName(h),label:label(b),reason:'tab failed to reveal its target'});
    if(revealed)for(const child of p.querySelectorAll('[data-r251032-pages]'))visit(child);
   }
   if(original)original.click();
  }
  for(const h of hosts)visit(h);
- const dialogs=[...screen.querySelectorAll('dialog.r24112-dialog:not(.r251041-inline-stub)')].map(d=>{
+ const dialogNodes=[...screen.querySelectorAll('dialog.r24112-dialog:not(.r251041-inline-stub)')];
+ const dialogs=dialogNodes.map(d=>{
   const body=d.querySelector(':scope > .r24112-dialog-content');
   return {key:d.dataset.r24112Key||null,label:label(d),opened:d.open,...(body?describe(body):{missingContent:true})};
  });
+ // This method is installed by compactDialog itself, and only performs
+ // navigation. Do not dispatch arbitrary buttons inside a dialog.
+ for(const d of dialogNodes){
+  const key=d.dataset.r24112Key||null,name=label(d);
+  if(!d.isConnected||typeof d._mfwOpen!=='function'||d._mfwInlineReveal){
+   dialogSkipped.push({key,label:name,reason:'no direct compact-dialog navigation method'});continue;
+  }
+  if(d.closest('[hidden]')===d){
+   dialogSkipped.push({key,label:name,reason:'hidden dialog'});continue;
+  }
+  const initiallyOpen=new Set(screen.querySelectorAll('dialog[open]'));
+  try{
+   d._mfwOpen();
+   const body=d.querySelector(':scope > .r24112-dialog-content');
+   const opened=d.open&&shown(d),rect=d.getBoundingClientRect();
+   const content=body?describe(body):null;
+   const fits=rect.width>0&&rect.height>0&&rect.left>=-1&&rect.top>=-1&&rect.right<=innerWidth+1&&rect.bottom<=innerHeight+1;
+   const nested=body?[...body.querySelectorAll('[data-r251032-pages]')]:[];
+   for(const h of nested)visit(h);
+   dialogTransitions.push({key,label:name,opened,fits,content,generatedHosts:nested.length});
+   if(!opened||!body)broken.push({key,label:name,reason:'dialog did not open with content'});
+   if(opened&&!fits)review.push({key,label:name,reason:'dialog extends outside viewport'});
+   if(content&&!content.infoLength&&!content.actions.length&&!content.visuals&&!content.rows&&!nested.length)review.push({key,label:name,reason:'opened dialog has no detected information or enabled labeled action'});
+  }catch(e){broken.push({key,label:name,reason:'dialog navigation error',error:String(e)});}
+  finally{
+   // Close child before parent, preserving dialogs that were already open.
+   const opened=[...screen.querySelectorAll('dialog[open]')].filter(x=>!initiallyOpen.has(x)).reverse();
+   for(const x of opened){
+    const back=x.querySelector(':scope > .r24112-dialog-head > button');
+    if(back)back.click();
+    else x.close();
+    if(x.open)broken.push({key:x.dataset.r24112Key||null,label:label(x),reason:'back did not close dialog'});
+   }
+  }
+ }
  const otherMenus=[...screen.querySelectorAll('.r251032-page-nav,.r251032-market-nav,.mfw129-levels,.mfw129-views')].map(nav=>({
   className:nav.className,labels:[...nav.querySelectorAll(':scope > button')].filter(b=>!b.hasAttribute('data-r251032-page-button')).map(label).filter(Boolean)
  })).filter(x=>x.labels.length);
- return {pageTargets,transitions,dialogs,otherMenus,broken,review};
+ return {pageTargets,transitions,dialogs,dialogTransitions,dialogSkipped,otherMenus,broken,review};
 }"""
 
 def slots(p):
@@ -128,9 +166,11 @@ try:
             finally:
                 ctx.close()
         browser.close()
-    report["summary"]={k:sum(len(x[k]) for x in report["samples"]) for k in ("pageTargets","transitions","dialogs","otherMenus","broken","review")}
-    report["status"]="PASS_STRUCTURAL" if len(report["samples"])==16 and not report["errors"] and not report["pageErrors"] and not report["summary"]["broken"] and report["summary"]["transitions"]>0 else "FAIL"
+    report["summary"]={k:sum(len(x[k]) for x in report["samples"]) for k in ("pageTargets","transitions","dialogs","dialogTransitions","dialogSkipped","otherMenus","broken","review")}
+    report["status"]="PASS_STRUCTURAL" if len(report["samples"])==16 and not report["errors"] and not report["pageErrors"] and not report["summary"]["broken"] and report["summary"]["transitions"]>0 and report["summary"]["dialogTransitions"]>0 else "FAIL"
     print(json.dumps({"status":report["status"],"semanticGate":report["semanticGate"],"samples":len(report["samples"]),"summary":report["summary"],"errors":len(report["errors"]),"pageErrors":len(report["pageErrors"])}),flush=True)
+    for sample in report["samples"]:
+        print(json.dumps({"lang":sample["lang"],"route":sample["route"],"dialogLabels":[x["label"] for x in sample["dialogTransitions"]],"skipped":sample["dialogSkipped"],"review":sample["review"],"broken":sample["broken"]},ensure_ascii=False),flush=True)
 except Exception as e:
     report["status"]="FAIL"
     report["failure"]=str(e)
