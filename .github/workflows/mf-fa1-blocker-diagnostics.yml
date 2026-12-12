@@ -13,6 +13,8 @@ env:
   HF6_SHA: 3786990485dad095a5a1e379dee6ce1657613abf
 jobs:
   rollback:
+    # Native FA1 rollback accepted in run 49015701879. Manual rerun only.
+    if: github.event_name == 'workflow_dispatch'
     name: G07 - exact served worker bytes and reconnect versus restart
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -62,9 +64,9 @@ jobs:
           retention-days: 14
           if-no-files-found: warn
   touch:
-    name: G03 - focused root-tab ownership and obstruction
+    name: G03 - full root-tab touch and text stress
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -93,12 +95,55 @@ jobs:
         run: |
           set -o pipefail
           [[ "$(git -C candidate rev-parse HEAD)" == "$FA1_SHA" && "$(git -C harness rev-parse HEAD)" == "$GITHUB_SHA" ]]
-          python harness/scripts/check-mfw-g03-touch.py candidate "$RUNNER_TEMP/mfw-blocker-touch" --focused 2>&1 | tee "$RUNNER_TEMP/mfw-blocker-touch/touch.log"
+          python harness/scripts/check-mfw-g03-touch.py candidate "$RUNNER_TEMP/mfw-blocker-touch" 2>&1 | tee "$RUNNER_TEMP/mfw-blocker-touch/touch.log"
       - name: Preserve root and nested target inventory and failure screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: mfw-blocker-touch-${{ github.run_id }}
           path: ${{ runner.temp }}/mfw-blocker-touch/
+          retention-days: 14
+          if-no-files-found: warn
+
+  shortcuts:
+    name: G03 - Sections shortcuts, focus and Campus
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.FA1_SHA }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preflight and browser setup
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-g03-shortcuts"
+          python -m py_compile harness/scripts/check-mfw-g03-shortcuts.py 2>&1 | tee "$RUNNER_TEMP/mfw-g03-shortcuts/preflight.log"
+          python -m pip install playwright pyflakes
+          python -m pyflakes harness/scripts/check-mfw-g03-shortcuts.py 2>&1 | tee -a "$RUNNER_TEMP/mfw-g03-shortcuts/preflight.log"
+          python -m playwright install --with-deps chromium
+          echo "MF_CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
+      - name: Check actual shortcut and nested Campus
+        shell: bash
+        run: |
+          set -o pipefail
+          [[ "$(git -C candidate rev-parse HEAD)" == "$FA1_SHA" && "$(git -C harness rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          python harness/scripts/check-mfw-g03-shortcuts.py candidate "$RUNNER_TEMP/mfw-g03-shortcuts" 2>&1 | tee "$RUNNER_TEMP/mfw-g03-shortcuts/touch.log"
+      - name: Preserve shortcut focus and size evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mfw-g03-shortcuts-${{ github.run_id }}
+          path: ${{ runner.temp }}/mfw-g03-shortcuts/
           retention-days: 14
           if-no-files-found: warn
