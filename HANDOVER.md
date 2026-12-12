@@ -1,3 +1,13 @@
+# R25.10.36 · Pass 3 — Meniuri Secțiuni
+
+Patch UI pentru ramura `Test` din `bkm2026-web/manager-football-test`, peste Pass 2 (`49d4e69`). Am adaptat cele două resurse din pachetul de instalare ca să folosească marcaje explicite în meniurile reale ale carierei. Dialogurile existente păstrează destinațiile, filtrarea și revenirea focusului. Clasamentul păstrează cele zece coloane și derularea locală. Intrările `index.html` și `start.html` folosesc același inventar PWA. Advanced OPEN · release HOLD pentru producție.
+
+Au trecut `npm test`, 12 configurații din pachetul original, 144 de scenarii în Chromium pentru meniurile jocului și 11 verificări ale service workerului în VM. Actualizarea dintre cele două versiuni a păstrat cariera de probă S10 în IndexedDB, cu export JSON identic înainte și după. Meniul Finanțe s-a deschis din aceeași carieră după reîncărcare offline pe localhost. Verificarea fizică Android rămâne deschisă.
+
+Pentru verificare, rulează `npm run pwa:generate`, `npm test` și `python3 scripts/check-r25-10-36-pass3.py . /tmp/mfw-pass3-qa`. Poți inspecta marcajele cu `MFWUiDensityPass3.status()` și dezactiva stilurile în sesiunea curentă cu `MFWUiDensityPass3.disable()`. Pentru revenirea site-ului, inversează commitul Pass 3 și regenerează inventarul cu un identificator PWA nou. Datele locale ale carierelor se păstrează la actualizare și revenire.
+
+---
+
 # R25.10.36 · Pass 2 — Competiții
 
 Candidatul local pornește din `b45f23d`, versiunea R25.10.36 publicată pe ramura `Test`. Interfața folosește datele, temele și acțiunile existente din carieră. Modificările PWA au identificatorul `3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-pass2`.

@@ -117,6 +117,7 @@
     host.dataset.r251032Ready='';host.dataset.r251032Pages=key;host.dataset.r251032Collapsible='';host.classList.add('r251032-section-layout');
     const aside=rail(tr('Secțiuni','Sections')),nav=document.createElement('nav'),body=document.createElement('div');
     nav.className='r251032-page-nav';nav.setAttribute('role','tablist');nav.setAttribute('aria-orientation','vertical');nav.setAttribute('aria-label',tr('Secțiuni','Sections'));body.className='r251032-pages-body';
+    if(host.closest('.r2482-screen'))nav.dataset.mfwDensityMenu='vertical';
     const prefix='r251032-pages-'+(++serial),buttons=[],pages=[];
     const actions=groups.filter(g=>g.action);groups=groups.filter(g=>!g.action);
     groups.forEach((g,i)=>{
@@ -171,6 +172,7 @@
     if(screen.dataset.r2482Screen==='market'&&marketTabs){
       const body=document.createElement('div');body.className='r251032-market-body';body.append(...screen.childNodes);
       const side=rail(tr('Piață și filtre','Market & filters'));side.classList.add('r251032-market-rail');marketTabs.classList.add('r251032-market-nav');
+      marketTabs.dataset.mfwDensityMenu='vertical';
       for(const b of marketTabs.querySelectorAll('[data-r24-view]'))decorate(b,b.dataset.r24View);
       side.append(marketTabs);
       // Filters stay above the table; navigation uses the side, not a second toolbar.
@@ -247,7 +249,7 @@
       if(!entries.length)return;
       const d=document.createElement('dialog');d.className='mfw128-menu';d.setAttribute('aria-label',title);
       const head=document.createElement('header'),h=document.createElement('h2'),back=document.createElement('button');h.textContent=title;back.type='button';back.className='r23-btn';back.textContent=tr('Închide','Close');head.append(h,back);d.append(head);
-      const grid=document.createElement('div');grid.className='mfw128-menu-grid';d.append(grid);let chosen=null;
+      const grid=document.createElement('div');grid.className='mfw128-menu-grid';grid.dataset.mfwDensityMenu='grid';d.append(grid);let chosen=null;
       for(const entry of entries){const source=entry.button,b=document.createElement('button');b.type='button';b.className='r23-btn mfw128-option';b.disabled=source.disabled;b.dataset.mfw128Option=entry.id;const label=document.createElement('span');label.textContent=entry.label;const glyph=source.querySelector('svg');if(glyph){const copy=glyph.cloneNode(true);copy.setAttribute('aria-hidden','true');b.append(copy);}b.append(label);if(entry.selected){b.dataset.selected='true';b.setAttribute('aria-current','true');}if(entry.id==='rail-toggle')head.insertBefore(b,back);else grid.append(b);b.addEventListener('click',()=>{if(source.disabled||!source.isConnected)return;chosen=source;d.close();source.click();root.requestAnimationFrame(()=>{const dialogs=[...panel.querySelectorAll('dialog[open]')].filter(x=>x!==d),top=dialogs.at(-1);if(top)top.addEventListener('close',()=>{if(!panel.querySelector('dialog[open]'))focusBack(source);},{once:true});else focusBack(source);});});}
       back.addEventListener('click',()=>d.close());d.addEventListener('close',()=>{d.remove();launch.setAttribute('aria-expanded','false');if(!chosen)focusBack();});panel.append(d);launch.setAttribute('aria-expanded','true');d.showModal();(grid.querySelector('[data-selected=true]:not(:disabled)')||grid.querySelector('button:not(:disabled)')||back).focus({preventScroll:true});
     });return launch;

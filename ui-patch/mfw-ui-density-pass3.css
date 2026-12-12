@@ -1,0 +1,159 @@
+/* MFW UI Density Pass 3 | scoped runtime overlay, no game state or theme reset.
+   Requires mfw-ui-density-pass3.js. Only detected/explicit components are changed. */
+html[data-mfw-density-pass3="on"] {
+  --mfw-dp-hit: 44px;
+  --mfw-dp-pad-block: 6px;
+  --mfw-dp-pad-inline: 5px;
+  --mfw-dp-gap: 4px;
+  --mfw-dp-info-pad: 3px;
+}
+html[data-mfw-density-pass3="on"] [data-mfw-dp-group] {
+  box-sizing: border-box;
+  gap: 0 !important;
+  padding: 2px !important;
+  min-width: 0;
+  align-content: start;
+}
+html[data-mfw-density-pass3="on"] [data-mfw-dp-item] {
+  box-sizing: border-box !important;
+  min-width: var(--mfw-dp-hit) !important;
+  min-height: var(--mfw-dp-hit) !important;
+  height: auto !important;
+  max-height: none !important;
+  margin-block: 0 !important;
+  padding: var(--mfw-dp-pad-block) var(--mfw-dp-pad-inline) !important;
+  gap: var(--mfw-dp-gap) !important;
+  line-height: 1.15 !important;
+  align-items: center;
+  background-clip: content-box !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 6px;
+  touch-action: manipulation;
+}
+/* Keep the underlying theme's colors. Apply its existing accent/active tokens
+   only when both are available (detected by JS), with no demo palette. */
+html[data-mfw-density-pass3="on"][data-mfw-dp-theme="tokens"]:not([data-mfw-density-explicit]) [data-mfw-dp-item][data-mfw-dp-selected="true"] {
+  background-color: var(--active) !important;
+  background-image: linear-gradient(var(--accent), var(--accent)) !important;
+  background-repeat: no-repeat !important;
+  background-origin: content-box !important;
+  background-position: center bottom !important;
+  background-size: 100% 2px !important;
+  color: var(--accent) !important;
+}
+html[data-mfw-density-pass3="on"] [data-mfw-dp-item]:focus-visible {
+  outline: 2px solid currentColor !important;
+  outline-offset: -2px !important;
+}
+html[data-mfw-density-pass3="on"] [data-mfw-dp-item="vertical"] {
+  text-align: start !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+html[data-mfw-density-pass3="on"] [data-mfw-dp-item="vertical"] svg,
+html[data-mfw-density-pass3="on"] [data-mfw-dp-item="tab"] svg {
+  flex: 0 0 auto;
+  width: 17px !important;
+  height: 17px !important;
+}
+html[data-mfw-density-pass3="on"] [data-mfw-dp-group="vertical"] > [data-mfw-dp-wrapper] {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-width: 0;
+}
+html[data-mfw-density-pass3="on"] [data-mfw-dp-group="tab"][data-mfw-dp-simple="true"] {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  overflow-x: auto !important;
+  scrollbar-width: thin;
+  max-width: 100%;
+}
+html[data-mfw-density-pass3="on"] [data-mfw-dp-item="tab"],
+html[data-mfw-density-pass3="on"] [data-mfw-dp-group="tab"] > [data-mfw-dp-wrapper] {
+  width: auto !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+html[data-mfw-density-pass3="on"] [data-mfw-dp-item="tab"] {
+  padding-inline: 6px !important;
+}
+html[data-mfw-density-pass3="on"] [data-mfw-dp-item="rail"] {
+  padding-inline: 3px !important;
+}
+/* Optional explicit opt-in for real information blocks and clickable rows.
+   No blanket selector for every card or div: those can contain complex forms. */
+html[data-mfw-density-pass3="on"] [data-mfw-dp-info] {
+  padding: var(--mfw-dp-info-pad) 6px !important;
+  gap: 4px !important;
+  line-height: 1.2;
+}
+html[data-mfw-density-pass3="on"] [data-mfw-dp-table] :is(th,td,[role="cell"],[role="columnheader"]) {
+  padding: 2px 6px !important;
+  line-height: 1.2;
+}
+html[data-mfw-density-pass3="on"] [data-mfw-dp-table][data-mfw-density-static-rows] tr:not([role="button"]):not([data-mfw-density-action-row]):not([onclick]):not([tabindex]):not(:has(button,a[href],[role="button"],input,select)) :is(td,th) {
+  height: auto !important;
+  min-height: 0 !important;
+}
+html[data-mfw-density-pass3="on"] [data-mfw-dp-table] :is([role="button"],[data-mfw-density-action-row]) {
+  min-height: var(--mfw-dp-hit) !important;
+  height: auto !important;
+}
+html[data-mfw-density-pass3="on"] [data-mfw-dp-table] tr:is([role="button"],[data-mfw-density-action-row],[onclick],[tabindex="0"]) {
+  height: var(--mfw-dp-hit) !important;
+}
+html[data-mfw-density-pass3="on"] [data-mfw-dp-table] :is(button,a[href],[role="button"],input,select):not(tr) {
+  min-height: var(--mfw-dp-hit) !important;
+  min-width: var(--mfw-dp-hit) !important;
+}
+@media (max-height: 450px) and (min-width: 640px) {
+  html[data-mfw-density-pass3="on"] { --mfw-dp-pad-block: 7px; --mfw-dp-pad-inline: 4px; --mfw-dp-info-pad: 2px; }
+  /* Narrow the contextual panel only if explicitly opted in by its host.
+     Do not guess the application's grid tracks. */
+  html[data-mfw-density-pass3="on"] [data-mfw-density-panel="compact"] {
+    box-sizing: border-box;
+    inline-size: clamp(112px, 16vw, 148px) !important;
+    max-inline-size: 100% !important;
+    min-inline-size: 0 !important;
+  }
+}
+
+/* The game opts in its existing section lists and shortcut grids. */
+html[data-mfw-density-pass3="on"] #r23-panel .r251032-collapsed:has(> .r251032-section-rail > [data-mfw-dp-group]) {
+  --r251032-rail: 50px;
+}
+html[data-mfw-density-pass3="on"] #r23-panel .r251032-section-rail:has(> [data-mfw-dp-group]) {
+  padding-inline: 2px !important;
+}
+html[data-mfw-density-pass3="on"] #r23-panel :is(.r251032-page-nav, .r251032-market-nav)[data-mfw-dp-group] {
+  gap: 0 !important;
+}
+html[data-mfw-density-pass3="on"] #r23-panel dialog.mfw128-menu[open]:has(> [data-mfw-dp-group="grid"]) {
+  gap: 4px;
+  padding: 6px;
+}
+html[data-mfw-density-pass3="on"] #r23-panel .mfw128-menu-grid[data-mfw-dp-group="grid"] {
+  gap: 2px !important;
+}
+html[data-mfw-density-pass3="on"] #r23-panel :is(.r251032-page-nav, .r251032-market-nav, .mfw128-menu-grid) [data-mfw-dp-item] {
+  min-width: var(--mfw-dp-hit) !important;
+  min-height: var(--mfw-dp-hit) !important;
+  padding: 3px 4px !important;
+  border-color: transparent !important;
+  background-clip: padding-box !important;
+}
+html[data-mfw-density-pass3="on"] #r23-panel :is(.r251032-page-nav, .r251032-market-nav, .mfw128-menu-grid) [data-mfw-dp-selected="true"] {
+  background: color-mix(in srgb, var(--r2482-accent) 15%, var(--surface)) !important;
+  color: var(--ink) !important;
+  box-shadow: inset 0 -2px var(--r2482-accent) !important;
+}
+html[data-mfw-density-pass3="on"] #r23-panel .mfw129-table-wrap [data-mfw-dp-table] :is(th, td) {
+  padding-block: 1px !important;
+}

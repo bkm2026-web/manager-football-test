@@ -1,3 +1,9 @@
+# R25.10.36 · Pass 3 — Meniuri Secțiuni
+
+Meniurile din Club, Finanțe și Transferuri folosesc spații mai mici și accentul temei pentru selecție. Dialogurile Secțiuni și Filtre păstrează grila și comenzile existente, cu ținte tactile de minimum 44 × 44 px pentru opțiuni. Patch-ul este inclus în actualizarea offline a site-ului de test.
+
+---
+
 # R25.10.36 · Pass 2 — Competiții
 
 Filele și selectorul de competiție ocupă mai puțin spațiu, cu zone tactile de 44 × 44 px. Rândurile informative din lista de meciuri și clasament au minimum 23 px în landscape scund. Clasamentul păstrează cele zece coloane și poate fi derulat și cu tastatura. Echipa proprie este marcată cu accentul temei. Navigarea carierei și acțiunea principală din antet folosesc un marcaj mai compact.
