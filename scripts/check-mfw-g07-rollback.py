@@ -26,6 +26,9 @@ out.parent.mkdir(parents=True, exist_ok=True)
 r = {'status': 'RUNNING', 'checks': [], 'errors': [], 'limits': 'Disposable local Chromium, real loopback HTTP and native APIs; no public origin, no Android/PWA install UI acceptance.', 'physicalReleaseGate': 'HOLD'}
 r['expectedReleases'] = {'baseline': a.baseline_release, 'candidate': a.candidate_release, 'rollback': a.rollback_release}
 r['exports'] = []
+r['updateDiagnostics'] = []
+r['httpRequests'] = []
+r['phase'] = 'initial'
 r['scope'] = 'Native HTTP loopback rollback rehearsal; restore HF6 content with fresh version, known original focus defect is NOT waived; no deploy'
 keys = ['mf.r23.1.preview.career', 'mf.r23.1.preview.career.2', 'mf.r23.1.preview.career.3']
 sha = lambda b: hashlib.sha256(b).hexdigest()
@@ -93,11 +96,53 @@ def setup_page(ctx):
     p.on('dialog', lambda d: d.accept())
     return p
 
+def update_snapshot(p, phase, suffix):
+    # Read-only diagnostics: inspect registrations/markers, never repair, delete,
+    # unregister or skipWaiting outside the application's normal update path.
+    data = p.evaluate("""async () => {
+      const reg=await navigator.serviceWorker.getRegistration();
+      const worker=w=>w?{state:w.state,scriptURL:w.scriptURL}:null;
+      const cacheNames=await caches.keys();
+      const entries=[];
+      for(const name of cacheNames){
+        if(!name.startsWith('mf-cache-'))continue;
+        const cache=await caches.open(name), keys=await cache.keys();
+        const marker=keys.find(k=>new URL(k.url).pathname.endsWith('/.mf-release-cache'));
+        const response=marker?await cache.match(marker):null;
+        entries.push({name,resources:keys.length,signature:response?await response.text():null});
+      }
+      return {online:navigator.onLine,status:window.MFWRelease?.status(),
+        registration:reg?{scope:reg.scope,active:worker(reg.active),
+          installing:worker(reg.installing),waiting:worker(reg.waiting)}:null,
+        controller:worker(navigator.serviceWorker.controller),caches:entries,
+        release:document.querySelector('meta[name="mf-release"]')?.content};
+    }""")
+    item={'phase':phase,'expected':suffix,'at':time.time(),'browser':data,
+          'httpRequests':len(r['httpRequests'])}
+    r['updateDiagnostics'].append(item)
+    persist()
+    print('UPDATE_DIAGNOSTIC '+json.dumps(item,ensure_ascii=False),flush=True)
+    return data
+
 def activate(p, suffix):
-    p.evaluate('()=>MFWRelease.check()')
-    p.wait_for_function('()=>MFWRelease.status().waiting', timeout=90000)
-    assert p.evaluate('()=>MFWRelease.apply()') is True
-    ready(p, suffix, True)
+    r['phase']='check-'+suffix
+    p.wait_for_function('()=>navigator.onLine',timeout=15000)
+    update_snapshot(p,'before-check',suffix)
+    try:
+        # check() explicitly awaits registration.update(); any auto check
+        # triggered by reconnect now sees the new server stage too.
+        p.evaluate('()=>MFWRelease.check()')
+        update_snapshot(p,'after-check',suffix)
+        p.wait_for_function('()=>MFWRelease.status().waiting', timeout=90000)
+        update_snapshot(p,'waiting',suffix)
+        assert p.evaluate('()=>MFWRelease.apply()') is True
+        ready(p, suffix, True)
+        update_snapshot(p,'ready',suffix)
+    except Exception:
+        try:update_snapshot(p,'failed',suffix)
+        except Exception as diagnostic:r['updateDiagnostics'].append({'phase':'diagnostic-error','error':str(diagnostic)})
+        persist()
+        raise
 try:
     with tempfile.TemporaryDirectory(prefix='mfw-native-ui-') as tmp:
         work = Path(tmp)
@@ -146,8 +191,12 @@ try:
             def __init__(self, *args, **kwargs):
                 super().__init__(*args, directory=str(current[0]), **kwargs)
 
-            def log_message(self, *args):
-                pass
+            def log_message(self, fmt, *args):
+                # Record actual origin requests including SW update and its
+                # versioned fetches. Keep the report bounded; no credentials.
+                if len(r['httpRequests'])<2000:
+                    r['httpRequests'].append({'phase':r['phase'],'stage':current[0].name,
+                        'path':self.path,'message':fmt % args,'at':time.time()})
 
             def end_headers(self):
                 self.send_header('Cache-Control', 'no-store')
@@ -234,8 +283,16 @@ try:
                 # Preserve actual portable exports of confirmed new progress before reverting.
                 export_all(p,after,'before-rollback')
                 ok('All three active careers exported independently before rollback')
-                ctx.set_offline(False)
+                # Publish the already verified rollback stage to this temporary
+                # loopback server BEFORE the online event can trigger auto-check.
+                # Previously the network was re-enabled first; that could
+                # coalesce the explicit check with a check of the old worker.
                 current[0]=rollback_stage
+                r['phase']='rollback-server-ready-before-reconnect'
+                update_snapshot(p,'offline-before-reconnect',a.rollback_release)
+                ctx.set_offline(False)
+                p.wait_for_function('()=>navigator.onLine',timeout=15000)
+                update_snapshot(p,'online-after-server-switch',a.rollback_release)
                 activate(p,a.rollback_release)
                 assert records(p)==after
                 check_portable(p,after,[sha(expected_next.encode()),*expected[1:]])
@@ -281,6 +338,7 @@ except Exception as e:
     r['status'] = 'BLOCKED' if 'ERR_BLOCKED_BY_ADMINISTRATOR' in str(e) else 'FAIL'
     r['failure'] = str(e)
     print(str(e), flush=True)
+    print('UPDATE_HTTP_TAIL '+json.dumps(r['httpRequests'][-30:],ensure_ascii=False),flush=True)
 finally:
     persist()
 raise SystemExit({'PASS': 0, 'BLOCKED': 2}.get(r['status'], 1))
