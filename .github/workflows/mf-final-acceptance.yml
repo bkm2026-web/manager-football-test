@@ -268,3 +268,53 @@ jobs:
           path: ${{ runner.temp }}/mfw-native/
           retention-days: 14
           if-no-files-found: warn
+
+  page-census:
+    name: G05-G06 - actual generated page census (structural)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare browser
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/mfw-census"
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          echo "MF_CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
+      - name: Inventory generated destinations and check profile ARIA links
+        shell: bash
+        run: |
+          set -o pipefail
+          QA="$RUNNER_TEMP/mfw-census"
+          {
+            echo "candidate=$(git -C candidate rev-parse HEAD)"
+            echo "harness=$(git -C harness rev-parse HEAD)"
+            "$MF_CHROMIUM" --version
+            python -m pip show playwright
+          } | tee "$QA/environment.log"
+          [[ "$(git -C candidate rev-parse HEAD)" == "$CANDIDATE_SHA" && "$(git -C harness rev-parse HEAD)" == "$GITHUB_SHA" ]] || exit 1
+          python harness/scripts/check-mfw-g05-page-census.py candidate "$QA/census.json" 2>&1 | tee "$QA/census.log"
+      - name: Preserve structural census evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mfw-g05-census-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mfw-census/
+          retention-days: 14
+          if-no-files-found: warn
