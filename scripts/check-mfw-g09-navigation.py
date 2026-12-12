@@ -80,7 +80,7 @@ try:
                     for b in p.locator('[data-r251032-pages="manage"] [data-r251032-page-button]').all():
                         b.click()
                         inspect(row,p,'manage-page',expected['before'])
-                    p.locator('#r23-panel [data-r23-act="close"]').click()
+                    p.locator('#r23-panel .r23-top [data-r23-act="close"]').click()
                     p.locator('#r23-entry [data-r23-slot="1"]').click()
                     p.locator('.r251032-career-rail').wait_for(state='visible')
                     inspect(row,p,'career-open',expected['after'])

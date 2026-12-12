@@ -11,9 +11,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # First QA branch is deliberately pinned to the original HOTFIX 6.
-  # Test pushes use their exact event SHA. Retarget before testing a new QA candidate.
-  CANDIDATE_SHA: ${{ github.ref_name == 'qa-final-acceptance-pass1' && '3786990485dad095a5a1e379dee6ce1657613abf' || github.sha }}
+  # FA1 is now a distinct candidate; test the exact commit of this push.
+  CANDIDATE_SHA: ${{ github.sha }}
+  HF6_SHA: 3786990485dad095a5a1e379dee6ce1657613abf
   PASS3_SHA: 258693dc0d4a0361eaa5432e4846b654cc1abb85
 
 jobs:
@@ -32,10 +32,15 @@ jobs:
           ref: ${{ env.PASS3_SHA }}
           path: pass3
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.HF6_SHA }}
+          path: hotfix6
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run exact candidate without regenerating the PWA
+      - name: Run exact candidate before regenerating the PWA
         working-directory: candidate
         shell: bash
         run: |
@@ -68,6 +73,12 @@ jobs:
           suite storage-release-gate npm run test:storage-release-gate
           suite storage-mature npm run test:storage-mature
           suite worker-vm npm run test:rc-worker -- ../pass3 .
+          if [[ "$(git -C ../hotfix6 rev-parse HEAD)" != "$HF6_SHA" ]]; then exit 1; fi
+          suite worker-vm-hf6 npm run test:rc-worker -- ../hotfix6 .
+          # Independently regenerate with the repository generator only after
+          # the original static check, and reject any mismatch with committed bytes.
+          suite pwa-generate npm run pwa:generate
+          suite generated-diff git diff --exit-code -- sw.js
           if [[ -f /tmp/mfw135-mature.json ]]; then
             cp /tmp/mfw135-mature.json "$QA/"
           fi
@@ -208,7 +219,7 @@ jobs:
           if-no-files-found: warn
 
   native-update:
-    name: G04 - native .35 to exact HOTFIX 6 (partial gate)
+    name: G04 - native .35 to exact FA1 (partial gate)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -255,7 +266,7 @@ jobs:
             "$MF_CHROMIUM" --version
           } | tee "$QA/environment.log"
           [[ "$(git -C candidate rev-parse HEAD)" == "$CANDIDATE_SHA" && "$(git -C harness rev-parse HEAD)" == "$GITHUB_SHA" && "$(git -C baseline35 rev-parse HEAD)" == "f24f93ccbbdbcfde71e82afca5c65f0d9c70c778" ]] || exit 1
-          python harness/scripts/check-r25-10-36-native.py candidate baseline35 "$QA/native.json" --baseline-release '3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.35' --candidate-release '3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6' 2>&1 | tee "$QA/native.log"
+          python harness/scripts/check-r25-10-36-native.py candidate baseline35 "$QA/native.json" --baseline-release '3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.35' --candidate-release '3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6-fa1' 2>&1 | tee "$QA/native.log"
           codes=("${PIPESTATUS[@]}")
           printf 'suite\texit_code\nnative-update\t%s\n' "${codes[0]}" > "$QA/results.tsv"
           if (( codes[1] != 0 )); then exit 1; fi
