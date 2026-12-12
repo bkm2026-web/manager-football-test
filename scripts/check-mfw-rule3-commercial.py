@@ -1,0 +1,53 @@
+"""Three sponsor offers, real sign/cancel, isolated slots and RO/EN touch."""
+import importlib.util
+import json
+import os
+import sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.parent.mkdir(parents=True,exist_ok=True)
+spec=importlib.util.spec_from_file_location('helpers',root/'scripts/check-r25-10-3-2-ui-browser.py')
+h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
+report={'status':'RUNNING','checks':[],'errors':[]}
+def raw(p):return p.evaluate('keys=>keys.map(k=>localStorage.getItem(k))',h.SLOT_KEYS)
+def state(p):return p.evaluate('k=>MFR23Career.unpack(localStorage.getItem(k))',h.SLOT_KEYS[0])
+try:
+ with sync_playwright() as pw:
+  b=pw.chromium.launch(headless=True,executable_path=os.environ.get('MF_CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
+  for lang,w,he,theme in [('en',732,292,'compact'),('ro',800,360,'classic')]:
+   ctx=b.new_context(viewport={'width':w,'height':he},has_touch=True,is_mobile=True,service_workers='block',reduced_motion='reduce')
+   ctx.route('**/*',lambda route:route.abort())
+   p=h.boot(ctx,root,report['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':theme})
+   try:
+    p.evaluate("""keys=>{const C=MFR23Career,make=()=>C.createCurrent({country:'ROU',manager:'QA',name:'Commercial QA',seed:42,color:'#15803d'});localStorage.setItem(keys[0],C.pack(make()));localStorage.setItem(keys[1],C.pack(make()));window.dispatchEvent(new StorageEvent('storage',{key:null}));}""",h.SLOT_KEYS)
+    before=raw(p)
+    p.locator('#r23-entry [data-r23-slot="1"]').tap()
+    p.locator('.r251032-career-rail [data-r23-tab="club"]').tap()
+    p.locator('[data-r246-sponsor] > .r24112-open:visible').tap()
+    panel=p.locator('dialog[open]:has([data-mfw-commercial-context])')
+    panel.wait_for();offers=panel.locator('[data-mfw-commercial-offer]')
+    assert offers.count()==3
+    assert [o.get_attribute('data-mfw-commercial-offer') for o in offers.all()]==['local','attendance','performance']
+    assert [o.locator('b').first.inner_text().split(' · ')[0] for o in offers.all()]==['Basic','Medium','Advanced']
+    assert raw(p)==before
+    order=panel.locator('[data-r246-plan="attendance"]');order.scroll_into_view_if_needed();assert order.bounding_box()['height']>=43.9
+    questions=[]
+    def dismiss(q):questions.append(q.message);q.dismiss()
+    p.once('dialog',dismiss);order.tap()
+    assert raw(p)==before and questions
+    assert ('formatul' if lang=='ro' else 'save format') in questions[0]
+    old=state(p);p.once('dialog',lambda q:q.accept());order.tap()
+    p.wait_for_function('k=>MFR23Career.unpack(localStorage.getItem(k)).clubBasic.events.some(e=>e.kind==="sponsor"&&e.plan==="attendance")',arg=h.SLOT_KEYS[0])
+    new=state(p);assert new['rev']==old['rev']+1 and new['finance']==old['finance']
+    assert raw(p)[1:]==before[1:] and json.loads(raw(p)[0])['format']=='mf-r25.10.40-commercial1'
+    panel=p.locator('dialog[open]:has([data-mfw-commercial-active])');panel.wait_for()
+    assert panel.locator('[data-mfw-commercial-received]').count()==1
+    assert panel.locator('[data-r23-act="club-sponsor"]').count()==0
+    p.screenshot(path=str(out.parent/('rule3-commercial-'+lang+'.png')))
+    report['checks'].append(lang+' three offers, cancel, actual contract, no cash on signing, other slots unchanged')
+   finally:ctx.close()
+  b.close()
+ assert not report['errors'],report['errors'];report['status']='PASS'
+except Exception as error:
+ report['status']='FAIL';report['failure']=str(error);raise
+finally:out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
