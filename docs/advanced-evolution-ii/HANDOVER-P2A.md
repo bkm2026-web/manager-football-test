@@ -22,3 +22,6 @@ Signature f96863287ea6f38121624e2292a2e00058d89d8c92b8d3f4abffcac0a53f2ca0. 78 a
 
 ## NEXT
 Read exact CI/Pages. Fix concrete issue directly in Test; update this handover with PASS and actual SHA. Verify on physical Android, especially Campus staff scroll and injury recovery; do not clear saves. Then Stage 2B Campus/stadium: one meaningful facility decision with visible benefit, current demand and honest payback, no daily administrative chores. After that supporters/commercial, scout individual role only when appropriate, manager path/media. Do not repeat full acceptance matrices for every change. Android/HTTPS/A01–A12/full .34 chain and owner GO still required before production. Missing exact .34 archive remains unresolved. Production HOLD.
+
+## Confirmed closure
+Exact Test f276aaaeb23255ba138fbeb12034f26d78de38d6: [CI 49026658797](https://github.com/bkm2026-web/manager-football-test/actions/runs/49026658797) SUCCESS both jobs, static 4/4, Node 19/19, PWA/staging artifact 16638374966, 24 practical groups (12 dialogs, 6 growth, 4 Market/scouting, 2 medical) PASS, artifact 16639335841; injury 26→24 days in actual deterministic match. [Pages 49026657940](https://github.com/bkm2026-web/manager-football-test/actions/runs/49026657940) SUCCESS. Physical Android remains open. Next [P2B](HANDOVER-P2B.md).

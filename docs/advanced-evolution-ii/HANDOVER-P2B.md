@@ -1,0 +1,24 @@
+# MFW Advanced — Etapa 2B: servicii stadion | 12.12.2026
+
+**IMPLEMENTED IN TEST — local targeted PASS; exact commit CI and Pages pending.** Parent f276aaaeb23255ba138fbeb12034f26d78de38d6. Direct Test authorized; no new branches, no production deployment. P2A exact CI and Pages confirmed in [HANDOVER-P2A.md](HANDOVER-P2A.md).
+
+## Player benefit and scope
+Club → Campus → Facilities → Stadium. Existing seating upgrade remains intact. Optional matchday kiosk project: €900 upfront, 21 sporting days, explicit completion before league round, +€15/30-day upkeep only from future due dates after completion. One existing infrastructure project lane; staff project lane stays independent. Capacity unchanged. Net-of-variable-cost receipts floor(min(actual home attendance,500)/4), max €125 per completed home match; away matches and pending construction earn nothing. Existing clubInvestment and operations settlement; separate matchdayIncome entry linked to real gate event. No free money, no fabricated crowds, no match engine or RNG changes. Close service at safe management boundary, stop future receipts/upkeep, no refund, history retained; can order again under same terms. UI shows current attendance, estimate, cost, duration, actual season receipts, and last home receipt when present. Payback is a full-season scenario using current demand, home league fixtures and conservative 13 upkeep periods; no cup income or guaranteed outcome. At initial AND 350/500 supporters, €87/home game, estimated payback 2 full seasons. Existing financial risk confirmation and 44px controls. No extra menu or mandatory management action. Growth milestone and project labels include services; finance labels distinguish tickets and services.
+
+## Domain and compatibility
+Optional services level introduced only on first valid project; no automatic migration or reinterpretation of older saves, no unrelated format or storage changes. History replay validates investment, completion, closure, capacity, receipt IDs/amount and ledger. Format **mf-r25.10.38-campus1** derives from first services project, including after closure. Medical-only saves retain mf-r25.10.37-staff1. DEFLATE envelope, native storage schema and three isolated slots unchanged. Old reader rejects new save; export prior backup before ordering; restore compatible copy for rollback, never clear site data. No production release.
+
+## Local evidence before push
+Exact parent domain hashes verified and resulting SHA256 equal to locally executed files:
+- club 597638fe2250deab80f668e484c92cc4e03f4efb6b116bbc501f0b09f213702a
+- finance 84b383aef5b9aac31b939eca320ec52056792b6695b8796cd6314ccbdcdec05f
+- career 0c76d7cb26a7a6739179830f68e2ff86defe98490cad038ebe4c2ce85e7f3d3c
+- codec 101033234e3fb837713a6641093d2136a2956d91a574c3aa466713fbaa260dbc.
+Node 22.16.0 10/10 PASS (4 services, 6 medical): one fee, shared lane, no premature completion, upkeep and forecast, actual identical match journal with and without services, seven away matches without receipt, first home day78: gate €680/340 spectators + services €85, closure stops later receipt, historical ledger reconciles, cap €125, standard/compact import, stale/duplicate write rejection, model vault backup/restart/recover, other slots unchanged. Model vault uses real adapter and synthetic transaction driver, not native IndexedDB. Mature S11 export 2,040,305 bytes unchanged at read; advance report to day3663 then order -€900 and roundtrip exact; previous reader accepts old and rejects new format. Local UI EN compact 732x292 on staged previous UI with matching stadium structure and exact patched domain: actual tap compare/cancel/order, visible construction, disabled early completion, 44px and other slots unchanged, no page errors. Exact Test checkout, RO/EN browser complete/close and official PWA generator must confirm. Targeted Node and CI only; no exhaustive matrices.
+
+## Release
+3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6-fa2-aeii1-dialogfix1-scoutfix1-aeii2a-aeii2b
+Signature 2b1b0087a5b217bedc34253c98b15beb354885e580d2b7973029ff5ef886078d. 78 assets, 9 hashes changed (club, finance, career, codec, UI, CSS, index, start, manifest); generated sw.js updated.
+
+## NEXT
+Read exact CI/Pages. Fix concrete issue directly in Test; update this handover with PASS and actual SHA. Verify on physical Android, especially Campus stadium scrolling and receipt visibility; do not clear saves. Then P2C supporters/commercial: meaningful decision and transparent terms; avoid inflated income, fictional fans, or additional daily chores. Further scout role, manager path/media as appropriate. Do not repeat full acceptance matrices for every change. Android/HTTPS/A01–A12/full .34 chain and owner GO still required before production. Missing exact .34 archive remains unresolved. Production HOLD.

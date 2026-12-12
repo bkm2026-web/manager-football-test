@@ -47,7 +47,7 @@ function advance(before,after,action,Q){if(!before.finance)return;const f=after.
  if(B.clock(after).season===B.clock(before).season){
    if(after.round!==before.round||(after.world?.current?.rounds.length||0)!==(before.world?.current?.rounds.length||0)){
      const played=new Set(B.calendar(before).filter(x=>x.result).map(x=>x.id));
-     for(const x of B.calendar(after))if(x.result&&!played.has(x.id)){if(x.result.home===after.clubId){const id='gate:'+x.id;post(f,id,x.day,'gate',clubMoney.get(id)?.amount??gate(after.tier,x.competition));}const bonus=clubMoney.get('club-win:'+x.id);if(bonus)post(f,bonus.id,bonus.day,bonus.kind,bonus.amount);}
+     for(const x of B.calendar(after))if(x.result&&!played.has(x.id)){if(x.result.home===after.clubId){const id='gate:'+x.id;post(f,id,x.day,'gate',clubMoney.get(id)?.amount??gate(after.tier,x.competition));const extra=clubMoney.get('services:'+x.id);if(extra)post(f,extra.id,extra.day,extra.kind,extra.amount);}const bonus=clubMoney.get('club-win:'+x.id);if(bonus)post(f,bonus.id,bonus.day,bonus.kind,bonus.amount);}
    }
  }else{
    const r=after.journey.history.at(-1);post(f,'prize:'+r.season,day,'leaguePrize',prize(r,after));
@@ -100,7 +100,7 @@ function validate(s){if(s.finance===undefined)return;const f=s.finance,clock=B.c
    else if(e.kind==='recruitment'){const id=e.id.slice(8);if(!e.id.startsWith('recruit:'+s.clubId+':')||e.amount>=0)fail();if(id.startsWith(s.clubId+':m')&&signings.get(id)!==-e.amount)fail();}
    else if(['transferPurchase','transferSale','loanFee'].includes(e.kind)){const d=deals.get(e.id);if(!d||d.amount!==e.amount||d.day!==e.day||e.kind!==({purchase:'transferPurchase',sale:'transferSale',loan:'loanFee'})[d.kind])fail();deals.delete(e.id);}
    else if(e.kind==='scouting'){const r=scouting.get(e.id);if(!r||e.day!==r.day||e.amount!==-r.cost)fail();scouting.delete(e.id);}
-   else if(['clubInvestment','sponsorIncome','sponsorWin'].includes(e.kind)){if(!expectedClub)fail();}
+   else if(['clubInvestment','sponsorIncome','sponsorWin','matchdayIncome'].includes(e.kind)){if(!expectedClub)fail();}
    else fail();
  }
  if(clubMoney.size||deals.size||payroll.size||scouting.size||balance!==f.balance||periods.size!==Math.floor(f.throughDay/PERIOD)-Math.floor(f.openingDay/PERIOD)||[...periods.values()].some(n=>n!==2))fail();
@@ -113,7 +113,7 @@ function outlook(s){
  if(!s.finance||s.basicEdition!==1||!s.clubBasic)return null;
  const f=view(s),c=H.view(s),clock=B.clock(s),end=clock.season*B.SEASON_DAYS,terms=periodTerms(s);
  const days=[];let receipts=0,costs=0,home=0,dues=0;
- const ticket=2*Math.min(c.capacity,c.supporters); // Unified Basic/Advanced ticket price in r24-club.
+ const ticket=2*Math.min(c.capacity,c.supporters)+(c.services?.level?c.services.perHome:0); // Unified Basic/Advanced ticket price in r24-club.
  for(const x of B.calendar(s))if(x.competition==='league'&&x.fixture?.home===s.clubId&&!x.result&&x.day>=clock.day&&x.day<=end){home++;receipts+=ticket;days.push({day:x.day,order:1,amount:ticket});}
  let arrears=f.operationsArrears+(f.wageArrears||0);
  for(let d=f.nextDueDay;d<=end;d+=PERIOD){const t=terms(d),income=t.income+(c.sponsor&&c.sponsor.day<d?c.sponsor.period:0),cost=t.operating+(f.periodWages??f.periodExpense-OPERATIONS)+arrears;arrears=0;dues++;receipts+=income;costs+=cost;days.push({day:d,order:0,amount:income-cost});}
