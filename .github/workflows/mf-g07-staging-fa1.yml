@@ -97,3 +97,54 @@ jobs:
           path: ${{ runner.temp }}/mfw-g07-native/
           retention-days: 14
           if-no-files-found: warn
+
+  rollback-rehearsal:
+    name: G07 - native rollback to fresh coherent release
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.FA1_SHA }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.HF6_SHA }}
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare disposable browser environment
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/mfw-g07-rollback"
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          echo "MF_CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
+      - name: Rehearse native update, offline progress, rollback and export
+        shell: bash
+        run: |
+          set -o pipefail
+          [[ "$(git -C candidate rev-parse HEAD)" == "$FA1_SHA" && "$(git -C baseline rev-parse HEAD)" == "$HF6_SHA" && "$(git -C harness rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          node --version
+          "$MF_CHROMIUM" --version
+          python -m pip show playwright
+          python harness/scripts/check-mfw-g07-rollback.py candidate baseline "$RUNNER_TEMP/mfw-g07-rollback/report.json" --baseline-release '3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6' --candidate-release '3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6-fa1' --rollback-release '3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6-rollback-rehearsal' 2>&1 | tee "$RUNNER_TEMP/mfw-g07-rollback/native.log"
+      - name: Preserve synthetic backup exports and rollback evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mfw-g07-rollback-${{ github.run_id }}
+          path: ${{ runner.temp }}/mfw-g07-rollback/
+          retention-days: 14
+          if-no-files-found: warn

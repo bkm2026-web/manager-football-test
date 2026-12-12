@@ -1,0 +1,286 @@
+"""G07 rollback rehearsal: HF6 -> FA1 -> temporary, coherently versioned HF6 revert.
+Adapted from exact FA1 native harness; same profile and origin throughout.
+Not deployable, does not certify Android, and does not restore an older .33 schema.
+"""
+import argparse, hashlib, http.server, json, os, re, shutil, subprocess, tempfile, threading, time
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+ap = argparse.ArgumentParser(description=__doc__)
+ap.add_argument('root', type=Path)
+ap.add_argument('baseline', type=Path)
+ap.add_argument('report', type=Path)
+ap.add_argument('--chromium', default=os.environ.get('MF_CHROMIUM', '/usr/bin/chromium'))
+ap.add_argument('--baseline-release', default='3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.35')
+ap.add_argument('--candidate-release', default='3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36')
+ap.add_argument('--rollback-release', required=True)
+a = ap.parse_args()
+if len({a.baseline_release,a.candidate_release,a.rollback_release})!=3:
+    ap.error('All three release identifiers must differ')
+if not re.fullmatch(r'[a-z0-9.-]+-rollback-rehearsal',a.rollback_release):
+    ap.error('Temporary rollback release identifier required')
+if a.baseline_release == a.candidate_release:
+    ap.error('baseline and candidate release must differ')
+root = a.root.resolve()
+out = a.report.resolve()
+out.parent.mkdir(parents=True, exist_ok=True)
+r = {'status': 'RUNNING', 'checks': [], 'errors': [], 'limits': 'Disposable local Chromium, real loopback HTTP and native APIs; no public origin, no Android/PWA install UI acceptance.', 'physicalReleaseGate': 'HOLD'}
+r['expectedReleases'] = {'baseline': a.baseline_release, 'candidate': a.candidate_release, 'rollback': a.rollback_release}
+r['exports'] = []
+r['scope'] = 'Native HTTP loopback rollback rehearsal; restore HF6 content with fresh version, known original focus defect is NOT waived; no deploy'
+keys = ['mf.r23.1.preview.career', 'mf.r23.1.preview.career.2', 'mf.r23.1.preview.career.3']
+sha = lambda b: hashlib.sha256(b).hexdigest()
+
+def persist():
+    out.write_text(json.dumps(r, ensure_ascii=False, indent=2) + '\n')
+
+def ok(s):
+    r['checks'].append(s)
+    persist()
+    print('PASS ' + s, flush=True)
+
+def close_panel(p):
+    for _ in range(10):
+        if not p.locator('dialog[open]').count():
+            break
+        p.keyboard.press('Escape')
+    loc = p.locator('.r251032-career-rail [data-r23-act="close"]')
+    if not loc.count():
+        loc = p.locator('#r23-panel .r23-top [data-r23-act="close"]')
+    loc.click()
+    p.locator('#r23-entry').wait_for(state='visible')
+
+def ready(p, suffix, db=False):
+    probes = [('release', 's=>document.querySelector(\'meta[name="mf-release"]\')?.content===s', suffix), ('writer and slot', '()=>window.mfCanPlay2915?.() && document.querySelector(\'#r23-entry [data-r23-manage-slot="1"]\')', None)]
+    if db:
+        probes.append(('native storage', '()=>window.MFWCareerStorageStatus?.mode()==="indexeddb" && !MFWCareerStorageStatus.pending()', None))
+    probes.append(('offline cache', '()=>!!navigator.serviceWorker.controller && MFWRelease.status().state==="ready"', None))
+    for label, check, arg in probes:
+        try:
+            p.wait_for_function(check, arg=arg, timeout=60000)
+        except Exception as error:
+            diagnostic = p.evaluate("() => ({release:window.MFWRelease?.status(),writer:window.mfCanPlay2915?.(),mode:window.MFWCareerStorageStatus?.mode(),controller:!!navigator.serviceWorker?.controller,block:document.querySelector('#mfw-writer-message')?.textContent})")
+            raise RuntimeError(f'{label} for {suffix}: {diagnostic}') from error
+
+def records(p):
+    return p.evaluate("ks=>new Promise((resolve,reject)=>{const q=indexedDB.open(MFWCareerStorage.DB,1);q.onerror=()=>reject(q.error);q.onupgradeneeded=()=>q.transaction.abort();q.onsuccess=()=>{const db=q.result,tx=db.transaction(MFWCareerStorage.STORE,'readonly'),os=tx.objectStore(MFWCareerStorage.STORE),rows=[];for(const k of ks){const x=os.get(k);x.onsuccess=()=>rows.push([k,x.result]);}tx.oncomplete=()=>{db.close();resolve(ks.map(k=>rows.find(x=>x[0]===k)?.[1]));};tx.onabort=()=>{db.close();reject(tx.error);};};})", keys)
+
+def check_portable(p, rows, expected):
+    actual = p.evaluate("async rows=>Promise.all(rows.map(async x=>x?.raw==null?null:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(MFR23Slots.portable(x.raw))))).map(b=>b.toString(16).padStart(2,'0')).join('')))", rows)
+    assert actual == expected, (actual, expected)
+
+def export_all(p, rows, phase):
+    # Actual UI downloads, not a reconstruction of files from IndexedDB.
+    for i, row in enumerate(rows,1):
+        p.locator(f'#r23-entry [data-r23-manage-slot="{i}"]').click()
+        p.locator('[data-r251032-page-button="overview"]').click()
+        expected_hash=p.evaluate("async raw=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(MFR23Slots.portable(raw))))).map(b=>b.toString(16).padStart(2,'0')).join('')",row['raw'])
+        with p.expect_download(timeout=60000) as ev:
+            p.locator('[data-r251032-page="overview"] [data-r23-act="export"]:visible').click()
+        exported=Path(ev.value.path()).read_bytes()
+        assert sha(exported)==expected_hash
+        target=out.parent/'exports'/f'{phase}-slot-{i}.json'
+        target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_bytes(exported)
+        r['exports'].append({'phase':phase,'slot':i,'sha256':expected_hash,'bytes':len(exported)})
+        close_panel(p)
+        assert records(p)==rows, 'Export mutated native records'
+        persist()
+
+def setup_page(ctx):
+    p = ctx.new_page()
+    p.set_default_timeout(60000)
+    p.on('pageerror', lambda e: r['errors'].append(str(e)))
+    p.on('dialog', lambda d: d.accept())
+    return p
+
+def activate(p, suffix):
+    p.evaluate('()=>MFWRelease.check()')
+    p.wait_for_function('()=>MFWRelease.status().waiting', timeout=90000)
+    assert p.evaluate('()=>MFWRelease.apply()') is True
+    ready(p, suffix, True)
+try:
+    with tempfile.TemporaryDirectory(prefix='mfw-native-ui-') as tmp:
+        work = Path(tmp)
+        stages = [work / f'r{i}' for i in [35, 36]]
+        r['staging'] = []
+        for source, dest, suffix in zip([a.baseline.resolve(), root], stages, [a.baseline_release, a.candidate_release]):
+            build = subprocess.run(['node', str(source / 'scripts/build-r25-10-27-staging.mjs'), str(source), str(dest)], check=True, capture_output=True, text=True)
+            meta = json.loads(build.stdout)
+            assert meta['release'] == suffix, (suffix, meta)
+            r['staging'].append({'release': meta['release'], 'files': meta['files']})
+        # Derive rollback runtime ONLY from the already verified HF6 allowlisted stage.
+        # Keep the new release temporary; do not mutate a checkout or publish it.
+        rollback_source=work/'rollback-source'
+        shutil.copytree(stages[0],rollback_source)
+        (rollback_source/'scripts').mkdir()
+        for name in ['pwa-release.mjs','build-r25-10-27-staging.mjs']:
+            shutil.copyfile(a.baseline.resolve()/'scripts'/name,rollback_source/'scripts'/name)
+        for name in ['index.html','start.html','manifest.webmanifest']:
+            f=rollback_source/name
+            original=f.read_text(encoding='utf-8')
+            assert a.baseline_release in original,name
+            assert a.rollback_release not in original,name
+            f.write_text(original.replace(a.baseline_release,a.rollback_release),encoding='utf-8')
+        subprocess.run(['node',str(rollback_source/'scripts/pwa-release.mjs')],cwd=rollback_source,check=True)
+        rollback_stage=work/'rollback-stage'
+        build=subprocess.run(['node',str(rollback_source/'scripts/build-r25-10-27-staging.mjs'),str(rollback_source),str(rollback_stage)],check=True,capture_output=True,text=True)
+        meta=json.loads(build.stdout)
+        assert meta['release']==a.rollback_release and meta['files']==82
+        before_files={str(f.relative_to(stages[0])):sha(f.read_bytes()) for f in stages[0].rglob('*') if f.is_file()}
+        rollback_files={str(f.relative_to(rollback_stage)):sha(f.read_bytes()) for f in rollback_stage.rglob('*') if f.is_file()}
+        assert before_files.keys()==rollback_files.keys()
+        changed=sorted(k for k in before_files if before_files[k]!=rollback_files[k])
+        assert changed==sorted(['index.html','start.html','manifest.webmanifest','sw.js']),changed
+        r['staging'].append({'release':meta['release'],'files':meta['files'],'changedFromHF6':changed,'sha256':meta['sha256']})
+        ok('Temporary rollback stage is exact HF6 content except regenerated release entries')
+        fixtures = [root / f'docs/r25-10-33-qa/fixtures/season-{i}.json' for i in [10, 25, 50]]
+        expected = [sha(x.read_bytes()) for x in fixtures]
+        compact = []
+        for f in fixtures:
+            c = subprocess.run(['node', '-e', "const fs=require('fs'),Z=require(process.argv[1]);process.stdout.write(Z.compress(fs.readFileSync(process.argv[2],'utf8')));", str(root / 'js/r24-save-codec.js'), str(f)], check=True, capture_output=True, text=True).stdout
+            compact.append(c)
+        current = [stages[0]]
+
+        class Handler(http.server.SimpleHTTPRequestHandler):
+
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=str(current[0]), **kwargs)
+
+            def log_message(self, *args):
+                pass
+
+            def end_headers(self):
+                self.send_header('Cache-Control', 'no-store')
+                super().end_headers()
+        server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        origin = f'http://127.0.0.1:{server.server_port}'
+        r['origin'] = origin
+        try:
+            with sync_playwright() as pw:
+
+                def launch():
+                    ctx = pw.chromium.launch_persistent_context(str(work / 'profile'), headless=True, executable_path=a.chromium, viewport={'width': 1366, 'height': 768}, accept_downloads=True, service_workers='allow', args=['--no-sandbox', '--disable-background-networking'])
+                    ctx.route('**/*', lambda route: route.continue_() if route.request.url.startswith(origin + '/') else route.abort())
+                    return ctx
+                ctx = launch()
+                p = setup_page(ctx)
+                r['browser'] = p.evaluate('navigator.userAgent')
+                persist()
+                p.goto(origin + '/privacy.html', wait_until='domcontentloaded', timeout=15000)
+                t = time.perf_counter()
+                seeded = p.evaluate('([ks,raws])=>{let n=0;for(let i=0;i<ks.length;i++){try{localStorage.setItem(ks[i],raws[i]);n++;}catch(e){if(i!==2||e.name!=="QuotaExceededError")throw e;break;}}return n;}', [keys, compact])
+                assert seeded in [2, 3]
+                r['seededLegacySlots'] = seeded
+                p.goto(origin + '/index.html', wait_until='domcontentloaded', timeout=30000)
+                ready(p, a.baseline_release, True)
+                native = records(p)
+                assert [x['raw'] for x in native] == compact[:seeded] + [None] * (3 - seeded)
+                ok(f'Exact {a.baseline_release} boots real IndexedDB and Service Worker from a disposable profile')
+                if seeded == 2:
+                    p.locator('#r23-entry [data-r23-manage-slot="3"]').click()
+                    p.locator('[data-r23-import]').set_input_files(str(fixtures[2]))
+                    p.wait_for_function('()=>!MFWCareerStorageStatus.pending() && MFWCareerBackup.available()')
+                    close_panel(p)
+                check_portable(p, records(p), expected)
+                ok('Three mature careers confirmed in native IndexedDB (10/25/50 seasons)')
+                before = records(p)
+                current[0] = stages[1]
+                activate(p, a.candidate_release)
+                assert records(p) == before
+                r['update36Ms'] = round((time.perf_counter() - t) * 1000)
+                ok(f'Actual {a.baseline_release} to {a.candidate_release} explicit PWA update retains all active and prior records')
+                other = setup_page(ctx)
+                other.goto(origin + '/index.html', wait_until='domcontentloaded')
+                other.locator('#mfw-writer-block[open]').wait_for(state='visible')
+                assert not other.evaluate('()=>mfCanPlay2915()')
+                assert records(p) == before
+                other.close()
+                ok('Native second-tab writer exclusion')
+                p.locator('#r23-entry [data-r23-slot="3"]').click()
+                p.locator('.r2482-screen').wait_for(state='visible')
+                p.locator('.r251032-career-rail [data-r23-tab="table"]').click()
+                p.locator('[data-r2482-screen="table"]').wait_for(state='visible')
+                close_panel(p)
+                assert records(p) == before
+                ok('Mature 50-season navigation is read-only')
+                ctx.set_offline(True)
+                p.reload(wait_until='domcontentloaded', timeout=60000)
+                ready(p, a.candidate_release, True)
+                assert records(p) == before
+                ok('Real offline reload via native Service Worker and IndexedDB')
+                p.locator('#r23-entry [data-r23-slot="1"]').click()
+                p.locator('.r251032-career-rail [data-r23-tab="match"]').click()
+                p.locator('[data-r23-act="bye"]:visible').first.wait_for(state='visible')
+                expected_next = p.evaluate('r=>MFR23Career.pack(MFR23Career.commandCurrent(MFR23Slots.decode(r),{type:"bye"}))', before[0]['raw'])
+                p.locator('[data-r23-act="bye"]:visible').first.click()
+                p.wait_for_function('()=>!MFWCareerStorageStatus.pending()')
+                after = records(p)
+                assert after[0]['previous'] == before[0]['raw']
+                assert after[1:] == before[1:]
+                check_portable(p, after, [sha(expected_next.encode()), *expected[1:]])
+                close_panel(p)
+                ok('Offline sporting command committed, previous copy retained and other slots untouched')
+                ctx.close()
+                ctx = launch()
+                ctx.set_offline(True)
+                for restored_page in ctx.pages:
+                    restored_page.close()
+                p = setup_page(ctx)
+                p.goto(origin + '/index.html', wait_until='domcontentloaded', timeout=60000)
+                ready(p, a.candidate_release, True)
+                assert records(p) == after
+                ok('Native browser process/profile restart retains offline progress')
+                # Preserve actual portable exports of confirmed new progress before reverting.
+                export_all(p,after,'before-rollback')
+                ok('All three active careers exported independently before rollback')
+                ctx.set_offline(False)
+                current[0]=rollback_stage
+                activate(p,a.rollback_release)
+                assert records(p)==after
+                check_portable(p,after,[sha(expected_next.encode()),*expected[1:]])
+                ok('Explicit new-release rollback preserves exact active and previous records, including progress made in FA1')
+                ctx.set_offline(True)
+                p.reload(wait_until='domcontentloaded',timeout=60000)
+                ready(p,a.rollback_release,True)
+                assert records(p)==after
+                ok('Rollback release boots offline with same native records')
+                ctx.close()
+                ctx=launch()
+                ctx.set_offline(True)
+                for restored_page in ctx.pages:
+                    restored_page.close()
+                p=setup_page(ctx)
+                p.goto(origin+'/index.html',wait_until='domcontentloaded',timeout=60000)
+                ready(p,a.rollback_release,True)
+                assert records(p)==after
+                export_all(p,after,'after-rollback')
+                assert [x['sha256'] for x in r['exports'][:3]]==[x['sha256'] for x in r['exports'][3:]]
+                ok('Rollback profile restart and three actual exports match pre-rollback hashes')
+                p.locator('#r23-entry [data-r23-manage-slot="1"]').click()
+                p.locator('[data-r251032-page-button="restore"]').click()
+                with p.expect_download(timeout=60000) as ev:
+                    p.locator('[data-r23-act="backup-previous"]:visible').click()
+                assert sha(Path(ev.value.path()).read_bytes()) == expected[0]
+                ok('Actual download of prior confirmed portable JSON')
+                p.locator('[data-r23-act="recover-previous"]:visible').click()
+                p.wait_for_function('()=>!MFWCareerStorageStatus.pending()')
+                restored = records(p)
+                assert restored[0] == {'raw': before[0]['raw'], 'previous': after[0]['raw']}
+                assert restored[1:] == before[1:]
+                check_portable(p, restored, expected)
+                ok('Confirmed native recovery preserves all three careers')
+                assert not r['errors'], r['errors']
+                r['estimate'] = p.evaluate('()=>navigator.storage.estimate()')
+                ctx.close()
+                r['status'] = 'PASS'
+        finally:
+            server.shutdown()
+            server.server_close()
+except Exception as e:
+    r['status'] = 'BLOCKED' if 'ERR_BLOCKED_BY_ADMINISTRATOR' in str(e) else 'FAIL'
+    r['failure'] = str(e)
+    print(str(e), flush=True)
+finally:
+    persist()
+raise SystemExit({'PASS': 0, 'BLOCKED': 2}.get(r['status'], 1))
