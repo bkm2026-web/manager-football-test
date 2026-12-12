@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const pwaAssets = [
+  'css/mfw-cx-live.css', 'js/mfw-cx-live.js',
   'ui-patch/mfw-ui-density-pass3.css', 'ui-patch/mfw-ui-density-pass3.js',
   'js/r25-adaptive-workspace.js', 'css/r25-adaptive-workspace.css',
   'js/r25-ui-workspace.js', 'css/r25-ui-workspace.css', 'js/r25-manage-workspace.js', 'css/r25-manage-workspace.css', 'js/r25-start-workspace.js', 'css/r25-start-workspace.css',

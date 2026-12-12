@@ -1,0 +1,163 @@
+/* MFW R25.10.36 CX5: native TEST workspace, additive to the already active PASS3.
+ * Loaded last from both actual entry pages. No game-state or route mutation. */
+body.mf-manager-only #r23-panel {
+  --mfw-cx-hit: 44px;
+  --mfw-cx-gap: 4px;
+  --mfw-cx-radius: 6px;
+  --mfw-cx-selection: color-mix(in srgb, var(--r2482-accent, #b6f34c) 15%, var(--surface, #162620));
+}
+/* The original controls remain the touch targets; compact the visible chrome. */
+body.mf-manager-only #r23-panel :is(.r251032-career-rail,.r251032-section-rail) {
+  gap: var(--mfw-cx-gap) !important;
+  padding: 3px !important;
+  border-radius: 8px;
+}
+body.mf-manager-only #r23-panel :is(.r251032-main-nav,.r251032-rail-footer,.r251032-page-nav,.r251032-market-nav) {
+  gap: 2px !important;
+}
+body.mf-manager-only #r23-panel :is(.r251032-career-rail,.r251032-section-rail) :is(.r251032-rail-item,.r251032-rail-toggle,.mfw128-shortcut) {
+  min-block-size: var(--mfw-cx-hit) !important;
+  min-inline-size: var(--mfw-cx-hit) !important;
+  padding: 4px 6px !important;
+  margin: 0 !important;
+  gap: 5px !important;
+  line-height: 1.15;
+  border-radius: var(--mfw-cx-radius);
+  box-shadow: none;
+}
+body.mf-manager-only #r23-panel .r251032-section-rail :is(.r251032-page-nav,.r251032-market-nav,.r251041-rail-action) button.r251032-rail-item {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border: 0 !important;
+  background-clip: border-box !important;
+  position: relative;
+  isolation: isolate;
+}
+body.mf-manager-only #r23-panel .r251032-section-rail :is(.r251032-page-nav,.r251032-market-nav,.r251041-rail-action) button.r251032-rail-item:is(:hover,[aria-selected=true],[aria-pressed=true],[aria-current=page])::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 5px 1px;
+  border-radius: 5px;
+  background: var(--mfw-cx-selection);
+}
+body.mf-manager-only #r23-panel .r251032-section-rail :is(.r251032-page-nav,.r251032-market-nav,.r251041-rail-action) button.r251032-rail-item:is([aria-selected=true],[aria-pressed=true],[aria-current=page])::before {
+  box-shadow: inset 0 -2px var(--r2482-accent, #b6f34c);
+}
+body.mf-manager-only #r23-panel .r251032-collapsed > :is(.r251032-career-rail,.r251032-section-rail) :is(.r251032-rail-item,.r251032-rail-toggle,.mfw128-shortcut) {
+  justify-content: center;
+  padding-inline: 0 !important;
+  gap: 0 !important;
+}
+body.mf-manager-only #r23-panel .r251032-section-layout:not(.mfw-adaptive-paired) > .r251032-section-rail { min-width: 0; }
+body.mf-manager-only #r23-panel :is(.r251032-section-layout,.r251032-filter-layout,.r251032-market-workspace).r251032-collapsed { --r251032-rail: 52px !important; }
+body.mf-manager-only #r23-panel .r251032-pages-body { padding: 5px !important; min-width: 0; min-height: 0; }
+/* Expanded menus: use the same inset selection as the league workspace. */
+body.mf-manager-only #r23-panel dialog.mfw128-menu[open] { gap: 4px; padding: 6px; border-radius: 8px; }
+body.mf-manager-only #r23-panel .mfw128-menu-grid { gap: 3px; }
+body.mf-manager-only #r23-panel .mfw128-menu-grid > .mfw128-option { min-height: 44px !important; padding: 4px 6px !important; border-radius: 6px; }
+body.mf-manager-only #r23-panel :is(.mfw128-option,.r24112-card-tabs>.r23-btn,.r24120-tactics-tabs>.r23-btn):is([aria-selected=true],[aria-pressed=true],[aria-current=page]) {
+  background: var(--mfw-cx-selection) !important; color: var(--ink) !important; box-shadow: inset 0 -2px var(--r2482-accent,#b6f34c); border-color: transparent !important;
+}
+/* Toolbar actions stay visible, sized to label rather than a full panel. */
+body.mf-manager-only #r23-panel :is(.r24114-list-toolbar,.r24114-league-toolbar,.r251041-inline-toolbar,.r24106-heading) {
+  gap: 4px !important;
+  padding-block: 0 !important;
+  min-height: 0 !important;
+  align-items: center;
+}
+body.mf-manager-only #r23-panel :is(.r24114-list-toolbar,.r24114-league-toolbar,.r24106-heading,.r24106-deadlines,.r24120-team-actions,.r24112-dialog-head) :is(button.r23-btn,button.r24112-open,button.mfw128-shortcut) {
+  box-sizing: border-box;
+  min-block-size: var(--mfw-cx-hit) !important;
+  min-inline-size: var(--mfw-cx-hit) !important;
+  inline-size: auto !important;
+  max-inline-size: 100%;
+  padding: 3px 7px !important;
+  margin: 0 !important;
+  line-height: 1.15;
+  border-radius: var(--mfw-cx-radius);
+}
+body.mf-manager-only #r23-panel .r24114-player-line { min-block-size: 44px !important; padding-block: 3px !important; }
+body.mf-manager-only #r23-panel .r24114-list-heading { padding-block: 3px !important; }
+body.mf-manager-only #r23-panel .r24106-deadlines { gap: 5px !important; }
+body.mf-manager-only #r23-panel .r24106-deadlines > div { min-width: 0; padding: 5px 6px !important; gap: 3px; }
+body.mf-manager-only #r23-panel .r24106-deadlines > div > :is(button,a) { justify-self: start; }
+/* Preserve tactical transport and pitch; no canvas changes or command replacement. */
+body.mf-manager-only #r23-panel .mfw109-room .mfw109-transport { gap: 2px !important; }
+body.mf-manager-only #r23-panel .mfw109-room .mfw109-transport button { min-block-size: 44px !important; min-inline-size: 44px !important; padding: 3px !important; border-radius: 5px; }
+body.mf-manager-only #r23-panel .r24114-match-controls { gap: 4px !important; padding: 4px !important; min-width: 0; min-height: 0; overflow-y: auto; }
+body.mf-manager-only #r23-panel .r24114-match-controls .r23-btn { min-block-size: 44px !important; min-inline-size: 44px !important; padding: 4px 6px !important; }
+/* Brand text supplied by the existing renderer's brand element. Do not change club identity. */
+body.mf-manager-only #r23-panel .r251042-dialog-brand { font-size: .68rem !important; line-height: 1.1; max-width: 40%; white-space: normal; text-align: right; }
+body.mf-manager-only #r23-panel .r24120-brand .r251042-career-subtitle { flex-wrap: wrap; column-gap: 4px; row-gap: 0; }
+body.mf-manager-only #r23-panel .r24120-brand .r251042-brand-mark { font-size: .66rem; letter-spacing: .025em; white-space: normal; }
+body.mf-manager-only #r23-panel .r251042-match-brand > .r251042-brand-mark { font-size: .68rem; white-space: normal; }
+/* Native full-window dialogs: the header stays on one row; content owns scrolling. */
+body.mf-manager-only #r23-panel dialog.r24112-dialog[open] {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+body.mf-manager-only #r23-panel dialog.r24112-dialog[open] > .r24112-dialog-head {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  width: 100%;
+  min-width: 0;
+  padding: 0 0 3px !important;
+}
+body.mf-manager-only #r23-panel dialog.r24112-dialog[open] > .r24112-dialog-head > h2 { flex: 1 1 auto; min-width: 0; margin: 0 !important; }
+body.mf-manager-only #r23-panel dialog.r24112-dialog[open] > .r24112-dialog-content { flex: 1 1 0 !important; min-height: 0 !important; min-width: 0 !important; align-content: start; overflow-y: auto; }
+body.mf-manager-only #r23-panel dialog.r251032-detail-dialog[open] > .r24112-dialog-content:has(> .r251032-detail-pages) { overflow: hidden !important; }
+body.mf-manager-only #r23-panel dialog.r251032-detail-dialog[open] .r251032-detail-pages { min-height: 0 !important; min-width: 0 !important; flex: 1 1 0 !important; align-content: start; }
+body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .r2411-identity-art { width: min(100%, 480px); margin: 4px auto; min-height: 72px; align-items: center; }
+body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .r2411-identity-art svg { max-width: 100%; max-height: min(135px, 42vh); }
+body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .r2411-swatches { margin-block: 3px; }
+body.mf-manager-only #r23-panel dialog.r24112-dialog[open] > .r24112-dialog-content:has(> .r24120-campus-layout) { display: flex !important; align-items: stretch; overflow: hidden !important; }
+body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .r24120-campus-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) !important; align-items: stretch !important; gap: 5px; min-height: 0; min-width: 0; }
+body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .r24120-campus { min-width: 0; min-height: 0; overflow: auto; }
+body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .r24120-campus-side { min-width: 0; min-height: 0; }
+body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .r259-campus-links { gap: 4px; }
+body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .r259-campus-links button { min-block-size: 44px !important; padding: 3px 6px !important; }
+@media (orientation: landscape) and (max-height: 450px) {
+  body.mf-manager-only #r23-panel .r251032-shell > .r24120-header { gap: 4px !important; padding: 1px 3px !important; }
+  body.mf-manager-only #r23-panel .r251032-shell > .r24120-header :is([data-r24120-menu],[data-r24120-home]) { min-block-size: 44px !important; min-inline-size: 44px !important; padding: 3px !important; }
+  body.mf-manager-only #r23-panel .r251032-section-layout:not(.r251032-collapsed):not(.mfw-adaptive-paired) { --r251032-rail: clamp(105px, 18vw, 145px); }
+  body.mf-manager-only #r23-panel .r24120-campus-side.r251032-section-layout:not(.r251032-collapsed) { --r251032-rail: 106px; }
+  body.mf-manager-only #r23-panel .r24106-deadlines > div { padding: 3px 5px !important; }
+  body.mf-manager-only #r23-panel dialog.r24112-dialog[open] { padding: max(4px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); }
+}
+/* Portrait is a rotation-only gate at EVERY width, including ordinary phones.
+ * CSS applies before the game scripts run. The native modal adds focus isolation. */
+@media (orientation: portrait) {
+  html:has(body.mf-manager-only), body.mf-manager-only { overflow: hidden !important; }
+  body.mf-manager-only > :not(#mf-landscape-gate):not(script):not(style),
+  body.mf-manager-only > :not(#mf-landscape-gate):not(script):not(style) *,
+  body.mf-manager-only dialog:not(#mf-landscape-gate) { visibility: hidden !important; pointer-events: none !important; }
+  body.mf-manager-only #mf-landscape-gate { display: flex !important; visibility: visible !important; pointer-events: auto !important; }
+}
+@media (orientation: landscape) {
+  body.mf-manager-only #mf-landscape-gate:not([open]) { display: none !important; }
+}
+/* Menu vs Back: distinct visual glyphs, identical original targets/handlers. */
+body.mf-manager-only #r23-panel .r24120-header [data-r24120-menu]:has(svg) { position: relative; }
+body.mf-manager-only #r23-panel .r24120-header [data-r24120-menu] > svg { opacity: 0; }
+body.mf-manager-only #r23-panel .r24120-header [data-r24120-menu]:has(svg)::after {
+  content: ''; pointer-events: none; position: absolute;
+  inset-inline-start: 50%; inset-block-start: 50%;
+  width: 18px; height: 2px; border-radius: 1px;
+  transform: translate(-50%, -50%); background: currentColor;
+  box-shadow: 0 -5px currentColor, 0 5px currentColor;
+}
+@media (orientation: portrait) {
+  body.mf-manager-only dialog:not(#mf-landscape-gate)::backdrop { visibility: hidden !important; }
+}
