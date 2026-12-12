@@ -161,3 +161,102 @@ body.mf-manager-only #r23-panel .r24120-header [data-r24120-menu]:has(svg)::afte
 @media (orientation: portrait) {
   body.mf-manager-only dialog:not(#mf-landscape-gate)::backdrop { visibility: hidden !important; }
 }
+
+/* CX5 Hotfix 2 - player information density, shared across native workspaces.
+ * Compact passive information; keep independent action targets and existing flow. */
+body.mf-manager-only #r23-panel :is(.r23-player-list,.r24104-offers,.r24104-squad-list,.r24104-player-head,.r23-player-top) {
+  gap: 4px !important;
+}
+body.mf-manager-only #r23-panel :is(.r23-player,.r23-offer,.r24112-player-row) {
+  padding: 3px 6px !important;
+  margin-block: 0 !important;
+  gap: 4px !important;
+  box-sizing: border-box;
+}
+body.mf-manager-only #r23-panel .r24130-shell .r24114-list-row { padding: 0 !important; }
+body.mf-manager-only #r23-panel :is(.r24130-shell,.r24112-dialog) :is(.r24114-player-line,.r24114-list-heading) {
+  padding: 2px 6px !important;
+  gap: 4px !important;
+}
+body.mf-manager-only #r23-panel :is(.r24114-player-line,.r24112-player-row>.r24112-open) {
+  min-block-size: 44px !important;
+}
+body.mf-manager-only #r23-panel .r24114-player-line[data-position] { padding-inline-start: 6px !important; }
+body.mf-manager-only #r23-panel .r24112-player-row>.r24112-open { padding: 2px 6px !important; inline-size: auto !important; }
+body.mf-manager-only #r23-panel .r24114-player-line [data-field=ovr]>b { min-width: 24px; height: auto; min-height: 22px; padding: 1px 3px !important; }
+body.mf-manager-only #r23-panel :is(.r24104-roster-summary,.r24104-player-kpis,.r24104-offer-money) {
+  gap: 3px !important;
+  margin-block: 2px !important;
+}
+body.mf-manager-only #r23-panel .r24130-shell .r24114-profile-details .r24104-player-kpis>div,
+body.mf-manager-only #r23-panel :is(.r24104-roster-summary,.r24104-player-kpis,.r24104-offer-money)>div {
+  padding: 2px 5px !important;
+  gap: 2px !important;
+  min-height: 0 !important;
+}
+body.mf-manager-only #r23-panel :is(.r24130-shell,.r24112-dialog) .r24114-profile-layout { gap: 5px !important; }
+body.mf-manager-only #r23-panel :is(.r24130-shell,.r24112-dialog) .r24114-profile-identity {
+  padding: 5px 6px !important;
+  gap: 4px !important;
+  align-content: start !important;
+}
+body.mf-manager-only #r23-panel .r24114-profile-identity .r24104-player-head { gap: 4px !important; }
+body.mf-manager-only #r23-panel .r24130-profile-club { padding-bottom: 3px !important; gap: 4px !important; }
+body.mf-manager-only #r23-panel :is(.r24130-shell,.r24112-dialog) .r24114-profile-details { gap: 4px !important; }
+body.mf-manager-only #r23-panel :is(.r24130-shell,.r24112-dialog) .r24121-profile-facts {
+  padding: 3px 5px !important;
+  gap: 3px 8px !important;
+}
+body.mf-manager-only #r23-panel .r24121-profile-facts>div { padding-bottom: 2px !important; gap: 1px !important; }
+body.mf-manager-only #r23-panel :is(.r24121-player-readiness,.r24104-comparison,.r251-sport-profile,.r251-development,.r251-targets,.r253-dynamics,.mfw-adaptive-player-pane) {
+  padding: 4px 6px !important;
+  margin-block: 2px !important;
+  gap: 4px !important;
+  align-content: start;
+}
+body.mf-manager-only #r23-panel :is(.r23-attributes,.r251-development-summary,.r251-progress,.r251-skill-values,.mfw110-player,.mfw110-metrics,.r24104-watch-actions,.r24104-deal .r24-market-actions) {
+  gap: 3px 6px !important;
+  margin-block: 2px !important;
+}
+body.mf-manager-only #r23-panel :is(.r24104-profile,.r24-player-manage) { margin-block: 2px !important; padding-block: 0 !important; }
+body.mf-manager-only #r23-panel :is(.r24104-deal,.r24-player-manage,.mfw110-player,[data-r247d4-registration],.mfw111-youth-toolbar) .r23-field { margin-block: 2px !important; gap: 2px !important; }
+body.mf-manager-only #r23-panel :is(.r24104-deal,.r24-player-manage,.mfw110-player,.r24104-watch-actions,.r257-discovery-actions,.r252-academy-table,[data-r247d-report],.mfw-adaptive-player-pane) :is(button.r23-btn,select) {
+  box-sizing: border-box;
+  min-height: 44px !important;
+  min-width: 44px !important;
+  padding: 2px 6px !important;
+  margin-block: 0 !important;
+}
+body.mf-manager-only #r23-panel :is(.r251-targets,.r252-academy-table) :is(th,td) {
+  padding: 2px 4px !important;
+  line-height: 1.2;
+}
+body.mf-manager-only #r23-panel .r252-academy-kpis { gap: 3px 8px !important; margin-block: 2px !important; }
+body.mf-manager-only #r23-panel .r252-academy-table summary { min-height: 44px; padding: 2px 4px !important; align-content: center; box-sizing: border-box; }
+body.mf-manager-only #r23-panel :is([data-r257-discovered],[data-r247d-report],.r24120-bench>div,.r247d4-check,.r23-contributors>p) {
+  padding: 2px 5px !important;
+  gap: 4px !important;
+  margin-block: 0 !important;
+}
+body.mf-manager-only #r23-panel .r247d4-check { min-height: 44px; }
+body.mf-manager-only #r23-panel .r23-contributors { margin-block: 3px !important; padding-block: 3px !important; }
+body.mf-manager-only #r23-panel :is(.r23-lineups,.r23-sub-details[open] .r23-lineups) { gap: 3px !important; margin-block: 2px !important; }
+/* Tactical pitch tokens retain their native spatial dimensions. Only padding changes. */
+body.mf-manager-only #r23-panel .r24120-pitch .r24120-pitch-player { padding: 2px 3px !important; gap: 1px !important; }
+body.mf-manager-only #r23-panel :is(.r23-player,.r23-offer,.r24114-profile-details,.mfw-adaptive-player-pane,[data-r247d-report]) :is(p,.r23-note) { margin-block: 2px !important; }
+body.mf-manager-only #r23-panel :is([data-r256-negotiation],[data-r257-target],[data-r256-renew],[data-r257-report],[data-mfw112-thread]) {
+  padding: 4px 6px !important;
+  margin-block: 2px !important;
+  gap: 4px !important;
+}
+body.mf-manager-only #r23-panel :is(.r24104-profile,.r24-player-manage,.r23-xi-details,.r23-sub-details,[data-r247d4-list])>summary {
+  padding: 2px 4px !important;
+  min-height: 44px !important;
+  align-content: center;
+  box-sizing: border-box;
+}
+body.mf-manager-only #r23-panel :is(.r23-lineups,[data-r256-negotiation],[data-r257-target],[data-r256-renew],[data-r257-report],[data-mfw112-thread]) :is(button.r23-btn,select) {
+  min-height: 44px !important;
+  padding: 2px 6px !important;
+  margin-block: 0 !important;
+}
