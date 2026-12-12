@@ -1,3 +1,9 @@
+# MFW — Rule of 3 (12.12.2026)
+
+Direcția globală a produsului: maximum trei niveluri de progresie vizibile — **Basic / Medium / Advanced** — pentru fiecare funcționalitate, fără subniveluri mascate. Una sau două trepte sunt suficiente dacă au sens. Toate propunerile noi urmează [regula normativă și planul de audit](advanced-evolution-ii/RULE-OF-3.md). Inventarul inițial identifică scările 1–5 ale stadionului, academiei, antrenamentului și centrului medical; acestea necesită consolidare reală și compatibilitate istorică. P2C: maximum trei strategii alternative de sponsorizare, fără creșteri fictive de suporteri. O singură carieră și un singur motor. Conformitatea runtime nu este încă implementată; producția HOLD și gate-urile existente neschimbate.
+
+---
+
 # R25.10.35 — Native Storage Acceptance & Release Gate
 
 Candidat cumulativ, baza exactă .34 (4.546 fișiere, CRC PASS). Motor unic .25, carieră .33, codec, schema IndexedDB și economie neschimbate. Remediere pornire fail-closed după notificări repetate și anulare upgrade IDB întârziat. Panou compact de recuperare, retry și exporturi brute vechi per slot, avertisment explicit, RO/EN, 8 teme. Regresie 297/297, static 4/4, teste dedicate noi 3/3 (0/3 înainte de remediere), Chromium model IDB 18/18 noi + 18/18 regresie, 11/11 worker VM, 68/74 resurse cache identice SHA-256. S10/S25/S50 deschise și navigate fără mutații, benchmark CPU local. Gate nativ .33→.34→.35 pregătit, dar blocat la prima navigare `ERR_BLOCKED_BY_ADMINISTRATOR`, 0 probe native; fără Android, HTTPS/PWA instalată sau cotă reală validată. Raport `docs/r25-10-35-release.md`, dovezi `docs/r25-10-35-qa/`, procedură `docs/r25-10-35-release-gate.md`. HOLD până la acceptare nativă și acord explicit. Backup JSON înainte/după; nu șterge datele site-ului. NEXT: test efectiv Codex pe mediu autorizat + feedback telefon, remedieri doar pe dovezi. ZIP cumulativ, raport MD și HANDOVER.docx separat și în repo. Fără publicare sau merge.
