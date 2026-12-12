@@ -58,3 +58,53 @@ jobs:
           path: ${{ runner.temp }}/mfw-independent-import/
           retention-days: 14
           if-no-files-found: warn
+
+  direct-legacy:
+    name: G04 - exact .33 to FA1 direct native migration
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c22e0d93cb6df6c762ab8002096311b057814d18
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: d7037f5e22c31369a65a25dced1a98c3ec490d5f
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preflight and browser setup
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-fa1-direct-legacy"
+          python -m py_compile harness/scripts/check-mfw-fa1-direct-legacy.py 2>&1 | tee "$RUNNER_TEMP/mfw-fa1-direct-legacy/preflight.log"
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          echo "MF_CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
+      - name: Direct legacy migration with intact career data
+        shell: bash
+        run: |
+          set -o pipefail
+          [[ "$(git -C candidate rev-parse HEAD)" == "c22e0d93cb6df6c762ab8002096311b057814d18" && "$(git -C baseline rev-parse HEAD)" == "d7037f5e22c31369a65a25dced1a98c3ec490d5f" && "$(git -C harness rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          python harness/scripts/check-mfw-fa1-direct-legacy.py candidate baseline "$RUNNER_TEMP/mfw-fa1-direct-legacy/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-fa1-direct-legacy/native.log"
+      - name: Preserve direct legacy evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mfw-fa1-direct-legacy-${{ github.run_id }}
+          path: ${{ runner.temp }}/mfw-fa1-direct-legacy/
+          retention-days: 14
+          if-no-files-found: warn
