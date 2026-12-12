@@ -1,0 +1,100 @@
+"""Stage 1 practical UI, two representative configurations. Injected real assets and isolated storage."""
+import importlib.util
+import json
+import os
+import sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.parent.mkdir(parents=True,exist_ok=True)
+spec=importlib.util.spec_from_file_location('helpers',root/'scripts/check-r25-10-3-2-ui-browser.py')
+h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
+report={'status':'RUNNING','checks':[],'errors':[],'limits':'Chromium injected real UI; synthetic local storage; not Android or installed PWA'}
+def save():out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+def ok(label):report['checks'].append(label);print('PASS '+label,flush=True);save()
+def raw(p):return p.evaluate('keys=>keys.map(k=>localStorage.getItem(k))',h.SLOT_KEYS)
+def snapshot(p):return p.evaluate('k=>MFR23Career.unpack(localStorage.getItem(k))',h.SLOT_KEYS[0])
+def nav(p,tab):p.locator(f'.r251032-career-rail [data-r23-tab="{tab}"]').click()
+try:
+ with sync_playwright() as pw:
+  b=pw.chromium.launch(executable_path=os.environ.get('MF_CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
+  report['browser']=b.version
+  for lang,w,he,touch in [('ro',800,360,True),('en',1366,768,False)]:
+   ctx=b.new_context(viewport={'width':w,'height':he},has_touch=touch,is_mobile=touch,service_workers='block',reduced_motion='reduce')
+   ctx.route('**/*',lambda route:route.abort())
+   p=h.boot(ctx,root,report['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':'compact'})
+   try:
+    # Every fixture uses real domain commands, never fabricated progress.
+    p.evaluate("""keys=>{
+     const C=MFR23Career,make=()=>C.createCurrent({country:'AND',manager:'QA',name:'Growth QA',seed:42,color:'#15803d'}),go=(s,type,p={})=>C.commandCurrent(s,{type,...p});
+     const fresh=make();let s=go(fresh,'academy-promote',{id:C.academy(fresh).players.find(v=>v.canPromote).player.id});
+     s=go(s,'club-invest',{target:'coach'});const project=C.clubBasic(s).advanced.projects[0];
+     while(C.calendarClock(s).day<project.dueDay)s=go(C.fixture(s)?go(s,'kickoff',{mode:'full'}):go(s,'bye'),'next');
+     s=go(s,'club-complete',{project:project.id});s=go(s,'squad-training',{focus:'recovery'});
+     if(C.trainingRecommendation(s)?.focus!=='balanced')throw Error('Fixture lacks balanced recommendation');
+     localStorage.setItem(keys[0],C.pack(s));localStorage.setItem(keys[1],C.pack(fresh));window.dispatchEvent(new StorageEvent('storage',{key:null}));
+    }""",h.SLOT_KEYS)
+    before=raw(p)
+    p.locator('#r23-entry [data-r23-slot="2"]').click()
+    nav(p,'club')
+    growth=p.locator('.mfw-growth-club[data-mfw-growth="none"]:visible')
+    growth.wait_for()
+    assert raw(p)==before
+    nav(p,'home')
+    assert p.locator('.r2482-next [data-r23-tab="match"]:visible').count()==1
+    assert raw(p)==before
+    p.locator('#r23-panel .r23-top [data-r23-act="close"]').click()
+    ok(lang+': new career, no invented milestone, next match directly accessible; all slots unchanged')
+    p.locator('#r23-entry [data-r23-slot="1"]').click()
+    nav(p,'club')
+    p.locator('.mfw-growth-club[data-mfw-growth="project"]:visible').wait_for()
+    assert raw(p)==before
+    p.locator('[data-r246-club] > .r24112-open:visible').click()
+    campus=p.locator('dialog[open]:has([data-r251032-pages="campus:sections"])')
+    campus.locator('[data-r251032-pages="campus:sections"] > .r251032-section-rail > nav > button').nth(1).click()
+    campus.locator('[data-r259-open="staff"]:visible').click()
+    staff=p.locator('dialog[data-r24112-key="club:r259:staff"][open]')
+    staff.wait_for()
+    contract=staff.locator('[data-mfw113-staff] [data-r23-act="staff-contract"]').first
+    row=contract.locator('..')
+    assert ('Sold după taxă' if lang=='ro' else 'Cash after fee') in row.inner_text()
+    assert ('Până la' if lang=='ro' else 'Until') in row.inner_text()
+    assert staff.locator('[data-mfw113-staff] [data-r23-act="staff-contract"]').count()==3
+    assert raw(p)==before
+    contract.scroll_into_view_if_needed()
+    p.once('dialog',lambda d:d.dismiss());contract.click();assert raw(p)==before
+    old=snapshot(p)
+    p.once('dialog',lambda d:d.accept());contract.click()
+    p.wait_for_function('k=>MFR23Career.unpack(localStorage.getItem(k)).rev>'+str(old['rev']),arg=h.SLOT_KEYS[0])
+    new=snapshot(p);event=new['clubBasic']['events'][-1]
+    assert event['kind']=='staff-contract'
+    assert new['finance']['balance']==old['finance']['balance']-event['fee']
+    assert len(new['finance']['entries'])==len(old['finance']['entries'])+1
+    assert raw(p)[1:]==before[1:]
+    ok(lang+': actual project milestone, clear terms, cancelled contract unchanged, confirmed fee once')
+    for _ in range(6):
+     if not p.locator('dialog[open]').count():break
+     p.keyboard.press('Escape')
+    nav(p,'messages')
+    rec=p.locator('[data-r247-briefing] details')
+    if rec.count() and not rec.first.evaluate('e=>e.open'):rec.first.locator('summary').click()
+    apply=p.locator('[data-mfw-growth-apply]:visible').first
+    apply.wait_for(state='visible')
+    old=snapshot(p);apply.click()
+    p.wait_for_function('k=>MFR23Career.unpack(localStorage.getItem(k)).rev>'+str(old['rev']),arg=h.SLOT_KEYS[0])
+    new=snapshot(p)
+    assert new['squad']['teamFocus']=='balanced' and new['rev']==old['rev']+1
+    assert raw(p)[1:]==before[1:]
+    nav(p,'home')
+    match=p.locator('.r2482-next [data-r23-tab="match"]:visible')
+    assert match.count()==1
+    match.click()
+    p.locator('[data-r2482-screen="match"]:visible').wait_for()
+    ok(lang+': applied actual training recommendation and returned to match without mandatory tasks')
+    p.screenshot(path=str(out.parent/('stage1-'+lang+'.png')))
+   finally:ctx.close()
+  b.close()
+ assert not report['errors'],report['errors']
+ report['status']='PASS'
+except Exception as error:
+ report['status']='FAIL';report['failure']=str(error);raise
+finally:save()

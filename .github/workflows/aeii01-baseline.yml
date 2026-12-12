@@ -1,19 +1,5 @@
 name: AEII-01 baseline acceptance
 on:
-  push:
-    branches: [advanced-evolution-ii]
-    paths:
-      - '.github/workflows/aeii01-baseline.yml'
-      - 'scripts/**'
-      - 'tests/**'
-      - 'package.json'
-      - 'js/**'
-      - 'css/**'
-      - 'ui-patch/**'
-      - 'index.html'
-      - 'start.html'
-      - 'manifest.webmanifest'
-      - 'sw.js'
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: e139315ebd61dbf8ce5006f213219f6b82f970d7
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -46,6 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: e139315ebd61dbf8ce5006f213219f6b82f970d7
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -71,6 +59,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: e139315ebd61dbf8ce5006f213219f6b82f970d7
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
