@@ -209,6 +209,23 @@
     for(const d of panel.querySelectorAll('dialog[data-r24112-key="match:more"],dialog[data-r24112-key="table:sections"],dialog[data-r24112-key="squad:team-actions"]')){const content=d.querySelector(':scope > .r24112-dialog-content'),strip=content?.querySelector(':scope > .r24112-strip');if(strip){d.classList.add('r251032-detail-dialog');launcherGroups(content,strip,'sections:'+d.dataset.r24112Key);}}
   }
   // Split only semantic sibling blocks. Original form and transaction ancestors stay intact.
+  function hasPageContent(node) {
+    if(node.nodeType===3)return !!node.textContent.trim();
+    if(node.nodeType!==1||node.matches('h2,h3,summary,script,style,template,[hidden]'))return false;
+    if(node.matches('button,a[href],input:not([type=hidden]),select,textarea,canvas,svg,img,video,audio,progress,meter'))return true;
+    return [...node.childNodes].some(hasPageContent);
+  }
+  function usefulGroups(groups) {
+    const useful=[],pending=[];
+    for(const g of groups){
+      const prior=useful.at(-1);
+      if(g.nodes.some(hasPageContent)){
+        if(pending.length)g.nodes.unshift(...pending.splice(0));
+        if(prior&&prior.label===g.label)prior.nodes.push(...g.nodes);else useful.push(g);
+      }else if(prior)prior.nodes.push(...g.nodes);else pending.push(...g.nodes);
+    }
+    return useful;
+  }
   function semanticGroups(target) {
     const groups=[];let current=null;
     const start=(label,node)=>{current={label,nodes:[]};groups.push(current);if(node)current.nodes.push(node);};
@@ -218,11 +235,19 @@
       else if(node.nodeType===1&&node.matches('section,details')&&node.querySelector(':scope > h2,:scope > h3,:scope > summary')){start(node.querySelector(':scope > h2,:scope > h3,:scope > summary').textContent.trim(),node);if(node.tagName==='DETAILS')node.open=true;}
       else{if(!current)start(tr('Prezentare','Overview'));current.nodes.push(node);}
     }
-    return groups.filter(g=>g.nodes.some(n=>n.nodeType===1&&!n.matches('h2,h3')||n.nodeType===3&&n.textContent.trim()));
+    return usefulGroups(groups);
+  }
+  function singleIdentity(d,content) {
+    if(!d.parentElement?.matches('.r24112-identity-tile')||!content.querySelector(':scope > .r2411-identity-art')||!content.querySelector(':scope > .r2411-swatches'))return false;
+    d.classList.add('mfw-cx-identity-single');
+    const headings=[...content.querySelectorAll(':scope > h2')];
+    if(headings.length>1&&headings[0].textContent.trim()===d.getAttribute('aria-label'))headings[0].classList.add('mfw-cx-identity-repeat');
+    return true;
   }
   function detailPages(panel) {
     for(const d of panel.querySelectorAll('.r24112-dialog:not(.r24114-profile-dialog):not(.r251041-inline-stub)')){
       const content=d.querySelector(':scope > .r24112-dialog-content');if(!content||content.classList.contains('r251032-section-layout')||content.querySelector('.r251032-section-layout')||content.querySelector('.r24120-tactics-layout,.r24120-campus-layout'))continue;
+      if(singleIdentity(d,content))continue;
       let target=content;
       const elements=[...content.children];if(elements.length===1&&elements[0].matches('section,div,details')&&!elements[0].matches('.r24112-strip'))target=elements[0];
       const groups=semanticGroups(target);if(groups.length>1){d.classList.add('r251032-detail-dialog');makePages(target,groups,'detail:'+d.dataset.r24112Key);target.classList.add('r251032-detail-pages');}
