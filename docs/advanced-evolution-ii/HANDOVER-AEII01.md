@@ -1,0 +1,18 @@
+# MFW — HANDOVER AEII-01 / checkpoint 1
+Repository: https://github.com/bkm2026-web/manager-football-test
+Ramură: advanced-evolution-ii. Test rămâne separat la 3786990485dad095a5a1e379dee6ce1657613abf.
+
+Într-o sesiune nouă verifică HEAD și citește docs/advanced-evolution-ii/{ROADMAP.md,STATUS.md,ARCHITECTURE.md,RAPORT-AEII01.md}. AGENTS.md și HANDOVER.md rădăcină conțin istoric; acest checkpoint nu le șterge. Verifică ultima execuție Actions pentru commit-ul de QA; descarcă artefactele și atașează rezultate reale, cu SHA și mediu. Dacă nu există rulare, nu declara PASS.
+
+Comenzi din checkout integral:
+```sh
+npm run test:aeii-baseline
+npm test
+npm run test:rc-worker
+npm run test:aeii-ui
+git worktree add --detach /tmp/mfw-r251035 f24f93ccbbdbcfde71e82afca5c65f0d9c70c778
+python3 scripts/check-r25-10-36-native.py . /tmp/mfw-r251035 /tmp/mfw-aeii01-native.json --candidate-release 3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6
+```
+Browser: Python Playwright și Chromium aprobat; MF_CHROMIUM sau --chromium pentru testele care cer executabil. Folosește un director worktree nou dacă există deja. Nu utiliza profilele personale și nu șterge date de site.
+
+NEXT: investighează rezultate CI, remediază doar pe dovezi, audit semantic + UI real, acceptare fizică A01–A12 din docs/r25-10-35-release-gate.md, adaptate candidatului actual fără eliminarea probelor. Recuperează .34 autentic pentru lanțul complet, nu substitui .35 drept .34. Menține HOLD la lipsa dovezilor. Doar după acceptarea AEII-01 începe AEII-02: Calendar & Sporting Time Advanced. Nicio publicare/merge; nu modifica Test sau schema de salvare în acest checkpoint.

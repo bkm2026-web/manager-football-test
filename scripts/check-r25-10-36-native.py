@@ -10,11 +10,15 @@ ap.add_argument('root', type=Path)
 ap.add_argument('baseline', type=Path)
 ap.add_argument('report', type=Path)
 ap.add_argument('--chromium', default=os.environ.get('MF_CHROMIUM', '/usr/bin/chromium'))
+ap.add_argument('--candidate-release', help='Exact full release identifier for a newer candidate; historical .36 default retained')
 a = ap.parse_args()
 root = a.root.resolve()
+candidate = a.candidate_release or 'r25.10.36'
+if a.candidate_release and not re.fullmatch(r'[a-z0-9.-]+', candidate):
+    ap.error('--candidate-release must be a full lowercase release identifier')
 out = a.report.resolve()
 out.parent.mkdir(parents=True, exist_ok=True)
-r = {'status': 'RUNNING', 'checks': [], 'errors': [], 'limits': 'Disposable local Chromium, real loopback HTTP and native APIs; no public origin, no Android/PWA install UI acceptance.', 'physicalReleaseGate': 'HOLD'}
+r = {'status': 'RUNNING', 'checks': [], 'errors': [], 'limits': 'Disposable local Chromium, real loopback HTTP and native APIs; no public origin, no Android/PWA install UI acceptance.', 'physicalReleaseGate': 'HOLD', 'candidateExpected': candidate, 'candidateMatch': 'exact' if a.candidate_release else 'historical suffix'}
 keys = ['mf.r23.1.preview.career', 'mf.r23.1.preview.career.2', 'mf.r23.1.preview.career.3']
 sha = lambda b: hashlib.sha256(b).hexdigest()
 
@@ -38,7 +42,8 @@ def close_panel(p):
     p.locator('#r23-entry').wait_for(state='visible')
 
 def ready(p, suffix, db=False):
-    probes = [('release', 's=>document.querySelector(\'meta[name="mf-release"]\')?.content.endsWith(s)', suffix), ('writer and slot', '()=>window.mfCanPlay2915?.() && document.querySelector(\'#r23-entry [data-r23-manage-slot="1"]\')', None)]
+    release_check = 's=>document.querySelector(\'meta[name="mf-release"]\')?.content===s' if a.candidate_release is not None and suffix == candidate else 's=>document.querySelector(\'meta[name="mf-release"]\')?.content.endsWith(s)'
+    probes = [('release', release_check, suffix), ('writer and slot', '()=>window.mfCanPlay2915?.() && document.querySelector(\'#r23-entry [data-r23-manage-slot="1"]\')', None)]
     if db:
         probes.append(('native storage', '()=>window.MFWCareerStorageStatus?.mode()==="indexeddb" && !MFWCareerStorageStatus.pending()', None))
     probes.append(('offline cache', '()=>!!navigator.serviceWorker.controller && MFWRelease.status().state==="ready"', None))
@@ -73,10 +78,11 @@ try:
         work = Path(tmp)
         stages = [work / f'r{i}' for i in [35, 36]]
         r['staging'] = []
-        for source, dest, suffix in zip([a.baseline.resolve(), root], stages, ['r25.10.35', 'r25.10.36']):
+        for source, dest, suffix in zip([a.baseline.resolve(), root], stages, ['r25.10.35', candidate]):
             build = subprocess.run(['node', str(source / 'scripts/build-r25-10-27-staging.mjs'), str(source), str(dest)], check=True, capture_output=True, text=True)
             meta = json.loads(build.stdout)
-            assert meta['release'].endswith(suffix), meta
+            expected_exact = source == root and a.candidate_release is not None
+            assert (meta['release'] == suffix if expected_exact else meta['release'].endswith(suffix)), meta
             r['staging'].append({'release': meta['release'], 'files': meta['files']})
         fixtures = [root / f'docs/r25-10-33-qa/fixtures/season-{i}.json' for i in [10, 25, 50]]
         expected = [sha(x.read_bytes()) for x in fixtures]
@@ -131,10 +137,10 @@ try:
                 ok('Three mature careers confirmed in native IndexedDB (10/25/50 seasons)')
                 before = records(p)
                 current[0] = stages[1]
-                activate(p, 'r25.10.36')
+                activate(p, candidate)
                 assert records(p) == before
                 r['update36Ms'] = round((time.perf_counter() - t) * 1000)
-                ok('Actual .35 to .36 explicit PWA update retains all active and prior records')
+                ok('Actual .35 to candidate explicit PWA update retains all active and prior records')
                 other = setup_page(ctx)
                 other.goto(origin + '/index.html', wait_until='domcontentloaded')
                 other.locator('#mfw-writer-block[open]').wait_for(state='visible')
@@ -151,7 +157,7 @@ try:
                 ok('Mature 50-season navigation is read-only')
                 ctx.set_offline(True)
                 p.reload(wait_until='domcontentloaded', timeout=60000)
-                ready(p, 'r25.10.36', True)
+                ready(p, candidate, True)
                 assert records(p) == before
                 ok('Real offline reload via native Service Worker and IndexedDB')
                 p.locator('#r23-entry [data-r23-slot="1"]').click()
@@ -173,7 +179,7 @@ try:
                     restored_page.close()
                 p = setup_page(ctx)
                 p.goto(origin + '/index.html', wait_until='domcontentloaded', timeout=60000)
-                ready(p, 'r25.10.36', True)
+                ready(p, candidate, True)
                 assert records(p) == after
                 ok('Native browser process/profile restart retains offline progress')
                 p.locator('#r23-entry [data-r23-manage-slot="1"]').click()
