@@ -1,3 +1,11 @@
+# R25.10.36 — Interfață adaptivă pentru carieră
+
+Candidat local peste f24f93c din bkm2026-web/manager-football-test, ramura Test. Interfața folosește navigare jos în portret, rail compact pe două coloane în landscape scund și afișează patru meciuri complete la 732 × 292. Actualizarea nativă .35 → .36 și recuperarea au trecut în Chromium local.
+
+Advanced OPEN · release HOLD. Pentru acceptarea completă sunt necesare arhiva exactă .34, testarea pe Android/HTTPS și aprobarea proprietarului. Păstrează exporturile JSON și datele browserului. Raport, matrice, capturi și loguri în docs/r25-10-36-release.md și docs/r25-10-36-qa/.
+
+---
+
 # R25.10.35 — Native Storage Acceptance & Release Gate
 
 Candidat cumulativ, baza exactă .34 (4.546 fișiere, CRC PASS). Motor unic .25, carieră .33, codec, schema IndexedDB și economie neschimbate. Remediere pornire fail-closed după notificări repetate și anulare upgrade IDB întârziat. Panou compact de recuperare, retry și exporturi brute vechi per slot, avertisment explicit, RO/EN, 8 teme. Regresie 297/297, static 4/4, teste dedicate noi 3/3 (0/3 înainte de remediere), Chromium model IDB 18/18 noi + 18/18 regresie, 11/11 worker VM, 68/74 resurse cache identice SHA-256. S10/S25/S50 deschise și navigate fără mutații, benchmark CPU local. Gate nativ .33→.34→.35 pregătit, dar blocat la prima navigare `ERR_BLOCKED_BY_ADMINISTRATOR`, 0 probe native; fără Android, HTTPS/PWA instalată sau cotă reală validată. Raport `docs/r25-10-35-release.md`, dovezi `docs/r25-10-35-qa/`, procedură `docs/r25-10-35-release-gate.md`. HOLD până la acceptare nativă și acord explicit. Backup JSON înainte/după; nu șterge datele site-ului. NEXT: test efectiv Codex pe mediu autorizat + feedback telefon, remedieri doar pe dovezi. ZIP cumulativ, raport MD și HANDOVER.docx separat și în repo. Fără publicare sau merge.

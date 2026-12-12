@@ -1309,7 +1309,7 @@ body.mf-manager-only #r23-panel .r24120-drawer .r2482-more{display:none!importan
 #mf-landscape-gate button{min-height:44px;padding:10px 24px;border-radius:8px;border:1px solid #91ef9d;background:#91ef9d;color:#10271d;font:700 1rem system-ui,sans-serif}
 #mf-landscape-gate button:focus-visible{outline:2px solid white;outline-offset:3px}
 #mf-rotate-help{color:#b4ccc0;font-size:.8rem}
-@media (orientation:portrait){
+@media (orientation:portrait) and (min-width:640px){
  body.mf-manager-only{overflow:hidden!important}
  body.mf-manager-only>:not(#mf-landscape-gate):not(script):not(style),body.mf-manager-only dialog:not(#mf-landscape-gate){visibility:hidden!important;pointer-events:none!important}
  body.mf-manager-only #mf-landscape-gate{display:flex!important;visibility:visible!important;pointer-events:auto!important}

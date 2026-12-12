@@ -1,0 +1,257 @@
+{
+  "status": "PASS",
+  "runtime": "v24.22.3",
+  "iterations": 5,
+  "limits": "Node CPU timings in this container; no native IndexedDB IO, phone FPS or battery claims.",
+  "fixtures": [
+    {
+      "completedSeasons": 10,
+      "sha256": "a729dd4137edbebde5dc8d8b764476c760e36539bc659e8bd32034601c91ca5f",
+      "portableBytes": 2039344,
+      "compactBytes": 534132,
+      "nextCommand": "bye",
+      "nextSha256": "84a46135969f76a3f70e0790ba7dfdfd458f8abcc146b4fc99774070c8352495",
+      "timelineRows": 83,
+      "measurements": {
+        "unpack": {
+          "medianMs": 62.08,
+          "minMs": 51.05,
+          "maxMs": 70.39,
+          "samplesMs": [
+            51.05,
+            57.9,
+            62.08,
+            69.51,
+            70.39
+          ]
+        },
+        "compactDecode": {
+          "medianMs": 156.48,
+          "minMs": 124.99,
+          "maxMs": 225.8,
+          "samplesMs": [
+            124.99,
+            131.45,
+            156.48,
+            168.59,
+            225.8
+          ]
+        },
+        "coldSummary": {
+          "medianMs": 78.57,
+          "minMs": 72.5,
+          "maxMs": 104.72,
+          "samplesMs": [
+            72.5,
+            77.29,
+            78.57,
+            96.38,
+            104.72
+          ]
+        },
+        "timeline": {
+          "medianMs": 1.71,
+          "minMs": 1.5,
+          "maxMs": 3.01,
+          "samplesMs": [
+            1.5,
+            1.69,
+            1.71,
+            2.25,
+            3.01
+          ]
+        },
+        "commandAndPack": {
+          "medianMs": 244.01,
+          "minMs": 219.18,
+          "maxMs": 342.38,
+          "samplesMs": [
+            219.18,
+            222.24,
+            244.01,
+            245.7,
+            342.38
+          ]
+        },
+        "compressNext": {
+          "medianMs": 127.84,
+          "minMs": 108.74,
+          "maxMs": 258.12,
+          "samplesMs": [
+            108.74,
+            120.27,
+            127.84,
+            137.84,
+            258.12
+          ]
+        }
+      }
+    },
+    {
+      "completedSeasons": 25,
+      "sha256": "0574752d65302d15021b7e2f89200b3607d40fc15e3e9550213b37b546523819",
+      "portableBytes": 4758869,
+      "compactBytes": 1266856,
+      "nextCommand": "bye",
+      "nextSha256": "4880eca01e9c05a07527f00b55699da4b9e52b9fe8d3d0755ba191e5d18b2c1e",
+      "timelineRows": 90,
+      "measurements": {
+        "unpack": {
+          "medianMs": 191.96,
+          "minMs": 148.22,
+          "maxMs": 394.51,
+          "samplesMs": [
+            148.22,
+            182.02,
+            191.96,
+            219.98,
+            394.51
+          ]
+        },
+        "compactDecode": {
+          "medianMs": 220.59,
+          "minMs": 205.26,
+          "maxMs": 354.54,
+          "samplesMs": [
+            205.26,
+            216.66,
+            220.59,
+            269.27,
+            354.54
+          ]
+        },
+        "coldSummary": {
+          "medianMs": 234.97,
+          "minMs": 197.43,
+          "maxMs": 305.22,
+          "samplesMs": [
+            197.43,
+            223.36,
+            234.97,
+            268.88,
+            305.22
+          ]
+        },
+        "timeline": {
+          "medianMs": 3.77,
+          "minMs": 2.28,
+          "maxMs": 3.88,
+          "samplesMs": [
+            2.28,
+            3.41,
+            3.77,
+            3.81,
+            3.88
+          ]
+        },
+        "commandAndPack": {
+          "medianMs": 528.18,
+          "minMs": 461.99,
+          "maxMs": 778.92,
+          "samplesMs": [
+            461.99,
+            500.67,
+            528.18,
+            587.26,
+            778.92
+          ]
+        },
+        "compressNext": {
+          "medianMs": 242.28,
+          "minMs": 221.95,
+          "maxMs": 496.99,
+          "samplesMs": [
+            221.95,
+            226.87,
+            242.28,
+            320.02,
+            496.99
+          ]
+        }
+      }
+    },
+    {
+      "completedSeasons": 50,
+      "sha256": "ec2c60392b66c9bd3b58daf1dd4d2bdce23e84dc5a447c5815c85245e0d2606e",
+      "portableBytes": 9281699,
+      "compactBytes": 2480980,
+      "nextCommand": "bye",
+      "nextSha256": "933a8fb28f815555acebbf0b3e1431fd1f92b8d922fa269113258c3f5f748a8a",
+      "timelineRows": 83,
+      "measurements": {
+        "unpack": {
+          "medianMs": 307.19,
+          "minMs": 274.86,
+          "maxMs": 417.83,
+          "samplesMs": [
+            274.86,
+            290.8,
+            307.19,
+            391.04,
+            417.83
+          ]
+        },
+        "compactDecode": {
+          "medianMs": 384.04,
+          "minMs": 299.98,
+          "maxMs": 590.04,
+          "samplesMs": [
+            299.98,
+            309.38,
+            384.04,
+            502.1,
+            590.04
+          ]
+        },
+        "coldSummary": {
+          "medianMs": 630.36,
+          "minMs": 598.07,
+          "maxMs": 766.45,
+          "samplesMs": [
+            598.07,
+            617.79,
+            630.36,
+            759.51,
+            766.45
+          ]
+        },
+        "timeline": {
+          "medianMs": 4.57,
+          "minMs": 1.79,
+          "maxMs": 14.59,
+          "samplesMs": [
+            1.79,
+            1.81,
+            4.57,
+            9.54,
+            14.59
+          ]
+        },
+        "commandAndPack": {
+          "medianMs": 1100.78,
+          "minMs": 900.92,
+          "maxMs": 1547.3,
+          "samplesMs": [
+            900.92,
+            994.23,
+            1100.78,
+            1234.97,
+            1547.3
+          ]
+        },
+        "compressNext": {
+          "medianMs": 451.69,
+          "minMs": 403.9,
+          "maxMs": 589.01,
+          "samplesMs": [
+            403.9,
+            434.21,
+            451.69,
+            487.34,
+            589.01
+          ]
+        }
+      }
+    }
+  ]
+}

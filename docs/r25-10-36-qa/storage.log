@@ -1,0 +1,41 @@
+
+> test:storage-release-gate
+> node --test tests/basic-current-storage-release-gate.test.mjs
+
+✔ Repeated startup notifications cannot turn a failed migration into a successful boot (42.864077ms)
+✔ A failed post-migration startup never falls back to empty legacy slots even on repeated notifications (7.833437ms)
+✔ A late IndexedDB upgrade after a blocked open is aborted and the late connection is closed (0.420032ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 270.63959
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+PASS ro: failed boot blocks all three slots and preserves all raw legacy bytes
+PASS ro: repeated writer notification remains fail-closed; no empty career cards
+PASS ro: emergency legacy export exactly matches original bytes
+PASS ro: retry and all three export controls are visible, minimum 44px
+PASS ro: all eight themes preserve recovery access and exact source bytes
+PASS ro: fresh boot migrates all three mature saves without change
+PASS ro: S10 mature competition calendar opens, historic results visible, no save mutation
+PASS ro: S25 mature competition calendar opens, historic results visible, no save mutation
+PASS ro: S50 mature competition calendar opens, historic results visible, no save mutation
+PASS en: failed boot blocks all three slots and preserves all raw legacy bytes
+PASS en: repeated writer notification remains fail-closed; no empty career cards
+PASS en: emergency legacy export exactly matches original bytes
+PASS en: retry and all three export controls are visible, minimum 44px
+PASS en: all eight themes preserve recovery access and exact source bytes
+PASS en: fresh boot migrates all three mature saves without change
+PASS en: S10 mature competition calendar opens, historic results visible, no save mutation
+PASS en: S25 mature competition calendar opens, historic results visible, no save mutation
+PASS en: S50 mature competition calendar opens, historic results visible, no save mutation
+{"year":10,"unpack":62.08,"compactDecode":156.48,"coldSummary":78.57,"timeline":1.71,"commandAndPack":244.01,"compressNext":127.84}
+{"year":25,"unpack":191.96,"compactDecode":220.59,"coldSummary":234.97,"timeline":3.77,"commandAndPack":528.18,"compressNext":242.28}
+{"year":50,"unpack":307.19,"compactDecode":384.04,"coldSummary":630.36,"timeline":4.57,"commandAndPack":1100.78,"compressNext":451.69}

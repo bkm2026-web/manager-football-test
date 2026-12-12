@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Exact .35 boots real IndexedDB and Service Worker from a disposable profile",
+    "Three mature careers confirmed in native IndexedDB (10/25/50 seasons)",
+    "Actual .35 to .36 explicit PWA update retains all active and prior records",
+    "Native second-tab writer exclusion",
+    "Mature 50-season navigation is read-only",
+    "Real offline reload via native Service Worker and IndexedDB",
+    "Offline sporting command committed, previous copy retained and other slots untouched",
+    "Native browser process/profile restart retains offline progress",
+    "Actual download of prior confirmed portable JSON",
+    "Confirmed native recovery preserves all three careers"
+  ],
+  "errors": [],
+  "limits": "Disposable local Chromium, real loopback HTTP and native APIs; no public origin, no Android/PWA install UI acceptance.",
+  "physicalReleaseGate": "HOLD",
+  "staging": [
+    {
+      "release": "3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.35",
+      "files": 78
+    },
+    {
+      "release": "3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36",
+      "files": 78
+    }
+  ],
+  "origin": "http://127.0.0.1:32883",
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "seededLegacySlots": 3,
+  "update36Ms": 14851,
+  "estimate": {
+    "quota": 10752640252,
+    "usage": 15222012,
+    "usageDetails": {
+      "caches": 10381056,
+      "indexedDB": 4824338,
+      "serviceWorkerRegistrations": 16618
+    }
+  }
+}

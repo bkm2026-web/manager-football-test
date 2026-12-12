@@ -1,0 +1,35 @@
+
+> check:static
+> node scripts/check-basic-project.mjs
+
+PASS Current startup entry (41 loaded scripts; current alias checked once)
+PASS Local runtime resources (72 unique local files read so far)
+PASS JavaScript syntax (42 files + 1 inline scripts, no execution)
+PASS Current cache inventory (74 asset digests in one comparison)
+Static essentials: 4/4 control groups PASS; 75 unique files read. No historical or live-browser tests.
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> test:rc-worker
+> node scripts/check-r25-10-6-worker.mjs /workspace/mfw-r2536-baseline .
+
+PASS exact previous archive installs and activates
+PASS previous navigation works offline without fetching
+PASS mixed deployment rejected; old cache intact
+PASS unchanged assets reused only after fresh hash; corrupt prior asset downloaded
+PASS verified candidate waits for explicit activation; previous cache retained
+PASS offline legacy alias and versioned assets do not mix
+PASS missing completion marker blocks activation and uses previous verified release
+PASS online repair reverifies unconfirmed bytes before restoring marker
+PASS missing resource falls back to coherent previous assets
+PASS verified missing asset repair restores current release
+PASS activation does not delete unrelated caches
+{"status":"PASS","checks":11,"previous":"3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.35","current":"3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36","networkCalls":165,"updateRequests":8,"updateBytes":844284,"fullBytes":5110602,"assets":74,"limits":"VM with simulated CacheStorage/fetch; not a physical browser installation"}
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

@@ -1,0 +1,119 @@
+{
+  "mode": "baseline",
+  "fixture": {
+    "country": "ROU",
+    "club": "Q",
+    "season": 1,
+    "seed": 42
+  },
+  "measurements": [
+    {
+      "width": 732,
+      "height": 292,
+      "lang": "en",
+      "theme": "compact",
+      "route": "table",
+      "issues": [
+        "undersized scoped controls",
+        "fewer than four complete fixtures"
+      ],
+      "header": [
+        8,
+        6,
+        716,
+        49.234375
+      ],
+      "rail": [
+        8,
+        59.234375,
+        42,
+        226.765625
+      ],
+      "screen": [
+        54,
+        59.234375,
+        670,
+        226.765625
+      ],
+      "overflow": 0,
+      "undersized": [
+        [
+          "Home",
+          13,
+          56.234375,
+          32,
+          36
+        ],
+        [
+          "Match",
+          13,
+          94.234375,
+          32,
+          36
+        ],
+        [
+          "Squad",
+          13,
+          132.234375,
+          32,
+          36
+        ],
+        [
+          "Market",
+          13,
+          170.234375,
+          32,
+          36
+        ],
+        [
+          "Finances",
+          13,
+          208.234375,
+          32,
+          36
+        ],
+        [
+          "Competitions",
+          13,
+          246.234375,
+          32,
+          36
+        ],
+        [
+          "Club",
+          13,
+          284.234375,
+          32,
+          36
+        ],
+        [
+          "Inbox1",
+          13,
+          322.234375,
+          32,
+          36
+        ],
+        [
+          "Export",
+          13,
+          364.234375,
+          32,
+          36
+        ],
+        [
+          "Main menu",
+          13,
+          402.234375,
+          32,
+          36
+        ]
+      ],
+      "fixtures": 6,
+      "complete": 1
+    }
+  ],
+  "interactions": [],
+  "pageErrors": [],
+  "browser": "156.0.8078.79",
+  "status": "BASELINE"
+}
