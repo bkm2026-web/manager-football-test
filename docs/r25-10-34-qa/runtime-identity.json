@@ -1,0 +1,67 @@
+[
+  {
+    "path": "js/r23-match.js",
+    "sha256": "710d51530d44ed2a3cf37c0fd4ad784e4f21876413b92c809695ca939d74a6a9",
+    "identical": true
+  },
+  {
+    "path": "js/r23-career.js",
+    "sha256": "3dc6d90c52c3bba2d5f9a66854cc6b6944f4d0d09446a74035979343d85b7c15",
+    "identical": true
+  },
+  {
+    "path": "js/r24-save-codec.js",
+    "sha256": "16e3250800a4b48cad85ddbfe97f314304ccfac4e00c24c75600f92b3c141458",
+    "identical": true
+  },
+  {
+    "path": "js/r24-local-session.js",
+    "sha256": "df37bc5539c9d2b778b0347f8bea8e855bd98abcb0e1b01f9e977cc225ebd989",
+    "identical": true
+  },
+  {
+    "path": "js/r23-slots.js",
+    "sha256": "09f6dc051d332bca771372c1891ab624fbf91f44a6f3fd746f9a8a9ade766754",
+    "identical": true
+  },
+  {
+    "path": "js/r24-competition.js",
+    "sha256": "2b5a88e9255371c52556d3841899d0c366b9b9caaf426aae51426af4b2cefc6b",
+    "identical": true
+  },
+  {
+    "path": "js/r24-calendar.js",
+    "sha256": "a43caa292aea1bf6b9a7c7581727045f84cb37f3b29c0b844b4ff51a4da7050a",
+    "identical": true
+  },
+  {
+    "path": "js/r24-finance.js",
+    "sha256": "725bb717575c36588c0a800a21f81ab07033c48c495900c2d2ec34356475f4bc",
+    "identical": true
+  },
+  {
+    "path": "js/r24-market.js",
+    "sha256": "42fc75f3cd753afd217b2c177c63310ca05b87837ec407e30873e58aace0a395",
+    "identical": true
+  },
+  {
+    "path": "js/r24-squad.js",
+    "sha256": "f5f2c83ab6f7644b18463cc8c5085ea25f2cab5877a7c0e550affae24a93682c",
+    "identical": true
+  },
+  {
+    "path": "js/r24-club.js",
+    "sha256": "a254949730eea0d1c1959198a67845d074ec41b81aefffbd41eb12e7c6a2a6eb",
+    "identical": true
+  },
+  {
+    "path": "js/r24-core.js",
+    "sha256": "4b6d346918b167d331fdd7a178efee2d310fda2a569ded2f3bac6d6d3a0c50e5",
+    "identical": true
+  },
+  {
+    "path": "js/r23-catalog.js",
+    "sha256": "044619deda60febe58f06cce515915bcfda2cefcac771502ee9fba36c14b751e",
+    "identical": true
+  }
+]

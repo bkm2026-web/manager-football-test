@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED",
+  "checks": [],
+  "errors": [],
+  "limits": "Real loopback HTTP, fresh Chromium profile, no public deployment. Not a physical phone.",
+  "origin": "http://127.0.0.1:46767",
+  "failure": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:46767/privacy.html\nCall log:\n  - navigating to \"http://127.0.0.1:46767/privacy.html\", waiting until \"domcontentloaded\"\n"
+}

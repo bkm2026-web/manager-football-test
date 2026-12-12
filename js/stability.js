@@ -46,17 +46,17 @@ function leaseOwn(){if(!leaseToken)return true;const l=lease();return l?.token==
 window.mfCanPlay2915=()=>{if(writer&&!leaseOwn())lose();return writer&&!updating;};
 window.mfAssertWriter2915=()=>{if(!writer||!leaseOwn()){lose();throw Error('Salvarea este blocată în această filă.');}};
 const recoveryMode=new URLSearchParams(location.search).get('recovery')==='1';
-async function begin(){writer=true;try{if(recoveryMode){await bootE12();booted=true;}}catch(e){writer=false;showBlocked('Jocul nu a putut citi salvările. Nu șterge datele browserului. Reîncearcă.');throw e;}}
+async function begin(){writer=true;try{if(!recoveryMode&&typeof window.dispatchEvent==='function')window.dispatchEvent(new Event('mfw-writer-ready'));if(recoveryMode){await bootE12();booted=true;}}catch(e){writer=false;showBlocked('Jocul nu a putut citi salvările. Nu șterge datele browserului. Reîncearcă.');throw e;}}
 window.mfBoot2915=async()=>{
  if(navigator.locks?.request){try{await navigator.locks.request(LOCK,{mode:'exclusive',ifAvailable:true},async lock=>{if(!lock){showBlocked(otherTab());return;}await begin();await new Promise(()=>{});});}catch(e){writer=false;showBlocked(words('Nu am putut obține acces exclusiv la salvări. Reîncearcă.','Could not obtain exclusive save access. Retry.'));}return;}
  // Older browsers: advisory lease. Never silently take over a live lease.
  try{const old=lease();if(old&&old.until>Date.now()){showBlocked(otherTab());return;}leaseToken=(crypto.randomUUID?.()||Date.now()+':'+Math.random());localStorage.setItem(LEASE,JSON.stringify({token:leaseToken,until:Date.now()+120000}));await wait(100);if(!leaseOwn()){showBlocked(otherTab());return;}await begin();
  const refresh=()=>{if(!writer)return;if(!leaseOwn()){lose();return;}try{localStorage.setItem(LEASE,JSON.stringify({token:leaseToken,until:Date.now()+120000}));}catch(_){lose();}};
- setInterval(refresh,20000);window.addEventListener('storage',e=>{if(e.key===LEASE&&!leaseOwn())lose();});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh();});window.addEventListener('pageshow',refresh);window.addEventListener('pagehide',e=>{if(!e.persisted&&writer&&(!recoveryMode||!savePending176.size&&!saveSnapshots177.size&&!saveQueues176.size)&&leaseOwn())try{localStorage.removeItem(LEASE);writer=false;}catch(_){}});
+ setInterval(refresh,20000);window.addEventListener('storage',e=>{if(e.key===LEASE&&!leaseOwn())lose();});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh();});window.addEventListener('pageshow',refresh);window.addEventListener('pagehide',e=>{if(!e.persisted&&writer&&(!recoveryMode&&!window.MFWCareerStorageStatus?.pending()||recoveryMode&&!savePending176.size&&!saveSnapshots177.size&&!saveQueues176.size)&&leaseOwn())try{localStorage.removeItem(LEASE);writer=false;}catch(_){}});
  }catch(_){writer=false;showBlocked(words('Stocarea necesară protecției salvărilor nu este disponibilă. Reîncearcă într-un browser compatibil.','Storage for save protection is unavailable. Retry in a compatible browser.'));}
 };
 // Flush until quiescent, including new work queued during an earlier snapshot.
-window.mfAwaitLocal2915=async(strict=true)=>{window.mfAssertWriter2915();if(!recoveryMode)return;for(let i=0;i<12;i++){flushCareer176();const q=[...saveQueues176.values()];if(q.length)await Promise.allSettled(q);await wait(0);if(!savePending176.size&&!saveSnapshots177.size&&!saveQueues176.size){if(strict&&saveFailures176.size)throw Error('O salvare locală nu a reușit.');window.mfAssertWriter2915();return;}}throw Error('Salvarea locală este încă în curs.');};
+window.mfAwaitLocal2915=async(strict=true)=>{window.mfAssertWriter2915();if(!recoveryMode){await window.MFWCareerStorageStatus?.idle();window.mfAssertWriter2915();return;}for(let i=0;i<12;i++){flushCareer176();const q=[...saveQueues176.values()];if(q.length)await Promise.allSettled(q);await wait(0);if(!savePending176.size&&!saveSnapshots177.size&&!saveQueues176.size){if(strict&&saveFailures176.size)throw Error('O salvare locală nu a reușit.');window.mfAssertWriter2915();return;}}throw Error('Salvarea locală este încă în curs.');};
 // The current MFW workspace owns its compact help dialog. Keep the legacy
 // banner for the explicit recovery interface only. State is presentation-only.
 let releaseStatus='preparing';
@@ -66,7 +66,7 @@ async function applyUpdate(){
  if(updating)return false;
  if(!reg?.waiting){setReleaseStatus('preparing');return false;}
  if(!writer){setReleaseStatus('locked');return false;}
- if(seasonWorker176||diagWorker29||document.body.classList.contains('r23-active')||document.querySelector('dialog[open]')){
+ if(seasonWorker176||diagWorker29||window.MFWCareerStorageStatus?.pending()||document.body.classList.contains('r23-active')||document.querySelector('dialog[open]')){
   setReleaseStatus('busy');return false;
  }
  const en=window.MFI18n?.getLanguage()==='en';

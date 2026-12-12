@@ -106,3 +106,11 @@
 .r251032-global-picker[data-r251041-select="mf-interface-theme"] .r251032-global-option{min-height:36px;padding:5px 8px;gap:6px;font-size:.78rem;line-height:1.2}
 .r251032-global-picker[data-r251041-select="mf-interface-theme"] h2{font-size:.92rem}
 .r251032-global-picker[data-r251041-select="mf-interface-theme"] .r251032-picker-close{min-height:32px;padding:4px 8px}
+
+/* R25.10.35: one compact, scroll-safe fail-closed recovery panel. */
+#r23-entry .r251035-storage-block{grid-column:1/-1;width:100%;max-width:780px;max-height:100%;min-height:0;box-sizing:border-box;justify-self:center;align-self:center;overflow:auto;display:grid;align-content:start;gap:8px;padding:12px!important;margin:0}
+#r23-entry .r251035-storage-block h2{margin:0;font-size:1.15rem;line-height:1.2}
+#r23-entry .r251035-storage-block p{margin:0;font-size:.86rem;line-height:1.35}
+#r23-entry .r251035-storage-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;min-width:0}
+#r23-entry .r251035-storage-actions .r23-btn{min-height:44px!important;height:auto;white-space:normal;overflow-wrap:anywhere;margin:0;padding:6px;font-size:.85rem}
+@media (max-width:900px){#r23-entry .r251035-storage-actions{grid-template-columns:repeat(2,minmax(0,1fr))}#r23-entry .r251035-storage-block{padding:9px!important;gap:6px}}

@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "checks": [
+    "ro: failed boot blocks all three slots and preserves all raw legacy bytes",
+    "ro: repeated writer notification remains fail-closed; no empty career cards",
+    "ro: emergency legacy export exactly matches original bytes",
+    "ro: retry and all three export controls are visible, minimum 44px",
+    "ro: fresh boot migrates all three mature saves without change",
+    "ro: S10 mature competition calendar opens, historic results visible, no save mutation",
+    "ro: S25 mature competition calendar opens, historic results visible, no save mutation",
+    "ro: S50 mature competition calendar opens, historic results visible, no save mutation",
+    "en: failed boot blocks all three slots and preserves all raw legacy bytes",
+    "en: repeated writer notification remains fail-closed; no empty career cards",
+    "en: emergency legacy export exactly matches original bytes",
+    "en: retry and all three export controls are visible, minimum 44px",
+    "en: fresh boot migrates all three mature saves without change",
+    "en: S10 mature competition calendar opens, historic results visible, no save mutation",
+    "en: S25 mature competition calendar opens, historic results visible, no save mutation",
+    "en: S50 mature competition calendar opens, historic results visible, no save mutation"
+  ],
+  "errors": [],
+  "timings": [
+    {
+      "lang": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "bootModelMs": 1948.73,
+      "slots": [
+        {
+          "completedSeasons": 10,
+          "openMs": 433.57,
+          "calendarNavigationMs": 549.33
+        },
+        {
+          "completedSeasons": 25,
+          "openMs": 585.89,
+          "calendarNavigationMs": 363.01
+        },
+        {
+          "completedSeasons": 50,
+          "openMs": 1343.55,
+          "calendarNavigationMs": 377.4
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1366,
+        768
+      ],
+      "bootModelMs": 2136.43,
+      "slots": [
+        {
+          "completedSeasons": 10,
+          "openMs": 560.38,
+          "calendarNavigationMs": 504.29
+        },
+        {
+          "completedSeasons": 25,
+          "openMs": 571.77,
+          "calendarNavigationMs": 471.4
+        },
+        {
+          "completedSeasons": 50,
+          "openMs": 1158.53,
+          "calendarNavigationMs": 490.58
+        }
+      ]
+    }
+  ],
+  "limits": "Chromium DOM with injected local resources, synthetic localStorage, IDB model and writer stub. Timings include model delays; not native storage or Android.",
+  "browser": "144.0.7559.96"
+}

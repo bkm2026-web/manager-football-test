@@ -127,7 +127,13 @@
     "test:global-cycle": "node scripts/check-r25-10-32-cycle.cjs docs/r25-10-32-qa/fixtures/managed-cycle-start.json /tmp/mfw132-cycle docs/r25-10-32-qa/fixtures/managed-archived.json",
     "test:calendar-scalability": "node --test tests/basic-current-calendar-scalability.test.mjs",
     "test:calendar-long": "node --expose-gc scripts/check-r25-10-33-long.cjs docs/r25-10-32-qa/fixtures/ai-archived.json 50 /tmp/mfw133-long",
-    "test:calendar-browser": "python3 scripts/check-r25-10-33-browser.py . /tmp/mfw133-calendar/report.json"
+    "test:calendar-browser": "python3 scripts/check-r25-10-33-browser.py . /tmp/mfw133-calendar/report.json",
+    "test:career-storage": "node --test tests/basic-current-career-storage.test.mjs",
+    "test:career-storage-browser": "python3 scripts/check-r25-10-34-browser.py . /tmp/mfw134-browser/report.json",
+    "test:storage-release-gate": "node --test tests/basic-current-storage-release-gate.test.mjs",
+    "test:storage-release-browser": "python3 scripts/check-r25-10-35-browser.py . /tmp/mfw135-browser/report.json",
+    "test:storage-mature": "node --expose-gc scripts/check-r25-10-35-mature.cjs /tmp/mfw135-mature.json",
+    "test:storage-native": "python3 scripts/check-r25-10-35-native.py"
   },
   "devDependencies": {
     "playwright-core": "1.65.2"

@@ -1,0 +1,18 @@
+PASS ro: automatic migration of existing career; three pointer keys; exact bytes
+PASS ro: storage details identify IndexedDB backend
+PASS ro: quota-aborted transaction never publishes compact copy
+PASS ro: successful retry after quota failure, exact codec roundtrip
+PASS ro: previous confirmed copy exported as exact portable JSON
+PASS ro: explicit restore swaps confirmed copy, leaves other slots intact
+PASS ro: invalid import rejected, mature 25-season backup restored via actual file input
+PASS ro: real sporting bye command commits exact state; previous revision retained
+PASS ro: explicit delete clears active and previous copies only in chosen slot
+PASS en: automatic migration of existing career; three pointer keys; exact bytes
+PASS en: storage details identify IndexedDB backend
+PASS en: quota-aborted transaction never publishes compact copy
+PASS en: successful retry after quota failure, exact codec roundtrip
+PASS en: previous confirmed copy exported as exact portable JSON
+PASS en: explicit restore swaps confirmed copy, leaves other slots intact
+PASS en: invalid import rejected, mature 25-season backup restored via actual file input
+PASS en: real sporting bye command commits exact state; previous revision retained
+PASS en: explicit delete clears active and previous copies only in chosen slot

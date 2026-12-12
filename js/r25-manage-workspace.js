@@ -15,7 +15,7 @@
   }
 
   function render(options) {
-    const { tr, esc, button, damaged = false, storageHtml = '', summary = {} } = options;
+    const { tr, esc, button, damaged = false, storageHtml = '', recoveryHtml = '', summary = {} } = options;
     const t = (ro, en) => esc(tr(ro, en));
     const name = summary.name || tr('Administrarea carierei', 'Manage career');
     const manager = [summary.manager, summary.country].filter(Boolean).join(' · ');
@@ -39,7 +39,7 @@
     const overview = page('overview', tr('Rezumat', 'Overview'), 'home',
       '<div class="r251032-manage-actions">' + overviewCards + '</div><p class="r251032-manage-footnote">' + t('Exportă o copie înainte de restart sau ștergere. Acțiunile afectează numai acest slot.', 'Export a backup before restarting or deleting. Actions affect only this slot.') + '</p>', false);
     const restore = page('restore', tr('Restaurare', 'Restore'), 'restore',
-      '<div class="r251032-manage-guide"><span class="r251032-manage-guide-icon">' + icon('restore') + '</span><div><h3>' + t('Restaurează într-un slot liber', 'Restore into an empty slot') + '</h3><p>' + t('Revino în meniul principal, alege „Restaurează” într-un slot liber și selectează copia JSON exportată. Celelalte cariere rămân intacte.', 'Return to the main menu, choose “Restore” in an empty slot and select your exported JSON backup. Other careers remain intact.') + '</p>' + button('close', tr('Meniu principal', 'Main menu')) + '</div></div>'
+      recoveryHtml + '<div class="r251032-manage-guide"><span class="r251032-manage-guide-icon">' + icon('restore') + '</span><div><h3>' + t('Restaurează într-un slot liber', 'Restore into an empty slot') + '</h3><p>' + t('Revino în meniul principal, alege „Restaurează” într-un slot liber și selectează copia JSON exportată. Celelalte cariere rămân intacte.', 'Return to the main menu, choose “Restore” in an empty slot and select your exported JSON backup. Other careers remain intact.') + '</p>' + button('close', tr('Meniu principal', 'Main menu')) + '</div></div>'
       + '<div class="r251032-manage-guidance"><h3>' + t('Restart și ștergere', 'Restart and delete') + '</h3><p>' + t('Restartul păstrează managerul, clubul, identitatea vizuală, țara și lotul inițial. Progresul, trofeele, transferurile și meciurile se resetează. Ștergerea eliberează slotul și poate fi recuperată numai dintr-un export.', 'Restart retains your manager, club, visual identity, country and original squad. Progress, trophies, transfers and matches reset. Delete frees the slot; recovery requires an exported backup.') + '</p>' + link('overview', tr('Înapoi la acțiuni', 'Back to actions')) + '</div>');
     return '<section class="r23-card r241-career-controls r251032-manage" data-r251032-damaged="' + damaged + '" tabindex="-1" aria-label="' + t('Administrarea carierei', 'Manage career') + '">'
       + '<header class="r251032-manage-head">'

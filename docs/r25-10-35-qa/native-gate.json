@@ -1,0 +1,27 @@
+{
+  "status": "BLOCKED",
+  "checks": [],
+  "errors": [],
+  "limits": "Disposable local Chromium, real loopback HTTP and native APIs; no public origin, no Android/PWA install UI acceptance.",
+  "physicalReleaseGate": "HOLD",
+  "staging": [
+    {
+      "release": "3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.33",
+      "cacheAssets": 73,
+      "files": 77
+    },
+    {
+      "release": "3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.34",
+      "cacheAssets": 74,
+      "files": 78
+    },
+    {
+      "release": "3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.35",
+      "cacheAssets": 74,
+      "files": 78
+    }
+  ],
+  "origin": "http://127.0.0.1:43679",
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/144.0.0.0 Safari/537.36",
+  "failure": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:43679/privacy.html\nCall log:\n  - navigating to \"http://127.0.0.1:43679/privacy.html\", waiting until \"domcontentloaded\"\n"
+}
