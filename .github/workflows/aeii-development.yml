@@ -1,0 +1,76 @@
+name: Advanced development
+on:
+  push:
+    branches: [advanced-evolution-ii]
+    paths:
+      - 'js/**'
+      - 'css/**'
+      - 'index.html'
+      - 'start.html'
+      - 'manifest.webmanifest'
+      - 'sw.js'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'package.json'
+      - '.github/workflows/aeii-development.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mfw-advanced-development
+  cancel-in-progress: false
+jobs:
+  regression:
+    name: Normal regression and exact PWA inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - name: Official regeneration and local allowlist
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run pwa:generate
+          git diff --exit-code -- sw.js
+          node scripts/build-r25-10-27-staging.mjs . "$RUNNER_TEMP/mfw-advanced-stage" | tee "$RUNNER_TEMP/mfw-advanced-stage.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: advanced-staging-${{ github.run_id }}
+          path: ${{ runner.temp }}/mfw-advanced-stage.json
+          if-no-files-found: warn
+  practical:
+    name: Club growth practical UI
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare focused browser test
+        run: |
+          python -m py_compile scripts/check-aeii-growth-ui.py
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          echo "MF_CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
+      - name: New and progressed career in real UI
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth"
+          python scripts/check-aeii-growth-ui.py . "$RUNNER_TEMP/mfw-growth/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/ui.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: advanced-growth-${{ github.run_id }}
+          path: ${{ runner.temp }}/mfw-growth/
+          if-no-files-found: warn

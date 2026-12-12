@@ -133,7 +133,11 @@
     "test:storage-release-gate": "node --test tests/basic-current-storage-release-gate.test.mjs",
     "test:storage-release-browser": "python3 scripts/check-r25-10-35-browser.py . /tmp/mfw135-browser/report.json",
     "test:storage-mature": "node --expose-gc scripts/check-r25-10-35-mature.cjs /tmp/mfw135-mature.json",
-    "test:storage-native": "python3 scripts/check-r25-10-35-native.py"
+    "test:storage-native": "python3 scripts/check-r25-10-35-native.py",
+    "test:aeii-baseline": "node scripts/check-aeii01-baseline.mjs",
+    "test:aeii-contracts": "node --test tests/basic-current-aeii01-contracts.test.mjs",
+    "test:aeii-ui": "python3 scripts/check-aeii01-ui.py . /tmp/mfw-aeii01-ui",
+    "test:aeii-ui-quick": "python3 scripts/check-aeii01-ui.py . /tmp/mfw-aeii01-ui-quick --quick"
   },
   "devDependencies": {
     "playwright-core": "1.65.2"
