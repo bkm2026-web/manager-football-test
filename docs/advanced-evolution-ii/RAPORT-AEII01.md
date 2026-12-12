@@ -50,3 +50,9 @@ Sursa: https://github.com/bkm2026-web/manager-football-test/actions/runs/4900198
 
 ## Checkpoint 6
 Run 49003360021: toate joburile SUCCESS. Census PASS_STRUCTURAL: 16 eșantioane, 52 destinații, 118 dialoguri inventariate, 4 tranziții, 8 alte meniuri, zero erori/ținte invalide; gate semantic manual OPEN. Extins census cu navigarea prin API-ul compactDialog, deschidere/back, inventar conținut și verificare geometrie; nu reprezintă test fizic de atingere. Rezultatele noii probe încă neconfirmate. Migrarea directă .33 rămâne în verificare. AEII-01 OPEN; fără modificări runtime.
+
+## Checkpoint 7 — automatizare baseline și pregătire izolată 02A
+- Run 49003686921 (ec4e8695fc288fb48e2092a3dd7d297b4657f5ef): toate cele trei joburi SUCCESS. Native .35→HF6 10/10 și .33→HF6 direct 10/10; artifact 16629730240 și 16628839183. .33 a migrat bytes originali, marker FINAL și pointeri, exporturi S10/S25/S50 identice. Run anterior 49003360021 complet verde: static 4/4, Node 301/301, worker 11/11, UI 512/512, census structural 52 ținte, 118 dialoguri, 4 tranziții, zero ținte invalide.
+- Run 49004018377 (c60bc4f): native și regression SUCCESS la momentul inspecției; UI/census extins încă în execuție. Nu declara auditul semantic complet PASS.
+- AEII-01: OPEN, automated baseline PASS; acceptarea Android A01–A12 și .34 autentic rămân BLOCKED/OPEN, auditul semantic incomplet. Nu se modifică gate-ul ROADMAP și nu se declară acceptarea completă.
+- Decizie de lucru: pregătire executabilă izolată 02A în scripts/lib, exclusiv QA/design, fără script încărcat în joc, fără schema salvată, fără schimbare de calendar sportiv. Contractul de producție rămâne neactivat până la acceptarea dependenței. Vezi RAPORT-AEII02A.md.

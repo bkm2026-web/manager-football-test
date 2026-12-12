@@ -36,3 +36,6 @@ Calendar unic cu program confirmat/rezervat, următoarea acțiune, zile până l
 
 ## 3. Criteriul de GO pentru implementare
 02A poate fi proiectat pe hârtie acum; codul și activarea noului calendar încep doar după acceptarea AEII-01 conform ROADMAP. Nu folosi un patch vizual ca înlocuitor de mecanică. Nu modifica Test, producție sau schema de salvare prin acest document.
+
+## 4. Checkpoint de pregătire executabilă izolată
+Fundația automată a trecut, dar gate-ul complet AEII-01 rămâne OPEN. Pentru a avansa proiectarea fără modificări sportive, există o implementare experimentală exclusiv în `scripts/lib/aeii02-planner.mjs` (nu este importată de runtime), plus teste. Aceasta este o alegere de implementare a designului, nu GO de integrare și nu închide 02A. Nicio derogare de la gate-ul de mai sus pentru codul runtime. National 3, continental 7 și super 1 sunt ferestre intercalate în ligă; intercontinental 3 și mondial 7 (unde se aplică) după ligă. Procentele de inserție 12/20/28/34/42/50/58/66/74/82/90 sunt propunerea tehnică testată, nu regulament aprobat. Gap minim 3 zile, preferință 7 între două etape de ligă, 3/4 în jurul cupelor; distribuție deterministă a zilelor suplimentare. Datele istorice rămân neschimbate. Vezi RAPORT-AEII02A.md pentru rezultate și limite.
