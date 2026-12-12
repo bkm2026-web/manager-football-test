@@ -87,6 +87,14 @@ try:
     new=snapshot(p)
     assert new['squad']['teamFocus']=='balanced' and new['rev']==old['rev']+1
     assert raw(p)[1:]==before[1:]
+    # The existing briefing stays open after a saved decision; return through
+    # its actual Back button rather than clicking through the modal backdrop.
+    for _ in range(6):
+     active=p.locator('dialog[open]')
+     if not active.count():break
+     top=active.last
+     top.locator(':scope > .r24112-dialog-head > button').click()
+    assert p.locator('dialog[open]').count()==0
     nav(p,'home')
     match=p.locator('.r2482-next [data-r23-tab="match"]:visible')
     assert match.count()==1

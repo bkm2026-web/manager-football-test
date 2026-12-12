@@ -61,11 +61,18 @@ jobs:
           python-version: '3.12'
       - name: Prepare focused browser test
         run: |
-          python -m py_compile scripts/check-aeii-growth-ui.py
+          python -m py_compile scripts/check-aeii-growth-ui.py scripts/check-mfw-short-dialogs.py
           python -m pip install playwright
           python -m playwright install --with-deps chromium
           echo "MF_CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
+      - name: Reported short dialogs and actual actions
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth/dialogs"
+          python scripts/check-mfw-short-dialogs.py . "$RUNNER_TEMP/mfw-growth/dialogs/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/dialogs/ui.log"
       - name: New and progressed career in real UI
+        if: success() || failure()
         shell: bash
         run: |
           set -o pipefail

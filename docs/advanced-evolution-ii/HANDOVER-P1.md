@@ -25,3 +25,6 @@ PWA signature: 565d067846e031384a732a3920715bf5c29d26d35ea338e50eae5e4c9da9470a
 2. După închiderea etapei 1: Staff, Campus și stadion. Alege un rol de sprijin cu efect existent; proiectează contractul minim și integrarea calendar/obligații necesară înainte de noi efecte persistente. O singură alegere clară, efect explicat, cost/termen, delegare reversibilă. Nu activa tot plannerul experimental sau toate rolurile simultan.
 3. Urmează suporteri/comercial, lume vie și parcurs sportiv, cariera opțională cu schimbare de club după dependențe, analitică și acceptare finală. Păstrează roadmap AEII original pentru dependențe; această ordine este prioritatea de produs aprobată.
 4. Teste proporționale, handover actualizat la fiecare etapă, dezvoltare direct în Test autorizată. Fără alte ramuri și fără publicare în producție. Originea HTTPS, Android A01–A12, S50 și lanțul .34 autentic (SHA256 3b28239772c177f24b85b4d6b5fe81872186d7cab7a444c902403c9ec51d7663) rămân gate final, nu blocaj artificial pentru read-only. Backup înainte de migrare, nu șterge datele site-ului.
+
+## Actualizare: dialoguri compacte
+Vezi [Handover hotfix dialogfix1](HANDOVER-P1-DIALOGFIX1.md): patru dialoguri cu corp comprimat, cauză reprodusă și patch CSS punctual. Release-ul din hotfix înlocuiește identificatorul inițial al etapei 1. Test direct; CI/deploy de verificat.
