@@ -1,0 +1,104 @@
+name: MF FA1 targeted blocker diagnostics
+on:
+  push:
+    branches: [qa-fa1-blocker-diagnostics]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mfw-fa1-targeted-blockers
+  cancel-in-progress: false
+env:
+  FA1_SHA: c22e0d93cb6df6c762ab8002096311b057814d18
+  HF6_SHA: 3786990485dad095a5a1e379dee6ce1657613abf
+jobs:
+  rollback:
+    name: G07 - exact served worker bytes and reconnect versus restart
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.FA1_SHA }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.HF6_SHA }}
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preflight and browser setup
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-blocker-rollback"
+          python -m py_compile harness/scripts/check-mfw-g07-rollback.py 2>&1 | tee "$RUNNER_TEMP/mfw-blocker-rollback/preflight.log"
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          echo "MF_CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
+      - name: Reproduce rollback and preserve failed live path separately
+        shell: bash
+        run: |
+          set -o pipefail
+          [[ "$(git -C candidate rev-parse HEAD)" == "$FA1_SHA" && "$(git -C baseline rev-parse HEAD)" == "$HF6_SHA" && "$(git -C harness rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          python harness/scripts/check-mfw-g07-rollback.py candidate baseline "$RUNNER_TEMP/mfw-blocker-rollback/report.json" --baseline-release '3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6' --candidate-release '3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6-fa1' --rollback-release '3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6-rollback-rehearsal' 2>&1 | tee "$RUNNER_TEMP/mfw-blocker-rollback/native.log"
+      - name: Preserve worker state and portable backup evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mfw-blocker-rollback-${{ github.run_id }}
+          path: ${{ runner.temp }}/mfw-blocker-rollback/
+          retention-days: 14
+          if-no-files-found: warn
+  touch:
+    name: G03 - focused root-tab ownership and obstruction
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.FA1_SHA }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preflight and browser setup
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-blocker-touch"
+          python -m py_compile harness/scripts/check-mfw-g03-touch.py 2>&1 | tee "$RUNNER_TEMP/mfw-blocker-touch/preflight.log"
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          echo "MF_CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
+      - name: Inspect exact target owner and hit-test stack
+        shell: bash
+        run: |
+          set -o pipefail
+          [[ "$(git -C candidate rev-parse HEAD)" == "$FA1_SHA" && "$(git -C harness rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          python harness/scripts/check-mfw-g03-touch.py candidate "$RUNNER_TEMP/mfw-blocker-touch" --focused 2>&1 | tee "$RUNNER_TEMP/mfw-blocker-touch/touch.log"
+      - name: Preserve root and nested target inventory and failure screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mfw-blocker-touch-${{ github.run_id }}
+          path: ${{ runner.temp }}/mfw-blocker-touch/
+          retention-days: 14
+          if-no-files-found: warn

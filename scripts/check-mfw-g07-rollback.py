@@ -2,7 +2,7 @@
 Adapted from exact FA1 native harness; same profile and origin throughout.
 Not deployable, does not certify Android, and does not restore an older .33 schema.
 """
-import argparse, hashlib, http.server, json, os, re, shutil, subprocess, tempfile, threading, time
+import argparse, hashlib, http.server, json, os, re, shutil, subprocess, tempfile, threading, time, urllib.request, urllib.parse
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ap = argparse.ArgumentParser(description=__doc__)
@@ -29,6 +29,10 @@ r['exports'] = []
 r['updateDiagnostics'] = []
 r['httpRequests'] = []
 r['phase'] = 'initial'
+r['workerResponses'] = []
+r['workerEvents'] = []
+r['inPlaceReconnect'] = 'NOT_RUN'
+r['restartOnlineRollback'] = 'NOT_RUN'
 r['scope'] = 'Native HTTP loopback rollback rehearsal; restore HF6 content with fresh version, known original focus defect is NOT waived; no deploy'
 keys = ['mf.r23.1.preview.career', 'mf.r23.1.preview.career.2', 'mf.r23.1.preview.career.3']
 sha = lambda b: hashlib.sha256(b).hexdigest()
@@ -52,11 +56,12 @@ def close_panel(p):
     loc.click()
     p.locator('#r23-entry').wait_for(state='visible')
 
-def ready(p, suffix, db=False):
+def ready(p, suffix, db=False, allow_waiting=False):
     probes = [('release', 's=>document.querySelector(\'meta[name="mf-release"]\')?.content===s', suffix), ('writer and slot', '()=>window.mfCanPlay2915?.() && document.querySelector(\'#r23-entry [data-r23-manage-slot="1"]\')', None)]
     if db:
         probes.append(('native storage', '()=>window.MFWCareerStorageStatus?.mode()==="indexeddb" && !MFWCareerStorageStatus.pending()', None))
-    probes.append(('offline cache', '()=>!!navigator.serviceWorker.controller && MFWRelease.status().state==="ready"', None))
+    allowed_states = ['ready','waiting'] if allow_waiting else ['ready']
+    probes.append(('offline cache', 'states=>!!navigator.serviceWorker.controller && states.includes(MFWRelease.status().state)', allowed_states))
     for label, check, arg in probes:
         try:
             p.wait_for_function(check, arg=arg, timeout=60000)
@@ -94,6 +99,18 @@ def setup_page(ctx):
     p.set_default_timeout(60000)
     p.on('pageerror', lambda e: r['errors'].append(str(e)))
     p.on('dialog', lambda d: d.accept())
+    try:
+        # Diagnostic only: observe Chromium worker state/errors without forcing
+        # an update, changing its lifecycle, or modifying network policy.
+        cdp=ctx.new_cdp_session(p)
+        for event in ('workerVersionUpdated','workerRegistrationUpdated','workerErrorReported'):
+            def receive(params, event=event):
+                if len(r['workerEvents'])<400:
+                    r['workerEvents'].append({'phase':r['phase'],'event':event,'data':params,'at':time.time()})
+            cdp.on('ServiceWorker.'+event,receive)
+        cdp.send('ServiceWorker.enable')
+    except Exception as e:
+        r.setdefault('diagnosticErrors',[]).append('CDP observation: '+str(e))
     return p
 
 def update_snapshot(p, phase, suffix):
@@ -177,6 +194,11 @@ try:
         changed=sorted(k for k in before_files if before_files[k]!=rollback_files[k])
         assert changed==sorted(['index.html','start.html','manifest.webmanifest','sw.js']),changed
         r['staging'].append({'release':meta['release'],'files':meta['files'],'changedFromHF6':changed,'sha256':meta['sha256']})
+        stage_workers={p.name:sha((p/'sw.js').read_bytes()) for p in [*stages,rollback_stage]}
+        assert len(set(stage_workers.values()))==3,stage_workers
+        for stage,release in zip([*stages,rollback_stage],[a.baseline_release,a.candidate_release,a.rollback_release]):
+            assert ('const RELEASE = '+json.dumps(release)+';') in (stage/'sw.js').read_text(encoding='utf-8')
+        r['workerSHA256']=stage_workers
         ok('Temporary rollback stage is exact HF6 content except regenerated release entries')
         fixtures = [root / f'docs/r25-10-33-qa/fixtures/season-{i}.json' for i in [10, 25, 50]]
         expected = [sha(x.read_bytes()) for x in fixtures]
@@ -189,13 +211,29 @@ try:
         class Handler(http.server.SimpleHTTPRequestHandler):
 
             def __init__(self, *args, **kwargs):
-                super().__init__(*args, directory=str(current[0]), **kwargs)
+                self.stage=current[0]
+                super().__init__(*args, directory=str(self.stage), **kwargs)
+
+            def copyfile(self, source, outputfile):
+                if urllib.parse.urlsplit(self.path).path!='/sw.js':
+                    return super().copyfile(source,outputfile)
+                data=source.read()
+                entry={'phase':r['phase'],'stage':self.stage.name,'path':self.path,
+                       'sha256':sha(data),'bytes':len(data),
+                       'expected':stage_workers[self.stage.name],'written':False,'at':time.time(),
+                       'userAgent':self.headers.get('User-Agent'),'serviceWorker':self.headers.get('Service-Worker'),
+                       'cacheControl':self.headers.get('Cache-Control'),'ifModifiedSince':self.headers.get('If-Modified-Since')}
+                r['workerResponses'].append(entry)
+                assert entry['sha256']==entry['expected'],entry
+                outputfile.write(data)
+                outputfile.flush()
+                entry['written']=True
 
             def log_message(self, fmt, *args):
                 # Record actual origin requests including SW update and its
                 # versioned fetches. Keep the report bounded; no credentials.
                 if len(r['httpRequests'])<2000:
-                    r['httpRequests'].append({'phase':r['phase'],'stage':current[0].name,
+                    r['httpRequests'].append({'phase':r['phase'],'stage':self.stage.name,
                         'path':self.path,'message':fmt % args,'at':time.time()})
 
             def end_headers(self):
@@ -289,11 +327,50 @@ try:
                 # coalesce the explicit check with a check of the old worker.
                 current[0]=rollback_stage
                 r['phase']='rollback-server-ready-before-reconnect'
+                # A separate HTTP client verifies the exact response body on
+                # this disposable origin, while the browser is still offline.
+                request=urllib.request.Request(origin+'/sw.js',headers={'Cache-Control':'no-cache','User-Agent':'MFW-QA-HTTP-probe'})
+                with urllib.request.urlopen(request,timeout=10) as response:
+                    body=response.read()
+                    assert response.status==200 and sha(body)==stage_workers[rollback_stage.name]
+                    r['rollbackHttpProbe']={'status':response.status,'sha256':sha(body),'bytes':len(body),'headers':dict(response.headers)}
+                ok('Independent HTTP response body matches exact rollback worker bytes')
                 update_snapshot(p,'offline-before-reconnect',a.rollback_release)
                 ctx.set_offline(False)
                 p.wait_for_function('()=>navigator.onLine',timeout=15000)
                 update_snapshot(p,'online-after-server-switch',a.rollback_release)
-                activate(p,a.rollback_release)
+                try:
+                    activate(p,a.rollback_release)
+                    r['inPlaceReconnect']='PASS'
+                except Exception as first:
+                    # Preserve the failed path. Only attempt the ordinary user
+                    # recovery of reopening the same profile online if the old
+                    # confirmed release remains active and no update is pending.
+                    state=update_snapshot(p,'in-place-failed-before-restart',a.rollback_release)
+                    r['inPlaceReconnect']='FAIL'
+                    r['inPlaceFailure']=str(first)
+                    persist()
+                    assert state['release']==a.candidate_release and state['status']['state']=='ready',state
+                    assert not state['registration']['waiting'] and not state['registration']['installing'],state
+                    assert records(p)==after,'Records changed during failed update'
+                    ok('Failed in-place rollback leaves FA1 and all confirmed native records intact')
+                    ctx.close()
+                    r['phase']='rollback-restart-online'
+                    ctx=launch()
+                    for restored_page in ctx.pages:
+                        restored_page.close()
+                    p=setup_page(ctx)
+                    p.goto(origin+'/index.html',wait_until='domcontentloaded',timeout=60000)
+                    ready(p,a.candidate_release,True,allow_waiting=True)
+                    assert records(p)==after
+                    update_snapshot(p,'reopened-online',a.rollback_release)
+                    try:
+                        activate(p,a.rollback_release)
+                        r['restartOnlineRollback']='PASS'
+                    except Exception as second:
+                        r['restartOnlineRollback']='FAIL'
+                        r['restartFailure']=str(second)
+                        raise
                 assert records(p)==after
                 check_portable(p,after,[sha(expected_next.encode()),*expected[1:]])
                 ok('Explicit new-release rollback preserves exact active and previous records, including progress made in FA1')
@@ -330,7 +407,8 @@ try:
                 assert not r['errors'], r['errors']
                 r['estimate'] = p.evaluate('()=>navigator.storage.estimate()')
                 ctx.close()
-                r['status'] = 'PASS'
+                r['status'] = 'PASS' if r['inPlaceReconnect']=='PASS' else 'FAIL'
+                r['rollbackPostActivationChecks']='PASS'
         finally:
             server.shutdown()
             server.server_close()
@@ -341,4 +419,6 @@ except Exception as e:
     print('UPDATE_HTTP_TAIL '+json.dumps(r['httpRequests'][-30:],ensure_ascii=False),flush=True)
 finally:
     persist()
+    print('ROLLBACK_SUMMARY '+json.dumps({k:r.get(k) for k in ('status','inPlaceReconnect','restartOnlineRollback','rollbackPostActivationChecks','workerSHA256','workerResponses','diagnosticErrors','failure')},ensure_ascii=False),flush=True)
+    print('WORKER_ERROR_EVENTS '+json.dumps([e for e in r['workerEvents'] if e['event']=='workerErrorReported'],ensure_ascii=False),flush=True)
 raise SystemExit({'PASS': 0, 'BLOCKED': 2}.get(r['status'], 1))

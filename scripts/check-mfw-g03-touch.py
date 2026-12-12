@@ -12,6 +12,7 @@ from playwright.sync_api import sync_playwright
 ap=argparse.ArgumentParser(description=__doc__)
 ap.add_argument('root',type=Path)
 ap.add_argument('out',type=Path)
+ap.add_argument('--focused',action='store_true',help='Compact theme, Club and Market only; diagnostic, not full G03')
 a=ap.parse_args()
 root,out=a.root.resolve(),a.out.resolve()
 out.mkdir(parents=True,exist_ok=True)
@@ -38,8 +39,15 @@ def scale(group):
    e.dataset.qaTextScale='150';e.style.setProperty('font-size',size*1.5+'px','important');
   }
  }""")
+def describe_target(button):
+ return button.evaluate("""e=>{
+  const describe=n=>n?{tag:n.tagName,id:n.id,classes:typeof n.className==='string'?n.className:null,label:n.getAttribute('aria-label')||n.textContent.trim().slice(0,100),rect:n.getBoundingClientRect().toJSON()}:null;
+  const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;
+  const rail=e.closest('.r251032-section-rail');
+  return {target:describe(e),owner:describe(e.closest('.r251032-page-nav,.r251032-market-nav')),dialog:describe(e.closest('dialog')),hiddenBy:describe(e.closest('[hidden]')),center:{x,y},hitStack:document.elementsFromPoint(x,y).slice(0,6).map(describe),rail:rail?{...describe(rail),scrollTop:rail.scrollTop,clientHeight:rail.clientHeight,scrollHeight:rail.scrollHeight}:null};
+ }""")
 def probe(button,group):
- button.scroll_into_view_if_needed()
+ button.scroll_into_view_if_needed(timeout=7000)
  return button.evaluate("""e=>{
   const r=e.getBoundingClientRect(),c=getComputedStyle(e),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
   const scope=e.closest('[data-mfw-density-menu]')||e.parentElement;
@@ -58,7 +66,7 @@ try:
   browser=pw.chromium.launch(executable_path=os.environ.get('MF_CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
   report['browser']=browser.version
   for lang in ('ro','en'):
-   for theme in h.THEMES:
+   for theme in (['compact'] if a.focused else h.THEMES):
     for width,height in ((732,292),(800,360)):
      ctx=browser.new_context(viewport={'width':width,'height':height},is_mobile=True,has_touch=True,service_workers='block',reduced_motion='reduce')
      ctx.route('**/*',lambda route:route.abort())
@@ -71,6 +79,7 @@ try:
       before=slots(p)
       p.locator('#r23-entry [data-r23-slot="1"]').tap()
       for route,(selector,attr) in routes.items():
+       if a.focused and route=='finance':continue
        for text_scale in (100,150):
         row={'lang':lang,'theme':theme,'viewport':[width,height],'route':route,'textScale':text_scale,'targets':[],'status':'RUNNING'}
         report['cases'].append(row)
@@ -79,21 +88,33 @@ try:
          screen=p.locator(f'.r251032-shell > [data-r2482-screen="{route}"]')
          group=screen.locator(selector).first
          group.wait_for()
-         ids=group.locator(f'button[{attr}]:not(:disabled)').evaluate_all(f"es=>es.map(e=>e.getAttribute('{attr}'))")
+         # The root menu may contain a launcher wrapper whose closed dialog
+         # owns other tabs. Inventory these, but test root-owned tabs separately.
+         candidates=group.locator(f'button[{attr}]:not(:disabled)').evaluate_all("""(es,attr)=>es.map(e=>({id:e.getAttribute(attr),label:e.getAttribute('aria-label')||e.textContent.trim(),direct:e.parentElement.matches('.r251032-page-nav,.r251032-market-nav')&&e.parentElement===e.closest('.r251032-section-rail')?.querySelector(':scope > .r251032-page-nav,:scope > .r251032-market-nav'),dialog:e.closest('dialog')?.getAttribute('data-r24112-key')||null,visible:!!e.getClientRects().length}))""",attr)
+         row['descendantInventory']=candidates
+         ids=group.locator(f':scope > button[{attr}]:not(:disabled)').evaluate_all(f"es=>es.map(e=>e.getAttribute('{attr}'))")
+         row['rootTargets']=ids
+         row['nestedTargets']=group.locator(f'button[{attr}]:not(:disabled)').count()-len(ids)
          assert ids and len(ids)==len(set(ids)),ids
+         persist()
          for target in ids:
           # Resolve afresh after each tap, because Market can redraw its workspace.
           screen=p.locator(f'.r251032-shell > [data-r2482-screen="{route}"]')
           group=screen.locator(selector).first
           if text_scale==150:scale(group)
-          button=group.locator(f'button[{attr}="{target}"]')
+          button=group.locator(f':scope > button[{attr}="{target}"]')
+          row['attemptedTarget']=target
+          row['beforeScroll']=describe_target(button)
+          persist()
           m=probe(button,group)
           m['id']=target;m['under44']=min(m['width'],m['height'])<43.9
+          m['hitDiagnostic']=describe_target(button)
           row['targets'].append(m)
+          persist()
           assert m['label'],'Missing accessible label'
           assert m['centerHits'],'Target center obstructed'
           button.tap()
-          current=p.locator(f'.r251032-shell > [data-r2482-screen="{route}"]').locator(selector).first.locator(f'button[{attr}="{target}"]')
+          current=p.locator(f'.r251032-shell > [data-r2482-screen="{route}"]').locator(selector).first.locator(f':scope > button[{attr}="{target}"]')
           current.locator('xpath=.').wait_for()
           assert current.get_attribute('data-mfw-dp-selected')=='true' or current.get_attribute('aria-selected')=='true' or current.get_attribute('aria-pressed')=='true','Tap did not select target'
           assert slots(p)==before,'Touch navigation changed saved bytes'
@@ -104,6 +125,8 @@ try:
          row['status']='PASS_INPUT' if all(m.get('tap')=='PASS' for m in row['targets']) else 'FAIL'
         except Exception as e:
          row['status']='FAIL';row['error']=str(e);report['errors'].append({k:row[k] for k in ('lang','theme','viewport','route','textScale','error')})
+         try:p.screenshot(path=str(out/f'FAIL-{lang}-{theme}-{route}-{width}x{height}-text{text_scale}.png'))
+         except Exception as screenshot_error:row['screenshotError']=str(screenshot_error)
         finally:persist()
      except Exception as e:report['errors'].append({'lang':lang,'theme':theme,'viewport':[width,height],'error':str(e)})
      finally:ctx.close()
@@ -111,7 +134,8 @@ try:
   browser.close()
  targets=[m for c in report['cases'] for m in c['targets']]
  report['summary']={'cases':len(report['cases']),'targets':len(targets),'passedTaps':sum(m.get('tap')=='PASS' for m in targets),'under44':sum(m['under44'] for m in targets),'textClipSignals':sum(bool(m['clipping']) for m in targets),'documentOverflowSignals':sum(m.get('documentOverflow',0)>1 for m in targets)}
- assert len(report['cases'])==2*len(h.THEMES)*2*len(routes)*2
+ assert len(report['cases'])==(2*1*2*2*2 if a.focused else 2*len(h.THEMES)*2*len(routes)*2)
+ report['scopeNote']='Focused root tabs only; nested targets inventoried, not exercised; previous full G03 FAIL remains open' if a.focused else 'Root tabs only; nested targets inventoried separately; no size waiver'
  report['inputGate']='PASS' if not report['errors'] and not report['pageErrors'] else 'FAIL'
  report['status']='PASS' if report['inputGate']=='PASS' and not report['summary']['under44'] and not report['summary']['textClipSignals'] and not report['summary']['documentOverflowSignals'] else 'FAIL'
  print(json.dumps({'status':report['status'],'inputGate':report['inputGate'],'physicalGate':report['physicalGate'],'summary':report['summary'],'errors':report['errors'][:12]},ensure_ascii=False),flush=True)
