@@ -1,0 +1,104 @@
+{
+  "matrix": [
+    {
+      "width": 360,
+      "height": 800,
+      "tested": 1152,
+      "failures": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "tested": 1152,
+      "failures": 0
+    },
+    {
+      "width": 732,
+      "height": 292,
+      "tested": 1152,
+      "failures": 0
+    },
+    {
+      "width": 800,
+      "height": 360,
+      "tested": 1152,
+      "failures": 0
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "tested": 1152,
+      "failures": 0
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "tested": 1152,
+      "failures": 0
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "tested": 1152,
+      "failures": 0
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "tested": 1152,
+      "failures": 0
+    }
+  ],
+  "failures": [],
+  "pageErrors": [],
+  "interactions": [
+    {
+      "name": "next round",
+      "pass": true
+    },
+    {
+      "name": "previous round",
+      "pass": true
+    },
+    {
+      "name": "table",
+      "pass": true
+    },
+    {
+      "name": "squad",
+      "pass": true
+    },
+    {
+      "name": "position filter",
+      "pass": true
+    },
+    {
+      "name": "settings",
+      "pass": true
+    },
+    {
+      "name": "language",
+      "pass": true
+    },
+    {
+      "name": "theme",
+      "pass": true
+    },
+    {
+      "name": "density",
+      "pass": true
+    },
+    {
+      "name": "prepare match",
+      "pass": true
+    },
+    {
+      "name": "inbox",
+      "pass": true
+    },
+    {
+      "name": "back",
+      "pass": true
+    }
+  ]
+}

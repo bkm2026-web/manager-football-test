@@ -1,0 +1,27 @@
+﻿sectiune,caz_initial_de_confirmat,scop_propuns,captura,prioritate,ruta_reala,renderer,stare_reala,viewport_css,limba,tema,decizie_produs,evidence_before,evidence_after,rezultat_functional,rezultat_cx,status
+Home,Overview / meci activ,Decizii și următoarea acțiune,39113.jpg,P1,,,,,,,,,,,,NEEXECUTAT
+Club,Club identity — stare 1,"Identitate club, verifică scop și date",39111.jpg,P0,,,,,,,,,,,,NEEXECUTAT
+Club,Club identity — stare 2,"Identitate, layout accesibil",39107.jpg,P0,,,,,,,,,,,,NEEXECUTAT
+Club,Facilități / Projects / Staff — ruta de confirmat,"Dezvoltarea clubului, proiecte și personal",39109.jpg,P0,,,,,,,,,,,,NEEXECUTAT
+Match,Meci în progres,"Scor, acțiuni și tactică",39101.jpg,P1,,,,,,,,,,,,NEEXECUTAT
+Market,Transfers / Clubs,Selecție și evaluare transferuri,39105.jpg,P1,,,,,,,,,,,,NEEXECUTAT
+Squad,Lot principal,Evaluare și administrare lot,39103.jpg,P1,,,,,,,,,,,,NEEXECUTAT
+Squad,Pagină secundară / profiluri — ruta de confirmat,Analiză distinctă de lot,39097.jpg,P1,,,,,,,,,,,,NEEXECUTAT
+Competitions,Calendar / My schedule,"Evenimente, termene și acțiuni",39099.jpg,P1,,,,,,,,,,,,NEEXECUTAT
+Home,priorități / actualizări / schedule,Următoarele acțiuni,,AUDIT,,,,,,,,,,,,NEEXECUTAT
+Match,pregătire / pauză / rezultat / tactici / statistici,Decizii de meci,,AUDIT,,,,,,,,,,,,NEEXECUTAT
+Squad,filtre / analysis / team / player profile,Lot și decizii,,AUDIT,,,,,,,,,,,,NEEXECUTAT
+Market,negotiations / free agents / sales / filtre,Transferuri,,AUDIT,,,,,,,,,,,,NEEXECUTAT
+Finances,cash / due date / transactions / reserve,Decizii financiare,,AUDIT,,,,,,,,,,,,NEEXECUTAT
+Competitions,Domestic / Continental / World / Explore / tabele / matches / qualification / More,Competiții și progres,,AUDIT,,,,,,,,,,,,NEEXECUTAT
+Competitions,Global calendar / Registration / Full season / istoric,Planificare,,AUDIT,,,,,,,,,,,,NEEXECUTAT
+Club,Overview / Club story / Sponsors / U20 / staff,Dezvoltarea clubului,,AUDIT,,,,,,,,,,,,NEEXECUTAT
+Inbox,mesaje / detalii,Priorități și acțiuni,,AUDIT,,,,,,,,,,,,NEEXECUTAT
+Settings,teme / limbi / setări reale,Personalizare,,AUDIT,,,,,,,,,,,,NEEXECUTAT
+Start / Career,sloturi / import / export / recovery / onboarding dacă există,Acces și continuitate carieră,,AUDIT,,,,,,,,,,,,NEEXECUTAT
+Global,toate meniurile expandate/restrânse / modale / dropdown / confirmări / stări zero și eroare,Navigare și feedback,,AUDIT,,,,,,,,,,,,NEEXECUTAT
+Competitions,Matches / navigație inițială,Mai multe rezultate vizibile,39079.jpg,P1,,,,,,,,,,,,NEEXECUTAT
+Competitions,Table / design Ligi de referință,"Clasament dens, taburi discrete",39082.jpg,P1,,,,,,,,,,,,NEEXECUTAT
+Market,Meniu Sections expandat,Transferuri cu opțiuni accesibile,39085.jpg,P1,,,,,,,,,,,,NEEXECUTAT
+Finances,Meniu Sections expandat,"Decizii financiare, meniu compact",39086.jpg,P1,,,,,,,,,,,,NEEXECUTAT
+Club,Meniu Sections expandat,Istoria și administrarea clubului,39087.jpg,P1,,,,,,,,,,,,NEEXECUTAT
