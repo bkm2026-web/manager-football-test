@@ -1,0 +1,99 @@
+name: MF G07 staging FA1 - no deploy
+on:
+  push:
+    branches: [qa-final-staging-fa1]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mfw-staging-fa1
+  cancel-in-progress: false
+env:
+  FA1_SHA: c22e0d93cb6df6c762ab8002096311b057814d18
+  HF6_SHA: 3786990485dad095a5a1e379dee6ce1657613abf
+jobs:
+  staging:
+    name: G07 - allowlist and served bytes (loopback only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.FA1_SHA }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.HF6_SHA }}
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and verify both exact releases
+        shell: bash
+        run: |
+          set -o pipefail
+          [[ "$(git -C candidate rev-parse HEAD)" == "$FA1_SHA" && "$(git -C baseline rev-parse HEAD)" == "$HF6_SHA" && "$(git -C harness rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          node --version
+          node harness/scripts/check-mfw-g07-staging.mjs candidate baseline "$RUNNER_TEMP/mfw-g07" | tee "$RUNNER_TEMP/mfw-g07.log"
+      - name: Preserve reports and isolated stages (not a deployment)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mfw-g07-staging-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/mfw-g07/
+            ${{ runner.temp }}/mfw-g07.log
+          retention-days: 14
+          if-no-files-found: warn
+  direct-update:
+    name: G04/G07 - real native HF6 to FA1 update
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.FA1_SHA }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.HF6_SHA }}
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare disposable browser environment
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/mfw-g07-native"
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          echo "MF_CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
+      - name: Direct native update HF6 to FA1 without clearing site data
+        shell: bash
+        run: |
+          set -o pipefail
+          [[ "$(git -C candidate rev-parse HEAD)" == "$FA1_SHA" && "$(git -C baseline rev-parse HEAD)" == "$HF6_SHA" ]]
+          node --version
+          "$MF_CHROMIUM" --version
+          python -m pip show playwright
+          python candidate/scripts/check-r25-10-36-native.py candidate baseline "$RUNNER_TEMP/mfw-g07-native/report.json" --baseline-release '3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6' --candidate-release '3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6-fa1' 2>&1 | tee "$RUNNER_TEMP/mfw-g07-native/native.log"
+      - name: Preserve native update evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mfw-g07-native-${{ github.run_id }}
+          path: ${{ runner.temp }}/mfw-g07-native/
+          retention-days: 14
+          if-no-files-found: warn
