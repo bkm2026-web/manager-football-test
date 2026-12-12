@@ -3,7 +3,7 @@ Adapted from advanced-evolution-ii e139315ebd61dbf8ce5006f213219f6b82f970d7, pre
 Not the historical .33 -> .34 -> .35 chain; no production or Android claim.
 Usage: python3 scripts/check-mfw-fa1-direct-legacy.py ROOT BASELINE REPORT
 """
-import argparse, hashlib, http.server, json, os, re, subprocess, tempfile, threading, time, traceback
+import argparse, hashlib, http.server, json, os, subprocess, tempfile, threading, time, traceback
 from pathlib import Path
 from playwright.sync_api import Error as PlaywrightError, sync_playwright
 ap = argparse.ArgumentParser(description=__doc__)
@@ -11,6 +11,7 @@ ap.add_argument('root', type=Path)
 ap.add_argument('baseline', type=Path)
 ap.add_argument('report', type=Path)
 ap.add_argument('--chromium', default=os.environ.get('MF_CHROMIUM', '/usr/bin/chromium'))
+ap.add_argument('--preflight-only', action='store_true', help='Initialize and validate exact test configuration, without opening a browser')
 a = ap.parse_args()
 a.baseline_release = '3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.33'
 a.candidate_release = '3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6-fa1'
@@ -19,9 +20,17 @@ candidate = a.candidate_release
 expected_shas = {'baseline':'d7037f5e22c31369a65a25dced1a98c3ec490d5f','candidate':'c22e0d93cb6df6c762ab8002096311b057814d18'}
 out = a.report.resolve()
 out.parent.mkdir(parents=True, exist_ok=True)
-r = {'status': 'RUNNING', 'checks': [], 'errors': [], 'limits': 'Disposable local Chromium, real loopback HTTP and native APIs; no public origin, no Android/PWA install UI acceptance.', 'physicalReleaseGate': 'HOLD', 'baselineExpected': a.baseline_release, 'migrationPath': 'direct legacy to candidate' if legacy else 'native to candidate', 'candidateExpected': candidate, 'candidateMatch': 'exact', 'baselineMatch':'exact', 'expectedSHAs':expected_shas, 'historicalChain':'BLOCKED_MISSING_EXACT_34'}
+r = {'status': 'RUNNING', 'checks': [], 'errors': [], 'limits': 'Disposable local Chromium, real loopback HTTP and native APIs; no public origin, no Android/PWA install UI acceptance.', 'physicalReleaseGate': 'HOLD', 'baselineExpected': a.baseline_release, 'migrationPath': 'direct legacy to candidate', 'candidateExpected': candidate, 'candidateMatch': 'exact', 'baselineMatch':'exact', 'expectedSHAs':expected_shas, 'historicalChain':'BLOCKED_MISSING_EXACT_34'}
 keys = ['mf.r23.1.preview.career', 'mf.r23.1.preview.career.2', 'mf.r23.1.preview.career.3']
 sha = lambda b: hashlib.sha256(b).hexdigest()
+if a.preflight_only:
+    assert r['baselineMatch']==r['candidateMatch']=='exact'
+    assert r['migrationPath']=='direct legacy to candidate'
+    for label, checkout in [('baseline',a.baseline.resolve()),('candidate',root)]:
+        actual=subprocess.check_output(['git','-C',str(checkout),'rev-parse','HEAD'],text=True).strip()
+        assert actual==expected_shas[label],(label,actual)
+    print('PASS Direct legacy initialization and exact checkout preflight',flush=True)
+    raise SystemExit(0)
 
 def persist():
     out.write_text(json.dumps(r, ensure_ascii=False, indent=2) + '\n')

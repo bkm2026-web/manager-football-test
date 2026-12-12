@@ -91,7 +91,9 @@ jobs:
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/mfw-fa1-direct-legacy"
           python -m py_compile harness/scripts/check-mfw-fa1-direct-legacy.py 2>&1 | tee "$RUNNER_TEMP/mfw-fa1-direct-legacy/preflight.log"
-          python -m pip install playwright
+          python -m pip install playwright pyflakes
+          python -m pyflakes harness/scripts/check-mfw-fa1-direct-legacy.py 2>&1 | tee -a "$RUNNER_TEMP/mfw-fa1-direct-legacy/preflight.log"
+          python harness/scripts/check-mfw-fa1-direct-legacy.py candidate baseline "$RUNNER_TEMP/mfw-fa1-direct-legacy/report.json" --preflight-only 2>&1 | tee -a "$RUNNER_TEMP/mfw-fa1-direct-legacy/preflight.log"
           python -m playwright install --with-deps chromium
           echo "MF_CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
       - name: Direct legacy migration with intact career data
