@@ -1,6 +1,6 @@
 # MFW Advanced — Etapa 1: Clubul meu crește | checkpoint 12.12.2026
 
-**IMPLEMENTED IN TEST / VALIDATION PENDING — etapa nu este încă închisă.** Proprietarul a corectat explicit direcția: dezvoltarea Advanced se face direct în `Test` (T mare), fără ramură paralelă. Baza Test 4634de6938b04e041c27735c2ef1153d83d12d9f. Codul runtime provine exact din 207ae67d22051f7fb529b7eeb605ebc575ac1640; se transferă numai etapa 1, nu merge-ul ramurii Advanced, nici plannerul/clockul experimental. Advanced OPEN; Production HOLD. Deploy Test automat prin Pages; verifică rezultatul, nu confunda cu producția.
+**IMPLEMENTED IN TEST / P1 targeted validation PASS at c32b1fd — current scouting hotfix validation pending.** Proprietarul a corectat explicit direcția: dezvoltarea Advanced se face direct în `Test` (T mare), fără ramură paralelă. Baza Test 4634de6938b04e041c27735c2ef1153d83d12d9f. Codul runtime provine exact din 207ae67d22051f7fb529b7eeb605ebc575ac1640; se transferă numai etapa 1, nu merge-ul ramurii Advanced, nici plannerul/clockul experimental. Advanced OPEN; Production HOLD. Deploy Test automat prin Pages; verifică rezultatul, nu confunda cu producția.
 
 ## Direcție aprobată
 Simplu de jucat, profund de descoperit, satisfăcător de progresat. Managerul vede o decizie utilă și efectul real, fără sarcini noi obligatorii. Dezvoltare pe etape, handover la fiecare final. Prioritate domeniile incipiente: parcurs/istorie, staff, Campus/stadion, suporteri/comercial; fundamentele calendar/contract doar când sunt necesare. AEII-02A/B rămân laborator; 02C–E și 03 nu sunt implementate aici.
@@ -28,3 +28,6 @@ PWA signature: 565d067846e031384a732a3920715bf5c29d26d35ea338e50eae5e4c9da9470a
 
 ## Actualizare: dialoguri compacte
 Vezi [Handover hotfix dialogfix1](HANDOVER-P1-DIALOGFIX1.md): patru dialoguri cu corp comprimat, cauză reprodusă și patch CSS punctual. Release-ul din hotfix înlocuiește identificatorul inițial al etapei 1. Test direct; CI/deploy de verificat.
+
+## Actualizare confirmată 12.12.2026
+Etapa 1 și dialogfix1: CI 49023160730 ambele joburi SUCCESS, static 4/4, Node 9/9, generator/staging PASS; UI 12/12 acțiuni dialog și 6/6 trasee growth RO/EN; Pages 49023159592 SUCCESS. Vezi [scouting hotfix](HANDOVER-P1-SCOUTFIX1.md) pentru defectul ulterior, release-ul curent și NEXT. Nu considera acest PASS o acceptare Android sau de producție.

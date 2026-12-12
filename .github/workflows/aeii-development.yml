@@ -61,7 +61,7 @@ jobs:
           python-version: '3.12'
       - name: Prepare focused browser test
         run: |
-          python -m py_compile scripts/check-aeii-growth-ui.py scripts/check-mfw-short-dialogs.py
+          python -m py_compile scripts/check-aeii-growth-ui.py scripts/check-mfw-short-dialogs.py scripts/check-mfw-scouting-rows.py
           python -m pip install playwright
           python -m playwright install --with-deps chromium
           echo "MF_CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
@@ -78,6 +78,13 @@ jobs:
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/mfw-growth"
           python scripts/check-aeii-growth-ui.py . "$RUNNER_TEMP/mfw-growth/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/ui.log"
+      - name: Scouting row heights and actual Market actions
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth/scouting"
+          python scripts/check-mfw-scouting-rows.py . "$RUNNER_TEMP/mfw-growth/scouting/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/scouting/ui.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
