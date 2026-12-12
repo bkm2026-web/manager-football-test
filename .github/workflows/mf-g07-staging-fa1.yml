@@ -148,3 +148,45 @@ jobs:
           path: ${{ runner.temp }}/mfw-g07-rollback/
           retention-days: 14
           if-no-files-found: warn
+
+  compact-touch:
+    name: G03 - actual emulated touch and text stress
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.FA1_SHA }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare disposable browser
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/mfw-g03-touch"
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          echo "MF_CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
+      - name: Check physical-size risk without waiving 44px
+        shell: bash
+        run: |
+          set -o pipefail
+          [[ "$(git -C candidate rev-parse HEAD)" == "$FA1_SHA" && "$(git -C harness rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          "$MF_CHROMIUM" --version
+          python -m pip show playwright
+          python harness/scripts/check-mfw-g03-touch.py candidate "$RUNNER_TEMP/mfw-g03-touch" 2>&1 | tee "$RUNNER_TEMP/mfw-g03-touch/touch.log"
+      - name: Preserve touch and text stress evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mfw-g03-touch-${{ github.run_id }}
+          path: ${{ runner.temp }}/mfw-g03-touch/
+          retention-days: 14
+          if-no-files-found: warn
