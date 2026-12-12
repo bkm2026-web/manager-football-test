@@ -51,7 +51,8 @@ audit="""() => {
  const hosts=[...screen.querySelectorAll('[data-r251032-pages]')];
  const tabButtons=h=>[...h.querySelectorAll(':scope > .r251032-section-rail > .r251032-page-nav > button[data-r251032-page-button]')];
  const scopeName=h=>h.dataset.r251032Pages||'(unnamed)';
- const pageTargets=[],broken=[],review=[],transitions=[],dialogTransitions=[],dialogSkipped=[],seen=new Set();
+ const pageTargets=[],broken=[],review=[],transitions=[],dialogTransitions=[],dialogSkipped=[],profileTabs=[],seen=new Set();
+ const dialogBody=d=>d.querySelector(':scope > .r24112-dialog-content,:scope > .r24114-profile-layout > .r24114-profile-details > .r24112-dialog-content');
  for(const h of hosts){
   const key=scopeName(h),names=new Set(),contents=new Map();
   for(const b of tabButtons(h)){
@@ -90,7 +91,7 @@ audit="""() => {
  for(const h of hosts)visit(h);
  const dialogNodes=[...screen.querySelectorAll('dialog.r24112-dialog:not(.r251041-inline-stub)')];
  const dialogs=dialogNodes.map(d=>{
-  const body=d.querySelector(':scope > .r24112-dialog-content');
+  const body=dialogBody(d);
   return {key:d.dataset.r24112Key||null,label:label(d),opened:d.open,...(body?describe(body):{missingContent:true})};
  });
  // This method is installed by compactDialog itself, and only performs
@@ -106,12 +107,28 @@ audit="""() => {
   const initiallyOpen=new Set(screen.querySelectorAll('dialog[open]'));
   try{
    d._mfwOpen();
-   const body=d.querySelector(':scope > .r24112-dialog-content');
+   const body=dialogBody(d);
    const opened=d.open&&shown(d),rect=d.getBoundingClientRect();
    const content=body?describe(body):null;
    const fits=rect.width>0&&rect.height>0&&rect.left>=-1&&rect.top>=-1&&rect.right<=innerWidth+1&&rect.bottom<=innerHeight+1;
    const nested=body?[...body.querySelectorAll('[data-r251032-pages]')]:[];
    for(const h of nested)visit(h);
+   if(d.classList.contains('r24114-profile-dialog')&&opened&&body){
+    const tabs=[...d.querySelectorAll(':scope > .r24114-profile-layout > .r24114-profile-details > .r24112-card-tabs > button')];
+    const pages=[...body.querySelectorAll(':scope > .r24112-card-page')];
+    if(!tabs.length||tabs.length!==pages.length)broken.push({key,label:name,reason:'profile tabs missing or mismatched',tabs:tabs.length,pages:pages.length});
+    const original=tabs.find(b=>b.getAttribute('aria-pressed')==='true');
+    for(const [i,b] of tabs.entries()){
+     b.click();
+     const page=pages[i],selected=b.getAttribute('aria-pressed')==='true',revealed=!!page&&shown(page)&&!page.hidden;
+     const q=page?describe(page):null;
+     profileTabs.push({key,player:name,label:label(b),selected,revealed,content:q});
+     if(!selected||!revealed||tabs.filter(x=>x.getAttribute('aria-pressed')==='true').length!==1||pages.filter(x=>!x.hidden).length!==1)
+      broken.push({key,label:label(b),reason:'profile tab failed to reveal its own page'});
+     if(q&&!q.infoLength&&!q.actions.length&&!q.visuals&&!q.rows)review.push({key,label:label(b),reason:'profile page has no detected information or enabled labeled action'});
+    }
+    if(original)original.click();
+   }
    dialogTransitions.push({key,label:name,opened,fits,content,generatedHosts:nested.length});
    if(!opened||!body)broken.push({key,label:name,reason:'dialog did not open with content'});
    if(opened&&!fits)review.push({key,label:name,reason:'dialog extends outside viewport'});
@@ -131,7 +148,7 @@ audit="""() => {
  const otherMenus=[...screen.querySelectorAll('.r251032-page-nav,.r251032-market-nav,.mfw129-levels,.mfw129-views')].map(nav=>({
   className:nav.className,labels:[...nav.querySelectorAll(':scope > button')].filter(b=>!b.hasAttribute('data-r251032-page-button')).map(label).filter(Boolean)
  })).filter(x=>x.labels.length);
- return {pageTargets,transitions,dialogs,dialogTransitions,dialogSkipped,otherMenus,broken,review};
+ return {pageTargets,transitions,dialogs,dialogTransitions,dialogSkipped,profileTabs,otherMenus,broken,review};
 }"""
 
 def slots(p):
@@ -166,11 +183,11 @@ try:
             finally:
                 ctx.close()
         browser.close()
-    report["summary"]={k:sum(len(x[k]) for x in report["samples"]) for k in ("pageTargets","transitions","dialogs","dialogTransitions","dialogSkipped","otherMenus","broken","review")}
-    report["status"]="PASS_STRUCTURAL" if len(report["samples"])==16 and not report["errors"] and not report["pageErrors"] and not report["summary"]["broken"] and report["summary"]["transitions"]>0 and report["summary"]["dialogTransitions"]>0 else "FAIL"
+    report["summary"]={k:sum(len(x[k]) for x in report["samples"]) for k in ("pageTargets","transitions","dialogs","dialogTransitions","dialogSkipped","profileTabs","otherMenus","broken","review")}
+    report["status"]="PASS_STRUCTURAL" if len(report["samples"])==16 and not report["errors"] and not report["pageErrors"] and not report["summary"]["broken"] and report["summary"]["transitions"]>0 and report["summary"]["dialogTransitions"]>0 and report["summary"]["profileTabs"]>0 else "FAIL"
     print(json.dumps({"status":report["status"],"semanticGate":report["semanticGate"],"samples":len(report["samples"]),"summary":report["summary"],"errors":len(report["errors"]),"pageErrors":len(report["pageErrors"])}),flush=True)
     for sample in report["samples"]:
-        print(json.dumps({"lang":sample["lang"],"route":sample["route"],"dialogLabels":[x["label"] for x in sample["dialogTransitions"]],"skipped":sample["dialogSkipped"],"review":sample["review"],"broken":sample["broken"]},ensure_ascii=False),flush=True)
+        print(json.dumps({"lang":sample["lang"],"route":sample["route"],"dialogLabels":[x["label"] for x in sample["dialogTransitions"]],"skipped":sample["dialogSkipped"],"profileTabs":len(sample["profileTabs"]),"review":sample["review"],"broken":sample["broken"]},ensure_ascii=False),flush=True)
 except Exception as e:
     report["status"]="FAIL"
     report["failure"]=str(e)

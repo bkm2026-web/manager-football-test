@@ -41,3 +41,6 @@ Suita basic-current include automat fișierul nou. GitHub Actions va verifica ru
 2. După acceptare, finalizează 02A contractul de planner; stabilește politica datelor cu owner dacă apare necesitatea schimbării procentelor. Leagă-l de sursa unică r24-calendar.js, cu date istorice legacy și marker explicit la rollover.
 3. AEII-02B/C: ceas independent și cup state. Verifică prerechizitele din r23-career.js (nationalWinner, continentalBerths, globalPrerequisites, globalNext, sealGlobalBackground). Orchestrarea actuală permite cupe după league complete; planul singur NU este implementare a competițiilor intercalate.
 4. AEII-02D/E: domenii dependente, UI, migrare, replay, natural S10/S25/S50, native și final acceptance. Nu modifica motorul, economia sau salvările fără probe.
+
+## Confirmare CI
+Run 49004397119, job 150728425419, commit 7cd2c453243625be10a638894380da06d6fc33f8: 4/4 teste AEII-02A PASS, inclusiv fixture S10 și calendar existent neschimbat; suita cumulativă Node 305/305, static 4/4, Worker VM 11/11. Matricea 1392/1392, 66496 ferestre, gap minim 3 și final maxim 365 confirmate în Node. Acesta este PASS al plannerului izolat, nu al integrării sportive sau milestone-ului complet.
