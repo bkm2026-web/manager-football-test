@@ -1,0 +1,107 @@
+name: AEII-01 baseline acceptance
+on:
+  push:
+    branches: [advanced-evolution-ii]
+    paths:
+      - '.github/workflows/aeii01-baseline.yml'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'package.json'
+      - 'js/**'
+      - 'css/**'
+      - 'ui-patch/**'
+      - 'index.html'
+      - 'start.html'
+      - 'manifest.webmanifest'
+      - 'sw.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aeii01-baseline
+  cancel-in-progress: false
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Immutable runtime baseline
+        run: npm run test:aeii-baseline
+      - name: Full current static and unit suite
+        run: npm test
+      - name: Service worker VM
+        run: |
+          git worktree add --detach /tmp/mfw-worker-r251035 f24f93ccbbdbcfde71e82afca5c65f0d9c70c778
+          npm run test:rc-worker -- /tmp/mfw-worker-r251035 .
+  ui:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium test environment
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Current landscape matrix and portrait blocking
+        run: npm run test:aeii-ui
+      - name: Generated subpage census and read-only navigation
+        if: always()
+        run: python3 scripts/check-aeii01-page-census.py . /tmp/mfw-aeii01-ui/page-census.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aeii01-ui
+          path: /tmp/mfw-aeii01-ui/
+          if-no-files-found: warn
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium test environment
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Recover immutable .35 baseline and test real native update
+        run: |
+          git worktree add --detach /tmp/mfw-r251035 f24f93ccbbdbcfde71e82afca5c65f0d9c70c778
+          CHROMIUM="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          python scripts/check-r25-10-36-native.py . /tmp/mfw-r251035 /tmp/mfw-aeii01-native.json --chromium "$CHROMIUM" --candidate-release 3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aeii01-native
+          path: /tmp/mfw-aeii01-native.json
+          if-no-files-found: warn
+      - name: Direct legacy .33 migration to current candidate (additional coverage)
+        run: |
+          git worktree add --detach /tmp/mfw-r251033 d7037f5e22c31369a65a25dced1a98c3ec490d5f
+          CHROMIUM="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          python scripts/check-r25-10-36-native.py . /tmp/mfw-r251033 /tmp/mfw-aeii01-legacy-native.json --chromium "$CHROMIUM" --baseline-release r25.10.33 --candidate-release 3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aeii01-legacy-native
+          path: /tmp/mfw-aeii01-legacy-native.json
+          if-no-files-found: warn
