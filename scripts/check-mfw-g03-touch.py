@@ -6,6 +6,7 @@ import argparse
 import importlib.util
 import json
 import os
+import time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -46,6 +47,37 @@ def describe_target(button):
   const rail=e.closest('.r251032-section-rail');
   return {target:describe(e),owner:describe(e.closest('.r251032-page-nav,.r251032-market-nav')),dialog:describe(e.closest('dialog')),hiddenBy:describe(e.closest('[hidden]')),center:{x,y},hitStack:document.elementsFromPoint(x,y).slice(0,6).map(describe),rail:rail?{...describe(rail),scrollTop:rail.scrollTop,clientHeight:rail.clientHeight,scrollHeight:rail.scrollHeight}:null};
  }""")
+def measure(button):
+ return button.evaluate("""e=>{
+  const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+  return !!hit&&(hit===e||e.contains(hit));
+ }""")
+def real_swipe_to_reveal(ctx,p,button):
+ # Genuine emulated touch drag on the existing scrollable rail, not a forced
+ # click or script change of scrollTop. Keep sticky shortcut and save policy.
+ cdp=ctx.new_cdp_session(p)
+ trace=[]
+ try:
+  for attempt in range(3):
+   before=describe_target(button)
+   rail=before['rail']
+   if not rail:break
+   rect=rail['rect']
+   x=round(rect['left']+rect['width']/2)
+   y0=round(rect['top']+rect['height']*0.42)
+   y1=round(rect['top']+rect['height']*0.83)
+   cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y0}]})
+   for j in range(1,9):
+    cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x,'y':round(y0+(y1-y0)*j/8)}]})
+    time.sleep(0.035)
+   cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+   p.wait_for_timeout(250)
+   after=describe_target(button)
+   trace.append({'attempt':attempt+1,'before':before,'after':after,'centerHits':measure(button)})
+   if trace[-1]['centerHits']:break
+  return trace
+ finally:cdp.detach()
+
 def probe(button,group):
  button.scroll_into_view_if_needed(timeout=7000)
  return button.evaluate("""e=>{
@@ -112,8 +144,18 @@ try:
           row['targets'].append(m)
           persist()
           assert m['label'],'Missing accessible label'
-          assert m['centerHits'],'Target center obstructed'
-          button.tap()
+          if not m['centerHits']:
+           row['initialObstruction']=True
+           p.screenshot(path=str(out/f'OBSTRUCTED-{lang}-{theme}-{route}-{width}x{height}-text{text_scale}.png'))
+           m['touchRevealTrace']=real_swipe_to_reveal(ctx,p,button)
+           m['centerHitsAfterSwipe']=measure(button)
+           persist()
+           assert m['centerHitsAfterSwipe'],'Target center remains obstructed after ordinary touch scroll'
+           # The recovered tap is real; initial obstruction remains a separate
+           # failure signal and never converts the historical size gate to PASS.
+           d=describe_target(button)
+           p.touchscreen.tap(d['center']['x'],d['center']['y'])
+          else:button.tap()
           current=p.locator(f'.r251032-shell > [data-r2482-screen="{route}"]').locator(selector).first.locator(f':scope > button[{attr}="{target}"]')
           current.locator('xpath=.').wait_for()
           assert current.get_attribute('data-mfw-dp-selected')=='true' or current.get_attribute('aria-selected')=='true' or current.get_attribute('aria-pressed')=='true','Tap did not select target'
@@ -122,7 +164,10 @@ try:
           m['documentOverflow']=p.evaluate('document.documentElement.scrollWidth-innerWidth')
          if theme=='compact':
           p.screenshot(path=str(out/f'{lang}-{route}-{width}x{height}-text{text_scale}.png'))
-         row['status']='PASS_INPUT' if all(m.get('tap')=='PASS' for m in row['targets']) else 'FAIL'
+         row['status']='PASS_INPUT' if all(m.get('tap')=='PASS' for m in row['targets']) and not row.get('initialObstruction') else 'FAIL'
+         if row.get('initialObstruction'):
+          row['error']='Initial center obstruction recorded; inspect touch recovery evidence'
+          report['errors'].append({k:row[k] for k in ('lang','theme','viewport','route','textScale','error')})
         except Exception as e:
          row['status']='FAIL';row['error']=str(e);report['errors'].append({k:row[k] for k in ('lang','theme','viewport','route','textScale','error')})
          try:p.screenshot(path=str(out/f'FAIL-{lang}-{theme}-{route}-{width}x{height}-text{text_scale}.png'))
@@ -136,6 +181,8 @@ try:
  report['summary']={'cases':len(report['cases']),'targets':len(targets),'passedTaps':sum(m.get('tap')=='PASS' for m in targets),'under44':sum(m['under44'] for m in targets),'textClipSignals':sum(bool(m['clipping']) for m in targets),'documentOverflowSignals':sum(m.get('documentOverflow',0)>1 for m in targets)}
  assert len(report['cases'])==(2*1*2*2*2 if a.focused else 2*len(h.THEMES)*2*len(routes)*2)
  report['scopeNote']='Focused root tabs only; nested targets inventoried, not exercised; previous full G03 FAIL remains open' if a.focused else 'Root tabs only; nested targets inventoried separately; no size waiver'
+ report['summary']['initialObstructions']=sum(c.get('initialObstruction',False) for c in report['cases'])
+ report['summary']['recoveredTaps']=sum(m.get('centerHitsAfterSwipe',False) and m.get('tap')=='PASS' for m in targets)
  report['inputGate']='PASS' if not report['errors'] and not report['pageErrors'] else 'FAIL'
  report['status']='PASS' if report['inputGate']=='PASS' and not report['summary']['under44'] and not report['summary']['textClipSignals'] and not report['summary']['documentOverflowSignals'] else 'FAIL'
  print(json.dumps({'status':report['status'],'inputGate':report['inputGate'],'physicalGate':report['physicalGate'],'summary':report['summary'],'errors':report['errors'][:12]},ensure_ascii=False),flush=True)

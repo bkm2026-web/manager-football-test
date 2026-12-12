@@ -2,7 +2,7 @@
 Adapted from exact FA1 native harness; same profile and origin throughout.
 Not deployable, does not certify Android, and does not restore an older .33 schema.
 """
-import argparse, hashlib, http.server, json, os, re, shutil, subprocess, tempfile, threading, time, urllib.request, urllib.parse
+import argparse, hashlib, http.client, http.server, json, os, re, shutil, socket, subprocess, tempfile, threading, time, urllib.request, urllib.parse
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ap = argparse.ArgumentParser(description=__doc__)
@@ -207,18 +207,32 @@ try:
             c = subprocess.run(['node', '-e', "const fs=require('fs'),Z=require(process.argv[1]);process.stdout.write(Z.compress(fs.readFileSync(process.argv[2],'utf8')));", str(root / 'js/r24-save-codec.js'), str(f)], check=True, capture_output=True, text=True).stdout
             compact.append(c)
         current = [stages[0]]
+        accepted = threading.Event()
 
         class Handler(http.server.SimpleHTTPRequestHandler):
 
             def __init__(self, *args, **kwargs):
-                self.stage=current[0]
+                self.accepted_stage=current[0]
+                self.stage=self.accepted_stage
                 super().__init__(*args, directory=str(self.stage), **kwargs)
+
+            def setup(self):
+                super().setup()
+                accepted.set()
+
+            def send_head(self):
+                # Chromium may preconnect before the stage switch and only
+                # later send GET /sw.js. Resolve the immutable stage for THIS
+                # request, not the TCP connection. Keep that stage for the body.
+                self.stage=current[0]
+                self.directory=str(self.stage)
+                return super().send_head()
 
             def copyfile(self, source, outputfile):
                 if urllib.parse.urlsplit(self.path).path!='/sw.js':
                     return super().copyfile(source,outputfile)
                 data=source.read()
-                entry={'phase':r['phase'],'stage':self.stage.name,'path':self.path,
+                entry={'phase':r['phase'],'stage':self.stage.name,'acceptedStage':self.accepted_stage.name,'path':self.path,
                        'sha256':sha(data),'bytes':len(data),
                        'expected':stage_workers[self.stage.name],'written':False,'at':time.time(),
                        'userAgent':self.headers.get('User-Agent'),'serviceWorker':self.headers.get('Service-Worker'),
@@ -244,6 +258,26 @@ try:
         origin = f'http://127.0.0.1:{server.server_port}'
         r['origin'] = origin
         try:
+            # Deterministic regression of the proven stale-server-body hazard:
+            # connect while HF6 is selected, wait for the handler to accept,
+            # switch to FA1, and only then send the first HTTP request.
+            # No browser cache or application behavior is involved.
+            r['phase']='server-preconnect-regression'
+            accepted.clear()
+            with socket.create_connection(('127.0.0.1',server.server_port),timeout=10) as conn:
+                assert accepted.wait(10),'Server did not accept preconnection'
+                current[0]=stages[1]
+                conn.sendall(b'GET /sw.js HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\nUser-Agent: MFW-QA-preconnect\r\n\r\n')
+                response=http.client.HTTPResponse(conn)
+                response.begin()
+                assert response.status==200
+                assert sha(response.read())==stage_workers[stages[1].name]
+                response.close()
+            assert r['workerResponses'][-1]['acceptedStage']==stages[0].name
+            assert r['workerResponses'][-1]['stage']==stages[1].name
+            current[0]=stages[0]
+            r['phase']='initial'
+            ok('Preconnected HTTP socket serves stage selected at request time, not connection time')
             with sync_playwright() as pw:
 
                 def launch():
