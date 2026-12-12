@@ -1,5 +1,5 @@
-"""Native .35 to .36 update on a disposable Chromium profile.
-Run separately from the .33 to .34 to .35 gate in check-r25-10-35-native.py.
+"""Native .35 update or direct .33 legacy migration on a disposable Chromium profile.
+The direct .33 path is additional coverage, not the historical .33 to .34 to .35 gate in check-r25-10-35-native.py.
 Usage: python3 scripts/check-r25-10-36-native.py ROOT BASELINE REPORT
 """
 import argparse, hashlib, http.server, json, os, re, subprocess, tempfile, threading, time, traceback
@@ -11,14 +11,16 @@ ap.add_argument('baseline', type=Path)
 ap.add_argument('report', type=Path)
 ap.add_argument('--chromium', default=os.environ.get('MF_CHROMIUM', '/usr/bin/chromium'))
 ap.add_argument('--candidate-release', help='Exact full release identifier for a newer candidate; historical .36 default retained')
+ap.add_argument('--baseline-release', choices=['r25.10.33', 'r25.10.35'], default='r25.10.35')
 a = ap.parse_args()
+legacy = a.baseline_release == 'r25.10.33'
 root = a.root.resolve()
 candidate = a.candidate_release or 'r25.10.36'
 if a.candidate_release and not re.fullmatch(r'[a-z0-9.-]+', candidate):
     ap.error('--candidate-release must be a full lowercase release identifier')
 out = a.report.resolve()
 out.parent.mkdir(parents=True, exist_ok=True)
-r = {'status': 'RUNNING', 'checks': [], 'errors': [], 'limits': 'Disposable local Chromium, real loopback HTTP and native APIs; no public origin, no Android/PWA install UI acceptance.', 'physicalReleaseGate': 'HOLD', 'candidateExpected': candidate, 'candidateMatch': 'exact' if a.candidate_release else 'historical suffix'}
+r = {'status': 'RUNNING', 'checks': [], 'errors': [], 'limits': 'Disposable local Chromium, real loopback HTTP and native APIs; no public origin, no Android/PWA install UI acceptance.', 'physicalReleaseGate': 'HOLD', 'baselineExpected': a.baseline_release, 'migrationPath': 'direct legacy to candidate' if legacy else 'native to candidate', 'candidateExpected': candidate, 'candidateMatch': 'exact' if a.candidate_release else 'historical suffix'}
 keys = ['mf.r23.1.preview.career', 'mf.r23.1.preview.career.2', 'mf.r23.1.preview.career.3']
 sha = lambda b: hashlib.sha256(b).hexdigest()
 
@@ -107,7 +109,7 @@ try:
         work = Path(tmp)
         stages = [work / f'r{i}' for i in [35, 36]]
         r['staging'] = []
-        for source, dest, suffix in zip([a.baseline.resolve(), root], stages, ['r25.10.35', candidate]):
+        for source, dest, suffix in zip([a.baseline.resolve(), root], stages, [a.baseline_release, candidate]):
             build = subprocess.run(['node', str(source / 'scripts/build-r25-10-27-staging.mjs'), str(source), str(dest)], check=True, capture_output=True, text=True)
             meta = json.loads(build.stdout)
             expected_exact = source == root and a.candidate_release is not None
@@ -153,23 +155,45 @@ try:
                 assert seeded in [2, 3]
                 r['seededLegacySlots'] = seeded
                 p.goto(origin + '/index.html', wait_until='domcontentloaded', timeout=30000)
-                ready(p, 'r25.10.35', True)
-                native = records(p)
-                assert [x['raw'] for x in native] == compact[:seeded] + [None] * (3 - seeded)
-                ok('Exact .35 boots real IndexedDB and Service Worker from a disposable profile')
-                if seeded == 2:
-                    p.locator('#r23-entry [data-r23-manage-slot="3"]').click()
-                    p.locator('[data-r23-import]').set_input_files(str(fixtures[2]))
-                    wait_condition(p, '()=>!MFWCareerStorageStatus.pending() && MFWCareerBackup.available()')
-                    close_panel(p)
-                check_portable(p, records(p), expected)
-                ok('Three mature careers confirmed in native IndexedDB (10/25/50 seasons)')
-                before = records(p)
-                current[0] = stages[1]
-                activate(p, candidate)
-                assert records(p) == before
-                r['update36Ms'] = round((time.perf_counter() - t) * 1000)
-                ok('Actual .35 to candidate explicit PWA update retains all active and prior records')
+                if legacy:
+                    ready(p, a.baseline_release)
+                    assert p.evaluate('ks=>ks.map(k=>localStorage.getItem(k))', keys) == compact[:seeded] + [None] * (3 - seeded)
+                    assert p.evaluate("()=>localStorage.getItem('mf.r25.10.34.storage')") is None
+                    ok('Exact .33 boots with original legacy bytes and native Service Worker')
+                    current[0] = stages[1]
+                    activate(p, candidate)
+                    rows = records(p)
+                    assert [x['raw'] for x in rows] == compact[:seeded] + [None] * (3 - seeded)
+                    assert all(x['previous'] is None for x in rows)
+                    assert p.evaluate('ks=>localStorage.getItem(MFWCareerStorage.MARK)===MFWCareerStorage.FINAL && ks.every(k=>localStorage.getItem(k)===MFWCareerStorage.POINTER)', keys)
+                    r['directMigrationMs'] = round((time.perf_counter() - t) * 1000)
+                    ok('Direct .33 to candidate migrates exact bytes, final marker and all slot pointers')
+                    if seeded == 2:
+                        p.locator('#r23-entry [data-r23-manage-slot="3"]').click()
+                        p.locator('[data-r23-import]').set_input_files(str(fixtures[2]))
+                        wait_condition(p, '()=>!MFWCareerStorageStatus.pending() && MFWCareerBackup.available()')
+                        close_panel(p)
+                    before = records(p)
+                    check_portable(p, before, expected)
+                    ok('Three mature careers confirmed in native IndexedDB (10/25/50 seasons)')
+                else:
+                    ready(p, 'r25.10.35', True)
+                    native = records(p)
+                    assert [x['raw'] for x in native] == compact[:seeded] + [None] * (3 - seeded)
+                    ok('Exact .35 boots real IndexedDB and Service Worker from a disposable profile')
+                    if seeded == 2:
+                        p.locator('#r23-entry [data-r23-manage-slot="3"]').click()
+                        p.locator('[data-r23-import]').set_input_files(str(fixtures[2]))
+                        wait_condition(p, '()=>!MFWCareerStorageStatus.pending() && MFWCareerBackup.available()')
+                        close_panel(p)
+                    check_portable(p, records(p), expected)
+                    ok('Three mature careers confirmed in native IndexedDB (10/25/50 seasons)')
+                    before = records(p)
+                    current[0] = stages[1]
+                    activate(p, candidate)
+                    assert records(p) == before
+                    r['update36Ms'] = round((time.perf_counter() - t) * 1000)
+                    ok('Actual .35 to candidate explicit PWA update retains all active and prior records')
                 other = setup_page(ctx)
                 other.goto(origin + '/index.html', wait_until='domcontentloaded')
                 other.locator('#mfw-writer-block[open]').wait_for(state='visible')

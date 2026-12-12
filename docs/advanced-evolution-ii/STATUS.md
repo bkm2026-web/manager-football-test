@@ -14,3 +14,6 @@ Run 49001980874: regression SUCCESS (301/301 + 4/4 static), worker VM 11/11, UI 
 
 ## Checkpoint 4
 Run 49002911751: regression SUCCESS, native FAIL după 2 probe. CSP păstrat; harness îmbunătățit pentru navigare și diagnostic. Adăugat census DOM al subpaginilor cu gate semantic manual OPEN. Proiectul AEII-02 documentat în AEII02-CALENDAR-DESIGN.md; implementarea runtime nu a început. NEXT: rezultate CI, analiză census, validare nativă și fizică. Producție HOLD.
+
+## Checkpoint 5
+Native desktop loopback .35→HF6: PASS 10/10 (run 49003360021, job 150725083014). Adăugată verificarea directă .33→HF6, încă neexecutată; .34 autentic indisponibil în istoricul consultat. Census/acceptare semantică, Android HTTPS A01–A12 și lanț complet rămân OPEN. AEII-01 OPEN, AEII-02 design ready. Producție HOLD.

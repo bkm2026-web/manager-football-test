@@ -94,3 +94,14 @@ jobs:
           name: aeii01-native
           path: /tmp/mfw-aeii01-native.json
           if-no-files-found: warn
+      - name: Direct legacy .33 migration to current candidate (additional coverage)
+        run: |
+          git worktree add --detach /tmp/mfw-r251033 d7037f5e22c31369a65a25dced1a98c3ec490d5f
+          CHROMIUM="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          python scripts/check-r25-10-36-native.py . /tmp/mfw-r251033 /tmp/mfw-aeii01-legacy-native.json --chromium "$CHROMIUM" --baseline-release r25.10.33 --candidate-release 3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aeii01-legacy-native
+          path: /tmp/mfw-aeii01-legacy-native.json
+          if-no-files-found: warn
