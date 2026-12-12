@@ -560,6 +560,7 @@ function validateManagement(s){if(s.managementBasic===undefined)return;const q=s
 function managementView(s){return s.managementBasic?{...copy(s.managementBasic),canManage:managementBoundary(s),canRead:managementIdle(s),unread:s.managementBasic.inbox.filter(m=>!m.read).length}:null;}
 
 function unchangedSelection(s,a){
+ if(a.type==='training-preset')return Q.trainingPresetCanManage(s)&&Object.hasOwn(Q.trainingPresets,a.preset)&&Q.trainingPresetOf(s.squad.trainingEvolution.week)===a.preset;
  if(s.academyEvolution&&academyBoundary(s)&&a.type==='academy-training'&&YOUTH_FOCUSES.includes(a.focus))return s.academy.players.find(v=>v.player.id===a.id)?.youth.focus===a.focus;
  if(s.academyEvolution&&academyBoundary(s)&&a.type==='academy-lineup'&&a.id===undefined)return a.mode===s.academyEvolution.selection;
  if(s.basicEdition&&((a.type==='plan'&&s.phase==='ready')||(a.type==='cup-plan'&&s.phase==='complete'&&s.world?.current?.status==='ready'))){const plan=a.type==='plan'?s.tactics:s.world.current.plan;if(plan.advancedVersion===1)return JSON.stringify(M.checkPlan(a.plan))===JSON.stringify(plan);}
@@ -693,7 +694,7 @@ function command(input,action){if(input?.unifiedMatchVersion===1)assertCurrentAc
  else if(['club-advanced-enable','club-invest','club-complete','club-downsize','staff-focus','staff-contract','club-sponsor'].includes(a.type)){H.command(s,a);}
  else if(['market-buy','market-sell','market-free','market-loan','market-watch'].includes(a.type)){T.command(s,a);}
  else if(s.marketBasic&&['market-sign','recruit'].includes(a.type))throw Error('marketOffer');
- else if(['squad-training','player-training','team-intensity','player-intensity','training-week','player-talk','renew-contract','renew-expiring'].includes(a.type)){if(s.marketBasic&&a.type==='renew-contract'&&T.activeLoan(s,a.id))throw Error('marketLoan');Q.command(s,a);}
+ else if(['squad-training','player-training','team-intensity','player-intensity','training-week','training-preset','player-talk','renew-contract','renew-expiring'].includes(a.type)){if(s.marketBasic&&a.type==='renew-contract'&&T.activeLoan(s,a.id))throw Error('marketLoan');Q.command(s,a);}
  else if(a.type==='lineup'&&s.phase==='ready'){s.lineup=validXI(s,user(s),a.xi,s.tactics,B.leagueDay(s),'league');}
  else if(a.type==='recommend'&&s.phase==='ready'){s.lineup=recommended(s,user(s),s.tactics,[], B.leagueDay(s),'league');}
  else if(a.type==='formation'&&s.phase==='ready'){const f=a.formation;if(!Object.hasOwn(M.formations,f))throw Error('formation');s.tactics=M.checkPlan({...s.tactics,formation:f});s.lineup=recommended(s,user(s),s.tactics,s.lineup,B.leagueDay(s),'league');s.tacticalVersion=1;}

@@ -47,6 +47,15 @@ function enable(s){if(!boundary(s))throw Error('squadBoundary');s.squad={version
 // separately from the legacy training and wage history. No wall clock or RNG.
 const sessions=Object.freeze(['team','technical','tactical','fitness','recovery','rest']);
 const defaultWeek=Object.freeze(['recovery','team','technical','tactical','fitness','recovery','rest']);
+// Three optional weekly shortcuts, using only existing sessions and sporting rules.
+// A customized week is still valid, not a fourth purchasable tier.
+const trainingPresets=Object.freeze({
+ basic:Object.freeze(['recovery','team','technical','rest','tactical','recovery','rest']),
+ medium:defaultWeek,
+ advanced:Object.freeze(['recovery','team','technical','tactical','fitness','technical','rest'])
+});
+const trainingPresetOf=week=>Object.keys(trainingPresets).find(k=>trainingPresets[k].every((v,i)=>week?.[i]===v))??null;
+const trainingPresetCanManage=s=>!!s.squad?.trainingEvolution&&(mutable(s)||s.phase==='complete'&&s.world?.current?.status==='ready');
 const talks=Object.freeze(['praise','support','challenge']);
 const mentalKeys=Object.freeze(['technique','decisions','composure']);
 function attributesOf(p){return {technique:Math.round((p.pass+p.pace+p.finish)/3),decisions:Math.round((p.pass+p.defend+p.stamina)/3),composure:Math.round((p.finish+p.save+p.pass)/3)};}
@@ -55,7 +64,7 @@ function validTrainingProfile(s,v,optional=false){const x=v?.training;if(x===und
 function enableTrainingEvolution(s){if(!s.basicEdition||s.matchEvolution!==1||!s.squad||s.squad.trainingEvolution)throw Error('training');const day=B.clock(s).day;s.squad.trainingEvolution={version:1,openingDay:day,throughDay:day,week:defaultWeek.slice()};for(const p of own(s))s.squad.players[p.id].training=trainingProfile(p);}
 function nextSession(s,day){return s.squad.trainingEvolution.week[(day-1)%7];}
 function prepareSnapshot(p,v){return v?.training?Object.fromEntries(['technique','decisions','composure','sharpness','load'].map(k=>[k,v.training[k]])):{...attributesOf(p),sharpness:70,load:Math.round((100-p.energy)/2)};}
-function trainingEvolutionView(s){const e=s.squad.trainingEvolution;if(!e)return null;const ps=own(s).map(p=>s.squad.players[p.id].training),avg=k=>Math.round(ps.reduce((n,x)=>n+x[k],0)/ps.length);return {...M.clone(e),canManage:mutable(s)||s.phase==='complete'&&s.world?.current?.status==='ready',sessions:sessions.slice(),next:Array.from({length:7},(_,i)=>({day:e.throughDay+1+i,session:nextSession(s,e.throughDay+1+i)})),sharpness:avg('sharpness'),load:avg('load'),highLoad:ps.filter(x=>x.load>=70).length};}
+function trainingEvolutionView(s){const e=s.squad.trainingEvolution;if(!e)return null;const ps=own(s).map(p=>s.squad.players[p.id].training),avg=k=>Math.round(ps.reduce((n,x)=>n+x[k],0)/ps.length);return {...M.clone(e),canManage:trainingPresetCanManage(s),preset:trainingPresetOf(e.week),presets:Object.keys(trainingPresets),sessions:sessions.slice(),next:Array.from({length:7},(_,i)=>({day:e.throughDay+1+i,session:nextSession(s,e.throughDay+1+i)})),sharpness:avg('sharpness'),load:avg('load'),highLoad:ps.filter(x=>x.load>=70).length};}
 function trainDay(s,p,v,day,healthy,allowBase){const x=v.training,selected=v.focus==='team'?s.squad.teamFocus:v.focus,session=nextSession(s,day),focus=selected==='recovery'||session==='recovery'?'recovery':session==='rest'?'rest':selected;
  const mode=safeIntensity(intensity(s,v),p.energy);if(!healthy){x.load=Math.max(0,x.load-5);x.sharpness=Math.max(0,x.sharpness-1);return;}
  if(focus==='recovery'||focus==='rest'){x.load=Math.max(0,x.load-(focus==='recovery'?9:6));x.sharpness=Math.max(0,x.sharpness-(focus==='rest'?2:1));p.energy=Math.min(100,p.energy+(focus==='recovery'?4:2));return;}
@@ -75,7 +84,8 @@ function advanceTrainingEvolution(before,after,newSeason,fresh){const e=after.sq
  for(const p of own(after)){const v=after.squad.players[p.id],until=Math.max(before.basic.availability[p.id]?.until||0,after.basic.availability[p.id]?.until||0),cp=c?.teams.find(t=>t.id===after.clubId)?.players.find(q=>q.id===p.id);if(cp){const prior=before.world?.current;if(prior&&prior.kind===c.kind)p.energy=cp.energy;else if(prior)p.energy=prior.teams.find(t=>t.id===after.clubId)?.players.find(q=>q.id===p.id)?.energy??p.energy;}for(let day=e.throughDay+1;day<=now;day++)trainDay(after,p,v,day,day>=until,!c);if(cp)cp.energy=p.energy;}
  e.throughDay=now;if(after.squad.teamFocus==='balanced'&&e.throughDay-before.squad.trainingEvolution.throughDay>=5)after.squad.cohesion=Math.min(100,after.squad.cohesion+1);
 }
-function command(s,a){const cupReady=s.phase==='complete'&&s.world?.current?.status==='ready'&&['training-week','player-talk'].includes(a.type);if(!s.squad||!mutable(s)&&!cupReady)throw Error('squadBoundary');const q=s.squad;
+function command(s,a){const cupReady=s.phase==='complete'&&s.world?.current?.status==='ready'&&['training-week','training-preset','player-talk'].includes(a.type);if(!s.squad||!mutable(s)&&!cupReady)throw Error('squadBoundary');const q=s.squad;
+ if(a.type==='training-preset'){if(!q.trainingEvolution||!Object.hasOwn(trainingPresets,a.preset))throw Error('training');q.trainingEvolution.week=trainingPresets[a.preset].slice();return;}
  if(a.type==='training-week'){if(!q.trainingEvolution||!inRange(a.day,0,6)||!sessions.includes(a.session))throw Error('training');q.trainingEvolution.week[a.day]=a.session;return;}
  if(a.type==='player-talk'){const p=own(s).find(p=>p.id===a.id),v=p&&q.players[p.id],x=v?.training,day=B.clock(s).day;if(!x||!talks.includes(a.message)||x.talkDay&&day-x.talkDay<14)throw Error('training');const delta=a.message==='praise'?(v.form>=60?5:-3):a.message==='support'?(v.morale<65?6:1):v.form<55?(personality(s,p)==='competitive'?5:2):-4;v.morale=M.clamp(v.morale+delta,0,100);x.talkDay=day;x.lastTalk=a.message;return;}
 if(a.type==='team-intensity'){if(!s.basicEdition||!intensities.includes(a.intensity))throw Error('training');q.dynamics??={version:1,intensity:'normal'};q.dynamics.intensity=a.intensity;return;}if(a.type==='squad-training'){if(!focuses.includes(a.focus))throw Error('training');if(q.teamFocus!==a.focus)for(const v of Object.values(q.players))if(v.focus==='team')v.progress=0;q.teamFocus=a.focus;return;}
@@ -119,5 +129,5 @@ function validate(s){if(s.squad===undefined)return;const q=s.squad,day=B.clock(s
  let arrears=0,d=(Math.floor(q.openingDay/PERIOD)+1)*PERIOD;for(const r of q.payroll){if(!r||r.day!==d||!inRange(r.billed,180,s.rosterBasic&&r.day>s.rosterBasic.openingDay?1152:864)||!inRange(r.paid,0,r.billed+arrears)||r.arrears!==arrears+r.billed-r.paid)fail();arrears=r.arrears;d+=PERIOD;}if(d<=day||d-PERIOD>day||arrears!==q.arrears)fail();
 }
 function view(s){if(!s.squad)return null;const q=s.squad;return {teamFocus:q.teamFocus,cohesion:q.cohesion,...(q.trainingEvolution?{trainingEvolution:trainingEvolutionView(s)}:{}),players:M.clone(q.players),renewalWages:Object.fromEntries(own(s).map(p=>[p.id,wage(p,s)])),periodWages:Object.values(q.players).reduce((n,p)=>n+p.wage,0),arrears:q.arrears,canManage:mutable(s),recentPayroll:q.payroll.slice(-1),...(s.basicEdition?{development:Object.fromEntries(own(s).map(p=>[p.id,development(s,p)])),dynamics:{active:!!q.dynamics,intensity:q.dynamics?.intensity??'normal',players:Object.fromEntries(own(s).map(p=>[p.id,dynamicsView(s,p)]))}}:{})};}
-return Object.freeze({VERSION,DEVELOPMENT_VERSION,sessions,talks,enableTrainingEvolution,validTrainingProfile,wageFloor,wageAt,negotiatedWage,renewalQuote,validateNegotiation,intensities,personality,moraleReaction,focuses,individualFocuses,validSelection,sportProfile,development,canManage:s=>!!s.squad&&mutable(s),wage,boundary,enable,profile,command,expired,potential,matchTeam,advance,bill,validate,view});
+return Object.freeze({VERSION,DEVELOPMENT_VERSION,sessions,trainingPresets,trainingPresetOf,trainingPresetCanManage,talks,enableTrainingEvolution,validTrainingProfile,wageFloor,wageAt,negotiatedWage,renewalQuote,validateNegotiation,intensities,personality,moraleReaction,focuses,individualFocuses,validSelection,sportProfile,development,canManage:s=>!!s.squad&&mutable(s),wage,boundary,enable,profile,command,expired,potential,matchTeam,advance,bill,validate,view});
 });

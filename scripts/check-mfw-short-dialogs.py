@@ -42,6 +42,7 @@ try:
      p.locator('[data-mfw126-command="assistant"]').tap()
      d,g=opened(p,'match:assistant')
      assert d.locator('[data-mfw126-mode]').count()==3
+     assert all(d.locator(f'[data-mfw126-mode="{key}"]').inner_text().startswith(label) for key,label in [('auto','Basic'),('semi','Medium'),('manual','Advanced')])
      d.locator(f'[data-mfw126-mode="{mode}"]').tap();d.wait_for(state='hidden')
      assert p.locator('[data-mfw115-mode]').input_value()==mode
      assert raw(p)==before
