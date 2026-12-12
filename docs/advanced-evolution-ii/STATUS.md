@@ -11,3 +11,6 @@ Ramură: advanced-evolution-ii.
 
 ## Checkpoint 3
 Run 49001980874: regression SUCCESS (301/301 + 4/4 static), worker VM 11/11, UI matrix SUCCESS, native FAIL după 2 probe reale. Corectat polling-ul harness-ului pentru CSP, fără a slăbi securitatea. NEXT: verifică următorul run, finalizează native și auditul integral. AEII-01 OPEN; AEII-02 dependent; producție HOLD.
+
+## Checkpoint 4
+Run 49002911751: regression SUCCESS, native FAIL după 2 probe. CSP păstrat; harness îmbunătățit pentru navigare și diagnostic. Adăugat census DOM al subpaginilor cu gate semantic manual OPEN. Proiectul AEII-02 documentat în AEII02-CALENDAR-DESIGN.md; implementarea runtime nu a început. NEXT: rezultate CI, analiză census, validare nativă și fizică. Producție HOLD.

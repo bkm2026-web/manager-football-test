@@ -2,9 +2,9 @@
 Run separately from the .33 to .34 to .35 gate in check-r25-10-35-native.py.
 Usage: python3 scripts/check-r25-10-36-native.py ROOT BASELINE REPORT
 """
-import argparse, hashlib, http.server, json, os, re, subprocess, tempfile, threading, time
+import argparse, hashlib, http.server, json, os, re, subprocess, tempfile, threading, time, traceback
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError, sync_playwright
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument('root', type=Path)
 ap.add_argument('baseline', type=Path)
@@ -46,11 +46,25 @@ def wait_condition(p, predicate, *, arg=None, timeout=60000):
     Keep the deployed CSP intact. Do not retry arbitrary JS exceptions.
     """
     deadline = time.monotonic() + timeout / 1000
+    last_navigation_error = None
     while True:
-        if p.evaluate(predicate, arg):
-            return
+        try:
+            if p.evaluate(predicate, arg):
+                return
+        except PlaywrightError as error:
+            message = str(error)
+            # controllerchange triggers a real location.replace. Only an old
+            # execution context disappearing during navigation is retryable.
+            if not any(marker in message for marker in (
+                "Execution context was destroyed",
+                "Cannot find context with specified id",
+                "Cannot find execution context",
+            )):
+                raise
+            last_navigation_error = message
+            r.setdefault("navigationRetries", []).append(message)
         if time.monotonic() >= deadline:
-            raise TimeoutError(f"Condition not satisfied within {timeout}ms: {predicate}")
+            raise TimeoutError(f"Condition not satisfied within {timeout}ms: {predicate}; last navigation error: {last_navigation_error}")
         time.sleep(0.1)
 
 def ready(p, suffix, db=False):
@@ -58,13 +72,16 @@ def ready(p, suffix, db=False):
     probes = [('release', release_check, suffix), ('writer and slot', '()=>window.mfCanPlay2915?.() && document.querySelector(\'#r23-entry [data-r23-manage-slot="1"]\')', None)]
     if db:
         probes.append(('native storage', '()=>window.MFWCareerStorageStatus?.mode()==="indexeddb" && !MFWCareerStorageStatus.pending()', None))
-    probes.append(('offline cache', '()=>!!navigator.serviceWorker.controller && MFWRelease.status().state==="ready"', None))
+    probes.append(('offline cache', '()=>!!navigator.serviceWorker?.controller && window.MFWRelease?.status()?.state==="ready"', None))
     for label, check, arg in probes:
         try:
             wait_condition(p, check, arg=arg, timeout=60000)
         except Exception as error:
-            diagnostic = p.evaluate("() => ({release:window.MFWRelease?.status(),writer:window.mfCanPlay2915?.(),mode:window.MFWCareerStorageStatus?.mode(),controller:!!navigator.serviceWorker?.controller,block:document.querySelector('#mfw-writer-message')?.textContent})")
-            raise RuntimeError(f'{label} for {suffix}: {diagnostic}') from error
+            try:
+                diagnostic = p.evaluate("() => ({url:location.href,readyState:document.readyState,meta:document.querySelector('meta[name=mf-release]')?.content,release:window.MFWRelease?.status(),writer:window.mfCanPlay2915?.(),mode:window.MFWCareerStorageStatus?.mode(),controller:!!navigator.serviceWorker?.controller,block:document.querySelector('#mfw-writer-message')?.textContent})")
+            except Exception as diagnostic_error:
+                diagnostic = {"diagnosticError": str(diagnostic_error)}
+            raise RuntimeError(f'{label} for {suffix}: {type(error).__name__}: {error}; state={diagnostic}') from error
 
 def records(p):
     return p.evaluate("ks=>new Promise((resolve,reject)=>{const q=indexedDB.open(MFWCareerStorage.DB,1);q.onerror=()=>reject(q.error);q.onupgradeneeded=()=>q.transaction.abort();q.onsuccess=()=>{const db=q.result,tx=db.transaction(MFWCareerStorage.STORE,'readonly'),os=tx.objectStore(MFWCareerStorage.STORE),rows=[];for(const k of ks){const x=os.get(k);x.onsuccess=()=>rows.push([k,x.result]);}tx.oncomplete=()=>{db.close();resolve(ks.map(k=>rows.find(x=>x[0]===k)?.[1]));};tx.onabort=()=>{db.close();reject(tx.error);};};})", keys)
@@ -217,7 +234,8 @@ try:
 except Exception as e:
     r['status'] = 'BLOCKED' if 'ERR_BLOCKED_BY_ADMINISTRATOR' in str(e) else 'FAIL'
     r['failure'] = str(e)
-    print(str(e), flush=True)
+    r['traceback'] = traceback.format_exc()
+    print(r['traceback'], flush=True)
 finally:
     persist()
 raise SystemExit({'PASS': 0, 'BLOCKED': 2}.get(r['status'], 1))
