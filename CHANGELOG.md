@@ -1,3 +1,9 @@
+# R25.10.36 · Pass 2 — Competiții
+
+Filele și selectorul de competiție ocupă mai puțin spațiu, cu zone tactile de 44 × 44 px. Rândurile informative din lista de meciuri și clasament au minimum 23 px în landscape scund. Clasamentul păstrează cele zece coloane și poate fi derulat și cu tastatura. Echipa proprie este marcată cu accentul temei. Navigarea carierei și acțiunea principală din antet folosesc un marcaj mai compact.
+
+---
+
 # R25.10.36 — Interfață adaptivă pentru carieră
 
 Candidat local peste f24f93c din bkm2026-web/manager-football-test, ramura Test. Interfața folosește navigare jos în portret, rail compact pe două coloane în landscape scund și afișează patru meciuri complete la 732 × 292. Actualizarea nativă .35 → .36 și recuperarea au trecut în Chromium local.

@@ -36,10 +36,12 @@ geometry = """() => {
  const area=document.querySelector('.mfw129-content')?.getBoundingClientRect();
  const fixtures=[...document.querySelectorAll('[data-mfw129-match]')];
  const rect=e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.width,r.height]};
- const controls=[...document.querySelectorAll('.r251032-career-rail button, .mfw129-levels button, .mfw129-views button, [data-mfw129-choose], .mfw129-round button')].filter(e=>e.getClientRects().length);
+ const tabs=[...document.querySelectorAll('.mfw129-levels, .mfw129-views')];
+ const controls=[...document.querySelectorAll('.r251032-career-rail button, .mfw129-levels button, .mfw129-views button, .mfw129-more button, .mfw129-secondary button, [data-mfw129-choose], .mfw129-round button')].filter(e=>e.getClientRects().length);
  const undersized=controls.filter(e=>{const r=e.getBoundingClientRect();return r.width<43.5||r.height<43.5}).map(e=>[e.textContent.trim(),...rect(e)]);
  return {header:rect(header),rail:rect(rail),screen:rect(screen),
   overflow:document.documentElement.scrollWidth-innerWidth, undersized, fixtures:fixtures.length,
+  tabOverflow:tabs.map(e=>e.scrollWidth-e.clientWidth),
   complete:area?fixtures.filter(e=>{const r=e.getBoundingClientRect();return r.top>=area.top-.5&&r.bottom<=Math.min(area.bottom,innerHeight)+.5}).length:0};
 }"""
 
@@ -81,6 +83,8 @@ def sample(page, width, height, lang, theme, route):
         issues.append("undersized scoped controls")
     if width == 732 and height == 292 and route == "table" and value["complete"] < 4:
         issues.append("fewer than four complete fixtures")
+    if route == "table" and width in {390, 732} and any(x > 1 for x in value["tabOverflow"]):
+        issues.append("competition tabs do not fit at the reference viewport")
     report["measurements"].append(dict(width=width, height=height, lang=lang, theme=theme,
                                        route=route, issues=issues, **value))
     if theme == "compact" and ((width, height) in {(732, 292), (390, 844), (1366, 768)}) and route in ("table","squad"):
@@ -106,6 +110,15 @@ def interaction(page, base):
     assert page.locator("[data-mfw133-timeline]").is_visible()
     assert slots(page) == base
     report["interactions"].append("Fixtures, step selector, chooser, history and calendar; save bytes unchanged")
+    page.set_viewport_size({"width": 390, "height": 844})
+    competition(page, "level", "national", True)
+    standings = page.locator(".mfw129-table-wrap")
+    assert standings.locator("th").count() == 10
+    standings.focus()
+    page.keyboard.press("ArrowRight")
+    page.wait_for_function("() => document.activeElement.matches('.mfw129-table-wrap') && document.activeElement.scrollLeft > 0")
+    assert slots(page) == base
+    report["interactions"].append("All ten standings columns accessible by keyboard at 390px; save bytes unchanged")
 
 
 try:

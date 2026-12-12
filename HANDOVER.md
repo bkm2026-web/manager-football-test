@@ -1,3 +1,13 @@
+# R25.10.36 · Pass 2 — Competiții
+
+Candidatul local pornește din `b45f23d`, versiunea R25.10.36 publicată pe ramura `Test`. Interfața folosește datele, temele și acțiunile existente din carieră. Modificările PWA au identificatorul `3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-pass2`.
+
+`npm test` a trecut. Matricea Chromium a trecut 1.024 verificări în opt teme, RO/EN și opt dimensiuni. Pentru aceeași etapă cu șase meciuri, la 732 × 292 se văd cinci integral, față de patru în R25.10.36. Proba de previzualizare a redeschis offline o carieră de test. Testul vechi `npm run test:browser` a reprodus eroarea de comparare a salvărilor documentată în [logul R25.10.36](docs/r25-10-36-qa/legacy-nav-candidate.log).
+
+Pentru reproducere, rulează `npm run pwa:generate`, `npm test` și `python3 scripts/check-r25-10-36-ui.py . /tmp/mfw-pass2-qa`. Matricea verifică meciurile vizibile la 732 × 292, filele la lățimile de referință, zonele tactile și accesul cu tastatura la clasament.
+
+---
+
 # R25.10.36 — Interfață adaptivă pentru carieră
 
 Candidat local peste f24f93c din bkm2026-web/manager-football-test, ramura Test. Interfața folosește navigare jos în portret, rail compact pe două coloane în landscape scund și afișează patru meciuri complete la 732 × 292. Actualizarea nativă .35 → .36 și recuperarea au trecut în Chromium local.
