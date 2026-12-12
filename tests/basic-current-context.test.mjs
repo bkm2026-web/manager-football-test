@@ -23,7 +23,7 @@ function ui(language='ro',view=store){
  const sandbox=vm.createContext({C,M,root:{MFWCalendar:B},store:view,language,calendarAll:false});
  vm.runInContext(`const lang=()=>language;const tr=(ro,en)=>lang()==='en'?en:ro;`+
   ['esc','role','button','notice','euroFormats','euro','cupName','sportingDateTag'].map(constantSource).join('\n')+'\n'+
-  'let paintReads=null;\n'+['readView','sportingDate','contextLink','briefingContext','briefingLink','playerIdentity','managerBriefing','calendarPanel','managerInbox','scoutingReports'].map(functionSource).join('\n')+'\n'+
+  'let paintReads=null;\n'+['readView','sportingDate','contextLink','briefingContext','briefingLink','playerIdentity','dashLink','growthTrainingAdvice','managerBriefing','calendarPanel','managerInbox','scoutingReports'].map(functionSource).join('\n')+'\n'+
   'globalThis.ui={sportingDate,contextLink,briefingContext,briefingLink,managerBriefing,calendarPanel,managerInbox,scoutingReports};',sandbox);
  return sandbox.ui;
 }
@@ -86,5 +86,15 @@ test('saved scouting report opens a current offer, then the squad profile after 
  s=C.command(s,{type:'market-buy',mode:'expand',id:offer.player.id,quote:offer.quote,years:1});
  before=C.pack(s);html=ui().scoutingReports(s);
  assert.ok(html.includes(`data-r24121-context="player" data-r24121-id="${offer.player.id}"`));
+ assert.equal(C.pack(s),before);
+});
+
+test('training recommendation uses the existing briefing and does not change the save',()=>{
+ const s=make(),before=C.pack(s);
+ for(const language of ['ro','en']){
+  const view={view:(state,domain)=>domain==='briefing'?{...store.view(state,domain),training:{focus:'recovery',averageEnergy:75,tired:4,eligible:18,action:{type:'squad-training',focus:'recovery'}}}:store.view(state,domain)};
+  const html=ui(language,view).managerBriefing(s);
+  assert.match(html,/data-mfw-growth-advice="recovery"/);assert.match(html,/data-r23-act="apply-training-advice"/);assert.match(html,/75%/);
+ }
  assert.equal(C.pack(s),before);
 });
