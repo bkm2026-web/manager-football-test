@@ -1,3 +1,8 @@
+# UAT02 — Campus Experience · 13 decembrie 2026
+
+Campus: un singur control nativ pentru Proiecte și Personal, fără rail duplicat; lista celor patru facilități rămâne accesibilă, imaginea primește înălțimea disponibilă. Regula de 3, costuri, personal, investiții și motor neschimbate. CI UAT01: success; UAT02 CI și verificare fizică pending. [HANDOVER-UAT02](docs/advanced-evolution-ii/HANDOVER-UAT02.md). Producția HOLD.
+
+---
 # Regula globală MFW — Rule of 3 (decizia owner 12.12.2026)
 
 Regulă obligatorie de produs pentru toate funcționalitățile vizibile, propunerile și dezvoltarea viitoare: maximum trei niveluri de progresie/complexitate, cu etichete canonice **Basic, Medium, Advanced**. Unul/două sunt valide; fără niveluri 4+, subniveluri mascate sau upgrade-uri redundante. Nu sunt ediții separate: o singură carieră, un singur motor, departamente independente. Nu confunda listele de date, opțiunile neierarhice sau stările de proiect cu nivelurile. Simplifică înainte de a adăuga. Document normativ: [Rule of 3](docs/advanced-evolution-ii/RULE-OF-3.md). Acesta prevalează asupra descrierilor istorice ale scărilor de dezvoltare, fără a autoriza rescrierea automată a salvărilor ori pierderea beneficiilor existente. Etapele A–C implementate în Test; verifică [auditul D și gate-urile restante](docs/advanced-evolution-ii/HANDOVER-RULE3-D.md). Menține verificările automate Rule of 3 pentru orice propunere și schimbare. Nu declara implementare completă înaintea testelor. Direct Test conform autorizării existente; producția HOLD.

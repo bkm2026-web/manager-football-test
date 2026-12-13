@@ -1437,18 +1437,18 @@ function nativeDetails(screen,s){if(!s)return;if(screen.dataset.r2482Screen==='c
    }
    for(const h of content.querySelectorAll(':scope > h3'))if(h.textContent===tr('Infrastructură','Facilities'))h.remove();
    if(view.advanced.active){
-    const a=view.advanced,links=document.createElement('div');links.className='r259-campus-links';
+    const a=view.advanced; // UAT02: one native launcher per register, no duplicate side tabs.
     const launch=(key,title,summary,nodes)=>{
-     const box=document.createElement('div'),b=compactButton(title);b.dataset.r259Open=key;b.innerHTML=`<strong>${esc(title)}</strong><small>${esc(summary)} ›</small>`;box.append(b);links.append(box);
-     registerDialog(compactDialog('club:r259:'+key,title,nodes.filter(Boolean),box,b),b);
-     const shortcut=document.createElement('button');shortcut.type='button';shortcut.className='r23-btn mfw-campus-action';shortcut.dataset.campusAction=key;
-     shortcut.innerHTML=`<strong>${esc(title)}</strong><small>${esc(summary)}</small>`;linkDialog(shortcut,'club:r259:'+key,'action-'+key);actions.append(shortcut);
+     const box=document.createElement('div'),b=compactButton(title);box.className='mfw-uat02-register';b.classList.add('mfw-campus-action');b.dataset.r259Open=key;b.dataset.campusAction=key;b.dataset.campusLauncher='action-'+key;
+     b.innerHTML=`<strong>${esc(title)}</strong><small>${esc(summary)}</small>`;box.append(b);actions.append(box);
+     const dialog=registerDialog(compactDialog('club:r259:'+key,title,nodes.filter(Boolean),box,b),b);
+     b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls',dialog.id);
     };
     const projects=content.querySelector('[data-r259-projects]'),staff=content.querySelector('[data-r259-staff]'),rows=['coach','physio','scout'].map(k=>content.querySelector(`[data-r24121-facility="${k}"]`)).filter(Boolean);
     for(const h of content.querySelectorAll(':scope > h3'))if(h.textContent===tr('Staff','Staff'))h.remove();
     launch('projects',tr('Proiecte','Projects'),a.projects.length+'/2 · '+a.projects.filter(p=>p.ready).length+' '+tr('gata','ready'),[projects]);
     launch('staff',tr('Personal','Staff'),a.staff.filter(p=>p.level).length+'/3 '+tr('posturi ocupate','roles filled'),[...rows,staff]);
-    side.append(links);map.append(actions);
+    side.append(actions);
     if(trigger){const note=document.createElement('small');note.className='r259-campus-note';note.textContent=a.projects.length+'/2 '+tr('proiecte','projects')+' · '+a.projects.filter(p=>p.ready).length+' '+tr('gata','ready');trigger.append(note);}
    }
    for(const link of detailLinks)linkDialog(link.button,link.key,link.origin);

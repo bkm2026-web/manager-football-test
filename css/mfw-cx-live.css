@@ -1783,3 +1783,34 @@ html body.mf-manager-only #r23-entry.r251032-entry[data-mfw-entry-mode] [data-fr
  html body.mf-manager-only #r23-panel .r24120-campus-side .r23-summary strong{font-size:.93rem!important;line-height:1.1!important}
  html body.mf-manager-only #r23-panel .r24120-campus-side .r23-summary span{font-size:.68rem!important;line-height:1.12!important}
 }
+
+/* UAT02 — the map owns the full height; its two live registers are single,
+   native controls in the side panel. No second section rail or duplicate buttons.
+   The four facility list buttons remain available even if the image fails. */
+html body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .mfw-cx3-campus{
+ grid-template-columns:minmax(0,1.9fr) minmax(240px,1fr)!important;
+}
+html body.mf-manager-only #r23-panel .mfw-cx3-campus>.r24120-campus-side{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;
+ overflow:auto!important;overscroll-behavior:contain;padding:0 3px!important;
+}
+html body.mf-manager-only #r23-panel .r24120-campus-side>.mfw-campus-actions{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important;flex:0 0 auto;
+}
+html body.mf-manager-only #r23-panel .mfw-uat02-register{min-width:0;margin:0;padding:0}
+html body.mf-manager-only #r23-panel .mfw-uat02-register>.mfw-campus-action{
+ min-height:44px!important;width:100%!important;min-width:0!important;
+ height:auto!important;white-space:normal!important;overflow-wrap:anywhere;align-content:center!important;justify-content:start!important;
+}
+html body.mf-manager-only #r23-panel .r24120-campus-side>.r24121-facilities{flex:0 0 auto}
+html body.mf-manager-only #r23-panel .r24120-campus-side>.r23-note{
+ flex:0 0 auto;font-size:.73rem;line-height:1.2;margin:0!important;
+}
+@media (orientation:landscape) and (max-height:500px),(orientation:landscape) and (max-width:999px){
+ html body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .mfw-cx3-campus{
+  grid-template-columns:minmax(0,1.6fr) minmax(210px,1fr)!important;gap:4px!important;
+ }
+ html body.mf-manager-only #r23-panel .mfw-uat02-register>.mfw-campus-action{
+  padding:3px 4px!important;font-size:.75rem!important;gap:1px!important;
+ }
+}

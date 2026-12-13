@@ -180,9 +180,17 @@ def geometry_check(page, campus, decode_image=True):
         for b in rectangles[i+1:]:
             overlap = min(a['right'],b['right'])-max(a['left'],b['left']) > 1 and min(a['bottom'],b['bottom'])-max(a['top'],b['top']) > 1
             assert not overlap, ('Campus controls overlap', a, b)
+    # UAT02: one real launcher per register, directly in the side panel.
+    assert campus.locator('.r24120-campus-side > .mfw-campus-actions').count() == 1
+    assert campus.locator('.r24120-campus > .mfw-campus-actions').count() == 0
+    assert campus.locator('.r24120-campus-side.r251032-section-layout').count() == 0
+    assert campus.locator('.r24121-facilities .r24120-campus-object > button').count() == 4
     for action in ('projects', 'staff'):
         control = campus.locator(f'.mfw-campus-action[data-campus-action="{action}"]')
-        h.in_view(h.geometry(control), action+' map action')
+        assert control.count() == 1
+        assert campus.locator(f'[data-r259-open="{action}"]').count() == 1
+        assert control.get_attribute('data-r259-open') == action
+        h.in_view(h.geometry(control), action+' campus action')
         assert h.geometry(control)['height'] >= 43.9
     assert page.evaluate('()=>document.scrollingElement.scrollWidth<=innerWidth+2 && document.scrollingElement.scrollTop===0')
     return {'image': dimensions, 'scene': h.geometry(scene), 'markers': rectangles}
@@ -253,8 +261,13 @@ def facility_navigation(page, campus, method):
             assert '500' in comparison.locator('[data-ax09-current]').inner_text()
             assert '2000' in comparison.locator('[data-ax09-next]').inner_text()
         return_to_origin(page, detail, marker, escape=index % 2 == 1)
-    # These actions must reveal the real existing section even after a facility
-    # changed the selected section page, without cloning forms or game commands.
+    # The alternative list opens the same native dialog and restores focus.
+    fallback = campus.locator('.r24120-campus-stadium > button')
+    getattr(fallback, method)()
+    detail = page.locator('dialog[data-r24112-key="club:facility:stadium"][open]')
+    detail.wait_for(state='visible')
+    return_to_origin(page, detail, fallback)
+    # A single native launcher opens each real register without cloning forms.
     for action in ('staff', 'projects'):
         origin = campus.locator(f'.mfw-campus-action[data-campus-action="{action}"]')
         getattr(origin, method)()
@@ -262,7 +275,7 @@ def facility_navigation(page, campus, method):
         detail.wait_for(state='visible')
         assert detail.locator('[data-r259-'+action+']').is_visible()
         return_to_origin(page, detail, origin, escape=action == 'staff')
-    # A map facility remains reachable when the Projects & staff section was last selected.
+    # A map facility remains reachable after closing the staff register.
     origin = campus.locator('.mfw-campus-marker[data-facility="training"]')
     getattr(origin, method)()
     detail = page.locator('dialog[data-r24112-key="club:facility:training"][open]')

@@ -1,3 +1,8 @@
+# UAT02 — Campus Experience · 13 decembrie 2026
+
+Campus: un singur control nativ pentru Proiecte și Personal, fără rail duplicat; lista celor patru facilități rămâne accesibilă, imaginea primește înălțimea disponibilă. Regula de 3, costuri, personal, investiții și motor neschimbate. CI UAT01: success; UAT02 CI și verificare fizică pending. [HANDOVER-UAT02](docs/advanced-evolution-ii/HANDOVER-UAT02.md). Producția HOLD.
+
+---
 # UAT01 — Android landscape owner feedback · 13 decembrie 2026
 
 Selector competiții 2 coloane și acțiuni alăturate; U20 clasament compact cu numele clubului și header fix; My Club și Campus densitate redusă fără acțiuni eliminate. Google: captură cont conectat, backup/restore real încă neconfirmate. [HANDOVER-UAT01](docs/advanced-evolution-ii/HANDOVER-UAT01.md). CI și retest fizic pending; producția HOLD.
