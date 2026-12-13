@@ -533,7 +533,10 @@ try:
     before_identity=raw(p)
     p.locator('#r23-entry [data-r23-slot="3"]').tap()
     nav(p,'club')
-    p.locator('.r24112-identity-tile > .r24112-open:visible').tap()
+    # Identity is a rail action: on mobile it is reached through the actual Sections menu.
+    identity_source=p.locator('.r24112-identity-tile > .r24112-open')
+    assert identity_source.count()==1
+    section(p,identity_source,'tap')
     identity_dialog=p.locator('dialog.mfw-cx-identity-single[open]')
     identity_dialog.wait_for()
     identity_dialog.locator('[data-mfw-identity-edit]').tap()
