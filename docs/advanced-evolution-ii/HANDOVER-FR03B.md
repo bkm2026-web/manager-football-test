@@ -1,0 +1,7 @@
+# FR03B — Safe PWA updates and offline restart
+Base 3846594177ef1f5f7ba111add8e31e87f33cfe75. Branch Test only.
+FR03A practical device browser test passed. Full regression failed two boot tests because optional matchMedia and event listener APIs were assumed present in minimal runtime. Corrected optional API detection in stability.js, not by weakening the tests. Executed four targeted startup cases (normal/recovery, granted/denied writer) with missing optional APIs; all passed. JS parse and PWA digest inventory checked.
+- Update safety: recheck active career/dialog/worker/save status and writer lock after draining saves, immediately before requesting activation. No automatic activation added; existing coherent hashed cache staging and previous-release fallback retained.
+- New CI browser gate: real loopback Chromium service worker, actual hashed cache and native IndexedDB, three isolated valid careers, offline reload and opening/closing career, rejection of deliberately incomplete candidate, older release usable offline, successful explicit activation of a coherent synthetic successor, and unchanged confirmed records after offline restart. Test execution pending. Not an actual deployed release or physical Android installation.
+- No changes to game engine, save format, or production. FR02D fully passed; actual Google OAuth remains manual acceptance gate.
+- Next: verify CI, fix failures, FR03C performance/mobile/desktop final readiness; actual Android PWA and real Google account tests required before production. Production HOLD.

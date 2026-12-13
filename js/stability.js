@@ -71,14 +71,14 @@ function createDeviceControls({storage,standalone,notify}){
  }
  return Object.freeze({status,offer,didInstall,install,inspect,persist});
 }
-const standaloneMedia=window.matchMedia('(display-mode: standalone)');
+const standaloneMedia=window.matchMedia?.('(display-mode: standalone)');
 let deviceStorage;try{deviceStorage=navigator.storage;}catch(_){}
-const device=createDeviceControls({storage:deviceStorage,standalone:()=>standaloneMedia.matches||navigator.standalone===true,notify:()=>window.dispatchEvent(new Event('mfw-device-status'))});
+const device=createDeviceControls({storage:deviceStorage,standalone:()=>standaloneMedia?.matches===true||navigator.standalone===true,notify:()=>window.dispatchEvent?.(new Event('mfw-device-status'))});
 window.MFWDevice=Object.freeze({status:device.status,install:device.install,inspect:device.inspect,persist:device.persist});
-window.addEventListener('beforeinstallprompt',device.offer);
-window.addEventListener('appinstalled',device.didInstall);
-const deviceModeChanged=()=>window.dispatchEvent(new Event('mfw-device-status'));
-if(standaloneMedia.addEventListener)standaloneMedia.addEventListener('change',deviceModeChanged);else standaloneMedia.addListener?.(deviceModeChanged);
+window.addEventListener?.('beforeinstallprompt',device.offer);
+window.addEventListener?.('appinstalled',device.didInstall);
+const deviceModeChanged=()=>window.dispatchEvent?.(new Event('mfw-device-status'));
+if(standaloneMedia?.addEventListener)standaloneMedia.addEventListener('change',deviceModeChanged);else standaloneMedia?.addListener?.(deviceModeChanged);
 
 const otherTab=()=>words('Jocul este deschis în altă filă sau accesul la salvări a expirat. Închide celelalte file și reîncearcă.','MFW is open in another tab or save access has expired. Close other tabs and retry.');
 function lose(){if(!writer)return;writer=false;if(recoveryMode)try{pauseAuto23(false);stopReplay();}catch(_){}showBlocked(otherTab());}
@@ -103,11 +103,13 @@ window.mfAwaitLocal2915=async(strict=true)=>{window.mfAssertWriter2915();if(!rec
 let releaseStatus='preparing';
 const notifyRelease=()=>window.dispatchEvent(new Event('mfw-release-status'));
 function setReleaseStatus(value){releaseStatus=value;notifyRelease();}
+// FR03B: check both before the confirmation and after draining writes.
+const updateBusy=()=>!!(seasonWorker176||diagWorker29||window.MFWCareerStorageStatus?.pending()||document.body.classList.contains('r23-active')||document.querySelector('dialog[open]'));
 async function applyUpdate(){
  if(updating)return false;
  if(!reg?.waiting){setReleaseStatus('preparing');return false;}
  if(!writer){setReleaseStatus('locked');return false;}
- if(seasonWorker176||diagWorker29||window.MFWCareerStorageStatus?.pending()||document.body.classList.contains('r23-active')||document.querySelector('dialog[open]')){
+ if(updateBusy()){
   setReleaseStatus('busy');return false;
  }
  const en=window.MFI18n?.getLanguage()==='en';
@@ -118,6 +120,9 @@ async function applyUpdate(){
  try{
   await window.mfAwaitLocal2915();
   if(reg.waiting!==waiting)throw Error('update changed');
+  // A new activity may have started while an asynchronous save drained.
+  if(updateBusy()){updating=false;setReleaseStatus('busy');return false;}
+  window.mfAssertWriter2915();
   requestedWorker=waiting;
   waiting.postMessage({type:'MF_ACTIVATE_UPDATE'});
   updateTimer=setTimeout(()=>{requestedWorker=null;updating=false;setReleaseStatus('failed');},12000);
