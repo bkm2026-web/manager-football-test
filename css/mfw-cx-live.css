@@ -1721,3 +1721,65 @@ html body.mf-manager-only #r23-entry.r251032-entry[data-mfw-entry-mode] [data-fr
  }
  html body.mf-manager-only #r23-entry.r251032-entry[data-mfw-entry-mode] [data-fr02-google-entry]{max-width:78px;}
 }
+
+/* UAT01 — Android owner screenshots: short-landscape density, not new screens.
+   Keep every existing action and preserve the 44px interactive targets. */
+@media (orientation:landscape) and (max-height:500px),(orientation:landscape) and (max-width:999px){
+ html body.mf-manager-only #r23-panel dialog[data-r24112-key="competition:choose"][open] .mfw129-chooser-body{
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:4px!important;align-content:start!important;min-width:0!important;
+ }
+ html body.mf-manager-only #r23-panel dialog[data-r24112-key="competition:choose"][open] .mfw129-chooser-kinds{
+  grid-column:1/-1!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3px!important;
+ }
+ html body.mf-manager-only #r23-panel dialog[data-r24112-key="competition:choose"][open] .mfw129-chooser-kinds>.r23-btn{
+  min-height:44px!important;height:auto!important;padding:3px 6px!important;border:1px solid var(--line)!important;border-radius:4px!important;font-size:.76rem!important;line-height:1.15!important;
+ }
+ html body.mf-manager-only #r23-panel dialog[data-r24112-key="competition:choose"][open] .mfw129-chooser-body>.r23-field{
+  grid-column:span 3!important;min-width:0!important;margin:0!important;gap:2px!important;font-size:.74rem!important;
+ }
+ html body.mf-manager-only #r23-panel dialog[data-r24112-key="competition:choose"][open] .mfw129-chooser-body:has(>.r23-field:nth-child(4))>.r23-field{grid-column:span 2!important}
+ html body.mf-manager-only #r23-panel dialog[data-r24112-key="competition:choose"][open] .mfw129-chooser-body:not(:has(>.r23-field:nth-child(3)))>.r23-field{grid-column:1/-1!important}
+ html body.mf-manager-only #r23-panel dialog[data-r24112-key="competition:choose"][open] .mfw129-chooser-body>:is([data-mfw129-action="apply"],[data-mfw-cc1-explore]){
+  grid-column:span 3!important;min-width:0!important;min-height:44px!important;height:auto!important;width:100%!important;margin:0!important;padding:3px 6px!important;font-size:.77rem!important;white-space:normal!important;
+ }
+ /* Keep the native outer dialog scroll as a fallback at extreme zoom/height. */
+ html body.mf-manager-only #r23-panel #r252-academy [data-r251032-page="league"]:not([hidden]){
+  display:flex!important;flex-direction:column!important;height:100%!important;min-height:0!important;gap:2px!important;overflow:hidden!important;
+ }
+ html body.mf-manager-only #r23-panel #r252-academy [data-r251032-page="league"]>.mfw111-youth-toolbar{
+  flex:0 0 auto;gap:3px 6px!important;margin:0!important;padding:2px!important;line-height:1.15!important;font-size:.75rem!important;
+ }
+ html body.mf-manager-only #r23-panel #r252-academy [data-r251032-page="league"]>.r23-note{
+  flex:0 0 auto;margin:0!important;padding:1px 2px!important;font-size:.68rem!important;line-height:1.15!important;
+ }
+ html body.mf-manager-only #r23-panel #r252-academy .mfw111-youth-standings{
+  flex:1 1 0!important;min-height:0!important;max-height:none!important;margin:0!important;overflow:auto!important;overscroll-behavior:contain;touch-action:pan-y;
+ }
+ html body.mf-manager-only #r23-panel #r252-academy .mfw111-youth-standings table{border-collapse:separate!important;border-spacing:0!important;margin:0!important}
+ html body.mf-manager-only #r23-panel #r252-academy .mfw111-youth-standings :is(th,td){
+  padding:2px 4px!important;font-size:.76rem!important;line-height:1.2!important;border-bottom:1px solid var(--line);
+ }
+ html body.mf-manager-only #r23-panel #r252-academy .mfw111-youth-standings th{position:sticky!important;top:0!important;z-index:2;background:var(--surface,#142633)!important}
+ /* My Club: the main career header already displays the crest and club name. */
+ html body.mf-manager-only #r23-panel [data-r24106-story]>.r24131-club-preview{padding:1px 0!important;gap:6px!important}
+ html body.mf-manager-only #r23-panel [data-r24106-story]>.r24131-club-preview .r24101-crest{max-width:32px!important;max-height:36px!important;flex:none!important}
+ html body.mf-manager-only #r23-panel [data-r24106-story]>.r24131-club-preview>div{display:flex!important;align-items:baseline;gap:4px 8px!important;flex-wrap:wrap}
+ html body.mf-manager-only #r23-panel [data-r24106-story]>.r24131-club-preview strong{font-size:.92rem!important}
+ html body.mf-manager-only #r23-panel [data-r24106-story]>.r24131-club-preview small{font-size:.75rem!important}
+ html body.mf-manager-only #r23-panel [data-r24106-story]>.mfw-growth-club{display:flex!important;align-items:baseline;flex-wrap:wrap;gap:3px 8px;padding:3px 0!important;font-size:.78rem!important}
+ html body.mf-manager-only #r23-panel [data-r24106-story]>.mfw-growth-club p{margin:0!important;font-size:inherit!important}
+ html body.mf-manager-only #r23-panel [data-r24106-story]>.r24106-league-summary{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;margin:3px 0!important}
+ html body.mf-manager-only #r23-panel [data-r24106-story]>.r24106-league-summary>div{min-height:0!important;padding:3px!important;gap:2px!important}
+ html body.mf-manager-only #r23-panel [data-r24106-story]>.r24106-league-summary b{font-size:.95rem!important;line-height:1.1!important}
+ html body.mf-manager-only #r23-panel [data-r24106-story]>.r24106-league-summary small{font-size:.68rem!important;line-height:1.12!important}
+ /* Campus: smaller image labels and lighter schematic outlines; retain the
+    accessible native facility list, its dialogs, status and keyboard fallback. */
+ html body.mf-manager-only #r23-panel .mfw-campus-marker{width:clamp(74px,24%,134px);padding:4px;gap:1px}
+ html body.mf-manager-only #r23-panel .mfw-ax09-overlay[data-tier="1"][data-state="idle"] .mfw-ax09-perimeter{opacity:.42}
+ html body.mf-manager-only #r23-panel .r24120-campus-side .mfw-cx3-campus-row{gap:3px!important;padding:2px 4px!important}
+ html body.mf-manager-only #r23-panel .r24120-campus-side .mfw-cx3-campus-row>span:last-child>b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ html body.mf-manager-only #r23-panel .r24120-campus-side .r23-summary{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:3px!important;margin:2px 0!important}
+ html body.mf-manager-only #r23-panel .r24120-campus-side .r23-summary>div{min-height:0!important;padding:3px 1px!important;gap:2px!important}
+ html body.mf-manager-only #r23-panel .r24120-campus-side .r23-summary strong{font-size:.93rem!important;line-height:1.1!important}
+ html body.mf-manager-only #r23-panel .r24120-campus-side .r23-summary span{font-size:.68rem!important;line-height:1.12!important}
+}

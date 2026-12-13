@@ -1,3 +1,8 @@
+# UAT01 — Android landscape owner feedback · 13 decembrie 2026
+
+Selector competiții 2 coloane și acțiuni alăturate; U20 clasament compact cu numele clubului și header fix; My Club și Campus densitate redusă fără acțiuni eliminate. Google: captură cont conectat, backup/restore real încă neconfirmate. [HANDOVER-UAT01](docs/advanced-evolution-ii/HANDOVER-UAT01.md). CI și retest fizic pending; producția HOLD.
+
+---
 # FR04G — Production Readiness · 13 decembrie 2026
 
 Audit FR04 A–G parcurs; Test separat de Prod R22, comparație 83 fișiere runtime (29 identice/19 schimbate/35 noi înainte de corecția politicilor). Corectate descrierile RO/EN ale Google Drive: cariera curentă are backup/restore manual, fără auto-sync/pruning/delete; modul istoric separat. HOLD: CI final, acceptare Android/Google real, tranziția R22→candidat și acord explicit proprietar. [HANDOVER-FR04G](docs/advanced-evolution-ii/HANDOVER-FR04G.md) conține gate U01–U09, pachet și rollback. Fără modificări de engine sau producție.

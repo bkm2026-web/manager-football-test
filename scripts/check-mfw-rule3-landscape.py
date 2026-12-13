@@ -227,6 +227,16 @@ try:
     center.locator('[data-mfw129-choose]').tap()
     d=p.locator('dialog[data-r24112-key="competition:choose"][open]');d.wait_for()
     assert d.locator('[data-mfw-cc1-explore]').count()==1
+    # Owner UAT: two columns for competition choices and adjacent primary actions.
+    kinds=d.locator('.mfw129-chooser-kinds > button')
+    assert kinds.count()>=2
+    r1,r2=[h.geometry(kinds.nth(i)) for i in range(2)]
+    assert abs(r1['top']-r2['top'])<=2 and r2['left']>r1['left'],(r1,r2)
+    a=h.geometry(d.locator('[data-mfw129-action="apply"]'))
+    b=h.geometry(d.locator('[data-mfw-cc1-explore]'))
+    assert abs(a['top']-b['top'])<=2 and b['left']>a['left'] and min(a['height'],b['height'])>=43.5,(a,b)
+    if he>=360:
+     assert d.locator('[data-mfw129-action="apply"]').evaluate('e=>e.getBoundingClientRect().bottom<=e.closest(".r24112-dialog-content").getBoundingClientRect().bottom+2')
     d.locator('[data-mfw-cc1-explore]').tap()
     explorer=center.locator('[data-r245-explore]')
     explorer.wait_for()
@@ -316,7 +326,10 @@ try:
     assert max(g['top'] for g in rects)-min(g['top'] for g in rects)<=2
     assert academy.locator('.mfw111-youth-list [data-r252-player]').count()==18
     tabs.locator('[data-r251032-page-button="league"]').tap()
-    academy.locator('.mfw111-youth-standings:visible').wait_for()
+    league=academy.locator('.mfw111-youth-standings:visible');league.wait_for()
+    assert academy.locator('[data-uat01-own-youth]:visible').count()==1
+    assert league.get_attribute('tabindex')=='0'
+    assert league.locator('thead th').first.evaluate('e=>getComputedStyle(e).position')=='sticky'
     tabs.locator('[data-r251032-page-button="history"]').tap()
     academy.locator('[data-r251032-page="history"]:visible').wait_for()
     tabs.locator('[data-r251032-page-button="roster"]').tap()
