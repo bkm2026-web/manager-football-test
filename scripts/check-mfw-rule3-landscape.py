@@ -144,10 +144,21 @@ try:
     assert inbox.locator('[data-mfw-cx2-inbox-filter]').count()==3
     p.screenshot(path=str(out.parent/(lang+'-cx2-inbox.png')))
     assert raw(p)==before
+    nav(p,'home')
+    home.locator('[data-ax12-home-mode]').tap()
+    p.locator('[data-ax12-mode]:visible').wait_for()
+    assert raw(p)==before
     nav(p,'finance')
     finance=p.locator('[data-r24-finance]')
     finance.wait_for()
     sections=finance.locator('[data-r251032-pages="finance:main"]')
+    section(p,sections.locator('[data-r251032-page-button="1"]'),'tap')
+    nav(p,'home')
+    home.locator('.mfw-cx2-home-row[data-r24121-context="finance"]').tap()
+    due=p.locator('[data-r24121-due]:visible')
+    due.wait_for()
+    assert due.evaluate('e=>e===document.activeElement||e.contains(document.activeElement)')
+    assert raw(p)==before
     section(p,sections.locator('[data-r251032-page-button="1"]'),'tap')
     ledger=finance.locator('.r24120-finance-ledger')
     ledger.wait_for()
