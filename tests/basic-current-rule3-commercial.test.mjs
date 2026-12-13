@@ -16,6 +16,7 @@ test('Commercial: three alternatives, actual calendar comparison, locked terms a
  const s=make(),raw=C.pack(s),v=C.clubBasic(s),q=v.commercial,r=v.reputation;
  assert.deepEqual(v.sponsors.map(x=>x.plan),['local','attendance','performance']);
  assert.deepEqual(v.sponsors.map(x=>x.period),[250+r,200+r,125+r]);assert.deepEqual(v.sponsors.map(x=>x.win),[0,0,125]);
+ assert.equal(q.reference.day,s.clubBasic.openingDay);assert.equal(q.reference.supporters,v.supporters);assert.equal(q.reference.reputation,v.reputation);assert.deepEqual(q.recentHome,[]);assert.deepEqual(q.revenue,{tickets:0,services:0,total:0});
  assert.equal(q.dues,12);assert.equal(q.home,s.teams.length-1);assert.equal(q.offers[1].example,q.offers[1].floor+q.home*H.attendanceReceipt(q.attendance));
  assert.equal(H.attendanceReceipt(10000),125);assert.equal(H.attendanceReceipt(3),0);
  const a=sign(s);assert.equal(format(a),'mf-r25.10.40-commercial1');assert.deepEqual(a.finance,s.finance);assert.equal(a.rng,s.rng);assert.deepEqual(a.teams,s.teams);assert.equal(C.clubBasic(a).supporters,v.supporters);
@@ -37,6 +38,10 @@ test('Commercial: actual gate, no away/retroactive receipt, locked rates, existi
  }
  assert.ok(home&&away);assert.equal(C.clubBasic(s).supporters,C.clubBasic(control).supporters);assert.equal(C.clubBasic(s).sponsor.period,rate);
  assert.equal(C.clubBasic(s).commercial.received.bonus,receipt(s).reduce((n,e)=>n+e.amount,0));
+ const observed=C.clubBasic(s).commercial,actual=s.finance.entries.filter(e=>e.day>=observed.reference.day),sum=kind=>actual.filter(e=>e.kind===kind).reduce((n,e)=>n+e.amount,0);
+ assert.equal(observed.revenue.tickets,sum('gate'));assert.equal(observed.revenue.services,sum('matchdayIncome'));assert.equal(observed.revenue.total,sum('gate')+sum('matchdayIncome')+sum('sponsorIncome')+sum('sponsorWin')+sum('sponsorAttendance'));
+ assert.ok(observed.recentHome.length&&observed.recentHome.length<=6);assert.ok(observed.recentHome.every((m,i,all)=>m.attendance<=m.capacity&&(!i||all[i-1].day>=m.day)&&s.finance.entries.some(e=>e.id==='gate:'+m.id&&e.amount===m.income&&e.day===m.day)));
+ assert.equal(observed.recentHome[0].attendance,C.clubBasic(s).lastAttendance.attendance);
  for(const mutate of [n=>{n.finance.entries.find(e=>e.kind==='sponsorAttendance').amount++;n.finance.balance++;},n=>{const e=n.finance.entries.find(e=>e.kind==='sponsorAttendance');n.finance.entries.splice(n.finance.entries.indexOf(e),1);n.finance.balance-=e.amount;},n=>{const e=n.finance.entries.find(e=>e.kind==='sponsorAttendance');n.finance.entries.splice(n.finance.entries.indexOf(e),0,{...e});n.finance.balance+=e.amount;}]){const n=structuredClone(s);mutate(n);assert.throws(()=>C.validate(n),/financeState/);}
  assert.equal(s.finance.balance,s.finance.entries.reduce((n,e)=>n+e.amount,s.finance.openingCash));assert.equal(C.pack(C.unpack(C.pack(s))),C.pack(s));
 });
@@ -45,7 +50,8 @@ test('Commercial: expiry, no new-season bonus before new signing, portable and c
  const before=slot.restore(raw,true),signed=slot.apply(before.raw,{type:'club-sponsor',plan:'attendance'});assert.equal(JSON.parse(signed.raw).format,Z.DEFLATE_FORMAT);assert.equal(S.portable(signed.raw),C.pack(signed.state));assert.equal(m.get(S.key(2)),raw);assert.equal(m.get(S.key(3)),raw);
  let s=signed.state;while(s.phase==='ready')s=round(s);
  while(C.worldView(s).next.length){s=go(s,'cup-open',{kind:C.worldView(s).next[0]});while(s.world.current.status!=='complete'){const phase=s.world.current.status;s=go(s,phase==='ready'?'cup-kickoff':phase==='live'?'cup-advance':'cup-next',phase==='report'?{}:{mode:'full'});}}
- s=go(s,'season');assert.equal(C.clubBasic(s).sponsor,null);assert.equal(format(s),'mf-r25.10.40-commercial1');
+ const priorHome=C.clubBasic(s).commercial.recentHome;assert.ok(priorHome.length>0&&priorHome.length<=6);
+ s=go(s,'season');assert.equal(C.clubBasic(s).sponsor,null);const after=C.clubBasic(s),newQ=after.commercial;assert.equal(newQ.reference.day,366);assert.equal(newQ.reference.supporters,after.supporters);assert.equal(newQ.reference.reputation,after.reputation);assert.deepEqual(newQ.recentHome,priorHome);assert.equal(newQ.revenue.total,0);assert.equal(format(s),'mf-r25.10.40-commercial1');
  const dues=s.finance.entries.filter(e=>e.kind==='sponsorIncome');assert.equal(dues.length,12);assert.ok(dues.every(e=>e.day<=365));const prev=receipt(s).length;
  while(s.phase==='ready'&&C.fixture(s)?.home!==s.clubId)s=round(s);
  assert.equal(C.fixture(s)?.home,s.clubId);s=round(s);assert.equal(receipt(s).length,prev);

@@ -35,6 +35,18 @@ try:
     assert [o.get_attribute('data-mfw-commercial-offer') for o in offers.all()]==['local','attendance','performance']
     assert [o.locator('b').first.inner_text().split(' · ')[0] for o in offers.all()]==['Basic','Medium','Advanced']
     assert raw(p)==before
+    assert panel.locator('[data-ax10-revenue]').get_attribute('data-total')=='0'
+    assert panel.locator('[data-ax10-source]').count()==3
+    assert panel.locator('[data-mfw-commercial-context]').get_attribute('data-supporters-delta')=='0'
+    expected=p.evaluate("k=>MFR23Career.clubBasic(MFR23Career.unpack(localStorage.getItem(k))).commercial.offers.map(x=>[x.floor,x.example])",h.SLOT_KEYS[0])
+    actual=offers.locator('[data-ax10-fixed]').evaluate_all("es=>es.map(e=>[Number(e.dataset.ax10Fixed),Number(e.dataset.ax10Example)])")
+    assert actual==expected
+    history=panel.locator('details:has([data-ax10-history])')
+    history.locator('summary').tap()
+    assert history.get_attribute('open') is not None
+    assert history.locator('[data-ax10-home]').count()==0
+    history.locator('summary').tap()
+    assert raw(p)==before
     order=panel.locator('[data-r246-plan="attendance"]');order.scroll_into_view_if_needed();assert order.bounding_box()['height']>=43.9
     questions=[]
     def dismiss(q):questions.append(q.message);q.dismiss()
@@ -49,6 +61,8 @@ try:
     panel=p.locator('#r246-sponsors:visible');panel.wait_for()
     panel.locator('[data-mfw-commercial-active]').wait_for()
     assert panel.locator('[data-mfw-commercial-received]').count()==1
+    assert panel.locator('[data-ax10-revenue]').get_attribute('data-total')=='0'
+    assert panel.locator('[data-ax10-fixed]').count()==1
     assert panel.locator('[data-r23-act="club-sponsor"]').count()==0
     p.screenshot(path=str(out.parent/('rule3-commercial-'+lang+'.png')))
     report['checks'].append(lang+' three offers, cancel, actual contract, no cash on signing, other slots unchanged')
