@@ -1467,3 +1467,35 @@ body.mf-manager-only #r23-panel .mfw-ax02-readiness-facts,body.mf-manager-only #
 body.mf-manager-only #r23-panel :is(.mfw-ax02-readiness-facts,.mfw-ax02-coverage)>span{display:flex;align-items:center;justify-content:space-between;gap:4px;border-bottom:1px solid var(--mfw-panel-edge,var(--line));padding:3px 2px;font-size:.75rem;line-height:1.2}
 body.mf-manager-only #r23-panel .mfw-ax02-readiness small{font-size:.68rem;line-height:1.2}
 body.mf-manager-only #r23-panel .mfw-ax02-warning{font-weight:700}
+
+/* AX03: existing squad analysis, compact comparison and archived season history.
+   No extra toolbar row, no player-list row size changes, no game-state writes. */
+body.mf-manager-only #r23-panel .mfw-ax03-compare{min-width:0;display:grid;gap:4px;padding:2px!important}
+body.mf-manager-only #r23-panel .mfw-ax03-compare h3{font-size:.87rem!important;margin:0!important}
+body.mf-manager-only #r23-panel .mfw-ax03-compare-layout{display:grid;grid-template-columns:minmax(115px,.8fr) minmax(0,1.5fr);gap:6px;min-width:0;align-items:start}
+body.mf-manager-only #r23-panel .mfw-ax03-selector{min-width:0;display:grid;gap:4px}
+body.mf-manager-only #r23-panel .mfw-ax03-selector p{margin:0!important;font-size:.73rem;line-height:1.2}
+body.mf-manager-only #r23-panel .mfw-ax03-picks{display:grid;gap:2px;max-height:min(45vh,340px);overflow-y:auto;overscroll-behavior:contain;min-width:0}
+body.mf-manager-only #r23-panel .mfw-ax03-pick{display:flex;align-items:center;gap:5px;min-height:44px;min-width:0;padding:3px 4px;box-sizing:border-box;border:1px solid var(--mfw-panel-edge,var(--line));border-radius:4px;cursor:pointer}
+body.mf-manager-only #r23-panel .mfw-ax03-pick input{flex:0 0 auto;width:17px!important;height:17px!important;min-height:0!important;margin:0!important;accent-color:var(--accent)}
+body.mf-manager-only #r23-panel .mfw-ax03-pick span{display:grid;min-width:0;gap:2px;line-height:1.15}
+body.mf-manager-only #r23-panel .mfw-ax03-pick b{font-size:.76rem;overflow-wrap:anywhere}
+body.mf-manager-only #r23-panel .mfw-ax03-pick small{font-size:.68rem}
+body.mf-manager-only #r23-panel .mfw-ax03-pick.mfw-ax03-selected{border-color:var(--accent,currentColor);background:var(--soft,transparent)}
+body.mf-manager-only #r23-panel .mfw-ax03-pick:has(input:disabled){opacity:.6;cursor:not-allowed}
+body.mf-manager-only #r23-panel [data-ax03-count]{font-size:.75rem;font-variant-numeric:tabular-nums}
+body.mf-manager-only #r23-panel .mfw-ax03-result{min-width:0;max-height:min(63vh,540px);overflow-y:auto;overscroll-behavior:contain}
+body.mf-manager-only #r23-panel .mfw-ax03-table-scroll{display:grid;gap:4px;min-width:0}
+body.mf-manager-only #r23-panel :is(.mfw-ax03-table,.mfw-ax03-history table){width:100%;table-layout:fixed;border-collapse:collapse;font-size:.72rem;line-height:1.2;font-variant-numeric:tabular-nums}
+body.mf-manager-only #r23-panel :is(.mfw-ax03-table,.mfw-ax03-history table) :is(td,th){padding:4px 3px!important;min-width:0;white-space:normal!important;overflow-wrap:anywhere;text-align:center;border-bottom:1px solid var(--mfw-panel-edge,var(--line))}
+body.mf-manager-only #r23-panel :is(.mfw-ax03-table,.mfw-ax03-history table) th:first-child{text-align:left}
+body.mf-manager-only #r23-panel .mfw-ax03-table th:first-child{width:26%}
+body.mf-manager-only #r23-panel .mfw-ax03-table-scroll h4{margin:4px 0 0!important;font-size:.77rem}
+body.mf-manager-only #r23-panel :is(.mfw-ax03-extra,.mfw-ax03-history)>summary{min-height:44px;align-content:center;cursor:pointer;font-size:.79rem;line-height:1.2}
+body.mf-manager-only #r23-panel .mfw-ax03-history{margin:3px 0;min-width:0}
+body.mf-manager-only #r23-panel .mfw-ax03-history-scroll{min-width:0;overflow-x:auto}
+body.mf-manager-only #r23-panel .mfw-ax03-history table th:first-child{width:25%}
+body.mf-manager-only #r23-panel .mfw-ax03-ovr{display:grid;gap:2px}
+body.mf-manager-only #r23-panel .mfw-ax03-ovr>i{display:block;height:4px;background:var(--mfw-panel-edge,var(--line));border-radius:2px}
+body.mf-manager-only #r23-panel .mfw-ax03-ovr>i>i{display:block;height:100%;background:var(--accent,currentColor);border-radius:2px}
+@media (max-height:330px){body.mf-manager-only #r23-panel .mfw-ax03-compare-layout{grid-template-columns:minmax(105px,.8fr) minmax(0,1.5fr)}}

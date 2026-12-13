@@ -61,6 +61,40 @@ try:
     d,g=opened(p,'match:help');assert d.locator('.r24112-dialog-content').inner_text().strip()
     back(d);assert raw(p)==before
     ok(lang+' match help',bodyHeight=g['height'])
+    # AX03: comparison is in the existing squad analysis; selection is not a sporting command.
+    nav(p,'squad')
+    p.locator('[data-ax03-open]:visible').tap()
+    d,g=opened(p,'squad:overview')
+    compare=d.locator('[data-ax03-compare]:visible');compare.wait_for()
+    picks=compare.locator('[data-ax03-pick]')
+    assert picks.count()>=4
+    for i in range(3):
+     picks.nth(i).locator('xpath=..').tap()
+    assert compare.locator('[data-ax03-count]').inner_text()=='3/3'
+    assert picks.nth(3).is_disabled()
+    expected=p.evaluate("""k=>{const C=MFR23Career,M=MFR23Match,s=C.unpack(localStorage.getItem(k));return Object.fromEntries(C.user(s).players.map(v=>[v.id,{ovr:M.quality(v),energy:Math.round(v.energy),minutes:v.minutes,goals:v.goals}]));}""",h.SLOT_KEYS[0])
+    selected=[picks.nth(i).get_attribute('data-ax03-pick') for i in range(3)]
+    for pid in selected:
+     for field in ('ovr','energy','minutes','goals'):
+      assert int(compare.locator(f'[data-ax03-field="{field}"] [data-ax03-id="{pid}"]').get_attribute('data-value'))==expected[pid][field]
+    p.screenshot(path=str(out.parent/f'ax03-compare-{lang}.png'))
+    picks.nth(0).locator('xpath=..').tap()
+    assert compare.locator('[data-ax03-count]').inner_text()=='2/3' and picks.nth(3).is_enabled()
+    assert raw(p)==before
+    back(d)
+    row=p.locator('.r24114-player-line:visible').first
+    pid=row.locator('xpath=..').get_attribute('data-r24104-squad-player')
+    row.tap()
+    profile=p.locator('dialog.r24114-profile-dialog[open]');profile.wait_for()
+    section(p,profile.locator('[data-r251032-page-button]').nth(1))
+    history=profile.locator('[data-ax03-history]:visible')
+    history.locator('summary').tap()
+    assert history.locator('tr[data-current="true"]').get_attribute('data-ovr')==str(expected[pid]['ovr'])
+    assert history.locator('tr[data-ax03-season]').count()==1
+    assert raw(p)==before
+    p.screenshot(path=str(out.parent/f'ax03-history-{lang}.png'))
+    back(profile);nav(p,'match')
+    ok(lang+' AX03 real squad comparison, max three, actual current history, no writes')
     # AX02: compare the actual plan and estimate, with read-only preparation.
     p.locator('[data-mfw126-command="prepare"]').tap()
     d,g=opened(p,'match:more')
