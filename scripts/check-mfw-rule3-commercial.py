@@ -30,6 +30,9 @@ try:
     panel=p.locator('#r246-sponsors:visible')
     panel.wait_for();offers=panel.locator('[data-mfw-commercial-offer]')
     assert offers.count()==3
+    assert panel.locator('[data-uat11-policy]').is_visible()
+    assert panel.locator('.mfw-uat11-offers').count()==1
+    assert all(o.locator('[data-r23-act="club-sponsor"]').is_enabled() for o in offers.all())
     assert panel.locator('[data-mfw-commercial-offer] .mfw-cx3-facts').count()==3
     assert panel.locator('.mfw-cx3-info:not([open])').count()>=1
     assert [o.get_attribute('data-mfw-commercial-offer') for o in offers.all()]==['local','attendance','performance']
@@ -60,6 +63,7 @@ try:
     assert raw(p)[1:]==before[1:] and json.loads(raw(p)[0])['format']=='mf-r25.10.40-commercial1'
     panel=p.locator('#r246-sponsors:visible');panel.wait_for()
     panel.locator('[data-mfw-commercial-active]').wait_for()
+    assert panel.locator('[data-uat11-policy]').count()==0
     assert panel.locator('[data-mfw-commercial-received]').count()==1
     assert panel.locator('[data-ax10-revenue]').get_attribute('data-total')=='0'
     assert panel.locator('[data-ax10-fixed]').count()==1

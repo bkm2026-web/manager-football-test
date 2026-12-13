@@ -1962,3 +1962,10 @@ body.mf-manager-only #r23-panel [data-uat10-compare] .mfw-ax03-pick span{gap:0;l
 body.mf-manager-only #r23-panel [data-uat10-compare] .mfw-ax03-pick small{font-size:.66rem}
 body.mf-manager-only #r23-panel [data-uat10-compare] [data-uat10-empty],body.mf-manager-only #r23-panel [data-uat10-compare] [data-uat10-single]{font-size:.75rem;margin:0 0 3px!important;line-height:1.25}
 @media(min-width:1050px) and (min-height:500px){body.mf-manager-only #r23-panel [data-uat10-compare] .mfw-ax03-pick{min-height:36px}}
+
+/* UAT11: compare the three real offers; preserve touch-sized signing controls. */
+body.mf-manager-only #r23-panel #r246-sponsors .mfw-uat11-offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:5px;min-width:0;align-items:stretch}
+html body.mf-manager-only #r23-panel #r246-sponsors .mfw-uat11-offers>.mfw-cx3-sponsor-offer{display:flex!important;flex-direction:column!important;gap:3px!important;align-items:stretch!important;justify-content:space-between!important;border:1px solid var(--line)!important;border-radius:4px!important;padding:5px!important;min-width:0}
+html body.mf-manager-only #r23-panel #r246-sponsors .mfw-uat11-offers>.mfw-cx3-sponsor-offer>.r23-btn{width:100%!important;max-width:none!important;min-height:44px!important}
+body.mf-manager-only #r23-panel #r246-sponsors .mfw-uat11-terms{margin:2px 0!important;gap:1px!important}
+body.mf-manager-only #r23-panel #r246-sponsors [data-uat11-policy],body.mf-manager-only #r23-panel #r246-sponsors [data-uat11-locked]{margin:3px 0!important;font-size:.74rem;line-height:1.2}
