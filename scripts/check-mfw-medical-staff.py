@@ -17,8 +17,7 @@ def ok(label,**kw):report['checks'].append({'label':label,**kw});print('PASS '+l
 def staff(p):
  navigate(p,'club','tap')
  section(p,p.locator('[data-r246-club] > .r24112-open'),'tap')
- campus=p.locator('dialog[open]:has([data-r251032-pages="campus:sections"])')
- campus.locator('[data-r251032-pages="campus:sections"] > .r251032-section-rail > nav > button').nth(1).tap()
+ campus=p.locator('dialog[open]:has(.r24120-campus-side > .mfw-campus-actions)')
  campus.locator('[data-r259-open="staff"]:visible').tap()
  d=p.locator('dialog[data-r24112-key="club:r259:staff"][open]');d.wait_for();return d
 def close_all(p):

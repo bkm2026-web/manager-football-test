@@ -106,8 +106,15 @@ def action(d,key,state):
  d.locator('[data-fr02-google-action="'+key+'"]').click()
  d.locator('[data-state="'+state+'"]').wait_for()
 def select(d,kind,value):
- selector='[data-fr02-local-slot]' if kind=='local' else '[data-fr02-remote-copy]'
- d.locator(selector).select_option(str(value));assert d.locator(selector).input_value()==str(value)
+ if kind=='local':
+  grid=d.locator('[data-fr02-local-slot]')
+  assert grid.locator('[data-fr02-slot-choice]').count()==3
+  choice=grid.locator('[data-fr02-slot-choice="'+str(value)+'"]')
+  choice.click()
+  assert choice.get_attribute('aria-pressed')=='true'
+ else:
+  selector='[data-fr02-remote-copy]'
+  d.locator(selector).select_option(str(value));assert d.locator(selector).input_value()==str(value)
 def records(p):return p.evaluate('()=>qaRecords()')
 try:
  f=fixture();key=f['keys'];original=h(f['original']);advanced=h(f['advanced']);other=h(f['other'])

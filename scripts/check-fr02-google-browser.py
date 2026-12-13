@@ -15,7 +15,7 @@ def save():out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
 def ok(label):report['checks'].append(label);print('PASS '+label,flush=True);save()
 class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
-sdk="window.google={accounts:{oauth2:{initTokenClient(o){\n const qa=window.__mfwGoogleQA;\n qa.scope=o.scope;qa.configured=/^[0-9]+-/.test(o.client_id);qa.include=o.include_granted_scopes;\n return {requestAccessToken(p){\n  qa.popup++;qa.prompt=p.prompt;\n  if(qa.mode==='deny')o.callback({error:'access_denied'});\n  else if(qa.mode==='popup')o.error_callback({type:'popup_failed_to_open'});\n  else o.callback({access_token:'qa-test-only',scope:qa.mode==='scope'?'other':o.scope,expires_in:3600});\n }};\n}}}};"
+sdk="window.google={accounts:{oauth2:{initTokenClient(o){\n const qa=window.__mfwGoogleQA;\n qa.scope=o.scope;qa.configured=/^[0-9]+-/.test(o.client_id);qa.include=o.include_granted_scopes;\n return {requestAccessToken(p){\n  qa.popup++;qa.prompt=p.prompt;qa.hint=p.login_hint||'';\n  if(qa.mode==='deny')o.callback({error:'access_denied'});\n  else if(qa.mode==='popup')o.error_callback({type:'popup_failed_to_open'});\n  else o.callback({access_token:'qa-test-only',scope:qa.mode==='scope'?'other':o.scope,expires_in:3600});\n }};\n}}}};"
 init="(() => {\n localStorage.setItem('mf.global.language.v1',LANG);\n const qa=window.__mfwGoogleQA={mode:'ok',popup:0,calls:[],code:200};\n const real=window.fetch.bind(window);\n window.fetch=(url,options={})=>{\n  const s=String(url);\n  if(!s.startsWith('https://www.googleapis.com/drive/v3/'))return real(url,options);\n  qa.calls.push({kind:s.includes('/about?')?'about':'files',method:options.method,scope:s.includes('spaces=appDataFolder'),authorized:options.headers?.Authorization==='Bearer qa-test-only'});\n  const data=s.includes('/about?')?{user:{permissionId:'qa-id',emailAddress:'qa@example.invalid',displayName:'QA account'}}:{files:[],incompleteSearch:false};\n  return Promise.resolve(new Response(JSON.stringify(data),{status:qa.code,headers:{'Content-Type':'application/json'}}));\n };\n})();"
 try:
  server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(root)))
@@ -57,6 +57,9 @@ try:
     click(d.locator('[data-fr02-google-action="connect"]'))
     d.locator('[data-state="connected"]').wait_for()
     assert d.locator('[data-fr02-google-identity]').inner_text()=='qa@example.invalid'
+    assert entry.get_attribute('data-google-state')=='connected'
+    assert p.evaluate("()=>MFWCurrentGoogle.rememberedAccount()")=='qa@example.invalid'
+    assert d.locator('[data-fr02-local-slot] [data-fr02-slot-choice]').count()==3
     q=p.evaluate("()=>__mfwGoogleQA")
     assert q['configured'] and q['scope']=='https://www.googleapis.com/auth/drive.appdata' and q['include'] is False and q['prompt']=='select_account'
     assert [c['kind'] for c in q['calls']]==['about','files'] and all(c['method']=='GET' and c['authorized'] for c in q['calls']) and q['calls'][1]['scope']
@@ -71,6 +74,8 @@ try:
     assert p.evaluate("()=>__mfwGoogleQA.calls.length")==3
     click(d.locator('[data-fr02-google-action="disconnect"]'));d.locator('[data-state="disconnected"]').wait_for()
     assert d.locator('[data-fr02-google-identity]').is_hidden()
+    assert p.evaluate("()=>MFWCurrentGoogle.rememberedAccount()")==''
+    assert entry.get_attribute('data-google-state')=='disconnected'
     for mode in ['deny','scope','popup']:
      p.evaluate("m=>__mfwGoogleQA.mode=m",mode);click(d.locator('[data-fr02-google-action="connect"]'));d.locator('[data-state="error"]').wait_for()
      assert d.locator('[data-fr02-google-identity]').is_hidden()
@@ -89,7 +94,25 @@ try:
     assert entry.is_visible() and entry.evaluate('e=>document.activeElement===e')
     assert p.locator('#r23-entry dialog[open]').count()==0
     assert p.locator('#r23-entry [data-r23-slot]').count()==3
-    ok(lang+' '+('mobile landscape' if mobile else 'desktop')+': direct entry connect, identity, reopened session, Drive scope, verify, disconnect, denial, blocked popup, revoked token; local slot markers unchanged')
+    # Full reload loses the bearer token, not the optional remembered account.
+    p.reload(wait_until='domcontentloaded')
+    entry.wait_for(state='visible')
+    assert entry.get_attribute('data-google-state')=='remembered'
+    assert p.evaluate("()=>__mfwGoogleQA.calls.length")==0
+    click(entry);d.wait_for()
+    d.locator('[data-state="remembered"]').wait_for()
+    assert d.locator('[data-fr02-google-identity]').is_hidden()
+    click(d.locator('[data-fr02-google-action="connect"]'))
+    d.locator('[data-state="connected"]').wait_for()
+    q=p.evaluate("()=>__mfwGoogleQA")
+    assert q['prompt']=='' and q['hint']=='qa@example.invalid'
+    assert [c['kind'] for c in q['calls']]==['about','files']
+    click(d.locator('[data-fr02-google-action="disconnect"]'))
+    d.locator('[data-state="disconnected"]').wait_for()
+    assert p.evaluate("()=>MFWCurrentGoogle.rememberedAccount()")==''
+    assert p.evaluate("()=>MFR23Slots.ids.map(i=>localStorage.getItem(MFR23Slots.key(i)))")==before
+    assert not p.evaluate("()=>[localStorage,sessionStorage].some(s=>Array.from({length:s.length},(_,i)=>s.getItem(s.key(i))).some(v=>v?.includes('qa-test-only')))")
+    ok(lang+' '+('mobile landscape' if mobile else 'desktop')+': direct entry connect, identity, reopened session, Drive scope, verify, disconnect, denial, blocked popup, revoked token, reload and remembered reconnection, three visible slots; local markers unchanged')
    finally:ctx.close()
   browser.close()
  assert not report['errors'],report['errors']

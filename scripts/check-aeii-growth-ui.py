@@ -76,8 +76,7 @@ try:
     assert raw(p)==before
     section(p,host.locator('[data-r251032-page-button="overview"]'),'click')
     section(p,p.locator('[data-r246-club] > .r24112-open'),'click')
-    campus=p.locator('dialog[open]:has([data-r251032-pages="campus:sections"])')
-    campus.locator('[data-r251032-pages="campus:sections"] > .r251032-section-rail > nav > button').nth(1).click()
+    campus=p.locator('dialog[open]:has(.r24120-campus-side > .mfw-campus-actions)')
     campus.locator('[data-r259-open="staff"]:visible').click()
     staff=p.locator('dialog[data-r24112-key="club:r259:staff"][open]')
     staff.wait_for()

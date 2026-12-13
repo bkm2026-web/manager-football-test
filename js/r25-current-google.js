@@ -1,5 +1,6 @@
 /* FR02C: optional Google authorization, immutable copies and guarded manual reconciliation.
  * No automatic synchronization, deletion, background polling, or persisted tokens.
+ * AUTH1: optional local account hint only; a fresh user-triggered OAuth grant is still required.
  */
 (function(root,factory){
  const api=factory();
@@ -12,6 +13,19 @@ const ABOUT='https://www.googleapis.com/drive/v3/about?fields=user(permissionId,
 const CHECK='https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id),incompleteSearch&pageSize=1';
 const configured=id=>typeof id==='string'&&/^[0-9]+-[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(id);
 const fail=code=>{throw Error(code);};
+const HINT_KEY='mfw.google.account-hint.v1';
+const emailHint=value=>typeof value==='string'&&value.length<=254&&/^[^\s@]+@[^\s@]+$/.test(value)?value:'';
+function rememberedAccount(root=globalThis){try{return emailHint(root.localStorage.getItem(HINT_KEY));}catch(_){return '';}}
+function rememberAccount(root,email){try{const hint=emailHint(email);if(hint)root.localStorage.setItem(HINT_KEY,hint);else root.localStorage.removeItem(HINT_KEY);}catch(_){}}
+function refreshEntry(root=globalThis){
+ const b=root.document?.querySelector('#r23-entry [data-fr02-google-entry]');if(!b)return;
+ const tr=(ro,en)=>root.MFI18n?.getLanguage()==='en'?en:ro;
+ const connected=!!client?.account(),remembered=!!rememberedAccount(root);
+ b.dataset.googleState=connected?'connected':remembered?'remembered':'disconnected';
+ b.textContent=connected?'Google ✓':remembered?'Google ↻':tr('Conectare Google','Connect Google');
+ b.setAttribute('aria-label',connected?tr('Cont Google conectat','Google account connected'):remembered?tr('Reconectează contul Google','Reconnect Google account'):tr('Conectare Google','Connect Google'));
+ b.title=b.getAttribute('aria-label');
+}
 function token(response,now){
  if(response?.error||typeof response?.access_token!=='string'||!response.access_token)fail('cloudAuth');
  if(!String(response.scope||'').split(/\s+/).includes(SCOPE))fail('cloudScope');
@@ -89,10 +103,11 @@ function create({fetcher,online=()=>true,now=()=>Date.now(),abort=()=>new AbortC
   const list=await get(CHECK,a,gen);
   if(!Array.isArray(list?.files)||list.incompleteSearch===true)fail('cloudPermission');
  }
- async function connect(response){
+ async function connect(response,expectedEmail=''){
   disconnect();const gen=generation,a=token(response,now);
   const info=await get(ABOUT,a,gen),u=info?.user;
   if(typeof u?.permissionId!=='string'||!u.permissionId)fail('cloudIdentity');
+  if(expectedEmail&&emailHint(u.emailAddress).toLowerCase()!==expectedEmail.toLowerCase())fail('cloudAccountMismatch');
   await permissions(a,gen);guard(a,gen);
   auth={...a,email:String(u.emailAddress||'').slice(0,254),name:String(u.displayName||'').slice(0,120)};
   return account();
@@ -183,7 +198,7 @@ function create({fetcher,online=()=>true,now=()=>Date.now(),abort=()=>new AbortC
  function skippedCopies(){return account()?skipped:0;}
  return Object.freeze({connect,verify,disconnect,account,copies,skippedCopies,upload,download,compare,reconcile});
 }
-function authorize(oauth,id){
+function authorize(oauth,id,hint=''){
  if(!configured(id)||typeof oauth?.initTokenClient!=='function')return Promise.reject(Error('cloudConfig'));
  return new Promise((resolve,reject)=>{
   let done=false;
@@ -193,7 +208,7 @@ function authorize(oauth,id){
    const c=oauth.initTokenClient({client_id:id,scope:SCOPE,include_granted_scopes:false,callback:r=>{
     try{token(r,Date.now);finish(null,r);}catch(e){finish(e);}
    },error_callback:r=>finish(Error(r?.type==='popup_failed_to_open'?'cloudPopup':'cloudAuth'))});
-   c.requestAccessToken({prompt:'select_account'});
+   const email=emailHint(hint);c.requestAccessToken(email?{prompt:'',login_hint:email}:{prompt:'select_account'});
   }catch(_){finish(Error('cloudAuth'));}
  });
 }
@@ -223,6 +238,7 @@ function open(trigger,bridge=null){
  const body=doc.createElement('div');body.className='r24112-dialog-content';
  const note=doc.createElement('p');note.className='r23-note';note.textContent=tr('Salvează, restaurează sau compară copiile carierei. Nicio copie nu este înlocuită automat.','Back up, restore or compare career copies. No copy is replaced automatically.');
  const identity=doc.createElement('p');identity.dataset.fr02GoogleIdentity='';identity.hidden=true;
+ const preference=doc.createElement('label'),remember=doc.createElement('input');preference.className='r23-note';preference.dataset.googleRemember='';remember.type='checkbox';remember.checked=true;preference.append(remember,doc.createTextNode(tr(' Reține contul pe acest dispozitiv',' Remember account on this device')));
  const status=doc.createElement('p');status.dataset.fr02GoogleStatus='';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
  const actions=doc.createElement('div');actions.className='r23-fields';
  const transfer=doc.createElement('section');transfer.dataset.fr02Transfer='';transfer.hidden=true;
@@ -230,6 +246,7 @@ function open(trigger,bridge=null){
  const alive=()=>!closed&&d.isConnected&&d.open;
  const message=(state,ro,en)=>{if(alive()){status.dataset.state=state;status.textContent=tr(ro,en);}};
  const errors={
+  cloudAccountMismatch:['A fost autorizat alt cont. Alege Schimbă contul pentru a-l folosi.','A different account was authorized. Choose Switch account to use it.'],
   cloudAuth:['Conectarea nu a fost confirmată sau a expirat.','Authorization was not confirmed or expired.'],
   cloudScope:['Permisiunea Drive necesară nu a fost acordată.','Required Drive permission was not granted.'],
   cloudPermission:['Accesul Drive a fost refuzat. Verifică permisiunile și configurarea API.','Drive access was denied. Check permissions and API configuration.'],
@@ -260,7 +277,7 @@ function open(trigger,bridge=null){
  async function load(){
   message('loading','Se încarcă Google…','Loading Google…');
   if(root.navigator.onLine===false)fail('cloudOffline');
-  await googleReady(root);sdkReady=true;message('ready','Alege contul Google.','Choose your Google account.');
+  await googleReady(root);sdkReady=true;readyMessage();
  }
  function transferRun(fn){return run(async()=>{transferring=true;back.disabled=true;await fn();});}
  function paintTransfer(a){
@@ -272,13 +289,21 @@ function open(trigger,bridge=null){
   let rows;try{rows=bridge.list();}catch(_){rows=[];}
   const field=(label,select)=>{const l=doc.createElement('label');l.className='r23-field';const span=doc.createElement('span');span.textContent=label;l.append(span,select);transfer.append(l);};
   const option=(s,value,label,disabled=false)=>{const o=doc.createElement('option');o.value=value;o.textContent=label;o.disabled=disabled;s.append(o);};
-  const local=doc.createElement('select');local.dataset.fr02LocalSlot='';local.disabled=busy;
-  option(local,'',tr('Alege slotul','Choose slot'));
-  for(const r of rows)option(local,String(r.id),'#'+r.id+' · '+(r.status==='occupied'?r.name+' · S'+r.season:r.status==='empty'?tr('Liber','Empty'):tr('Indisponibil','Unavailable')), !['occupied','empty'].includes(r.status));
-  if(!rows.some(r=>r.id===localSlot))localSlot=rows.length===1?rows[0].id:null;
-  local.value=localSlot===null?'':String(localSlot);
-  local.addEventListener('change',()=>{localSlot=Number(local.value)||null;comparison=null;paintTransfer(client.account());});
-  field(tr('Slot local','Local slot'),local);
+  // UAT03: three native, visible career choices, not an OS select popup.
+  const available=rows.filter(r=>['occupied','empty'].includes(r.status)),occupied=available.filter(r=>r.status==='occupied');
+  if(!available.some(r=>r.id===localSlot))localSlot=occupied.length===1?occupied[0].id:available.length===1?available[0].id:null;
+  const local=doc.createElement('div');local.dataset.fr02LocalSlot='';local.className='mfw-google-slot-grid';local.setAttribute('role','group');local.setAttribute('aria-label',tr('Slot local','Local slot'));
+  for(const r of rows){
+   const b=doc.createElement('button');b.type='button';b.className='r23-btn mfw-google-slot';b.dataset.fr02SlotChoice=String(r.id);b.dataset.slotStatus=r.status;
+   b.setAttribute('aria-pressed',String(r.id===localSlot));b.disabled=busy||!available.includes(r);
+   const idLabel=doc.createElement('small');idLabel.textContent=tr('Slot ','Slot ')+r.id;
+   const title=doc.createElement('strong');title.textContent=r.status==='occupied'?r.name:r.status==='empty'?tr('Liber','Empty'):tr('Indisponibil','Unavailable');
+   const detail=doc.createElement('small');detail.textContent=r.status==='occupied'?tr('Sezon ','Season ')+r.season:r.status==='empty'?tr('Restaurare','Restore'):tr('Verifică salvarea','Check save');
+   b.append(idLabel,title,detail);
+   b.addEventListener('click',()=>{localSlot=r.id;comparison=null;paintTransfer(client.account());transfer.querySelector('[data-fr02-slot-choice="'+r.id+'"]')?.focus({preventScroll:true});});
+   local.append(b);
+  }
+  transfer.append(local);
   const selected=rows.find(r=>r.id===localSlot);
   const save=action('upload','Salvează în Drive','Back up to Drive',()=>transferRun(async()=>{
    if(!selected||selected.status!=='occupied')fail('cloudSlot');
@@ -351,33 +376,52 @@ function open(trigger,bridge=null){
    }
   }
  }
+ function readyMessage(){
+  const hint=rememberedAccount(root);
+  if(hint)message('remembered','Cont reținut: '+hint+' · Reconectează pentru a accesa Drive.','Remembered account: '+hint+' · Reconnect to access Drive.');
+  else message('ready','Alege contul Google.','Choose your Google account.');
+ }
+ function connectAction(switchAccount=false){
+  return run(async()=>{
+   connecting=true;message('checking','Se verifică autorizarea…','Checking authorization…');
+   if(root.navigator.onLine===false)fail('cloudOffline');
+   const hint=switchAccount?'':rememberedAccount(root);
+   const r=await authorize(root.google.accounts.oauth2,id,hint);if(!alive())return;
+   const a=await client.connect(r,hint);
+   if(alive()){rememberAccount(root,remember.checked?a.email:'');confirmed();}
+   else if(active===d)client.disconnect();
+  });
+ }
  function paint(){
   back.disabled=busy&&transferring;
   actions.replaceChildren();
   const a=enabled?client.account():null;identity.hidden=!a;identity.textContent=a?(a.email||a.name||tr('Cont Google','Google account')):'';
-  paintTransfer(a);
+  paintTransfer(a);refreshEntry(root);preference.hidden=!enabled||!!a;remember.disabled=busy;
   if(!enabled)return;
   if(a){
    actions.append(action('verify','Verifică accesul','Verify access',()=>run(async()=>{
     message('checking','Se verifică accesul…','Checking access…');await client.verify();confirmed();
-   }),true),action('disconnect','Deconectează','Disconnect',()=>{client.disconnect();message('disconnected','Cont deconectat din joc.','Account disconnected from the game.');paint();}));
+   }),true),action('disconnect','Deconectează','Disconnect',()=>{client.disconnect();rememberAccount(root,'');message('disconnected','Cont deconectat din joc.','Account disconnected from the game.');paint();}));
   }else if(sdkReady){
-   actions.append(action('connect','Conectează Google','Connect Google',()=>run(async()=>{
-    connecting=true;message('checking','Se verifică autorizarea…','Checking authorization…');
-    if(root.navigator.onLine===false)fail('cloudOffline');
-    const r=await authorize(root.google.accounts.oauth2,id);if(!alive())return;
-    await client.connect(r);if(alive())confirmed();else if(active===d)client.disconnect();
-   }),true));
-  }else actions.append(action('retry','Încarcă Google','Load Google',()=>run(load),true));
+   const hint=rememberedAccount(root);
+   actions.append(action('connect',hint?'Reconectează Google':'Conectează Google',hint?'Reconnect Google':'Connect Google',()=>connectAction(),true));
+   if(hint)actions.append(action('switch','Schimbă contul','Switch account',()=>connectAction(true)),action('forget','Uită contul','Forget account',()=>{rememberAccount(root,'');readyMessage();paint();}));
+  }else {
+   actions.append(action('retry','Încarcă Google','Load Google',()=>run(load),true));
+   if(rememberedAccount(root))actions.append(action('forget','Uită contul','Forget account',()=>{rememberAccount(root,'');readyMessage();paint();}));
+  }
  }
  back.addEventListener('click',()=>{if(!transferring)d.close();});
  d.addEventListener('cancel',e=>{if(transferring)e.preventDefault();});
  d.addEventListener('close',()=>{closed=true;if(connecting&&client)client.disconnect();if(active===d)active=null;d.remove();bridge?.close();if(trigger.isConnected)trigger.focus({preventScroll:true});else if(host.id==='r23-entry')host.querySelector('[data-fr02-google-entry]')?.focus({preventScroll:true});});
- body.append(note,identity,status,actions,transfer);d.append(head,body);host.append(d);active=d;d.showModal();paint();
+ const resume=()=>{if(!alive()||busy)return;const had=identity.hidden===false;if(had&&!client?.account()){readyMessage();paint();}else refreshEntry(root);};
+ root.addEventListener('pageshow',resume);doc.addEventListener('visibilitychange',resume);d.addEventListener('close',()=>{root.removeEventListener('pageshow',resume);doc.removeEventListener('visibilitychange',resume);});
+ body.append(note,identity,status,preference,actions,transfer);d.append(head,body);host.append(d);active=d;d.showModal();paint();
  if(!enabled)message('unavailable','Google Drive necesită configurarea OAuth și o adresă HTTPS autorizată.','Google Drive requires OAuth configuration and an authorized HTTPS address.');
  else if(client.account())message('connected','Cont conectat. Poți verifica din nou accesul.','Account connected. You can verify access again.');
- else if(sdkReady)message('ready','Alege contul Google.','Choose your Google account.');
+ else if(sdkReady)readyMessage();
  else run(load);
 }
-return Object.freeze({create,authorize,configured,open,snapshot,validatedPayload,compareCopies,SCOPE,ABOUT,CHECK,MARK,MAX_CLOUD,UPLOAD});
+if(typeof globalThis.document!=='undefined'&&typeof globalThis.addEventListener==='function'){globalThis.addEventListener('pageshow',()=>refreshEntry());globalThis.document.addEventListener('visibilitychange',()=>refreshEntry());}
+ return Object.freeze({create,authorize,configured,open,refreshEntry,rememberedAccount,rememberAccount,snapshot,validatedPayload,compareCopies,SCOPE,ABOUT,CHECK,MARK,MAX_CLOUD,UPLOAD});
 });

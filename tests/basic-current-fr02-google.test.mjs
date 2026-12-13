@@ -37,3 +37,17 @@ test('FR02A: popup explicitly requests appData only; refusal and blocked popup a
  assert.deepEqual(await G.authorize(oauth('ok'),id),valid);assert.equal(opts.scope,G.SCOPE);assert.equal(opts.include_granted_scopes,false);assert.equal(prompt,'select_account');
  await assert.rejects(G.authorize(oauth('denied'),id),/cloudAuth/);await assert.rejects(G.authorize(oauth('scope'),id),/cloudScope/);await assert.rejects(G.authorize(oauth('popup'),id),/cloudPopup/);
 });
+
+test('AUTH1: account hint is optional, never a token, and mismatch fails closed',async()=>{
+ const data=new Map(),storage={localStorage:{getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)}};
+ assert.equal(G.rememberedAccount(storage),'');
+ G.rememberAccount(storage,'qa@example.invalid');assert.equal(G.rememberedAccount(storage),'qa@example.invalid');
+ G.rememberAccount(storage,'qa-test-only');assert.equal(G.rememberedAccount(storage),'');
+ G.rememberAccount(storage,'qa@example.invalid');G.rememberAccount(storage,'');assert.equal(data.size,0);
+ const q=fixture();await assert.rejects(q.g.connect(valid,'wrong@example.invalid'),/cloudAccountMismatch/);
+ assert.equal(q.g.account(),null);assert.deepEqual(q.calls.map(c=>c.url),[G.ABOUT]);
+ assert.deepEqual(await q.g.connect(valid,'qa@example.invalid'),{email:'qa@example.invalid',name:'QA account'});
+ let request;const oauth={initTokenClient(o){return {requestAccessToken(p){request=p;o.callback(valid);}};}};
+ await G.authorize(oauth,'123-qa.apps.googleusercontent.com','qa@example.invalid');
+ assert.deepEqual(request,{prompt:'',login_hint:'qa@example.invalid'});
+});
