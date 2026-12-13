@@ -920,3 +920,17 @@ body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-player-scroll{scroll-be
  body.mf-manager-only #r23-panel .mfw-cc3-group-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
  body.mf-manager-only #r23-panel .mfw-cc3-berth{max-width:900px}
 }
+
+/* CC4: preserve dense content and focus without introducing new navigation. */
+body.mf-manager-only #r23-panel .mfw-cc3-bracket-scroll:focus-visible,
+body.mf-manager-only #r23-panel .mfw-cc2-list:focus-visible{outline:2px solid var(--r2482-accent);outline-offset:-2px}
+body.mf-manager-only #r23-panel .mfw-cc3-tie .mfw-cc3-team>b{font-variant-numeric:tabular-nums}
+@media(min-width:640px) and (max-width:1023px) and (orientation:landscape){
+ body.mf-manager-only #r23-panel .mfw-cc3-tie{gap:1px;padding:2px 4px;line-height:1.08}
+ body.mf-manager-only #r23-panel .mfw-cc3-stage-head{padding:1px}
+ body.mf-manager-only #r23-panel .mfw-cc3-stage-head b{font-size:.73rem}
+ body.mf-manager-only #r23-panel .mfw-cc3-tie small{font-size:.61rem}
+ body.mf-manager-only #r23-panel .mfw-cc3-champion{padding-block:1px}
+ body.mf-manager-only #r23-panel .mfw129-cup-record{gap:2px;margin-bottom:4px}
+ body.mf-manager-only #r23-panel .mfw-cc3-group-grid{gap:4px}
+}

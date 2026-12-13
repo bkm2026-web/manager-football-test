@@ -101,8 +101,8 @@ test('training recommendation uses the existing briefing and does not change the
 
 function competitionUI(){
  const context=vm.createContext({C,root:{MFWCalendar:B}});
- vm.runInContext("const tr=(ro,en)=>en;"+['esc','notice','stageName'].map(constantSource).join('\n')+'\n'+['competitionButton','competitionUnavailable','cc3Stages','cc3Bracket','globalGroupTables','cc3CupVisual','cc3Legend','cc3Zone','cc2Window'].map(functionSource).join('\n')+'\n'+
- 'globalThis.visual={cc3Stages,cc3Bracket,globalGroupTables,cc3CupVisual,cc3Legend,cc3Zone,cc2Window}',context);
+ vm.runInContext("const tr=(ro,en)=>en;"+['esc','notice','stageName'].map(constantSource).join('\n')+'\n'+['competitionButton','competitionUnavailable','cc3Stages','cc3Bracket','globalGroupTables','cc3CupVisual','cc3Legend','cc3Zone','cc2Window','cc4CupFixtureKey','cc4CupRoundMap','cc4CalendarDestination'].map(functionSource).join('\n')+'\n'+
+ 'globalThis.visual={cc3Stages,cc3Bracket,globalGroupTables,cc3CupVisual,cc3Legend,cc3Zone,cc2Window,cc4CupFixtureKey,cc4CupRoundMap,cc4CalendarDestination,stageName}',context);
  return context.visual;
 }
 test('CC3 bracket connects only recorded winners and never scores a pending draw',()=>{
@@ -132,4 +132,22 @@ test('CC2 season window remains bounded and preserves original sporting records'
  const s=make(),{cc2Window}=competitionUI(),rows=C.calendar(s),before=C.pack(s),w=cc2Window(s,{year:1,calendarPeriod:12,calendarFull:false},rows,false);
  assert.equal(w.from,361);assert.equal(w.to,365);assert.ok(w.shown.every(r=>r.day>=361&&r.day<=365));
  assert.equal(C.pack(s),before);
+});
+
+test('CC4 exact cup rounds and historical window routes do not invent results',()=>{
+ const {cc4CupFixtureKey,cc4CupRoundMap,cc4CalendarDestination,stageName}=competitionUI();
+ const f={home:C.USER,away:'other'},g={home:'another',away:C.USER};
+ const s={world:{history:[{season:2,kind:'national',rounds:[[f],[g]]},{season:1,kind:'national',rounds:[[g]]}]}};
+ const before=JSON.stringify(s),rounds=cc4CupRoundMap(s,2);
+ assert.equal(rounds.get(cc4CupFixtureKey('national',f)),1);
+ assert.equal(rounds.get(cc4CupFixtureKey('national',g)),2);
+ assert.equal(rounds.get(cc4CupFixtureKey('elite',f)),undefined);
+ assert.equal(JSON.stringify(s),before);
+ assert.equal(cc4CalendarDestination('played',2).view,'matches');
+ assert.equal(cc4CalendarDestination('played',2).round,2);
+ assert.equal(cc4CalendarDestination('reserved',3).view,'qual');
+ assert.equal(cc4CalendarDestination('reserved',3).round,null);
+ assert.equal(cc4CalendarDestination('archived',4).view,'table');
+ assert.equal(cc4CalendarDestination('unavailable',4).round,null);
+ assert.equal(stageName(0,128,'elite'),'Round of 128');
 });

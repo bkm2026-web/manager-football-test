@@ -209,7 +209,18 @@ try:
     center.locator('[data-mfw129-action="view"][data-mfw129-value="matches"]').tap()
     center.locator('[data-mfw129-match][data-status="scheduled"]').first.wait_for()
     assert raw(p)==before
-    report['checks'].append({'screen':lang+'-cc3','actualDraw':True,'readOnly':True})
+    # Exact current cup fixture from the real calendar must open its actual round.
+    center.locator('.mfw-cc1-primary [data-mfw129-value="calendar"]').tap()
+    current_calendar=center.locator('#r24101-calendar');current_calendar.wait_for()
+    current_calendar.locator('[data-mfw129-action="calendar-full"][data-mfw129-value="1"]').tap()
+    draw=current_calendar.locator('[data-mfw129-value="national"][data-mfw-cc2-has-fixture="true"][data-mfw-cc2-status="scheduled"]')
+    assert draw.count()==1
+    round_number=draw.get_attribute('data-mfw-cc2-round');assert round_number=='1',round_number
+    draw.tap()
+    assert center.locator(f'[data-mfw131-round="{round_number}"]').count()==1
+    assert center.locator('[data-mfw129-match][data-status="scheduled"]').count()>0
+    assert raw(p)==before
+    report['checks'].append({'screen':lang+'-cc3','actualDraw':True,'exactCalendarRound':int(round_number),'readOnly':True})
    finally:ctx.close()
   browser.close()
  assert not report['errors'],report['errors'];report['status']='PASS'
