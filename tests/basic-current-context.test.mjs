@@ -23,7 +23,7 @@ function ui(language='ro',view=store){
  const sandbox=vm.createContext({C,M,root:{MFWCalendar:B},store:view,language,calendarAll:false});
  vm.runInContext(`const lang=()=>language;const tr=(ro,en)=>lang()==='en'?en:ro;`+
   ['esc','role','button','notice','euroFormats','euro','cupName','sportingDateTag'].map(constantSource).join('\n')+'\n'+
-  'let paintReads=null;\n'+['readView','sportingDate','contextLink','briefingContext','briefingLink','playerIdentity','dashLink','growthTrainingAdvice','managerBriefing','calendarPanel','managerInbox','scoutingReports'].map(functionSource).join('\n')+'\n'+
+  'let paintReads=null;\n'+['readView','sportingDate','contextLink','briefingContext','briefingLink','playerIdentity','dashLink','growthTrainingAdvice','managerBriefing','calendarDeadlines','calendarPanel','managerInbox','scoutingReports'].map(functionSource).join('\n')+'\n'+
   'globalThis.ui={sportingDate,contextLink,briefingContext,briefingLink,managerBriefing,calendarPanel,managerInbox,scoutingReports};',sandbox);
  return sandbox.ui;
 }
@@ -96,5 +96,40 @@ test('training recommendation uses the existing briefing and does not change the
   const html=ui(language,view).managerBriefing(s);
   assert.match(html,/data-mfw-growth-advice="recovery"/);assert.match(html,/data-r23-act="apply-training-advice"/);assert.match(html,/75%/);
  }
+ assert.equal(C.pack(s),before);
+});
+
+function competitionUI(){
+ const context=vm.createContext({C,root:{MFWCalendar:B}});
+ vm.runInContext("const tr=(ro,en)=>en;"+['esc','notice','stageName'].map(constantSource).join('\n')+'\n'+['competitionButton','competitionUnavailable','cc3Stages','cc3Bracket','globalGroupTables','cc3CupVisual','cc3Legend','cc3Zone','cc2Window'].map(functionSource).join('\n')+'\n'+
+ 'globalThis.visual={cc3Stages,cc3Bracket,globalGroupTables,cc3CupVisual,cc3Legend,cc3Zone,cc2Window}',context);
+ return context.visual;
+}
+test('CC3 bracket connects only recorded winners and never scores a pending draw',()=>{
+ const {cc3Stages,cc3Bracket}=competitionUI();
+ const clubs=['a','b','c','d'].map(id=>({id,name:'Club '+id}));
+ const v={kind:'national',status:'ready',clubs,rounds:[[{home:'a',away:'b',h:1,a:0,winner:'a'},{home:'c',away:'d',h:2,a:2,pen:{h:4,a:3},winner:'c'}]],draw:[{home:'a',away:'c',h:99,a:99}]};
+ const before=JSON.stringify(v),html=cc3Bracket(v,{});
+ assert.equal(cc3Stages(v).length,2);
+ assert.equal((html.match(/data-mfw-cc3-edge=/g)||[]).length,2);
+ assert.equal((html.match(/data-status="scheduled"/g)||[]).length,1);
+ assert.doesNotMatch(html,/>99</);assert.match(html,/Pens 4–3/);
+ assert.equal(JSON.stringify(v),before);
+ const pending={...v,rounds:[],draw:[{home:'a',away:'b'},{home:'c',away:'d'}]};
+ const open=cc3Bracket(pending,{});
+ assert.match(open,/Opponents to be determined/);assert.doesNotMatch(open,/data-mfw-cc3-edge=/);
+ const missing=cc3Bracket({...pending,status:'complete',draw:[]},{});
+ assert.doesNotMatch(missing,/data-mfw129-match=/);
+});
+test('CC3 groups distinguish provisional and confirmed qualification',()=>{
+ const {globalGroupTables}=competitionUI(),clubs=['a','b','c','d'].map((id,i)=>({id,name:'Club '+id,p:2,w:2-i%2,d:0,l:i%2,gf:3,ga:1,pts:6-i}));
+ const v={groups:[clubs],rounds:[[],[],[]]};
+ assert.doesNotMatch(globalGroupTables(v),/data-qualified="true"/);
+ const final={...v,groups:[clubs.map(t=>({...t,p:3}))]};
+ assert.equal((globalGroupTables(final).match(/data-qualified="true"/g)||[]).length,2);
+});
+test('CC2 season window remains bounded and preserves original sporting records',()=>{
+ const s=make(),{cc2Window}=competitionUI(),rows=C.calendar(s),before=C.pack(s),w=cc2Window(s,{year:1,calendarPeriod:12,calendarFull:false},rows,false);
+ assert.equal(w.from,361);assert.equal(w.to,365);assert.ok(w.shown.every(r=>r.day>=361&&r.day<=365));
  assert.equal(C.pack(s),before);
 });

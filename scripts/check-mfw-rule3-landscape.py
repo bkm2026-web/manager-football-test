@@ -164,8 +164,16 @@ try:
     touch_swipe(ctx,p,scroll,'up')
     assert scroll_metrics(scroll)['top']<bottom['top']
     # Wheel to top also uses actual input, not a JS scroll assignment.
-    box=scroll.bounding_box();p.mouse.move(box['x']+box['width']*.60,box['y']+box['height']*.60);p.mouse.wheel(0,-5000)
-    p.wait_for_function('document.querySelector(".mfw-rule3-player-scroll").scrollTop===0')
+    # Mobile Chromium can suppress the first wheel after a touch fling.
+    # Return using real input only, with bounded wheel retries and touch fallback.
+    for _ in range(4):
+     if scroll_metrics(scroll)['top']<=1:break
+     box=scroll.bounding_box();p.mouse.move(box['x']+box['width']*.60,box['y']+box['height']*.60);p.mouse.wheel(0,-5000)
+     p.wait_for_timeout(250)
+    for _ in range(20):
+     if scroll_metrics(scroll)['top']<=1:break
+     touch_swipe(ctx,p,scroll,'up')
+    assert scroll_metrics(scroll)['top']<=1,scroll_metrics(scroll)
     first=scroll.locator('[data-r252-player]').first
     first.locator('summary').tap()
     assert first.locator('details').evaluate('e=>e.open')
@@ -190,7 +198,18 @@ try:
     # Return through the existing main-menu action (no new route).
     p.locator('.r251032-rail-footer [data-r23-act="close"]').tap()
     p.locator('#r23-entry [data-r23-slot="2"]').tap();nav(p,'match');check_match(p,lang+'-cup')
+    # Real eligible cup draw, not a synthetic bracket or score.
+    nav(p,'table');center=visible(p,'.mfw-cc1-center');center.wait_for()
+    center.locator('[data-mfw129-action="my-competition"][data-mfw129-value="national"]').tap()
+    bracket=center.locator('[data-mfw-cc3-bracket]');bracket.wait_for()
+    assert bracket.locator('[data-status="scheduled"]').count()>0
+    assert bracket.locator('[data-status="scheduled"] .mfw-cc3-team b').all_inner_texts()==['—']*bracket.locator('[data-status="scheduled"] .mfw-cc3-team b').count()
+    assert bracket.locator('[data-mfw-cc3-edge]').count()==0
+    p.screenshot(path=str(out.parent/(lang+'-cc3-bracket.png')))
+    center.locator('[data-mfw129-action="view"][data-mfw129-value="matches"]').tap()
+    center.locator('[data-mfw129-match][data-status="scheduled"]').first.wait_for()
     assert raw(p)==before
+    report['checks'].append({'screen':lang+'-cc3','actualDraw':True,'readOnly':True})
    finally:ctx.close()
   browser.close()
  assert not report['errors'],report['errors'];report['status']='PASS'
