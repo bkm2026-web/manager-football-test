@@ -57,3 +57,24 @@ test('AX14: validated portable career transfer between independent vaults, with 
  const damaged=await source.inspectCopies(1,compact.raw);assert.equal(damaged.current.status,'valid');assert.equal(damaged.previous.status,'invalid');assert.equal(a.control.records.get(S.key(1)).previous,'broken');
  assert.equal(S.describeCopy(null).status,'empty');assert.equal(S.describeCopy('broken').status,'invalid');
 });
+
+test('FR04F: recovery confirmation pins exact previous bytes, rejects changed backup and reused plan',async()=>{
+ const model=Model.create(),l=local(),vault=V.create({local:l,idb:model.idb});
+ await vault.start();const store=L.forCurrentSlot(vault.adapter,1);
+ const first=await vault.perform(()=>store.commit(null,C.createCurrent({country:'AND',manager:'QA',name:'Recovery QA',seed:3434,color:'#15803d'})));
+ const next=await vault.perform(()=>store.apply(first.raw,{type:'management-delegate',task:'training',enabled:!C.management(first.state).autoTraining}));
+ const k=S.key(1),plan=await vault.prepareRecovery(1,next.raw);assert.equal(plan.revision,first.state.rev);assert.ok(Object.isFrozen(plan));
+ // Inject same current bytes but a different, valid previous copy (ABA boundary).
+ const other=C.pack(C.createCurrent({country:'AND',manager:'QA',name:'Different backup',seed:42,color:'#15803d'}));
+ model.control.records.set(k,{raw:next.raw,previous:other});
+ await assert.rejects(vault.recover(1,next.raw,plan),/storageBackupChanged/);
+ assert.equal(vault.adapter.getItem(k),next.raw);assert.deepEqual(model.control.records.get(k),{raw:next.raw,previous:other});
+ await assert.rejects(async()=>vault.recover(1,next.raw,plan),/storageBackupChanged/);
+ const fresh=await vault.prepareRecovery(1,next.raw);assert.equal(fresh.name,'Different backup');
+ await assert.rejects(async()=>vault.recover(2,next.raw,fresh),/storageBackupChanged/);
+ const restored=await vault.recover(1,next.raw,fresh);assert.equal(restored.raw,other);assert.equal(await vault.backup(1),next.raw);
+ await assert.rejects(async()=>vault.recover(1,other,fresh),/storageBackupChanged/);
+ assert.equal(vault.adapter.getItem(S.key(2)),null);
+ model.control.records.set(k,{raw:other,previous:'broken'});await assert.rejects(vault.prepareRecovery(1,other),/save/);
+ assert.equal(vault.adapter.getItem(k),other);
+});

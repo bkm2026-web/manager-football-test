@@ -1,3 +1,9 @@
+# FR04F — Security & Save Integrity · 13 decembrie 2026
+
+Recuperarea locală confirmă clubul, ziua și revizia copiei anterioare; plan unic verifică exact ambele copii în tranzacție. Cazul schimbării copiei anterioare cu aceeași copie curentă este respins. Test izolat PASS; CI FR04D–E verde, CI nou și dispozitive reale de confirmat. [HANDOVER-FR04F](docs/advanced-evolution-ii/HANDOVER-FR04F.md). Producția HOLD.
+
+---
+
 # FR04D–E — Engine audit & Performance/PWA · 13 decembrie 2026
 
 FR04D: documentat auditul anterior (85 sezoane istorice + 2 noi pereche AND; 11→20 puncte, loc 8→5, zero restanțe; fără schimbarea formulelor). FR04E: CI FR04C integral verde (361+19 teste), 79 resurse PWA, 83 fișiere staging/5.588.082 B, offline/update și benchmark Chromium 25 sezoane PASS; 50 sezoane fixture 9.281.699 B standard/2.480.980 B compact. Raportul existent va afișa și metricile profilurilor în logurile CI, fără test nou. Google real și dispozitiv fizic rămân de validat. [FR04D](docs/advanced-evolution-ii/HANDOVER-FR04D.md) · [FR04E](docs/advanced-evolution-ii/HANDOVER-FR04E.md). Fără modificări runtime; producția HOLD.

@@ -23,6 +23,7 @@ function transaction(db,names,decide){return new Promise((resolve,reject)=>{
 });}
 function create({local,idb,openDriver=nativeDriver,assertWriter=()=>{}}){
  let mode='legacy',driver=null,cache=new Map(),previous=new Set(),stage=null,inFlight=null,startup=null;
+ const recoveryPlans=new WeakMap();
  const refreshRecord=(k,r)=>{valid(r);cache.set(k,r.raw);if(r.previous!==null)previous.add(k);else previous.delete(k);};
  const adapter={getItem(k){if(!keys.includes(k))fail('slot');if(mode==='legacy')return local.getItem(k);if(mode!=='indexeddb')fail('storageUnavailable');return stage?.has(k)?stage.get(k):cache.get(k)??null;},setItem(k,v){if(!keys.includes(k)||typeof v!=='string')fail('slot');if(mode==='legacy'){local.setItem(k,v);return;}if(mode!=='indexeddb'||!stage)fail('storageUnavailable');stage.set(k,v);},removeItem(k){if(!keys.includes(k))fail('slot');if(mode==='legacy'){local.removeItem(k);return;}if(mode!=='indexeddb'||!stage)fail('storageUnavailable');stage.set(k,null);}};
  async function initialize(){
@@ -62,11 +63,23 @@ function create({local,idb,openDriver=nativeDriver,assertWriter=()=>{}}){
  // Read-only export; recovery requires a separate explicit confirmation.
  async function inspectCopies(id,expected){const r=await readConfirmed(id);if(r.raw!==expected||mode==='indexeddb'&&r.raw!==cache.get(S.key(id)))fail('conflict');return {current:S.describeCopy(r.raw),previous:S.describeCopy(r.previous)};}
  async function backup(id,expected){const r=await readConfirmed(id);if(expected!==undefined&&r.raw!==expected)fail('conflict');if(typeof r.previous!=='string')fail('storageBackup');S.decode(r.previous);return S.portable(r.previous);}
- function recover(id,expected){if(inFlight)fail('storageBusy');assertWriter();if(mode!=='indexeddb')fail('storageUnavailable');const k=S.key(id);
-  return track(driver.run([META,k],v=>{assertWriter();if(v.get(META)!==1)fail('storageDamaged');const old=valid(v.get(k));if(old.raw!==expected||cache.get(k)!==expected)fail('conflict');if(typeof old.previous!=='string')fail('storageBackup');const state=S.decode(old.previous);let keep=old.previous;try{S.decode(old.raw);keep=old.raw;}catch(_){}const next=record(old.previous,keep);return {writes:new Map([[k,next]]),result:{next,state}};}).then(({next,state})=>{refreshRecord(k,next);return {raw:next.raw,state};}));
+ // FR04F: a user-facing recovery confirmation binds both exact copies.
+ async function prepareRecovery(id,expected){
+  if(inFlight)fail('storageBusy');assertWriter();if(mode!=='indexeddb')fail('storageUnavailable');
+  const r=await readConfirmed(id);assertWriter();
+  if(r.raw!==expected||cache.get(S.key(id))!==expected)fail('conflict');
+  if(typeof r.previous!=='string')fail('storageBackup');
+  const summary=S.describeCopy(r.previous);if(summary.status!=='valid')fail('save');
+  const plan=Object.freeze({...summary});recoveryPlans.set(plan,{id,expected,previous:r.previous});return plan;
+ }
+ function recover(id,expected,plan){if(inFlight)fail('storageBusy');assertWriter();if(mode!=='indexeddb')fail('storageUnavailable');const k=S.key(id);
+  // Preserve the internal two-argument API for existing local callers; the UI
+  // always uses a one-use preview plan and checks exact previous bytes in CAS.
+  let prepared;if(plan!==undefined){prepared=recoveryPlans.get(plan);if(!prepared||prepared.id!==id||prepared.expected!==expected)fail('storageBackupChanged');recoveryPlans.delete(plan);}
+  return track(driver.run([META,k],v=>{assertWriter();if(v.get(META)!==1)fail('storageDamaged');const old=valid(v.get(k));if(old.raw!==expected||cache.get(k)!==expected)fail('conflict');if(prepared&&old.previous!==prepared.previous)fail('storageBackupChanged');if(typeof old.previous!=='string')fail('storageBackup');const state=S.decode(old.previous);let keep=old.previous;try{S.decode(old.raw);keep=old.raw;}catch(_){}const next=record(old.previous,keep);return {writes:new Map([[k,next]]),result:{next,state}};}).then(({next,state})=>{refreshRecord(k,next);return {raw:next.raw,state};}));
  }
  async function verify(id){const r=await readConfirmed(id);if(mode==='indexeddb'&&r.raw!==cache.get(S.key(id)))fail('conflict');return r.raw;}
- return Object.freeze({adapter,start,perform,backup,recover,verify,inspectCopies,mode:()=>mode,hasBackup:id=>mode==='indexeddb'&&previous.has(S.key(id)),pending:()=>!!inFlight,idle:()=>inFlight||Promise.resolve()});
+ return Object.freeze({adapter,start,perform,backup,prepareRecovery,recover,verify,inspectCopies,mode:()=>mode,hasBackup:id=>mode==='indexeddb'&&previous.has(S.key(id)),pending:()=>!!inFlight,idle:()=>inFlight||Promise.resolve()});
 }
 return Object.freeze({create,nativeDriver,DB,STORE,MARK,PENDING,FINAL,POINTER});
 });
