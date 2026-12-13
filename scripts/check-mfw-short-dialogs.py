@@ -23,6 +23,8 @@ def opened(p,key):
  body=d.locator(':scope > .r24112-dialog-content');b=h.geometry(body)
  assert b['height']>=44 and b['width']>=100,(key,'collapsed body',b)
  assert b['overflowX']<=2,(key,'horizontal overflow',b)
+ bounds=d.evaluate("""e=>{const h=e.querySelector(':scope > header').getBoundingClientRect(),c=e.querySelector(':scope > .r24112-dialog-content').getBoundingClientRect(),d=e.getBoundingClientRect();return {headerBottom:h.bottom,contentTop:c.top,contentBottom:c.bottom,dialogBottom:d.bottom};}""")
+ assert bounds['contentTop']>=bounds['headerBottom']-1 and bounds['contentBottom']<=bounds['dialogBottom']+1,(key,'header/content overlap',bounds)
  return d,b
 def back(d):
  d.locator(':scope > header > button').tap();d.wait_for(state='hidden')
@@ -100,6 +102,17 @@ try:
     d,g=opened(p,'match:more')
     section(p,d.locator('[data-r251032-page-button="match:section:ax02-opponent"]'))
     scout=d.locator('[data-ax02-opponent]:visible');scout.wait_for()
+    # UAT07: return to a detail section at its start, not a stale scroll offset.
+    host=d.locator('[data-r251032-pages="sections:match:more"]')
+    if host.count():
+     body=host.locator(':scope > .r251032-pages-body')
+     body.evaluate('e=>{e.scrollTop=e.scrollHeight}')
+     controls=host.locator(':scope > .r251032-section-rail [data-r251032-page-button]')
+     alternate=controls.locator('xpath=self::button[@data-r251032-page-button!="match:section:ax02-opponent"]').first
+     if alternate.count():
+      section(p,alternate)
+      section(p,host.locator('[data-r251032-page-button="match:section:ax02-opponent"]'))
+      assert body.evaluate('e=>e.scrollTop')<=1
     expected=p.evaluate("""k=>{const C=MFR23Career,M=MFR23Match,s=C.unpack(localStorage.getItem(k)),q=C.opponentPlan(s,C.opponent(s));return {formation:[M.shapeOf(s.tactics),M.shapeOf(q)],build:[s.tactics.build,q.build],press:[s.tactics.press,q.press],line:[s.tactics.line,q.line]};}""",h.SLOT_KEYS[0])
     for key,pair in expected.items():
      row=scout.locator(f'[data-ax02-tactic="{key}"]')

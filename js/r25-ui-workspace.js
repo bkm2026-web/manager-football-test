@@ -160,9 +160,10 @@
       pages.forEach((p,j)=>{const visible=paired?(j===0||j===secondary):j===selected;p.hidden=!visible;p.setAttribute('role',paired?'region':'tabpanel');buttons[j].setAttribute('aria-selected',String(j===selected));buttons[j].setAttribute('aria-pressed',String(j===selected));buttons[j].tabIndex=j===selected?0:-1;});
     }
     let initialized=false;
+    const detailNavigation=key.startsWith('detail:')||key.startsWith('sections:');
     const positionKey=()=>key+'::'+pages[selected].dataset.r251032Page;
     host._mfwRememberScroll=()=>{if(initialized&&body.getClientRects().length)rememberPosition(positionKey(),body.scrollTop);};
-    function select(i) {const next=Math.max(0,Math.min(i,pages.length-1));if(initialized&&next===selected)return;host._mfwRememberScroll();selected=next;selections.set(key,pages[selected].dataset.r251032Page);updatePages();initialized=true;body.scrollTop=scrollPositions.get(positionKey())||0;keepSelected(aside,buttons[selected]);}
+    function select(i) {const next=Math.max(0,Math.min(i,pages.length-1));if(initialized&&next===selected)return;const fresh=initialized&&detailNavigation;host._mfwRememberScroll();selected=next;selections.set(key,pages[selected].dataset.r251032Page);updatePages();initialized=true;if(fresh)rememberPosition(positionKey(),0);body.scrollTop=scrollPositions.get(positionKey())||0;keepSelected(aside,buttons[selected]);}
     host._mfwAdaptiveLayout=value=>{desktop=!!value;updatePages();};
     host._mfwSelectPage=id=>{const i=pages.findIndex(p=>p.dataset.r251032Page===id);if(i>=0)select(i);};
     nav.addEventListener('keydown',e=>{if([...(horizontal?['ArrowRight','ArrowLeft']:['ArrowDown','ArrowUp']),'Home','End'].includes(e.key)){const i=buttons.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1)+buttons.length)%buttons.length;select(next);buttons[next].focus({preventScroll:true});}});
@@ -293,6 +294,16 @@
     for(const tools of panel.querySelectorAll('.r24120-tactics-tools')){const nav=tools.querySelector(':scope > .r24120-tactics-tabs'),body=tools.querySelector(':scope > .r24120-tactics-body');if(!nav||!body)continue;const host=document.createElement('div'),side=rail(tr('Pregătire','Preparation'));host.className='r251032-section-layout r251032-tactics-sections';host.dataset.r251032Collapsible='';nav.before(host);nav.classList.add('r251032-page-nav');for(const [i,b]of [...nav.children].entries())decorate(b,['profile','club','attributes'][i]);side.append(nav);host.append(side,body);keyboard(nav);}
     for(const layout of panel.querySelectorAll('.r24120-campus-layout')){const side=layout.querySelector('.r24120-campus-side');if(!side)continue;const facility=side.querySelector(':scope > .r24121-facilities'),links=side.querySelector(':scope > .r259-campus-links');if(facility&&links){const rest=[...side.childNodes].filter(n=>n!==facility&&n!==links);makePages(side,[{label:tr('Facilități','Facilities'),icon:'club',nodes:[facility,...rest]},{label:tr('Proiecte și personal','Projects & staff'),icon:'development',nodes:[links]}],'campus:sections');}}
   }
+  // UAT07: a deliberate detail open starts at the top. Do not reset nested
+  // tables, roster scroll, or the user's scroll when a command re-renders.
+  function resetDetailScroll(dialog){
+    if(!dialog?.matches('.r251032-detail-dialog'))return;
+    const content=dialog.querySelector(':scope > .r24112-dialog-content');
+    if(content)content.scrollTop=0;
+    for(const body of dialog.querySelectorAll('.r251032-pages-body')){
+      if(body.closest('dialog')===dialog&&body.getClientRects().length)body.scrollTop=0;
+    }
+  }
   function reveal(target) {
     if(!target)return;
     const chain=[];for(let p=target;p;p=p.parentElement)if(p.hasAttribute?.('data-r251032-page'))chain.unshift(p);
@@ -336,5 +347,5 @@
   function enhance(panel) {markedPages(panel);profileTabs(panel);filters(panel);navigationWorkspaces(panel);detailPages(panel);sync();compactShortcuts(panel);}
   root.addEventListener('storage',e=>{if(e.key===preferenceKey||e.key===sectionPreferenceKey){preference=null;sectionPreference=null;sync();}});
   root.addEventListener('resize',scheduleSync,{passive:true});
-  root.MFWWorkspace=Object.freeze({career,enhance,reveal,sync,rememberScroll,reset:()=>{selections.clear();scrollPositions.clear();root.MFWAdaptive?.reset();},preferenceKey});
+  root.MFWWorkspace=Object.freeze({career,enhance,reveal,sync,rememberScroll,resetDetailScroll,reset:()=>{selections.clear();scrollPositions.clear();root.MFWAdaptive?.reset();},preferenceKey});
 })(globalThis);

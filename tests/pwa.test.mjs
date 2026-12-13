@@ -440,3 +440,17 @@ test('R23: real browser storage, export restore, offline resume and update prese
   assert.deepEqual(await bytes(),[expected[0],null,null]);
   assert.deepEqual(errors, []);
 });
+
+test('UAT07 branding uses the full installed name and stable PWA identity', async () => {
+  const name = 'MFW- Manager Football World';
+  const manifest = JSON.parse(await readFile(path.join(root, 'manifest.webmanifest'), 'utf8'));
+  assert.equal(manifest.name, name);
+  assert.equal(manifest.short_name, name);
+  assert.equal(manifest.id, './');
+  for (const file of ['index.html', 'start.html']) {
+    const html = await readFile(path.join(root, file), 'utf8');
+    assert.ok(html.includes('<title>' + name + '</title>'));
+    assert.ok(html.includes('name="application-name" content="' + name + '"'));
+    assert.ok(html.includes('name="apple-mobile-web-app-title" content="' + name + '"'));
+  }
+});
