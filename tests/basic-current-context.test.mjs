@@ -151,3 +151,16 @@ test('CC4 exact cup rounds and historical window routes do not invent results',(
  assert.equal(cc4CalendarDestination('unavailable',4).round,null);
  assert.equal(stageName(0,128,'elite'),'Round of 128');
 });
+
+test('AX12: distinct priority topics, scoped delegation and inbox filters are read-only',()=>{
+ const sandbox=vm.createContext({});
+ vm.runInContext(['ax12PriorityGroups','ax12DelegationMode','ax12InboxFilter'].map(functionSource).join('\n')+'\nglobalThis.ax12={ax12PriorityGroups,ax12DelegationMode,ax12InboxFilter};',sandbox);
+ const {ax12PriorityGroups:group,ax12DelegationMode:mode,ax12InboxFilter:filter}=sandbox.ax12;
+ const messages=[{kind:'availability',playerId:'a'},{kind:'availability',playerId:'b'},{kind:'next-due',amount:10},{kind:'wage-arrears',amount:5},{kind:'sponsor'},{kind:'contracts'},{kind:'market'}],before=JSON.stringify(messages);
+ const groups=group(messages,true);
+ assert.equal(JSON.stringify(groups.map(g=>[g.kind,g.messages.length])),JSON.stringify([['finance',2],['contracts',1],['availability',2],['sponsor',1],['training',0],['market',1]]));
+ assert.equal(JSON.stringify(messages),before);
+ assert.equal(mode({autoLineup:false,autoTraining:false}).mode,'manual');assert.equal(mode({autoLineup:true,autoTraining:false}).mode,'mixed');assert.equal(mode({autoLineup:false,autoTraining:true}).mode,'mixed');assert.equal(mode({autoLineup:true,autoTraining:true}).mode,'auto');assert.equal(mode(null),null);
+ assert.equal(filter(false,'unread'),true);assert.equal(filter(true,'unread'),false);assert.equal(filter(false,'read'),false);assert.equal(filter(true,'read'),true);assert.equal(filter(true,'all'),true);assert.equal(filter(false,'all'),true);
+ const s=C.createCurrent({country:'ROU',manager:'QA',name:'AX12',seed:42,color:'#15803d'}),raw=C.pack(s),q=C.management(s);assert.ok(mode(q));assert.equal(C.pack(s),raw);
+});

@@ -123,6 +123,10 @@ try:
     nav(p,'home');home=p.locator('[data-mfw-cx2-home]');home.wait_for()
     assert home.locator('.r2482-next [data-r23-tab="match"]').count()==1
     assert home.locator('.r24121-priority').count()<=3
+    topics=home.locator('[data-ax12-priority]').evaluate_all('es=>es.map(e=>e.dataset.ax12Priority)')
+    assert len(topics)==len(set(topics))
+    assert home.locator('[data-ax12-home-mode]').count()==1
+    assert int(home.locator('[data-ax12-priority-total]').get_attribute('data-ax12-priority-total'))>=len(topics)
     assert home.locator('.mfw-cx2-home-row').count()==3
     assert home.locator('.r24112-home-card').count()==0
     p.screenshot(path=str(out.parent/(lang+'-cx2-home.png')))
@@ -132,8 +136,11 @@ try:
     unread=inbox.locator('[data-r247d-message][data-mfw-cx2-read="false"]').count()
     inbox.locator('[data-mfw-cx2-inbox-filter="unread"]').tap()
     assert inbox.locator('[data-r247d-message]:visible').count()==unread
+    inbox.locator('[data-mfw-cx2-inbox-filter="read"]').tap()
+    assert inbox.locator('[data-r247d-message]:visible').count()==rows.count()-unread
     inbox.locator('[data-mfw-cx2-inbox-filter="all"]').tap()
     assert inbox.locator('[data-r247d-message]:visible').count()==rows.count()
+    assert inbox.locator('[data-mfw-cx2-inbox-filter]').count()==3
     p.screenshot(path=str(out.parent/(lang+'-cx2-inbox.png')))
     assert raw(p)==before
     nav(p,'finance')

@@ -808,8 +808,8 @@ function managerBriefing(s){
 }
 
 function managerTools(s){const q=readView(s,'management').management;if(!q){if(!s.clubBasic)return '';return `<section class="r23-card" id="r24101-tools" data-r247d-tools><h2>${tr('Instrumentele managerului','Manager tools')}</h2>${notice(tr('Activează opțional căpitanul, delegarea și istoricul informărilor. Exportă o copie înainte de activare. Regulile sportive/financiare alese rămân.','Optionally enable captain, delegation and message history. Export a backup before enabling. Your chosen sporting/financial rules remain.'))}${button('enable-management',tr('Activează instrumentele','Enable manager tools'),false,C.managementBoundary(s)?'':'disabled')}</section>`;}
- const disabled=q.canManage?'':'disabled',captain=C.user(s).players.find(p=>p.id===q.captain);
- return `<section class="r23-card" id="r24101-tools" data-r247d-tools><h2>${tr('Instrumentele managerului','Manager tools')}</h2><label class="r23-field">${tr('Căpitan','Captain')}<select data-r247d-captain ${disabled}><option value="">${tr('Fără căpitan ales','No captain selected')}</option>${C.user(s).players.map(p=>`<option value="${esc(p.id)}"${q.captain===p.id?' selected':''}>${esc(p.name)} · ${role(p.role)}</option>`).join('')}</select></label>${notice(tr('Căpitanul titular oferă un mic avantaj de pregătire la start (până la 0,5 puncte procentuale la factorul echipei, plafon 106%). Nu se cumulează și nu garantează un rezultat. Dacă pleacă, alegerea se eliberează.','A starting captain gives a small preparation advantage at kickoff (up to 0.5 percentage points to the team factor, capped at 106%). It does not stack or guarantee a result. The choice clears if the player leaves.'))}${captain?notice(tr('Căpitan ales: ','Selected captain: ')+captain.name):''}<h3>${tr('Delegare','Delegation')}</h3>${growthTrainingAdvice(s,C.trainingRecommendation(s),true)}${[['lineup',q.autoLineup,tr('Primul 11','Starting XI')],['training',q.autoTraining,tr('Antrenament colectiv','Team training')]].map(([task,on,label])=>`<div class="r23-event"><p>${label} · ${on?tr('Delegat','Delegated'):tr('Manual','Manual')}</p>${button('management-delegate',on?tr('Preia manual','Take back control'):tr('Deleagă','Delegate'),false,`data-r247d-task="${task}" data-r247d-enabled="${!on}" ${disabled}`)}</div>`).join('')}${notice(tr('Asistentul alege la pregătirea următorului meci; planul colectiv urmează recomandarea de energie. Alegerea manuală a primului 11, formației sau planului colectiv oprește delegarea respectivă. Fără cheltuieli și fără modificări la startul meciului.','Assistant acts when preparing the next fixture; team training follows the energy recommendation. Manually choosing XI, formation or team training disables that delegation. No spending and no changes at kickoff.'))}</section>`;
+ const disabled=q.canManage?'':'disabled',captain=C.user(s).players.find(p=>p.id===q.captain),delegation=ax12DelegationMode(q);
+ return `<section class="r23-card" id="r24101-tools" data-r247d-tools><h2>${tr('Instrumentele managerului','Manager tools')}</h2><label class="r23-field">${tr('Căpitan','Captain')}<select data-r247d-captain ${disabled}><option value="">${tr('Fără căpitan ales','No captain selected')}</option>${C.user(s).players.map(p=>`<option value="${esc(p.id)}"${q.captain===p.id?' selected':''}>${esc(p.name)} · ${role(p.role)}</option>`).join('')}</select></label>${notice(tr('Căpitanul titular oferă un mic avantaj de pregătire la start (până la 0,5 puncte procentuale la factorul echipei, plafon 106%). Nu se cumulează și nu garantează un rezultat. Dacă pleacă, alegerea se eliberează.','A starting captain gives a small preparation advantage at kickoff (up to 0.5 percentage points to the team factor, capped at 106%). It does not stack or guarantee a result. The choice clears if the player leaves.'))}${captain?notice(tr('Căpitan ales: ','Selected captain: ')+captain.name):''}<h3>${tr('Delegare','Delegation')}</h3><div class="mfw-ax12-delegation" data-ax12-mode="${delegation.mode}" data-delegated="${delegation.count}"><b>${esc(ax12DelegationLabel(delegation.mode))}</b><small>${delegation.count}/2 · ${tr('Sarcini delegate: primul 11 și antrenamentul colectiv','Delegated tasks: starting XI and team training')}</small></div>${growthTrainingAdvice(s,C.trainingRecommendation(s),true)}${[['lineup',q.autoLineup,tr('Primul 11','Starting XI')],['training',q.autoTraining,tr('Antrenament colectiv','Team training')]].map(([task,on,label])=>`<div class="r23-event mfw-ax12-delegation-row" data-ax12-task="${task}" data-delegated="${on}"><p>${label} · ${on?tr('Delegat','Delegated'):tr('Manual','Manual')}</p>${button('management-delegate',on?tr('Preia manual','Take back control'):tr('Deleagă','Delegate'),false,`data-r247d-task="${task}" data-r247d-enabled="${!on}" ${disabled}`)}</div>`).join('')}${cx3Info(tr('Cum funcționează delegarea','How delegation works'),notice(tr('Asistentul alege la pregătirea următorului meci; planul colectiv urmează recomandarea de energie. Alegerea manuală a primului 11, formației sau planului colectiv oprește delegarea respectivă. Fără cheltuieli și fără modificări la startul meciului.','Assistant acts when preparing the next fixture; team training follows the energy recommendation. Manually choosing XI, formation or team training disables that delegation. No spending and no changes at kickoff.')))}</section>`;
 }
 function managerInbox(s){
  const q=readView(s,'management').management;if(!q||!q.canRead)return '';
@@ -844,7 +844,7 @@ function managerInbox(s){
   const competition=m.kind==='suspension'&&competitions[m.detail]?m.detail:clock.competition,a=C.availability(s,m.ref,clock.day,competition);
   return notice(tr('Acum: ','Now: ')+(m.kind==='injury'?(a.injuryDays?tr(`accidentat, ${a.injuryDays} zile rămase.`,`injured, ${a.injuryDays} days remaining.`):tr('fără accidentare activă.','no active injury.')):(a.suspended?tr('suspendare activă','active suspension'):a.deferred?tr('sancțiune în așteptare','deferred suspension'):tr('fără suspendare activă','no active suspension'))+(m.kind==='suspension'?' · '+competitions[competition]:'')));
  };
- return `<section class="r23-card" data-r247d-inbox><details><summary>${tr('Istoric informări','Message history')} · ${q.unread} ${tr('necitite','unread')}</summary>${notice(tr('Ultimele 80 de informări generate de joc. Necitit înseamnă mesaj necitit, nu problemă nerezolvată. Situațiile actuale sunt în Informare manager; citirea nu avansează timpul.','Latest 80 game-generated messages. Unread means an unread message, not an unresolved issue. Current matters are in Manager briefing; reading does not advance time.'))}${q.inbox.slice().reverse().map(m=>`<div class="r23-event" data-r247d-message="${esc(m.id)}" data-mfw-cx2-read="${m.read}"><p><small>${sportingDateTag(m.day)} · ${m.read?tr('Citit','Read'):tr('Necitit','Unread')}</small></p><p>${esc(describe(m))}</p>${currentStatus(m)}${button('management-read',m.read?tr('Marchează necitit','Mark unread'):tr('Marchează citit','Mark read'),false,`data-r247d-id="${esc(m.id)}" data-r247d-read="${!m.read}"`)}${context(m)}</div>`).join('')||notice(tr('Nicio informare înregistrată.','No recorded messages.'))}</details></section>`;
+ return `<section class="r23-card" data-r247d-inbox><details><summary>${tr('Istoric informări','Message history')} · ${q.unread} ${tr('necitite','unread')}</summary>${notice(tr('Ultimele 80 de informări generate de joc. Necitit înseamnă mesaj necitit, nu problemă nerezolvată. Situațiile actuale sunt în Informare manager; citirea nu avansează timpul.','Latest 80 game-generated messages. Unread means an unread message, not an unresolved issue. Current matters are in Manager briefing; reading does not advance time.'))}${q.inbox.slice().reverse().map(m=>`<div class="r23-event" data-r247d-message="${esc(m.id)}" data-mfw-cx2-read="${m.read}" data-ax12-message-kind="${esc(m.kind)}"><p><small>${sportingDateTag(m.day)} · ${m.read?tr('Citit','Read'):tr('Necitit','Unread')}</small></p><p>${esc(describe(m))}</p>${currentStatus(m)}${button('management-read',m.read?tr('Marchează necitit','Mark unread'):tr('Marchează citit','Mark read'),false,`data-r247d-id="${esc(m.id)}" data-r247d-read="${!m.read}"`)}${context(m)}</div>`).join('')||notice(tr('Nicio informare înregistrată.','No recorded messages.'))}</details></section>`;
 }
 function scoutingReports(s){
  const q=readView(s,'management').management;if(!q)return '';
@@ -936,6 +936,31 @@ function homeMatchContext(s){
 function cx2HomeRow(tab,label,value,detail,anchor='',attrs=''){
  return `<button type="button" class="r23-btn mfw-cx2-home-row" data-r23-act="tab" data-r23-tab="${tab}"${anchor?` data-r24101-jump="${esc(anchor)}"`:''} ${attrs}><span>${navIcon(tab)}<b>${esc(label)}</b></span><span class="mfw-cx2-row-fact"><b>${esc(value)}</b>${detail?`<small>${esc(detail)}</small>`:''}</span><i aria-hidden="true">›</i></button>`;
 }
+
+ // AX12: presentation groups only; never consume or mark briefing events as read.
+function ax12PriorityGroups(messages,training){
+ const by=new Map(),order=['finance','contracts','availability','sponsor','training','market','cup-result'];
+ for(const [i,m] of messages.entries()){
+  const kind=['wage-arrears','next-due'].includes(m.kind)?'finance':m.kind;
+  if(!by.has(kind))by.set(kind,{kind,index:i,messages:[]});
+  by.get(kind).messages.push(m);
+ }
+ if(training)by.set('training',{kind:'training',index:-1,messages:[]});
+ const rank=k=>order.includes(k)?order.indexOf(k):order.length;
+ return [...by.values()].sort((a,b)=>rank(a.kind)-rank(b.kind)||a.index-b.index);
+}
+function ax12DelegationMode(q){
+ if(!q)return null;
+ const count=Number(!!q.autoLineup)+Number(!!q.autoTraining);
+ return {count,mode:['manual','mixed','auto'][count]};
+}
+function ax12InboxFilter(read,key){
+ return key==='unread'?!read:key==='read'?read:true;
+}
+function ax12DelegationLabel(mode){
+ return ({manual:tr('Manual','Manual'),mixed:tr('Mixt','Mixed'),auto:tr('Automat','Automatic')})[mode]||'—';
+}
+
 function dashboard(s){
  const u=C.user(s),rows=C.table(s),own=rows.find(x=>x.id===C.USER),o=C.overview(s),f=C.finance(s),players=u.players,ctx=homeMatchContext(s);
  const {cup,phase,match,ownSide,opponent,score,live}=ctx,brief=readView(s,'briefing'),growth=C.clubJourney(s);
@@ -945,12 +970,24 @@ function dashboard(s){
  const result=score?`${score[ownSide==='home'?0:1]}–${score[ownSide==='home'?1:0]}`:'VS';
  const fixture=opponent?`<div class="mfw-cx2-fixture"><span>${crest(u.name,s.color,true,s.identity)}<b title="${esc(u.name)}">${esc(u.name)}</b></span><strong data-r24121-match-score="${score?ownSide:''}">${result}</strong><span>${crest(opponent.name)}<b title="${esc(opponent.name)}">${esc(opponent.name)}</b></span></div>`:`<p class="mfw-cx2-no-match">${phase==='complete'?esc(slotContext(s)):tr('Fără meci confirmat pentru club în această etapă.','No confirmed club fixture in this round.')}</p>`;
  const labels={availability:tr('Disponibilitatea lotului','Squad availability'),'wage-arrears':tr('Salarii restante','Unpaid wages'),'next-due':tr('Scadență financiară','Financial due date'),contracts:tr('Contracte care expiră','Expiring contracts'),market:tr('Fereastra de transferuri','Transfer window'),sponsor:tr('Alege un sponsor','Choose a sponsor'),'cup-result':tr('Rezultatul cupei','Cup result')};
- const urgentKinds=['wage-arrears','next-due','availability','contracts'];
- const ranked=brief.messages.map((m,i)=>({m,i})).sort((a,b)=>(urgentKinds.includes(a.m.kind)?urgentKinds.indexOf(a.m.kind):10)-(urgentKinds.includes(b.m.kind)?urgentKinds.indexOf(b.m.kind):10)||a.i-b.i);
  const summary=m=>m.kind==='next-due'?(m.amount>0?tr('Deficit estimat','Estimated shortfall')+' '+euro(m.amount):tr('Restanțe operaționale','Operating arrears')+' '+euro(m.operationsArrears||0)):m.kind==='availability'?[m.name,m.injuryDays?m.injuryDays+' '+tr('zile accidentare','days injured'):null,m.registered===false?tr('Neînscris','Not registered'):null,m.suspended?tr('Suspendat','Suspended'):null].filter(Boolean).join(' · '):m.amount?euro(m.amount):m.count?m.count+' '+tr('jucători','players'):m.clubName||m.name||'';
- const priorityRow=({m,i})=>`<div class="r24121-priority mfw-cx2-priority" data-r24121-priority="${i}"><span><b>${esc(labels[m.kind]||tr('Informare','Update'))}</b>${summary(m)?`<small>${esc(summary(m))}</small>`:''}</span>${briefingLink(s,m)}</div>`;
- const high=ranked.filter(x=>urgentKinds.includes(x.m.kind)).map(priorityRow),other=ranked.filter(x=>!urgentKinds.includes(x.m.kind)).map(priorityRow),advice=growthTrainingAdvice(s,brief.training);
- const visible=[...high,...(advice?[advice]:[]),...other].slice(0,3);
+ const advice=growthTrainingAdvice(s,brief.training),groups=ax12PriorityGroups(brief.messages,!!advice),delegation=ax12DelegationMode(C.management(s));
+ const priorityRow=g=>{
+  if(g.kind==='training')return advice;
+  const m=g.messages[0],n=g.messages.length;
+  let label=labels[m.kind]||tr('Informare','Update'),detail=summary(m),link=briefingLink(s,m);
+  if(g.kind==='finance'&&n>1){
+   label=tr('Situație financiară','Financial situation');detail=g.messages.map(summary).filter(Boolean).join(' · ');
+   link=contextLink('finance',tr('Vezi scadența','Review due date'));
+  }else if(g.kind==='availability'&&n>1){
+   const unregistered=g.messages.filter(z=>z.registered===false).length;
+   detail=n+' '+tr('jucători indisponibili','unavailable players')+(unregistered?' · '+unregistered+' '+tr('neînscriși','unregistered'):'');
+   link=unregistered?contextLink('registration',tr('Vezi înscrierea','Review registration'),{competition:C.calendarClock(s).competition}):contextLink('squad',tr('Vezi lotul','Review squad'));
+  }
+  return '<div class="r24121-priority mfw-cx2-priority" data-r24121-priority="'+g.index+'" data-ax12-priority="'+esc(g.kind)+'" data-ax12-count="'+n+'"><span><b>'+esc(label)+'</b>'+(detail?'<small>'+esc(detail)+'</small>':'')+'</span>'+link+'</div>';
+ };
+ const visible=groups.slice(0,3).map(priorityRow);
+
  const objective=growth.goal.finished?(growth.goal.status==='achieved'?tr('Obiectiv atins','Target achieved'):tr('Obiectiv neîndeplinit','Target missed')):tr('Obiectiv: loc','Target: position')+' '+o.targetRank;
  const rank=(o.rank??'—')+'/'+rows.length+' · '+(own?.pts??0)+' '+tr('pct','pts');
  const due=f?euro(f.reserve):'—',dueNote=f?sportingDate(f.nextDueDay)+((f.operationsArrears||0)+(f.wageArrears||0)>0?' · '+tr('Restanțe','Arrears')+' '+euro((f.operationsArrears||0)+(f.wageArrears||0)):''):tr('Vezi situația financiară','View financial position');
@@ -960,11 +997,11 @@ function dashboard(s){
  ${fixture}
  <div class="mfw-cx2-home-actions">${button('tab',ctx.action,true,'data-r23-tab="match"')}${dashLink('table',tr('Calendar','Schedule'),'r24101-calendar')}</div>
  </section>
- <section class="r23-card r24121-priorities mfw-cx2-home-priorities"><header class="mfw-cx2-home-heading"><h2>${tr('De urmărit acum','Current priorities')}</h2><span>${visible.length?tr('Priorități','Priorities')+' '+visible.length:''}</span></header><div class="r24121-priority-list">${visible.join('')||`<p class="r23-note">${tr('Nu ai acțiuni prioritare în acest moment.','No current priority actions.')}</p>`}</div>${dashLink('messages',tr('Toate informările','All updates'))}</section>
+ <section class="r23-card r24121-priorities mfw-cx2-home-priorities"><header class="mfw-cx2-home-heading"><h2>${tr('De urmărit acum','Current priorities')}</h2><span data-ax12-priority-total="${groups.length}">${groups.length?visible.length+'/'+groups.length+' '+tr('teme','topics'):''}</span></header><div class="r24121-priority-list">${visible.join('')||`<p class="r23-note">${tr('Nu ai acțiuni prioritare în acest moment.','No current priority actions.')}</p>`}</div><div class="mfw-ax12-home-footer">${dashLink('messages',tr('Toate informările','All updates'))}${delegation?button('tab',tr('Delegare','Delegation')+': '+ax12DelegationLabel(delegation.mode),false,`data-r23-tab="squad" data-r24101-jump="r24101-tools" data-ax12-home-mode="${delegation.mode}"`):''}</div></section>
  <section class="r23-card mfw-cx2-home-summary"><header class="mfw-cx2-home-heading"><h2>${tr('Situația clubului','Club position')}</h2></header>
  ${cx2HomeRow('table',tr('Clasament','Standings'),rank,objective,'r24101-table',`data-r24121-home-summary="${esc(rank)}" data-mfw-growth-objective="${esc(growth.goal.status)}"`)}
  ${cx2HomeRow('squad',tr('Lot disponibil','Available squad'),(players.length-unavailable)+'/'+players.length,energy===null?'':energy+'% '+tr('energie medie','avg energy'),'',`data-r24121-home-summary="${players.length-unavailable}/${players.length}"`)}
- ${cx2HomeRow('finance',tr('De achitat','Amount due'),due,dueNote,'',`data-r24121-home-summary="${esc(due)}"`)}
+ ${cx2HomeRow('finance',tr('Necesar la scadență','Required at due date'),due,dueNote,'',`data-r24121-home-summary="${esc(due)}"`)}
  </section></div>`;
 }
 function messagesPanel(s){const briefing=managerBriefing(s),inbox=managerInbox(s);return (briefing||inbox)?briefing+inbox:`<section class="r23-card"><h2>${tr('Mesaje','Messages')}</h2>${notice(tr('Nu sunt informări disponibile.','No messages available.'))}${!s.managementBasic?dashLink('squad',tr('Instrumentele managerului','Manager tools')):''}</section>`;}
@@ -1063,9 +1100,9 @@ function cx2Inbox(main){
  main.classList.add('mfw-cx2-inbox');main.dataset.mfwCx2Inbox='';list.className='r24114-message-list';list.setAttribute('role','region');list.setAttribute('aria-label',tr('Lista informărilor','Message list'));list.tabIndex=0;
  tools.className='mfw-cx2-inbox-tools';heading.textContent=tr('Mesaje','Inbox');tools.append(heading);const filters=document.createElement('div');filters.className='mfw-cx2-inbox-filters';filters.setAttribute('role','group');filters.setAttribute('aria-label',tr('Filtrează mesajele','Filter messages'));
  const empty=document.createElement('p');empty.className='r23-note mfw-cx2-inbox-empty';const count=document.createElement('small');count.className='mfw-cx2-inbox-count';
- const all=document.createElement('button'),unread=document.createElement('button');
- for(const [b,key,label] of [[all,'all',tr('Toate','All')],[unread,'unread',tr('Necitite','Unread')]]){b.type='button';b.className='r23-btn';b.dataset.mfwCx2InboxFilter=key;b.textContent=label;b.addEventListener('click',()=>{cx2InboxFilters.set(slotId,key);apply(key);});filters.append(b);}
- function apply(key){let n=0;for(const row of rows){row.hidden=key==='unread'&&row.dataset.mfwCx2Read==='true';if(!row.hidden)n++;}all.setAttribute('aria-pressed',String(key==='all'));unread.setAttribute('aria-pressed',String(key==='unread'));count.textContent=n+'/'+rows.length;empty.hidden=n!==0;empty.textContent=key==='unread'?tr('Nu ai mesaje necitite.','No unread messages.'):tr('Nicio informare înregistrată.','No recorded messages.');list.scrollTop=0;}
+ const all=document.createElement('button'),unread=document.createElement('button'),read=document.createElement('button'),filtersData=[[all,'all',tr('Toate','All')],[unread,'unread',tr('Necitite','Unread')],[read,'read',tr('Citite','Read')]];
+ for(const [b,key,label] of filtersData){b.type='button';b.className='r23-btn';b.dataset.mfwCx2InboxFilter=key;b.textContent=label;b.addEventListener('click',()=>{cx2InboxFilters.set(slotId,key);apply(key);});filters.append(b);}
+ function apply(key){if(!filtersData.some(([,k])=>k===key))key='all';let n=0;for(const row of rows){row.hidden=!ax12InboxFilter(row.dataset.mfwCx2Read==='true',key);if(!row.hidden)n++;}for(const [b,k] of filtersData)b.setAttribute('aria-pressed',String(key===k));count.textContent=n+'/'+rows.length;empty.hidden=n!==0;empty.textContent=key==='unread'?tr('Nu ai mesaje necitite.','No unread messages.'):key==='read'?tr('Nu ai mesaje citite.','No read messages.'):tr('Nicio informare înregistrată.','No recorded messages.');list.scrollTop=0;}
  tools.append(filters,count);
  const note=details.querySelector(':scope > p');if(note){const b=compactButton(tr('Info','Info'));b.setAttribute('aria-label',tr('Despre mesaje','About messages'));tools.append(b);compactDialog('messages:info',tr('Despre mesaje','About messages'),[note],main,b);}
  list.append(...rows,empty);details.remove();main.prepend(tools);main.append(list);apply(cx2InboxFilters.get(slotId)||'all');

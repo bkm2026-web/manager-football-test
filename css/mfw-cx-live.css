@@ -1629,3 +1629,13 @@ html body.mf-manager-only #r23-panel :is(.mfw-ax11-match,.mfw-ax11-player){displ
 html body.mf-manager-only #r23-panel .mfw-ax11-match>span{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
 html body.mf-manager-only #r23-panel :is(.mfw-ax11-match,.mfw-ax11-player)>:nth-child(n+2){text-align:right}
 html body.mf-manager-only #r23-panel .mfw-ax11-roster>summary{min-height:32px;padding:6px 0;cursor:pointer}
+
+/* AX12 — group actual priorities and expose the existing delegation settings. */
+html body.mf-manager-only #r23-panel .mfw-ax12-home-footer{display:flex;align-items:stretch;flex-wrap:wrap;gap:4px;min-width:0}
+html body.mf-manager-only #r23-panel .mfw-ax12-home-footer>.r23-btn{flex:1 1 112px;min-width:0;min-height:44px!important;width:auto!important;margin:0!important;padding:4px 6px!important;font-size:.73rem!important;white-space:normal!important}
+html body.mf-manager-only #r23-panel .mfw-ax12-delegation{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:7px;padding:4px 3px;border-block:1px solid var(--line);font-size:.82rem}
+html body.mf-manager-only #r23-panel .mfw-ax12-delegation small{color:var(--muted);font-size:.72rem;overflow-wrap:anywhere;line-height:1.2}
+html body.mf-manager-only #r23-panel .mfw-ax12-delegation-row{display:flex!important;align-items:center;justify-content:space-between;gap:6px;min-height:44px!important;border-bottom:1px solid var(--line);padding:3px 0!important;margin:0!important}
+html body.mf-manager-only #r23-panel .mfw-ax12-delegation-row>p{min-width:0;margin:0;font-size:.78rem}
+html body.mf-manager-only #r23-panel .mfw-ax12-delegation-row>.r23-btn{min-height:44px!important;width:auto!important;flex:none;margin:0!important;font-size:.74rem!important}
+html body.mf-manager-only #r23-panel .mfw-cx2-inbox-filters{flex-wrap:wrap}
