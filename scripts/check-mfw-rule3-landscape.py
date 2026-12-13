@@ -206,6 +206,23 @@ try:
     due.wait_for()
     assert due.evaluate('e=>e===document.activeElement||e.contains(document.activeElement)')
     assert raw(p)==before
+    scroll=sections.locator(':scope > .r251032-pages-body')
+    finance.locator('.mfw-uat12-breakdown').first.locator('summary').tap()
+    scroll.evaluate('e=>e.scrollTop=0')
+    assert scroll.evaluate('e=>e.scrollHeight>e.clientHeight'),h.geometry(scroll)
+    touch_swipe(ctx,p,scroll,'down')
+    distance=scroll.evaluate('e=>e.scrollTop')
+    assert distance>0,('finance touch scroll',distance)
+    detail=finance.locator('[data-mfw-finance-detail]')
+    detail.scroll_into_view_if_needed()
+    assert detail.is_visible()
+    detail.tap()
+    fd=p.locator('dialog[data-r24112-key="finance:detail"][open]')
+    fd.wait_for()
+    fd.locator(':scope > header > button').tap()
+    fd.wait_for(state='hidden')
+    assert raw(p)==before
+    report['checks'].append({'screen':lang+'-uat-mobile-finance','touchScroll':distance,'detailReachable':True,'readOnly':True})
     section(p,sections.locator('[data-r251032-page-button="1"]'),'tap')
     ledger=finance.locator('.r24120-finance-ledger')
     ledger.wait_for()
@@ -234,6 +251,14 @@ try:
     center.locator('.mfw129-table-wrap').wait_for()
     assert center.locator('.mfw129-levels > button').count()==3
     assert center.locator('[data-mfw129-row]').count()>0
+    standings=center.locator('.mfw129-table-wrap')
+    density=center.evaluate("""e=>{const full=e.getBoundingClientRect().height,area=e.querySelector('.mfw129-content').getBoundingClientRect().height,table=e.querySelector('.mfw129-table-wrap').getBoundingClientRect().height;return {content:area/full,table:table/full,full,area,tableHeight:table};}""")
+    assert density['content']>=.70 and density['table']>=.65,density
+    assert standings.evaluate('e=>e.scrollHeight>e.clientHeight')
+    touch_swipe(ctx,p,standings,'down')
+    assert standings.evaluate('e=>e.scrollTop')>0
+    touch_swipe(ctx,p,standings,'up')
+    report['checks'].append({'screen':lang+'-uat-mobile-standings','density':density,'touchScroll':True})
     club_link=center.locator('tr[data-mfw129-row] [data-ax11-club]').first
     club_id=club_link.get_attribute('data-ax11-club')
     club_link.tap()
@@ -501,6 +526,33 @@ try:
     profile=p.locator(f'dialog[data-r24112-key="squad:player:{ident}"][open]');profile.wait_for()
     assert raw(p)==saved
     report['checks'].append({'screen':lang+'-ax07','actualPromotion':True,'seniorProfile':True,'sameFinance':True,'otherSlotsUnchanged':True})
+    # Owner identity screenshot: a real cosmetic save, tested in a separate disposable slot.
+    profile.locator(':scope > header > button').tap()
+    nav(p,'close')
+    initial=p.evaluate("""k=>{const C=MFR23Career,identity={version:1,shape:'shield',symbol:'ball',text:'QA Identity',secondary:'#102820',accent:'#ffffff',home:{pattern:'sash',base:'primary'},away:{pattern:'vertical',base:'accent'}};const s=C.createCurrent({country:'ROU',manager:'QA',name:'FC Identity QA',color:'#b6f34c',identity,seed:42});localStorage.setItem(k,C.pack(s));window.dispatchEvent(new StorageEvent('storage',{key:null}));return s;}""",h.SLOT_KEYS[2])
+    before_identity=raw(p)
+    p.locator('#r23-entry [data-r23-slot="3"]').tap()
+    nav(p,'club')
+    p.locator('.r24112-identity-tile > .r24112-open:visible').tap()
+    identity_dialog=p.locator('dialog.mfw-cx-identity-single[open]')
+    identity_dialog.wait_for()
+    identity_dialog.locator('[data-mfw-identity-edit]').tap()
+    form=identity_dialog.locator('[data-mfw-identity-form]')
+    form.locator('input[name="text"]').fill('Cancelled preview')
+    assert identity_dialog.locator('.r2411-big-crest svg').get_attribute('aria-label')=='Cancelled preview'
+    form.locator('[data-mfw-identity-cancel]').tap()
+    assert raw(p)==before_identity
+    identity_dialog.locator('[data-mfw-identity-edit]').tap()
+    form.locator('input[name="text"]').fill('QA New Badge')
+    form.locator('input[name="color"]').fill('#33aa55')
+    form.locator('button[type="submit"]').tap()
+    p.wait_for_function("k=>MFR23Career.unpack(localStorage.getItem(k)).identity.text==='QA New Badge'",arg=h.SLOT_KEYS[2])
+    edited=p.evaluate('k=>MFR23Career.unpack(localStorage.getItem(k))',h.SLOT_KEYS[2])
+    expected={**initial,'rev':initial['rev']+1,'color':'#33aa55','identity':{**initial['identity'],'text':'QA New Badge'}}
+    assert edited==expected
+    assert raw(p)[:2]==before_identity[:2]
+    p.screenshot(path=str(out.parent/(lang+'-uat-identity.png')))
+    report['checks'].append({'screen':lang+'-uat-identity','previewCancel':True,'durableCosmeticSave':True,'otherSlotsUnchanged':True})
    finally:ctx.close()
   browser.close()
  assert not report['errors'],report['errors'];report['status']='PASS'

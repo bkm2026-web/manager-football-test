@@ -17,3 +17,20 @@ test('identity survives standard/compact import, local commands and restart; oth
 test('invalid cosmetic enums, colours, version and unexpected data are rejected',()=>{
  const s=C.create({...args,identity});for(const patch of [{shape:'<script>'},{symbol:'unknown'},{secondary:'red'},{text:'x'.repeat(49)},{text:'bad\nline'},{version:2},{home:{pattern:'unknown',base:'primary'}},{away:{pattern:'plain',base:'unknown'}},{extra:1}]){assert.throws(()=>C.create({...args,identity:{...identity,...patch}}),/identity/);assert.throws(()=>C.validate({...s,identity:{...identity,...patch}}),/state/);}
 });
+
+test('current cosmetic edit is a durable owner command; no game progress, finance, RNG or other slot changes',()=>{
+ const s=C.createCurrent({...args,identity}),a=mem(),l=L.forCurrentSlot(a,1);
+ const first=l.commit(null,s),other=S.forSlot(a,2).commit(null,C.createCurrent({...args,name:'FC Other'}));
+ const edited={...identity,shape:'round',symbol:'crown',text:'QA New Badge',secondary:'#224466',home:{pattern:'chevron',base:'secondary'}};
+ const color='#33aa55',action={type:'club-identity',color,identity:edited};
+ const next=l.apply(first.raw,action);
+ assert.deepEqual(next.state,{...s,rev:s.rev+1,color,identity:edited});
+ assert.deepEqual(C.unpack(C.pack(next.state)),next.state);
+ assert.deepEqual(l.read().state,next.state);assert.equal(a.getItem(S.key(2)),other.raw);
+ assert.ok(next.facts.some(f=>f.type==='club.identity.changed'));
+ assert.throws(()=>l.apply(first.raw,action),/conflict/);
+ for(const bad of [{...action,color:'red'},{...action,identity:{...edited,text:'x'.repeat(49)}},{...action,budget:1000000},{...action,identity:{...edited,away:{pattern:'hack',base:'primary'}}}]){
+  assert.throws(()=>l.apply(next.raw,bad),/clubIdentity/);assert.equal(l.read().raw,next.raw);
+ }
+ assert.equal(a.getItem(S.key(2)),other.raw);
+});

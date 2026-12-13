@@ -24,7 +24,7 @@ try:
    page.locator('.r251032-career-rail [data-r23-tab="finance"]').tap()
    for theme in h.THEMES:
     page.evaluate('t=>MFInterface.set(t)',theme)
-    page.locator('.r24120-finance-main > .r24112-open').tap()
+    page.locator('[data-mfw-finance-detail]').tap()
     dialog=page.locator('dialog[data-r24112-key="finance:detail"][open]');assert dialog.is_visible();h.in_view(h.geometry(dialog),lang+' '+theme+' finance detail')
     breakdown=dialog.locator('[data-r25104-economy]');assert breakdown.count()==1
     dialog.get_by_role('tab',name='Structură periodică' if lang=='ro' else 'Recurring breakdown').tap();breakdown.wait_for(state='visible');assert breakdown.locator('dd').count()==5

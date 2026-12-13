@@ -639,8 +639,15 @@ function prepareCurrent(input,bumpRevision=true){
  if(prepared!==input&&bumpRevision){prepared.rev=input.rev+1;validate(prepared);}return prepared;
 }
 function createCurrent(options){return prepareCurrent(create({...options,basic:true,finance:true,squad:true,marketBasic:true,competitionBasic:true,clubBasic:true,balanceVersion:1,managementVersion:1,rosterVersion:1,termsVersion:1,registrationVersion:1,basicEdition:1,advancedDefaults:true}),false);}
+// Appearance is a current-career transaction, not a sporting advance or an upgrade.
+function changeClubAppearance(input,a){
+ validate(input);
+ if(!a||Object.keys(a).length!==3||typeof a.color!=='string'||!/^#[0-9a-f]{6}$/i.test(a.color)||!validClubIdentity(a.identity))throw Error('clubIdentity');
+ const s=copy(input);s.color=a.color;s.identity=copy(a.identity);s.rev++;validate(s);return s;
+}
 function commandCurrent(input,action){
- assertCurrentAction(action);let s=prepareCurrent(input,false);let a=action;if(s.unifiedMatchVersion===1&&!domesticActive(s)&&a?.type==='cup-open'&&(a.kind??eligibleCups(s)[0])==='national'&&eligibleCups(s).includes('national')){s=copy(s);s.domesticGovernanceFromSeason=seasonNumber(s);}
+ assertCurrentAction(action);if(action?.type==='club-identity')return changeClubAppearance(input,action);
+ let s=prepareCurrent(input,false);let a=action;if(s.unifiedMatchVersion===1&&!domesticActive(s)&&a?.type==='cup-open'&&(a.kind??eligibleCups(s)[0])==='national'&&eligibleCups(s).includes('national')){s=copy(s);s.domesticGovernanceFromSeason=seasonNumber(s);}
  if(s.unifiedMatchVersion!==1&&['start','kickoff','bye','cup-open','cup-kickoff'].includes(a?.type))throw Error('legacyMatchArchive');
  if(s.unifiedMatchVersion===1&&['start','kickoff','cup-kickoff'].includes(a?.type)&&a.assistantMode===undefined)a={...a,assistantMode:'auto'};
  const next=prepareCurrent(command(s,a,true),false);
