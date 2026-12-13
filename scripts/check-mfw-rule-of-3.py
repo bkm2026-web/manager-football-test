@@ -25,7 +25,10 @@ try:
     navigate(p,'club','tap')
     section(p,p.locator('[data-r246-club] > .r24112-open'),'tap')
     art=p.locator('dialog[open] .mfw-cx3-campus-art');art.wait_for()
-    assert not art.evaluate('e=>e.open')
+    # Campus2 keeps the illustration visible on short landscape too. It is a
+    # figure, with the original facility rows retained for keyboard/list use.
+    assert art.is_visible()
+    assert art.locator('.r24121-campus-scene').is_visible()
     rows=p.locator('dialog[open] .mfw-cx3-campus-row:visible')
     assert rows.count()==4
     assert all(r.bounding_box()['height']>=43.9 for r in rows.all())

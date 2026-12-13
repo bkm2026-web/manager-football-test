@@ -1,0 +1,41 @@
+# Campus2 — Clădiri, proiecte și personal pe harta campusului
+
+Data: 13 decembrie 2026. Destinație: exclusiv `Test`.
+Bază exactă: `40f35272f9f116cc42585eab86c832e22e550158` (Campus1).
+
+## Experiența managerului
+
+Campusul afișează imaginea completă, fără decupare. Cele patru controale sunt ancorate de stadion, academie, terenul de antrenament și centrul medical din ilustrația existentă. Imaginea este aceeași ilustrație; dimensiunile clădirilor nu pretind să reprezinte capacitatea carierei. Datele și nivelurile sunt reale.
+
+Fiecare clădire arată Basic / Medium / Advanced. Proiectul în curs adaugă zilele rămase; proiectul ajuns la termen arată „Gata / Ready”. Nivelul curent se schimbă numai după comanda nativă de finalizare. Conturul și textul disting lucrările, fără un nivel suplimentar și fără animații obligatorii.
+
+Harta oferă acces direct la Proiecte și Personal, cu numărul real al proiectelor și posturilor ocupate. Detaliile antrenamentului arată antrenorul asistent și specialistul activ, când există; centrul medical arată fizioterapeutul și specialistul medical. Butonul Personal deschide registrul existent. Nu se inventează un post de antrenor al academiei sau o clădire pentru scouter. Un proiect al unei facilități poate fi deschis direct din detaliile acesteia.
+
+Lista alternativă, beneficiile exacte, costurile, confirmările, serviciile stadionului și comenzile existente rămân accesibile. Comenzile tactile au minimum 44 px. Navigarea cu tastatura și revenirea după Back/Escape păstrează controlul de origine, inclusiv după reconstruirea interfeței la o comandă. Revenirea din registrul Personal sau Proiecte restaurează și pagina facilității de origine.
+
+## Implementare
+
+- `js/r23-manager-ui.js`: imagine locală 1672 × 941, coordonate procentuale pentru clădiri, indicatoare din `clubBasic`/`development`, legături spre dialogurile native și focus păstrat prin identificatori de controale.
+- `css/mfw-cx-live.css`: imagine dimensionată după lățimea și înălțimea disponibile, marcaje stabile fără `cover`, controale compacte, derulare independentă și fallback fără container units.
+- `index.html`, `start.html`, `manifest.webmanifest`, `sw.js`: release cu sufix `campus2`; regenerare prin scriptul oficial. Manifestul Campus1 păstrase referințe de pictograme din release-ul anterior; acum toate versiunile coincid.
+- `scripts/check-campus2-browser.py`: verificări dedicate ale hărții, comenzilor native și revenirii, în Chromium izolat.
+- `scripts/check-mfw-rule-of-3.py`: înlocuiește aserțiunea istorică despre imaginea închisă pe mobil cu cerința curentă de imagine vizibilă.
+- Workflow-ul Test execută proba Campus2 și publică dovezile separat, înaintea restului regresiei vizuale existente.
+
+Nu se modifică motorul sportiv, prețurile, salariile, regulile proiectelor, contractele sau schema salvărilor. Navigarea nu execută investiții. Niciun update în producție.
+
+## Validări efectiv executate înaintea push-ului
+
+- Verificare statică: 4/4 grupe, 43 scripturi la pornire, 78 resurse în inventarul PWA.
+- 15/15 teste Node țintite: Rule of 3, niveluri istorice și beneficii, servicii stadion, specialiști medicali, păstrarea sloturilor și debitarea unică.
+- Sintaxă JavaScript / Python și `git diff --check`: PASS.
+- Fixture-urile cu proiecte în lucru și ajunse la termen sunt generate prin comenzile native; pregătirea a fost verificată în Node.
+- Browser local: BLOCKED înaintea aserțiunilor, executabil Chromium absent și instalator CDN respins cu HTTP 403. Nu este un rezultat vizual PASS. Detalii în [dovezile Campus2](campus2-qa/README.md).
+
+## Închiderea verificării
+
+La commitul candidat, verificarea Chromium din GitHub Actions este încă în așteptare. Agentul trebuie să citească rezultatele și capturile exacte pentru commit, să remedieze problemele concrete și să consemneze rezultatul final aici. Nu declara browser PASS înaintea execuției.
+
+Matricea dedicată: toate cele opt teme într-un eșantion de opt profiluri; RO/EN; 732×292, 812×369 și 1366×768; atingere/tastatură; cele patru facilități; Back/Escape; imagine încărcată; proiecte în lucru/ajunse la termen/finalizate; personal real; salvări nemodificate la navigare. Acesta nu este produsul cartezian al tuturor combinațiilor și nu reprezintă un test Android fizic sau PWA instalată.
+
+Rollback: revert coerent al commitului Campus2 și al eventualelor remedieri aferente; nu amesteca fișiere runtime din release-uri diferite și nu șterge datele site-ului.

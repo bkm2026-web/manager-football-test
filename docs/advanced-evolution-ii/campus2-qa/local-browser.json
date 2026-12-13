@@ -1,0 +1,13 @@
+{
+  "status": "BLOCKED",
+  "profiles": [],
+  "checks": [],
+  "pageErrors": [],
+  "limits": [
+    "Isolated injected runtime with synthetic localStorage and native career commands.",
+    "Campus image fulfilled from this checkout; all other network requests blocked.",
+    "CSP removed for injection; stability, Drive and cloud-save excluded as in the existing UI harness.",
+    "No physical Android, installed PWA, actual IndexedDB upgrade or accessibility-conformance claim."
+  ],
+  "failure": "BrowserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     playwright install                                     ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+}

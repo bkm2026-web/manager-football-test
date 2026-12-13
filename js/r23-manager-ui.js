@@ -777,6 +777,8 @@ function financesView(s){const {budget:v,finance}=readView(s,'club');return fina
 // R24.11.2: presentation-only, full-viewport object cards. Existing controls stay in the DOM
 // under the same article/section, so command handlers and draft selectors are unchanged.
 let compactOpen=null;const compactTabs=new Map(),nativeTactics=new Map();let nativeTacticsFocus=null;let compactListScroll=0,compactListKey=null;
+// Store launcher names, never DOM nodes: a command rebuilds the campus before Back.
+const campusOrigins=new Map();
 const compactWide=()=>root.matchMedia('(min-width:900px), (min-width:650px) and (orientation:landscape)').matches;
 function compactDialog(key,title,nodes,host,trigger){
  const d=document.createElement('dialog');d.className='r24112-dialog';d.dataset.r24112Key=key;d.setAttribute('aria-label',title);
@@ -1029,12 +1031,95 @@ function nativeDetails(screen,s){if(!s)return;if(screen.dataset.r2482Screen==='f
    if(finance){const preview=document.createElement('span');preview.className='r24131-club-stat-preview';const f=C.finance(s);preview.innerHTML=`<strong>${euro(f?f.balance:C.market(s).budget)}</strong><small>${tr('Sold disponibil','Available cash')}</small>${f?`<small>${tr('Scadență','Next due')}: ${sportingDate(f.nextDueDay)}</small>`:''}`;finance.append(preview);}
    if(sponsor){const preview=document.createElement('span');preview.className='r24131-club-stat-preview';preview.innerHTML=view.sponsor?`<strong>${sponsorName(view.sponsor.plan)}</strong><small>${euro(view.sponsor.period)} / 30 ${tr('zile','days')}</small><small>${tr('Expiră la finalul sezonului','Expires at season end')} ${view.sponsor.expiresSeason}</small>`:`<strong>${tr('Fără sponsor','No sponsor')}</strong><small>${view.sponsors.length} ${tr('oferte disponibile','available offers')}</small>`;sponsor.append(preview);}
    if(trigger){trigger.textContent=tr('Campus MFW','MFW Campus')+' ›';const preview=document.createElement('span');preview.className='r24131-campus-preview';const labels={stadium:tr('Stadion','Stadium'),academy:tr('Academie','Academy'),training:tr('Antrenament','Training'),medical:tr('Centru medical','Medical centre')};preview.innerHTML=view.investments.filter(x=>Object.hasOwn(labels,x.target)).map(x=>`<span><small>${labels[x.target]}</small><b>${x.target==='stadium'?clubLevelText(s,x.target,x.level)+' · '+view.capacity+' '+tr('locuri','seats'):clubLevelText(s,x.target,x.level)}</b></span>`).join('');trigger.append(preview);}dev.setAttribute('aria-label',tr('Campus MFW','MFW Campus'));dev.querySelector('.r24112-dialog-head h2').textContent=tr('Campus MFW','MFW Campus');const content=dev.querySelector(':scope > .r24112-dialog-content'),layout=document.createElement('div'),map=document.createElement('div'),side=document.createElement('div');layout.className='r24120-campus-layout';map.className='r24120-campus';side.className='r24120-campus-side';// R24.13.2: local 3D-style artwork, separate from the live facility data and actions.
-   const scene=document.createElement('div'),facilities=document.createElement('div'),caption=document.createElement('small');scene.className='r24121-campus-scene';scene.setAttribute('role','group');scene.setAttribute('aria-label',tr('Ilustrație aeriană a campusului: stadion, academie, teren de antrenament și centru medical','Illustrated aerial view of the campus: stadium, academy, training ground and medical centre'));caption.className='r24132-campus-caption';caption.textContent=tr('Vedere ilustrativă','Illustrative view');facilities.className='r24121-facilities';const illustration=document.createElement('details');illustration.className='mfw-cx3-campus-art';const summary=document.createElement('summary');summary.textContent=tr('Vedere campus','Campus view');illustration.open=true;illustration.append(summary,scene,caption);map.append(illustration);
-   if(trigger){const graphic=document.createElement('span');graphic.className='r24131-campus-graphic';graphic.setAttribute('aria-hidden','true');trigger.querySelector('.r24131-campus-preview')?.before(graphic);}const labels={stadium:tr('Stadion','Stadium'),academy:tr('Academie','Academy'),training:tr('Antrenament','Training'),medical:tr('Centru medical','Medical centre')};for(const item of view.investments.filter(x=>Object.hasOwn(labels,x.target))){const row=content.querySelector(`[data-r24121-facility="${item.target}"]`)||[...content.querySelectorAll('.r246-invest-row')].find(x=>x.querySelector('b')?.textContent==={stadium:tr('Stadion','Stadium'),academy:tr('Academie','Academy'),training:tr('Bază de antrenament','Training facilities'),medical:tr('Centru medical','Medical facilities')}[item.target]);if(!row)continue;const box=document.createElement('div');box.className='r24120-campus-object r24120-campus-'+item.target;const b=compactButton(labels[item.target]);const value=row.querySelector('[data-mfw-rule3-current] b')?.textContent||'';const pending=view.advanced?.projects.find(p=>p.target===item.target);const state=pending?(pending.ready?tr('Gata de finalizare','Ready to complete'):pending.remaining+' '+tr('zile rămase','days remaining')):'';b.classList.add('mfw-cx3-campus-row');b.innerHTML=`<span><strong>${esc(labels[item.target])}</strong><small>${esc(value||(item.target==='stadium'?view.capacity+' '+tr('locuri','seats'):''))}${state?' · '+esc(state):''}</small></span><span><b>${esc(clubLevelText(s,item.target,item.level))}</b><i aria-hidden="true">›</i></span>`;box.append(b);facilities.append(box);const servicePanel=item.target==='stadium'?content.querySelector('[data-mfw-stadium-services]'):null;compactDialog('club:facility:'+item.target,labels[item.target],servicePanel?[row,servicePanel]:[row],box,b);const marker=document.createElement('button');marker.type='button';marker.className='mfw-campus-marker';marker.dataset.facility=item.target;marker.innerHTML=`<strong>${esc(labels[item.target])}</strong><small>${esc(clubLevelText(s,item.target,item.level))}${state?' · '+esc(state):''}</small>`;marker.addEventListener('click',()=>b.click());scene.append(marker);}
+   const scene=document.createElement('div'),facilities=document.createElement('div'),caption=document.createElement('figcaption');
+   const illustration=document.createElement('figure'),viewport=document.createElement('div'),art=document.createElement('img'),actions=document.createElement('nav');
+   illustration.className='mfw-cx3-campus-art mfw-campus-art';viewport.className='mfw-campus-viewport';
+   scene.className='r24121-campus-scene';scene.setAttribute('role','group');scene.setAttribute('aria-label',tr('Facilitățile campusului','Campus facilities'));
+   art.className='mfw-campus-image';art.width=1672;art.height=941;art.alt='';art.draggable=false;
+   art.addEventListener('error',()=>{scene.dataset.imageUnavailable='';caption.textContent=tr('Imagine indisponibilă · Facilitățile pot fi deschise în continuare.','Image unavailable · Facility controls remain available.');});
+   art.src='assets/mfw-campus-3d.webp';
+   caption.className='r24132-campus-caption';caption.textContent=tr('Atinge o clădire · Datele sunt din cariera ta. Imagine ilustrativă.','Select a building · Live career data. Illustrative image.');
+   facilities.className='r24121-facilities';actions.className='mfw-campus-actions';actions.setAttribute('aria-label',tr('Administrarea campusului','Campus management'));
+   scene.append(art);viewport.append(scene);illustration.append(viewport,caption);map.append(illustration);
+   const nativeDialogs=new Map(),detailLinks=[];
+   const registerDialog=(dialog,button)=>{
+    const key=dialog.dataset.r24112Key;nativeDialogs.set(key,dialog);dialog.id='mfw-campus-'+key.replaceAll(':','-');
+    button.addEventListener('click',()=>campusOrigins.delete(key));
+    dialog.addEventListener('close',()=>{
+     if(!dialog.isConnected)return;
+     const origin=campusOrigins.get(key);if(!origin)return;
+     const source=dev.querySelector(`[data-campus-launcher="${origin}"]`);
+     // Staff/projects live on a sibling campus page. Reveal and, after a command
+     // rebuild, reopen the originating facility before restoring its control.
+     const owner=source?.closest('dialog');
+     if(owner&&owner!==dev){owner._mfwOpen?.();if(owner.open)compactOpen=owner.dataset.r24112Key;}
+     else if(source)root.MFWWorkspace?.reveal(source);
+     const fallback=dev.querySelector(`[data-campus-action="${key.endsWith(':staff')?'staff':'projects'}"]`);
+     const target=source?.getClientRects().length?source:fallback;
+     if(target?.getClientRects().length)target.focus({preventScroll:true});
+     campusOrigins.delete(key);
+    });
+    return dialog;
+   };
+   const linkDialog=(button,key,origin)=>{
+    const dialog=nativeDialogs.get(key);if(!dialog)return;
+    button.dataset.campusLauncher=origin;button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls',dialog.id);
+    button.addEventListener('click',()=>{campusOrigins.set(key,origin);dialog._mfwOpen?.();});
+   };
+   if(trigger){const graphic=document.createElement('span');graphic.className='r24131-campus-graphic';graphic.setAttribute('aria-hidden','true');trigger.querySelector('.r24131-campus-preview')?.before(graphic);}
+   const labels={stadium:tr('Stadion','Stadium'),academy:tr('Academie','Academy'),training:tr('Antrenament','Training'),medical:tr('Centru medical','Medical centre')};
+   const anchors={stadium:[66,27],academy:[18,32],training:[28,73],medical:[81,66]};
+   for(const item of view.investments.filter(x=>Object.hasOwn(labels,x.target))){
+    const row=content.querySelector(`[data-r24121-facility="${item.target}"]`)||[...content.querySelectorAll('.r246-invest-row')].find(x=>x.querySelector('b')?.textContent==={stadium:tr('Stadion','Stadium'),academy:tr('Academie','Academy'),training:tr('Bază de antrenament','Training facilities'),medical:tr('Centru medical','Medical facilities')}[item.target]);if(!row)continue;
+    const box=document.createElement('div'),b=compactButton(labels[item.target]);box.className='r24120-campus-object r24120-campus-'+item.target;
+    const value=row.querySelector('[data-mfw-rule3-current] b')?.textContent||'';
+    const pending=view.advanced?.projects?.find(p=>p.target===item.target);
+    const state=pending?(pending.ready?tr('Gata de finalizare','Ready to complete'):pending.remaining+' '+tr('zile rămase','days remaining')):'';
+    const tier=root.MFWClub.visibleLevel(item.target,item.level),level=tierText(tier);
+    b.classList.add('mfw-cx3-campus-row');b.innerHTML=`<span><strong>${esc(labels[item.target])}</strong><small>${esc(value||(item.target==='stadium'?view.capacity+' '+tr('locuri','seats'):''))}${state?' · '+esc(state):''}</small></span><span><b>${esc(level)}</b><i aria-hidden="true">›</i></span>`;
+    box.append(b);facilities.append(box);
+    const servicePanel=item.target==='stadium'?content.querySelector('[data-mfw-stadium-services]'):null;
+    const key='club:facility:'+item.target,dialog=registerDialog(compactDialog(key,labels[item.target],servicePanel?[row,servicePanel]:[row],box,b),b);
+    const marker=document.createElement('button');marker.type='button';marker.className='mfw-campus-marker';marker.dataset.facility=item.target;marker.dataset.tier=String(tier);marker.dataset.state=pending?(pending.ready?'ready':'building'):'idle';
+    marker.style.setProperty('--campus-x',anchors[item.target][0]+'%');marker.style.setProperty('--campus-y',anchors[item.target][1]+'%');
+    const next=pending?tierText(root.MFWClub.visibleLevel(item.target,pending.level)):'';
+    const project=pending?(pending.ready?tr('Gata','Ready'):pending.remaining+' '+tr('zile','days')):'';
+    marker.innerHTML=`<strong>${esc(item.target==='medical'?tr('Medical','Medical'):labels[item.target])}</strong><small><span class="mfw-campus-tier" aria-hidden="true">${[1,2,3].map(n=>`<i${n<=tier?' class="is-earned"':''}></i>`).join('')}</span>${esc(level)}</small>${pending?`<span class="mfw-campus-project">${esc(project)}</span>`:''}`;
+    marker.setAttribute('aria-label',[labels[item.target],level,item.target==='stadium'?view.capacity+' '+tr('locuri','seats'):value,state,pending?tr('Nivel următor','Next tier')+' '+next:''].filter(Boolean).join(' · '));
+    marker.title=marker.getAttribute('aria-label');linkDialog(marker,key,'facility-'+item.target);scene.append(marker);
+    if(pending){
+     const status=document.createElement('div'),open=document.createElement('button');status.className='mfw-campus-detail-status';status.dataset.campusProject=item.target;open.type='button';open.className='r23-btn';open.textContent=tr('Deschide proiectul','Open project');
+     const text=document.createElement('span');text.textContent=state+' · '+level+' → '+next;status.append(text,open);row.append(status);
+     detailLinks.push({button:open,key:'club:r259:projects',origin:'project-'+item.target});
+    }
+    const role=item.target==='training'?'coach':item.target==='medical'?'physio':null;
+    if(role&&view.advanced.active){
+     const staff=view.advanced.staff.find(p=>p.target===role),specialist=role==='coach'?view.advanced.specialist:view.advanced.medical;
+     const note=document.createElement('div'),text=document.createElement('span'),open=document.createElement('button');note.className='mfw-campus-detail-staff';note.dataset.campusStaff=item.target;
+     const title=document.createElement('strong');title.textContent=role==='coach'?tr('Antrenor asistent','Assistant coach'):tr('Fizioterapeut','Physiotherapist');
+     const current=document.createElement('small');current.textContent=staff?.level?[staff.name,tierText(root.MFWClub.visibleLevel(role,staff.level))].filter(Boolean).join(' · '):tr('Post vacant','Vacant');text.append(title,current);
+     if(specialist){const specialistName=document.createElement('small');specialistName.textContent=tr('Specialist','Specialist')+': '+specialist.name;text.append(specialistName);}
+     open.type='button';open.className='r23-btn';open.textContent=tr('Personal','Staff');note.append(text,open);row.append(note);
+     detailLinks.push({button:open,key:'club:r259:staff',origin:'staff-'+item.target});
+    }
+   }
    for(const h of content.querySelectorAll(':scope > h3'))if(h.textContent===tr('Infrastructură','Facilities'))h.remove();
-   if(view.advanced.active){const a=view.advanced,links=document.createElement('div');links.className='r259-campus-links';const launch=(key,title,summary,nodes)=>{const box=document.createElement('div'),b=compactButton(title);b.dataset.r259Open=key;b.innerHTML=`<strong>${esc(title)}</strong><small>${esc(summary)} ›</small>`;box.append(b);links.append(box);compactDialog('club:r259:'+key,title,nodes,box,b);};
-    const projects=content.querySelector('[data-r259-projects]'),staff=content.querySelector('[data-r259-staff]'),rows=['coach','physio','scout'].map(k=>content.querySelector(`[data-r24121-facility="${k}"]`)).filter(Boolean);for(const h of content.querySelectorAll(':scope > h3'))if(h.textContent===tr('Staff','Staff'))h.remove();
-    launch('projects',tr('Proiecte','Projects'),a.projects.length+'/2 · '+a.projects.filter(p=>p.ready).length+' '+tr('gata','ready'),[projects]);launch('staff',tr('Personal','Staff'),a.staff.filter(p=>p.level).length+'/3 '+tr('posturi ocupate','roles filled'),[...rows,staff]);side.append(links);if(trigger){const note=document.createElement('small');note.className='r259-campus-note';note.textContent=a.projects.length+'/2 '+tr('proiecte','projects')+' · '+a.projects.filter(p=>p.ready).length+' '+tr('gata','ready');trigger.append(note);}}
+   if(view.advanced.active){
+    const a=view.advanced,links=document.createElement('div');links.className='r259-campus-links';
+    const launch=(key,title,summary,nodes)=>{
+     const box=document.createElement('div'),b=compactButton(title);b.dataset.r259Open=key;b.innerHTML=`<strong>${esc(title)}</strong><small>${esc(summary)} ›</small>`;box.append(b);links.append(box);
+     registerDialog(compactDialog('club:r259:'+key,title,nodes.filter(Boolean),box,b),b);
+     const shortcut=document.createElement('button');shortcut.type='button';shortcut.className='r23-btn mfw-campus-action';shortcut.dataset.campusAction=key;
+     shortcut.innerHTML=`<strong>${esc(title)}</strong><small>${esc(summary)}</small>`;linkDialog(shortcut,'club:r259:'+key,'action-'+key);actions.append(shortcut);
+    };
+    const projects=content.querySelector('[data-r259-projects]'),staff=content.querySelector('[data-r259-staff]'),rows=['coach','physio','scout'].map(k=>content.querySelector(`[data-r24121-facility="${k}"]`)).filter(Boolean);
+    for(const h of content.querySelectorAll(':scope > h3'))if(h.textContent===tr('Staff','Staff'))h.remove();
+    launch('projects',tr('Proiecte','Projects'),a.projects.length+'/2 · '+a.projects.filter(p=>p.ready).length+' '+tr('gata','ready'),[projects]);
+    launch('staff',tr('Personal','Staff'),a.staff.filter(p=>p.level).length+'/3 '+tr('posturi ocupate','roles filled'),[...rows,staff]);
+    side.append(links);map.append(actions);
+    if(trigger){const note=document.createElement('small');note.className='r259-campus-note';note.textContent=a.projects.length+'/2 '+tr('proiecte','projects')+' · '+a.projects.filter(p=>p.ready).length+' '+tr('gata','ready');trigger.append(note);}
+   }
+   for(const link of detailLinks)linkDialog(link.button,link.key,link.origin);
    side.append(facilities,...content.childNodes);layout.classList.add('mfw-cx3-campus');layout.append(map,side);content.append(layout);
   }
  }

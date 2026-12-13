@@ -1,3 +1,9 @@
+# Campus2 — hartă interactivă ancorată de clădiri
+
+Facilități ancorate pe imaginea completă, niveluri și proiecte reale, acces la personal și revenire corectă în dialoguri. Verificare statică 4/4 și Node țintit 15/15; browserul dedicat se execută în CI Test. Detalii și rezultatul final: [HANDOVER-CAMPUS2](docs/advanced-evolution-ii/HANDOVER-CAMPUS2.md). Producția rămâne HOLD.
+
+---
+
 # R25.10.36 · Pass 3 — Meniuri Secțiuni
 
 Meniurile din Club, Finanțe și Transferuri folosesc spații mai mici și accentul temei pentru selecție. Dialogurile Secțiuni și Filtre păstrează grila și comenzile existente, cu ținte tactile de minimum 44 × 44 px pentru opțiuni. Patch-ul este inclus în actualizarea offline a site-ului de test.

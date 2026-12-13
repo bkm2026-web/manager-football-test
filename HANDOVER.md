@@ -1,3 +1,9 @@
+# Campus2 — Test, 13 decembrie 2026
+
+Facilități ancorate pe imaginea completă, niveluri și proiecte reale, acces la personal și revenire corectă în dialoguri. Verificare statică 4/4 și Node țintit 15/15; browserul dedicat se execută în CI Test. Detalii și rezultatul final: [HANDOVER-CAMPUS2](docs/advanced-evolution-ii/HANDOVER-CAMPUS2.md). Producția rămâne HOLD.
+
+---
+
 # R25.10.36 · Pass 3 — Meniuri Secțiuni
 
 Patch UI pentru ramura `Test` din `bkm2026-web/manager-football-test`, peste Pass 2 (`49d4e69`). Am adaptat cele două resurse din pachetul de instalare ca să folosească marcaje explicite în meniurile reale ale carierei. Dialogurile existente păstrează destinațiile, filtrarea și revenirea focusului. Clasamentul păstrează cele zece coloane și derularea locală. Intrările `index.html` și `start.html` folosesc același inventar PWA. Advanced OPEN · release HOLD pentru producție.
