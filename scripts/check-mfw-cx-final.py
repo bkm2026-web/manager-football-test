@@ -47,8 +47,10 @@ def screen_metrics(p,key):
  if key in selectors:
   ls=screen.locator(selectors[key])
   if ls.count():
-   info['list']=ls.first.evaluate("""e=>{const s=e.closest('.r2482-screen').getBoundingClientRect(),r=e.getBoundingClientRect();const rows=[...e.querySelectorAll('.r24114-list-row,[data-r247d-message]')].filter(n=>!n.hidden&&n.getClientRects().length);const visible=rows.filter(n=>{const q=n.getBoundingClientRect();return q.top>=Math.max(r.top,s.top)-1&&q.bottom<=Math.min(r.bottom,s.bottom)+1;});return {width:r.width,height:r.height,areaRatio:Math.round(100*Math.min(r.height,s.height)*Math.min(r.width,s.width)/(s.height*s.width))/100,rows:rows.length,fullyVisible:visible.length,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight};}""")
+   info['list']=ls.first.evaluate("""e=>{const s=e.closest('.r2482-screen').getBoundingClientRect(),r=e.getBoundingClientRect();const rows=[...e.querySelectorAll('.r24114-list-row,[data-r247d-message]')].filter(n=>!n.hidden&&n.getClientRects().length);const left=Math.max(r.left,s.left,0),right=Math.min(r.right,s.right,innerWidth),top=Math.max(r.top,s.top,0),bottom=Math.min(r.bottom,s.bottom,innerHeight);const header=e.querySelector(':scope > .r24114-list-heading')?.getBoundingClientRect(),rowTop=header&&header.top<=top+2?Math.max(top,header.bottom):top;const visible=rows.filter(n=>{const q=n.getBoundingClientRect();return q.top>=rowTop-1&&q.bottom<=bottom+1;});return {width:r.width,height:r.height,areaRatio:Math.round(100*Math.max(0,right-left)*Math.max(0,bottom-top)/(s.height*s.width))/100,rows:rows.length,fullyVisible:visible.length,rowGap:parseFloat(getComputedStyle(e).rowGap)||0,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight,scrollWidth:e.scrollWidth,clientWidth:e.clientWidth};}""")
    assert info['list']['width']>0 and info['list']['height']>0,info
+   if key in ('squad','market') and info['list']['rows']:
+    assert info['list']['rowGap']<=0.1, 'Player rows have redundant gaps: '+str(info)
  return info
 def setting(p,select,value,method):
  navigate(p,'settings',method)
@@ -89,7 +91,7 @@ try:
       p.locator(f'[data-r2482-screen="{key}"]').wait_for(state='visible')
       elapsed=round((time.perf_counter()-started)*1000,1)
       metrics=screen_metrics(p,key);metrics['navigationMs']=elapsed
-      metrics['listTarget70']=metrics.get('list',{}).get('areaRatio',0)>=.70 if 'list' in metrics else None
+      metrics['listTarget70']=metrics.get('list',{}).get('areaRatio',0)>=.70 if kind=='mobile' and 'list' in metrics else None
       case['screens'].append(metrics)
       assert raw(p)==before,'Career bytes changed by navigation '+key
       if key in ['home','squad'] and (theme in ['classic','compact']):
@@ -98,10 +100,12 @@ try:
       navigate(p,'squad',method)
       roster=p.locator('.r24114-player-table:visible').first
       roster.wait_for()
-      scroll=roster.evaluate('e=>{e.scrollTop=e.scrollHeight;return e.scrollTop}')
+      scroll=roster.evaluate('e=>{e.scrollTop=e.scrollHeight;e.scrollLeft=e.scrollWidth;return [e.scrollTop,e.scrollLeft]}')
+      if kind=='mobile':assert scroll[0]>0,'Short landscape squad must actually scroll'
       navigate(p,'home',method)
       navigate(p,'squad',method)
-      assert abs(roster.evaluate('e=>e.scrollTop')-scroll)<=2, 'Squad list position not restored'
+      restored=roster.evaluate('e=>[e.scrollTop,e.scrollLeft]')
+      assert all(abs(a-b)<=2 for a,b in zip(restored,scroll)), 'Squad list position not restored'
       assert raw(p)==before
       case['listScrollRestored']=True
       # Real preference changes while a career is open; verify both languages

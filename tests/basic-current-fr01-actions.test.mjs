@@ -70,3 +70,24 @@ test('FR01B: context focus reveals workspace and maps compact select to visible 
  assert.equal(focus(el),true);assert.deepEqual(trace,['reveal-select','reveal-target','focus','scroll']);
  target.getClientRects=()=>[];el.getClientRects=()=>[];assert.equal(focus(el),false);
 });
+
+test('FR04B: list position stays with its own filter and sort, including horizontal scroll',()=>{
+ const source=section('function ax15ListKey(){','// Store launcher names');
+ const make=new Function('ax15VisibleList',source+`
+ let tab='squad',squadFilter='all',squadSort='position',marketView='club',marketFilter='all',marketSort='gain',ax05Goal='all',slotId=1;
+ const ax15ListPositions=new Map(),cx2InboxFilters=new Map();
+ return {capture:ax15CaptureList,restore:ax15RestoreList,key:ax15ListKey,squad(filter,sort){tab='squad';squadFilter=filter;squadSort=sort;},market(view,filter,sort,goal){tab='market';marketView=view;marketFilter=filter;marketSort=sort;ax05Goal=goal;},inbox(filter){tab='messages';cx2InboxFilters.set(slotId,filter);}};
+ `);
+ const list={dataset:{},scrollTop:0,scrollLeft:0},q=make(()=>list);
+ const set=(top,left)=>{list.scrollTop=top;list.scrollLeft=left;};
+ const position=()=>[list.scrollTop,list.scrollLeft];
+ q.restore();assert.deepEqual(position(),[0,0]);set(180,42);q.capture();
+ q.squad('DEF','position');q.restore();assert.deepEqual(position(),[0,0]);set(50,5);q.capture();
+ q.squad('all','quality');q.restore();assert.deepEqual(position(),[0,0]);
+ q.squad('all','position');q.restore();assert.deepEqual(position(),[180,42]);
+ q.squad('DEF','position');q.restore();assert.deepEqual(position(),[50,5]);
+ q.market('club','all','gain','all');q.restore();assert.deepEqual(position(),[0,0]);set(300,90);q.capture();
+ for(const args of [['free','all','gain','all'],['club','DEF','gain','all'],['club','all','quality','all'],['club','all','gain','budget']]){q.market(...args);q.restore();assert.deepEqual(position(),[0,0]);}
+ q.market('club','all','gain','all');q.restore();assert.deepEqual(position(),[300,90]);
+ q.inbox('all');q.restore();set(25,0);q.capture();q.inbox('unread');q.restore();assert.deepEqual(position(),[0,0]);q.inbox('all');q.restore();assert.deepEqual(position(),[25,0]);
+});

@@ -1,3 +1,9 @@
+# FR04B — List density and position · 13 decembrie 2026
+
+Lot/Transferuri: eliminat spațiul redundant dintre rânduri și separat scroll-ul pe filtre/ordonări, inclusiv orizontal; îmbunătățit auditul CX existent pentru măsurători reale. Testul funcției de scroll a trecut pe sursa exactă; CI și verificarea vizuală rămân de confirmat. Detalii: [HANDOVER-FR04B](docs/advanced-evolution-ii/HANDOVER-FR04B.md). Producția HOLD.
+
+---
+
 # FR04A — Functional audit, pass 1 · 13 decembrie 2026
 
 Audit static pe baza ae8ac16: 77 comenzi carieră (inclusiv 7 expresii dinamice) și 17 comenzi Competition Center cu ramuri de dispatch identificate. Consolidat testul FR01B existent; fără schimbări runtime. CI 4b8483b verde; CI FR03C.1 și noul commit rămân de confirmat. Detalii și limite: [HANDOVER-FR04A](docs/advanced-evolution-ii/HANDOVER-FR04A.md). Producția HOLD.

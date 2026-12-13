@@ -272,6 +272,8 @@ body.mf-manager-only #r23-panel .r24114-player-table.r23-player-list {
   --mfw-player-min: 434px;
   --mfw-player-row: 36px;
   --mfw-player-head: 26px;
+  /* Rows already have separators; don't inherit the generic card-list gap. */
+  gap: 0 !important;
   overflow-x: auto !important;
 }
 body.mf-manager-only #r23-panel .r24114-player-table.r23-player-list[data-r24121-view=squad-contracts] {

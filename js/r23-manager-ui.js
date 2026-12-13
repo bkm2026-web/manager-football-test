@@ -1049,8 +1049,14 @@ function financesView(s){const {budget:v,finance}=readView(s,'club');return fina
 // under the same article/section, so command handlers and draft selectors are unchanged.
 let compactOpen=null;const compactTabs=new Map(),nativeTactics=new Map();let nativeTacticsFocus=null;const ax15ListPositions=new Map();
 function ax15VisibleList(){return [...panel.querySelectorAll('.r24112-list-panel > .r23-player-list,.r24112-list-panel > .r23-table-wrap,.r24114-message-list')].find(e=>e.getClientRects().length&&!e.closest('dialog:not([open])'));}
-function ax15CaptureList(){const list=ax15VisibleList();if(list?.dataset.ax15ListKey)ax15ListPositions.set(list.dataset.ax15ListKey,list.scrollTop);}
-function ax15RestoreList(){const list=ax15VisibleList();if(!list)return;const key=tab==='market'?'market:'+marketView:tab==='messages'?'messages:'+(cx2InboxFilters.get(slotId)||'all'):tab;list.dataset.ax15ListKey=key;list.scrollTop=ax15ListPositions.get(key)||0;}
+function ax15ListKey(){
+ if(tab==='squad')return ['squad',squadFilter,squadSort].join(':');
+ if(tab==='market')return ['market',marketView,marketFilter,marketSort,ax05Goal].join(':');
+ if(tab==='messages')return 'messages:'+(cx2InboxFilters.get(slotId)||'all');
+ return tab;
+}
+function ax15CaptureList(){const list=ax15VisibleList();if(list?.dataset.ax15ListKey)ax15ListPositions.set(list.dataset.ax15ListKey,{top:list.scrollTop,left:list.scrollLeft});}
+function ax15RestoreList(){const list=ax15VisibleList();if(!list)return;const key=ax15ListKey(),position=ax15ListPositions.get(key);list.dataset.ax15ListKey=key;list.scrollTop=position?.top??0;list.scrollLeft=position?.left??0;}
 // Store launcher names, never DOM nodes: a command rebuilds the campus before Back.
 const campusOrigins=new Map();
 const compactWide=()=>root.matchMedia('(min-width:900px), (min-width:650px) and (orientation:landscape)').matches;
