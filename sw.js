@@ -1,7 +1,7 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6-fa2-aeii1-dialogfix1-scoutfix1-aeii2a-aeii2b-rule3a-rule3b-rule3c-rule3d-risk1-landscape1-u20scroll1-cc1-cc2-cc3-cc4-cx1-cx2-cx3-cx4-cx5-brand1-campus1-campus2-focus1-map1-ax01-ax02-ax03-ax04-ax05-ax06-ax07-ax08-ax09-ax10-ax11-ax12-ax13-ax14-ax15";
-const SIGNATURE = "ca27fae3c2903ef332ddd75cd7e2c8fd99a42875db7e617602e63913ce7174fd";
+const RELEASE = "3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6-fa2-aeii1-dialogfix1-scoutfix1-aeii2a-aeii2b-rule3a-rule3b-rule3c-rule3d-risk1-landscape1-u20scroll1-cc1-cc2-cc3-cc4-cx1-cx2-cx3-cx4-cx5-brand1-campus1-campus2-focus1-map1-ax01-ax02-ax03-ax04-ax05-ax06-ax07-ax08-ax09-ax10-ax11-ax12-ax13-ax14-ax15-ax16";
+const SIGNATURE = "6df9a9f711dcb2f296d5b091eff4660b13f9dea986f406a9bb442527e5fdfaae";
 const ASSET_HASHES = {
   "css/mfw-cx-live.css": "1d95ad5398d508755a8b7fda15f2859f4b629ae7732933c9ed0e48800d3589ce",
   "js/mfw-cx-live.js": "680c0dd662a147c9ea1e9aff2f870ad32aa0346a0cc6772a692d2ea9da7b02f7",
@@ -39,8 +39,8 @@ const ASSET_HASHES = {
   "js/r23-manager-ui.js": "574539760e72b64d0b42cd0b6c6ce72d02dae076c210df7575c364480a665f8e",
   "privacy.html": "f9b60e405a124b9e8b8fadf87d06b2feb59b5308443c5b4d32eafbb959b6c602",
   "terms.html": "470e1e89820404051be72067171b6b3958a1af2a1ec9ca2e14d13f0e81fba5cf",
-  "index.html": "44e858979143a67492051ea8f3ac066689a7fe0d4752e5dd37a025b74d0e5e43",
-  "start.html": "44e858979143a67492051ea8f3ac066689a7fe0d4752e5dd37a025b74d0e5e43",
+  "index.html": "1c78430219d21ff3b1a1f52f8815bcfb55871a464d6e8036ebb7aa35cc6c0897",
+  "start.html": "1c78430219d21ff3b1a1f52f8815bcfb55871a464d6e8036ebb7aa35cc6c0897",
   "js/mf-global-rankings.js": "8165d4ec9452e8be081122dbf00e167f527aa0b3d3342c26baea2d0a50911b81",
   "css/mf-global-rankings.css": "e535e6a22ff63b31ddf376d4890d40569f1746d190d200e166241a7fa0584b7b",
   "js/mf-legacy.js": "59649bb5f945d70c422039f4c1f424bf432b42c974638cc599eaf420f50c9973",
@@ -59,11 +59,11 @@ const ASSET_HASHES = {
   "js/mf-challenges.js": "d8a9db5e1ab30da0c34ed6b4f7966db6bcf2649bc367489a9e91e16568b2d49c",
   "js/engine.js": "53cd9d639a3bde28c4b920513f4f8a90aa06ef6cd5542ee761fae585b87c658b",
   "js/ui.js": "6a5b0cd6812725600748d50bcb9f36dbf0a0af66860aac744a80d768dab9c521",
-  "js/world-editor.js": "7685d85e7d2952ae6b12c3ae1e5bc3bba9d076fd7464fbe9d1d33231a1561d75",
+  "js/world-editor.js": "697086ebddf0527ffba04405a8964f3111e3712fa22ed38a9406825415319b86",
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
   "js/stability.js": "6e22359357527768ad7d0ff3bda2747d5139ba1b7faf65ebf1f72a261ab74107",
   "js/cloud-save.js": "6d718c41feaa60d61533e8f97386b32a780e19342163f24d8e8b40743aace301",
-  "manifest.webmanifest": "20bc6f88df0c213b0ff8078c6f7169e49bd664806ba1a229b823c3a3dfb3a4ce",
+  "manifest.webmanifest": "b83159e2f6eba387e02cc5230f49d4b1dc1fde99d45179eb56638d5694899dd0",
   "icon-192.png": "7e18d49b97116e915858b417a520755b4e1c84962833197c4ba74ac81b13c488",
   "icon-512.png": "474cc61b02598128821586def73ff948badcfb29f970e4c844a4c790d4512156",
   "icon-maskable-512.png": "474cc61b02598128821586def73ff948badcfb29f970e4c844a4c790d4512156",
@@ -76,7 +76,7 @@ const ASSET_HASHES = {
   "css/club-hq.css": "9458e9ef4b8557b00f6bf6aa2cd357b0f1948f7d834e45894bdcb4096ab14de2",
   "js/club-hq.js": "a58afd66d46c13a45d30f4d9e758a574b22bf115adb05fc845be8cb817f5ca2f",
   "css/mf-store.css": "f1c422281a44d346b36814c2cde31556db2716073bbcb29e3b65d5ddf1732dbb",
-  "js/mf-store.js": "fff49d0d6fd1b0d7617f4f8a63cfde1f6b076684e2ba4647421c2392b65bd4f7",
+  "js/mf-store.js": "4796458a0be09866e694470f40fa80d318545cd91de1b9eb6e3f223811e67d6c",
   "css/launch-hq.css": "6534b9c25fed2299c9f266f1d29aba3c3255d54867e26147c2cfb4512f927af1",
   "js/launch-hq.js": "44b5a1e4c359d2bcc9469d3e6afe54165904fdd814df94feef96e5a9824c019b",
   "js/mf-profile.js": "94c52e2da3deff2b5ceb849d03179276d0ffbd41f93a857937e22d3e8c56e27d",

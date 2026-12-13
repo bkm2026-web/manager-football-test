@@ -40,6 +40,7 @@ const inline = [];
 check('Current startup entry', () => {
   html = text('index.html');
   requireThat(text('start.html') === html, 'start.html differs from current index.html');
+  requireThat(/<meta\s+name="mf-store-mode"\s+content="catalog"\s*\/?>/i.test(html), 'AX16: shipped entry must keep historical Store in catalog-only mode');
   release = html.match(/name="mf-release"\s+content="([a-z0-9.-]+)"/)?.[1];
   requireThat(release, 'Missing or invalid mf-release');
   for (const match of html.matchAll(/<script\b[^>]*>[\s\S]*?<\/script\s*>|<link\b[^>]*>|<a\b[^>]*>|<img\b[^>]*>/gi)) {

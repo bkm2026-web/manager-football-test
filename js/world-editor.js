@@ -4969,7 +4969,7 @@ const baseNew=newGame;newGame=function(...args){baseNew(...args);editorData(stat
 const hasPro=()=>MFStudio.hasPro();
 let studioProduct=null;
 globalThis.mfHasProDemo=()=>hasPro()||MFStudio.hasAdvanced();
-function allowed(scope='editor'){if(MFStudio.catalogOnly&&(studioProduct||!['tools','long'].includes(scope)))throw Error('Editorul este suspendat.');if(studioProduct?!MFStudio.hasProduct(studioProduct):['tools','long'].includes(scope)?!(hasPro()||MFStudio.hasAdvanced()):!hasPro())throw Error('Activează dreptul corespunzător din MF Store.');if(!state)throw Error('Deschide mai întâi o carieră.');if((state.live&&scope!=='long')||seasonWorker176||diagWorker29)throw Error('Încheie meciul sau simularea înainte de editare.');if(noSave)throw Error('Salvarea nu este disponibilă în acest mod.');assertWriter2915();}
+function allowed(scope='editor'){if(MFStudio.catalogOnly)throw Error('Editorul este suspendat.');if(studioProduct?!MFStudio.hasProduct(studioProduct):['tools','long'].includes(scope)?!(hasPro()||MFStudio.hasAdvanced()):!hasPro())throw Error('Activează dreptul corespunzător din MF Store.');if(!state)throw Error('Deschide mai întâi o carieră.');if((state.live&&scope!=='long')||seasonWorker176||diagWorker29)throw Error('Încheie meciul sau simularea înainte de editare.');if(noSave)throw Error('Salvarea nu este disponibilă în acest mod.');assertWriter2915();}
 function aliases(s,base){
  const x=editorData(s),m=new Map(base),founded=foundedName(s);
  if(s?.geographyVersion===1&&founded)m.delete(founded);
@@ -5277,7 +5277,7 @@ let dialog=null;
 function open(first='club',productId=null){
  if(dialog?.open)return;
  const toolEntry=['tools','reports','season'].includes(first);
- if(MFStudio.catalogOnly&&!toolEntry){globalThis.mfOpenStore?.('editor');return;}
+ if(MFStudio.catalogOnly){globalThis.mfOpenStore?.(toolEntry?'editions':'editor');return;}
  if(first==='product'&&(!MFStudio.hasProduct(productId)||!MFStudio.product(productId)))return;
  if(seasonWorker176||diagWorker29){alert('Oprește simularea înainte de a deschide editorul.');return;}
  pauseAuto23();stopReplay();
