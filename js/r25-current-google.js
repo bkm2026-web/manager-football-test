@@ -362,7 +362,7 @@ function open(trigger,bridge=null){
  }
  back.addEventListener('click',()=>{if(!transferring)d.close();});
  d.addEventListener('cancel',e=>{if(transferring)e.preventDefault();});
- d.addEventListener('close',()=>{closed=true;if(connecting&&client)client.disconnect();if(active===d)active=null;d.remove();bridge?.close();if(trigger.isConnected)trigger.focus({preventScroll:true});});
+ d.addEventListener('close',()=>{closed=true;if(connecting&&client)client.disconnect();if(active===d)active=null;d.remove();bridge?.close();if(trigger.isConnected)trigger.focus({preventScroll:true});else if(host.id==='r23-entry')host.querySelector('[data-fr02-google-entry]')?.focus({preventScroll:true});});
  body.append(note,identity,status,actions,transfer);d.append(head,body);host.append(d);active=d;d.showModal();paint();
  if(!enabled)message('unavailable','Google Drive necesită configurarea OAuth și o adresă HTTPS autorizată.','Google Drive requires OAuth configuration and an authorized HTTPS address.');
  else if(client.account())message('connected','Cont conectat. Poți verifica din nou accesul.','Account connected. You can verify access again.');

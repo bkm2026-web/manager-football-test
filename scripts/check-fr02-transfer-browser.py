@@ -95,9 +95,7 @@ def boot(browser,origin,initial,mobile):
  return ctx,p
 def open_cloud(p,mobile=False):
  click=lambda loc:loc.tap() if mobile else loc.click()
- click(p.locator('#r23-entry .r24112-entry-help'))
- help=p.locator('#r23-entry dialog.r24112-menu-dialog[open]').first
- click(help.locator('[data-fr02-google-launch]'))
+ click(p.locator('#r23-entry [data-fr02-google-entry]'))
  d=p.locator('dialog[data-fr02-google][open]');d.wait_for()
  click(d.locator('[data-fr02-google-action="connect"]'));d.locator('[data-state="connected"]').wait_for()
  return d

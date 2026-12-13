@@ -1690,3 +1690,32 @@ html body.mf-manager-only #r23-panel .mfw-fr01-club-context[open]>summary::befor
 html body.mf-manager-only #r23-panel .mfw-fr01-facts{margin:0;display:grid;gap:2px}
 html body.mf-manager-only #r23-panel .mfw-fr01-facts>div{display:flex;justify-content:space-between;align-items:baseline;gap:6px;border-bottom:1px solid var(--line);padding:3px 0}
 html body.mf-manager-only #r23-panel .mfw-fr01-facts dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+
+
+/* FR03C.1: visible optional Google entry action; same dialog, no extra page.
+   Keep the existing 44px mobile heading row and reserve the settings area. */
+html body.mf-manager-only #r23-entry.r251032-entry[data-mfw-entry-mode] .r249-section-title{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px;min-width:0;
+}
+body.mf-manager-only #r23-entry.r251032-entry[data-mfw-entry-mode] .r249-section-title>h2{
+ min-width:0;white-space:normal;overflow-wrap:normal;
+}
+html body.mf-manager-only #r23-entry.r251032-entry[data-mfw-entry-mode] [data-fr02-google-entry]{
+ box-sizing:border-box;min-width:44px!important;min-height:44px!important;width:auto!important;max-width:145px;margin:0!important;
+ padding:5px 9px!important;white-space:normal!important;line-height:1.15!important;font-size:.81rem!important;text-align:center;justify-self:end;
+}
+@media (orientation:landscape) and (max-height:500px),(orientation:landscape) and (max-width:999px){
+ html body.mf-manager-only #r23-entry.r251032-entry[data-mfw-entry-mode] .r249-section-title{gap:4px!important;}
+ html body.mf-manager-only #r23-entry.r251032-entry[data-mfw-entry-mode] [data-fr02-google-entry]{
+  max-width:94px;padding:3px 5px!important;font-size:.72rem!important;line-height:1.12!important;
+ }
+}
+@media (orientation:landscape) and (max-width:639px){
+ html body.mf-manager-only #r23-entry.r251032-entry[data-mfw-entry-mode] .r249-section-title{
+  grid-template-columns:minmax(0,1fr) auto;
+ }
+ body.mf-manager-only #r23-entry.r251032-entry[data-mfw-entry-mode] .r249-section-title>span{
+  position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+ }
+ html body.mf-manager-only #r23-entry.r251032-entry[data-mfw-entry-mode] [data-fr02-google-entry]{max-width:78px;}
+}

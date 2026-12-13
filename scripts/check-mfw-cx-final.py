@@ -24,7 +24,11 @@ def entry_metrics(p,mode):
  assert title.inner_text().replace('\n',' ').lower()=='manager football world'
  # The career container also owns a hidden backups dialog with its own h2.
  # Measure the actual entry heading, rather than both unrelated descendants.
- for item in [hero,title,careers.locator('#r23-careers-title')]:h.in_view(h.geometry(item),'CX entry '+mode)
+ google=careers.locator('[data-fr02-google-entry]');assert google.count()==1
+ for item in [hero,title,careers.locator('#r23-careers-title'),google]:h.in_view(h.geometry(item),'CX entry '+mode)
+ assert google.bounding_box()['height']>=43.9
+ assert google.bounding_box()['width']>=43.9
+ assert google.evaluate("e=>{const r=e.getBoundingClientRect(),a=document.querySelector('#r23-careers-title').getBoundingClientRect(),b=document.querySelector('[data-mfw-cx4-settings-launch]').getBoundingClientRect();const hit=q=>r.left<q.right-1&&r.right>q.left+1&&r.top<q.bottom-1&&r.bottom>q.top+1;return !hit(a)&&(!b.width||!b.height||!hit(b));}"),'Google launcher overlaps title or settings'
  g=entry.evaluate("""e=>{const h=e.querySelector('.mfw-entry-brand'),c=e.querySelector('.r249-careers'),t=h.querySelector('h1'),q=c.querySelector('#r23-careers-title'),b=document.querySelector('[data-mfw-cx4-settings-launch]');const r=h.getBoundingClientRect(),s=c.getBoundingClientRect(),a=q.getBoundingClientRect(),u=b.getBoundingClientRect();return {share:r.width/(r.width+s.width),title:parseFloat(getComputedStyle(t).fontSize),section:parseFloat(getComputedStyle(q).fontSize),settingsOverlap:u.width>0&&u.height>0&&a.left<u.right&&a.right>u.left&&a.top<u.bottom&&a.bottom>u.top};}""")
  assert .45<=g['share']<=.57 and g['title']>g['section']*1.35 and not g['settingsOverlap'],g
  if mode=='first':assert g['share']>=.51,g

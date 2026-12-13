@@ -38,16 +38,19 @@ try:
     p=ctx.new_page();p.set_default_timeout(12000)
     p.on('pageerror',lambda e:report['errors'].append(str(e)))
     p.goto(origin+'/index.html',wait_until='domcontentloaded')
-    entry=p.locator('#r23-entry .r24112-entry-help');entry.wait_for(state='visible')
+    entry=p.locator('#r23-entry [data-fr02-google-entry]');entry.wait_for(state='visible')
+    assert entry.inner_text()==('Conectare Google' if lang=='ro' else 'Connect Google')
+    assert entry.bounding_box()['height']>=43.9
+    assert p.locator('#r23-entry [data-fr02-google-launch]').count()==1
+    assert p.locator('#r23-entry .r249-careers dialog [data-fr02-google-launch]').count()==0
     p.wait_for_function("()=>MFWCareerStorageStatus.mode()!=='blocked' && document.querySelectorAll('#r23-entry [data-r23-slot]').length===3")
     assert p.evaluate("()=>isSecureContext")
     assert p.evaluate("()=>__mfwGoogleQA.calls.length")==0 and not sdk_calls
     before=p.evaluate("()=>MFR23Slots.ids.map(i=>localStorage.getItem(MFR23Slots.key(i)))")
     click=lambda loc:loc.tap() if mobile else loc.click()
     click(entry)
-    help=p.locator('#r23-entry dialog.r24112-menu-dialog[open]').first
-    click(help.locator('[data-fr02-google-launch]'))
     d=p.locator('dialog[data-fr02-google][open]');d.wait_for()
+    assert p.locator('#r23-entry dialog[open]').count()==1
     status=d.locator('[data-fr02-google-status]')
     d.locator('[data-fr02-google-action="connect"]').wait_for()
     assert len(sdk_calls)==1
@@ -58,6 +61,12 @@ try:
     assert q['configured'] and q['scope']=='https://www.googleapis.com/auth/drive.appdata' and q['include'] is False and q['prompt']=='select_account'
     assert [c['kind'] for c in q['calls']]==['about','files'] and all(c['method']=='GET' and c['authorized'] for c in q['calls']) and q['calls'][1]['scope']
     p.screenshot(path=str(out.parent/f'{lang}-connected.png'))
+    click(d.locator('[data-fr02-google-back]'));d.wait_for(state='hidden')
+    assert entry.is_visible() and entry.evaluate('e=>document.activeElement===e')
+    p.screenshot(path=str(out.parent/f'{lang}-entry-google.png'))
+    click(entry);d.wait_for()
+    d.locator('[data-state="connected"]').wait_for()
+    assert p.evaluate("()=>__mfwGoogleQA.calls.length")==2
     click(d.locator('[data-fr02-google-action="verify"]'));d.locator('[data-state="connected"]').wait_for()
     assert p.evaluate("()=>__mfwGoogleQA.calls.length")==3
     click(d.locator('[data-fr02-google-action="disconnect"]'));d.locator('[data-state="disconnected"]').wait_for()
@@ -77,8 +86,10 @@ try:
     assert p.evaluate("()=>MFR23Slots.ids.map(i=>localStorage.getItem(MFR23Slots.key(i)))")==before
     assert not p.evaluate("()=>[localStorage,sessionStorage].some(s=>Array.from({length:s.length},(_,i)=>s.getItem(s.key(i))).some(v=>v?.includes('qa-test-only')))")
     click(d.locator('[data-fr02-google-back]'));d.wait_for(state='hidden')
-    assert help.is_visible()
-    ok(lang+' '+('mobile landscape' if mobile else 'desktop')+': explicit connect, identity, Drive scope, verify, disconnect, denial, blocked popup, revoked token; local slot markers unchanged')
+    assert entry.is_visible() and entry.evaluate('e=>document.activeElement===e')
+    assert p.locator('#r23-entry dialog[open]').count()==0
+    assert p.locator('#r23-entry [data-r23-slot]').count()==3
+    ok(lang+' '+('mobile landscape' if mobile else 'desktop')+': direct entry connect, identity, reopened session, Drive scope, verify, disconnect, denial, blocked popup, revoked token; local slot markers unchanged')
    finally:ctx.close()
   browser.close()
  assert not report['errors'],report['errors']
