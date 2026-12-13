@@ -1,3 +1,9 @@
+# UAT — Google Drive landscape · 13 decembrie 2026
+
+Zona Google Drive folosește întreaga lățime pentru sloturi, două acțiuni de backup alăturate și un singur scroll vertical sub antetul fix. Contul și acțiunile de conectare sunt compacte. Fără modificări la salvări, autorizare sau motor. Test only; producția HOLD.
+
+---
+
 # UAT — Importul copiilor R22 comprimate · 13 decembrie 2026
 
 Formularul de restaurare permite selectarea copiilor JSON/gzip și recunoaște exporturile R22. Afișează ruta „Importă cariera R22”, cu explicația compatibilității; cariera continuă în versiunea istorică. Recuperarea R22 are buton direct de import, previzualizare și alegerea slotului înainte de salvare. Testele acoperă recunoașterea, importul comprimat și protejarea celorlalte cariere. Detalii și limite în [HANDOVER](HANDOVER.md). Test only; producția HOLD.

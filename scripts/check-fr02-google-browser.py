@@ -60,6 +60,21 @@ try:
     assert entry.get_attribute('data-google-state')=='connected'
     assert p.evaluate("()=>MFWCurrentGoogle.rememberedAccount()")=='qa@example.invalid'
     assert d.locator('[data-fr02-local-slot] [data-fr02-slot-choice]').count()==3
+    # Drive UAT: verify the actual connected dialog at compact landscape sizes.
+    if mobile:
+     for width,height in [(812,369),(732,292)]:
+      p.set_viewport_size({'width':width,'height':height})
+      geom=d.evaluate("""e=>{const b=e.querySelector('.r24112-dialog-content'),t=e.querySelector('[data-fr02-transfer]'),g=e.querySelector('.mfw-google-slot-grid'),h=e.querySelector('.r24112-dialog-head');const r=x=>x.getBoundingClientRect();return {width:r(b).width,transferWidth:r(t).width,gridWidth:r(g).width,bodyHeight:b.clientHeight,overflow:getComputedStyle(b).overflowY,touch:getComputedStyle(b).touchAction,headerTop:r(h).top}}""")
+      assert geom['bodyHeight']>0 and geom['overflow']=='auto' and geom['touch']=='pan-y',geom
+      assert geom['transferWidth']>=geom['width']*.9 and geom['gridWidth']>=geom['transferWidth']*.95,geom
+      for key in ['upload','list']:
+       target=d.locator('[data-fr02-google-action="'+key+'"]')
+       target.scroll_into_view_if_needed()
+       hit=target.evaluate("""e=>{const r=e.getBoundingClientRect(),b=e.closest('.r24112-dialog-content').getBoundingClientRect(),h=e.closest('dialog').querySelector('.r24112-dialog-head').getBoundingClientRect();return {height:r.height,fullyVisible:r.top>=b.top-1&&r.bottom<=b.bottom+1&&r.top>=h.bottom-1&&r.bottom<=innerHeight+1,headerTop:h.top}}""")
+       assert hit['height']>=43.9 and hit['fullyVisible'] and abs(hit['headerTop']-geom['headerTop'])<1,hit
+      d.locator('.r24112-dialog-content').evaluate('e=>e.scrollTop=0')
+      p.screenshot(path=str(out.parent/f'{lang}-drive-{width}x{height}.png'))
+     p.set_viewport_size({'width':w,'height':h})
     q=p.evaluate("()=>__mfwGoogleQA")
     assert q['configured'] and q['scope']=='https://www.googleapis.com/auth/drive.appdata' and q['include'] is False and q['prompt']=='select_account'
     assert [c['kind'] for c in q['calls']]==['about','files'] and all(c['method']=='GET' and c['authorized'] for c in q['calls']) and q['calls'][1]['scope']

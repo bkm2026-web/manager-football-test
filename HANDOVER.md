@@ -1,3 +1,13 @@
+# UAT hotfix — Google Drive landscape workspace
+Date: 2026-12-13. Test only. Base 524312382c69443048594c0591791151e7c5dc78; production HOLD.
+
+- Owner screenshot: connected Google account dialog used a generic two-column grid; the backups section was confined to half of the width and its actions were clipped at the bottom of short landscape screens.
+- Scoped the native Google Drive dialog to an independent, bounded vertical scroll body with fixed header, full-width slot grid, side-by-side backup/list actions, compact account band and full-width long remote/compare results. Hidden controls remain hidden; touch actions retain at least 44 CSS pixels. Applies to both entry and career-panel dialog hosts. No OAuth, Drive API, import, save or engine logic changed.
+- PWA release suffix driveux1; changed asset hashes and signature regenerated using the official block format, preserving the unchanged inventory and entry aliases.
+- Existing mock Google browser suite now checks actual connected dialog geometry, scrolling reachability and header stability at 812x369 and 732x292. Browser/physical Android checks are not yet confirmed at commit time. No user account data in tests. Production unchanged.
+
+---
+
 # UAT hotfix — Restore exported R22 gzip careers
 Date: 2026-12-13. Test only. Base f1e55912b2d4ad5b3cca15e643416e92ae9bf3ab; production HOLD.
 
