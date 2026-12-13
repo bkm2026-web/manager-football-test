@@ -37,6 +37,7 @@ try:
     assert row.locator('[data-mfw-rule3-current] b').inner_text() in ('500 seats','500 locuri')
     order=row.locator('[data-r23-act="club-invest"]');order.scroll_into_view_if_needed()
     assert order.is_enabled()
+    assert row.evaluate('e=>{const s=e.parentElement.querySelector("[data-mfw-stadium-services]");return !s||e.getBoundingClientRect().bottom<=s.getBoundingClientRect().top+1}')
     questions=[]
     def dismiss(q):questions.append(q.message);q.dismiss()
     p.once('dialog',dismiss);order.tap()

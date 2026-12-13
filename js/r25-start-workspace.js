@@ -7,7 +7,7 @@
  const english=()=>root.MFI18n?.getLanguage()==='en';
  const tr=(ro,en)=>english()?en:ro;
  const proxies=new WeakMap();
- let scheduled=false, activePicker=null, initialized=false;
+ let scheduled=false, activePicker=null, initialized=false, activeSettings=null;
  function labelFor(select) {
   if(select.id==='mf-language')return tr('Limbă','Language');
   if(select.id==='mf-currency')return tr('Monedă','Currency');
@@ -27,6 +27,11 @@
   const themeLabel=select.closest('label')?.querySelector('[data-mf-interface-label]');
   if(themeLabel&&themeLabel.textContent!==label)themeLabel.textContent=label;
  }
+ function focusSettingsReturn(button){
+  const fallback=doc.querySelector('#r23-panel [data-mfw128-shortcut="main"]')||doc.querySelector('[data-mfw-cx4-settings-launch]');
+  const target=button?.isConnected&&button.getClientRects().length?button:fallback;
+  if(target?.getClientRects().length)target.focus({preventScroll:true});
+ }
  function closePicker(restore=true) {
   if(!activePicker)return;
   const {dialog,button}=activePicker;
@@ -34,7 +39,7 @@
   button.setAttribute('aria-expanded','false');
   if(dialog.open)dialog.close();
   dialog.remove();
-  if(restore && button.isConnected)button.focus({preventScroll:true});
+  if(restore)focusSettingsReturn(button);
  }
  function openPicker(select,button) {
   closePicker(false);
@@ -61,7 +66,7 @@
     closePicker(false);
     if(changed){select.dispatchEvent(new root.Event('input',{bubbles:true}));select.dispatchEvent(new root.Event('change',{bubbles:true}));}
     schedule();
-    root.queueMicrotask(()=>{if(button.isConnected)button.focus({preventScroll:true});});
+    root.queueMicrotask(()=>focusSettingsReturn(button));
    });
    choices.append(choice);buttons.push(choice);
   }
@@ -83,6 +88,41 @@
   dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closePicker();});
   doc.body.append(dialog);activePicker={dialog,button};button.setAttribute('aria-expanded','true');dialog.showModal();
   (buttons.find(b=>b.getAttribute('aria-pressed')==='true'&&!b.disabled)||buttons.find(b=>!b.disabled)||back).focus({preventScroll:true});
+ }
+ function closeSettings(restore=true){
+  if(!activeSettings)return;
+  const {dialog,button}=activeSettings;activeSettings=null;
+  if(dialog.open)dialog.close();dialog.remove();
+  if(restore)focusSettingsReturn(button);
+ }
+ function openSettings(button){
+  closePicker(false);closeSettings(false);
+  const selects=[...doc.querySelectorAll('.mf-language-bar select')];
+  if(!selects.length)return;
+  const dialog=doc.createElement('dialog');dialog.className='r251032-global-picker mfw-cx4-settings';dialog.dataset.mfwCx4Settings='';
+  dialog.dataset.mfLanguage='';dialog.setAttribute('aria-label',tr('Setări','Settings'));
+  const head=doc.createElement('header'),title=doc.createElement('h2'),back=doc.createElement('button');
+  title.textContent=tr('Setări','Settings');back.type='button';back.className='r251032-picker-close';back.textContent=tr('Închide','Close');head.append(title,back);
+  const list=doc.createElement('div');list.className='r251032-global-options mfw-cx4-settings-list';
+  for(const select of selects){
+   const row=doc.createElement('button'),label=doc.createElement('span'),value=doc.createElement('b'),end=doc.createElement('i');
+   row.type='button';row.className='r251032-global-option';row.dataset.mfwCx4SettingsRow=select.id;row.disabled=select.disabled;label.textContent=labelFor(select);value.textContent=select.selectedOptions[0]?.textContent.trim()||'—';end.textContent='›';end.setAttribute('aria-hidden','true');
+   row.append(label,value,end);row.addEventListener('click',()=>{closeSettings(false);openPicker(select,button);});list.append(row);
+  }
+  dialog.append(head,list);back.addEventListener('click',()=>closeSettings());
+  dialog.addEventListener('cancel',e=>{e.preventDefault();closeSettings();});
+  dialog.addEventListener('close',()=>{if(activeSettings?.dialog===dialog)closeSettings();});
+  dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSettings();});
+  doc.body.append(dialog);activeSettings={dialog,button};dialog.showModal();(list.querySelector('button:not(:disabled)')||back).focus({preventScroll:true});
+ }
+ function compactPreferences(){
+  const bar=doc.querySelector('.mf-language-bar');if(!bar)return;
+  let launch=bar.querySelector('[data-mfw-cx4-settings-launch]');
+  if(!launch){launch=doc.createElement('button');launch.type='button';launch.className='r251032-global-trigger mfw-cx4-settings-launch';launch.dataset.mfwCx4SettingsLaunch='';launch.setAttribute('aria-haspopup','dialog');launch.addEventListener('click',()=>openSettings(launch));bar.append(launch);}
+  const title=tr('Setări','Settings'),language=doc.getElementById('mf-language')?.value?.toUpperCase()||'',currency=doc.getElementById('mf-currency')?.value||'';
+  const label=title+' · '+[language,currency].filter(Boolean).join(' / ');
+  if(launch.textContent!==label)launch.textContent=label;
+  launch.setAttribute('aria-label',title);
  }
  function enhanceSelect(select) {
   let button=proxies.get(select);
@@ -136,7 +176,7 @@
   scheduled=false;
   doc.body?.classList.add('r251032-start-enabled');
   for(const select of doc.querySelectorAll('.mf-language-bar select'))enhanceSelect(select);
-  compactEntry();measure();
+  compactPreferences();compactEntry();measure();
  }
  function schedule(){if(!scheduled){scheduled=true;root.queueMicrotask(refresh);}}
  function init(){
@@ -151,6 +191,6 @@
   doc.addEventListener('change',event=>{if(event.target.closest?.('.mf-language-bar'))schedule();});
   root.addEventListener('resize',measure);root.addEventListener('mfw-release-status',schedule);
  }
- root.MFWStartWorkspace=Object.freeze({refresh,closePicker});
+ root.MFWStartWorkspace=Object.freeze({refresh,closePicker,openSettings,closeSettings});
  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })(window);

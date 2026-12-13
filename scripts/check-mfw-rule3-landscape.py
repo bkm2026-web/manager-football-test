@@ -57,6 +57,41 @@ try:
     # Generate a league and an actual eligible cup fixture via the real commands.
     calendar_expected=p.evaluate("""keys=>{const C=MFR23Career,make=()=>C.createCurrent({country:'ROU',manager:'QA',name:'Q',seed:42,color:'#15803d'}),go=(s,type,p={})=>C.commandCurrent(s,{type,...p});let s=make();while(!C.fixture(s))s=go(go(s,'bye'),'next');let cup=s;while(cup.phase==='ready'){cup=go(C.fixture(cup)?go(cup,'kickoff',{mode:'full'}):go(cup,'bye'),'next');}const kind=C.worldNavigation(cup).next[0];if(!kind)throw Error('Missing actual cup');cup=go(cup,'cup-open',{kind});if(!C.cupFixture(cup))throw Error('Missing user cup fixture');localStorage.setItem(keys[0],C.pack(s));localStorage.setItem(keys[1],C.pack(cup));window.dispatchEvent(new StorageEvent('storage',{key:null}));return C.calendar(s);}""",h.SLOT_KEYS)
     before=raw(p)
+    # CX4: actual settings, three-step founder, and manage list on the start screen.
+    launch=p.locator('[data-mfw-cx4-settings-launch]')
+    launch.wait_for()
+    launch.tap()
+    settings=p.locator('dialog[data-mfw-cx4-settings][open]')
+    settings.wait_for()
+    assert settings.locator('[data-mfw-cx4-settings-row]').count()==3
+    settings.locator('[data-mfw-cx4-settings-row="mf-language"]').tap()
+    picker=p.locator('dialog.r251032-global-picker[data-r251041-select="mf-language"][open]')
+    picker.wait_for()
+    picker.locator(f'[data-r251032-value="{lang}"]').tap()
+    picker.wait_for(state='hidden')
+    assert raw(p)==before
+    p.screenshot(path=str(out.parent/(lang+'-cx4-entry.png')))
+    p.locator('#r23-entry [data-r23-slot="3"]').tap()
+    founder=p.locator('#r23-found[data-mfw-cx4-founder]')
+    founder.wait_for()
+    assert founder.locator('[data-r2411-step]').evaluate_all('els=>els.map(e=>e.dataset.r2411Step)')==['identity','badge','kits']
+    founder.locator('[data-r2411-step="badge"]').tap()
+    assert founder.locator('[data-r2411-section="badge"]').is_visible()
+    assert founder.locator('[data-r2411-section="colors"]').is_visible()
+    founder.locator('[data-r2411-step="kits"]').tap()
+    assert founder.locator('[data-r2411-section="kits"]').is_visible()
+    founder.locator('[data-r2411-step="identity"]').tap()
+    p.screenshot(path=str(out.parent/(lang+'-cx4-founder.png')))
+    p.locator('#r23-panel > .r23-top [data-r23-act="close"]').tap()
+    assert raw(p)==before
+    p.locator('#r23-entry [data-r23-manage-slot="1"]').tap()
+    manage=p.locator('.r251032-manage')
+    manage.wait_for()
+    assert manage.locator('[data-mfw-cx4-manage-list] > article').count()==4
+    assert manage.locator('[data-mfw-cx4-manage-list]').evaluate('e=>getComputedStyle(e).flexDirection')=='column'
+    p.screenshot(path=str(out.parent/(lang+'-cx4-manage.png')))
+    p.locator('#r23-panel > .r23-top [data-r23-act="close"]').tap()
+    assert raw(p)==before
     p.locator('#r23-entry [data-r23-slot="1"]').tap()
     assert p.locator('.r251032-career-rail:visible').count()==0
     p.locator('[data-mfw128-shortcut="main"]').tap()
@@ -69,6 +104,13 @@ try:
     assert all(rects[i]['y']>=rects[i-1]['y']+43 for i in range(1,len(rects))),rects
     p.screenshot(path=str(out.parent/(lang+'-cx1-main-menu.png')))
     menu.locator('header button').tap();menu.wait_for(state='hidden')
+    assert raw(p)==before
+    p.locator('[data-mfw128-shortcut="main"]').tap()
+    menu=p.locator('dialog[data-mfw-cx1-menu="main"][open]')
+    menu.locator('[data-mfw128-option="settings"]').tap()
+    settings=p.locator('dialog[data-mfw-cx4-settings][open]');settings.wait_for()
+    assert settings.locator('[data-mfw-cx4-settings-row]').count()==3
+    settings.locator('header button').tap()
     assert raw(p)==before
     # CX2: real home data, at most three priority actions, no duplicate dashboard cards.
     nav(p,'home');home=p.locator('[data-mfw-cx2-home]');home.wait_for()

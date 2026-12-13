@@ -50,7 +50,8 @@ try:
     assert candidates.locator('.mfw-cx3-facts').count()==2
     for row in candidates.all():
      target=row.locator('button');assert target.bounding_box()['height']>=43.9
-     assert row.locator('div').inner_text().strip()
+     assert row.locator(':scope > div').inner_text().strip()
+     assert row.locator('.mfw-cx3-facts > div').count()==6
     target=candidates.nth(1).locator('button');target.scroll_into_view_if_needed()
     p.screenshot(path=str(out.parent/f'medical-options-{lang}.png'))
     old=state(p);questions=[]
