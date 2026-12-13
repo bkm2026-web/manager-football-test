@@ -61,6 +61,25 @@ try:
     d,g=opened(p,'match:help');assert d.locator('.r24112-dialog-content').inner_text().strip()
     back(d);assert raw(p)==before
     ok(lang+' match help',bodyHeight=g['height'])
+    # AX02: compare the actual plan and estimate, with read-only preparation.
+    p.locator('[data-mfw126-command="prepare"]').tap()
+    d,g=opened(p,'match:more')
+    section(p,d.locator('[data-r251032-page-button="match:section:ax02-opponent"]'))
+    scout=d.locator('[data-ax02-opponent]:visible');scout.wait_for()
+    expected=p.evaluate("""k=>{const C=MFR23Career,M=MFR23Match,s=C.unpack(localStorage.getItem(k)),q=C.opponentPlan(s,C.opponent(s));return {formation:[M.shapeOf(s.tactics),M.shapeOf(q)],build:[s.tactics.build,q.build],press:[s.tactics.press,q.press],line:[s.tactics.line,q.line]};}""",h.SLOT_KEYS[0])
+    for key,pair in expected.items():
+     row=scout.locator(f'[data-ax02-tactic="{key}"]')
+     assert [row.get_attribute('data-own'),row.get_attribute('data-opponent')]==pair
+    proposal=scout.locator('[data-r23-act="ax02-apply"]')
+    if proposal.count():
+     p.once('dialog',lambda msg:msg.dismiss())
+     proposal.tap()
+     assert raw(p)==before
+    p.screenshot(path=str(out.parent/f'ax02-opponent-{lang}.png'))
+    assert raw(p)==before
+    back(d)
+    ok(lang+' AX02 actual opponent comparison and read-only/cancel preparation')
+
     nav(p,'table');p.locator('.mfw-cc1-primary [data-mfw129-value="competitions"]').tap();p.locator('[data-mfw129-choose]').tap()
     d,g=opened(p,'competition:choose')
     d.locator('[data-mfw129-action="kind"][data-mfw129-value="youth"]').tap()
@@ -84,6 +103,20 @@ try:
     ok(lang+' full simulation and other slots untouched',bodyHeight=g['height'])
     # AX01: a separate identical fixture exercises native live actions.
     nav(p,'close');p.locator('#r23-entry [data-r23-slot="2"]').tap();nav(p,'match')
+    p.locator('[data-mfw126-command="prepare"]').tap()
+    d,g=opened(p,'match:more')
+    section(p,d.locator('[data-r251032-page-button="match:section:ax02-opponent"]'))
+    scout=d.locator('[data-ax02-opponent]:visible')
+    proposal=scout.locator('[data-r23-act="ax02-apply"]')
+    if proposal.count():
+     value=proposal.get_attribute('data-ax02-value')
+     prior=raw(p)
+     p.once('dialog',lambda msg:msg.accept())
+     proposal.tap()
+     p.wait_for_function("([k,v])=>MFR23Career.unpack(localStorage.getItem(k)).tactics.build===v",arg=[h.SLOT_KEYS[1],value])
+     assert raw(p)[0]==prior[0] and raw(p)[2:]==prior[2:]
+     ok(lang+' AX02 native plan acceptance and slot isolation')
+    d=p.locator('dialog[data-r24112-key="match:more"][open]');back(d)
     p.locator('[data-mfw126-command="play"]').tap()
     p.wait_for_function("k=>['live','half'].includes(MFR23Career.unpack(localStorage.getItem(k)).phase)",arg=h.SLOT_KEYS[1])
     live=p.locator('[data-ax01-workspace]:visible');live.wait_for()
