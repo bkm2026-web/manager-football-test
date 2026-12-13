@@ -166,6 +166,40 @@
   setText(section.querySelector('[data-fr03-storage-status]'),descriptions[state.storageState]||descriptions.unknown);
   const persist=section.querySelector('[data-fr03-persist]');setText(persist,state.storageBusy?tr('Se verifică…','Checking…'):tr('Protejează stocarea locală','Protect local storage'));const hidePersist=!state.canPersist&&!state.storageBusy;if(persist.hidden!==hidePersist)persist.hidden=hidePersist;if(persist.disabled!==!state.canPersist)persist.disabled=!state.canPersist;
  }
+ // R22 continuity: explicit historical recovery, never a new current-career engine.
+ function legacyRecoveryControls(body){
+  if(!body)return;
+  let section=body.querySelector('[data-mfw-r22-recovery]');
+  if(!section){
+   section=doc.createElement('section');section.dataset.mfwR22Recovery='';
+   const heading=doc.createElement('h3');heading.dataset.mfwR22Title='';
+   const note=doc.createElement('p');note.className='r23-note';note.dataset.mfwR22Note='';
+   const link=doc.createElement('a');link.className='r23-btn';link.dataset.mfwR22Open='';link.href='./index.html?recovery=1';
+   section.append(heading,note,link);body.append(section);
+  }
+  setText(section.querySelector('[data-mfw-r22-title]'),tr('Cariere din versiunile anterioare (R22)','Careers from older versions (R22)'));
+  setText(section.querySelector('[data-mfw-r22-note]'),tr('Sloturile noi sunt separate: o carieră R22 nu este convertită automat. Verifică și exportă salvările vechi în modul de recuperare. Deschiderea acestuia poate actualiza salvarea istorică prin rutina existentă; păstrează o copie de siguranță. Nu șterge datele site-ului.','The new slots are separate: an R22 career is not automatically converted. Check and export older saves in recovery mode. Opening it may update a historical save through the existing load routine; keep a backup. Do not clear site data.'));
+  setText(section.querySelector('[data-mfw-r22-open]'),tr('Deschide recuperarea R22','Open R22 recovery'));
+ }
+ function legacyRecoveryReturn(){
+  if(new URLSearchParams(root.location.search).get('recovery')!=='1')return;
+  const bar=doc.querySelector('.mf-language-bar');if(!bar)return;
+  let back=bar.querySelector('[data-mfw-r22-return]');
+  if(!back){
+   back=doc.createElement('button');back.type='button';back.className='r251032-global-trigger';back.dataset.mfwR22Return='';
+   back.addEventListener('click',async()=>{
+    if(back.disabled)return;
+    if(!root.confirm(tr('Revii la MFW actual? Carierele R22 rămân separate.','Return to current MFW? R22 careers remain separate.')))return;
+    back.disabled=true;
+    try{
+     if(root.mfCanPlay2915?.())await root.mfAwaitLocal2915?.();
+     root.location.assign('./index.html');
+    }catch(_){back.disabled=false;root.alert(tr('Salvarea R22 nu a fost confirmată. Exportă copia și reîncearcă.','The R22 save could not be confirmed. Export a copy and retry.'));}
+   });
+   bar.append(back);
+  }
+  setText(back,tr('Revino la MFW actual','Return to current MFW'));
+ }
  function compactEntry() {
   const entry=doc.getElementById('r23-entry');if(!entry)return;
   entry.classList.add('r251032-entry');
@@ -186,7 +220,7 @@
   const help=entry.querySelector('.r24112-entry-help');
   if(help){
    const release=root.MFWRelease, state=release?.status();
-   const text=state?.waiting?tr('Actualizare MFW','MFW update'):tr('Salvări și ajutor','Saves & help');
+   const text=state?.waiting?tr('Actualizare MFW','MFW update'):tr('Salvări și recuperare','Saves & recovery');
    if(help.textContent!==text)help.textContent=text;
    const dialog=help.closest('.r249-careers')?.querySelector('dialog.r24112-menu-dialog');
    const body=dialog?.querySelector('.r24112-dialog-content');
@@ -199,6 +233,7 @@
      const action=area.querySelector('[data-r25105-update]');setText(action,state.waiting?tr('Actualizează MFW','Update MFW'):tr('Verifică actualizări','Check updates'));const disabled=state.updating||state.state==='checking';if(action.disabled!==disabled)action.disabled=disabled;
     }
    }
+   legacyRecoveryControls(body);
    deviceControls(body);
   }
  }
@@ -206,7 +241,7 @@
   scheduled=false;
   doc.body?.classList.add('r251032-start-enabled');
   for(const select of doc.querySelectorAll('.mf-language-bar select'))enhanceSelect(select);
-  compactPreferences();compactEntry();measure();
+  compactPreferences();compactEntry();legacyRecoveryReturn();measure();
  }
  function schedule(){if(!scheduled){scheduled=true;root.queueMicrotask(refresh);}}
  function init(){

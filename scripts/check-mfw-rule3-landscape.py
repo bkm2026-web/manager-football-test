@@ -58,6 +58,23 @@ try:
     # Generate a league and an actual eligible cup fixture via the real commands.
     calendar_expected=p.evaluate("""keys=>{const C=MFR23Career,make=()=>C.createCurrent({country:'ROU',manager:'QA',name:'Q',seed:42,color:'#15803d'}),go=(s,type,p={})=>C.commandCurrent(s,{type,...p});let s=make();while(!C.fixture(s))s=go(go(s,'bye'),'next');let cup=s;while(cup.phase==='ready'){cup=go(C.fixture(cup)?go(cup,'kickoff',{mode:'full'}):go(cup,'bye'),'next');}const kind=C.worldNavigation(cup).next[0];if(!kind)throw Error('Missing actual cup');cup=go(cup,'cup-open',{kind});if(!C.cupFixture(cup))throw Error('Missing user cup fixture');localStorage.setItem(keys[0],C.pack(s));localStorage.setItem(keys[1],C.pack(cup));window.dispatchEvent(new StorageEvent('storage',{key:null}));return C.calendar(s);}""",h.SLOT_KEYS)
     before=raw(p)
+    # R22 entry: visible recovery for local and cloud-only returning users.
+    old_keys=['manager-fotbal-v1','manager-fotbal-v2']+['manager-fotbal-v2-s'+str(i) for i in range(2,7)]
+    old_before=p.evaluate('keys=>keys.map(k=>localStorage.getItem(k))',old_keys)
+    help_button=p.locator('#r23-entry .r24112-entry-help')
+    help_button.tap()
+    help_dialog=p.locator('#r23-entry dialog.r24112-menu-dialog[open]')
+    recovery=help_dialog.locator('[data-mfw-r22-recovery]')
+    assert recovery.is_visible()
+    link=recovery.locator('[data-mfw-r22-open]')
+    assert link.get_attribute('href')=='./index.html?recovery=1'
+    assert link.inner_text()==('Deschide recuperarea R22' if lang=='ro' else 'Open R22 recovery')
+    assert 'nu este convertită automat' in recovery.inner_text() if lang=='ro' else 'not automatically converted' in recovery.inner_text()
+    help_dialog.locator('header button').tap()
+    help_dialog.wait_for(state='hidden')
+    assert raw(p)==before
+    assert p.evaluate('keys=>keys.map(k=>localStorage.getItem(k))',old_keys)==old_before
+    report['checks'].append({'screen':lang+'-r22-recovery-entry','status':'PASS','navigation':'link inspected, not historical boot'})
     # CX4: actual settings, three-step founder, and manage list on the start screen.
     launch=p.locator('[data-mfw-cx4-settings-launch]')
     launch.wait_for()
