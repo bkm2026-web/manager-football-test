@@ -135,6 +135,10 @@ function investmentView(s,m,k){
  const level=m.levels[k],three=tierDecision(s,k),to=nextLevel(k,level,three),down=lowerLevel(k,level,three),cost=to===null?null:upgradeCost(k,level,to);
  return {target:k,level,max:specs[k].max,visibleLevel:three?visibleLevel(k,level):level,visibleMax:three?3:specs[k].max,nextVisibleLevel:to===null?null:three?visibleLevel(k,to):to,ruleOf3:three,cost,delta:to===null?0:to-level,affordable:cost!==null&&cost<=spendable(s),...(s.clubAdvanced?{days:to===null?0:upgradeDays(k,level,to),busy:m.pending.has(group(k))}:{}),...(s.finance?.economyStartDay!==undefined?{extraUpkeep:(to===null?0:to-level)*upkeepRates[k],downUpkeep:(down===null?0:level-down)*upkeepRates[k],downVisibleLevel:down===null?null:three?visibleLevel(k,down):down,canDownsize:!!s.clubAdvanced&&down!==null&&!m.pending.has(group(k))&&!(k==='coach'&&level===1&&specialist(s))&&!(k==='physio'&&level===1&&B.medicalSpecialist(s,dayOf(s)))}:{})};
 }
+// Advisory only: earliest possible completion of already paid projects.
+function pendingUpkeep(c,dueDay){
+ return (c.advanced?.projects||[]).reduce((sum,p)=>sum+(p.dueDay<dueDay?(p.level-c.levels[p.target])*upkeepRates[p.target]:0),0);
+}
 const dayOf=s=>B.clock(s).day;
 // Separate comparison only; conservative finance outlook still excludes bonuses.
 function commercialView(s,m,day,contract){
@@ -151,5 +155,5 @@ function commercialView(s,m,day,contract){
  return {dues,home,games,attendance,received,offers:plans.map(x=>({...x,...compare(x)})),active:contract?compare(contract):null};
 }
 function view(s){if(!s.clubBasic)return null;const m=model(s),c=s.clubBasic,day=B.clock(s).day,contract=m.contracts.get(yr(day)),stadium=investmentView(s,m,'stadium'),nextCapacity=stadium.cost===null?null:capacity({stadium:m.levels.stadium+stadium.delta});const commercial=attendanceBoundary(s)?commercialView(s,m,day,contract):null;return {nextCapacity,ruleOf3:ruleOf3Boundary(s),...(commercial?{commercial}:{}),advanced:advancedView(s,m,day),levels:{...m.levels},capacity:capacity(m.levels),supporters:m.fans,stadiumProjection:stadium.cost!==null?stadiumProjection(capacity(m.levels),m.fans,ticketPrice(s),stadium.cost,nextCapacity):null,reputation:m.reputation,lastAttendance:m.lastAttendance,...(servicesBoundary(s)?{services:servicesView(s,m,day)}:{}),canManage:mutable(s),investments:Object.keys(specs).filter(k=>k!=='services').map(k=>investmentView(s,m,k)),sponsor:contract?{...contract,expiresSeason:yr(day)}:null,sponsors:commercial?commercial.offers:sponsorPlans(s).map(plan=>offer(plan,m.reputation,s)),recentInvestments:c.events.filter(e=>e.kind==='investment').slice(-5).reverse(),trainingBonus:(m.levels.training-1)*10+m.levels.coach*10,injuryReduction:(m.levels.medical-1)+m.levels.physio*2,academyBonus:(m.levels.academy-1)*2,scoutingLevel:m.levels.scout};}
-return Object.freeze({VERSION,academyCost,academyUpkeep,commercialBaseline,spendable,upkeepSchedule,stadiumProjection,visibleLevel,ruleOf3Boundary,ruleOf3Edition,servicesEdition,serviceReceipt,attendanceEdition,attendanceBoundary,attendanceReceipt,advancedBoundary,coachRate,boundary,enable,command,advance,validate,finance,view});
+return Object.freeze({VERSION,academyCost,academyUpkeep,commercialBaseline,spendable,upkeepSchedule,pendingUpkeep,stadiumProjection,visibleLevel,ruleOf3Boundary,ruleOf3Edition,servicesEdition,serviceReceipt,attendanceEdition,attendanceBoundary,attendanceReceipt,advancedBoundary,coachRate,boundary,enable,command,advance,validate,finance,view});
 });

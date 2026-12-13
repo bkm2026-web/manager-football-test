@@ -34,6 +34,8 @@ try:
     def dismiss(q):questions.append(q.message);q.dismiss()
     p.once('dialog',dismiss);order.tap()
     assert raw(p)==before and questions and 'Rule of 3' in questions[0]
+    assert ('Întreținere suplimentară' if lang=='ro' else 'Extra upkeep for pending projects') in questions[0]
+    assert ('Risc financiar:' if lang=='ro' else 'Financial risk:') in questions[0]
     p.once('dialog',lambda q:q.accept());order.tap()
     p.wait_for_function('k=>MFR23Career.unpack(localStorage.getItem(k)).clubBasic.events.some(e=>e.ruleOf3===1)',arg=h.SLOT_KEYS[0])
     after=raw(p);assert after[1:]==before[1:]

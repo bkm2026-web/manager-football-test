@@ -109,20 +109,20 @@ function view(s){if(!s.finance)return null;const f=s.finance,clock=B.clock(s),st
  const due=(Math.floor(f.throughDay/PERIOD)+1)*PERIOD,contract=H.view(s)?.sponsor,terms=periodTerms(s),t=terms(due),operationsArrears=operatingDebt(s,terms),periodWages=s.squad?Object.values(s.squad.players).reduce((n,p)=>n+p.wage,0):0,periodExpense=t.operating+periodWages,sponsorIncome=contract&&yearOf(due)===contract.expiresSeason?contract.period:0;return {version:VERSION,balance:f.balance,available:available(s),reserve:periodExpense+(s.squad?.arrears||0)+operationsArrears,operationsArrears,openingCash:f.openingCash,seasonIncome:income,seasonExpense:expense,nextDueDay:due,nextDueSeason:Math.floor((due-1)/B.SEASON_DAYS)+1,nextDueSeasonDay:(due-1)%B.SEASON_DAYS+1,periodIncome:t.income+sponsorIncome,periodExpense,...(f.economyStartDay!==undefined?{economyStartDay:f.economyStartDay,centralIncome:t.income,sponsorIncome,periodOperatingCost:t.operating,operatingBase:t.base,upkeep:t.upkeep,periodWages,periodNet:t.income+sponsorIncome-periodExpense}:{}),...(s.squad?{wageArrears:s.squad.arrears}:{}),recent:f.entries.slice(-8).reverse().map(e=>({...e}))};}
 // R25.10: fixed-input planning scenario, not a financial ledger or a prediction of results.
 // Only the present season, confirmed league home fixtures and existing recurring terms.
-function outlook(s){
+function outlook(s,withPending=false){
  if(!s.finance||s.basicEdition!==1||!s.clubBasic)return null;
  const f=view(s),c=H.view(s),clock=B.clock(s),end=clock.season*B.SEASON_DAYS,terms=periodTerms(s);
- const days=[];let receipts=0,costs=0,home=0,dues=0;
+ const days=[];let receipts=0,costs=0,home=0,dues=0,pendingCosts=0;
  const ticket=2*Math.min(c.capacity,c.supporters)+(c.services?.level?c.services.perHome:0); // Unified Basic/Advanced ticket price in r24-club.
  for(const x of B.calendar(s))if(x.competition==='league'&&x.fixture?.home===s.clubId&&!x.result&&x.day>=clock.day&&x.day<=end){home++;receipts+=ticket;days.push({day:x.day,order:1,amount:ticket});}
  let arrears=f.operationsArrears+(f.wageArrears||0);
- for(let d=f.nextDueDay;d<=end;d+=PERIOD){const t=terms(d),income=t.income+(c.sponsor&&c.sponsor.day<d?c.sponsor.period:0),cost=t.operating+(f.periodWages??f.periodExpense-OPERATIONS)+arrears;arrears=0;dues++;receipts+=income;costs+=cost;days.push({day:d,order:0,amount:income-cost});}
+ for(let d=f.nextDueDay;d<=end;d+=PERIOD){const t=terms(d),extra=withPending&&policyActive(s,d)?H.pendingUpkeep(c,d):0,income=t.income+(c.sponsor&&c.sponsor.day<d?c.sponsor.period:0),cost=t.operating+extra+(f.periodWages??f.periodExpense-OPERATIONS)+arrears;pendingCosts+=extra;arrears=0;dues++;receipts+=income;costs+=cost;days.push({day:d,order:0,amount:income-cost});}
  // If there is no further due before rollover, existing arrears still count as an obligation.
  if(arrears){costs+=arrears;days.push({day:end,order:0,amount:-arrears});}
  days.sort((a,b)=>a.day-b.day||a.order-b.order);
  let cash=f.balance,low=cash,lowDay=clock.day;
  for(const e of days){cash+=e.amount;if(cash<low){low=cash;lowDay=e.day;}}
- return {throughDay:end,home,dues,receipts,costs,net:receipts-costs,closing:cash,low,lowDay,shortfall:Math.max(0,-low)};
+ return {throughDay:end,home,dues,receipts,costs,net:receipts-costs,closing:cash,low,lowDay,shortfall:Math.max(0,-low),...(withPending?{pendingCosts}: {})};
 }
 return Object.freeze({VERSION,PERIOD,SUPPORT,OPERATIONS,leagueTerms,payObligation,commercialTerms,clubProjection,economyBoundary,enableEconomy,boundary,enable,advance,validate,view,outlook,available,gate,prize});
 });

@@ -38,6 +38,7 @@ try:
     p.once('dialog',dismiss);order.tap()
     assert raw(p)==before and questions
     assert ('formatul' if lang=='ro' else 'save format') in questions[0]
+    assert ('Risc financiar:' if lang=='ro' else 'Financial risk:') in questions[0]
     old=state(p);p.once('dialog',lambda q:q.accept());order.tap()
     p.wait_for_function('k=>MFR23Career.unpack(localStorage.getItem(k)).clubBasic.events.some(e=>e.kind==="sponsor"&&e.plan==="attendance")',arg=h.SLOT_KEYS[0])
     new=state(p);assert new['rev']==old['rev']+1 and new['finance']==old['finance']
