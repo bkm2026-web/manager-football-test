@@ -1983,3 +1983,9 @@ body.mf-manager-only #r23-panel .mfw-uat12-breakdown .r24121-money-breakdown>div
 
 body.mf-manager-only #r23-panel .mfw-uat12-projection{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr));gap:3px 6px;font-size:.72rem;line-height:1.2;font-variant-numeric:tabular-nums}
 body.mf-manager-only #r23-panel .mfw-uat12-projection span{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+
+/* UAT13: three dashboard zones; mobile keeps match and status together. */
+body.mf-manager-only #r23-panel [data-uat13-home] .r24121-priority>.r23-btn{max-width:48%;white-space:normal!important;text-align:center;align-self:center;overflow-wrap:anywhere}
+body.mf-manager-only #r23-panel [data-uat13-home] [data-uat13-shortfall]:not([data-uat13-shortfall="0"]):not([data-uat13-shortfall=""]) .mfw-cx2-row-fact>small{font-weight:650}
+body.mf-manager-only #r23-panel [data-uat13-home] .mfw-cx2-home-actions>.r23-btn{flex:1 1 92px!important;white-space:normal!important;min-width:0!important;text-align:center}
+@media(min-width:1200px) and (min-height:500px) and (orientation:landscape){html body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>[data-uat13-home]{grid-template-columns:minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,1fr)!important;grid-template-areas:'match priorities summary'!important;grid-template-rows:auto!important;align-items:stretch!important;gap:8px!important}}

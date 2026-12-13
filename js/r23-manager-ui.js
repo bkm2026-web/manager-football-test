@@ -1024,6 +1024,17 @@ function ax12DelegationLabel(mode){
  return ({manual:tr('Manual','Manual'),mixed:tr('Mixt','Mixed'),auto:tr('Automat','Automatic')})[mode]||'—';
 }
 
+// UAT13: only actionable topics compete for the three dashboard slots. Other updates stay in the Inbox.
+function uat13PriorityActions(groups,autoTraining,closing){
+ const order=closing?['finance','contracts','availability','training','sponsor']:['finance','availability','contracts','training','sponsor'];
+ const actions=groups.filter(g=>order.includes(g.kind)&&!(g.kind==='training'&&autoTraining)).slice().sort((a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind)||a.index-b.index);
+ return {actions,visible:actions.slice(0,3),other:groups.length-actions.length};
+}
+function uat13CashAfterDue(f){
+ if(!f)return null;
+ const net=f.balance+f.periodIncome-f.reserve;
+ return {cash:Math.max(0,net),shortfall:Math.max(0,-net)};
+}
 function dashboard(s){
  const u=C.user(s),rows=C.table(s),own=rows.find(x=>x.id===C.USER),o=C.overview(s),f=C.finance(s),players=u.players,ctx=homeMatchContext(s);
  const {cup,phase,match,ownSide,opponent,score,live}=ctx,brief=readView(s,'briefing'),growth=C.clubJourney(s);
@@ -1034,14 +1045,18 @@ function dashboard(s){
  const fixture=opponent?`<div class="mfw-cx2-fixture"><span>${crest(u.name,s.color,true,s.identity)}<b title="${esc(u.name)}">${esc(u.name)}</b></span><strong data-r24121-match-score="${score?ownSide:''}">${result}</strong><span>${crest(opponent.name)}<b title="${esc(opponent.name)}">${esc(opponent.name)}</b></span></div>`:`<p class="mfw-cx2-no-match">${phase==='complete'?esc(slotContext(s)):tr('Fără meci confirmat pentru club în această etapă.','No confirmed club fixture in this round.')}</p>`;
  const labels={availability:tr('Disponibilitatea lotului','Squad availability'),'wage-arrears':tr('Salarii restante','Unpaid wages'),'next-due':tr('Scadență financiară','Financial due date'),contracts:tr('Contracte care expiră','Expiring contracts'),market:tr('Fereastra de transferuri','Transfer window'),sponsor:tr('Alege un sponsor','Choose a sponsor'),'cup-result':tr('Rezultatul cupei','Cup result')};
  const summary=m=>m.kind==='next-due'?(m.amount>0?tr('Deficit estimat','Estimated shortfall')+' '+euro(m.amount):tr('Restanțe operaționale','Operating arrears')+' '+euro(m.operationsArrears||0)):m.kind==='availability'?[m.name,m.injuryDays?m.injuryDays+' '+tr('zile accidentare','days injured'):null,m.registered===false?tr('Neînscris','Not registered'):null,m.suspended?tr('Suspendat','Suspended'):null].filter(Boolean).join(' · '):m.amount?euro(m.amount):m.count?m.count+' '+tr('jucători','players'):m.clubName||m.name||'';
- const advice=growthTrainingAdvice(s,brief.training),groups=ax12PriorityGroups(brief.messages,!!advice),delegation=ax12DelegationMode(C.management(s));
+ const advice=growthTrainingAdvice(s,brief.training),groups=ax12PriorityGroups(brief.messages,!!advice),management=C.management(s),delegation=ax12DelegationMode(management),priorities=uat13PriorityActions(groups,!!management?.autoTraining,s.phase==='complete');
  const priorityRow=g=>{
-  if(g.kind==='training')return advice;
+  if(g.kind==='training')return advice.replace('data-mfw-growth-advice=','data-ax12-priority="training" data-mfw-growth-advice=');
   const m=g.messages[0],n=g.messages.length;
   let label=labels[m.kind]||tr('Informare','Update'),detail=summary(m),link=briefingLink(s,m);
-  if(g.kind==='finance'&&n>1){
-   label=tr('Situație financiară','Financial situation');detail=g.messages.map(summary).filter(Boolean).join(' · ');
+  if(g.kind==='finance'){
+   label=tr('Scadență și restanțe','Due date and arrears');const cash=uat13CashAfterDue(f),arrears=(f?.operationsArrears||0)+(f?.wageArrears||0);detail=[cash?.shortfall?tr('Deficit estimat','Estimated shortfall')+' '+euro(cash.shortfall):'',arrears?tr('Restanțe','Arrears')+' '+euro(arrears):''].filter(Boolean).join(' · ')||g.messages.map(summary).filter(Boolean).join(' · ');
    link=contextLink('finance',tr('Vezi scadența','Review due date'));
+  }else if(g.kind==='sponsor'){
+   label=tr('Alege sponsorul (opțional)','Choose sponsor (optional)');detail=tr('Basic se semnează automat la etapa eligibilă.','Basic signs automatically at the eligible round.');
+  }else if(g.kind==='contracts'){
+   detail=(m.count||0)+' '+tr('jucători · final S','players · end S')+m.deadlineSeason;
   }else if(g.kind==='availability'&&n>1){
    const unregistered=g.messages.filter(z=>z.registered===false).length;
    detail=n+' '+tr('jucători indisponibili','unavailable players')+(unregistered?' · '+unregistered+' '+tr('neînscriși','unregistered'):'');
@@ -1049,22 +1064,22 @@ function dashboard(s){
   }
   return '<div class="r24121-priority mfw-cx2-priority" data-r24121-priority="'+g.index+'" data-ax12-priority="'+esc(g.kind)+'" data-ax12-count="'+n+'"><span><b>'+esc(label)+'</b>'+(detail?'<small>'+esc(detail)+'</small>':'')+'</span>'+link+'</div>';
  };
- const visible=groups.slice(0,3).map(priorityRow);
+ const visible=priorities.visible.map(priorityRow);
 
  const objective=growth.goal.finished?(growth.goal.status==='achieved'?tr('Obiectiv atins','Target achieved'):tr('Obiectiv neîndeplinit','Target missed')):tr('Obiectiv: loc','Target: position')+' '+o.targetRank;
  const rank=(o.rank??'—')+'/'+rows.length+' · '+(own?.pts??0)+' '+tr('pct','pts');
- const due=f?euro(f.reserve):'—',dueNote=f?sportingDate(f.nextDueDay)+((f.operationsArrears||0)+(f.wageArrears||0)>0?' · '+tr('Restanțe','Arrears')+' '+euro((f.operationsArrears||0)+(f.wageArrears||0)):''):tr('Vezi situația financiară','View financial position');
- return `<div class="r2482-dashboard mfw-cx2-home" data-r2482-dashboard data-mfw-cx2-home>
- <section class="r23-card r2482-next mfw-cx2-home-match" data-r2482-next>
+ const cash=uat13CashAfterDue(f),due=cash?euro(cash.cash):'—',dueNote=f?sportingDate(f.nextDueDay)+' · '+tr('De achitat','Due')+' '+euro(f.reserve)+(cash.shortfall?' · '+tr('Deficit','Shortfall')+' '+euro(cash.shortfall):''):tr('Vezi situația financiară','View financial position');
+ return `<div class="r2482-dashboard mfw-cx2-home" data-r2482-dashboard data-mfw-cx2-home data-uat13-home>
+ <section class="r23-card r2482-next mfw-cx2-home-match" data-r2482-next data-uat13-phase="${esc(phase)}">
  <header class="mfw-cx2-home-heading"><h2>${esc(ctx.title)}</h2><span>${esc(meta)}</span></header>
  ${fixture}
  <div class="mfw-cx2-home-actions">${button('tab',ctx.action,true,'data-r23-tab="match"')}${dashLink('table',tr('Calendar','Schedule'),'r24101-calendar')}</div>
  </section>
- <section class="r23-card r24121-priorities mfw-cx2-home-priorities"><header class="mfw-cx2-home-heading"><h2>${tr('De urmărit acum','Current priorities')}</h2><span data-ax12-priority-total="${groups.length}">${groups.length?visible.length+'/'+groups.length+' '+tr('teme','topics'):''}</span></header><div class="r24121-priority-list">${visible.join('')||`<p class="r23-note">${tr('Nu ai acțiuni prioritare în acest moment.','No current priority actions.')}</p>`}</div><div class="mfw-ax12-home-footer">${dashLink('messages',tr('Toate informările','All updates'))}${delegation?button('tab',tr('Delegare','Delegation')+': '+ax12DelegationLabel(delegation.mode),false,`data-r23-tab="squad" data-r24101-jump="r24101-tools" data-ax12-home-mode="${delegation.mode}"`):''}</div></section>
+ <section class="r23-card r24121-priorities mfw-cx2-home-priorities"><header class="mfw-cx2-home-heading"><h2>${tr('De urmărit acum','Current priorities')}</h2><span data-ax12-priority-total="${priorities.actions.length}" data-uat13-other="${priorities.other}">${priorities.actions.length?visible.length+'/'+priorities.actions.length+' '+tr('acțiuni','actions'):tr('Nicio acțiune','No actions')}</span></header><div class="r24121-priority-list">${visible.join('')||`<p class="r23-note">${tr('Nu ai acțiuni prioritare în acest moment.','No current priority actions.')}</p>`}</div><div class="mfw-ax12-home-footer">${dashLink('messages',tr('Toate informările','All updates')+(priorities.other?' ('+priorities.other+' '+tr('teme','topics')+')':''))}${delegation?button('tab',tr('Delegare','Delegation')+': '+ax12DelegationLabel(delegation.mode),false,`data-r23-tab="squad" data-r24101-jump="r24101-tools" data-ax12-home-mode="${delegation.mode}"`):''}</div></section>
  <section class="r23-card mfw-cx2-home-summary"><header class="mfw-cx2-home-heading"><h2>${tr('Situația clubului','Club position')}</h2></header>
- ${cx2HomeRow('table',tr('Clasament','Standings'),rank,objective,'r24101-table',`data-r24121-home-summary="${esc(rank)}" data-mfw-growth-objective="${esc(growth.goal.status)}"`)}
- ${cx2HomeRow('squad',tr('Lot disponibil','Available squad'),(players.length-unavailable)+'/'+players.length,energy===null?'':energy+'% '+tr('energie medie','avg energy'),'',`data-r24121-home-summary="${players.length-unavailable}/${players.length}"`)}
- ${cx2HomeRow('finance',tr('Necesar la scadență','Required at due date'),due,dueNote,'',`data-r24121-home-summary="${esc(due)}"`)}
+ ${cx2HomeRow('table',tr('Clasament','Standings'),rank,objective,'r24101-table',`data-r24121-home-summary="${esc(rank)}" data-uat13-rank="${o.rank??''}" data-uat13-points="${own?.pts??0}" data-mfw-growth-objective="${esc(growth.goal.status)}"`)}
+ ${cx2HomeRow('squad',tr('Lot disponibil','Available squad'),(players.length-unavailable)+'/'+players.length,energy===null?'':energy+'% '+tr('energie medie','avg energy'),'',`data-r24121-home-summary="${players.length-unavailable}/${players.length}" data-uat13-available="${players.length-unavailable}" data-uat13-squad="${players.length}"`)}
+ ${cx2HomeRow('finance',f?tr('După scadență (est.)','After due (est.)'):tr('Finanțe','Finances'),due,dueNote,'',`data-r24121-home-summary="${esc(due)}" data-uat13-after="${cash?.cash??''}" data-uat13-shortfall="${cash?.shortfall??''}"`)}
  </section></div>`;
 }
 function messagesPanel(s){const briefing=managerBriefing(s),inbox=managerInbox(s);return (briefing||inbox)?briefing+inbox:`<section class="r23-card"><h2>${tr('Mesaje','Messages')}</h2>${notice(tr('Nu sunt informări disponibile.','No messages available.'))}${!s.managementBasic?dashLink('squad',tr('Instrumentele managerului','Manager tools')):''}</section>`;}

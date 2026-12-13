@@ -164,3 +164,19 @@ test('AX12: distinct priority topics, scoped delegation and inbox filters are re
  assert.equal(filter(false,'unread'),true);assert.equal(filter(true,'unread'),false);assert.equal(filter(false,'read'),false);assert.equal(filter(true,'read'),true);assert.equal(filter(true,'all'),true);assert.equal(filter(false,'all'),true);
  const s=C.createCurrent({country:'ROU',manager:'QA',name:'AX12',seed:42,color:'#15803d'}),raw=C.pack(s),q=C.management(s);assert.ok(mode(q));assert.equal(C.pack(s),raw);
 });
+
+
+test('UAT13: actionable topics, delegated training, season-end order and estimated due cash',()=>{
+ const sandbox=vm.createContext({});
+ vm.runInContext(['ax12PriorityGroups','uat13PriorityActions','uat13CashAfterDue'].map(functionSource).join('\n')+'\nglobalThis.uat13={ax12PriorityGroups,uat13PriorityActions,uat13CashAfterDue};',sandbox);
+ const {ax12PriorityGroups:group,uat13PriorityActions:select,uat13CashAfterDue:cash}=sandbox.uat13;
+ const messages=[{kind:'availability',playerId:'a'},{kind:'availability',playerId:'b'},{kind:'next-due',amount:10},{kind:'wage-arrears',amount:5},{kind:'sponsor'},{kind:'contracts'},{kind:'market'},{kind:'cup-result'}],before=JSON.stringify(messages),groups=group(messages,true),prior=JSON.stringify(groups);
+ const kinds=v=>Array.from(v,x=>x.kind);
+ assert.deepEqual(kinds(select(groups,false,false).visible),['finance','availability','contracts']);
+ assert.deepEqual(kinds(select(groups,false,true).visible),['finance','contracts','availability']);
+ assert.deepEqual(kinds(select(groups,true,false).actions),['finance','availability','contracts','sponsor']);
+ assert.equal(select(groups,true,false).other,3);
+ assert.equal(select(group([{kind:'market'},{kind:'cup-result'}],true),true,false).visible.length,0);
+ assert.equal(JSON.stringify(groups),prior);assert.equal(JSON.stringify(messages),before);
+ for(const [f,v] of [[{balance:100,periodIncome:20,reserve:70},{cash:50,shortfall:0}],[{balance:100,periodIncome:20,reserve:150},{cash:0,shortfall:30}],[{balance:100,periodIncome:20,reserve:120},{cash:0,shortfall:0}],[null,null]])assert.equal(JSON.stringify(cash(f)),JSON.stringify(v));
+});

@@ -130,6 +130,13 @@ try:
     assert int(home.locator('[data-ax12-priority-total]').get_attribute('data-ax12-priority-total'))>=len(topics)
     assert home.locator('.mfw-cx2-home-row').count()==3
     assert home.locator('.r24112-home-card').count()==0
+    assert home.locator(':scope > .r23-card').count()==3
+    assert all(t not in ('market','cup-result') for t in topics)
+    expected=p.evaluate("""k=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),f=C.finance(s),ps=C.user(s).players,o=C.overview(s),own=C.table(s).find(x=>x.id===C.USER);return {rank:o.rank,points:own?.pts??0,available:ps.filter(x=>C.availability(s,x.id).eligible).length,squad:ps.length,after:Math.max(0,f.balance+f.periodIncome-f.reserve),shortfall:Math.max(0,f.reserve-f.balance-f.periodIncome)};}""",h.SLOT_KEYS[0])
+    for key,value in expected.items():
+     attr='data-uat13-'+key
+     assert int(home.locator(f'[{attr}]').get_attribute(attr))==value
+    assert raw(p)==before
     p.screenshot(path=str(out.parent/(lang+'-cx2-home.png')))
     nav(p,'messages')
     inbox=p.locator('[data-mfw-cx2-inbox]');inbox.wait_for()
