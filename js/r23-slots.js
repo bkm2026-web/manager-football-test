@@ -31,6 +31,15 @@ function forSlot(adapter,id){
   function commit(expected,s){const text=C.pack(s);const value=Z.isCompact(expected)?compactText(text):text;return write(expected,value,s);}
   // Omitted representation preserves the input (legacy API); an explicit Standard/Compact choice is authoritative.
   function restore(value,compact){if(typeof value!=='string'||value.length>MAX_FILE_BYTES||compact!==undefined&&typeof compact!=='boolean')throw Error('save');if(raw()!==null)throw Error('conflict');const text=portable(value);if(utf8Length(text)>Z.MAX_BYTES)throw Error('save');const s=parse(text);if(compact===false)value=text;else if(compact===true&&!Z.isCompact(value)){const packed=compactText(text);if(packed.length>=value.length)throw Error('storageCodec');value=packed;}return write(null,value,s);}
+  // FR02C: a replacement is explicit and CAS-bound. The transactional vault
+  // retains the outgoing confirmed copy. Callers must verify a cloud backup first.
+  function replace(expected,value){
+    if(typeof expected!=='string'||raw()!==expected)throw Error('conflict');
+    if(typeof value!=='string'||value.length>MAX_FILE_BYTES)throw Error('save');
+    decode(expected);const text=portable(value);
+    if(utf8Length(text)>Z.MAX_BYTES)throw Error('save');
+    const state=parse(text);return write(expected,value,state);
+  }
   function reencode(expected,compact){
     if(typeof expected!=='string'||raw()!==expected)throw Error('conflict');
     if(typeof compact!=='boolean')throw Error('save');
@@ -40,7 +49,7 @@ function forSlot(adapter,id){
     if(compact&&value.length>=expected.length)throw Error('storageCodec');
     return write(expected,value,state);
   }
-  return Object.freeze({id,key:k,raw,read,commit,restore,reencode,
+  return Object.freeze({id,key:k,raw,read,commit,restore,replace,reencode,
     restart(expected,advancedDefaults=false,currentRules=false){if(typeof expected!=='string'||raw()!==expected)throw Error('conflict');const previous=decode(expected);const next=(currentRules?C.createCurrent:C.create)({country:previous.country,manager:previous.manager,name:C.user(previous).name,color:previous.color,identity:previous.identity,seed:previous.seed,basic:!!previous.basic,finance:!!previous.finance,squad:!!previous.squad,marketBasic:!!previous.marketBasic,competitionBasic:!!previous.competitionBasic,clubBasic:!!previous.clubBasic,balanceVersion:previous.balanceVersion,managementVersion:previous.managementBasic?.version,rosterVersion:previous.rosterBasic?.version,termsVersion:previous.marketTerms?.version,registrationVersion:previous.registrationBasic?.version,basicEdition:previous.basicEdition,advancedDefaults});return commit(expected,next);},
     inspect(){let value;try{value=raw();}catch(e){return {id,status:'unavailable',raw:null,state:null};}if(value===null)return {id,status:'empty',raw:null,state:null};try{return {id,status:'occupied',raw:value,state:decode(value)};}catch(e){return {id,status:'damaged',raw:value,state:null};}},
     remove(expected){if(typeof expected!=='string'||raw()!==expected)throw Error('conflict');adapter.removeItem(k);if(raw()!==null)throw Error('readback');}});
