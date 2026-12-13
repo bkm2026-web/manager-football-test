@@ -1499,3 +1499,24 @@ body.mf-manager-only #r23-panel .mfw-ax03-ovr{display:grid;gap:2px}
 body.mf-manager-only #r23-panel .mfw-ax03-ovr>i{display:block;height:4px;background:var(--mfw-panel-edge,var(--line));border-radius:2px}
 body.mf-manager-only #r23-panel .mfw-ax03-ovr>i>i{display:block;height:100%;background:var(--accent,currentColor);border-radius:2px}
 @media (max-height:330px){body.mf-manager-only #r23-panel .mfw-ax03-compare-layout{grid-template-columns:minmax(105px,.8fr) minmax(0,1.5fr)}}
+
+/* AX04: compact calendar and a scrollable current-squad review. */
+body.mf-manager-only #r23-panel .mfw-ax04-calendar{display:grid;gap:4px;min-width:0;margin:3px 0;padding:4px;border:1px solid var(--mfw-panel-edge,var(--line));border-radius:5px}
+body.mf-manager-only #r23-panel .mfw-ax04-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:3px 8px;font-size:.8rem}
+body.mf-manager-only #r23-panel :is(.mfw-ax04-calendar,.mfw-ax04-review) small{display:block;font-size:.69rem;line-height:1.2;overflow-wrap:anywhere}
+body.mf-manager-only #r23-panel .mfw-ax04-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;min-width:0}
+body.mf-manager-only #r23-panel .mfw-ax04-days>div{display:grid;align-content:start;gap:3px;min-width:0;border-top:3px solid var(--accent,currentColor);border-bottom:1px solid var(--line);padding:3px 2px;text-align:center;font-size:.72rem;line-height:1.2;overflow-wrap:anywhere}
+body.mf-manager-only #r23-panel .mfw-ax04-days>.mfw-ax04-rest{border-top-style:dashed;border-top-color:currentColor}
+body.mf-manager-only #r23-panel .mfw-ax04-review{min-width:0;margin:4px 0;padding:3px}
+body.mf-manager-only #r23-panel .mfw-ax04-review>summary{min-height:44px;align-content:center;cursor:pointer;font-size:.85rem;font-weight:650}
+body.mf-manager-only #r23-panel .mfw-ax04-filters{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin:4px 0}
+body.mf-manager-only #r23-panel .mfw-ax04-filters button{min-height:44px!important;padding:3px 6px!important;flex:0 1 auto;white-space:normal}
+body.mf-manager-only #r23-panel .mfw-ax04-filters button[aria-pressed=true]{border-color:var(--accent,currentColor);font-weight:750}
+body.mf-manager-only #r23-panel [data-ax04-count]{font-size:.72rem;margin-inline-start:auto}
+body.mf-manager-only #r23-panel .mfw-ax04-roster{max-height:min(50vh,420px);overflow-y:auto;overscroll-behavior:contain;min-width:0}
+body.mf-manager-only #r23-panel .mfw-ax04-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(40px,.65fr) minmax(43px,.65fr) minmax(0,1.1fr);align-items:center;gap:4px;min-width:0;padding:3px;border-bottom:1px solid var(--line);font-size:.74rem;line-height:1.2}
+body.mf-manager-only #r23-panel .mfw-ax04-header{font-size:.68rem;position:sticky;top:0;background:var(--panel,var(--bg));z-index:1}
+body.mf-manager-only #r23-panel .mfw-ax04-row>*{min-width:0;overflow-wrap:anywhere}
+body.mf-manager-only #r23-panel .mfw-ax04-row[data-attention=true]{border-inline-start:3px solid var(--accent,currentColor)}
+body.mf-manager-only #r23-panel .mfw-ax04-row button{min-height:44px!important;max-width:100%;width:100%;white-space:normal!important;text-align:start;padding:2px 4px!important;overflow-wrap:anywhere}
+body.mf-manager-only #r23-panel .mfw-ax04-row[hidden],body.mf-manager-only #r23-panel [data-ax04-empty][hidden]{display:none!important}

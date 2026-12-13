@@ -34,6 +34,26 @@ try:
     assert training.locator('[data-mfw-rule3-active]').inner_text()=='Medium'
     assert not training.locator('[data-mfw-rule3-custom]').evaluate('e=>e.open')
     assert raw(p)==before
+    # AX04: model schedule, real squad gains and readiness, no state writes.
+    def verify_calendar():
+     expected=p.evaluate("k=>MFWSquad.view(MFR23Career.unpack(localStorage.getItem(k))).trainingEvolution.next",h.SLOT_KEYS[0])
+     actual=training.locator('[data-ax04-day]').evaluate_all("rows=>rows.map(r=>({day:Number(r.dataset.ax04Day),session:r.dataset.session}))")
+     assert len(actual)==7 and actual==expected,(actual,expected)
+    verify_calendar()
+    review=training.locator('[data-ax04-review]')
+    review.locator('summary').tap()
+    expected=p.evaluate("""k=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),q=MFWSquad.view(s);return C.user(s).players.map(p=>{const v=q.players[p.id],x=v.training;return {id:p.id,energy:p.energy,load:x.load,attention:!!(C.availability(s,p.id).injuryDays||x.load>=70||p.energy<55),base:q.development?.[p.id]?.gains??v.gains??0,mental:x.gains};});}""",h.SLOT_KEYS[0])
+    actual=review.locator('[data-ax04-player]').evaluate_all("rows=>rows.map(r=>({id:r.dataset.ax04Player,energy:Number(r.dataset.energy),load:Number(r.dataset.load),attention:r.dataset.attention==='true',base:Number(r.dataset.base),mental:Number(r.dataset.mental)}))")
+    assert sorted(actual,key=lambda r:r['id'])==sorted(expected,key=lambda r:r['id'])
+    assert int(review.locator('[data-ax04-totals]').get_attribute('data-base'))==sum(r['base'] for r in expected)
+    assert int(review.locator('[data-ax04-totals]').get_attribute('data-mental'))==sum(r['mental'] for r in expected)
+    for key,count in [('attention',sum(r['attention'] for r in expected)),('gains',sum(r['base']+r['mental']>0 for r in expected)),('all',len(expected))]:
+     review.locator(f'[data-ax04-filter="{key}"]').tap()
+     assert review.locator('[data-ax04-count]').inner_text()==f'{count}/{len(expected)}'
+     assert review.locator('[data-ax04-player]:visible').count()==count
+    assert raw(p)==before
+    p.screenshot(path=str(out.parent/('ax04-readiness-'+lang+'.png')))
+    review.locator('summary').tap()
     for target in choices.all():
      target.scroll_into_view_if_needed();box=target.bounding_box();assert box['height']>=43.9
     old=state(p)
@@ -44,11 +64,25 @@ try:
     assert raw(p)[1:]==before[1:]
     training=p.locator('[data-mfw110-week]:visible');training.wait_for()
     assert training.locator('[data-mfw-rule3-active]').inner_text()=='Basic'
+    verify_calendar()
+    training.locator('[data-ax04-calendar]').scroll_into_view_if_needed()
+    p.screenshot(path=str(out.parent/('ax04-calendar-'+lang+'.png')))
     training.locator('[data-mfw-rule3-custom] > summary').tap()
     assert training.locator('[data-mfw-rule3-custom]').evaluate('e=>e.open')
     assert training.locator('[data-mfw110-day]').count()==7
     p.screenshot(path=str(out.parent/('rule3-sport-'+lang+'.png')))
     report['checks'].append(lang+' 3 actual choices, one revision, customization reachable, other slots unchanged')
+    after_preset=raw(p)
+    review=training.locator('[data-ax04-review]')
+    review.locator('summary').tap()
+    player=review.locator('[data-ax04-player]').first
+    pid=player.get_attribute('data-ax04-player')
+    player.locator('[data-r24121-context="player"]').tap()
+    profile=p.locator(f'dialog[data-r24112-key="squad:player:{pid}"][open]')
+    profile.wait_for()
+    assert raw(p)==after_preset
+    profile.locator(':scope > header > button').tap()
+    report['checks'].append(lang+' AX04 model calendar, real readiness/gains, filters, preset refresh, profile link, read-only')
    finally:ctx.close()
   b.close()
  assert not report['errors'],report['errors'];report['status']='PASS'
