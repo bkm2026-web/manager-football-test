@@ -1,6 +1,6 @@
 # Campus2 — Test, 13 decembrie 2026
 
-Facilități ancorate pe imaginea completă, niveluri și proiecte reale, acces la personal și revenire corectă în dialoguri. Verificare statică 4/4 și Node țintit 15/15; browserul dedicat se execută în CI Test. Detalii și rezultatul final: [HANDOVER-CAMPUS2](docs/advanced-evolution-ii/HANDOVER-CAMPUS2.md). Producția rămâne HOLD.
+Facilități ancorate pe imaginea completă, niveluri și proiecte reale, acces la personal și revenire corectă în dialoguri. Runtime `39aaed2`: Campus2 8/8 profiluri, audit comun CX5 16/16, Node selectat 83/83, static 4/4 și PWA 78 resurse — toate PASS. [CI complet verde](https://github.com/bkm2026-web/manager-football-test/actions/runs/49112924327). Documentația finală nu modifică runtime-ul testat. Detalii, capturi și limite: [HANDOVER-CAMPUS2](docs/advanced-evolution-ii/HANDOVER-CAMPUS2.md). Producția rămâne HOLD.
 
 ---
 

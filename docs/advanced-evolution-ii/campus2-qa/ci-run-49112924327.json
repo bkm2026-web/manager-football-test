@@ -1,0 +1,207 @@
+{
+  "runtimeCommit": "39aaed26fd570c70dc89652056d90966b6b596ac",
+  "repository": "bkm2026-web/manager-football-test",
+  "branch": "Test",
+  "run": {
+    "id": 49112924327,
+    "url": "https://github.com/bkm2026-web/manager-football-test/actions/runs/49112924327",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "jobs": [
+    {
+      "id": 151076614698,
+      "name": "Club growth practical UI",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare focused browser test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campus2 building controls and live project states",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload Campus2 browser evidence",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reported short dialogs and actual actions",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "New and progressed career in real UI",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Scouting row heights and actual Market actions",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Individual medical specialist",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stadium matchday services",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Rule of 3 campus tiers",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Rule of 3 sporting management",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Rule of 3 commercial management",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Owner landscape screenshots — match and academy",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "CX5 bounded cross-theme and device smoke audit",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 151076614990,
+      "name": "Focused club growth checks and PWA inventory",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Static essentials and focused new functionality",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Official regeneration and local allowlist",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16676140307,
+      "name": "advanced-growth-49112924327",
+      "bytes": 15550149,
+      "sha256": "sha256:38df26d906d0ce238a845c0c2f74962036896f9ec0c9c279e5012840aaa80e47"
+    },
+    {
+      "id": 16675372897,
+      "name": "advanced-staging-49112924327",
+      "bytes": 4155,
+      "sha256": "sha256:872448c1e65e80347b63ce12cd3ff226c92944f7fae3978e2662c13ccd5dbdbc"
+    },
+    {
+      "id": 16675168337,
+      "name": "campus2-49112924327",
+      "bytes": 7029093,
+      "sha256": "sha256:76a365bcdaec5760f24d04bb51cf8b6f8e0e1df7b98b36d8b39ce48b586c0a39"
+    }
+  ],
+  "summary": {
+    "campusProfiles": "8/8 PASS",
+    "commonCx5Profiles": "16/16 PASS",
+    "nodeTests": "83/83 PASS",
+    "staticGroups": "4/4 PASS",
+    "pwaPrecacheResources": 78,
+    "campusPageErrors": 0
+  },
+  "limitations": [
+    "Injected Chromium runtime and synthetic localStorage",
+    "No physical Android or installed PWA verification",
+    "No real IndexedDB upgrade or cloud sync verification"
+  ]
+}
