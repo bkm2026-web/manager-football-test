@@ -119,11 +119,11 @@
 body:not(.mf-manager-only) :is(#top,.mf-language-bar)>[data-mfw-r22-return]{flex:0 0 auto;width:auto;min-width:44px;min-height:44px;padding:5px 8px;font-size:.78rem;line-height:1.15;white-space:nowrap;justify-content:center}
 
 /* R22 support: keep direct export/return reachable in both orientations. */
-body:not(.mf-manager-only) :is(#top,.mf-language-bar)>[data-mfw-r22-export]{flex:0 0 auto;width:auto;min-width:44px;min-height:44px;padding:5px 8px;font-size:.78rem;line-height:1.15;white-space:nowrap;justify-content:center}
+body:not(.mf-manager-only) :is(#top,.mf-language-bar)>:is([data-mfw-r22-export],[data-mfw-r22-import]){flex:0 0 auto;width:auto;min-width:44px;min-height:44px;padding:5px 8px;font-size:.78rem;line-height:1.15;white-space:nowrap;justify-content:center}
 body:not(.mf-manager-only) #top:has(>[data-mfw-r22-export]){flex-wrap:wrap}
 @media (orientation:portrait) and (max-width:639px){
  body:not(.mf-manager-only) #top:has(>[data-mfw-r22-export])>div:first-child{flex-basis:100%}
- body:not(.mf-manager-only) :is(#top,.mf-language-bar)>:is([data-mfw-r22-export],[data-mfw-r22-return]){flex:1 1 42%;min-width:44px;max-width:100%}
+ body:not(.mf-manager-only) :is(#top,.mf-language-bar)>:is([data-mfw-r22-export],[data-mfw-r22-import],[data-mfw-r22-return]){flex:1 1 28%;min-width:44px;max-width:100%}
  body:not(.mf-manager-only) #mfTransfer2912[open]{width:min(94vw,540px);max-width:94vw;max-height:90dvh;box-sizing:border-box}
  body:not(.mf-manager-only) #mfTransfer2912 .help177body{min-height:0;overflow:auto;overscroll-behavior:contain}
 }

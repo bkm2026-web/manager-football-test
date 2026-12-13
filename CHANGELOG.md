@@ -1,3 +1,9 @@
+# UAT — Importul copiilor R22 comprimate · 13 decembrie 2026
+
+Formularul de restaurare permite selectarea copiilor JSON/gzip și recunoaște exporturile R22. Afișează ruta „Importă cariera R22”, cu explicația compatibilității; cariera continuă în versiunea istorică. Recuperarea R22 are buton direct de import, previzualizare și alegerea slotului înainte de salvare. Testele acoperă recunoașterea, importul comprimat și protejarea celorlalte cariere. Detalii și limite în [HANDOVER](HANDOVER.md). Test only; producția HOLD.
+
+---
+
 # UAT01 — Android landscape owner feedback · 13 decembrie 2026
 
 Selector competiții 2 coloane și acțiuni alăturate; U20 clasament compact cu numele clubului și header fix; My Club și Campus densitate redusă fără acțiuni eliminate. Google: captură cont conectat, backup/restore real încă neconfirmate. [HANDOVER-UAT01](docs/advanced-evolution-ii/HANDOVER-UAT01.md). CI și retest fizic pending; producția HOLD.

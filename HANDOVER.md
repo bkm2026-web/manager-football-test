@@ -1,3 +1,16 @@
+# UAT hotfix — Restore exported R22 gzip careers
+Date: 2026-12-13. Test only. Base f1e55912b2d4ad5b3cca15e643416e92ae9bf3ab; production HOLD.
+
+- Owner reported that an R22 `.json.gz` export could not be selected in the current Restore career form. The picker filtered out gzip and the handler read compressed bytes as text. The decoded `MF177` format is also distinct from current career formats; decompression alone is not a conversion.
+- Current restore now reads JSON/gzip backups with bounded decoding, identifies R22 exports, and explains the compatible recovery path without writing to current slots. An explicit Import R22 career link is visible before file selection. Current-career validation, representation choice, empty-slot protection and transactional persistence are retained.
+- The recovery header exposes Import R22 beside Export R22 and Current MFW. The explicit `index.html?recovery=1&transfer=import` link opens the existing import preview once after historical slots and the writer are ready. File selection, destination choice and any occupied-slot replacement still require user actions. No uploaded file is carried in a URL or automatically stored.
+- The supplied 60-season export passed the existing gzip decoder, MF177 parser and R22 validator. It is below the existing limits. No user save or attachment is included in this repository. Historical import still uses its existing migration routine; do not claim persisted bytes stay identical, or that R22 becomes a current-engine career.
+- Extended the existing portable-import tests and U07 real-browser transition script. U07 checks JSON and gzip recognition, both stores unchanged before confirmation, explicit occupied-slot replacement, actual gzip import into a free historical slot, preservation of other careers, portrait controls and rollback.
+- Local validation: `npm test` PASS (4 static groups and 373 current regression tests), including six focused portable-import tests; worker VM upgrade from exact f1e55912 PASS 11/11; modified JavaScript syntax, Python compile and `git diff --check` PASS. Both the original decoder/validator and the new file classifier accepted the supplied gzip. Local Chromium is unavailable in this workspace; the existing Test workflow runs the extended U07 in real Chromium, which must be checked on the exact new commit.
+- Owner's final direction: continue building the current engine and world; do not recreate or migrate the R22 engine/world. Retain the playable historical recovery/import/export path for old careers. This repair does not convert them into current-engine careers. Do not silently clip, regenerate or drop historical data. Existing production HOLD and physical-device acceptance remain separate from this Test-only repair.
+
+---
+
 # UAT mobile UX — Correct identity acceptance navigation
 Date: 2026-12-13. Test only. Base c3f6d81f1ca63d3e58b01ce7932acde60dec8c32; production HOLD.
 - Exact CI #80 [run](https://github.com/bkm2026-web/manager-football-test/actions/runs/49158070376) completed with core SUCCESS: static 4/4, 369/369 current-career + 19/19 retained legacy tests (388/388), including the new durable cosmetic transaction. Practical browser job failed only in Owner landscape screenshots — match and academy, at line 536 waiting for ".r24112-identity-tile > .r24112-open:visible".

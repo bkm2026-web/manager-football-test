@@ -3,6 +3,7 @@
 'use strict';
 // FR02D: standard JSON import has its own bounded byte budget, independent of compression.
 const ids=Object.freeze([1,2,3]),MAX_PORTABLE_BYTES=32*1024*1024,MAX_COMPACT_FILE_BYTES=Math.ceil((Z.MAX_BYTES+Math.ceil(Z.MAX_BYTES/128))/3)*4+256,MAX_FILE_BYTES=Math.max(MAX_PORTABLE_BYTES,MAX_COMPACT_FILE_BYTES);
+const MAX_LEGACY_IMPORT_BYTES=96*1024*1024;
 function key(id){if(!ids.includes(id))throw Error('slot');return id===1?C.KEY:C.KEY+'.'+id;}
 const portable=raw=>Z.isCompact(raw)?Z.expand(raw):raw;
 function parse(text){try{return C.unpack(text);}catch(e){throw Error('save');}}
@@ -20,6 +21,30 @@ function compactText(text){const value=Z.compress(text);if(Z.expand(value)!==tex
 // Count UTF-8 bytes without allocating a second copy of a potentially large save.
 function utf8Length(text){if(!/[^\x00-\x7f]/.test(text))return text.length;const encoder=new TextEncoder(),buffer=new Uint8Array(32768);let i=0,n=0;while(i<text.length){let end=Math.min(text.length,i+buffer.length);if(end<text.length&&text.charCodeAt(end-1)>=0xd800&&text.charCodeAt(end-1)<=0xdbff&&text.charCodeAt(end)>=0xdc00&&text.charCodeAt(end)<=0xdfff)end--;const {read,written}=encoder.encodeInto(text.slice(i,end),buffer);i+=read;n+=written;}return n;}
 function importText(value){if(typeof value!=='string'||value.length>MAX_FILE_BYTES||utf8Length(value)>MAX_FILE_BYTES)throw Error('save');if(Z.isCompact(value)&&value.length>MAX_COMPACT_FILE_BYTES)throw Error('save');const text=portable(value);if(utf8Length(text)>MAX_PORTABLE_BYTES)throw Error('save');return text;}
+// File names and MIME types are unreliable in mobile pickers. Detect gzip by
+// its bytes; only identify historical saves here, leaving their validation and
+// destination confirmation to the existing recovery importer. No storage writes.
+async function readImportFile(file){
+ if(!file||!Number.isSafeInteger(file.size)||file.size<1)throw Error('importFile');
+ if(file.size>MAX_LEGACY_IMPORT_BYTES)throw Error('importFileTooLarge');
+ try{
+  const magic=new Uint8Array(await file.slice(0,2).arrayBuffer()),gzip=magic[0]===31&&magic[1]===139;
+  let raw,bytes=file.size;
+  if(gzip){
+   if(typeof DecompressionStream!=='function')throw Error('importGzipUnsupported');
+   const reader=file.stream().pipeThrough(new DecompressionStream('gzip')).getReader(),decoder=new TextDecoder('utf-8',{fatal:true}),parts=[];
+   let complete=false;bytes=0;
+   try{
+    for(;;){const {value,done}=await reader.read();if(done){complete=true;break;}bytes+=value.byteLength;if(bytes>MAX_LEGACY_IMPORT_BYTES)throw Error('importFileTooLarge');parts.push(decoder.decode(value,{stream:true}));}
+    parts.push(decoder.decode());raw=parts.join('');
+   }finally{if(!complete)try{await reader.cancel();}catch(_){}reader.releaseLock();}
+  }else raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+  const envelope=JSON.parse(raw),legacy=envelope?.format==='MF177'?envelope.data:!envelope?.format?envelope:null;
+  if(legacy&&Number.isInteger(legacy.season)&&legacy.season>0&&Number.isInteger(legacy.week)&&Array.isArray(legacy.teams)&&typeof legacy.teams[0]?.name==='string'&&Array.isArray(legacy.squad)&&legacy.club&&typeof legacy.club==='object')return {kind:'legacy'};
+  if(bytes>MAX_FILE_BYTES)throw Error('importCurrentTooLarge');
+  return {kind:'current',raw};
+ }catch(e){if(['importFileTooLarge','importCurrentTooLarge','importGzipUnsupported'].includes(e.message))throw e;throw Error('importFile');}
+}
 function info(raw){const compact=Z.isCompact(raw),storedBytes=utf8Length(raw);return {compact,storedBytes,portableBytes:compact?Z.expandInfo(raw).bytes:storedBytes};}
 // Raw sizes only, not validation of the other slots or an estimate of browser quota.
 function usage(adapter){const slots=ids.map(id=>{let raw;try{raw=adapter.getItem(key(id));}catch(e){return {id,status:'unavailable',storedBytes:null,codeUnits:null};}return raw===null?{id,status:'empty',storedBytes:0,codeUnits:0}:{id,status:'stored',storedBytes:utf8Length(raw),codeUnits:raw.length};});return {slots,complete:slots.every(s=>s.status!=='unavailable'),storedBytes:slots.reduce((n,s)=>n+(s.storedBytes??0),0),codeUnits:slots.reduce((n,s)=>n+(s.codeUnits??0),0)};}
@@ -66,5 +91,5 @@ function summaryList(adapter,variant,project){
     const summary=Object.freeze({...project(state)});cache.set(id,{raw,variant,project,summary});return {id,status:'occupied',summary:{...summary}};
   });
 }
-return Object.freeze({ids,key,forSlot,list,summaryList,decode,portable,info,usage,describeCopy,isCompact:Z.isCompact,MAX_IMPORT_BYTES:MAX_FILE_BYTES,MAX_PORTABLE_BYTES,MAX_COMPACT_FILE_BYTES});
+return Object.freeze({ids,key,forSlot,list,summaryList,decode,portable,info,usage,describeCopy,readImportFile,isCompact:Z.isCompact,MAX_IMPORT_BYTES:MAX_FILE_BYTES,MAX_PORTABLE_BYTES,MAX_COMPACT_FILE_BYTES,MAX_LEGACY_IMPORT_BYTES});
 });

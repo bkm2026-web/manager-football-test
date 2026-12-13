@@ -7,7 +7,7 @@
  const english=()=>root.MFI18n?.getLanguage()==='en';
  const tr=(ro,en)=>english()?en:ro;
  const proxies=new WeakMap();
- let scheduled=false, activePicker=null, initialized=false, activeSettings=null,measureFrame=0;
+ let scheduled=false, activePicker=null, initialized=false, activeSettings=null,measureFrame=0,recoveryImportOpened=false;
  const setText=(node,value)=>{if(node.textContent!==value)node.textContent=value;};
  const setAttr=(node,name,value)=>{if(node.getAttribute(name)!==value)node.setAttribute(name,value);};
  function labelFor(select) {
@@ -207,14 +207,40 @@
    // Route through the existing legacy file preparation/download/slot selector.
    exportButton.dataset.transfer2912='export';
   }
+  let importButton=doc.querySelector('button[data-mfw-r22-import]');
+  if(!importButton){
+   importButton=doc.createElement('button');importButton.type='button';
+   importButton.className='r251032-global-trigger';
+   importButton.dataset.mfwR22Import='';importButton.dataset.mfStatic='';
+   // Keep the existing preview, destination and overwrite confirmation flow.
+   importButton.dataset.transfer2912='import';
+  }
   if(exportButton.parentElement!==host)host.append(exportButton);
+  if(importButton.parentElement!==host)host.append(importButton);
   if(back.parentElement!==host)host.append(back);
+  const ready=root.mfRecoveryReady2915?.()===true;
+  if(importButton.disabled!==!ready)importButton.disabled=!ready;
+  if(exportButton.disabled!==!ready)exportButton.disabled=!ready;
   setText(exportButton,tr('Exportă R22','Export R22'));
   const exportLabel=tr('Exportă cariera R22','Export R22 career');
   exportButton.title=exportLabel;setAttr(exportButton,'aria-label',exportLabel);
+  setText(importButton,tr('Importă R22','Import R22'));
+  const importLabel=tr('Importă cariera R22','Import R22 career');
+  importButton.title=importLabel;setAttr(importButton,'aria-label',importLabel);
   setText(back,tr('MFW actual','Current MFW'));
   const label=tr('Revino la MFW actual','Return to current MFW');
   back.title=label;setAttr(back,'aria-label',label);
+ }
+ function requestedRecoveryImport(){
+  if(recoveryImportOpened||!root.mfRecoveryReady2915?.())return;
+  const url=new URL(root.location.href);
+  if(url.searchParams.get('recovery')!=='1'||url.searchParams.get('transfer')!=='import'||typeof root.openTransfer2912!=='function'||doc.querySelector('dialog[open]'))return;
+  const dialog=root.openTransfer2912('import');
+  if(!dialog?.open)return;
+  recoveryImportOpened=true;
+  // The explicit link opens a preview once. Selecting and saving stay manual.
+  url.searchParams.delete('transfer');
+  root.history.replaceState(root.history.state,'',url.href);
  }
  function compactEntry() {
   const entry=doc.getElementById('r23-entry');if(!entry)return;
@@ -257,7 +283,7 @@
   scheduled=false;
   doc.body?.classList.add('r251032-start-enabled');
   for(const select of doc.querySelectorAll('.mf-language-bar select'))enhanceSelect(select);
-  compactPreferences();compactEntry();legacyRecoveryReturn();measure();
+  compactPreferences();compactEntry();legacyRecoveryReturn();requestedRecoveryImport();measure();
  }
  function schedule(){if(!scheduled){scheduled=true;root.queueMicrotask(refresh);}}
  function init(){
@@ -274,7 +300,7 @@
   }
   new root.MutationObserver(schedule).observe(doc.documentElement,{attributes:true,attributeFilter:['lang','data-mf-interface']});
   doc.addEventListener('change',event=>{if(event.target.closest?.('.mf-language-bar'))schedule();});
-  root.addEventListener('resize',scheduleMeasure,{passive:true});root.addEventListener('mfw-release-status',schedule);root.addEventListener('mfw-device-status',schedule);
+  root.addEventListener('resize',scheduleMeasure,{passive:true});root.addEventListener('mfw-release-status',schedule);root.addEventListener('mfw-device-status',schedule);root.addEventListener('mfw-r22-ready',schedule);
  }
  root.MFWStartWorkspace=Object.freeze({refresh,closePicker,openSettings,closeSettings});
  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();

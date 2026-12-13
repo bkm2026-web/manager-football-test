@@ -3,6 +3,7 @@ Real Chromium IndexedDB and service workers, old engine-generated save; no user 
 Usage: python scripts/check-r22-transition-browser.py R22_ROOT STAGE_ROOT REPORT
 """
 import functools
+import gzip
 import http.server
 import json
 import os
@@ -160,10 +161,12 @@ try:
         back.wait_for(state='visible')
         export_button=p.locator('#top:not([hidden]) > [data-mfw-r22-export]')
         assert p.locator('[data-mfw-r22-export]').count()==1
+        import_button=p.locator('#top:not([hidden]) > button[data-mfw-r22-import]')
+        assert p.locator('button[data-mfw-r22-import]').count()==1
         for viewport in [{'width':1366,'height':768},{'width':812,'height':369},{'width':369,'height':812}]:
             p.set_viewport_size(viewport)
             assert not p.locator('#mf-landscape-gate').is_visible()
-            for control in [back,export_button]:
+            for control in [back,export_button,import_button]:
                 control.wait_for(state='visible')
                 rect=control.bounding_box()
                 assert rect and rect['height']>=43.5 and rect['width']>=43.5,rect
@@ -181,31 +184,116 @@ try:
         raw=Path(file.path()).read_text(encoding='utf-8')
         downloaded_state=p.evaluate("""raw=>{const s=parseCareer177(raw);validateSave(s);return {name:s.teams[0].name,season:s.season,step:s.stepN,budget:s.club.budget,ids:s.squad.map(x=>x.id)};}""",raw)
         assert all(downloaded_state[k]==expected[k] for k in ['name','season','step','budget','ids'])
+        dialog.locator('#mfTransferFormat2912').select_option('gzip')
+        with p.expect_download() as downloaded_gzip:
+            dialog.locator('#mfTransferLink2912').click()
+        gzip_file=downloaded_gzip.value
+        assert gzip_file.suggested_filename.endswith('.json.gz')
+        gzip_bytes=Path(gzip_file.path()).read_bytes()
+        assert gzip.decompress(gzip_bytes).decode('utf-8')==raw
         p.screenshot(path=str(out.parent/'r22-portrait-export.png'))
         dialog.locator('#mfTransferClose2912').click()
         assert fingerprint(p)==expected and current_db(p)==saved_current
-        ok('R22 supports portrait and landscape; actual direct export download in portrait validates with unchanged current records')
+        ok('R22 import/export/return controls fit portrait and landscape; actual JSON and gzip exports validate with unchanged current records')
         back.click()
         p.locator('#mf-landscape-gate[open]').wait_for(state='visible')
         assert not p.locator('#r23-entry').is_visible()
         p.set_viewport_size({'width':1366,'height':768})
         ready_current(p)
         assert not p.locator('#mf-landscape-gate').is_visible()
-        assert p.locator('[data-mfw-r22-export],[data-mfw-r22-return]').count()==0
+        assert p.locator('[data-mfw-r22-export],[data-mfw-r22-return],button[data-mfw-r22-import]').count()==0
         assert current_db(p)==saved_current
         assert p.locator('#r23-entry .r249-saved').count()==1
         ok('Return to current MFW preserves confirmed current career while offline')
+        # A current empty slot must explain the separate legacy schema without
+        # attempting conversion, storing a partial career, or filtering out gzip.
+        import_guard_db,import_guard_local=legacy_db(p),legacy_local(p)
+        p.locator('#r23-entry [data-r23-manage-slot="2"]').click()
+        restore=p.locator('#r23-panel')
+        restore.locator('[data-r23-import]').wait_for(state='visible')
+        recovery_link=restore.locator('a[data-mfw-r22-import]')
+        recovery_link.wait_for(state='visible')
+        assert recovery_link.get_attribute('href')=='./index.html?recovery=1&transfer=import'
+        file_accept=restore.locator('[data-r23-import]').get_attribute('accept') or ''
+        assert not file_accept or '.gz' in file_accept or 'application/gzip' in file_accept,file_accept
+        for name,mime,contents in [('r22-career.json','application/json',raw.encode('utf-8')),
+                                   ('r22-career.json.gz','application/gzip',gzip_bytes)]:
+            restore.locator('[data-r23-import]').set_input_files({'name':name,'mimeType':mime,'buffer':contents})
+            p.wait_for_function("""()=>{
+             const input=document.querySelector('#r23-panel [data-r23-import]');
+             return input && !input.value && document.querySelector('#r23-panel .r23-error')?.textContent.includes('R22');
+            }""")
+            assert current_db(p)==saved_current
+            assert legacy_db(p)==import_guard_db and legacy_local(p)==import_guard_local
+            assert recovery_link.is_visible()
+        ok('Current restore recognises real R22 JSON and gzip, explains the R22 route, and writes neither career store')
+        # The link opens the existing legacy import preview once. Previewing an
+        # occupied destination still requires its separate explicit confirmation.
+        recovery_link.click()
+        ready_old(p,current)
+        dialog=p.locator('#mfTransfer2912[open]')
+        dialog.wait_for(state='visible')
+        assert p.locator('#mfTransfer2912').count()==1
+        assert current_db(p)==saved_current
+        p.evaluate('()=>mfAwaitLocal2915()')
+        preview_db,preview_local=legacy_db(p),legacy_local(p)
+        dialog.locator('#mfTransferFile2912').set_input_files({'name':'r22-career.json.gz','mimeType':'application/gzip','buffer':gzip_bytes})
+        dialog.locator('#mfTransferConfirm2912').wait_for(state='visible')
+        dialog.locator('#mfTransferSlot2912').select_option('1')
+        replacement=dialog.locator('#mfTransferReplace2912')
+        commit=dialog.locator('#mfTransferCommit2912')
+        assert dialog.locator('#mfTransferReplaceLabel2912').is_visible()
+        assert not replacement.is_checked() and commit.is_disabled()
+        replacement.check()
+        assert commit.is_enabled()
+        replacement.uncheck()
+        assert commit.is_disabled()
+        assert current_db(p)==saved_current
+        assert legacy_db(p)==preview_db and legacy_local(p)==preview_local
+        dialog.locator('#mfTransferClose2912').click()
+        dialog.wait_for(state='detached')
+        p.set_viewport_size({'width':1280,'height':720})
+        p.evaluate('()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))')
+        assert p.locator('#mfTransfer2912').count()==0
+        ok('Current-to-R22 import link opens one preview; occupied-slot replacement stays explicit and cancellable without writes')
+        # Import through the visible recovery header into a genuinely free old
+        # slot. Existing old records and every confirmed current record survive.
+        p.locator('#top:not([hidden]) > button[data-mfw-r22-import]').click()
+        dialog=p.locator('#mfTransfer2912[open]')
+        dialog.wait_for(state='visible')
+        dialog.locator('#mfTransferFile2912').set_input_files({'name':'r22-career.json.gz','mimeType':'application/gzip','buffer':gzip_bytes})
+        dialog.locator('#mfTransferConfirm2912').wait_for(state='visible')
+        dialog.locator('#mfTransferSlot2912').select_option('3')
+        assert not dialog.locator('#mfTransferReplaceLabel2912').is_visible()
+        assert dialog.locator('#mfTransferCommit2912').is_enabled()
+        dialog.locator('#mfTransferCommit2912').click()
+        p.wait_for_function("()=>slot===3 && document.querySelector('#mfTransferStatus2912')?.textContent.includes('Import reușit')")
+        p.evaluate('()=>mfAwaitLocal2915()')
+        imported_expected={**expected,'slot':3}
+        assert fingerprint(p)==imported_expected
+        imported_db=legacy_db(p)
+        assert any(row[0]==3 for row in imported_db)
+        assert [row for row in imported_db if row[0]!=3]==preview_db
+        imported_local=legacy_local(p)
+        target_keys={'manager-fotbal-slot','manager-fotbal-v2-s3','manager-fotbal-v2-s3-fallback176'}
+        assert all(before==after for key,before,after in zip(legacy_keys,preview_local,imported_local) if key not in target_keys)
+        assert current_db(p)==saved_current
+        dialog.locator('#mfTransferClose2912').click()
+        p.locator('#top:not([hidden]) > [data-mfw-r22-return]').click()
+        ready_current(p)
+        assert current_db(p)==saved_current and p.locator('#r23-entry .r249-saved').count()==1
+        ok('Actual gzip recovery import opens the same R22 career in a free historical slot and preserves all other old and current careers')
         ctx.set_offline(False)
         offer_update(p,old)
         p.wait_for_function('()=>MFWRelease.status().waiting')
         assert p.evaluate('()=>MFWRelease.apply()') is True
         ready_old(p,r22)
-        assert fingerprint(p)==expected and current_db(p)==saved_current
+        assert fingerprint(p)==imported_expected and current_db(p)==saved_current
         ok('Exact R22 source rollback restores historical game and retains separate Advanced records')
         ctx.set_offline(True)
         p.reload(wait_until='domcontentloaded')
         ready_old(p,r22)
-        assert fingerprint(p)==expected and current_db(p)==saved_current
+        assert fingerprint(p)==imported_expected and current_db(p)==saved_current
         ok('Offline R22 restart after rollback preserves both career stores')
         assert not report['errors'],report['errors']
         ctx.close()

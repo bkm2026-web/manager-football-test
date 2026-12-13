@@ -87,7 +87,9 @@ function leaseOwn(){if(!leaseToken)return true;const l=lease();return l?.token==
 window.mfCanPlay2915=()=>{if(writer&&!leaseOwn())lose();return writer&&!updating;};
 window.mfAssertWriter2915=()=>{if(!writer||!leaseOwn()){lose();throw Error('Salvarea este blocată în această filă.');}};
 const recoveryMode=new URLSearchParams(location.search).get('recovery')==='1';
-async function begin(){writer=true;try{if(!recoveryMode&&typeof window.dispatchEvent==='function')window.dispatchEvent(new Event('mfw-writer-ready'));if(recoveryMode){await bootE12();booted=true;}}catch(e){writer=false;showBlocked('Jocul nu a putut citi salvările. Nu șterge datele browserului. Reîncearcă.');throw e;}}
+// Recovery import may open its preview only after the historical slots have loaded.
+window.mfRecoveryReady2915=()=>recoveryMode&&booted&&window.mfCanPlay2915();
+async function begin(){writer=true;try{if(!recoveryMode&&typeof window.dispatchEvent==='function')window.dispatchEvent(new Event('mfw-writer-ready'));if(recoveryMode){await bootE12();booted=true;if(typeof window.dispatchEvent==='function')window.dispatchEvent(new Event('mfw-r22-ready'));}}catch(e){writer=false;showBlocked('Jocul nu a putut citi salvările. Nu șterge datele browserului. Reîncearcă.');throw e;}}
 window.mfBoot2915=async()=>{
  if(navigator.locks?.request){try{await navigator.locks.request(LOCK,{mode:'exclusive',ifAvailable:true},async lock=>{if(!lock){showBlocked(otherTab());return;}await begin();await new Promise(()=>{});});}catch(e){writer=false;showBlocked(words('Nu am putut obține acces exclusiv la salvări. Reîncearcă.','Could not obtain exclusive save access. Retry.'));}return;}
  // Older browsers: advisory lease. Never silently take over a live lease.
