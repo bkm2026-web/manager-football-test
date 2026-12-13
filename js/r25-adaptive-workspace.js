@@ -55,7 +55,7 @@
   if(['squad','market'].includes(screen.dataset.r2482Screen))setupPlayer(screen);
   else if(screen.dataset.r2482Screen==='table')league(screen);
   else if(screen.dataset.r2482Screen==='match')match(screen);
-  else if(screen.dataset.r2482Screen==='finance')finance(screen);
+  else if(screen.dataset.r2482Screen==='finance')screen.querySelector('.mfw-adaptive-forecast')?.remove();
  }
  function sync(){frame=0;const w=root.innerWidth,h=root.innerHeight,p=classify(w,h,coarse.matches),s=canSplit(p,w,h);const key=p+':'+s;profile=p;split=s;const html=document.documentElement;html.dataset.mfwLayout=p;html.dataset.mfwSplit=String(s);if(key===last)return;last=key;applyPanel(document.getElementById('r23-panel'));root.MFWWorkspace?.sync?.();}
  function schedule(){if(!frame)frame=root.requestAnimationFrame(sync);}

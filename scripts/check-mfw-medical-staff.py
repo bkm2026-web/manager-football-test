@@ -46,6 +46,8 @@ try:
     p.locator('#r23-entry [data-r23-slot="1"]:visible').tap()
     d=staff(p);med=d.locator('[data-mfw-staff-medical]');med.wait_for()
     candidates=med.locator('[data-mfw-medical-candidate]');assert candidates.count()==2
+    assert d.locator('[data-mfw-cx3-staff-register] [data-mfw-cx3-staff-role]').count()==3
+    assert candidates.locator('.mfw-cx3-facts').count()==2
     for row in candidates.all():
      target=row.locator('button');assert target.bounding_box()['height']>=43.9
      assert row.locator('div').inner_text().strip()

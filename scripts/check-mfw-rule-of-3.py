@@ -24,6 +24,12 @@ try:
     p.locator('#r23-entry [data-r23-slot="1"]').tap()
     navigate(p,'club','tap')
     section(p,p.locator('[data-r246-club] > .r24112-open'),'tap')
+    art=p.locator('dialog[open] .mfw-cx3-campus-art');art.wait_for()
+    assert not art.evaluate('e=>e.open')
+    rows=p.locator('dialog[open] .mfw-cx3-campus-row:visible')
+    assert rows.count()==4
+    assert all(r.bounding_box()['height']>=43.9 for r in rows.all())
+    p.screenshot(path=str(out.parent/('cx3-campus-'+lang+'.png')))
     p.locator('.r24120-campus-stadium > button:visible').tap()
     d=p.locator('dialog[data-r24112-key="club:facility:stadium"][open]');d.wait_for()
     row=d.locator('[data-r24121-facility="stadium"]');level=row.locator('.r24121-level')

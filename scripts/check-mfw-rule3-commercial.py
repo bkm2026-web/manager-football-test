@@ -30,6 +30,8 @@ try:
     panel=p.locator('#r246-sponsors:visible')
     panel.wait_for();offers=panel.locator('[data-mfw-commercial-offer]')
     assert offers.count()==3
+    assert panel.locator('[data-mfw-commercial-offer] .mfw-cx3-facts').count()==3
+    assert panel.locator('.mfw-cx3-info:not([open])').count()>=1
     assert [o.get_attribute('data-mfw-commercial-offer') for o in offers.all()]==['local','attendance','performance']
     assert [o.locator('b').first.inner_text().split(' · ')[0] for o in offers.all()]==['Basic','Medium','Advanced']
     assert raw(p)==before

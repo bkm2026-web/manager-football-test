@@ -1101,3 +1101,66 @@ body.mf-manager-only #r23-panel .r24114-profile-details .r24121-profile-facts>di
 body.mf-manager-only #r23-panel .r24114-profile-details .r24121-profile-facts dd{margin:0!important;text-align:right;overflow-wrap:anywhere}
 body.mf-manager-only #r23-panel .r24114-profile-details .r24121-player-readiness{padding:4px!important;gap:2px!important}
 body.mf-manager-only #r23-panel .r24114-profile-details .r24121-player-readiness strong{font-size:.78rem!important;line-height:1.2}
+
+/* CX3: Club Management — facts, registers, real decisions; preserve existing commands. */
+body.mf-manager-only #r23-panel .mfw-cx3-facts{display:grid!important;grid-template-columns:minmax(0,1fr);gap:0!important;margin:2px 0!important;min-width:0}
+body.mf-manager-only #r23-panel .mfw-cx3-facts>div{display:grid!important;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:4px;align-items:baseline;padding:3px 2px!important;margin:0!important;min-height:0!important;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+body.mf-manager-only #r23-panel .mfw-cx3-facts dt{color:var(--muted);font-size:.73rem;line-height:1.2;overflow-wrap:anywhere}
+body.mf-manager-only #r23-panel .mfw-cx3-facts dd{margin:0!important;text-align:right;font-size:.79rem;line-height:1.2;font-weight:600;overflow-wrap:anywhere;min-width:0;font-variant-numeric:tabular-nums}
+body.mf-manager-only #r23-panel .mfw-cx3-club-status{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px!important}
+body.mf-manager-only #r23-panel .mfw-cx3-info{min-width:0;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;margin:3px 0!important;padding:0!important;background:transparent!important}
+body.mf-manager-only #r23-panel .mfw-cx3-info>summary{min-height:44px;display:list-item;align-content:center;cursor:pointer;font-size:.76rem;line-height:1.2;padding:4px 2px;box-sizing:border-box}
+body.mf-manager-only #r23-panel .mfw-cx3-info>.r23-note{margin:3px 0!important;font-size:.74rem;line-height:1.2}
+body.mf-manager-only #r23-panel .mfw-cx3-staff-register{display:flex;flex-direction:column;gap:0;min-width:0}
+body.mf-manager-only #r23-panel .mfw-cx3-staff-register>.r259-staff-row{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:34px;padding:4px 3px;border-bottom:1px solid var(--line);font-size:.8rem;line-height:1.15}
+body.mf-manager-only #r23-panel .mfw-cx3-staff-register>.r259-staff-row>span{display:grid;gap:2px;min-width:0}
+body.mf-manager-only #r23-panel .mfw-cx3-staff-register>.r259-staff-row>span:last-child{text-align:right}
+body.mf-manager-only #r23-panel .mfw-cx3-staff-register small{color:var(--muted);font-size:.71rem}
+body.mf-manager-only #r23-panel .mfw-cx3-staff-register [data-occupied=false] small{font-weight:600}
+html body.mf-manager-only #r23-panel :is(.mfw-cx3-investment,.mfw-cx3-sponsor-offer,[data-mfw-medical-candidate],[data-mfw113-staff]>.r246-invest-row,.r259-project){
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(44px,auto)!important;align-items:start!important;gap:6px!important;padding:5px 2px!important;margin:0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;min-height:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body.mf-manager-only #r23-panel :is(.mfw-cx3-investment,.mfw-cx3-sponsor-offer,[data-mfw-medical-candidate],[data-mfw113-staff]>.r246-invest-row,.r259-project)>div{min-width:0;overflow-wrap:anywhere}
+html body.mf-manager-only #r23-panel :is(.mfw-cx3-investment,.mfw-cx3-sponsor-offer,[data-mfw-medical-candidate],[data-mfw113-staff]>.r246-invest-row,.r259-project)>.r23-btn,
+html body.mf-manager-only #r23-panel .mfw-cx3-investment .r25104-invest-actions>.r23-btn{width:auto!important;min-width:44px!important;min-height:44px!important;max-width:180px!important;margin:0!important;padding:4px 6px!important;white-space:normal!important;font-size:.76rem!important;line-height:1.12!important}
+body.mf-manager-only #r23-panel .mfw-cx3-investment .r25104-invest-actions{display:flex!important;flex-direction:column;align-items:stretch;gap:3px!important;min-width:0}
+body.mf-manager-only #r23-panel :is(.mfw-cx3-investment,.mfw-cx3-sponsor-offer,.mfw-cx3-sponsor-contract,.mfw-stadium-services) .r23-note{font-size:.74rem;line-height:1.2;margin:3px 0!important}
+body.mf-manager-only #r23-panel .mfw-cx3-sponsor-contract{padding:5px 3px;border-inline-start:3px solid var(--r2482-accent);margin:2px 0 5px}
+body.mf-manager-only #r23-panel .mfw-cx3-commercial-context{font-size:.76rem;line-height:1.2;margin:3px 0!important}
+html body.mf-manager-only #r23-panel :is(.r24121-facilities,.r259-campus-links){display:flex!important;flex-direction:column!important;gap:0!important;min-width:0}
+html body.mf-manager-only #r23-panel :is(.r24121-facilities,.r259-campus-links)>div{min-width:0;min-height:0;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;padding:0!important;margin:0!important}
+html body.mf-manager-only #r23-panel .r24121-facilities .mfw-cx3-campus-row{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:5px!important;align-items:center;min-height:44px!important;width:100%!important;height:auto!important;padding:4px 6px!important;margin:0!important;text-align:left!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--ink)!important;
+}
+body.mf-manager-only #r23-panel .mfw-cx3-campus-row>span:first-child{display:grid;gap:2px;min-width:0}
+body.mf-manager-only #r23-panel .mfw-cx3-campus-row>span:last-child{display:flex;align-items:center;gap:6px;min-width:0}
+body.mf-manager-only #r23-panel .mfw-cx3-campus-row small{font-size:.71rem;line-height:1.16;color:var(--muted);white-space:normal;overflow-wrap:anywhere}
+body.mf-manager-only #r23-panel .mfw-cx3-campus-row strong,body.mf-manager-only #r23-panel .mfw-cx3-campus-row b{font-size:.82rem!important;line-height:1.15}
+body.mf-manager-only #r23-panel .mfw-cx3-campus-row i{font-style:normal;color:var(--muted)}
+html body.mf-manager-only #r23-panel .r259-campus-links>div>button{display:flex!important;align-items:center;justify-content:space-between;gap:5px;min-height:44px!important;width:100%!important;margin:0!important;padding:4px 6px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:left!important}
+body.mf-manager-only #r23-panel .mfw-cx3-campus-art{min-width:0;width:100%;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+body.mf-manager-only #r23-panel .mfw-cx3-campus-art>summary{min-height:44px;align-content:center;box-sizing:border-box;padding:4px;cursor:pointer;font-size:.76rem}
+body.mf-manager-only #r23-panel .mfw-cx3-campus-art[open]>.r24121-campus-scene{width:100%;aspect-ratio:16/9}
+body.mf-manager-only #r23-panel .mfw-cx3-campus-art>.r24132-campus-caption{font-size:.68rem}
+@media (orientation:landscape) and (max-height:500px),(orientation:landscape) and (max-width:999px){
+ html body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .mfw-cx3-campus{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important;gap:3px!important;width:100%;height:100%;min-height:0}
+ html body.mf-manager-only #r23-panel .mfw-cx3-campus>.r24120-campus-side{grid-row:1;grid-column:1;min-height:0;height:100%!important;overflow:hidden}
+ html body.mf-manager-only #r23-panel .mfw-cx3-campus>.r24120-campus{grid-row:2;grid-column:1;display:block!important;min-height:0!important;height:auto!important;max-height:44px;overflow:visible!important}
+ html body.mf-manager-only #r23-panel .mfw-cx3-campus>.r24120-campus:has(.mfw-cx3-campus-art[open]){max-height:116px;overflow:auto!important}
+ body.mf-manager-only #r23-panel .mfw-cx3-campus-art[open]>.r24121-campus-scene{max-height:65px!important;aspect-ratio:auto}
+ body.mf-manager-only #r23-panel .mfw-cx3-campus-art:not([open])>:not(summary){display:none!important}
+ body.mf-manager-only #r23-panel .mfw-cx3-campus-side .r251032-pages-body{min-height:0}
+ body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-roster-count{display:flex;align-items:center;flex-wrap:wrap;gap:3px 6px;font-size:.69rem}
+ body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-roster-count>small{font-size:.68rem;color:var(--muted)}
+ body.mf-manager-only #r23-panel .r24120-finance-main>.r24112-open{min-height:44px!important;min-block-size:44px!important}
+}
+body.mf-manager-only #r23-panel .mfw-cx3-ledger-tools{display:flex;align-items:center;flex-wrap:wrap;gap:3px;flex:0 0 auto;min-width:0}
+body.mf-manager-only #r23-panel .mfw-cx3-ledger-tools>.r23-btn{width:auto!important;min-width:44px!important;min-height:44px!important;padding:3px 7px!important;margin:0!important;font-size:.75rem!important}
+body.mf-manager-only #r23-panel .mfw-cx3-ledger-tools>.r23-btn[aria-pressed=true]{background:var(--mfw-cx-selection)!important;box-shadow:inset 0 -2px var(--r2482-accent)!important}
+body.mf-manager-only #r23-panel .mfw-cx3-ledger-tools>small{font-size:.68rem;color:var(--muted)}
+html body.mf-manager-only #r23-panel .r24120-ledger-list>[data-mfw-cx3-ledger-entry][hidden],html body.mf-manager-only #r23-panel .r24120-ledger-list>[data-mfw-cx3-ledger-empty][hidden]{display:none!important}
+body.mf-manager-only #r23-panel .r24120-ledger-list>[data-mfw-cx3-ledger-entry=income]>strong{color:var(--r2482-accent)}
+body.mf-manager-only #r23-panel .r24120-ledger-list>[data-mfw-cx3-ledger-entry=expense]>strong{font-variant-numeric:tabular-nums}
+body.mf-manager-only #r23-panel .r24120-finance-summary .r24121-cash,body.mf-manager-only #r23-panel .r24120-finance-summary .r24121-due{padding:5px!important;gap:4px!important;min-height:0!important}
+body.mf-manager-only #r23-panel .r24120-finance-summary .r24121-due-totals>div{padding:4px!important;min-height:0!important}
+@media(max-width:639px){body.mf-manager-only #r23-panel .mfw-cx3-club-status{grid-template-columns:minmax(0,1fr)}}

@@ -87,6 +87,20 @@ try:
     assert inbox.locator('[data-r247d-message]:visible').count()==rows.count()
     p.screenshot(path=str(out.parent/(lang+'-cx2-inbox.png')))
     assert raw(p)==before
+    nav(p,'finance')
+    finance=p.locator('[data-r24-finance]')
+    finance.wait_for()
+    sections=finance.locator('[data-r251032-pages="finance:main"]')
+    section(p,sections.locator('[data-r251032-page-button="1"]'),'tap')
+    ledger=finance.locator('.r24120-finance-ledger')
+    ledger.wait_for()
+    entries=ledger.locator('[data-mfw-cx3-ledger-entry]')
+    for key in ['income','expense','all']:
+     ledger.locator(f'[data-mfw-cx3-ledger-filter="{key}"]').tap()
+     expected=entries.count() if key=='all' else ledger.locator(f'[data-mfw-cx3-ledger-entry="{key}"]').count()
+     assert ledger.locator('[data-mfw-cx3-ledger-entry]:visible').count()==expected
+    p.screenshot(path=str(out.parent/(lang+'-cx3-finance.png')))
+    assert raw(p)==before
     nav(p,'match');check_match(p,lang+'-league')
     # CC1 uses real current-career data and exactly three main destinations.
     nav(p,'table');center=visible(p,'.mfw-cc1-center');center.wait_for()
