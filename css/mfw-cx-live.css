@@ -1639,3 +1639,24 @@ html body.mf-manager-only #r23-panel .mfw-ax12-delegation-row{display:flex!impor
 html body.mf-manager-only #r23-panel .mfw-ax12-delegation-row>p{min-width:0;margin:0;font-size:.78rem}
 html body.mf-manager-only #r23-panel .mfw-ax12-delegation-row>.r23-btn{min-height:44px!important;width:auto!important;flex:none;margin:0!important;font-size:.74rem!important}
 html body.mf-manager-only #r23-panel .mfw-cx2-inbox-filters{flex-wrap:wrap}
+
+/* AX13: one existing Club story, three compact list-based views. */
+html body.mf-manager-only #r23-panel .mfw-ax13-legacy{display:grid;align-content:start;gap:4px;min-width:0;font-size:.81rem}
+html body.mf-manager-only #r23-panel .mfw-ax13-toolbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;min-width:0}
+html body.mf-manager-only #r23-panel .mfw-ax13-toolbar>div{display:flex;gap:3px;flex-wrap:wrap;min-width:0}
+html body.mf-manager-only #r23-panel .mfw-ax13-toolbar button{min-height:44px!important;width:auto!important;padding:4px 8px!important;margin:0!important;font-size:.76rem!important}
+html body.mf-manager-only #r23-panel .mfw-ax13-toolbar button[aria-pressed=true]{background:var(--mfw-cx-selection)!important;box-shadow:inset 0 -2px var(--r2482-accent)!important}
+html body.mf-manager-only #r23-panel .mfw-ax13-toolbar>label{display:flex;align-items:center;gap:4px;min-width:0;font-size:.72rem}
+html body.mf-manager-only #r23-panel .mfw-ax13-toolbar select{width:auto;min-width:68px;min-height:44px!important;font-size:.77rem}
+html body.mf-manager-only #r23-panel .mfw-ax13-legacy [data-ax13-body]{display:grid;gap:4px;min-width:0}
+html body.mf-manager-only #r23-panel .mfw-ax13-legacy :is(h3,p){margin:0;line-height:1.2}
+html body.mf-manager-only #r23-panel .mfw-ax13-legacy small{font-size:.72rem;color:var(--muted);line-height:1.2}
+html body.mf-manager-only #r23-panel .mfw-ax13-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-block:1px solid var(--line);padding:4px 0;font-variant-numeric:tabular-nums}
+html body.mf-manager-only #r23-panel .mfw-ax13-metrics>span,html body.mf-manager-only #r23-panel :is(.mfw-ax13-trophy,.mfw-ax13-record)>span{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+html body.mf-manager-only #r23-panel :is(.mfw-ax13-trophy,.mfw-ax13-record){display:flex!important;align-items:center;justify-content:space-between;gap:5px;border-bottom:1px solid var(--line);padding:3px 0!important;margin:0!important;min-height:32px!important}
+html body.mf-manager-only #r23-panel .mfw-ax13-trophy>button{width:auto!important;min-height:44px!important;padding:4px 8px!important;margin:0!important}
+html body.mf-manager-only #r23-panel .mfw-ax13-compare>div{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,.9fr));align-items:center;gap:4px;border-bottom:1px solid var(--line);padding:4px 0;font-size:.75rem;font-variant-numeric:tabular-nums}
+html body.mf-manager-only #r23-panel .mfw-ax13-compare>div>b{text-align:right;overflow-wrap:anywhere}
+html body.mf-manager-only #r23-panel .mfw-ax13-compare-head>b{font-size:.69rem;color:var(--muted)}
+html body.mf-manager-only #r23-panel .mfw-ax13-timeline>div{display:grid!important;grid-template-columns:minmax(54px,.35fr) minmax(0,1fr);align-items:center;gap:4px;padding:4px 0!important;min-height:0!important;border-bottom:1px solid var(--line);font-size:.76rem}
+html body.mf-manager-only #r23-panel .mfw-ax13-timeline>div>span{font-size:.71rem;overflow-wrap:anywhere}

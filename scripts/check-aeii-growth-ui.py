@@ -39,7 +39,21 @@ try:
     nav(p,'club')
     growth=p.locator('.mfw-growth-club[data-mfw-growth="none"]:visible')
     growth.wait_for()
+    host=p.locator('[data-r251032-pages="club:workspace"]')
+    section(p,host.locator('[data-r251032-page-button="club:story"]'),'click')
+    legacy=p.locator('[data-ax13-legacy]:visible')
+    legacy.wait_for()
+    assert legacy.locator('[data-ax13-tab]').count()==3
+    assert legacy.locator('[data-ax13-total]').inner_text()=='0'
+    assert legacy.locator('[data-ax13-trophy]').count()==0
+    legacy.locator('[data-ax13-tab="records"]').click()
+    assert legacy.locator('[data-ax13-record]').count()==3
+    assert legacy.locator('[data-ax13-record] > strong').all_inner_texts()==['—']*3
+    legacy.locator('[data-ax13-tab="timeline"]').click()
+    assert legacy.locator('[data-ax13-event="founding"]').count()==1
+    assert legacy.locator('[data-ax13-event]').count()==1
     assert raw(p)==before
+    section(p,host.locator('[data-r251032-page-button="overview"]'),'click')
     nav(p,'home')
     assert p.locator('.r2482-next [data-r23-tab="match"]:visible').count()==1
     assert raw(p)==before
@@ -49,7 +63,18 @@ try:
     p.locator('#r23-entry [data-r23-slot="1"]').click()
     nav(p,'club')
     p.locator('.mfw-growth-club[data-mfw-growth="project"]:visible').wait_for()
+    host=p.locator('[data-r251032-pages="club:workspace"]')
+    section(p,host.locator('[data-r251032-page-button="club:story"]'),'click')
+    legacy=p.locator('[data-ax13-legacy]:visible')
+    legacy.locator('[data-ax13-tab="timeline"]').click()
+    assert legacy.locator('[data-ax13-event="youth"][data-day]').count()==1
+    assert legacy.locator('[data-ax13-event="project"][data-day]').count()==1
+    p.screenshot(path=str(out.parent/('ax13-timeline-'+lang+'.png')))
+    legacy.locator('[data-ax13-tab="records"]').click()
+    assert legacy.locator('[data-ax13-compare="1"]').count()==1
+    assert legacy.locator('[data-ax13-metric]').count()==3
     assert raw(p)==before
+    section(p,host.locator('[data-r251032-page-button="overview"]'),'click')
     section(p,p.locator('[data-r246-club] > .r24112-open'),'click')
     campus=p.locator('dialog[open]:has([data-r251032-pages="campus:sections"])')
     campus.locator('[data-r251032-pages="campus:sections"] > .r251032-section-rail > nav > button').nth(1).click()
