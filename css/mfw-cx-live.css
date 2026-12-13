@@ -1931,3 +1931,25 @@ html body.mf-manager-only #r23-panel .mfw-uat08-captain>.r23-field{margin:0!impo
  html body.mf-manager-only #r23-panel #r24101-training .mfw-ax04-days>div{padding:2px 1px;gap:1px}
  html body.mf-manager-only #r23-panel .mfw-uat08-delegation-tasks>.mfw-ax12-delegation-row{padding:3px!important}
 }
+
+/* UAT09: compact season rollover report. Three groups, real recorded events. */
+html body.mf-manager-only #r23-panel .mfw-uat09-kpis{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px 0;margin:3px 0;border-block:1px solid var(--line);
+}
+html body.mf-manager-only #r23-panel .mfw-uat09-kpis>div{display:grid;justify-items:center;align-content:center;gap:2px;min-width:0;text-align:center}
+html body.mf-manager-only #r23-panel .mfw-uat09-kpis b{font-size:clamp(.95rem,1.8vw,1.3rem);line-height:1.05;font-variant-numeric:tabular-nums}
+html body.mf-manager-only #r23-panel .mfw-uat09-kpis small,
+html body.mf-manager-only #r23-panel .mfw-uat09-season{font-size:.72rem;line-height:1.2;color:var(--muted);overflow-wrap:anywhere;margin:2px 0!important}
+html body.mf-manager-only #r23-panel .mfw-uat09-group{padding:0!important;margin:3px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;background:none!important;min-width:0}
+html body.mf-manager-only #r23-panel .mfw-uat09-group>summary{display:flex!important;align-items:center;justify-content:space-between;gap:5px;min-height:44px!important;padding:3px 5px!important;cursor:pointer;font-size:.81rem;line-height:1.15}
+html body.mf-manager-only #r23-panel .mfw-uat09-group>summary::before{content:'▸';flex:none}
+html body.mf-manager-only #r23-panel .mfw-uat09-group[open]>summary::before{content:'▾'}
+html body.mf-manager-only #r23-panel .mfw-uat09-group>summary>b{flex:1;min-width:0}
+html body.mf-manager-only #r23-panel .mfw-uat09-rows{display:grid;gap:0;min-width:0}
+html body.mf-manager-only #r23-panel .mfw-uat09-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr) minmax(0,.65fr);align-items:center;gap:4px;border-top:1px solid var(--line);min-height:28px;padding:4px 3px;line-height:1.15;font-size:.78rem}
+html body.mf-manager-only #r23-panel .mfw-uat09-row>*{min-width:0;overflow-wrap:anywhere}
+html body.mf-manager-only #r23-panel .mfw-uat09-ovr,html body.mf-manager-only #r23-panel .mfw-uat09-row>strong{font-variant-numeric:tabular-nums;text-align:end}
+html body.mf-manager-only #r23-panel .mfw-uat09-row [data-direction=up]{color:var(--r2482-accent,var(--ink))}
+html body.mf-manager-only #r23-panel .mfw-uat09-row [data-direction=down]{color:var(--muted)}
+html body.mf-manager-only #r23-panel .mfw-uat09-change{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+html body.mf-manager-only #r23-panel .mfw-uat09-change small{display:block;color:var(--muted);font-size:.71rem;margin-top:2px;line-height:1.15}
