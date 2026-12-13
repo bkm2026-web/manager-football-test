@@ -43,7 +43,7 @@ try:
   for theme in h.THEMES:
    for lang,w,he,expanded in [('ro',732,292,False),('en',844,390,False)]:
     ctx,p,base=boot(b,lang,theme,w,he,expanded=expanded)
-    act(p,'section','calendar');act(p,'view','timeline');t=p.locator('[data-mfw133-timeline]');t.wait_for(state='visible');assert t.locator('[data-mfw133-status="reserved"]').count()>0
+    act(p,'section','calendar');act(p,'view','timeline');t=p.locator('[data-mfw133-timeline]');t.wait_for(state='visible');act(p,'calendar-full','1');assert t.locator('[data-mfw133-status="reserved"]').count()>0
     controls=p.locator('.mfw-cc1-primary button,.mfw129-secondary button');assert controls.count()==6
     for l in controls.all():
      g=h.geometry(l);h.in_view(g,'calendar control');assert g['height']>=43.5,g;assert l.evaluate('e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}'),g

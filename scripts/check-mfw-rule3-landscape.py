@@ -54,7 +54,7 @@ try:
    p=h.boot(ctx,root,report['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':theme,'mf.interface.sidebar.v1':'expanded','mf.interface.section-sidebar.v1':'expanded'})
    try:
     # Generate a league and an actual eligible cup fixture via the real commands.
-    p.evaluate("""keys=>{const C=MFR23Career,make=()=>C.createCurrent({country:'ROU',manager:'QA',name:'Q',seed:42,color:'#15803d'}),go=(s,type,p={})=>C.commandCurrent(s,{type,...p});let s=make();while(!C.fixture(s))s=go(go(s,'bye'),'next');let cup=s;while(cup.phase==='ready'){cup=go(C.fixture(cup)?go(cup,'kickoff',{mode:'full'}):go(cup,'bye'),'next');}const kind=C.worldNavigation(cup).next[0];if(!kind)throw Error('Missing actual cup');cup=go(cup,'cup-open',{kind});if(!C.cupFixture(cup))throw Error('Missing user cup fixture');localStorage.setItem(keys[0],C.pack(s));localStorage.setItem(keys[1],C.pack(cup));window.dispatchEvent(new StorageEvent('storage',{key:null}));}""",h.SLOT_KEYS)
+    calendar_expected=p.evaluate("""keys=>{const C=MFR23Career,make=()=>C.createCurrent({country:'ROU',manager:'QA',name:'Q',seed:42,color:'#15803d'}),go=(s,type,p={})=>C.commandCurrent(s,{type,...p});let s=make();while(!C.fixture(s))s=go(go(s,'bye'),'next');let cup=s;while(cup.phase==='ready'){cup=go(C.fixture(cup)?go(cup,'kickoff',{mode:'full'}):go(cup,'bye'),'next');}const kind=C.worldNavigation(cup).next[0];if(!kind)throw Error('Missing actual cup');cup=go(cup,'cup-open',{kind});if(!C.cupFixture(cup))throw Error('Missing user cup fixture');localStorage.setItem(keys[0],C.pack(s));localStorage.setItem(keys[1],C.pack(cup));window.dispatchEvent(new StorageEvent('storage',{key:null}));return C.calendar(s);}""",h.SLOT_KEYS)
     before=raw(p)
     p.locator('#r23-entry [data-r23-slot="1"]').tap();nav(p,'match');check_match(p,lang+'-league')
     # CC1 uses real current-career data and exactly three main destinations.
@@ -82,7 +82,43 @@ try:
     d.locator('[data-mfw129-action="apply"]').tap()
     center.locator('.mfw-cc1-primary [data-mfw129-value="calendar"]').tap()
     assert center.locator('.mfw129-secondary > button').count()==3
-    center.locator('#r24101-calendar').wait_for()
+    calendar=center.locator('#r24101-calendar');calendar.wait_for()
+    assert center.locator('.mfw129-secondary > button').evaluate_all('els=>els.map(e=>e.dataset.mfw129Value)')==['calendar','timeline','deadlines']
+    start,end=map(int,[calendar.get_attribute('data-mfw-cc2-from'),calendar.get_attribute('data-mfw-cc2-to')])
+    assert 1<=start<=end<=365 and end-start<30
+    assert all(start<=int(d)<=end for d in calendar.locator('.mfw-cc2-row').evaluate_all('els=>els.map(e=>e.dataset.mfwCc2Day)'))
+    calendar.locator('[data-mfw129-action="calendar-period"]').last.tap()
+    assert int(calendar.get_attribute('data-mfw-cc2-from'))==start+30
+    calendar.locator('[data-mfw129-action="calendar-home"]').tap()
+    assert int(calendar.get_attribute('data-mfw-cc2-from'))==start
+    calendar.locator('[data-mfw129-action="calendar-full"][data-mfw129-value="1"]').tap()
+    assert calendar.get_attribute('data-mfw-cc2-full')=='true'
+    assert calendar.get_attribute('data-mfw-cc2-to')=='365'
+    actual=calendar.locator('[data-mfw-cc2-has-fixture="true"]').evaluate_all('els=>els.map(e=>e.dataset.r24106Fixture)')
+    expected=[f['id'] for f in calendar_expected if f.get('fixture')]
+    assert actual==expected,(actual,expected)
+    assert calendar.locator('[data-mfw-cc2-status="reserved"] .r24106-score b').all_inner_texts()==['—']*calendar.locator('[data-mfw-cc2-status="reserved"]').count()
+    scroll=calendar.locator('.mfw-cc2-list')
+    geometry=scroll.evaluate('e=>({height:e.clientHeight,range:e.scrollHeight-e.clientHeight,top:e.scrollTop})')
+    assert geometry['height']>=44 and geometry['range']>0,geometry
+    if geometry['height']>=77:
+     touch_swipe(ctx,p,scroll,'down')
+     p.wait_for_function('document.querySelector(".mfw-cc2-list").scrollTop>0')
+     assert center.locator('[data-mfw129-content]').evaluate('e=>e.scrollTop')==0
+    p.screenshot(path=str(out.parent/(lang+'-cc2-own.png')))
+    center.locator('.mfw129-secondary [data-mfw129-value="timeline"]').tap()
+    globalcal=center.locator('[data-mfw133-timeline]');globalcal.wait_for()
+    globalcal.locator('[data-mfw129-action="calendar-full"][data-mfw129-value="1"]').tap()
+    assert globalcal.get_attribute('data-mfw-cc2-full')=='true'
+    assert globalcal.locator('[data-mfw133-status="reserved"] .r24106-score b').all_inner_texts()==['—']*globalcal.locator('[data-mfw133-status="reserved"]').count()
+    center.locator('.mfw129-secondary [data-mfw129-value="deadlines"]').tap()
+    center.locator('.mfw-cc2-deadlines .r24106-deadlines').wait_for()
+    if center.locator('.mfw-cc2-deadlines [data-mfw129-value="registration"]').count():
+     center.locator('.mfw-cc2-deadlines [data-mfw129-value="registration"]').tap()
+     center.locator('#r24101-registration').wait_for()
+     center.locator('.mfw-cc2-deadlines [data-mfw129-value="deadlines"]').tap()
+    assert raw(p)==before
+    report['checks'].append({'screen':lang+'-cc2','confirmedFixtures':len(actual),'period':True,'readOnly':True})
     center.locator('.mfw-cc1-primary [data-mfw129-value="season"]').tap()
     center.locator('[data-mfw-cc1-season="1"]').wait_for()
     assert raw(p)==before
