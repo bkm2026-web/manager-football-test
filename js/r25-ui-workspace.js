@@ -115,9 +115,9 @@
   function makePages(host,groups,key) {
     groups=groups.filter(g=>g.nodes?.length);if(!groups.length||host.dataset.r251032Ready!==undefined)return;
     host.dataset.r251032Ready='';host.dataset.r251032Pages=key;host.dataset.r251032Collapsible='';host.classList.add('r251032-section-layout');
-    const aside=rail(tr('Secțiuni','Sections')),nav=document.createElement('nav'),body=document.createElement('div');
-    nav.className='r251032-page-nav';nav.setAttribute('role','tablist');nav.setAttribute('aria-orientation','vertical');nav.setAttribute('aria-label',tr('Secțiuni','Sections'));body.className='r251032-pages-body';
-    if(host.closest('.r2482-screen'))nav.dataset.mfwDensityMenu='vertical';
+    const horizontal=key==='academy:workspace',aside=rail(tr('Secțiuni','Sections')),nav=document.createElement('nav'),body=document.createElement('div');
+    nav.className='r251032-page-nav';nav.setAttribute('role','tablist');nav.setAttribute('aria-orientation',horizontal?'horizontal':'vertical');nav.setAttribute('aria-label',tr('Secțiuni','Sections'));body.className='r251032-pages-body';
+    if(host.closest('.r2482-screen')&&!horizontal)nav.dataset.mfwDensityMenu='vertical';
     const prefix='r251032-pages-'+(++serial),buttons=[],pages=[];
     const actions=groups.filter(g=>g.action);groups=groups.filter(g=>!g.action);
     groups.forEach((g,i)=>{
@@ -127,7 +127,7 @@
       page._mfwReveal=()=>select(i);
     });
     let selected=0,desktop=false;
-    function updatePages(){const paired=desktop&&((key==='finance:main'&&pages.length===2)||(key==='manage'&&pages.some(p=>p.dataset.r251032Page==='storage')&&['overview','storage'].includes(pages[selected].dataset.r251032Page))||(key==='club:workspace'&&pages.length>1&&!pages[selected].querySelector('[data-r251032-pages="academy:workspace"]')));
+    function updatePages(){const academy=key==='club:workspace'&&!!pages[selected].querySelector('[data-r251032-pages="academy:workspace"]');if(key==='club:workspace')host.classList.toggle('mfw-rule3-academy-active',academy);const paired=desktop&&((key==='finance:main'&&pages.length===2)||(key==='manage'&&pages.some(p=>p.dataset.r251032Page==='storage')&&['overview','storage'].includes(pages[selected].dataset.r251032Page))||(key==='club:workspace'&&pages.length>1&&!pages[selected].querySelector('[data-r251032-pages="academy:workspace"]')));
       const secondary=key==='finance:main'?1:key==='manage'?pages.findIndex(p=>p.dataset.r251032Page==='storage'):selected===0?1:selected;
       host.classList.toggle('mfw-adaptive-paired',!!paired);body.classList.toggle('mfw-adaptive-pair-body',!!paired);
       pages.forEach((p,j)=>{const visible=paired?(j===0||j===secondary):j===selected;p.hidden=!visible;p.setAttribute('role',paired?'region':'tabpanel');buttons[j].setAttribute('aria-selected',String(j===selected));buttons[j].setAttribute('aria-pressed',String(j===selected));buttons[j].tabIndex=j===selected?0:-1;});
@@ -135,10 +135,10 @@
     function select(i) {selected=Math.max(0,Math.min(i,pages.length-1));selections.set(key,pages[selected].dataset.r251032Page);updatePages();body.scrollTop=0;keepSelected(aside,buttons[selected]);}
     host._mfwAdaptiveLayout=value=>{desktop=!!value;updatePages();};
     host._mfwSelectPage=id=>{const i=pages.findIndex(p=>p.dataset.r251032Page===id);if(i>=0)select(i);};
-    nav.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){const i=buttons.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length;select(next);buttons[next].focus({preventScroll:true});}});
+    nav.addEventListener('keydown',e=>{if([...(horizontal?['ArrowRight','ArrowLeft']:['ArrowDown','ArrowUp']),'Home','End'].includes(e.key)){const i=buttons.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1)+buttons.length)%buttons.length;select(next);buttons[next].focus({preventScroll:true});}});
     host.addEventListener('click',e=>{const b=e.target.closest('[data-r251032-page-link]');if(b){const owner=b.closest('[data-r251032-pages]');if(owner===host){e.preventDefault();host._mfwSelectPage(b.dataset.r251032PageLink);}}});
     for(const g of actions){const wrapper=g.nodes[0],b=wrapper.querySelector(':scope > button');if(!b)continue;wrapper.classList.add('r251041-rail-action');b.replaceChildren(document.createTextNode(g.label));decorate(b,g.icon||'overview',g.label);nav.append(wrapper);}
-    aside.append(nav);host.replaceChildren(aside,body);const saved=selections.get(key);select(Math.max(0,pages.findIndex(p=>p.dataset.r251032Page===saved)));sync();
+    if(horizontal){host.classList.add('mfw-rule3-academy-tabs');delete host.dataset.r251032Collapsible;host.replaceChildren(nav,body);}else{aside.append(nav);host.replaceChildren(aside,body);}const saved=selections.get(key);select(Math.max(0,pages.findIndex(p=>p.dataset.r251032Page===saved)));sync();
   }
   function markedPages(panel) {
     for(const host of panel.querySelectorAll('[data-r251032-pages]:not([data-r251032-ready])')) {
@@ -205,7 +205,9 @@
   function navigationWorkspaces(panel){
     const club=panel.querySelector('[data-r2482-screen="club"]');if(club){const strip=club.querySelector(':scope > .r24112-strip'),main=club.querySelector(':scope > .r24112-main'),identity=club.querySelector(':scope > .r24112-identity-tile');if(strip&&main){
       const story=main.querySelector(':scope > dialog[data-r24112-key="club:story"]'),button=main.querySelector(':scope > .r24112-open');if(story&&button){const wrap=document.createElement('section');wrap.className='r24112-launcher';wrap.append(button,story);strip.prepend(wrap);}
-      if(identity)strip.prepend(identity);launcherGroups(club,strip,'club:workspace',[{id:'overview',label:tr('Rezumat','Overview'),icon:'overview',nodes:[main]}]);}}
+      if(identity)strip.prepend(identity);launcherGroups(club,strip,'club:workspace',[{id:'overview',label:tr('Rezumat','Overview'),icon:'overview',nodes:[main]}]);
+      const academy=club.querySelector('[data-r252-academy]'),title=academy?.querySelector(':scope > h2');
+      if(title&&academy.querySelector('[data-r251032-pages="academy:workspace"]')){const header=document.createElement('header'),back=document.createElement('button');header.className='mfw-rule3-academy-head';back.type='button';back.className='r23-btn';back.dataset.mfwRule3ClubBack='';back.textContent=tr('← Club','← Club');back.setAttribute('aria-label',tr('Înapoi la secțiunile clubului','Back to club sections'));back.addEventListener('click',()=>{club._mfwSelectPage('overview');club.querySelector(':scope > .r251032-section-rail [aria-selected="true"]')?.focus({preventScroll:true});});title.before(header);header.append(title,back);}}}
     for(const d of panel.querySelectorAll('dialog[data-r24112-key="match:more"],dialog[data-r24112-key="table:sections"],dialog[data-r24112-key="squad:team-actions"]')){const content=d.querySelector(':scope > .r24112-dialog-content'),strip=content?.querySelector(':scope > .r24112-strip');if(strip){d.classList.add('r251032-detail-dialog');launcherGroups(content,strip,'sections:'+d.dataset.r24112Key);}}
   }
   // Split only semantic sibling blocks. Original form and transaction ancestors stay intact.

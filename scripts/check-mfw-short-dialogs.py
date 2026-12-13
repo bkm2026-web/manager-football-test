@@ -38,6 +38,15 @@ try:
     p.evaluate("""keys=>{const C=MFR23Career,make=()=>C.createCurrent({country:'ROU',manager:'QA',name:'Dialog QA',seed:42,color:'#15803d'});let s=make();while(!C.fixture(s))s=C.commandCurrent(C.commandCurrent(s,{type:'bye'}),{type:'next'});localStorage.setItem(keys[0],C.pack(s));localStorage.setItem(keys[1],C.pack(make()));window.dispatchEvent(new StorageEvent('storage',{key:null}));}""",h.SLOT_KEYS)
     p.locator('#r23-entry [data-r23-slot="1"]').tap();nav(p,'match')
     before=raw(p)
+    room=p.locator('.mfw-rule3-prematch:visible');room.wait_for()
+    commands=room.locator('.mfw126-commands > [data-mfw126-command]')
+    assert [b.get_attribute('data-mfw126-command') for b in commands.all()]==['play','simulate','prepare']
+    assert room.locator('.mfw-rule3-match-title > .r251042-brand-mark').count()==0
+    assert room.locator('.mfw-rule3-match-tools > button').count()==2
+    for target in commands.all()+room.locator('.mfw-rule3-match-tools > button').all():
+     h.in_view(h.geometry(target),'pre-match button')
+     assert target.bounding_box()['height']>=43.9
+    p.screenshot(path=str(out.parent/f'prematch-{lang}.png'))
     for mode in ('manual','semi','auto'):
      p.locator('[data-mfw126-command="assistant"]').tap()
      d,g=opened(p,'match:assistant')
