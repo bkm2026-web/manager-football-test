@@ -1,3 +1,13 @@
+# UAT — Real Google connection and final CI #77
+Date: 2026-12-13. Test only. Production HOLD.
+- Exact runtime e9cfaaeeaaa0b5a50241da277f2eaf3de8fc9c62: [CI #77](https://github.com/bkm2026-web/manager-football-test/actions/runs/49153076202) completed SUCCESS in both full regression/PWA and practical browser jobs, including U07, all growth, Rule of 3 and CX smoke steps. 368 current + 19 historical regression tests, 4/4 static groups, 79 PWA assets. Latest documentation-only head 9f96949a133f6f4713783cddbdab80c90cebb641 preserves the tested runtime.
+- Owner supplied two real phone screenshots on 2026-12-13: Test-version landscape start page with Google connected indicator, occupied first career and two empty slots; Google Drive dialog displays account connected and Drive access confirmed. U04 actual connection/access happy path PASS by owner evidence. No account identifier, screenshot or credential stored in the repository. Exact served runtime/origin, OAuth denial and disconnect/reconnect not independently certified.
+- Screenshot shows local career and selectable backup slots, not a confirmed uploaded Drive copy. Real backup, restore, compare and two-device transfer still NOT RUN in available evidence (U05); do not infer them from connected status. U02/U03 physical acceptance remains partial. Historical Drive recovery, full owner approval and other release gates remain open.
+- Next: use a disposable career or independent export; on phone choose the occupied slot and Back up to Drive, verify a listed confirmed cloud copy. Then connect the same account on desktop, restore into an empty slot and check club/season/progress. Do not overwrite an existing career. Record actual results before proceeding to reverse transfer and occupied-slot comparison. Production observed unchanged da8f736fca4125d401db1f95a6c726768f345ab2.
+- Documentation only; no runtime, Google settings, save schema or production changes.
+
+---
+
 # U07 — Local R22 continuity automated acceptance
 Date: 2026-12-13. Exact audited runtime e9cfaaeeaaa0b5a50241da277f2eaf3de8fc9c62. Test only. Production HOLD.
 - CI #77 [run](https://github.com/bkm2026-web/manager-football-test/actions/runs/49153076202): U07 exact R22 transition and rollback step SUCCESS, core job SUCCESS. The existing browser script completes actual exact pinned Prod R22 -> staged candidate, old save-byte retention, separate current founder career, historical recovery and export offline, visible return control and actual click, exact R22 rollback and offline restart. Desktop and 812x369 landscape return geometry passed by the same step. This is disposable Chromium loopback evidence, not actual user data, physical device, public HTTPS or Drive recovery.
