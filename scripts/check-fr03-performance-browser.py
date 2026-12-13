@@ -62,9 +62,9 @@ storm="""async()=>{
   // Newly inserted branding and subsequent changed text must still be enhanced.
   host.className='r24120-brand';
   const brand=document.createElement('span');brand.className='r251042-brand-mark';brand.textContent='old';host.append(brand);await frames();
-  const correct=brand.textContent==='MFW · Manager Football World'&&brand.title===brand.textContent&&brand.getAttribute('aria-label')===brand.textContent;
+  const correct=brand.textContent==='MFW - Manager Football World'&&brand.title===brand.textContent&&brand.getAttribute('aria-label')===brand.textContent;
   brand.textContent='changed';await frames();
-  return {events:80,measures,layoutWrites,railWrites,unrelatedScans,fullScans,brandCorrect:correct&&brand.textContent==='MFW · Manager Football World',synchronousMs};
+  return {events:80,measures,layoutWrites,railWrites,unrelatedScans,fullScans,brandCorrect:correct&&brand.textContent==='MFW - Manager Football World',synchronousMs};
  }finally{layout.disconnect();rail.disconnect();host?.remove();bar.getBoundingClientRect=oldRect;panel.querySelectorAll=oldQuery;}
 }"""
 try:

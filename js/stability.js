@@ -16,7 +16,7 @@ function showBlocked(text){
     if(!node){
       node=document.createElement('dialog');node.id='mfw-writer-block';node.className='r25108-lock-dialog';node.setAttribute('aria-labelledby','mfw-writer-title');node.setAttribute('aria-describedby','mfw-writer-message');
       node.addEventListener('cancel',e=>e.preventDefault());
-      const h=document.createElement('h2');h.id='mfw-writer-title';h.textContent='MFW – Manager Football World';
+      const h=document.createElement('h2');h.id='mfw-writer-title';h.textContent='MFW - Manager Football World';
       const msg=document.createElement('p');msg.id='mfw-writer-message';msg.setAttribute('role','alert');
       const actions=document.createElement('div');actions.className='r25108-lock-actions';
       const retry=document.createElement('button');retry.type='button';retry.className='r23-btn';retry.textContent=words('Reîncearcă','Retry');retry.onclick=()=>location.reload();actions.append(retry);
@@ -33,7 +33,7 @@ function showBlocked(text){
     return;
   }
   const node=document.createElement('section');node.className='panel';node.setAttribute('role','alert');
-  const h=document.createElement('h2');h.textContent='MFW – Manager Football World';const msg=document.createElement('p');msg.textContent=text;
+  const h=document.createElement('h2');h.textContent='MFW - Manager Football World';const msg=document.createElement('p');msg.textContent=text;
   const retry=document.createElement('button');retry.type='button';retry.className='btn big';retry.textContent=words('Reîncearcă','Retry');retry.onclick=()=>location.reload();node.append(h,msg,retry);
   if(booted&&state){const exportBtn=document.createElement('button');exportBtn.className='btn ghost big';exportBtn.textContent=words('Exportă progresul din această filă','Export progress from this tab');exportBtn.onclick=()=>downloadCareer();node.append(exportBtn);}
   document.getElementById('top').hidden=true;document.getElementById('dock').hidden=true;document.getElementById('view').replaceChildren(node);

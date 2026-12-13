@@ -324,7 +324,7 @@ body.mf-manager-only #r23-panel .r2411-heading{background-image:url('../assets/m
 .r2411-match-identity{display:flex;align-items:center;justify-content:center;gap:4px;max-width:100%;min-width:0}.r2411-match-kit{display:block;width:40px;flex:0 1 40px;min-width:25px}.r2411-match-kit svg{display:block;width:100%;height:auto}.r2411-match-identity .r24101-crest{flex-shrink:1;min-width:28px}
 @media(min-width:640px){.r2411-match-kit{width:53px;flex-basis:53px}}
 .r2411-colors output{font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums;text-align:center}
-@media(min-width:900px){body.mf-manager-only.r2411-founding .mf-language-bar::before{content:'Manager Football World';margin-right:auto;display:flex;align-items:center;padding-left:44px;min-height:40px;background:url('../icon-192.png') left center/36px 36px no-repeat;font-size:1.04rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}}
+@media(min-width:900px){body.mf-manager-only.r2411-founding .mf-language-bar::before{content:'MFW - Manager Football World';margin-right:auto;display:flex;align-items:center;padding-left:44px;min-height:40px;background:url('../icon-192.png') left center/36px 36px no-repeat;font-size:1.04rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}}
 
 /* R24.11.1: responsive landscape, without scaling text or changing game state. */
 body.mf-manager-only .mf-rotate-hint{display:none}

@@ -442,11 +442,14 @@ test('R23: real browser storage, export restore, offline resume and update prese
 });
 
 test('UAT07 branding uses the full installed name and stable PWA identity', async () => {
-  const name = 'MFW- Manager Football World';
+  const name = 'MFW - Manager Football World';
   const manifest = JSON.parse(await readFile(path.join(root, 'manifest.webmanifest'), 'utf8'));
   assert.equal(manifest.name, name);
   assert.equal(manifest.short_name, name);
   assert.equal(manifest.id, './');
+  for (const file of ['js/r23-manager-ui.js','js/mfw-cx-live.js','js/stability.js']) {
+    assert.ok((await readFile(path.join(root, file), 'utf8')).includes(name), file);
+  }
   for (const file of ['index.html', 'start.html']) {
     const html = await readFile(path.join(root, file), 'utf8');
     assert.ok(html.includes('<title>' + name + '</title>'));

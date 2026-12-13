@@ -27,13 +27,13 @@ try:
   def pick(key,value):
    p.locator(f'[data-r251032-global-select="{key}"]').tap();p.locator(f'dialog.r251032-global-picker[open] [data-r251032-value="{value}"]').tap()
   def brand(loc,name):
-   assert loc.text_content().strip()=='MFW',(name,loc.text_content());assert loc.get_attribute('title')=='MFW – Manager Football World';return inspect(loc,name)
+   assert loc.text_content().strip()=='MFW - Manager Football World',(name,loc.text_content());assert loc.get_attribute('title')=='MFW - Manager Football World';return inspect(loc,name)
   def header(name):
    mark=p.locator('.r24120-header .r251042-brand-mark');g=brand(mark,name);head=inspect(p.locator('.r24120-header'),name+' header');tools=p.locator('.r24120-header-tools').bounding_box();assert g['right']<=tools['x']+1,(name,g,tools);assert head['height']<=100,(name,head);return g
   def board(name):
    loc=p.locator('.r24102-board:visible').first;assert loc.is_visible(),name;g=brand(loc.locator('.r251042-match-brand>.r251042-brand-mark'),name+' board');phase=loc.locator('.r24102-board-meta>strong').bounding_box();assert g['right']<phase['x'],(name,g,phase);assert loc.evaluate("e=>getComputedStyle(e).backgroundImage.includes('image/svg+xml') || getComputedStyle(e).backgroundImage.includes('mfw-stadium-signage')"),name;flow=loc.evaluate('''e=>{const rect=n=>{const q=n.getBoundingClientRect();return {top:q.top,bottom:q.bottom}};return {rows:[...e.children].filter(n=>n.getBoundingClientRect().height>0).map(rect),teams:[...e.querySelectorAll('.r24102-team')].map(rect),score:rect(e.querySelector('.r24102-scoreline')),clientHeight:e.clientHeight,scrollHeight:e.scrollHeight}}''');assert all(a['bottom']<=b['top']+1 for a,b in zip(flow['rows'],flow['rows'][1:])),(name,flow);assert all(t['top']>=flow['score']['top']-1 and t['bottom']<=flow['score']['bottom']+1 for t in flow['teams']),(name,flow);return g
-  assert p.title()=='MFW – Manager Football World';assert p.locator('[data-mfw-wordmark]:visible').count()==1;inspect(p.locator('.r249-wordmark'), 'Start wordmark');snap('start-en-732');ok('Start wordmark and browser title')
-  p.locator('#r23-entry [data-r23-manage-slot="1"]').tap();assert 'MFW – Manager Football World' in p.locator('.r2482-brand').inner_text();inspect(p.locator('.r251042-full-brand'),'Management wordmark');unchanged();snap('manage-en-732');close();ok('Manage career wordmark; unchanged save')
+  assert p.title()=='MFW - Manager Football World';assert p.locator('[data-mfw-wordmark]:visible').count()==1;inspect(p.locator('.r249-wordmark'), 'Start wordmark');snap('start-en-732');ok('Start wordmark and browser title')
+  p.locator('#r23-entry [data-r23-manage-slot="1"]').tap();assert 'MFW - Manager Football World' in p.locator('.r2482-brand').inner_text();inspect(p.locator('.r251042-full-brand'),'Management wordmark');unchanged();snap('manage-en-732');close();ok('Manage career wordmark; unchanged save')
   p.locator('#r23-entry [data-r23-slot="1"]').tap()
   for tab in ['home','match','squad','market','finance','table','club','messages']:
    visit(tab);header(tab);unchanged()

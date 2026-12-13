@@ -5,7 +5,7 @@
  'use strict';
  const panel=document.getElementById('r23-panel');
  if(!panel)return;
- const full='MFW \u00b7 Manager Football World';
+ const full='MFW - Manager Football World';
  const markSelector='.r24120-brand .r251042-brand-mark, .r24112-dialog-head .r251042-dialog-brand, .r251042-match-brand > .r251042-brand-mark';
  const needs=n=>n.textContent!==full||n.title!==full||n.getAttribute('aria-label')!==full;
  const enhance=node=>{
