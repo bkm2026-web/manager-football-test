@@ -1,0 +1,854 @@
+{
+  "status": "FAIL",
+  "profiles": [
+    {
+      "theme": "classic",
+      "language": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "method": "tap",
+      "status": "PASS",
+      "phase": "Close club:facility:training via Back; restore facility-training",
+      "checkpoints": [
+        "Seed native fixtures",
+        "Fresh campus geometry",
+        "Four facility markers and map actions",
+        "Close club:facility:stadium via Back; restore facility-stadium",
+        "Close club:facility:academy via Escape; restore facility-academy",
+        "Close club:facility:training via Back; restore facility-training",
+        "Close club:facility:medical via Escape; restore facility-medical",
+        "Close club:r259:staff via Escape; restore action-staff",
+        "Close club:r259:projects via Back; restore action-projects",
+        "Close club:facility:training via Back; restore facility-training",
+        "Facility training to staff",
+        "Close club:r259:staff via Back; restore staff-training",
+        "Close club:facility:training via Back; restore facility-training",
+        "Facility medical to staff",
+        "Close club:r259:staff via Escape; restore staff-medical",
+        "Close club:facility:medical via Back; restore facility-medical",
+        "Image unavailable: preserve geometry and facility navigation",
+        "Close club:facility:medical via Escape; restore facility-medical",
+        "Pending project geometry and crosslink",
+        "Facility stadium to projects",
+        "Close club:r259:projects via Back; restore project-stadium",
+        "Close club:facility:stadium via Back; restore facility-stadium",
+        "Ready project geometry and crosslink",
+        "Facility stadium to projects",
+        "Close club:r259:projects via Escape; restore project-stadium",
+        "Close club:facility:stadium via Back; restore facility-stadium",
+        "Native completion stadium",
+        "Native completion coach",
+        "Return to map after native completions and panel rebuild",
+        "Close club:r259:projects via Back; restore action-projects",
+        "Close club:r259:staff via Back; restore action-staff",
+        "Facility training to staff",
+        "Close club:r259:staff via Back; restore staff-training",
+        "Close club:facility:training via Back; restore facility-training"
+      ],
+      "geometry": {
+        "image": {
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "width": 325.15625,
+          "height": 182.984375,
+          "fit": "contain"
+        },
+        "scene": {
+          "left": 41.75,
+          "top": 57,
+          "right": 366.90625,
+          "bottom": 239.984375,
+          "width": 325.15625,
+          "height": 182.984375,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "markers": [
+          {
+            "target": "stadium",
+            "left": 212.453125,
+            "top": 84.390625,
+            "right": 300.234375,
+            "bottom": 128.390625,
+            "width": 87.78125,
+            "height": 44,
+            "viewportWidth": 732,
+            "viewportHeight": 292,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "academy",
+            "left": 56.375,
+            "top": 93.546875,
+            "right": 144.15625,
+            "bottom": 137.546875,
+            "width": 87.78125,
+            "height": 44,
+            "viewportWidth": 732,
+            "viewportHeight": 292,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "training",
+            "left": 88.890625,
+            "top": 168.578125,
+            "right": 176.671875,
+            "bottom": 212.578125,
+            "width": 87.78125,
+            "height": 44,
+            "viewportWidth": 732,
+            "viewportHeight": 292,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "medical",
+            "left": 261.234375,
+            "top": 155.765625,
+            "right": 349.015625,
+            "bottom": 199.765625,
+            "width": 87.78125,
+            "height": 44,
+            "viewportWidth": 732,
+            "viewportHeight": 292,
+            "overflowX": 0,
+            "overflowY": 6
+          }
+        ]
+      },
+      "nativeCompletions": {
+        "cash": 28968,
+        "entries": 10,
+        "capacity": 2000,
+        "coach": {
+          "target": "coach",
+          "level": 1,
+          "name": "Alex Marin",
+          "since": 64
+        },
+        "projects": []
+      }
+    },
+    {
+      "theme": "modern",
+      "language": "en",
+      "viewport": [
+        1366,
+        768
+      ],
+      "method": "click",
+      "status": "FAIL",
+      "phase": "Image unavailable: preserve geometry and facility navigation",
+      "checkpoints": [
+        "Seed native fixtures",
+        "Fresh campus geometry",
+        "Four facility markers and map actions",
+        "Close club:facility:stadium via Back; restore facility-stadium",
+        "Close club:facility:academy via Escape; restore facility-academy",
+        "Close club:facility:training via Back; restore facility-training",
+        "Close club:facility:medical via Escape; restore facility-medical",
+        "Close club:r259:staff via Escape; restore action-staff",
+        "Close club:r259:projects via Back; restore action-projects",
+        "Close club:facility:training via Back; restore facility-training",
+        "Facility training to staff",
+        "Close club:r259:staff via Back; restore staff-training",
+        "Close club:facility:training via Back; restore facility-training",
+        "Facility medical to staff",
+        "Close club:r259:staff via Escape; restore staff-medical",
+        "Close club:facility:medical via Back; restore facility-medical",
+        "Image unavailable: preserve geometry and facility navigation"
+      ],
+      "geometry": {
+        "image": {
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "width": 822.140625,
+          "height": 462.6875,
+          "fit": "contain"
+        },
+        "scene": {
+          "left": 12,
+          "top": 147.125,
+          "right": 834.140625,
+          "bottom": 609.8125,
+          "width": 822.140625,
+          "height": 462.6875,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "markers": [
+          {
+            "target": "stadium",
+            "left": 479.609375,
+            "top": 250.046875,
+            "right": 629.609375,
+            "bottom": 294.046875,
+            "width": 150,
+            "height": 44,
+            "viewportWidth": 1366,
+            "viewportHeight": 768,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "academy",
+            "left": 84.984375,
+            "top": 273.171875,
+            "right": 234.984375,
+            "bottom": 317.171875,
+            "width": 150,
+            "height": 44,
+            "viewportWidth": 1366,
+            "viewportHeight": 768,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "training",
+            "left": 167.1875,
+            "top": 462.875,
+            "right": 317.1875,
+            "bottom": 506.875,
+            "width": 150,
+            "height": 44,
+            "viewportWidth": 1366,
+            "viewportHeight": 768,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "medical",
+            "left": 602.921875,
+            "top": 430.484375,
+            "right": 752.921875,
+            "bottom": 474.484375,
+            "width": 150,
+            "height": 44,
+            "viewportWidth": 1366,
+            "viewportHeight": 768,
+            "overflowX": 0,
+            "overflowY": 6
+          }
+        ]
+      },
+      "failure": "('campus scene', 'above/left of viewport', {'left': -243, 'top': 147.125, 'right': 579.140625, 'bottom': 609.8125, 'width': 822.140625, 'height': 462.6875, 'viewportWidth': 1366, 'viewportHeight': 768, 'overflowX': 255, 'overflowY': 0})",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/manager-football-test/manager-football-test/scripts/check-campus2-browser.py\", line 371, in <module>\n    unavailable_image(page, campus, method, name)\n  File \"/home/runner/work/manager-football-test/manager-football-test/scripts/check-campus2-browser.py\", line 262, in unavailable_image\n    geometry_check(page, campus, decode_image=False)\n  File \"/home/runner/work/manager-football-test/manager-football-test/scripts/check-campus2-browser.py\", line 153, in geometry_check\n    h.in_view(h.geometry(scene), 'campus scene')\n  File \"/home/runner/work/manager-football-test/manager-football-test/scripts/check-r25-10-3-2-ui-browser.py\", line 81, in in_view\n    assert g['left'] >= -1 and g['top'] >= -1, (name, 'above/left of viewport', g)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('campus scene', 'above/left of viewport', {'left': -243, 'top': 147.125, 'right': 579.140625, 'bottom': 609.8125, 'width': 822.140625, 'height': 462.6875, 'viewportWidth': 1366, 'viewportHeight': 768, 'overflowX': 255, 'overflowY': 0})\n"
+    },
+    {
+      "theme": "mobile",
+      "language": "ro",
+      "viewport": [
+        812,
+        369
+      ],
+      "method": "tap",
+      "status": "PASS",
+      "phase": "Close club:facility:training via Back; restore facility-training",
+      "checkpoints": [
+        "Seed native fixtures",
+        "Fresh campus geometry",
+        "Four facility markers and map actions",
+        "Close club:facility:stadium via Back; restore facility-stadium",
+        "Close club:facility:academy via Escape; restore facility-academy",
+        "Close club:facility:training via Back; restore facility-training",
+        "Close club:facility:medical via Escape; restore facility-medical",
+        "Close club:r259:staff via Escape; restore action-staff",
+        "Close club:r259:projects via Back; restore action-projects",
+        "Close club:facility:training via Back; restore facility-training"
+      ],
+      "geometry": {
+        "image": {
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "width": 461.96875,
+          "height": 259.984375,
+          "fit": "contain"
+        },
+        "scene": {
+          "left": 19.3125,
+          "top": 57,
+          "right": 481.28125,
+          "bottom": 316.984375,
+          "width": 461.96875,
+          "height": 259.984375,
+          "viewportWidth": 812,
+          "viewportHeight": 369,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "markers": [
+          {
+            "target": "stadium",
+            "left": 261.84375,
+            "top": 105.1875,
+            "right": 386.5625,
+            "bottom": 149.1875,
+            "width": 124.71875,
+            "height": 44,
+            "viewportWidth": 812,
+            "viewportHeight": 369,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "academy",
+            "left": 40.09375,
+            "top": 118.1875,
+            "right": 164.8125,
+            "bottom": 162.1875,
+            "width": 124.71875,
+            "height": 44,
+            "viewportWidth": 812,
+            "viewportHeight": 369,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "training",
+            "left": 86.296875,
+            "top": 224.78125,
+            "right": 211.015625,
+            "bottom": 268.78125,
+            "width": 124.71875,
+            "height": 44,
+            "viewportWidth": 812,
+            "viewportHeight": 369,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "medical",
+            "left": 331.140625,
+            "top": 206.578125,
+            "right": 455.859375,
+            "bottom": 250.578125,
+            "width": 124.71875,
+            "height": 44,
+            "viewportWidth": 812,
+            "viewportHeight": 369,
+            "overflowX": 0,
+            "overflowY": 6
+          }
+        ]
+      }
+    },
+    {
+      "theme": "elite",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "method": "tap",
+      "status": "PASS",
+      "phase": "Close club:facility:training via Back; restore facility-training",
+      "checkpoints": [
+        "Seed native fixtures",
+        "Fresh campus geometry",
+        "Four facility markers and map actions",
+        "Close club:facility:stadium via Back; restore facility-stadium",
+        "Close club:facility:academy via Escape; restore facility-academy",
+        "Close club:facility:training via Back; restore facility-training",
+        "Close club:facility:medical via Escape; restore facility-medical",
+        "Close club:r259:staff via Escape; restore action-staff",
+        "Close club:r259:projects via Back; restore action-projects",
+        "Close club:facility:training via Back; restore facility-training"
+      ],
+      "geometry": {
+        "image": {
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "width": 325.15625,
+          "height": 182.984375,
+          "fit": "contain"
+        },
+        "scene": {
+          "left": 41.75,
+          "top": 57,
+          "right": 366.90625,
+          "bottom": 239.984375,
+          "width": 325.15625,
+          "height": 182.984375,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "markers": [
+          {
+            "target": "stadium",
+            "left": 212.453125,
+            "top": 84.390625,
+            "right": 300.234375,
+            "bottom": 128.390625,
+            "width": 87.78125,
+            "height": 44,
+            "viewportWidth": 732,
+            "viewportHeight": 292,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "academy",
+            "left": 56.375,
+            "top": 93.546875,
+            "right": 144.15625,
+            "bottom": 137.546875,
+            "width": 87.78125,
+            "height": 44,
+            "viewportWidth": 732,
+            "viewportHeight": 292,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "training",
+            "left": 88.890625,
+            "top": 168.578125,
+            "right": 176.671875,
+            "bottom": 212.578125,
+            "width": 87.78125,
+            "height": 44,
+            "viewportWidth": 732,
+            "viewportHeight": 292,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "medical",
+            "left": 261.234375,
+            "top": 155.765625,
+            "right": 349.015625,
+            "bottom": 199.765625,
+            "width": 87.78125,
+            "height": 44,
+            "viewportWidth": 732,
+            "viewportHeight": 292,
+            "overflowX": 0,
+            "overflowY": 6
+          }
+        ]
+      }
+    },
+    {
+      "theme": "minimal",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "method": "click",
+      "status": "PASS",
+      "phase": "Close club:facility:training via Back; restore facility-training",
+      "checkpoints": [
+        "Seed native fixtures",
+        "Fresh campus geometry",
+        "Four facility markers and map actions",
+        "Close club:facility:stadium via Back; restore facility-stadium",
+        "Close club:facility:academy via Escape; restore facility-academy",
+        "Close club:facility:training via Back; restore facility-training",
+        "Close club:facility:medical via Escape; restore facility-medical",
+        "Close club:r259:staff via Escape; restore action-staff",
+        "Close club:r259:projects via Back; restore action-projects",
+        "Close club:facility:training via Back; restore facility-training"
+      ],
+      "geometry": {
+        "image": {
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "width": 822.140625,
+          "height": 462.6875,
+          "fit": "contain"
+        },
+        "scene": {
+          "left": 12,
+          "top": 147.125,
+          "right": 834.140625,
+          "bottom": 609.8125,
+          "width": 822.140625,
+          "height": 462.6875,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "markers": [
+          {
+            "target": "stadium",
+            "left": 479.609375,
+            "top": 250.046875,
+            "right": 629.609375,
+            "bottom": 294.046875,
+            "width": 150,
+            "height": 44,
+            "viewportWidth": 1366,
+            "viewportHeight": 768,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "academy",
+            "left": 84.984375,
+            "top": 273.171875,
+            "right": 234.984375,
+            "bottom": 317.171875,
+            "width": 150,
+            "height": 44,
+            "viewportWidth": 1366,
+            "viewportHeight": 768,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "training",
+            "left": 167.1875,
+            "top": 462.875,
+            "right": 317.1875,
+            "bottom": 506.875,
+            "width": 150,
+            "height": 44,
+            "viewportWidth": 1366,
+            "viewportHeight": 768,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "medical",
+            "left": 602.921875,
+            "top": 430.484375,
+            "right": 752.921875,
+            "bottom": 474.484375,
+            "width": 150,
+            "height": 44,
+            "viewportWidth": 1366,
+            "viewportHeight": 768,
+            "overflowX": 0,
+            "overflowY": 6
+          }
+        ]
+      }
+    },
+    {
+      "theme": "retro",
+      "language": "en",
+      "viewport": [
+        812,
+        369
+      ],
+      "method": "tap",
+      "status": "PASS",
+      "phase": "Close club:facility:training via Back; restore facility-training",
+      "checkpoints": [
+        "Seed native fixtures",
+        "Fresh campus geometry",
+        "Four facility markers and map actions",
+        "Close club:facility:stadium via Back; restore facility-stadium",
+        "Close club:facility:academy via Escape; restore facility-academy",
+        "Close club:facility:training via Back; restore facility-training",
+        "Close club:facility:medical via Escape; restore facility-medical",
+        "Close club:r259:staff via Escape; restore action-staff",
+        "Close club:r259:projects via Back; restore action-projects",
+        "Close club:facility:training via Back; restore facility-training"
+      ],
+      "geometry": {
+        "image": {
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "width": 461.96875,
+          "height": 259.984375,
+          "fit": "contain"
+        },
+        "scene": {
+          "left": 19.3125,
+          "top": 57,
+          "right": 481.28125,
+          "bottom": 316.984375,
+          "width": 461.96875,
+          "height": 259.984375,
+          "viewportWidth": 812,
+          "viewportHeight": 369,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "markers": [
+          {
+            "target": "stadium",
+            "left": 261.84375,
+            "top": 105.1875,
+            "right": 386.5625,
+            "bottom": 149.1875,
+            "width": 124.71875,
+            "height": 44,
+            "viewportWidth": 812,
+            "viewportHeight": 369,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "academy",
+            "left": 40.09375,
+            "top": 118.1875,
+            "right": 164.8125,
+            "bottom": 162.1875,
+            "width": 124.71875,
+            "height": 44,
+            "viewportWidth": 812,
+            "viewportHeight": 369,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "training",
+            "left": 86.296875,
+            "top": 224.78125,
+            "right": 211.015625,
+            "bottom": 268.78125,
+            "width": 124.71875,
+            "height": 44,
+            "viewportWidth": 812,
+            "viewportHeight": 369,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "medical",
+            "left": 331.140625,
+            "top": 206.578125,
+            "right": 455.859375,
+            "bottom": 250.578125,
+            "width": 124.71875,
+            "height": 44,
+            "viewportWidth": 812,
+            "viewportHeight": 369,
+            "overflowX": 0,
+            "overflowY": 6
+          }
+        ]
+      }
+    },
+    {
+      "theme": "stadium",
+      "language": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "method": "tap",
+      "status": "PASS",
+      "phase": "Close club:facility:training via Back; restore facility-training",
+      "checkpoints": [
+        "Seed native fixtures",
+        "Fresh campus geometry",
+        "Four facility markers and map actions",
+        "Close club:facility:stadium via Back; restore facility-stadium",
+        "Close club:facility:academy via Escape; restore facility-academy",
+        "Close club:facility:training via Back; restore facility-training",
+        "Close club:facility:medical via Escape; restore facility-medical",
+        "Close club:r259:staff via Escape; restore action-staff",
+        "Close club:r259:projects via Back; restore action-projects",
+        "Close club:facility:training via Back; restore facility-training"
+      ],
+      "geometry": {
+        "image": {
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "width": 325.15625,
+          "height": 182.984375,
+          "fit": "contain"
+        },
+        "scene": {
+          "left": 41.75,
+          "top": 57,
+          "right": 366.90625,
+          "bottom": 239.984375,
+          "width": 325.15625,
+          "height": 182.984375,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "markers": [
+          {
+            "target": "stadium",
+            "left": 212.453125,
+            "top": 84.390625,
+            "right": 300.234375,
+            "bottom": 128.390625,
+            "width": 87.78125,
+            "height": 44,
+            "viewportWidth": 732,
+            "viewportHeight": 292,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "academy",
+            "left": 56.375,
+            "top": 93.546875,
+            "right": 144.15625,
+            "bottom": 137.546875,
+            "width": 87.78125,
+            "height": 44,
+            "viewportWidth": 732,
+            "viewportHeight": 292,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "training",
+            "left": 88.890625,
+            "top": 168.578125,
+            "right": 176.671875,
+            "bottom": 212.578125,
+            "width": 87.78125,
+            "height": 44,
+            "viewportWidth": 732,
+            "viewportHeight": 292,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "medical",
+            "left": 261.234375,
+            "top": 155.765625,
+            "right": 349.015625,
+            "bottom": 199.765625,
+            "width": 87.78125,
+            "height": 44,
+            "viewportWidth": 732,
+            "viewportHeight": 292,
+            "overflowX": 0,
+            "overflowY": 6
+          }
+        ]
+      }
+    },
+    {
+      "theme": "compact",
+      "language": "en",
+      "viewport": [
+        1366,
+        768
+      ],
+      "method": "click",
+      "status": "PASS",
+      "phase": "Close club:facility:training via Back; restore facility-training",
+      "checkpoints": [
+        "Seed native fixtures",
+        "Fresh campus geometry",
+        "Four facility markers and map actions",
+        "Close club:facility:stadium via Back; restore facility-stadium",
+        "Close club:facility:academy via Escape; restore facility-academy",
+        "Close club:facility:training via Back; restore facility-training",
+        "Close club:facility:medical via Escape; restore facility-medical",
+        "Close club:r259:staff via Escape; restore action-staff",
+        "Close club:r259:projects via Back; restore action-projects",
+        "Close club:facility:training via Back; restore facility-training"
+      ],
+      "geometry": {
+        "image": {
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "width": 822.140625,
+          "height": 462.6875,
+          "fit": "contain"
+        },
+        "scene": {
+          "left": 12,
+          "top": 147.125,
+          "right": 834.140625,
+          "bottom": 609.8125,
+          "width": 822.140625,
+          "height": 462.6875,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "markers": [
+          {
+            "target": "stadium",
+            "left": 479.609375,
+            "top": 250.046875,
+            "right": 629.609375,
+            "bottom": 294.046875,
+            "width": 150,
+            "height": 44,
+            "viewportWidth": 1366,
+            "viewportHeight": 768,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "academy",
+            "left": 84.984375,
+            "top": 273.171875,
+            "right": 234.984375,
+            "bottom": 317.171875,
+            "width": 150,
+            "height": 44,
+            "viewportWidth": 1366,
+            "viewportHeight": 768,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "training",
+            "left": 167.1875,
+            "top": 462.875,
+            "right": 317.1875,
+            "bottom": 506.875,
+            "width": 150,
+            "height": 44,
+            "viewportWidth": 1366,
+            "viewportHeight": 768,
+            "overflowX": 0,
+            "overflowY": 6
+          },
+          {
+            "target": "medical",
+            "left": 602.921875,
+            "top": 430.484375,
+            "right": 752.921875,
+            "bottom": 474.484375,
+            "width": 150,
+            "height": 44,
+            "viewportWidth": 1366,
+            "viewportHeight": 768,
+            "overflowX": 0,
+            "overflowY": 6
+          }
+        ]
+      }
+    }
+  ],
+  "checks": [
+    "classic-ro-732x292: facility-to-staff return routes and interactive image-error fallback",
+    "classic-ro-732x292: real pending and ready projects, completion refresh, staff and no second debit",
+    "classic-ro-732x292: decoded full image, four non-overlapping touch controls, dialogs and focus, unchanged navigation saves",
+    "mobile-ro-812x369: decoded full image, four non-overlapping touch controls, dialogs and focus, unchanged navigation saves",
+    "elite-en-732x292: decoded full image, four non-overlapping touch controls, dialogs and focus, unchanged navigation saves",
+    "minimal-ro-1366x768: decoded full image, four non-overlapping touch controls, dialogs and focus, unchanged navigation saves",
+    "retro-en-812x369: decoded full image, four non-overlapping touch controls, dialogs and focus, unchanged navigation saves",
+    "stadium-ro-732x292: decoded full image, four non-overlapping touch controls, dialogs and focus, unchanged navigation saves",
+    "compact-en-1366x768: decoded full image, four non-overlapping touch controls, dialogs and focus, unchanged navigation saves"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Isolated injected runtime with synthetic localStorage and native career commands.",
+    "Campus image fulfilled from this checkout; all other network requests blocked.",
+    "CSP removed for injection; stability, Drive and cloud-save excluded as in the existing UI harness.",
+    "No physical Android, installed PWA, actual IndexedDB upgrade or accessibility-conformance claim."
+  ],
+  "browser": "160.0.8195.19",
+  "failure": "[('modern', \"('campus scene', 'above/left of viewport', {'left': -243, 'top': 147.125, 'right': 579.140625, 'bottom': 609.8125, 'width': 822.140625, 'height': 462.6875, 'viewportWidth': 1366, 'viewportHeight': 768, 'overflowX': 255, 'overflowY': 0})\")]"
+}

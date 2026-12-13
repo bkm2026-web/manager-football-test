@@ -139,6 +139,13 @@ def close_slot(page, method):
 
 
 def geometry_check(page, campus, decode_image=True):
+    # The density adapter normally scans on an 80ms debounce. Execute its public
+    # presentation pass deterministically, then paint, so geometry cannot pass
+    # just before a delayed navigation scan stretches the image controls.
+    page.evaluate('''() => new Promise(resolve => {
+      window.MFWUiDensityPass3?.scan();
+      requestAnimationFrame(()=>requestAnimationFrame(resolve));
+    })''')
     scene = campus.locator('.r24121-campus-scene')
     image = scene.locator('img.mfw-campus-image')
     image.wait_for(state='visible')
@@ -173,6 +180,21 @@ def geometry_check(page, campus, decode_image=True):
         assert h.geometry(control)['height'] >= 43.9
     assert page.evaluate('()=>document.scrollingElement.scrollWidth<=innerWidth+2 && document.scrollingElement.scrollTop===0')
     return {'image': dimensions, 'scene': h.geometry(scene), 'markers': rectangles}
+
+
+def campus_layout_diagnostics(page):
+    return page.evaluate('''() => {
+      const read=e=>{if(!e)return null;const r=e.getBoundingClientRect(),s=getComputedStyle(e);
+        return {tag:e.tagName,class:e.className,data:Object.fromEntries([...e.attributes].filter(a=>a.name.startsWith('data-')).map(a=>[a.name,a.value])),
+          rect:{left:r.left,top:r.top,width:r.width,height:r.height,right:r.right,bottom:r.bottom},
+          clientWidth:e.clientWidth,clientHeight:e.clientHeight,scrollWidth:e.scrollWidth,scrollHeight:e.scrollHeight,scrollLeft:e.scrollLeft,scrollTop:e.scrollTop,
+          style:Object.fromEntries(['display','position','width','height','minWidth','maxWidth','minHeight','maxHeight','left','top','transform','overflow','containerType','padding','gap'].map(k=>[k,s[k]]))};};
+      const scene=document.querySelector('.r24121-campus-scene'),image=scene?.querySelector('img');
+      return {viewport:read(document.querySelector('.mfw-campus-viewport')),scene:read(scene),
+        image:image?{...read(image),complete:image.complete,naturalWidth:image.naturalWidth,naturalHeight:image.naturalHeight,src:image.getAttribute('src')}:null,
+        markers:[...document.querySelectorAll('.mfw-campus-marker')].map(read),
+        density:window.MFWUiDensityPass3?.status()};
+    }''')
 
 
 def return_to_origin(page, detail, origin, escape=False):
@@ -382,6 +404,8 @@ try:
                 case['status'] = 'FAIL'
                 case['failure'] = str(error)
                 case['traceback'] = traceback.format_exc()
+                if page:
+                    case['layoutAtFailure'] = campus_layout_diagnostics(page)
                 print('FAIL', name, str(error), flush=True)
                 if page:
                     page.screenshot(path=str(output.parent / ('FAIL-'+name+'.png')), animations='disabled')

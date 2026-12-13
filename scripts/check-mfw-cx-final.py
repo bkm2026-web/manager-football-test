@@ -21,8 +21,10 @@ def entry_metrics(p,mode):
  hero=entry.locator('.mfw-entry-brand');careers=entry.locator('.r249-careers')
  title=hero.locator('#mfw-entry-title')
  assert title.inner_text().replace('\n',' ').lower()=='manager football world'
- for item in [hero,title,careers.locator('h2')]:h.in_view(h.geometry(item),'CX entry '+mode)
- g=entry.evaluate("""e=>{const h=e.querySelector('.mfw-entry-brand'),c=e.querySelector('.r249-careers'),t=h.querySelector('h1'),q=c.querySelector('h2'),b=document.querySelector('[data-mfw-cx4-settings-launch]');const r=h.getBoundingClientRect(),s=c.getBoundingClientRect(),a=q.getBoundingClientRect(),u=b.getBoundingClientRect();return {share:r.width/(r.width+s.width),title:parseFloat(getComputedStyle(t).fontSize),section:parseFloat(getComputedStyle(q).fontSize),settingsOverlap:u.width>0&&u.height>0&&a.left<u.right&&a.right>u.left&&a.top<u.bottom&&a.bottom>u.top};}""")
+ # The career container also owns a hidden backups dialog with its own h2.
+ # Measure the actual entry heading, rather than both unrelated descendants.
+ for item in [hero,title,careers.locator('#r23-careers-title')]:h.in_view(h.geometry(item),'CX entry '+mode)
+ g=entry.evaluate("""e=>{const h=e.querySelector('.mfw-entry-brand'),c=e.querySelector('.r249-careers'),t=h.querySelector('h1'),q=c.querySelector('#r23-careers-title'),b=document.querySelector('[data-mfw-cx4-settings-launch]');const r=h.getBoundingClientRect(),s=c.getBoundingClientRect(),a=q.getBoundingClientRect(),u=b.getBoundingClientRect();return {share:r.width/(r.width+s.width),title:parseFloat(getComputedStyle(t).fontSize),section:parseFloat(getComputedStyle(q).fontSize),settingsOverlap:u.width>0&&u.height>0&&a.left<u.right&&a.right>u.left&&a.top<u.bottom&&a.bottom>u.top};}""")
  assert .45<=g['share']<=.57 and g['title']>g['section']*1.35 and not g['settingsOverlap'],g
  if mode=='first':assert g['share']>=.51,g
  assert entry.locator('[data-r23-slot]').count()==3

@@ -45,3 +45,13 @@ Rollback: revert coerent al commitului Campus2 și al eventualelor remedieri afe
 Candidatul `d277303137df29a0b287e2c80384fa0118488f3f`, [run 49112172384](https://github.com/bkm2026-web/manager-football-test/actions/runs/49112172384): job-ul Node/PWA a trecut. Browserul a încărcat imaginea 1672 × 941 și a validat geometria inițială în toate cele opt profiluri; șase profiluri de navigare au trecut. Cele două profiluri care exercită și legăturile dintre dialoguri au eșuat la revenirea Antrenament → Personal → Înapoi: pagina era vizibilă, focusul încă era pe antet. Rezultatul inițial rămâne FAIL, în `campus2-qa/ci-d277303.json`.
 
 Remedierea amână focalizarea controlului de origine până la următorul cadru după reafișarea dialogului. Testul folosește așteptarea standard pentru aserțiunea de focus și păstrează aceeași cerință, cu diagnostice pentru elementul activ și dialoguri. Urmează execuția exactă a remedierii; rezultatul inițial nu este prezentat drept PASS.
+
+## Test comun CX5: selector precis al titlului
+
+Prima execuție a suitei comune CX5 a identificat separat un locator ambiguu în `entry_metrics`: `.r249-careers h2` include și titlul dialogului ascuns de backup. Corecția selectează `#r23-careers-title` pentru măsurarea antetului de start, în Python și în măsurarea JS. Aserțiunile de dimensiune, suprapunere, preferințe, cele opt pagini ale carierei și cele 16 profiluri rămân identice. Acesta este un fix al probei, fără schimbări de runtime sau de release.
+
+## A doua execuție: focus corect, conflict cu densitatea meniului
+
+Commit `b74124625e05acad42cb2cc52141b8116c8e56e5`, [run 49112512590](https://github.com/bkm2026-web/manager-football-test/actions/runs/49112512590): focusul și întoarcerea între dialoguri trec. Profilul RO 732×292 finalizează proiectele de stadion și antrenor prin UI: 2.000 de locuri, antrenor real, fără al doilea debit și fără modificarea celorlalte sloturi. Șapte profiluri Campus2 trec; profilul desktop suplimentar detectează etichete lățite și deplasate după rescanarea interfeței. Rezultatul este păstrat ca FAIL în `campus2-qa/ci-b741246.json`.
+
+Cauza din sursă: dialogul campusului este descendent DOM al meniului Club. Adaptorul de densitate tratează controalele sale ca rânduri de meniu când meniul exterior este vizibil pe desktop. Fix: suprafața hărții folosește opt-out-ul nativ `data-mfw-density-skip`, iar cadrul imaginii are piste explicite și imagine absolută în suprafața cu raport fix. Se păstrează adaptorul pentru listele native. Proba dedicată așteaptă și rescanează prezentarea înaintea măsurării, ca geometria să fie validată după aplicarea stilurilor întârziate.
