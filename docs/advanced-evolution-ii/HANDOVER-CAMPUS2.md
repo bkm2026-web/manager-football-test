@@ -39,3 +39,9 @@ La commitul candidat, verificarea Chromium din GitHub Actions este încă în a�
 Matricea dedicată: toate cele opt teme într-un eșantion de opt profiluri; RO/EN; 732×292, 812×369 și 1366×768; atingere/tastatură; cele patru facilități; Back/Escape; imagine încărcată; proiecte în lucru/ajunse la termen/finalizate; personal real; salvări nemodificate la navigare. Acesta nu este produsul cartezian al tuturor combinațiilor și nu reprezintă un test Android fizic sau PWA instalată.
 
 Rollback: revert coerent al commitului Campus2 și al eventualelor remedieri aferente; nu amesteca fișiere runtime din release-uri diferite și nu șterge datele site-ului.
+
+## Prima execuție Chromium și remedierea focusului
+
+Candidatul `d277303137df29a0b287e2c80384fa0118488f3f`, [run 49112172384](https://github.com/bkm2026-web/manager-football-test/actions/runs/49112172384): job-ul Node/PWA a trecut. Browserul a încărcat imaginea 1672 × 941 și a validat geometria inițială în toate cele opt profiluri; șase profiluri de navigare au trecut. Cele două profiluri care exercită și legăturile dintre dialoguri au eșuat la revenirea Antrenament → Personal → Înapoi: pagina era vizibilă, focusul încă era pe antet. Rezultatul inițial rămâne FAIL, în `campus2-qa/ci-d277303.json`.
+
+Remedierea amână focalizarea controlului de origine până la următorul cadru după reafișarea dialogului. Testul folosește așteptarea standard pentru aserțiunea de focus și păstrează aceeași cerință, cu diagnostice pentru elementul activ și dialoguri. Urmează execuția exactă a remedierii; rezultatul inițial nu este prezentat drept PASS.

@@ -1056,7 +1056,12 @@ function nativeDetails(screen,s){if(!s)return;if(screen.dataset.r2482Screen==='f
      else if(source)root.MFWWorkspace?.reveal(source);
      const fallback=dev.querySelector(`[data-campus-action="${key.endsWith(':staff')?'staff':'projects'}"]`);
      const target=source?.getClientRects().length?source:fallback;
-     if(target?.getClientRects().length)target.focus({preventScroll:true});
+     if(target?.getClientRects().length){
+      // Restoring a hidden modal page runs native dialog focus steps. Focus the
+      // originating control after that frame instead of racing its autofocus.
+      if(owner&&owner!==dev)root.requestAnimationFrame(()=>{if(target.isConnected&&owner.open&&!dialog.open)target.focus({preventScroll:true});});
+      else target.focus({preventScroll:true});
+     }
      campusOrigins.delete(key);
     });
     return dialog;

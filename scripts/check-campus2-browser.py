@@ -10,10 +10,11 @@ import importlib.util
 import json
 import mimetypes
 import os
+import traceback
 from pathlib import Path
 from urllib.parse import urlparse
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 from mfw_cx_navigation import navigate, section
 
 
@@ -38,6 +39,7 @@ report = {
     ],
 }
 browser = None
+active_case = None
 
 
 def persist():
@@ -48,6 +50,12 @@ def passed(message):
     report['checks'].append(message)
     print('PASS', message, flush=True)
     persist()
+
+
+def checkpoint(name):
+    if active_case is not None:
+        active_case['phase'] = name
+        active_case.setdefault('checkpoints', []).append(name)
 
 
 def raw(page):
@@ -168,12 +176,32 @@ def geometry_check(page, campus, decode_image=True):
 
 
 def return_to_origin(page, detail, origin, escape=False):
+    key = detail.get_attribute('data-r24112-key')
+    launcher = origin.get_attribute('data-campus-launcher')
+    checkpoint(f'Close {key} via {"Escape" if escape else "Back"}; restore {launcher}')
     if escape:
         page.keyboard.press('Escape')
     else:
         detail.locator(':scope > .r24112-dialog-head button').first.click()
     detail.wait_for(state='hidden')
-    assert origin.evaluate('e=>document.activeElement===e'), 'Focus did not return to the actual campus launcher'
+    # HTML dialog close dispatches a queued event. Await the same focus contract
+    # instead of observing the intermediate native focus-restoration step.
+    try:
+        expect(origin).to_be_focused(timeout=2000)
+    except Exception as error:
+        diagnostics = page.evaluate('''() => {
+          const describe=e=>e?{tag:e.tagName,id:e.id,launcher:e.dataset.campusLauncher,
+            facility:e.dataset.facility,action:e.dataset.campusAction,
+            text:e.tagName==='BUTTON'?e.textContent.trim().slice(0,120):null,
+            dialog:e.closest('dialog')?.dataset.r24112Key}:null;
+          return {active:describe(document.activeElement),
+            dialogs:[...document.querySelectorAll('dialog[open]')].map(e=>({key:e.dataset.r24112Key,visible:!!e.getClientRects().length})),
+            pages:[...document.querySelectorAll('[data-r251032-page]')].map(e=>({id:e.id,page:e.dataset.r251032Page,hidden:e.hidden}))};
+        }''')
+        diagnostics['expected'] = origin.evaluate('''e=>({launcher:e.dataset.campusLauncher,text:e.textContent.trim().slice(0,120),visible:!!e.getClientRects().length,dialog:e.closest('dialog')?.dataset.r24112Key,ownerOpen:e.closest('dialog')?.open})''')
+        diagnostics['closed'] = key
+        report.setdefault('focusFailures', []).append(diagnostics)
+        raise AssertionError('Focus did not return to the actual campus launcher: '+json.dumps(diagnostics,ensure_ascii=False)) from error
 
 
 def facility_navigation(page, campus, method):
@@ -208,6 +236,7 @@ def facility_navigation(page, campus, method):
 
 
 def detail_crosslink(page, campus, target, action, method, escape=False, expected_name=None):
+    checkpoint(f'Facility {target} to {action}')
     marker = campus.locator(f'.mfw-campus-marker[data-facility="{target}"]')
     getattr(marker, method)()
     facility = page.locator(f'dialog[data-r24112-key="club:facility:{target}"][open]')
@@ -226,6 +255,7 @@ def detail_crosslink(page, campus, target, action, method, escape=False, expecte
 
 
 def unavailable_image(page, campus, method, name):
+    checkpoint('Image unavailable: preserve geometry and facility navigation')
     before = raw(page)
     campus.locator('img.mfw-campus-image').evaluate("e=>{e.src='assets/mfw-campus-missing.webp'}")
     page.wait_for_function("()=>document.querySelector('.r24121-campus-scene')?.hasAttribute('data-image-unavailable')")
@@ -241,6 +271,7 @@ def unavailable_image(page, campus, method, name):
 
 
 def project_states(page, method, language, fixture, name):
+    checkpoint('Pending project geometry and crosslink')
     before = raw(page)
     campus = open_campus(page, 2, method)
     stadium = campus.locator('.mfw-campus-marker[data-facility="stadium"]')
@@ -254,6 +285,7 @@ def project_states(page, method, language, fixture, name):
     close_slot(page, method)
     assert raw(page) == before
 
+    checkpoint('Ready project geometry and crosslink')
     campus = open_campus(page, 3, method)
     stadium = campus.locator('.mfw-campus-marker[data-facility="stadium"]')
     assert stadium.get_attribute('data-tier') == '1' and stadium.get_attribute('data-state') == 'ready'
@@ -269,6 +301,7 @@ def project_states(page, method, language, fixture, name):
     coach_project = next(p for p in fixture['ready'] if p['target'] == 'coach')
     finance_before = page.evaluate('key=>{const s=MFR23Career.unpack(localStorage.getItem(key));return {cash:s.finance.balance,entries:s.finance.entries.length}}', h.SLOT_KEYS[2])
     for project in (stadium_project, coach_project):
+        checkpoint('Native completion '+project['target'])
         action = detail.locator(f'[data-r23-act="club-complete"][data-r259-id="{project["id"]}"]')
         assert action.is_enabled()
         page.once('dialog', lambda q:q.accept())
@@ -280,6 +313,7 @@ def project_states(page, method, language, fixture, name):
     assert result['capacity'] == 2000 and result['coach']['level'] == 1 and not result['projects']
     # A command re-rendered the entire panel. Return uses the new map button,
     # rather than a detached reference to the original DOM node.
+    checkpoint('Return to map after native completions and panel rebuild')
     return_to_origin(page, detail, projects)
     assert stadium.get_attribute('data-tier') == '2' and stadium.get_attribute('data-state') == 'idle'
     assert 'Medium' in stadium.inner_text()
@@ -316,16 +350,20 @@ try:
             method = 'tap' if width < 1000 else 'click'
             name = f'{theme}-{language}-{width}x{height}'
             case = {'theme':theme,'language':language,'viewport':[width,height],'method':method,'status':'RUNNING'}
+            active_case = case
             report['profiles'].append(case)
             context = browser.new_context(viewport={'width':width,'height':height}, has_touch=method=='tap', is_mobile=method=='tap', service_workers='block', reduced_motion='reduce')
             page = None
             try:
                 page = boot(context, language, theme)
+                checkpoint('Seed native fixtures')
                 fixture = seed(page)
                 before = raw(page)
                 campus = open_campus(page, 1, method)
+                checkpoint('Fresh campus geometry')
                 case['geometry'] = geometry_check(page, campus)
                 page.screenshot(path=str(output.parent / (name+'.png')), animations='disabled')
+                checkpoint('Four facility markers and map actions')
                 facility_navigation(page, campus, method)
                 if index < 2:
                     detail_crosslink(page, campus, 'training', 'staff', method)
@@ -343,6 +381,7 @@ try:
             except Exception as error:
                 case['status'] = 'FAIL'
                 case['failure'] = str(error)
+                case['traceback'] = traceback.format_exc()
                 print('FAIL', name, str(error), flush=True)
                 if page:
                     page.screenshot(path=str(output.parent / ('FAIL-'+name+'.png')), animations='disabled')
