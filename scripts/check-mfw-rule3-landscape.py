@@ -168,6 +168,21 @@ try:
     center.locator('.mfw129-table-wrap').wait_for()
     assert center.locator('.mfw129-levels > button').count()==3
     assert center.locator('[data-mfw129-row]').count()>0
+    club_link=center.locator('tr[data-mfw129-row] [data-ax11-club]').first
+    club_id=club_link.get_attribute('data-ax11-club')
+    club_link.tap()
+    profile=center.locator('[data-ax11-profile]')
+    assert profile.is_visible() and profile.get_attribute('data-ax11-profile')==club_id
+    assert profile.get_attribute('data-ax11-season')=='1'
+    assert profile.locator('[data-ax11-back]').bounding_box()['height']>=43.9
+    assert profile.locator('[data-ax11-result]').count()<=5
+    assert profile.locator('[data-ax11-next]').count()<=1
+    assert not center.locator('.mfw129-table-wrap').is_visible()
+    p.screenshot(path=str(out.parent/(lang+'-ax11-club.png')))
+    profile.locator('[data-ax11-back]').tap()
+    assert center.locator('.mfw129-table-wrap').is_visible()
+    assert club_link.evaluate('e=>document.activeElement===e')
+    assert raw(p)==before
     center.locator('[data-mfw129-action="view"][data-mfw129-value="matches"]').tap()
     center.locator('[data-mfw129-match]').first.wait_for()
     center.locator('[data-mfw129-choose]').tap()
@@ -338,6 +353,18 @@ try:
     draw.tap()
     assert center.locator(f'[data-mfw131-round="{round_number}"]').count()==1
     assert center.locator('[data-mfw129-match][data-status="scheduled"]').count()>0
+    cup_club=center.locator('.mfw129-fixture[data-status="scheduled"] [data-ax11-club]').first
+    cup_id=cup_club.get_attribute('data-ax11-club')
+    cup_club.tap()
+    profile=center.locator('[data-ax11-profile]')
+    assert profile.get_attribute('data-ax11-profile')==cup_id
+    assert profile.locator('[data-ax11-result]').count()==0
+    assert profile.locator('[data-ax11-next]').count()==1
+    assert '—' in profile.locator('[data-ax11-next]').inner_text()
+    p.screenshot(path=str(out.parent/(lang+'-ax11-cup-club.png')))
+    profile.locator('[data-ax11-back]').tap()
+    assert center.locator(f'[data-mfw131-round="{round_number}"]').count()==1
+    assert cup_club.evaluate('e=>document.activeElement===e')
     assert raw(p)==before
     report['checks'].append({'screen':lang+'-cc3','actualDraw':True,'exactCalendarRound':int(round_number),'readOnly':True})
     # AX07: real native promotion, after all read-only fixture checks.
