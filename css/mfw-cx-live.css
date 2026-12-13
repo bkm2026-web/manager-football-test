@@ -1673,3 +1673,11 @@ html body.mf-manager-only #r23-panel .mfw-ax14-check [data-ax14-copy] small{font
 html body.mf-manager-only #r23-panel .mfw-ax14-transfer{font-size:.75rem;line-height:1.3}
 html body.mf-manager-only #r23-panel .mfw-ax14-transfer>summary{cursor:pointer;min-height:32px;padding:5px 0}
 html body.mf-manager-only #r23-panel .mfw-ax14-transfer>p{margin:4px 0}
+
+/* AX15: keyboard scroll regions and visible focus without enlarging list rows. */
+html body.mf-manager-only #r23-panel :is(button,input,select,summary,[tabindex="0"]):focus-visible{outline:2px solid var(--r2482-accent,#b6f34c)!important;outline-offset:-2px!important}
+html body.mf-manager-only #r23-panel :is(.r24114-message-list,.r24114-player-table,.mfw129-content,.r251032-pages-body){overscroll-behavior-y:contain;scroll-padding-block:4px;scrollbar-width:thin}
+html body.mf-manager-only #r23-panel .mfw-ax13-toolbar button{min-width:44px}
+@media (prefers-reduced-motion:reduce){
+ html body.mf-manager-only #r23-panel :is(.r251032-rail-item,.r24114-player-line,.r24112-open,.mfw128-option,.mfw-ax11-club-link){transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}

@@ -6,6 +6,7 @@ import importlib.util
 import json
 import os
 import sys
+import time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from mfw_cx_navigation import navigate, section
@@ -79,12 +80,26 @@ try:
      assert p.evaluate('()=>MFI18n.getLanguage()')==lang
      getattr(p.locator('#r23-entry [data-r23-slot="1"]'),method)()
      for key in ['home','match','squad','market','finance','table','club','messages']:
+      started=time.perf_counter()
       navigate(p,key,method)
-      case['screens'].append(screen_metrics(p,key))
+      p.locator(f'[data-r2482-screen="{key}"]').wait_for(state='visible')
+      elapsed=round((time.perf_counter()-started)*1000,1)
+      metrics=screen_metrics(p,key);metrics['navigationMs']=elapsed
+      metrics['listTarget70']=metrics.get('list',{}).get('areaRatio',0)>=.70 if 'list' in metrics else None
+      case['screens'].append(metrics)
       assert raw(p)==before,'Career bytes changed by navigation '+key
       if key in ['home','squad'] and (theme in ['classic','compact']):
        p.screenshot(path=str(out.parent/f'{theme}-{kind}-{lang}-{w}x{he}-{key}.png'))
      if i==0:
+      navigate(p,'squad',method)
+      roster=p.locator('.r24114-player-table:visible').first
+      roster.wait_for()
+      scroll=roster.evaluate('e=>{e.scrollTop=e.scrollHeight;return e.scrollTop}')
+      navigate(p,'home',method)
+      navigate(p,'squad',method)
+      assert abs(roster.evaluate('e=>e.scrollTop')-scroll)<=2, 'Squad list position not restored'
+      assert raw(p)==before
+      case['listScrollRestored']=True
       # Real preference changes while a career is open; verify both languages
       # and theme/currency source values, without modifying career bytes.
       other='en' if lang=='ro' else 'ro'
