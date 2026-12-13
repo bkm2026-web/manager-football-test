@@ -57,7 +57,7 @@
   else if(screen.dataset.r2482Screen==='match')match(screen);
   else if(screen.dataset.r2482Screen==='finance')screen.querySelector('.mfw-adaptive-forecast')?.remove();
  }
- function sync(){frame=0;const w=root.innerWidth,h=root.innerHeight,p=classify(w,h,coarse.matches),s=canSplit(p,w,h);const key=p+':'+s;profile=p;split=s;const html=document.documentElement;html.dataset.mfwLayout=p;html.dataset.mfwSplit=String(s);if(key===last)return;last=key;applyPanel(document.getElementById('r23-panel'));root.MFWWorkspace?.sync?.();}
+ function sync(){frame=0;const w=root.innerWidth,h=root.innerHeight,p=classify(w,h,coarse.matches),s=canSplit(p,w,h);const key=p+':'+s;profile=p;split=s;const html=document.documentElement;if(html.dataset.mfwLayout!==p)html.dataset.mfwLayout=p;if(html.dataset.mfwSplit!==String(s))html.dataset.mfwSplit=String(s);if(key===last)return;last=key;applyPanel(document.getElementById('r23-panel'));root.MFWWorkspace?.sync?.();}
  function schedule(){if(!frame)frame=root.requestAnimationFrame(sync);}
  root.addEventListener('resize',schedule,{passive:true});coarse.addEventListener?.('change',schedule);sync();
  root.MFWAdaptive=Object.freeze({classify,canSplit,profile:()=>profile,split:()=>split,applyPanel,selectPlayer,reset:()=>selections.clear()});

@@ -7,13 +7,18 @@
  const english=()=>root.MFI18n?.getLanguage()==='en';
  const tr=(ro,en)=>english()?en:ro;
  const proxies=new WeakMap();
- let scheduled=false, activePicker=null, initialized=false, activeSettings=null;
+ let scheduled=false, activePicker=null, initialized=false, activeSettings=null,measureFrame=0;
+ const setText=(node,value)=>{if(node.textContent!==value)node.textContent=value;};
+ const setAttr=(node,name,value)=>{if(node.getAttribute(name)!==value)node.setAttribute(name,value);};
  function labelFor(select) {
   if(select.id==='mf-language')return tr('Limbă','Language');
   if(select.id==='mf-currency')return tr('Monedă','Currency');
   return tr('Temă interfață','Interface theme');
  }
+ // FR03C: coalesce viewport storms; keep explicit refresh synchronous.
+ function scheduleMeasure(){if(!measureFrame)measureFrame=root.requestAnimationFrame(()=>{measureFrame=0;measure();});}
  function measure() {
+  if(measureFrame){root.cancelAnimationFrame(measureFrame);measureFrame=0;}
   const bar=doc.querySelector('.mf-language-bar');
   if(bar){const height=Math.ceil(bar.getBoundingClientRect().height);if(height>0){const value=height+'px',style=doc.documentElement.style;if(style.getPropertyValue('--r251032-preferences-height')!==value)style.setProperty('--r251032-preferences-height',value);}}
  }
@@ -21,9 +26,9 @@
   const label=labelFor(select),selected=select.selectedOptions[0]?.textContent.trim()||'';
   const value=button.querySelector('[data-r251032-value]');
   if(value.textContent!==selected)value.textContent=selected;
-  button.disabled=select.disabled;
-  button.setAttribute('aria-label',label+': '+selected);
-  button.title=label+': '+selected;
+  if(button.disabled!==select.disabled)button.disabled=select.disabled;
+  setAttr(button,'aria-label',label+': '+selected);
+  if(button.title!==label+': '+selected)button.title=label+': '+selected;
   const themeLabel=select.closest('label')?.querySelector('[data-mf-interface-label]');
   if(themeLabel&&themeLabel.textContent!==label)themeLabel.textContent=label;
  }
@@ -123,7 +128,7 @@
   const title=tr('Setări','Settings'),language=doc.getElementById('mf-language')?.value?.toUpperCase()||'',currency=doc.getElementById('mf-currency')?.value||'';
   const label=title+' · '+[language,currency].filter(Boolean).join(' / ');
   if(launch.textContent!==label)launch.textContent=label;
-  launch.setAttribute('aria-label',title);
+  setAttr(launch,'aria-label',title);
  }
  function enhanceSelect(select) {
   let button=proxies.get(select);
@@ -153,13 +158,13 @@
    section.addEventListener('toggle',()=>{if(section.open)void device.inspect();});
   }
   const state=device.status();
-  section.querySelector('[data-fr03-device-title]').textContent=tr('Aplicație și stocare','App and storage');
+  setText(section.querySelector('[data-fr03-device-title]'),tr('Aplicație și stocare','App and storage'));
   const message=state.standalone?tr('MFW rulează ca aplicație instalată.','MFW is running as an installed app.'):state.installed?tr('Instalarea a fost confirmată de browser.','Installation was confirmed by the browser.'):state.installing?tr('Confirmă instalarea în browser.','Confirm installation in the browser.'):state.installState==='accepted'?tr('Cererea de instalare a fost acceptată.','Installation request was accepted.'):state.installState==='dismissed'?tr('Instalarea a fost anulată. Poți continua în browser.','Installation was cancelled. You can continue in the browser.'):state.installState==='failed'?tr('Instalarea nu a fost confirmată. Folosește meniul browserului dacă este disponibilă.','Installation was not confirmed. Use the browser menu if available.'):state.installAvailable?tr('Instalează MFW direct pe acest dispozitiv.','Install MFW directly on this device.'):tr('Pentru instalare, folosește opțiunea Instalare / Adaugă pe ecranul de pornire din meniul browserului, dacă este disponibilă.','To install, use Install / Add to Home Screen in the browser menu, if available.');
-  section.querySelector('[data-fr03-install-status]').textContent=message;
-  const install=section.querySelector('[data-fr03-install]');install.textContent=tr('Instalează MFW','Install MFW');install.hidden=!state.installAvailable&&!state.installing;install.disabled=!state.installAvailable;
+  setText(section.querySelector('[data-fr03-install-status]'),message);
+  const install=section.querySelector('[data-fr03-install]');setText(install,tr('Instalează MFW','Install MFW'));const hideInstall=!state.installAvailable&&!state.installing;if(install.hidden!==hideInstall)install.hidden=hideInstall;if(install.disabled!==!state.installAvailable)install.disabled=!state.installAvailable;
   const descriptions={unknown:tr('Protecția stocării locale nu a fost verificată.','Local storage protection has not been checked.'),granted:tr('Browserul a acordat stocare persistentă. Păstrează și un backup extern.','Browser granted persistent storage. Keep an external backup too.'),bestEffort:tr('Stocarea locală poate fi eliberată de browser. Păstrează un backup.','The browser may reclaim local storage. Keep a backup.'),denied:tr('Browserul nu a acordat stocare persistentă. Păstrează un backup.','Browser did not grant persistent storage. Keep a backup.'),unavailable:tr('Protecția persistentă nu a putut fi confirmată. Păstrează un backup.','Persistent protection could not be confirmed. Keep a backup.')};
-  section.querySelector('[data-fr03-storage-status]').textContent=descriptions[state.storageState]||descriptions.unknown;
-  const persist=section.querySelector('[data-fr03-persist]');persist.textContent=state.storageBusy?tr('Se verifică…','Checking…'):tr('Protejează stocarea locală','Protect local storage');persist.hidden=(!state.canPersist&&!state.storageBusy);persist.disabled=!state.canPersist;
+  setText(section.querySelector('[data-fr03-storage-status]'),descriptions[state.storageState]||descriptions.unknown);
+  const persist=section.querySelector('[data-fr03-persist]');setText(persist,state.storageBusy?tr('Se verifică…','Checking…'):tr('Protejează stocarea locală','Protect local storage'));const hidePersist=!state.canPersist&&!state.storageBusy;if(persist.hidden!==hidePersist)persist.hidden=hidePersist;if(persist.disabled!==!state.canPersist)persist.disabled=!state.canPersist;
  }
  function compactEntry() {
   const entry=doc.getElementById('r23-entry');if(!entry)return;
@@ -190,8 +195,8 @@
      let area=body.querySelector('[data-r25105-release]');
      if(!area){area=doc.createElement('section');area.dataset.r25105Release='';const status=doc.createElement('p');status.className='r23-note';status.dataset.r25105Status='';status.setAttribute('role','status');const action=doc.createElement('button');action.type='button';action.className='r23-btn';action.dataset.r25105Update='';action.addEventListener('click',async()=>{const current=release.status();if(current.waiting){dialog.close();await release.apply();}else{await release.check();}schedule();});area.append(status,action);body.append(area);}
      const states={ready:tr('MFW este disponibil offline.','MFW is ready offline.'),preparing:tr('Accesul offline se pregătește.','Offline access is being prepared.'),checking:tr('Se verifică actualizările…','Checking for updates…'),waiting:tr('Versiune MFW nouă disponibilă. Exportă o copie înainte de actualizare.','A new MFW version is available. Export a backup before updating.'),applying:tr('Se actualizează MFW…','Updating MFW…'),failed:tr('Actualizarea nu s-a confirmat. Verifică salvările și reîncearcă.','Update not confirmed. Check backups and retry.'),locked:tr('Închide celelalte file MFW și reîncearcă.','Close other MFW tabs and retry.'),busy:tr('Închide ferestrele deschise și reîncearcă.','Close open dialogs and retry.'),offline:tr('Ești offline. Verifică actualizările când ai internet.','You are offline. Check for updates when connected.'),unavailable:tr('Instalarea offline nu este disponibilă momentan. Salvările locale nu sunt modificate.','Offline installation is currently unavailable. Local saves are unchanged.')};
-     area.querySelector('[data-r25105-status]').textContent=states[state.state]||states.preparing;
-     const action=area.querySelector('[data-r25105-update]');action.textContent=state.waiting?tr('Actualizează MFW','Update MFW'):tr('Verifică actualizări','Check updates');action.disabled=state.updating||state.state==='checking';
+     setText(area.querySelector('[data-r25105-status]'),states[state.state]||states.preparing);
+     const action=area.querySelector('[data-r25105-update]');setText(action,state.waiting?tr('Actualizează MFW','Update MFW'):tr('Verifică actualizări','Check updates'));const disabled=state.updating||state.state==='checking';if(action.disabled!==disabled)action.disabled=disabled;
     }
    }
    deviceControls(body);
@@ -210,11 +215,11 @@
   if(entry)new root.MutationObserver(schedule).observe(entry,{childList:true});
   if(bar){
    new root.MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches('select,.mf-interface-setting')||n.querySelector('select')))))schedule();}).observe(bar,{childList:true,subtree:true});
-   if(root.ResizeObserver)new root.ResizeObserver(measure).observe(bar);
+   if(root.ResizeObserver)new root.ResizeObserver(scheduleMeasure).observe(bar);
   }
   new root.MutationObserver(schedule).observe(doc.documentElement,{attributes:true,attributeFilter:['lang','data-mf-interface']});
   doc.addEventListener('change',event=>{if(event.target.closest?.('.mf-language-bar'))schedule();});
-  root.addEventListener('resize',measure);root.addEventListener('mfw-release-status',schedule);root.addEventListener('mfw-device-status',schedule);
+  root.addEventListener('resize',scheduleMeasure,{passive:true});root.addEventListener('mfw-release-status',schedule);root.addEventListener('mfw-device-status',schedule);
  }
  root.MFWStartWorkspace=Object.freeze({refresh,closePicker,openSettings,closeSettings});
  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();

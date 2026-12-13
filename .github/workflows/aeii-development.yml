@@ -104,6 +104,13 @@ jobs:
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/mfw-growth/pwa-update"
           python scripts/check-fr03-pwa-browser.py . "$RUNNER_TEMP/mfw-growth/pwa-update/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/pwa-update/ui.log"
+      - name: FR03C long-career mobile and desktop performance gate
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth/performance"
+          python scripts/check-fr03-performance-browser.py . "$RUNNER_TEMP/mfw-growth/performance/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/performance/ui.log"
       - name: Campus2 building controls and live project states
         shell: bash
         run: |

@@ -53,14 +53,29 @@
     try{const value=root.localStorage.getItem(main?preferenceKey:sectionPreferenceKey);if(value==='collapsed'||value==='expanded'){if(main)preference=value==='collapsed';else sectionPreference=value==='collapsed';return value==='collapsed';}}catch{}
     const profile=root.MFWAdaptive?.profile();return profile?profile.startsWith('mobile'):main?root.matchMedia('(max-width: 900px)').matches:false;
   }
+  // FR03C: compute the layout policy once, then write only changed DOM state.
+  // Explicit sync remains synchronous for new rails and accessibility labels.
   function sync() {
-    for(const el of document.querySelectorAll('[data-r251032-collapsible]'))el.classList.toggle('r251032-collapsed',collapsed(el.classList.contains('r251032-shell')));
-    for(const b of document.querySelectorAll('[data-r251032-toggle]')){
-      const owner=b.closest('[data-r251032-collapsible]'),value=collapsed(owner?.classList.contains('r251032-shell'));
-      if(owner?.classList.contains('r251032-shell')&&drawerMode()) {const label=tr('Deschide navigarea','Open navigation');b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded',String(!!document.querySelector('dialog[data-mfw-cx1-menu="main"][open]')));b.setAttribute('aria-label',label);b.title=label;updateIcon(b,'menu');continue;}
-      if(owner?.classList.contains('r251032-shell'))b.removeAttribute('aria-haspopup');
-      const label=value?tr('Extinde meniul','Expand menu'):tr('Restrânge meniul','Collapse menu');b.setAttribute('aria-expanded',String(!value));b.setAttribute('aria-label',label);b.title=label;
-      updateIcon(b,value?'expand':'collapse');const text=b.querySelector('.r251032-nav-label');if(text)text.textContent=label;
+    const owners=document.querySelectorAll('[data-r251032-collapsible]'),buttons=document.querySelectorAll('[data-r251032-toggle]');
+    if(!owners.length&&!buttons.length)return;
+    const mainCollapsed=collapsed(true),sectionCollapsed=collapsed(false),draw=drawerMode();
+    const set=(el,key,value)=>{if(el.getAttribute(key)!==value)el.setAttribute(key,value);};
+    for(const el of owners){
+      const value=el.classList.contains('r251032-shell')?mainCollapsed:sectionCollapsed;
+      if(el.classList.contains('r251032-collapsed')!==value)el.classList.toggle('r251032-collapsed',value);
+    }
+    const menuOpen=draw&&!!document.querySelector('dialog[data-mfw-cx1-menu="main"][open]');
+    for(const b of buttons){
+      const owner=b.closest('[data-r251032-collapsible]'),main=owner?.classList.contains('r251032-shell'),value=main?mainCollapsed:sectionCollapsed;
+      if(main&&draw){
+        const label=tr('Deschide navigarea','Open navigation');
+        set(b,'aria-haspopup','dialog');set(b,'aria-expanded',String(menuOpen));set(b,'aria-label',label);
+        if(b.title!==label)b.title=label;updateIcon(b,'menu');continue;
+      }
+      if(main&&b.hasAttribute('aria-haspopup'))b.removeAttribute('aria-haspopup');
+      const label=value?tr('Extinde meniul','Expand menu'):tr('Restrânge meniul','Collapse menu');
+      set(b,'aria-expanded',String(!value));set(b,'aria-label',label);if(b.title!==label)b.title=label;
+      updateIcon(b,value?'expand':'collapse');const text=b.querySelector('.r251032-nav-label');if(text&&text.textContent!==label)text.textContent=label;
     }
   }
   function toggle(event) {
