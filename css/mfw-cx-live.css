@@ -934,3 +934,69 @@ body.mf-manager-only #r23-panel .mfw-cc3-tie .mfw-cc3-team>b{font-variant-numeri
  body.mf-manager-only #r23-panel .mfw129-cup-record{gap:2px;margin-bottom:4px}
  body.mf-manager-only #r23-panel .mfw-cc3-group-grid{gap:4px}
 }
+
+/* CX1 foundation: common labelled navigation, list rows, compact context actions.
+   Use the existing theme tokens and authoritative controls; no new game state. */
+body.mf-manager-only #r23-panel{
+ --mfw-cx1-row:44px;--mfw-cx1-space:4px;--mfw-cx1-edge:var(--line);--mfw-cx1-rail:64px;
+}
+body.mf-manager-only #r23-panel dialog.mfw-cx1-menu[open]{width:min(440px,calc(100vw - 20px));padding:6px;gap:4px;min-height:0}
+body.mf-manager-only #r23-panel .mfw-cx1-menu>header{border-bottom:1px solid var(--line);padding:0 2px 3px}
+body.mf-manager-only #r23-panel .mfw-cx1-menu>header h2{font-size:.87rem;line-height:1.15}
+body.mf-manager-only #r23-panel .mfw-cx1-menu>header button{min-width:44px!important;width:auto!important;padding:4px 8px!important}
+html body.mf-manager-only #r23-panel dialog.mfw-cx1-menu .mfw-cx1-menu-list{
+ display:flex!important;flex-direction:column!important;gap:0!important;align-items:stretch;min-height:0;overflow:auto!important;touch-action:pan-y;overscroll-behavior:contain;padding:0!important;scrollbar-width:thin;
+}
+html body.mf-manager-only #r23-panel dialog.mfw-cx1-menu .mfw-cx1-menu-list>.mfw128-option{
+ display:grid!important;grid-template-columns:20px minmax(0,1fr) 16px!important;align-items:center;gap:8px!important;
+ flex:0 0 auto!important;box-sizing:border-box;width:100%!important;min-height:var(--mfw-cx1-row)!important;
+ min-width:0!important;text-align:left!important;padding:4px 8px!important;margin:0!important;line-height:1.15!important;
+ border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;
+ color:var(--ink)!important;box-shadow:none!important;font-size:.83rem!important;white-space:normal!important;
+}
+body.mf-manager-only #r23-panel .mfw-cx1-menu-list>.mfw128-option>svg{width:18px;height:18px}
+body.mf-manager-only #r23-panel .mfw-cx1-menu-list>.mfw128-option>span{min-width:0;overflow-wrap:anywhere}
+body.mf-manager-only #r23-panel .mfw-cx1-menu-list>.mfw128-option>i{font-style:normal;text-align:right;color:var(--muted)}
+html body.mf-manager-only #r23-panel dialog.mfw-cx1-menu .mfw-cx1-menu-list>.mfw128-option[data-selected=true]{
+ background:var(--mfw-cx-selection)!important;box-shadow:inset 3px 0 var(--r2482-accent)!important;font-weight:650;
+}
+body.mf-manager-only #r23-panel .mfw-cx1-menu-list>.mfw128-option[data-selected=true]>i{color:var(--r2482-accent)}
+body.mf-manager-only #r23-panel .mfw-cx1-menu-list>.mfw128-option:disabled{opacity:.55}
+body.mf-manager-only #r23-panel .mfw-cx1-menu-list>.mfw128-option:focus-visible{outline:2px solid var(--r2482-accent);outline-offset:-2px}
+html body.mf-manager-only #r23-panel .r251031-picker-grid,
+html body.mf-manager-only #r23-panel .mfw129-chooser-kinds,
+html body.mf-manager-only .r251032-global-picker .r251032-global-options{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;align-content:start;
+}
+html body.mf-manager-only #r23-panel :is(.r251031-picker-grid>.r251031-option,.mfw129-chooser-kinds>.r23-btn),
+html body.mf-manager-only .r251032-global-picker .r251032-global-option{
+ min-height:44px!important;min-width:0!important;width:100%!important;margin:0!important;padding:4px 8px!important;text-align:left!important;
+ border-radius:0!important;border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;
+ white-space:normal!important;overflow-wrap:anywhere;
+}
+html body.mf-manager-only #r23-panel .mfw129-chooser-kinds>.r23-btn .mfw129-button-label{justify-content:flex-start;text-align:left}
+html body.mf-manager-only .r251032-global-picker .r251032-picker-close{min-height:44px!important}
+body.mf-manager-only #r23-panel .mfw-cx1-cup-meta{display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:space-between;gap:6px!important}
+body.mf-manager-only #r23-panel .mfw-cx1-cup-meta>span{flex:1 1 auto;min-width:0;font-size:.72rem;overflow-wrap:anywhere}
+html body.mf-manager-only #r23-panel .mfw129-content [data-mfw-cx1-cup-action]{
+ flex:0 0 auto!important;display:inline-flex!important;align-items:center;justify-content:center;align-self:start;
+ width:auto!important;max-width:100%;min-height:44px!important;min-width:44px!important;margin:0!important;padding:3px 8px!important;font-size:.75rem!important;line-height:1.15!important;
+}
+@media (orientation:landscape) and (max-height:500px),(orientation:landscape) and (max-width:999px){
+ :root body.mf-manager-only #r23-panel .r251032-shell.r24120-shell.r24130-shell{
+   grid-template-columns:minmax(0,1fr)!important;grid-template-areas:'identity' 'screen'!important;gap:3px!important;
+ }
+ html body.mf-manager-only #r23-panel .r251032-shell>.r251032-career-rail{display:none!important}
+ html body.mf-manager-only #r23-panel .r251032-shell>.r24120-header [data-r24120-menu]{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px!important;min-width:44px!important}
+ /* Only the on-demand section launcher remains at the edge; no second scrolling rail. */
+ html body.mf-manager-only #r23-panel :is(.r251032-section-layout,.r251032-market-workspace):has(>.r251032-section-rail[data-mfw-cx1-drawer]):not(.mfw-adaptive-paired):not(.mfw-rule3-academy-active){
+   --r251032-rail:var(--mfw-cx1-rail)!important;grid-template-columns:var(--mfw-cx1-rail) minmax(0,1fr)!important;gap:3px!important;
+ }
+ html body.mf-manager-only #r23-panel .r251032-section-rail[data-mfw-cx1-drawer]{padding:2px!important;overflow:visible!important;min-width:0;background:transparent;border-radius:0}
+ html body.mf-manager-only #r23-panel .r251032-section-rail[data-mfw-cx1-drawer]>:not(.mfw128-shortcut){display:none!important}
+ html body.mf-manager-only #r23-panel .r251032-section-rail[data-mfw-cx1-drawer]>.mfw128-shortcut{
+   display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:100%!important;min-height:44px!important;min-width:44px!important;gap:1px!important;padding:3px 1px!important;margin:0!important;
+ }
+ html body.mf-manager-only #r23-panel .r251032-section-rail[data-mfw-cx1-drawer]>.mfw128-shortcut>span{display:block!important;font-size:.64rem;line-height:1.1;overflow-wrap:normal;white-space:normal;text-align:center}
+ html body.mf-manager-only #r23-panel .r251032-section-rail[data-mfw-cx1-drawer]>.mfw128-shortcut>svg{width:16px;height:16px;flex:0 0 16px}
+}

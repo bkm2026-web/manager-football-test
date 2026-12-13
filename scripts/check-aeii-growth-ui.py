@@ -5,6 +5,7 @@ import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from mfw_cx_navigation import navigate, section
 root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.parent.mkdir(parents=True,exist_ok=True)
 spec=importlib.util.spec_from_file_location('helpers',root/'scripts/check-r25-10-3-2-ui-browser.py')
 h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
@@ -13,7 +14,7 @@ def save():out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
 def ok(label):report['checks'].append(label);print('PASS '+label,flush=True);save()
 def raw(p):return p.evaluate('keys=>keys.map(k=>localStorage.getItem(k))',h.SLOT_KEYS)
 def snapshot(p):return p.evaluate('k=>MFR23Career.unpack(localStorage.getItem(k))',h.SLOT_KEYS[0])
-def nav(p,tab):p.locator(f'.r251032-career-rail [data-r23-tab="{tab}"]').click()
+def nav(p,tab):navigate(p,tab,'click')
 try:
  with sync_playwright() as pw:
   b=pw.chromium.launch(executable_path=os.environ.get('MF_CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
@@ -42,14 +43,14 @@ try:
     nav(p,'home')
     assert p.locator('.r2482-next [data-r23-tab="match"]:visible').count()==1
     assert raw(p)==before
-    p.locator('#r23-panel .r251032-career-rail .r251032-rail-footer [data-r23-act="close"]').click()
+    navigate(p,'close','click')
     p.locator('#r23-entry [data-r23-slot="1"]:visible').wait_for()
     ok(lang+': new career, no invented milestone, next match directly accessible; all slots unchanged')
     p.locator('#r23-entry [data-r23-slot="1"]').click()
     nav(p,'club')
     p.locator('.mfw-growth-club[data-mfw-growth="project"]:visible').wait_for()
     assert raw(p)==before
-    p.locator('[data-r246-club] > .r24112-open:visible').click()
+    section(p,p.locator('[data-r246-club] > .r24112-open'),'click')
     campus=p.locator('dialog[open]:has([data-r251032-pages="campus:sections"])')
     campus.locator('[data-r251032-pages="campus:sections"] > .r251032-section-rail > nav > button').nth(1).click()
     campus.locator('[data-r259-open="staff"]:visible').click()

@@ -40,6 +40,8 @@
     const p = document.createElementNS(svg.namespaceURI, 'path');
     p.setAttribute('d', paths[name] || paths.overview);svg.append(p);return svg;
   }
+  // CX1: one full labelled navigation list on short landscape; desktop retains its rail.
+  const drawerMode=()=>root.matchMedia('(orientation: landscape) and (max-height: 500px), (orientation: landscape) and (max-width: 999px)').matches;
   function collapsed(main=true) {
     const cached=main?preference:sectionPreference;if(cached!==null)return cached;
     try{const value=root.localStorage.getItem(main?preferenceKey:sectionPreferenceKey);if(value==='collapsed'||value==='expanded'){if(main)preference=value==='collapsed';else sectionPreference=value==='collapsed';return value==='collapsed';}}catch{}
@@ -49,6 +51,8 @@
     for(const el of document.querySelectorAll('[data-r251032-collapsible]'))el.classList.toggle('r251032-collapsed',collapsed(el.classList.contains('r251032-shell')));
     for(const b of document.querySelectorAll('[data-r251032-toggle]')){
       const owner=b.closest('[data-r251032-collapsible]'),value=collapsed(owner?.classList.contains('r251032-shell'));
+      if(owner?.classList.contains('r251032-shell')&&drawerMode()) {const label=tr('Deschide navigarea','Open navigation');b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded',String(!!document.querySelector('dialog[data-mfw-cx1-menu="main"][open]')));b.setAttribute('aria-label',label);b.title=label;const shape=b.querySelector('svg');if(shape)shape.replaceWith(icon('menu'));continue;}
+      if(owner?.classList.contains('r251032-shell'))b.removeAttribute('aria-haspopup');
       const label=value?tr('Extinde meniul','Expand menu'):tr('Restrânge meniul','Collapse menu');b.setAttribute('aria-expanded',String(!value));b.setAttribute('aria-label',label);b.title=label;
       const shape=b.querySelector('svg');if(shape)shape.replaceWith(icon(value?'expand':'collapse'));const text=b.querySelector('.r251032-nav-label');if(text)text.textContent=label;
     }
@@ -109,7 +113,7 @@
     if(exportButton){decorate(exportButton,'storage',tr('Exportă','Export'));exportButton.querySelector('.r251032-nav-label').textContent=tr('Exportă','Export');bottom.append(exportButton);}
     const exit=document.createElement('button');exit.type='button';exit.className='r23-btn';exit.dataset.r23Act='close';exit.textContent=tr('Meniu principal','Main menu');decorate(exit,'exit');bottom.append(exit);
     side.append(nav,bottom);shell.querySelector('.r2482-screen').before(side);shell.querySelector(':scope > .r23-footer')?.remove();
-    const b=shell.querySelector('[data-r24120-menu]');if(b){b.dataset.r251032Toggle='';b.addEventListener('click',toggle);}
+    const b=shell.querySelector('[data-r24120-menu]');if(b){b.dataset.r251032Toggle='';b.addEventListener('click',e=>{if(!drawerMode())toggle(e);});quickMenu(panel,'main',tr('Navigarea carierei','Career navigation'),()=>[...nav.querySelectorAll('button'),...bottom.querySelectorAll('button')].map(button=>({button,id:button.dataset.r23Tab||button.dataset.r23Act,label:(button.getAttribute('aria-label')||button.title||button.textContent.trim())+(button.querySelector('.r2482-count')?' · '+button.querySelector('.r2482-count').textContent:''),selected:button.getAttribute('aria-current')==='page'})),b,drawerMode);}
     keyboard(side);sync();keepSelected(side,nav.querySelector('[aria-current="page"]'));
   }
   function makePages(host,groups,key) {
@@ -195,6 +199,8 @@
       const d=wrapper.querySelector(':scope > dialog.r24112-dialog'),trigger=wrapper.querySelector(':scope > .r24112-open'),content=d?.querySelector(':scope > .r24112-dialog-content');if(!d||!trigger||!content)continue;
       const id=d.dataset.r24112Key||key+':'+i,title=(wrapper.matches('[data-r246-club]')?'MFW Campus':d.getAttribute('aria-label'))||trigger.textContent.trim().replace(/\s*›\s*$/,'');
       const glyph=wrapper.matches('[data-r246-club]')?'club':wrapper.matches('[data-r246-sponsor]')?'contract':wrapper.matches('[data-r252-academy]')?'development':wrapper.matches('.r2482-finance-link')?'finance':['overview','reports','history','attributes','club','calendar'][i%6];
+      const direct=wrapper.matches('.r2482-finance-link')?content.querySelector('[data-r23-act="tab"][data-r23-tab="finance"]'):null;
+      if(direct){trigger.remove();wrapper.prepend(direct);d.hidden=true;d.classList.add('r251041-inline-stub');d._mfwOpen=()=>direct.click();groups.push({label:tr('Finanțe','Finances'),icon:'finance',nodes:[wrapper],action:true});continue;}
       if(wrapper.matches('[data-r246-club],#r24-formation,.r24112-identity-tile')||content.querySelector('.r24120-campus-layout,.r24120-tactics-layout')){groups.push({label:title,icon:glyph,nodes:[wrapper],action:true});continue;}
       wrapper.classList.remove('r23-card','r24112-launcher');wrapper.classList.add('r251041-inline-content');trigger.hidden=true;d.classList.add('r251041-inline-stub');d.hidden=true;wrapper.append(...content.childNodes);
       groups.push({id,label:title,icon:glyph,nodes:[wrapper]});inline.push([d,id]);
@@ -213,9 +219,12 @@
   }
   // Split only semantic sibling blocks. Original form and transaction ancestors stay intact.
   function hasPageContent(node) {
-    if(node.nodeType===3)return !!node.textContent.trim();
+    // A heading or explanatory sentence alone is not a destination. Merge it with nearby content.
+    if(node.nodeType===3)return false;
     if(node.nodeType!==1||node.matches('h2,h3,summary,script,style,template,[hidden]'))return false;
     if(node.matches('button,a[href],input:not([type=hidden]),select,textarea,canvas,svg,img,video,audio,progress,meter'))return true;
+    if(node.matches('table,dl,ul,ol,.r23-event,.r246-invest-row,.r259-staff-row,.r24106-timeline,.r24106-league-summary,.r24121-money-breakdown')&&node.textContent.trim())return true;
+    if(node.matches('p:not(.r23-note)')&&node.querySelector('b,strong')&&node.textContent.trim())return true;
     return [...node.childNodes].some(hasPageContent);
   }
   function usefulGroups(groups) {
@@ -235,7 +244,7 @@
     for(const node of [...target.childNodes]) {
       if(node.nodeType===3&&!node.textContent.trim()){if(current)current.nodes.push(node);continue;}
       if(node.nodeType===1&&node.matches('h2,h3'))start(node.textContent.trim(),node);
-      else if(node.nodeType===1&&node.matches('section,details')&&node.querySelector(':scope > h2,:scope > h3,:scope > summary')){start(node.querySelector(':scope > h2,:scope > h3,:scope > summary').textContent.trim(),node);if(node.tagName==='DETAILS')node.open=true;}
+      else if(node.nodeType===1&&node.matches('section,details')&&node.querySelector(':scope > h2,:scope > h3,:scope > summary')){start(node.querySelector(':scope > h2,:scope > h3,:scope > summary').textContent.trim(),node);if(node.tagName==='DETAILS'&&hasPageContent(node))node.open=true;}
       else{if(!current)start(tr('Prezentare','Overview'));current.nodes.push(node);}
     }
     return usefulGroups(groups);
@@ -267,18 +276,18 @@
   // R25.10.28: on short landscape screens, expose all secondary destinations
   // and list filters without scrolling the rail or cramming the toolbar.
   // The original controls remain authoritative; these menus never write a save.
-  function quickMenu(panel,key,title,options) {
-    const launch=document.createElement('button');launch.type='button';launch.className='r23-btn mfw128-shortcut';launch.dataset.mfw128Shortcut=key;launch.setAttribute('aria-label',title);launch.setAttribute('aria-haspopup','dialog');launch.setAttribute('aria-expanded','false');launch.title=title;
-    launch.append(icon(key==='filters'?'filter':'overview'));const caption=document.createElement('span');caption.textContent=title;launch.append(caption);
+  function quickMenu(panel,key,title,options,existing=null,enabled=()=>true) {
+    const launch=existing||document.createElement('button');launch.type='button';launch.dataset.mfw128Shortcut=key;
+    if(!existing){launch.className='r23-btn mfw128-shortcut';launch.setAttribute('aria-label',title);launch.setAttribute('aria-haspopup','dialog');launch.setAttribute('aria-expanded','false');launch.title=title;launch.append(icon(key==='filters'?'filter':'overview'));const caption=document.createElement('span');caption.textContent=title;launch.append(caption);}
     const focusBack=(source)=>{const target=panel.querySelector(`[data-mfw128-shortcut="${key}"]`);if(target?.getClientRects().length)target.focus({preventScroll:true});else if(source?.isConnected&&source.getClientRects().length)source.focus({preventScroll:true});};
     launch.addEventListener('click',()=>{
-      if(!launch.isConnected||panel.querySelector('dialog.mfw128-menu[open]'))return;
+      if(!enabled()||!launch.isConnected||panel.querySelector('dialog.mfw128-menu[open]'))return;
       const entries=options().filter(x=>x.button?.isConnected&&!x.button.hidden);
       if(!entries.length)return;
-      const d=document.createElement('dialog');d.className='mfw128-menu';d.setAttribute('aria-label',title);
+      const d=document.createElement('dialog');d.className='mfw128-menu mfw-cx1-menu';d.dataset.mfwCx1Menu=key;d.setAttribute('aria-label',title);
       const head=document.createElement('header'),h=document.createElement('h2'),back=document.createElement('button');h.textContent=title;back.type='button';back.className='r23-btn';back.textContent=tr('Închide','Close');head.append(h,back);d.append(head);
-      const grid=document.createElement('div');grid.className='mfw128-menu-grid';grid.dataset.mfwDensityMenu='grid';d.append(grid);let chosen=null;
-      for(const entry of entries){const source=entry.button,b=document.createElement('button');b.type='button';b.className='r23-btn mfw128-option';b.disabled=source.disabled;b.dataset.mfw128Option=entry.id;const label=document.createElement('span');label.textContent=entry.label;const glyph=source.querySelector('svg');if(glyph){const copy=glyph.cloneNode(true);copy.setAttribute('aria-hidden','true');b.append(copy);}b.append(label);if(entry.selected){b.dataset.selected='true';b.setAttribute('aria-current','true');}if(entry.id==='rail-toggle')head.insertBefore(b,back);else grid.append(b);b.addEventListener('click',()=>{if(source.disabled||!source.isConnected)return;chosen=source;d.close();source.click();root.requestAnimationFrame(()=>{const dialogs=[...panel.querySelectorAll('dialog[open]')].filter(x=>x!==d),top=dialogs.at(-1);if(top)top.addEventListener('close',()=>{if(!panel.querySelector('dialog[open]'))focusBack(source);},{once:true});else focusBack(source);});});}
+      const grid=document.createElement('div');grid.className='mfw128-menu-grid mfw-cx1-menu-list';grid.dataset.mfwDensityMenu='vertical';d.append(grid);let chosen=null;
+      for(const entry of entries){const source=entry.button,b=document.createElement('button');b.type='button';b.className='r23-btn mfw128-option';b.disabled=source.disabled;b.dataset.mfw128Option=entry.id;const label=document.createElement('span');label.textContent=entry.label;const glyph=source.querySelector('svg');if(glyph){const copy=glyph.cloneNode(true);copy.setAttribute('aria-hidden','true');b.append(copy);}else b.append(icon(entry.id==='rail-toggle'?'menu':'overview'));b.append(label);const end=document.createElement('i');end.setAttribute('aria-hidden','true');end.textContent=entry.selected?'✓':'›';b.append(end);if(entry.selected){b.dataset.selected='true';b.setAttribute('aria-current','true');}grid.append(b);b.addEventListener('click',()=>{if(source.disabled||!source.isConnected)return;chosen=source;d.close();source.click();if(key==='main')return;root.requestAnimationFrame(()=>{const dialogs=[...panel.querySelectorAll('dialog[open]')].filter(x=>x!==d),top=dialogs.at(-1);if(top)top.addEventListener('close',()=>{if(!panel.querySelector('dialog[open]'))focusBack(source);},{once:true});else focusBack(source);});});}
       back.addEventListener('click',()=>d.close());d.addEventListener('close',()=>{d.remove();launch.setAttribute('aria-expanded','false');if(!chosen)focusBack();});panel.append(d);launch.setAttribute('aria-expanded','true');d.showModal();(grid.querySelector('[data-selected=true]:not(:disabled)')||grid.querySelector('button:not(:disabled)')||back).focus({preventScroll:true});
     });return launch;
   }
@@ -287,7 +296,7 @@
     const page=screen.dataset.r2482Screen;
     const rail=page==='market'?screen.querySelector(':scope > .r251032-market-rail'):page==='club'?screen.querySelector(':scope > .r251032-section-rail'):page==='finance'?screen.querySelector('[data-r251032-pages="finance:main"] > .r251032-section-rail'):null;
     if(rail&&!rail.querySelector(':scope > [data-mfw128-shortcut]')){
-      const toggle=rail.querySelector(':scope > [data-r251032-toggle]');if(toggle){const title=tr('Secțiuni','Sections');const menu=quickMenu(panel,'sections',title,()=>[...rail.querySelectorAll(':scope > .r251032-page-nav > button, :scope > .r251032-market-nav > button, :scope > .r251041-rail-action > button, :scope > .r251032-page-nav > .r251041-rail-action > button, :scope > .r251032-market-nav > .r251041-rail-action > button')].map((button,i)=>({button,id:button.dataset.r24View||button.dataset.r251032PageButton||'action-'+i,label:button.getAttribute('aria-label')||button.title||button.textContent.trim(),selected:button.getAttribute('aria-selected')==='true'||button.getAttribute('aria-pressed')==='true'})).concat([{button:toggle,id:'rail-toggle',label:toggle.getAttribute('aria-label')}])) ;rail.classList.add('mfw128-section-shortcuts');toggle.before(menu);}
+      const toggle=rail.querySelector(':scope > [data-r251032-toggle]');if(toggle){const title=tr('Secțiuni','Sections');const entries=()=>[...rail.querySelectorAll(':scope > .r251032-page-nav > button, :scope > .r251032-market-nav > button, :scope > .r251041-rail-action > button, :scope > .r251032-page-nav > .r251041-rail-action > button, :scope > .r251032-market-nav > .r251041-rail-action > button')].map((button,i)=>{const id=button.dataset.r24View||button.dataset.r251032PageButton||button.parentElement.querySelector(':scope > dialog')?.dataset.r24112Key||'action-'+i;button.dataset.mfwCx1Option=id;return {button,id,label:button.getAttribute('aria-label')||button.title||button.textContent.trim(),selected:button.getAttribute('aria-selected')==='true'||button.getAttribute('aria-pressed')==='true'};});entries();const menu=quickMenu(panel,'sections',title,entries);rail.classList.add('mfw128-section-shortcuts');rail.dataset.mfwCx1Drawer='';toggle.before(menu);}
     }
     if(!['squad','market'].includes(page))return;
     const toolbar=screen.querySelector('.r24114-list-toolbar'),group=toolbar?.querySelector(':scope > .r251041-inline-filters');if(!group||group.querySelectorAll('.r251031-picker-trigger').length<2||toolbar.querySelector('[data-mfw128-shortcut="filters"]'))return;

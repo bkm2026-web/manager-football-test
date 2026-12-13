@@ -7,6 +7,7 @@ import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from mfw_cx_navigation import navigate, section
 
 root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve()
 out.parent.mkdir(parents=True,exist_ok=True)
@@ -49,7 +50,7 @@ try:
    try:
     p.evaluate("""keys=>{const C=MFR23Career,make=()=>C.createCurrent({country:'ROU',manager:'QA',name:'Scouting QA',seed:42,color:'#15803d'});let s=make();for(const o of C.market(s).offers.filter(x=>x.clubId&&x.canBuy).slice(0,8)){s=C.commandCurrent(s,{type:'market-propose',proposal:{type:'market-buy',mode:'expand',id:o.player.id,out:null,quote:o.quote,years:1,negotiation:{version:1,feePercent:85,wagePercent:100}}});}if(C.market(s).evolution.threads.length!==8)throw Error('Missing real negotiation fixtures');localStorage.setItem(keys[0],C.pack(s));localStorage.setItem(keys[1],C.pack(make()));window.dispatchEvent(new StorageEvent('storage',{key:null}));}""",h.SLOT_KEYS)
     p.locator('#r23-entry [data-r23-slot="1"]').tap()
-    p.locator('.r251032-career-rail [data-r23-tab="market"]').tap()
+    navigate(p,'market','tap')
     before=raw(p)
     for view in ('club','negotiations','free','sell','loans','watch','history','reports','scouting'):
      market(p,view)

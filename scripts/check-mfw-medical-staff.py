@@ -5,6 +5,7 @@ import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from mfw_cx_navigation import navigate, section
 root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.parent.mkdir(parents=True,exist_ok=True)
 spec=importlib.util.spec_from_file_location('helpers',root/'scripts/check-r25-10-3-2-ui-browser.py')
 h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
@@ -14,8 +15,8 @@ def raw(p):return p.evaluate('keys=>keys.map(k=>localStorage.getItem(k))',h.SLOT
 def state(p):return p.evaluate('k=>MFR23Career.unpack(localStorage.getItem(k))',h.SLOT_KEYS[0])
 def ok(label,**kw):report['checks'].append({'label':label,**kw});print('PASS '+label,flush=True);save()
 def staff(p):
- p.locator('.r251032-career-rail [data-r23-tab="club"]').tap()
- p.locator('[data-r246-club] > .r24112-open:visible').tap()
+ navigate(p,'club','tap')
+ section(p,p.locator('[data-r246-club] > .r24112-open'),'tap')
  campus=p.locator('dialog[open]:has([data-r251032-pages="campus:sections"])')
  campus.locator('[data-r251032-pages="campus:sections"] > .r251032-section-rail > nav > button').nth(1).tap()
  campus.locator('[data-r259-open="staff"]:visible').tap()
@@ -41,7 +42,7 @@ try:
     d=staff(p);assert d.locator('[data-mfw-staff-medical]').count()==1
     assert d.locator('[data-mfw-medical-candidate]').count()==0 and raw(p)==before
     close_all(p)
-    p.locator('#r23-panel .r251032-career-rail .r251032-rail-footer [data-r23-act="close"]').tap()
+    navigate(p,'close','tap')
     p.locator('#r23-entry [data-r23-slot="1"]:visible').tap()
     d=staff(p);med=d.locator('[data-mfw-staff-medical]');med.wait_for()
     candidates=med.locator('[data-mfw-medical-candidate]');assert candidates.count()==2
@@ -69,7 +70,7 @@ try:
     confirmed=raw(p);d=staff(p);d.locator('[data-mfw-medical-active]').wait_for()
     assert raw(p)==confirmed
     close_all(p)
-    p.locator('.r251032-career-rail [data-r23-tab="match"]').tap()
+    navigate(p,'match','tap')
     p.locator('[data-r2482-screen="match"]:visible').wait_for()
     ok(lang+' optional medical specialist: compare, cancel, sign, reopen, return to match; other slots unchanged',fee=750,viewport=[w,he])
    finally:ctx.close()

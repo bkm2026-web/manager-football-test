@@ -6,6 +6,7 @@ import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from mfw_cx_navigation import navigate, section
 root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.parent.mkdir(parents=True,exist_ok=True)
 spec=importlib.util.spec_from_file_location('helpers',root/'scripts/check-r25-10-3-2-ui-browser.py')
 h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
@@ -14,7 +15,7 @@ def save():out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
 def raw(p):return p.evaluate('keys=>keys.map(k=>localStorage.getItem(k))',h.SLOT_KEYS)
 def visible(p,selector):return p.locator(selector+':visible')
 def nav(p,tab):
- p.locator(f'.r251032-career-rail [data-r23-tab="{tab}"]').tap()
+ navigate(p,tab,'tap')
 def touch_swipe(ctx,p,scroll,direction):
  # Trusted Chromium touch input; no scrollTop assignment or scrollIntoView for the scroll test.
  box=scroll.bounding_box();x=box['x']+box['width']*.60
@@ -56,7 +57,20 @@ try:
     # Generate a league and an actual eligible cup fixture via the real commands.
     calendar_expected=p.evaluate("""keys=>{const C=MFR23Career,make=()=>C.createCurrent({country:'ROU',manager:'QA',name:'Q',seed:42,color:'#15803d'}),go=(s,type,p={})=>C.commandCurrent(s,{type,...p});let s=make();while(!C.fixture(s))s=go(go(s,'bye'),'next');let cup=s;while(cup.phase==='ready'){cup=go(C.fixture(cup)?go(cup,'kickoff',{mode:'full'}):go(cup,'bye'),'next');}const kind=C.worldNavigation(cup).next[0];if(!kind)throw Error('Missing actual cup');cup=go(cup,'cup-open',{kind});if(!C.cupFixture(cup))throw Error('Missing user cup fixture');localStorage.setItem(keys[0],C.pack(s));localStorage.setItem(keys[1],C.pack(cup));window.dispatchEvent(new StorageEvent('storage',{key:null}));return C.calendar(s);}""",h.SLOT_KEYS)
     before=raw(p)
-    p.locator('#r23-entry [data-r23-slot="1"]').tap();nav(p,'match');check_match(p,lang+'-league')
+    p.locator('#r23-entry [data-r23-slot="1"]').tap()
+    assert p.locator('.r251032-career-rail:visible').count()==0
+    p.locator('[data-mfw128-shortcut="main"]').tap()
+    menu=p.locator('dialog[data-mfw-cx1-menu="main"][open]');menu.wait_for()
+    options=menu.locator('.mfw-cx1-menu-list > button')
+    keys=options.evaluate_all('els=>els.map(e=>e.dataset.mfw128Option)')
+    assert keys[:8]==['home','match','squad','market','finance','table','club','messages'],keys
+    rects=options.evaluate_all('els=>els.map(e=>({x:e.offsetLeft,y:e.offsetTop,h:e.getBoundingClientRect().height,w:e.getBoundingClientRect().width}))')
+    assert all(r['h']>=43.9 and r['w']>=44 and abs(r['x']-rects[0]['x'])<=1 for r in rects),rects
+    assert all(rects[i]['y']>=rects[i-1]['y']+43 for i in range(1,len(rects))),rects
+    p.screenshot(path=str(out.parent/(lang+'-cx1-main-menu.png')))
+    menu.locator('header button').tap();menu.wait_for(state='hidden')
+    assert raw(p)==before
+    nav(p,'match');check_match(p,lang+'-league')
     # CC1 uses real current-career data and exactly three main destinations.
     nav(p,'table');center=visible(p,'.mfw-cc1-center');center.wait_for()
     primary=center.locator('.mfw-cc1-primary > button')
@@ -124,10 +138,18 @@ try:
     assert raw(p)==before
     report['checks'].append({'screen':lang+'-cc1','primary':3,'readOnly':True})
     nav(p,'club');host=p.locator('[data-r251032-pages="club:workspace"]')
-    host.locator('[data-r251032-page-button="club:section:r252-academy"]').tap()
+    rail=host.locator(':scope > .r251032-section-rail')
+    assert rail.locator('.r251032-page-nav:visible').count()==0
+    rail.locator(':scope > .mfw128-shortcut').tap()
+    menu=p.locator('dialog[data-mfw-cx1-menu="sections"][open]');menu.wait_for()
+    assert menu.locator('[data-mfw128-option="club:section:r252-academy"]').count()==1
+    assert host.locator('[data-r251032-page-button="club:section:r2482-finance-link"]').count()==0
+    p.screenshot(path=str(out.parent/(lang+'-cx1-club-menu.png')))
+    menu.locator('[data-mfw128-option="club:section:r252-academy"]').tap()
+    menu.wait_for(state='hidden')
     academy=visible(p,'#r252-academy');academy.wait_for()
     assert host.evaluate('e=>e.classList.contains("mfw-rule3-academy-active")')
-    assert p.locator('.r251032-career-rail:visible').count()==1
+    assert p.locator('.r251032-career-rail:visible').count()==0
     assert host.locator('.r251032-section-rail:visible').count()==0
     tabs=academy.locator('[data-r251032-pages="academy:workspace"] > nav')
     assert tabs.get_attribute('aria-orientation')=='horizontal'
@@ -191,12 +213,12 @@ try:
     assert first.locator('details').evaluate('e=>!e.open')
     academy.locator('[data-mfw-rule3-club-back]').tap()
     assert host.locator(':scope > .r251032-section-rail:visible').count()==1
-    host.locator('[data-r251032-page-button="club:section:r246-sponsors"]').tap()
+    section(p,host.locator('[data-r251032-page-button="club:section:r246-sponsors"]'),'tap')
     visible(p,'#r246-sponsors').wait_for()
     assert raw(p)==before
     report['checks'].append({'screen':lang+'-academy','tabs':rects,'readOnly':True,'backAndSponsors':True,'initialRoster':initial,'afterTouch':after_touch,'lastPlayer':bottom})
     # Return through the existing main-menu action (no new route).
-    p.locator('.r251032-rail-footer [data-r23-act="close"]').tap()
+    navigate(p,'close','tap')
     p.locator('#r23-entry [data-r23-slot="2"]').tap();nav(p,'match');check_match(p,lang+'-cup')
     # Real eligible cup draw, not a synthetic bracket or score.
     nav(p,'table');center=visible(p,'.mfw-cc1-center');center.wait_for()
@@ -205,6 +227,8 @@ try:
     assert bracket.locator('[data-status="scheduled"]').count()>0
     assert bracket.locator('[data-status="scheduled"] .mfw-cc3-team b').all_inner_texts()==['—']*bracket.locator('[data-status="scheduled"] .mfw-cc3-team b').count()
     assert bracket.locator('[data-mfw-cc3-edge]').count()==0
+    action=center.locator('.mfw-cx1-cup-meta [data-mfw-cx1-cup-action]');assert action.count()==1
+    assert action.bounding_box()['width']<center.bounding_box()['width']*.60
     p.screenshot(path=str(out.parent/(lang+'-cc3-bracket.png')))
     center.locator('[data-mfw129-action="view"][data-mfw129-value="matches"]').tap()
     center.locator('[data-mfw129-match][data-status="scheduled"]').first.wait_for()

@@ -5,6 +5,7 @@ import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from mfw_cx_navigation import navigate, section
 root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.parent.mkdir(parents=True,exist_ok=True)
 spec=importlib.util.spec_from_file_location('helpers',root/'scripts/check-r25-10-3-2-ui-browser.py')
 h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
@@ -21,8 +22,8 @@ try:
     p.evaluate("""keys=>{const C=MFR23Career,make=()=>C.createCurrent({country:'AND',manager:'QA',name:'Rule 3 QA',seed:42,color:'#15803d'});localStorage.setItem(keys[0],C.pack(make()));localStorage.setItem(keys[1],C.pack(make()));window.dispatchEvent(new StorageEvent('storage',{key:null}));}""",h.SLOT_KEYS)
     before=raw(p)
     p.locator('#r23-entry [data-r23-slot="1"]').tap()
-    p.locator('.r251032-career-rail [data-r23-tab="club"]').tap()
-    p.locator('[data-r246-club] > .r24112-open:visible').tap()
+    navigate(p,'club','tap')
+    section(p,p.locator('[data-r246-club] > .r24112-open'),'tap')
     p.locator('.r24120-campus-stadium > button:visible').tap()
     d=p.locator('dialog[data-r24112-key="club:facility:stadium"][open]');d.wait_for()
     row=d.locator('[data-r24121-facility="stadium"]');level=row.locator('.r24121-level')

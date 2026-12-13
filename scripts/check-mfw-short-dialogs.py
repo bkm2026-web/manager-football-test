@@ -8,6 +8,7 @@ import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from mfw_cx_navigation import navigate, section
 
 root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.parent.mkdir(parents=True,exist_ok=True)
 spec=importlib.util.spec_from_file_location('helpers',root/'scripts/check-r25-10-3-2-ui-browser.py')
@@ -25,7 +26,7 @@ def opened(p,key):
  return d,b
 def back(d):
  d.locator(':scope > header > button').tap();d.wait_for(state='hidden')
-def nav(p,tab):p.locator(f'.r251032-career-rail [data-r23-tab="{tab}"]').tap()
+def nav(p,tab):navigate(p,tab,'tap')
 try:
  with sync_playwright() as pw:
   b=pw.chromium.launch(headless=True,executable_path=os.environ.get('MF_CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])

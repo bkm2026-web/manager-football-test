@@ -5,6 +5,7 @@ import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from mfw_cx_navigation import navigate, section
 root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.parent.mkdir(parents=True,exist_ok=True)
 spec=importlib.util.spec_from_file_location('helpers',root/'scripts/check-r25-10-3-2-ui-browser.py')
 h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
@@ -14,8 +15,8 @@ def raw(p):return p.evaluate('keys=>keys.map(k=>localStorage.getItem(k))',h.SLOT
 def state(p):return p.evaluate('k=>MFR23Career.unpack(localStorage.getItem(k))',h.SLOT_KEYS[0])
 def ok(label,**kw):report['checks'].append({'label':label,**kw});print('PASS '+label,flush=True);save()
 def stadium(p):
- p.locator('.r251032-career-rail [data-r23-tab="club"]').tap()
- p.locator('[data-r246-club] > .r24112-open:visible').tap()
+ navigate(p,'club','tap')
+ section(p,p.locator('[data-r246-club] > .r24112-open'),'tap')
  p.locator('.r24120-campus-stadium > button:visible').tap()
  d=p.locator('dialog[data-r24112-key="club:facility:stadium"][open]');d.wait_for();return d
 def close_all(p):
@@ -52,7 +53,7 @@ try:
     panel=d.locator('[data-mfw-stadium-services="building"]');panel.wait_for()
     assert panel.locator('[data-r23-act="club-complete"]').is_disabled()
     close_all(p)
-    p.locator('#r23-panel .r251032-career-rail .r251032-rail-footer [data-r23-act="close"]').tap()
+    navigate(p,'close','tap')
     p.locator('#r23-entry [data-r23-slot="2"]:visible').tap()
     d=stadium(p);panel=d.locator('[data-mfw-stadium-services="building"]');panel.wait_for()
     target=panel.locator('[data-r23-act="club-complete"]');target.scroll_into_view_if_needed()
@@ -69,7 +70,7 @@ try:
     closed=p.evaluate('k=>MFR23Career.unpack(localStorage.getItem(k))',h.SLOT_KEYS[1]);assert closed['clubBasic']['levels']['services']==0 and closed['finance']['balance']==completed['finance']['balance']
     assert raw(p)[0]==before_complete[0] and raw(p)[2]==before_complete[2]
     close_all(p)
-    p.locator('.r251032-career-rail [data-r23-tab="match"]').tap()
+    navigate(p,'match','tap')
     p.locator('[data-r2482-screen="match"]:visible').wait_for()
     ok(lang+' stadium services: compare, cancel, order, construction, complete, close, return to match; other slots unchanged',fee=900,viewport=[w,he])
    finally:ctx.close()
