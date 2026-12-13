@@ -15,6 +15,19 @@ h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
 report={'status':'RUNNING','profiles':[],'errors':[],'limits':'Injected Chromium with synthetic localStorage; no installed PWA, actual Android, cloud or exhaustive accessibility certification.'}
 def save():out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
 def raw(p):return p.evaluate('keys=>keys.map(k=>localStorage.getItem(k))',h.SLOT_KEYS)
+def entry_metrics(p,mode):
+ entry=p.locator('#r23-entry[data-mfw-entry-mode="'+mode+'"]')
+ entry.wait_for(state='visible')
+ hero=entry.locator('.mfw-entry-brand');careers=entry.locator('.r249-careers')
+ title=hero.locator('#mfw-entry-title')
+ assert title.inner_text().replace('\n',' ').lower()=='manager football world'
+ for item in [hero,title,careers.locator('h2')]:h.in_view(h.geometry(item),'CX entry '+mode)
+ g=entry.evaluate("""e=>{const h=e.querySelector('.mfw-entry-brand'),c=e.querySelector('.r249-careers'),t=h.querySelector('h1'),q=c.querySelector('h2'),b=document.querySelector('[data-mfw-cx4-settings-launch]');const r=h.getBoundingClientRect(),s=c.getBoundingClientRect(),a=q.getBoundingClientRect(),u=b.getBoundingClientRect();return {share:r.width/(r.width+s.width),title:parseFloat(getComputedStyle(t).fontSize),section:parseFloat(getComputedStyle(q).fontSize),settingsOverlap:u.width>0&&u.height>0&&a.left<u.right&&a.right>u.left&&a.top<u.bottom&&a.bottom>u.top};}""")
+ assert .45<=g['share']<=.57 and g['title']>g['section']*1.35 and not g['settingsOverlap'],g
+ if mode=='first':assert g['share']>=.51,g
+ assert entry.locator('[data-r23-slot]').count()==3
+ for b in entry.locator('[data-r23-slot]').all():assert b.bounding_box()['height']>=43.9
+ return g
 def screen_metrics(p,key):
  screen=p.locator(f'[data-r2482-screen="{key}"]')
  screen.wait_for(state='visible')
@@ -54,8 +67,12 @@ try:
     p=None
     try:
      p=h.boot(ctx,root,report['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':theme,'mf.interface.sidebar.v1':'expanded','mf.interface.section-sidebar.v1':'expanded'})
+     case['firstEntry']=entry_metrics(p,'first')
+     if i in (0,7):p.screenshot(path=str(out.parent/f'{theme}-{kind}-{lang}-first-entry.png'))
      p.evaluate("""keys=>{const C=MFR23Career,make=()=>C.createCurrent({country:'ROU',manager:'QA Manager',name:'Long Name Athletic Football Club',seed:42,color:'#15803d'});let s=make();while(!C.fixture(s))s=C.commandCurrent(C.commandCurrent(s,{type:'bye'}),{type:'next'});localStorage.setItem(keys[0],C.pack(s));localStorage.setItem(keys[1],C.pack(make()));window.dispatchEvent(new StorageEvent('storage',{key:null}));}""",h.SLOT_KEYS)
      before=raw(p)
+     case['returnEntry']=entry_metrics(p,'returning')
+     if i in (0,7):p.screenshot(path=str(out.parent/f'{theme}-{kind}-{lang}-return-entry.png'))
      assert p.evaluate('()=>MFInterface.get()')==theme
      assert p.evaluate('()=>MFI18n.getLanguage()')==lang
      getattr(p.locator('#r23-entry [data-r23-slot="1"]'),method)()

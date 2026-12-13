@@ -70,7 +70,11 @@ try:
     picker.locator(f'[data-r251032-value="{lang}"]').tap()
     picker.wait_for(state='hidden')
     assert raw(p)==before
-    p.screenshot(path=str(out.parent/(lang+'-cx4-entry.png')))
+    hero=p.locator('#r23-entry .mfw-entry-brand');title=hero.locator('h1');h.in_view(h.geometry(title),'MFW brand title')
+    ratio=hero.bounding_box()['width']/(hero.bounding_box()['width']+p.locator('#r23-entry .r249-careers').bounding_box()['width'])
+    assert .45<=ratio<=.55,ratio
+    assert p.locator('#r23-entry [data-r23-slot]').count()==3
+    p.screenshot(path=str(out.parent/(lang+'-brand1-entry.png')))
     p.locator('#r23-entry [data-r23-slot="3"]').tap()
     founder=p.locator('#r23-found[data-mfw-cx4-founder]')
     founder.wait_for()

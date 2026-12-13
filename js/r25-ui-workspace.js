@@ -286,7 +286,7 @@
       const entries=options().filter(x=>x.button?.isConnected&&!x.button.hidden);
       if(!entries.length)return;
       const d=document.createElement('dialog');d.className='mfw128-menu mfw-cx1-menu';d.dataset.mfwCx1Menu=key;d.setAttribute('aria-label',title);
-      const head=document.createElement('header'),h=document.createElement('h2'),back=document.createElement('button');h.textContent=title;back.type='button';back.className='r23-btn';back.textContent=tr('Închide','Close');const cue=document.createElement('small');cue.className='mfw-cx5-menu-cue';cue.setAttribute('aria-hidden','true');head.append(h,cue,back);d.append(head);
+      const head=document.createElement('header'),h=document.createElement('h2'),back=document.createElement('button');h.textContent=title;back.type='button';back.className='r23-btn';back.textContent=tr('Închide','Close');const cue=document.createElement('small');cue.className='mfw-cx5-menu-cue';cue.textContent=String(entries.length);cue.setAttribute('aria-hidden','true');head.append(h,cue,back);d.append(head);
       const grid=document.createElement('div');grid.className='mfw128-menu-grid mfw-cx1-menu-list';grid.dataset.mfwDensityMenu='vertical';grid.setAttribute('role','group');grid.setAttribute('aria-label',title+' · '+entries.length);d.append(grid);let chosen=null,lastGroup=null;
       function updateCue(){const above=grid.scrollTop>2,below=grid.scrollTop+grid.clientHeight<grid.scrollHeight-2;cue.textContent=String(entries.length)+(above?' ↑':'')+(below?' ↓':'');cue.title=tr('Destinații; derulează lista pentru toate opțiunile','Destinations; scroll the list for all options');}
       grid.addEventListener('scroll',updateCue,{passive:true});keyboard(grid);
