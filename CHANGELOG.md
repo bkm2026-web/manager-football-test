@@ -1,3 +1,9 @@
+# FR04A — Functional audit, pass 1 · 13 decembrie 2026
+
+Audit static pe baza ae8ac16: 77 comenzi carieră (inclusiv 7 expresii dinamice) și 17 comenzi Competition Center cu ramuri de dispatch identificate. Consolidat testul FR01B existent; fără schimbări runtime. CI 4b8483b verde; CI FR03C.1 și noul commit rămân de confirmat. Detalii și limite: [HANDOVER-FR04A](docs/advanced-evolution-ii/HANDOVER-FR04A.md). Producția HOLD.
+
+---
+
 # Campus2 — hartă interactivă ancorată de clădiri
 
 Facilități ancorate pe imaginea completă, niveluri și proiecte reale, acces la personal și revenire corectă în dialoguri. Runtime `39aaed2`: Campus2 8/8 profiluri, audit comun CX5 16/16, Node selectat 83/83, static 4/4 și PWA 78 resurse — toate PASS. [CI complet verde](https://github.com/bkm2026-web/manager-football-test/actions/runs/49112924327). Documentația finală nu modifică runtime-ul testat. Detalii, capturi și limite: [HANDOVER-CAMPUS2](docs/advanced-evolution-ii/HANDOVER-CAMPUS2.md). Producția rămâne HOLD.
