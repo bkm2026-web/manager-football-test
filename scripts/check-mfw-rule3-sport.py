@@ -34,6 +34,25 @@ try:
     assert training.locator('[data-mfw-rule3-active]').inner_text()=='Medium'
     assert not training.locator('[data-mfw-rule3-custom]').evaluate('e=>e.open')
     assert raw(p)==before
+    summary=host.locator('[data-uat08-summary]:visible')
+    actual=summary.locator('[data-uat08-metric]').evaluate_all("rows=>Object.fromEntries(rows.map(r=>[r.dataset.uat08Metric,r.dataset.value]))")
+    expected=p.evaluate("""k=>{const q=MFWSquad.view(MFR23Career.unpack(localStorage.getItem(k))),ps=Object.values(q.dynamics.players);return {cohesion:q.cohesion+'%',morale:Math.round(ps.reduce((n,p)=>n+p.morale,0)/ps.length)+'%',sharpness:q.trainingEvolution.sharpness+'%',energy:ps.filter(p=>p.energy<60).length+'/'+ps.length};}""",h.SLOT_KEYS[0])
+    assert actual==expected,(actual,expected)
+    assert host.locator('[data-r24-team-training]').count()==1
+    assert host.locator('[data-r253-team-intensity]').count()==1
+    tools=host.locator('[data-r247d-tools]')
+    tp=tools.locator('xpath=ancestor::*[@data-r251032-page][1]').get_attribute('data-r251032-page')
+    host.locator(f'[data-r251032-page-button="{tp}"]').tap()
+    tasks=tools.locator('[data-ax12-task]')
+    assert [r.get_attribute('data-ax12-task') for r in tasks.all()]==['lineup','training']
+    assert tools.locator('[data-r247d-captain]').count()==1
+    expected=p.evaluate("k=>{const q=MFR23Career.management(MFR23Career.unpack(localStorage.getItem(k)));return [String(q.autoLineup),String(q.autoTraining)];}",h.SLOT_KEYS[0])
+    assert [r.get_attribute('data-delegated') for r in tasks.all()]==expected
+    assert raw(p)==before
+    p.screenshot(path=str(out.parent/('uat08-delegation-'+lang+'.png')))
+    host.locator(f'[data-r251032-page-button="{pg}"]').tap()
+    training.wait_for(state='visible')
+    p.screenshot(path=str(out.parent/('uat08-preparation-'+lang+'.png')))
     # AX04: model schedule, real squad gains and readiness, no state writes.
     def verify_calendar():
      expected=p.evaluate("k=>MFWSquad.view(MFR23Career.unpack(localStorage.getItem(k))).trainingEvolution.next",h.SLOT_KEYS[0])

@@ -1891,3 +1891,43 @@ html body.mf-manager-only #r23-panel dialog.r251032-detail-dialog[open] .r251032
  }
  html body.mf-manager-only #r23-panel dialog.r251032-detail-dialog[open] .r251032-section-rail:not([data-mfw-cx1-drawer]) .r251032-nav-label{font-size:.68rem!important;min-width:0}
 }
+
+/* UAT08: preparation first, compact actual indicators, existing native commands. */
+html body.mf-manager-only #r23-panel #r24101-training .mfw-uat08-kpis{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;
+ border-block:1px solid var(--line);margin:3px 0;padding:4px 0;
+}
+html body.mf-manager-only #r23-panel .mfw-uat08-kpis>div{
+ display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:2px;min-width:0;
+}
+html body.mf-manager-only #r23-panel .mfw-uat08-kpis b{font-size:clamp(.95rem,1.8vw,1.3rem);line-height:1.05;font-variant-numeric:tabular-nums}
+html body.mf-manager-only #r23-panel .mfw-uat08-kpis small{font-size:.72rem;line-height:1.12;overflow-wrap:anywhere;color:var(--muted)}
+html body.mf-manager-only #r23-panel #r24101-training [data-r253-team]{
+ border:0!important;background:transparent!important;padding:0!important;margin:3px 0!important;gap:4px!important;
+}
+html body.mf-manager-only #r23-panel .mfw-uat08-controls{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;align-items:end;min-width:0;
+}
+html body.mf-manager-only #r23-panel .mfw-uat08-controls>.r23-field{display:flex!important;flex-direction:column;align-items:stretch;gap:2px!important;margin:0!important;min-width:0;font-size:.74rem;line-height:1.15}
+html body.mf-manager-only #r23-panel .mfw-uat08-controls :is(select,.r251031-picker-trigger){width:100%!important;min-width:0!important;min-height:44px!important;margin:0!important}
+html body.mf-manager-only #r23-panel #r24101-training .mfw110-week{gap:4px;margin:2px 0}
+html body.mf-manager-only #r23-panel .mfw-uat08-load{font-size:.74rem;gap:4px 10px}
+html body.mf-manager-only #r23-panel #r24101-training .mfw-uat08-training-details{margin:2px 0;padding:2px 0;border-top:1px solid var(--line)}
+html body.mf-manager-only #r23-panel .mfw-uat08-training-details>summary{min-height:44px;align-content:center;cursor:pointer;font-size:.76rem;line-height:1.2}
+html body.mf-manager-only #r23-panel .mfw-uat08-lock{margin:2px 0!important;font-size:.73rem;line-height:1.2;color:var(--muted)}
+html body.mf-manager-only #r23-panel .mfw-uat08-delegation-tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+html body.mf-manager-only #r23-panel .mfw-uat08-delegation-tasks>.mfw-ax12-delegation-row{
+ display:grid!important;grid-template-columns:minmax(0,1fr);align-content:start;align-items:stretch;gap:3px;
+ border:1px solid var(--line);border-radius:5px;padding:5px!important;
+}
+html body.mf-manager-only #r23-panel .mfw-uat08-delegation-tasks p{display:grid;gap:2px;line-height:1.15}
+html body.mf-manager-only #r23-panel .mfw-uat08-delegation-tasks small{font-size:.72rem;color:var(--muted)}
+html body.mf-manager-only #r23-panel .mfw-uat08-delegation-tasks [data-delegated=true] small{font-weight:700;color:var(--r2482-accent,var(--ink))}
+html body.mf-manager-only #r23-panel .mfw-uat08-delegation-tasks button{width:100%!important;white-space:normal!important;min-height:44px!important}
+html body.mf-manager-only #r23-panel .mfw-uat08-captain{min-width:0;margin:3px 0;display:grid;gap:2px}
+html body.mf-manager-only #r23-panel .mfw-uat08-captain>.r23-field{margin:0!important}
+@media (orientation:landscape) and (max-height:500px),(orientation:landscape) and (max-width:999px){
+ html body.mf-manager-only #r23-panel #r24101-training .mfw-ax04-calendar{margin:2px 0;padding:3px;gap:2px}
+ html body.mf-manager-only #r23-panel #r24101-training .mfw-ax04-days>div{padding:2px 1px;gap:1px}
+ html body.mf-manager-only #r23-panel .mfw-uat08-delegation-tasks>.mfw-ax12-delegation-row{padding:3px!important}
+}
