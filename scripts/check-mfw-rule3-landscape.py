@@ -339,6 +339,13 @@ try:
     # AX07: actual junior and senior records; closed roster geometry unchanged.
     ident=first.get_attribute('data-r252-player')
     detail=first.locator('[data-ax07-profile]')
+    # FR01C: the expanded player header does not repeat the name or promotion wage.
+    attrs=first.locator('[data-fr01c-youth-attributes]')
+    assert attrs.count()==1
+    assert ('Salariu' if lang=='ro' else 'Wage') not in attrs.inner_text()
+    assert first.locator('.mfw-rule3-player-name b').inner_text() not in attrs.inner_text()
+    assert ('salariu suplimentar' if lang=='ro' else 'additional wage') in detail.inner_text()
+    assert academy.locator('.mfw111-youth-standings thead th').last.text_content()==('Pct' if lang=='ro' else 'Pts')
     expected=p.evaluate("""([k,id])=>{const C=MFR23Career,M=MFR23Match,s=C.unpack(localStorage.getItem(k)),a=C.academy(s),v=a.players.find(x=>x.player.id===id),peers=C.user(s).players.filter(x=>x.role===v.player.role).sort((a,b)=>M.quality(a)-M.quality(b)||a.id.localeCompare(b.id));return {ovr:v.ovr,count:peers.length,ref:peers[0]?.id||'',delta:peers.length?v.ovr-M.quality(peers[0]):null,wage:v.wage,expires:v.expires,eligible:v.canPromote};}""",[h.SLOT_KEYS[0],ident])
     assert int(detail.get_attribute('data-ovr'))==expected['ovr']
     assert int(detail.get_attribute('data-senior-count'))==expected['count']
