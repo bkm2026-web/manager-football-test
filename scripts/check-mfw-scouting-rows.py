@@ -22,6 +22,8 @@ def ok(label,**kw):
 def market(p,view):
  p.locator('.r251032-section-rail .mfw128-shortcut').tap()
  d=p.locator('dialog.mfw128-menu[open]')
+ assert d.locator('.mfw-cx2-menu-group').count()>=3
+ assert d.locator('[data-mfw128-option]').count()>=9
  d.locator(f'[data-mfw128-option="{view}"]').tap();d.wait_for(state='hidden')
  assert p.locator(f'.r251032-market-nav [data-r24-view="{view}"]').get_attribute('aria-pressed')=='true'
 def measure(p):

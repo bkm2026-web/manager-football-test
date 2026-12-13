@@ -70,6 +70,23 @@ try:
     p.screenshot(path=str(out.parent/(lang+'-cx1-main-menu.png')))
     menu.locator('header button').tap();menu.wait_for(state='hidden')
     assert raw(p)==before
+    # CX2: real home data, at most three priority actions, no duplicate dashboard cards.
+    nav(p,'home');home=p.locator('[data-mfw-cx2-home]');home.wait_for()
+    assert home.locator('.r2482-next [data-r23-tab="match"]').count()==1
+    assert home.locator('.r24121-priority').count()<=3
+    assert home.locator('.mfw-cx2-home-row').count()==3
+    assert home.locator('.r24112-home-card').count()==0
+    p.screenshot(path=str(out.parent/(lang+'-cx2-home.png')))
+    nav(p,'messages')
+    inbox=p.locator('[data-mfw-cx2-inbox]');inbox.wait_for()
+    rows=inbox.locator('[data-r247d-message]')
+    unread=inbox.locator('[data-r247d-message][data-mfw-cx2-read="false"]').count()
+    inbox.locator('[data-mfw-cx2-inbox-filter="unread"]').tap()
+    assert inbox.locator('[data-r247d-message]:visible').count()==unread
+    inbox.locator('[data-mfw-cx2-inbox-filter="all"]').tap()
+    assert inbox.locator('[data-r247d-message]:visible').count()==rows.count()
+    p.screenshot(path=str(out.parent/(lang+'-cx2-inbox.png')))
+    assert raw(p)==before
     nav(p,'match');check_match(p,lang+'-league')
     # CC1 uses real current-career data and exactly three main destinations.
     nav(p,'table');center=visible(p,'.mfw-cc1-center');center.wait_for()
