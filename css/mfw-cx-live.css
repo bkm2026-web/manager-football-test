@@ -1520,3 +1520,17 @@ body.mf-manager-only #r23-panel .mfw-ax04-row>*{min-width:0;overflow-wrap:anywhe
 body.mf-manager-only #r23-panel .mfw-ax04-row[data-attention=true]{border-inline-start:3px solid var(--accent,currentColor)}
 body.mf-manager-only #r23-panel .mfw-ax04-row button{min-height:44px!important;max-width:100%;width:100%;white-space:normal!important;text-align:start;padding:2px 4px!important;overflow-wrap:anywhere}
 body.mf-manager-only #r23-panel .mfw-ax04-row[hidden],body.mf-manager-only #r23-panel [data-ax04-empty][hidden]{display:none!important}
+
+/* AX05: keep offer list primary; needs and comparison live in existing Analysis. */
+body.mf-manager-only #r23-panel .mfw-ax05-needs{display:grid;gap:3px;min-width:0}
+body.mf-manager-only #r23-panel .mfw-ax05-needs h3{margin:0!important;font-size:.86rem}
+body.mf-manager-only #r23-panel :is(.mfw-ax05-need-head,.mfw-ax05-need-row){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:4px;padding:3px;border-bottom:1px solid var(--line);font-size:.77rem;line-height:1.2}
+body.mf-manager-only #r23-panel .mfw-ax05-need-head{font-size:.68rem}
+body.mf-manager-only #r23-panel :is(.mfw-ax05-need-head,.mfw-ax05-need-row)>*{min-width:0;overflow-wrap:anywhere}
+body.mf-manager-only #r23-panel .mfw-ax05-need-row button{min-height:44px!important;width:100%!important;padding:3px!important;white-space:normal!important}
+body.mf-manager-only #r23-panel :is(.mfw-ax05-needs,.mfw-ax05-watch,.mfw-ax05-impact) small{display:block;font-size:.7rem;line-height:1.25;overflow-wrap:anywhere}
+body.mf-manager-only #r23-panel .mfw-ax05-impact{display:grid;gap:3px;min-width:0;padding:4px;border:1px solid var(--line);border-radius:5px}
+body.mf-manager-only #r23-panel .mfw-ax05-impact h4{margin:0!important;font-size:.84rem}
+body.mf-manager-only #r23-panel .mfw-ax05-impact dl{display:grid;gap:0;margin:0}
+body.mf-manager-only #r23-panel .mfw-ax05-impact dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:4px;border-bottom:1px solid var(--line);padding:3px;font-size:.77rem}
+body.mf-manager-only #r23-panel .mfw-ax05-impact dd{margin:0;text-align:end;font-weight:650;overflow-wrap:anywhere}

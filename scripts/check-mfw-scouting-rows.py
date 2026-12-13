@@ -54,6 +54,41 @@ try:
     p.locator('#r23-entry [data-r23-slot="1"]').tap()
     navigate(p,'market','tap')
     before=raw(p)
+    # AX05: recruitment goal uses quoted fee, OVR improvement or age only.
+    goal=p.locator('[data-r24104-market-goal]')
+    goal.wait_for(state='attached')
+    assert goal.locator('option').count()==4
+    expected=p.evaluate("""k=>{const C=MFR23Career,M=MFR23Match,s=C.unpack(localStorage.getItem(k)),v=C.market(s);return v.offers.filter(o=>o.clubId&&o.player.age<=23).map(o=>o.player.id).sort();}""",h.SLOT_KEYS[0])
+    # Choose through the real filter menu if compact landscape hides the trigger.
+    shortcut=p.locator('[data-mfw128-shortcut="filters"]:visible')
+    if shortcut.count():
+     shortcut.tap()
+     filt=p.locator('dialog[data-mfw-cx1-menu="filters"][open]')
+     filt.wait_for()
+     trigger=filt.locator('[data-r24104-market-goal] + .r251031-picker-trigger:visible')
+     if not trigger.count():
+      # Menu copies the native filter's labelled route rather than the select.
+      trigger=filt.get_by_role('button',name='Recruitment goal' if lang=='en' else 'Obiectiv recrutare',exact=False)
+     trigger.first.tap()
+    else:
+     p.locator('[data-r24104-market-goal] + .r251031-picker-trigger:visible').tap()
+    picker=p.locator('dialog.r251031-picker[open]')
+    picker.get_by_role('button',name='U23',exact=True).tap()
+    assert sorted(p.locator('[data-r24-target]').evaluate_all('es=>es.map(e=>e.dataset.r24Target)'))==expected
+    assert raw(p)==before
+    # Return to all offers via the same filter route for subsequent existing tests.
+    shortcut=p.locator('[data-mfw128-shortcut="filters"]:visible')
+    if shortcut.count():
+     shortcut.tap()
+     filt=p.locator('dialog[data-mfw-cx1-menu="filters"][open]')
+     trigger=filt.locator('[data-r24104-market-goal] + .r251031-picker-trigger:visible')
+     if not trigger.count():trigger=filt.get_by_role('button',name='Recruitment goal' if lang=='en' else 'Obiectiv recrutare',exact=False)
+     trigger.first.tap()
+    else:
+     p.locator('[data-r24104-market-goal] + .r251031-picker-trigger:visible').tap()
+    p.locator('dialog.r251031-picker[open]').get_by_role('button',name='All offers' if lang=='en' else 'Toate ofertele',exact=True).tap()
+    assert raw(p)==before
+    ok(lang+' AX05 U23 actual offers, no career write')
     for view in ('club','negotiations','free','sell','loans','watch','history','reports','scouting'):
      market(p,view)
      if view=='negotiations':
