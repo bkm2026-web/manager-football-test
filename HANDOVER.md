@@ -1,3 +1,9 @@
+# FR04G — Production Readiness · 13 decembrie 2026
+
+Audit FR04 A–G parcurs; Test separat de Prod R22, comparație 83 fișiere runtime (29 identice/19 schimbate/35 noi înainte de corecția politicilor). Corectate descrierile RO/EN ale Google Drive: cariera curentă are backup/restore manual, fără auto-sync/pruning/delete; modul istoric separat. HOLD: CI final, acceptare Android/Google real, tranziția R22→candidat și acord explicit proprietar. [HANDOVER-FR04G](docs/advanced-evolution-ii/HANDOVER-FR04G.md) conține gate U01–U09, pachet și rollback. Fără modificări de engine sau producție.
+
+---
+
 # FR04F — Security & Save Integrity · 13 decembrie 2026
 
 Recuperarea locală confirmă clubul, ziua și revizia copiei anterioare; plan unic verifică exact ambele copii în tranzacție. Cazul schimbării copiei anterioare cu aceeași copie curentă este respins. Test izolat PASS; CI FR04D–E verde, CI nou și dispozitive reale de confirmat. [HANDOVER-FR04F](docs/advanced-evolution-ii/HANDOVER-FR04F.md). Producția HOLD.
