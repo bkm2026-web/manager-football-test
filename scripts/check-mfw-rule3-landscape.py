@@ -1,3 +1,4 @@
+import re
 """Owner screenshot defects: landscape match heading and flattened U20 navigation.
 Actual injected UI; read-only navigation + real promotion cancel. No Android claim."""
 import importlib.util
@@ -195,7 +196,30 @@ try:
     center.locator('[data-mfw129-choose]').tap()
     d=p.locator('dialog[data-r24112-key="competition:choose"][open]');d.wait_for()
     assert d.locator('[data-mfw-cc1-explore]').count()==1
-    d.locator('[data-mfw129-action="apply"]').tap()
+    d.locator('[data-mfw-cc1-explore]').tap()
+    explorer=center.locator('[data-r245-explore]')
+    explorer.wait_for()
+    assert explorer.locator('[data-r245-club]').count()==0
+    explorer.locator('label:has([data-r245-country]) .r251031-picker-trigger').tap()
+    picker=p.locator('dialog.r251031-picker[open]')
+    picker.wait_for()
+    picker.locator('input[type="search"]').fill('AND')
+    picker.get_by_role('button',name=re.compile(r'\(AND\)$')).tap()
+    club_link=explorer.locator('[data-r245-row] [data-ax11-club]').first
+    club_id=club_link.get_attribute('data-ax11-club')
+    club_link.tap()
+    profile=center.locator('[data-ax11-profile]')
+    assert profile.get_attribute('data-ax11-profile')==club_id
+    assert profile.locator('[data-ax11-roster="projectedRoster"]').count()==1
+    details=profile.locator('[data-fr01-club-context]')
+    details.locator('summary').tap()
+    assert details.locator('[data-fr01-economy="projectedBaseline"]').is_visible()
+    p.screenshot(path=str(out.parent/(lang+'-fr01-explorer.png')))
+    profile.locator('[data-ax11-back]').tap()
+    assert club_link.is_visible() and club_link.evaluate('e=>document.activeElement===e')
+    assert raw(p)==before
+    center.locator('[data-mfw129-action="explore-league"]').tap()
+    assert center.locator('.mfw129-toolbar').is_visible()
     center.locator('.mfw-cc1-primary [data-mfw129-value="calendar"]').tap()
     assert center.locator('.mfw129-secondary > button').count()==3
     calendar=center.locator('#r24101-calendar');calendar.wait_for()

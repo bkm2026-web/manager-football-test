@@ -21,9 +21,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   regression:
-    name: Focused club growth checks and PWA inventory
+    name: FR01 full current-career regression and PWA inventory
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,10 +31,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Static essentials and focused new functionality
+      - name: Full current-career regression (all basic-current tests)
+        shell: bash
         run: |
-          npm run check:static
-          node --test tests/basic-current-aeii-growth.test.mjs tests/basic-current-context.test.mjs tests/basic-current-staff-medical.test.mjs tests/basic-current-world-evolution.test.mjs tests/basic-current-stadium-services.test.mjs tests/basic-current-rule-of-3.test.mjs tests/basic-current-rule3-sport.test.mjs tests/basic-current-training-evolution.test.mjs tests/basic-current-scouting.test.mjs tests/basic-current-rule3-commercial.test.mjs tests/r246-club-basic.test.mjs tests/basic-current-economy.test.mjs tests/basic-current-rule3-global.test.mjs tests/mf-living-club.test.mjs tests/basic-current-rule3-risk.test.mjs tests/basic-current-storage-release-gate.test.mjs tests/basic-current-ax16-boundary.test.mjs
+          set -o pipefail
+          npm test 2>&1 | tee "$RUNNER_TEMP/mfw-fr01-full.log"
+      - name: Additional retained legacy club regressions
+        if: success() || failure()
+        run: node --test tests/r246-club-basic.test.mjs tests/mf-living-club.test.mjs
       - name: AX15 long-career read-only performance evidence
         run: node scripts/check-ax15-performance.mjs "$RUNNER_TEMP/ax15-performance.json"
       - name: Official regeneration and local allowlist
@@ -51,6 +55,7 @@ jobs:
           path: |
             ${{ runner.temp }}/mfw-advanced-stage.json
             ${{ runner.temp }}/ax15-performance.json
+            ${{ runner.temp }}/mfw-fr01-full.log
           if-no-files-found: warn
   practical:
     name: Club growth practical UI
