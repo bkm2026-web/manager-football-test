@@ -104,6 +104,19 @@ jobs:
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/mfw-growth/pwa-update"
           python scripts/check-fr03-pwa-browser.py . "$RUNNER_TEMP/mfw-growth/pwa-update/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/pwa-update/ui.log"
+      - name: U07 exact R22 transition and rollback on isolated origin
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/r22-prod" "$RUNNER_TEMP/mfw-growth/r22-transition"
+          git -C "$RUNNER_TEMP/r22-prod" init -q
+          git -C "$RUNNER_TEMP/r22-prod" fetch --no-tags --depth=1 https://github.com/bkm2026-web/manager-football.git da8f736fca4125d401db1f95a6c726768f345ab2
+          git -C "$RUNNER_TEMP/r22-prod" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/r22-prod" rev-parse HEAD)" = da8f736fca4125d401db1f95a6c726768f345ab2
+          node scripts/build-r25-10-27-staging.mjs . "$RUNNER_TEMP/r22-stage" > "$RUNNER_TEMP/mfw-growth/r22-transition/staging.json"
+          python -m py_compile scripts/check-r22-transition-browser.py
+          python scripts/check-r22-transition-browser.py "$RUNNER_TEMP/r22-prod" "$RUNNER_TEMP/r22-stage" "$RUNNER_TEMP/mfw-growth/r22-transition/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/r22-transition/ui.log"
       - name: FR03C long-career mobile and desktop performance gate
         if: success() || failure()
         shell: bash
