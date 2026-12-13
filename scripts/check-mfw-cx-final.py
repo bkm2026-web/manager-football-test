@@ -8,7 +8,7 @@ import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from mfw_cx_navigation import navigate
+from mfw_cx_navigation import navigate, section
 root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.parent.mkdir(parents=True,exist_ok=True)
 spec=importlib.util.spec_from_file_location('helpers',root/'scripts/check-r25-10-3-2-ui-browser.py')
 h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
@@ -100,6 +100,21 @@ try:
       case['actualPreferences']=True
      navigate(p,'close',method)
      assert raw(p)==before
+     if i==0:
+      getattr(p.locator('#r23-entry [data-r23-manage-slot="1"]'),method)()
+      manage=p.locator('[data-r251032-pages="manage"]')
+      manage.wait_for()
+      section(p,manage.locator('[data-r251032-page-button="storage"]'),method)
+      check=manage.locator('[data-ax14-copy-check]:visible')
+      check.wait_for()
+      getattr(check.locator('[data-ax14-check-button]'),method)()
+      check.locator('[data-ax14-checked="true"]').wait_for()
+      assert check.locator('[data-ax14-copy="current"]').get_attribute('data-ax14-copy-status')=='valid'
+      assert check.locator('[data-ax14-copy="previous"]').get_attribute('data-ax14-copy-status')=='empty'
+      assert check.locator('[data-ax14-cloud="manual"]').count()==1
+      assert raw(p)==before
+      p.screenshot(path=str(out.parent/f'ax14-{kind}-{lang}-integrity.png'))
+      case['continuityReadOnly']=True
      case['status']='PASS'
      print('PASS',theme,kind,lang,f'{w}x{he}',flush=True)
     except Exception as e:

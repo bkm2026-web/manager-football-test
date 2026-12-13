@@ -23,6 +23,7 @@
       summary.tier != null ? tr('Divizia ', 'Division ') + summary.tier : '',
       summary.season != null ? tr('Sezonul ', 'Season ') + summary.season : '',
       summary.sizeLabel || '',
+      summary.statusLabel || '',
     ].filter(Boolean).map(value => '<span>' + esc(value) + '</span>').join('');
     const link = (target, label) => '<button type="button" class="r23-btn" data-r251032-page-link="' + target + '">' + esc(label) + '<span aria-hidden="true"> ›</span></button>';
     const card = (kind, title, description, action, extra = '') =>
@@ -32,7 +33,7 @@
     const overviewCards = damaged
       ? card('restore', tr('Copia este indisponibilă', 'Save unavailable'), tr('Verifică opțiunile de recuperare.', 'Review recovery options.'), recoveryHtml ? link('restore', tr('Recuperare', 'Recovery')) : button('close', tr('Meniu principal', 'Main menu')))
         + card('delete', tr('Eliberează slotul', 'Free this slot'), tr('Șterge numai această copie.', 'Delete only this saved copy.'), button('delete', tr('Șterge', 'Delete')), 'r251032-manage-danger')
-      : card('export', tr('Copie de siguranță', 'Back up your career'), tr('Descarcă progresul și istoricul.', 'Download progress and history.'), button('export', tr('Exportă', 'Export'), true))
+      : card('export', tr('Copie de siguranță', 'Back up your career'), tr('Exportă copia deschisă, cu progres și istoric.', 'Export the open copy with progress and history.'), button('export', tr('Exportă', 'Export'), true))
         + card('storage', tr('Stocare locală', 'Local storage'), summary.sizeLabel || tr('Format, dimensiune și sloturi.', 'Format, size and all three slots.'), link('storage', tr('Detalii', 'Details')))
         + card('restart', tr('Reîncepe cariera', 'Restart your career'), tr('Aceeași identitate; progres nou.', 'Keep your identity; start again.'), button('restart', tr('Reîncepe', 'Restart')))
         + card('delete', tr('Eliberează slotul', 'Free this slot'), tr('Ștergere definitivă, după confirmare.', 'Delete this career after confirmation.'), button('delete', tr('Șterge', 'Delete')), 'r251032-manage-danger');

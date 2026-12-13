@@ -6,6 +6,15 @@ function key(id){if(!ids.includes(id))throw Error('slot');return id===1?C.KEY:C.
 const portable=raw=>Z.isCompact(raw)?Z.expand(raw):raw;
 function parse(text){try{return C.unpack(text);}catch(e){throw Error('save');}}
 function decode(raw){return parse(portable(raw));}
+// AX14: validate only when requested; no write, no simulated date or save timestamp.
+function describeCopy(raw){
+ if(raw===null)return {status:'empty'};
+ if(typeof raw!=='string')return {status:'invalid'};
+ try{
+  const state=decode(raw),clock=C.calendarClock(state);
+  return {status:'valid',name:C.user(state).name,revision:state.rev,season:C.seasonNumber(state),day:clock.day,phase:state.phase,tier:state.tier,compact:Z.isCompact(raw)};
+ }catch(_){return {status:'invalid'};}
+}
 function compactText(text){const value=Z.compress(text);if(Z.expand(value)!==text)throw Error('storageCodec');return value;}
 // Count UTF-8 bytes without allocating a second copy of a potentially large save.
 function utf8Length(text){if(!/[^\x00-\x7f]/.test(text))return text.length;const encoder=new TextEncoder(),buffer=new Uint8Array(32768);let i=0,n=0;while(i<text.length){let end=Math.min(text.length,i+buffer.length);if(end<text.length&&text.charCodeAt(end-1)>=0xd800&&text.charCodeAt(end-1)<=0xdbff&&text.charCodeAt(end)>=0xdc00&&text.charCodeAt(end)<=0xdfff)end--;const {read,written}=encoder.encodeInto(text.slice(i,end),buffer);i+=read;n+=written;}return n;}
@@ -48,5 +57,5 @@ function summaryList(adapter,variant,project){
     const summary=Object.freeze({...project(state)});cache.set(id,{raw,variant,project,summary});return {id,status:'occupied',summary:{...summary}};
   });
 }
-return Object.freeze({ids,key,forSlot,list,summaryList,decode,portable,info,usage,isCompact:Z.isCompact,MAX_IMPORT_BYTES:MAX_FILE_BYTES});
+return Object.freeze({ids,key,forSlot,list,summaryList,decode,portable,info,usage,describeCopy,isCompact:Z.isCompact,MAX_IMPORT_BYTES:MAX_FILE_BYTES});
 });

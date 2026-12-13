@@ -60,12 +60,13 @@ function create({local,idb,openDriver=nativeDriver,assertWriter=()=>{}}){
  }
  async function readConfirmed(id){if(mode==='legacy')return {raw:local.getItem(S.key(id)),previous:null};if(mode!=='indexeddb')fail('storageUnavailable');const k=S.key(id);return driver.run([META,k],v=>{if(v.get(META)!==1)fail('storageDamaged');return {result:valid(v.get(k))};});}
  // Read-only export; recovery requires a separate explicit confirmation.
- async function backup(id){const r=await readConfirmed(id);if(typeof r.previous!=='string')fail('storageBackup');S.decode(r.previous);return S.portable(r.previous);}
+ async function inspectCopies(id,expected){const r=await readConfirmed(id);if(r.raw!==expected||mode==='indexeddb'&&r.raw!==cache.get(S.key(id)))fail('conflict');return {current:S.describeCopy(r.raw),previous:S.describeCopy(r.previous)};}
+ async function backup(id,expected){const r=await readConfirmed(id);if(expected!==undefined&&r.raw!==expected)fail('conflict');if(typeof r.previous!=='string')fail('storageBackup');S.decode(r.previous);return S.portable(r.previous);}
  function recover(id,expected){if(inFlight)fail('storageBusy');assertWriter();if(mode!=='indexeddb')fail('storageUnavailable');const k=S.key(id);
   return track(driver.run([META,k],v=>{assertWriter();if(v.get(META)!==1)fail('storageDamaged');const old=valid(v.get(k));if(old.raw!==expected||cache.get(k)!==expected)fail('conflict');if(typeof old.previous!=='string')fail('storageBackup');const state=S.decode(old.previous);let keep=old.previous;try{S.decode(old.raw);keep=old.raw;}catch(_){}const next=record(old.previous,keep);return {writes:new Map([[k,next]]),result:{next,state}};}).then(({next,state})=>{refreshRecord(k,next);return {raw:next.raw,state};}));
  }
  async function verify(id){const r=await readConfirmed(id);if(mode==='indexeddb'&&r.raw!==cache.get(S.key(id)))fail('conflict');return r.raw;}
- return Object.freeze({adapter,start,perform,backup,recover,verify,mode:()=>mode,hasBackup:id=>mode==='indexeddb'&&previous.has(S.key(id)),pending:()=>!!inFlight,idle:()=>inFlight||Promise.resolve()});
+ return Object.freeze({adapter,start,perform,backup,recover,verify,inspectCopies,mode:()=>mode,hasBackup:id=>mode==='indexeddb'&&previous.has(S.key(id)),pending:()=>!!inFlight,idle:()=>inFlight||Promise.resolve()});
 }
 return Object.freeze({create,nativeDriver,DB,STORE,MARK,PENDING,FINAL,POINTER});
 });
