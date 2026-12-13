@@ -36,7 +36,7 @@ try:
    ctx.route('**/*',lambda route:route.abort())
    p=h.boot(ctx,root,report['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':theme})
    try:
-    p.evaluate("""keys=>{const C=MFR23Career,make=()=>C.createCurrent({country:'ROU',manager:'QA',name:'Dialog QA',seed:42,color:'#15803d'});let s=make();while(!C.fixture(s))s=C.commandCurrent(C.commandCurrent(s,{type:'bye'}),{type:'next'});localStorage.setItem(keys[0],C.pack(s));localStorage.setItem(keys[1],C.pack(make()));window.dispatchEvent(new StorageEvent('storage',{key:null}));}""",h.SLOT_KEYS)
+    p.evaluate("""keys=>{const C=MFR23Career,make=()=>C.createCurrent({country:'ROU',manager:'QA',name:'Dialog QA',seed:42,color:'#15803d'});let s=make();while(!C.fixture(s))s=C.commandCurrent(C.commandCurrent(s,{type:'bye'}),{type:'next'});localStorage.setItem(keys[0],C.pack(s));localStorage.setItem(keys[1],C.pack(s));window.dispatchEvent(new StorageEvent('storage',{key:null}));}""",h.SLOT_KEYS)
     p.locator('#r23-entry [data-r23-slot="1"]').tap();nav(p,'match')
     before=raw(p)
     room=p.locator('.mfw-rule3-prematch:visible');room.wait_for()
@@ -82,6 +82,40 @@ try:
     assert raw(p)[1:]==before[1:]
     p.locator('[data-r24102-state="final"]:visible').wait_for()
     ok(lang+' full simulation and other slots untouched',bodyHeight=g['height'])
+    # AX01: a separate identical fixture exercises native live actions.
+    nav(p,'close');p.locator('#r23-entry [data-r23-slot="2"]').tap();nav(p,'match')
+    p.locator('[data-mfw126-command="play"]').tap()
+    p.wait_for_function("k=>['live','half'].includes(MFR23Career.unpack(localStorage.getItem(k)).phase)",arg=h.SLOT_KEYS[1])
+    live=p.locator('[data-ax01-workspace]:visible');live.wait_for()
+    def verify_ax01():
+     result=p.evaluate("""k=>{const s=MFR23Career.unpack(localStorage.getItem(k)),m=s.match,M=MFR23Match,q=M.stats(m),t=M.minute(m),snap=document.querySelector('[data-ax01-snapshot]'),rows=[...document.querySelectorAll('[data-ax01-from]')];return {minute:t,snapshot:Number(snap.dataset.minute),shots:snap.querySelector('[data-ax01-metric="shots"]').dataset.home===String(q.home.shots)&&snap.querySelector('[data-ax01-metric="shots"]').dataset.away===String(q.away.shots),intervals:rows.length===Math.ceil(t/15)&&rows.every((r,i)=>{const a=Number(r.dataset.ax01From),b=Number(r.dataset.ax01To),v=M.interval(m,a,b);return a===15*i&&b===Math.min(a+15,t)&&Number(r.dataset.home)===v.home.shots&&Number(r.dataset.away)===v.away.shots&&Number(r.dataset.homeGoals)===v.home.goals&&Number(r.dataset.awayGoals)===v.away.goals})};}""",h.SLOT_KEYS[1])
+     assert result['minute']==result['snapshot'] and result['shots'] and result['intervals'],result
+     return result['minute']
+    t=verify_ax01()
+    current=raw(p)
+    assert live.locator('.mfw-ax01-live-actions > button').count()==3
+    live.locator('[data-ax01-simulation]').tap();d,g=opened(p,'match:live-simulation')
+    assert d.locator('[data-r23-mode="full"]').count()==1
+    assert d.locator('[data-mfw109-chain]').count()==1
+    back(d);assert raw(p)==current
+    live.locator('[data-ax01-analysis]').tap();d,g=opened(p,'match:ax01-analysis')
+    d.locator('[data-ax01-flow] > summary').tap()
+    assert d.locator('[data-ax01-flow]').get_attribute('open') is not None
+    assert verify_ax01()==t and raw(p)==current
+    p.screenshot(path=str(out.parent/f'ax01-analysis-{lang}.png'))
+    back(d)
+    live.locator('.mfw-ax01-live-actions > [data-r23-mode="live"]').tap()
+    p.wait_for_function("([k,t])=>MFR23Match.minute(MFR23Career.unpack(localStorage.getItem(k)).match)>t",arg=[h.SLOT_KEYS[1],t])
+    p.locator('[data-ax01-workspace]:visible').wait_for()
+    assert verify_ax01()==t+5 and raw(p)[0]==current[0] and raw(p)[2:]==current[2:]
+    p.screenshot(path=str(out.parent/f'ax01-live-{lang}.png'))
+    p.locator('[data-ax01-simulation]').tap();d,g=opened(p,'match:live-simulation')
+    d.locator('[data-r23-mode="full"]').tap()
+    p.wait_for_function("k=>MFR23Career.unpack(localStorage.getItem(k)).phase==='report'",arg=h.SLOT_KEYS[1])
+    p.locator('[data-r24102-state="final"]:visible').wait_for()
+    assert verify_ax01()==90 and raw(p)[0]==current[0] and raw(p)[2:]==current[2:]
+    ok(lang+' AX01 native live step, analysis read-only, real interval statistics, full match and slot isolation')
+
    finally:ctx.close()
   b.close()
  assert not report['errors'],report['errors'];report['status']='PASS'

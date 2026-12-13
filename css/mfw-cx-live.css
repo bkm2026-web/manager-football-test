@@ -1426,3 +1426,25 @@ html body.mf-manager-only #r23-panel .r24121-campus-scene[data-image-unavailable
  html body.mf-manager-only #r23-panel .mfw-campus-viewport{display:block!important;container-type:normal;min-height:0;flex:none;overflow:visible}
  html body.mf-manager-only #r23-panel .mfw-campus-viewport>.r24121-campus-scene{width:100%!important}
 }
+
+/* AX01: pitch-first workspace. Three native match commands, secondary analysis
+   and simulation dialogs. All numbers are drawn from the actual match journal. */
+body.mf-manager-only #r23-panel .mfw-ax01-snapshot{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;flex:0 0 auto;padding:0!important;margin:0!important;background:none}
+body.mf-manager-only #r23-panel .mfw-ax01-snapshot>div{min-width:0;display:grid;gap:1px;padding:3px 4px;border:1px solid var(--mfw-panel-edge,var(--line));border-radius:5px;text-align:center;line-height:1.15}
+body.mf-manager-only #r23-panel .mfw-ax01-snapshot small{font-size:.68rem;overflow-wrap:anywhere}
+body.mf-manager-only #r23-panel .mfw-ax01-snapshot b{font-size:.83rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+body.mf-manager-only #r23-panel .mfw109-room[data-ax01-workspace] .mfw-ax01-live-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3px!important;align-content:start;margin:0!important;min-height:max-content}
+body.mf-manager-only #r23-panel .mfw109-room[data-ax01-workspace] .mfw-ax01-live-actions>button{width:100%!important;min-width:0!important;min-block-size:44px!important;height:auto!important;padding:3px 5px!important;white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+body.mf-manager-only #r23-panel .mfw-ax01-live-actions>:is(.r23-primary,.r24102-draft){grid-column:1/-1!important}
+body.mf-manager-only #r23-panel .mfw109-room[data-ax01-workspace] [data-ax01-analysis]{min-height:44px!important;flex:0 0 auto}
+body.mf-manager-only #r23-panel .mfw-ax01-dialog .r24112-dialog-content>button{min-block-size:44px!important;white-space:normal}
+body.mf-manager-only #r23-panel .mfw-ax01-analysis-dialog .r24102-analysis{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;min-width:0;align-items:start}
+body.mf-manager-only #r23-panel .mfw-ax01-analysis-dialog .r24102-analysis>section{min-width:0}
+body.mf-manager-only #r23-panel .mfw-ax01-flow{margin:4px 0;padding:4px;min-width:0}
+body.mf-manager-only #r23-panel .mfw-ax01-flow>summary{min-height:44px;align-content:center;cursor:pointer}
+body.mf-manager-only #r23-panel .mfw-ax01-intervals{display:grid;gap:3px}
+body.mf-manager-only #r23-panel .mfw-ax01-interval{display:grid;grid-template-columns:56px 18px minmax(32px,1fr) 18px minmax(44px,auto);align-items:center;gap:3px;min-height:25px;font-size:.73rem;font-variant-numeric:tabular-nums}
+body.mf-manager-only #r23-panel .mfw-ax01-bars{display:grid;gap:2px;min-width:0}
+body.mf-manager-only #r23-panel .mfw-ax01-bars i{display:block;height:4px;background:currentColor;border-radius:2px}
+body.mf-manager-only #r23-panel .mfw-ax01-bars i+i{opacity:.55}
+@media (max-width:760px){body.mf-manager-only #r23-panel .mfw-ax01-analysis-dialog .r24102-analysis{grid-template-columns:minmax(0,1fr)}}
