@@ -1953,3 +1953,12 @@ html body.mf-manager-only #r23-panel .mfw-uat09-row [data-direction=up]{color:va
 html body.mf-manager-only #r23-panel .mfw-uat09-row [data-direction=down]{color:var(--muted)}
 html body.mf-manager-only #r23-panel .mfw-uat09-change{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
 html body.mf-manager-only #r23-panel .mfw-uat09-change small{display:block;color:var(--muted);font-size:.71rem;margin-top:2px;line-height:1.15}
+
+/* UAT10: denser squad comparison; watched market offers retain their existing layout. */
+body.mf-manager-only #r23-panel [data-uat10-compare] .mfw-ax03-compare-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+body.mf-manager-only #r23-panel [data-uat10-compare] .mfw-ax03-picks{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:2px;max-height:min(56vh,360px);align-content:start}
+body.mf-manager-only #r23-panel [data-uat10-compare] .mfw-ax03-pick{min-height:32px;padding:2px 4px;gap:4px}
+body.mf-manager-only #r23-panel [data-uat10-compare] .mfw-ax03-pick span{gap:0;line-height:1.1}
+body.mf-manager-only #r23-panel [data-uat10-compare] .mfw-ax03-pick small{font-size:.66rem}
+body.mf-manager-only #r23-panel [data-uat10-compare] [data-uat10-empty],body.mf-manager-only #r23-panel [data-uat10-compare] [data-uat10-single]{font-size:.75rem;margin:0 0 3px!important;line-height:1.25}
+@media(min-width:1050px) and (min-height:500px){body.mf-manager-only #r23-panel [data-uat10-compare] .mfw-ax03-pick{min-height:36px}}

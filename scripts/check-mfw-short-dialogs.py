@@ -70,7 +70,15 @@ try:
     compare=d.locator('[data-ax03-compare]:visible');compare.wait_for()
     picks=compare.locator('[data-ax03-pick]')
     assert picks.count()>=4
-    for i in range(3):
+    assert compare.locator('[data-uat10-empty]').is_visible()
+    assert compare.locator('[data-ax03-count]').inner_text()=='0/3'
+    picks.nth(0).locator('xpath=..').tap()
+    assert compare.locator('[data-uat10-single]').count()==1
+    assert compare.locator('[data-ax03-compared="1"]').count()==1
+    first_id=picks.nth(0).get_attribute('data-ax03-pick')
+    first_ovr=p.evaluate("""([k,id])=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k));return MFR23Match.quality(C.user(s).players.find(v=>v.id===id));}""",[h.SLOT_KEYS[0],first_id])
+    assert int(compare.locator(f'[data-ax03-field="ovr"] [data-ax03-id="{first_id}"]').get_attribute('data-value'))==first_ovr
+    for i in range(1,3):
      picks.nth(i).locator('xpath=..').tap()
     assert compare.locator('[data-ax03-count]').inner_text()=='3/3'
     assert picks.nth(3).is_disabled()
@@ -82,6 +90,9 @@ try:
     p.screenshot(path=str(out.parent/f'ax03-compare-{lang}.png'))
     picks.nth(0).locator('xpath=..').tap()
     assert compare.locator('[data-ax03-count]').inner_text()=='2/3' and picks.nth(3).is_enabled()
+    for i in (1,2):
+     picks.nth(i).locator('xpath=..').tap()
+    assert compare.locator('[data-ax03-count]').inner_text()=='0/3' and compare.locator('[data-uat10-empty]').is_visible()
     assert raw(p)==before
     back(d)
     row=p.locator('.r24114-player-line:visible').first
