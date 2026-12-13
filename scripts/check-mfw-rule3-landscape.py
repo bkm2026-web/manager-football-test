@@ -15,6 +15,23 @@ def raw(p):return p.evaluate('keys=>keys.map(k=>localStorage.getItem(k))',h.SLOT
 def visible(p,selector):return p.locator(selector+':visible')
 def nav(p,tab):
  p.locator(f'.r251032-career-rail [data-r23-tab="{tab}"]').tap()
+def touch_swipe(ctx,p,scroll,direction):
+ # Trusted Chromium touch input; no scrollTop assignment or scrollIntoView for the scroll test.
+ box=scroll.bounding_box();x=box['x']+box['width']*.60
+ low=box['y']+30;high=box['y']+box['height']-12
+ assert high-low>=35,box
+ start,end=(high,low) if direction=='down' else (low,high)
+ cdp=ctx.new_cdp_session(p)
+ try:
+  cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':start,'id':1}]})
+  for i in range(1,9):
+   cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x,'y':start+(end-start)*i/8,'id':1}]})
+   p.wait_for_timeout(25)
+  cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+ finally:cdp.detach()
+ p.wait_for_timeout(200)
+def scroll_metrics(scroll):
+ return scroll.evaluate("""e=>{const b=e.getBoundingClientRect(),h=e.querySelector('thead').getBoundingClientRect(),rows=[...e.querySelectorAll('tbody tr')];const academy=e.closest('#r252-academy').getBoundingClientRect();return {top:e.scrollTop,max:e.scrollHeight-e.clientHeight,height:e.clientHeight,academyHeight:academy.height,ratio:e.clientHeight/academy.height,fullyVisible:rows.filter(r=>{const t=r.getBoundingClientRect();return t.top>=b.top+h.height-1&&t.bottom<=b.bottom+1}).length,lastVisible:rows.at(-1).getBoundingClientRect().bottom<=b.bottom+1&&rows.at(-1).getBoundingClientRect().top>=b.top+h.height-1,headerTop:h.top,outer:e.closest('.mfw-rule3-academy-tabs').querySelector(':scope > .r251032-pages-body').scrollTop};}""")
 def check_match(p,tag):
  room=visible(p,'.mfw-rule3-prematch');room.wait_for()
  title=room.locator('.mfw-rule3-match-title > span')
@@ -58,17 +75,52 @@ try:
     tabs.locator('[data-r251032-page-button="history"]').tap()
     academy.locator('[data-r251032-page="history"]:visible').wait_for()
     tabs.locator('[data-r251032-page-button="roster"]').tap()
+    scroll=academy.locator('.mfw-rule3-player-scroll')
+    initial=scroll_metrics(scroll)
+    assert initial['top']==0 and initial['max']>0 and initial['outer']==0,initial
+    assert initial['ratio']>=.70,initial
+    assert initial['fullyVisible']>=(3 if he<=292 else 4),initial
+    assert academy.locator('.mfw-rule3-player-details[open]').count()==0
+    assert academy.locator('[data-r23-act="academy-promote"]:visible').count()==0
+    assert academy.locator('.mfw-rule3-academy-head').bounding_box()['y']==rects[0]['top'] or abs(academy.locator('.mfw-rule3-academy-head').bounding_box()['y']-rects[0]['top'])<=2
     p.screenshot(path=str(out.parent/(lang+'-academy.png')))
-    target=academy.locator('[data-r23-act="academy-promote"]:enabled').first
+    touch_swipe(ctx,p,scroll,'down')
+    p.wait_for_function('document.querySelector(".mfw-rule3-player-scroll").scrollTop>0')
+    after_touch=scroll_metrics(scroll)
+    assert after_touch['outer']==0,after_touch
+    assert abs(after_touch['headerTop']-initial['headerTop'])<=2,after_touch
+    for _ in range(20):
+     if scroll_metrics(scroll)['lastVisible']:break
+     touch_swipe(ctx,p,scroll,'down')
+    bottom=scroll_metrics(scroll)
+    assert bottom['lastVisible'] and bottom['outer']==0,bottom
+    p.screenshot(path=str(out.parent/(lang+'-academy-last.png')))
+    touch_swipe(ctx,p,scroll,'up')
+    assert scroll_metrics(scroll)['top']<bottom['top']
+    # Wheel to top also uses actual input, not a JS scroll assignment.
+    box=scroll.bounding_box();p.mouse.move(box['x']+box['width']*.60,box['y']+box['height']*.60);p.mouse.wheel(0,-5000)
+    p.wait_for_function('document.querySelector(".mfw-rule3-player-scroll").scrollTop===0')
+    first=scroll.locator('[data-r252-player]').first
+    first.locator('summary').tap()
+    assert first.locator('details').evaluate('e=>e.open')
+    picker=first.locator('.mfw-rule3-player-actions .r251031-picker-trigger')
+    picker.scroll_into_view_if_needed()
+    assert picker.bounding_box()['height']>=43.9
+    picker.tap()
+    p.locator('dialog.r251031-picker[open] header button').tap()
+    target=first.locator('[data-r23-act="academy-promote"]:enabled')
     target.scroll_into_view_if_needed()
+    assert target.bounding_box()['height']>=43.9
     p.once('dialog',lambda q:q.dismiss());target.tap()
     assert raw(p)==before
+    first.locator('summary').scroll_into_view_if_needed();first.locator('summary').tap()
+    assert first.locator('details').evaluate('e=>!e.open')
     academy.locator('[data-mfw-rule3-club-back]').tap()
     assert host.locator(':scope > .r251032-section-rail:visible').count()==1
     host.locator('[data-r251032-page-button="club:section:r246-sponsors"]').tap()
     visible(p,'#r246-sponsors').wait_for()
     assert raw(p)==before
-    report['checks'].append({'screen':lang+'-academy','tabs':rects,'readOnly':True,'backAndSponsors':True})
+    report['checks'].append({'screen':lang+'-academy','tabs':rects,'readOnly':True,'backAndSponsors':True,'initialRoster':initial,'afterTouch':after_touch,'lastPlayer':bottom})
     # Return through the existing main-menu action (no new route).
     p.locator('.r251032-rail-footer [data-r23-act="close"]').tap()
     p.locator('#r23-entry [data-r23-slot="2"]').tap();nav(p,'match');check_match(p,lang+'-cup')

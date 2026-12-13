@@ -667,3 +667,95 @@ body.mf-manager-only #r23-panel .mfw-rule3-academy-tabs .mfw111-youth-toolbar .r
  body.mf-manager-only #r23-panel .mfw-rule3-prematch .r24102-team small{font-size:.67rem!important}
  body.mf-manager-only #r23-panel .mfw-rule3-academy-tabs .mfw111-youth-toolbar{gap:3px;margin:0 0 2px;font-size:.75rem}
 }
+
+/* U20 content-first follow-up: one bounded player scrollport, not nested scrolling.
+   Keep the actual 44px touch targets; remove duplicate vertical chrome. */
+body.mf-manager-only #r23-panel [data-r251032-pages="club:workspace"].mfw-rule3-academy-active>.r251032-pages-body{
+ height:100%!important;max-height:100%!important;min-height:0!important;padding:2px!important;box-sizing:border-box;overflow:hidden!important;
+}
+body.mf-manager-only #r23-panel [data-r251032-pages="club:workspace"].mfw-rule3-academy-active>.r251032-pages-body>.r251032-page:not([hidden]){
+ display:flex!important;flex-direction:column!important;height:100%!important;min-height:0!important;overflow:hidden!important;box-sizing:border-box;padding:0!important;
+}
+body.mf-manager-only #r23-panel [data-r251032-pages="club:workspace"].mfw-rule3-academy-active #r252-academy.r251041-inline-content{
+ flex:1 1 0!important;display:flex!important;flex-direction:column!important;height:100%!important;min-height:0!important;max-height:100%!important;padding:0!important;margin:0!important;gap:0!important;box-sizing:border-box;overflow:hidden!important;
+}
+body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule3-academy-tabs{
+ display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-rows:auto minmax(0,1fr)!important;gap:2px 4px!important;align-items:stretch!important;flex:1 1 0!important;height:100%!important;max-height:100%!important;min-height:0!important;overflow:hidden!important;
+}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-academy-head{
+ grid-column:1;grid-row:1;align-self:stretch;display:flex!important;align-items:center!important;gap:4px!important;margin:0!important;padding:0!important;border:0!important;
+}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-academy-head>h2{font-size:.92rem!important;margin:0!important;white-space:nowrap}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-academy-head>button{
+ flex:0 0 auto!important;min-width:44px!important;min-height:44px!important;padding:2px 5px!important;border-radius:4px!important;background:transparent!important;font-size:.74rem!important;white-space:nowrap!important
+}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-academy-tabs>.r251032-page-nav{
+ grid-column:2;grid-row:1;align-self:stretch;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2px!important;min-height:0!important;overflow:hidden!important;
+}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-academy-tabs>.r251032-page-nav>.r23-btn{
+ min-height:44px!important;min-width:0!important;height:44px!important;padding:2px 4px!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:3px!important;background:transparent!important;color:var(--ink)!important;font-size:.77rem!important;line-height:1.05!important;gap:3px!important;
+}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-academy-tabs>.r251032-page-nav>.r23-btn[aria-selected=true]{
+ border-bottom-color:var(--r2482-accent)!important;color:var(--r2482-accent)!important;background:var(--mfw-soft,rgba(128,150,150,.08))!important;
+}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-roster-toolbar{
+ grid-column:3;grid-row:1;display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:nowrap!important;gap:4px!important;min-width:0!important;margin:0!important;padding:0!important;font-size:.72rem!important;line-height:1.1!important;
+}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-roster-toolbar[hidden]{display:none!important}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-roster-count{display:grid;gap:2px;white-space:nowrap;font-size:.72rem;line-height:1.15}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-roster-toolbar>.r23-field{display:flex!important;align-items:center!important;gap:2px!important;flex:none!important;margin:0!important;padding:0!important}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-roster-toolbar .r251031-picker-trigger{
+ width:clamp(72px,13vw,132px)!important;min-width:0!important;min-height:44px!important;height:44px!important;gap:2px!important;padding:2px 4px!important;font-size:.73rem!important;border-radius:4px!important
+}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-academy-tabs>.r251032-pages-body{
+ grid-column:1/-1;grid-row:2;display:block!important;box-sizing:border-box;height:100%!important;min-height:0!important;max-height:100%!important;margin:0!important;padding:0!important;overflow:auto!important;touch-action:pan-y;
+}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-roster-active>.r251032-pages-body{overflow:hidden!important}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-roster-active>.r251032-pages-body>[data-r251032-page="roster"]:not([hidden]){
+ display:flex!important;flex-direction:column!important;height:100%!important;min-height:0!important;max-height:100%!important;box-sizing:border-box;margin:0!important;padding:0!important;overflow:hidden!important;
+}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-player-scroll{
+ flex:1 1 0!important;display:block!important;position:relative;min-width:0!important;min-height:0!important;height:auto!important;max-height:none!important;margin:0!important;padding:0 0 4px!important;box-sizing:border-box;overflow:auto!important;overscroll-behavior:contain;touch-action:pan-x pan-y!important;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-gutter:stable;scroll-padding-top:22px;
+}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-player-scroll table{
+ width:100%!important;min-width:390px!important;table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important;margin:0!important;
+}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-name-col{width:37%}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-rating-col{width:15%}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-match-col{width:19%}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-growth-col{width:16%}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-focus-col{width:13%}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-player-scroll :is(th,td){
+ padding:1px 3px!important;min-width:0!important;width:auto!important;font-size:clamp(.65rem,1.35vw,.83rem)!important;line-height:1.15!important;vertical-align:middle;border-bottom:1px solid var(--line)!important;text-align:left!important;
+}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-player-scroll th{
+ position:sticky;top:0;z-index:2;background:var(--surface,#142633)!important;height:22px!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;
+}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-player-scroll td:first-child{padding:0 3px!important;white-space:normal!important}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-player-scroll .mfw-rule3-focus-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap!important}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-player-details{margin:0!important;padding:0!important;border:0!important;background:transparent!important;min-width:0!important}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-player-summary{
+ display:flex!important;align-items:center!important;gap:4px!important;min-height:44px!important;box-sizing:border-box;margin:0!important;padding:1px 0!important;line-height:1.1!important;list-style:none;cursor:pointer;min-width:0!important;
+}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-player-summary::-webkit-details-marker{display:none}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-player-summary::before{content:'▸';color:var(--muted);flex:none}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-player-details[open]>.mfw-rule3-player-summary::before{content:'▾'}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-player-name{display:grid;gap:2px;min-width:0;flex:1}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-player-name>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-player-name>small{font-size:.7rem!important;line-height:1.1!important;white-space:nowrap!important}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-player-actions{display:grid!important;gap:3px!important;padding:3px 0 5px!important;min-width:0;white-space:normal!important}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-player-actions p{margin:0!important;font-size:.72rem!important;line-height:1.2!important;overflow-wrap:anywhere}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-player-actions .r23-field{margin:0!important;padding:0!important;min-width:0!important;display:grid!important;gap:2px!important}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-player-actions .r23-btn{width:100%!important;max-width:100%!important;min-width:44px!important;min-height:44px!important;padding:2px 5px!important;margin:0!important;font-size:.75rem!important}
+body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-roster-note{margin:4px 3px!important;font-size:.72rem!important;line-height:1.2!important}
+@media (orientation:landscape) and (max-height:430px){
+ body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-academy-head>h2{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important;border:0!important}
+ body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-academy-tabs>.r251032-page-nav>.r23-btn svg{display:none!important}
+}
+@media (max-width:679px){
+ body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule3-academy-tabs{grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important}
+ body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule3-academy-tabs.mfw-rule3-roster-active{grid-template-rows:auto auto minmax(0,1fr)!important}
+ body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-roster-toolbar{grid-column:1/-1;grid-row:2;justify-content:space-between!important}
+ body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-roster-active>.r251032-pages-body{grid-row:3}
+ body.mf-manager-only #r23-panel #r252-academy .mfw-rule3-academy-head>h2{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)}
+}
