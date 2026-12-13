@@ -321,6 +321,10 @@ def project_states(page, method, language, fixture, name):
     detail = page.locator('dialog[data-r24112-key="club:r259:projects"][open]')
     stadium_project = next(p for p in fixture['ready'] if p['target'] == 'stadium')
     coach_project = next(p for p in fixture['ready'] if p['target'] == 'coach')
+    for project in (stadium_project, coach_project):
+        facts=detail.locator(f'[data-ax08-project="{project["id"]}"]')
+        assert facts.get_attribute('data-progress')=='100'
+        assert facts.locator('progress').get_attribute('value')==str(project['dueDay']-project['day'])
     finance_before = page.evaluate('key=>{const s=MFR23Career.unpack(localStorage.getItem(key));return {cash:s.finance.balance,entries:s.finance.entries.length}}', h.SLOT_KEYS[2])
     for project in (stadium_project, coach_project):
         checkpoint('Native completion '+project['target'])
@@ -346,6 +350,7 @@ def project_states(page, method, language, fixture, name):
     personnel = page.locator('dialog[data-r24112-key="club:r259:staff"][open]')
     row = personnel.locator('[data-mfw-cx3-staff-role="coach"]')
     assert row.get_attribute('data-occupied') == 'true' and result['coach']['name'] in row.inner_text()
+    assert row.get_attribute('data-ax08-level')=='1' and row.get_attribute('data-ax08-base')=='25'
     return_to_origin(page, personnel, staff)
     detail_crosslink(page, campus, 'training', 'staff', method, expected_name=result['coach']['name'])
     after = raw(page)

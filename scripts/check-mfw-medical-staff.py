@@ -48,6 +48,15 @@ try:
     candidates=med.locator('[data-mfw-medical-candidate]');assert candidates.count()==2
     assert d.locator('[data-mfw-cx3-staff-register] [data-mfw-cx3-staff-role]').count()==3
     assert candidates.locator('.mfw-cx3-facts').count()==2
+    # AX08: actual quote duration and staff upkeep, read-only.
+    expected=p.evaluate("""k=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),v=C.clubBasic(s),a=v.advanced;return {base:a.staff.reduce((n,r)=>n+r.level*v.investments.find(x=>x.target===r.target).downUpkeep,0),quotes:a.medicalCandidates.map(c=>({id:c.id,dues:Math.max(0,Math.floor(c.endDay/30)-Math.floor(a.day/30)),total:c.fee+Math.max(0,Math.floor(c.endDay/30)-Math.floor(a.day/30))*c.wage}))};}""",h.SLOT_KEYS[0])
+    register=d.locator('[data-ax08-staff]')
+    assert int(register.locator('.mfw-ax08-summary [data-ax08-base]').get_attribute('data-ax08-base'))==expected['base']
+    for quote in expected['quotes']:
+     row=d.locator('[data-ax08-candidate="'+quote['id']+'"]')
+     assert int(row.get_attribute('data-dues'))==quote['dues'] and int(row.get_attribute('data-total'))==quote['total']
+    assert raw(p)==before
+    p.screenshot(path=str(out.parent/f'ax08-staff-{lang}.png'))
     for row in candidates.all():
      target=row.locator('button');assert target.bounding_box()['height']>=43.9
      assert row.locator(':scope > div').inner_text().strip()
@@ -68,6 +77,8 @@ try:
     assert raw(p)[1:]==before[1:]
     active=d.locator('[data-mfw-medical-active]');active.wait_for();active.scroll_into_view_if_needed()
     assert d.locator('[data-mfw-medical-candidate]').count()==0
+    assert d.locator('[data-mfw-cx3-staff-role="physio"]').get_attribute('data-ax08-wage')=='30'
+    assert d.locator('.mfw-ax08-summary [data-ax08-wages]').get_attribute('data-ax08-wages')=='30'
     p.screenshot(path=str(out.parent/f'medical-signed-{lang}.png'))
     close_all(p)
     confirmed=raw(p);d=staff(p);d.locator('[data-mfw-medical-active]').wait_for()
