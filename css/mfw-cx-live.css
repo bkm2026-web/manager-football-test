@@ -1534,3 +1534,19 @@ body.mf-manager-only #r23-panel .mfw-ax05-impact h4{margin:0!important;font-size
 body.mf-manager-only #r23-panel .mfw-ax05-impact dl{display:grid;gap:0;margin:0}
 body.mf-manager-only #r23-panel .mfw-ax05-impact dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:4px;border-bottom:1px solid var(--line);padding:3px;font-size:.77rem}
 body.mf-manager-only #r23-panel .mfw-ax05-impact dd{margin:0;text-align:end;font-weight:650;overflow-wrap:anywhere}
+
+/* AX06: bounded history, real posting balances, existing finance workspace. */
+body.mf-manager-only #r23-panel .mfw-ax06-summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;font-size:.73rem;line-height:1.2;flex:0 0 auto;font-variant-numeric:tabular-nums}
+body.mf-manager-only #r23-panel .mfw-ax06-summary span{min-width:0;overflow-wrap:anywhere}
+body.mf-manager-only #r23-panel .mfw-ax06-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:3px;flex:0 0 auto;min-width:0}
+body.mf-manager-only #r23-panel .mfw-ax06-toolbar>label{margin:0!important;min-width:0;flex:0 1 auto;padding:0!important;gap:0!important}
+body.mf-manager-only #r23-panel .mfw-ax06-toolbar .r251031-picker-trigger{min-height:44px!important;width:auto!important;max-width:100%;margin:0!important;font-size:.73rem!important;padding:3px 5px!important}
+body.mf-manager-only #r23-panel .mfw-ax06-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.mf-manager-only #r23-panel .mfw-ax06-pages{display:flex;gap:3px;align-items:center;min-width:0;margin-inline-start:auto}
+body.mf-manager-only #r23-panel .mfw-ax06-pages button{min-width:44px!important;min-height:44px!important;width:44px!important;padding:0!important;margin:0!important;font-size:1.15rem!important}
+body.mf-manager-only #r23-panel .mfw-ax06-pages small{font-size:.67rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+body.mf-manager-only #r23-panel [data-ax06-ledger] .r24120-ledger-list>.r23-event{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr) minmax(0,1fr);align-items:center;gap:4px!important;min-height:28px!important}
+body.mf-manager-only #r23-panel [data-ax06-ledger] .r24120-ledger-list>.r23-event>span{display:grid!important;gap:1px!important}
+body.mf-manager-only #r23-panel [data-ax06-ledger] .r24120-ledger-list>.r23-event :is(strong,small){min-width:0;white-space:normal!important;overflow-wrap:anywhere}
+body.mf-manager-only #r23-panel .mfw-ax06-after{font-size:.68rem;text-align:end;font-variant-numeric:tabular-nums}
+body.mf-manager-only #r23-panel .mfw-ax06-due-result{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;font-size:.75rem;line-height:1.2;margin:2px 0!important}

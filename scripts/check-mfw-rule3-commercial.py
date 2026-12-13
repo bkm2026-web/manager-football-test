@@ -52,6 +52,23 @@ try:
     assert panel.locator('[data-r23-act="club-sponsor"]').count()==0
     p.screenshot(path=str(out.parent/('rule3-commercial-'+lang+'.png')))
     report['checks'].append(lang+' three offers, cancel, actual contract, no cash on signing, other slots unchanged')
+    # AX06: read-only ledger uses recorded posting order and actual balance.
+    saved=raw(p)
+    navigate(p,'finance','tap')
+    host=p.locator('[data-r251032-pages="finance:main"]')
+    section(p,host.locator('[data-r251032-page-button]').nth(1),'tap')
+    ledger=p.locator('[data-ax06-ledger]:visible');ledger.wait_for()
+    expected=p.evaluate("""k=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),f=s.finance;let b=f.openingCash;const es=f.entries.map((e,i)=>{b+=e.amount;return {index:i,amount:e.amount,balance:b,season:Math.floor((e.day-1)/365)+1};}).filter(e=>e.season===C.seasonNumber(s));return {rows:es.slice().reverse().slice(0,12).map(({season,...e})=>e),income:es.reduce((n,e)=>n+Math.max(0,e.amount),0),expense:es.reduce((n,e)=>n+Math.max(0,-e.amount),0)};}""",h.SLOT_KEYS[0])
+    actual=ledger.locator('[data-ax06-index]').evaluate_all("es=>es.map(e=>({index:Number(e.dataset.ax06Index),amount:Number(e.dataset.amount),balance:Number(e.dataset.balance)}))")
+    assert actual==expected['rows']
+    assert int(ledger.locator('[data-ax06-total="income"]').get_attribute('data-value'))==expected['income']
+    assert int(ledger.locator('[data-ax06-total="expense"]').get_attribute('data-value'))==expected['expense']
+    for kind in ('income','expense','all'):
+     ledger.locator(f'[data-mfw-cx3-ledger-filter="{kind}"]').tap()
+     assert ledger.locator('[data-ax06-index]').count()<=12
+     assert raw(p)==saved
+    p.screenshot(path=str(out.parent/('ax06-ledger-'+lang+'.png')))
+    report['checks'].append(lang+' AX06 current season actual postings, totals, direction filters, no writes')
    finally:ctx.close()
   b.close()
  assert not report['errors'],report['errors'];report['status']='PASS'
