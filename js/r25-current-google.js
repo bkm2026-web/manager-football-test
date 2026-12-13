@@ -1,5 +1,5 @@
-/* FR02A: optional Google authorization for current careers. Read-only gate.
- * No save access, storage writes, background polling, or persisted tokens.
+/* FR02B: optional Google authorization and explicit immutable current-career copies.
+ * No automatic synchronization, deletion, background polling, or persisted tokens.
  */
 (function(root,factory){
  const api=factory();
@@ -19,26 +19,60 @@ function token(response,now){
  if(!Number.isFinite(seconds)||seconds<=30||seconds>86400)fail('cloudAuth');
  return {token:response.access_token,expires:now()+(seconds-30)*1000};
 }
-function create({fetcher,online=()=>true,now=()=>Date.now(),abort=()=>new AbortController()}){
- let auth=null,generation=0;
- function disconnect(){generation++;auth=null;}
+const MARK='mfw-current-snapshot-v1',MAX_CLOUD=4*1024*1024;
+const API='https://www.googleapis.com/drive/v3/files',FIELDS='id,name,size,createdTime,appProperties';
+const UPLOAD='https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields='+encodeURIComponent(FIELDS);
+const measure=text=>new TextEncoder().encode(text).length;
+const digest=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))),b=>b.toString(16).padStart(2,'0')).join('');
+function validatedPayload(raw,S,Z){
+ if(typeof raw!=='string'||raw.length>MAX_CLOUD||measure(raw)>MAX_CLOUD)fail('cloudSize');
+ let text,d;try{text=S.portable(raw);if(measure(text)>Z.MAX_BYTES)fail('cloudSize');d=S.describeCopy(text);}catch(e){if(e.message==='cloudSize')throw e;fail('cloudCorrupt');}
+ if(d?.status!=='valid')fail('cloudCorrupt');
+ return {text,d};
+}
+function snapshot(raw,S,Z){
+ if(typeof raw!=='string'||raw.length>S.MAX_IMPORT_BYTES)fail('cloudSize');
+ let text,d,payload;try{
+  text=S.portable(raw);if(measure(text)>Z.MAX_BYTES)fail('cloudSize');
+  d=S.describeCopy(text);if(d?.status!=='valid')fail('cloudCorrupt');
+  payload=S.isCompact(raw)?raw:Z.compress(text);
+  if(measure(text)<measure(payload))payload=text;
+  if(S.portable(payload)!==text)fail('cloudCorrupt');
+ }catch(e){if(['cloudSize','cloudCorrupt'].includes(e?.message))throw e;fail('cloudCorrupt');}
+ if(measure(payload)>MAX_CLOUD)fail('cloudSize');
+ return {payload,name:('MFW · '+d.name+' · S'+d.season+' · R'+d.revision).slice(0,160)};
+}
+function row(f){
+ const a=f?.appProperties,n=Number(a?.slot),size=Number(f?.size);
+ if(a?.mf!==MARK||![1,2,3].includes(n)||!/^[a-f0-9]{64}$/.test(a.digest)||typeof f.id!=='string'||!/^[A-Za-z0-9_-]{1,256}$/.test(f.id)||!Number.isSafeInteger(size)||size<1||size>MAX_CLOUD||typeof f.name!=='string'||!Number.isFinite(Date.parse(f.createdTime)))fail('cloudCorrupt');
+ return Object.freeze({id:f.id,name:f.name.slice(0,160),size,slot:n,digest:a.digest,createdTime:f.createdTime});
+}
+async function boundedText(r){
+ if(!r.body?.getReader)fail('cloudNetwork');
+ const reader=r.body.getReader(),decoder=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true});let size=0,text='';
+ try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>MAX_CLOUD)fail('cloudSize');text+=decoder.decode(value,{stream:true});}return text+decoder.decode();}
+ catch(e){try{await reader.cancel();}catch(_){}throw e;}finally{reader.releaseLock();}
+}
+function create({fetcher,online=()=>true,now=()=>Date.now(),abort=()=>new AbortController(),codec=null,hash=digest,bytes=measure,readText=boundedText,uuid=()=>crypto.randomUUID()}){
+ let auth=null,generation=0,known=new Map();
+ function disconnect(){generation++;auth=null;known.clear();}
  function account(){
   if(!auth)return null;
   if(auth.expires<=now()){disconnect();return null;}
   return Object.freeze({email:auth.email,name:auth.name});
  }
  function guard(a,gen){if(gen!==generation||a.expires<=now())fail('cloudAuth');}
- async function get(url,a,gen){
+ async function get(url,a,gen,options={},decode=r=>r.json()){
   guard(a,gen);if(!online())fail('cloudOffline');
   const controller=abort(),timer=setTimeout(()=>controller.abort(),30000);
   try{
-   const r=await fetcher(url,{method:'GET',headers:{Authorization:'Bearer '+a.token},signal:controller.signal,cache:'no-store',credentials:'omit',redirect:'error'});
+   const r=await fetcher(url,{...options,method:options.method||'GET',headers:{...options.headers,Authorization:'Bearer '+a.token},signal:controller.signal,cache:'no-store',credentials:'omit',redirect:'error'});
    guard(a,gen);
    if(r.status===401){disconnect();fail('cloudAuth');}
    if(r.status===403)fail('cloudPermission');
    if(r.status===429)fail('cloudRate');
    if(!r.ok)fail('cloudNetwork');
-   const body=await r.json();guard(a,gen);return body;
+   const body=await decode(r);guard(a,gen);return body;
   }finally{clearTimeout(timer);}
  }
  async function permissions(a,gen){
@@ -59,7 +93,49 @@ function create({fetcher,online=()=>true,now=()=>Date.now(),abort=()=>new AbortC
   try{await permissions(a,gen);guard(a,gen);return account();}
   catch(e){if(gen===generation&&e?.message==='cloudPermission')disconnect();throw e;}
  }
- return Object.freeze({connect,verify,disconnect,account});
+ function access(){if(!account()||!codec)fail('cloudAuth');return {a:auth,gen:generation};}
+ async function copies(){
+  const {a,gen}=access(),rows=new Map(),pages=new Set();let page='';
+  do{
+   if(pages.has(page)||pages.size>=10)fail('cloudList');pages.add(page);
+   const q=new URLSearchParams({spaces:'appDataFolder',q:"trashed = false and appProperties has { key='mf' and value='"+MARK+"' }",fields:'nextPageToken,incompleteSearch,files('+FIELDS+')',pageSize:'100'});
+   if(page)q.set('pageToken',page);
+   const v=await get(API+'?'+q,a,gen);
+   if(v?.incompleteSearch||!Array.isArray(v?.files)||v.nextPageToken&&typeof v.nextPageToken!=='string')fail('cloudList');
+   for(const f of v.files){const d=row(f);if(rows.has(d.id))fail('cloudList');rows.set(d.id,d);}
+   page=v.nextPageToken||'';
+  }while(page);
+  guard(a,gen);known=rows;
+  return [...rows.values()].sort((x,y)=>y.createdTime.localeCompare(x.createdTime)||x.id.localeCompare(y.id));
+ }
+ async function checked(d,a,gen){
+  const payload=await get(API+'/'+encodeURIComponent(d.id)+'?alt=media',a,gen,{},readText);
+  if(typeof payload!=='string'||bytes(payload)!==d.size||await hash(payload)!==d.digest)fail('cloudCorrupt');
+  guard(a,gen);codec.validate(payload);return payload;
+ }
+ async function download(id){
+  const {a,gen}=access(),d=known.get(id);if(!d)fail('cloudList');
+  return checked(d,a,gen);
+ }
+ async function upload(raw,slot){
+  const {a,gen}=access();if(![1,2,3].includes(slot))fail('cloudSlot');
+  const {payload,name}=codec.prepare(raw),size=bytes(payload);
+  if(size<1||size>MAX_CLOUD)fail('cloudSize');
+  const h=await hash(payload);guard(a,gen);
+  if(!/^[a-f0-9]{64}$/.test(h))fail('cloudCorrupt');
+  const boundary='mfw_'+uuid().replace(/-/g,'');
+  const meta={name,mimeType:'application/json',parents:['appDataFolder'],appProperties:{mf:MARK,slot:String(slot),digest:h}};
+  const body='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(meta)+'\r\n--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+payload+'\r\n--'+boundary+'--\r\n';
+  // Limit multipart upload, not the portable career. Large careers remain local.
+  if(bytes(body)>MAX_CLOUD)fail('cloudSize');
+  let d;
+  try{
+   d=row(await get(UPLOAD,a,gen,{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body}));
+   if(d.slot!==slot||d.digest!==h||d.size!==size||await checked(d,a,gen)!==payload)fail('cloudCorrupt');
+  }catch(e){guard(a,gen);if(['cloudAuth','cloudPermission','cloudRate','cloudOffline'].includes(e?.message))throw e;fail('cloudUnconfirmed');}
+  guard(a,gen);known.set(d.id,d);return d;
+ }
+ return Object.freeze({connect,verify,disconnect,account,copies,upload,download});
 }
 function authorize(oauth,id){
  if(!configured(id)||typeof oauth?.initTokenClient!=='function')return Promise.reject(Error('cloudConfig'));
@@ -88,22 +164,23 @@ function googleReady(root){
  }).finally(()=>{loading=null;});
  return loading;
 }
-function open(trigger){
+function open(trigger,bridge=null){
  const root=globalThis,doc=root.document,tr=(ro,en)=>root.MFI18n?.getLanguage()==='en'?en:ro;
  if(active?.isConnected&&active.open)return;
  const host=trigger?.closest('#r23-panel,#r23-entry');if(!host)return;
  const id=root.MF_DRIVE_CONFIG?.clientId,enabled=configured(id)&&root.isSecureContext===true;
- if(enabled&&!client)client=create({fetcher:(...args)=>root.fetch(...args),online:()=>root.navigator.onLine!==false});
+ if(enabled&&!client)client=create({fetcher:(...args)=>root.fetch(...args),online:()=>root.navigator.onLine!==false,codec:{prepare:raw=>snapshot(raw,root.MFR23Slots,root.MFWLocalCodec),validate:raw=>validatedPayload(raw,root.MFR23Slots,root.MFWLocalCodec)}});
  const d=doc.createElement('dialog');d.className='r24112-dialog r24112-menu-dialog';d.dataset.fr02Google='';d.setAttribute('aria-label','Google Drive');
  const head=doc.createElement('header');head.className='r24112-dialog-head';
  const back=doc.createElement('button');back.type='button';back.className='r23-btn';back.textContent=tr('Înapoi','Back');back.dataset.fr02GoogleBack='';
  const title=doc.createElement('h2');title.textContent='Google Drive';head.append(back,title);
  const body=doc.createElement('div');body.className='r24112-dialog-content';
- const note=doc.createElement('p');note.className='r23-note';note.textContent=tr('Verifică accesul la contul Google. Transferul carierelor nu este încă activ.','Check access to your Google account. Career transfer is not active yet.');
+ const note=doc.createElement('p');note.className='r23-note';note.textContent=tr('Copii manuale în contul Google. Restaurarea este permisă numai într-un slot liber.','Manual backups in your Google account. Restore only into an empty slot.');
  const identity=doc.createElement('p');identity.dataset.fr02GoogleIdentity='';identity.hidden=true;
  const status=doc.createElement('p');status.dataset.fr02GoogleStatus='';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
  const actions=doc.createElement('div');actions.className='r23-fields';
- let busy=false,connecting=false,closed=false,sdkReady=!!root.google?.accounts?.oauth2;
+ const transfer=doc.createElement('section');transfer.dataset.fr02Transfer='';transfer.hidden=true;
+ let busy=false,connecting=false,transferring=false,closed=false,sdkReady=!!root.google?.accounts?.oauth2,localSlot=null,remoteId='',remoteRows=null,accountSeen=false;
  const alive=()=>!closed&&d.isConnected&&d.open;
  const message=(state,ro,en)=>{if(alive()){status.dataset.state=state;status.textContent=tr(ro,en);}};
  const errors={
@@ -113,7 +190,15 @@ function open(trigger){
   cloudIdentity:['Identitatea contului nu a fost confirmată.','Account identity could not be confirmed.'],
   cloudPopup:['Fereastra Google nu s-a deschis. Permite ferestrele pop-up.','The Google window did not open. Allow pop-ups.'],
   cloudOffline:['Ești offline. Salvările locale rămân disponibile.','You are offline. Local saves remain available.'],
-  cloudRate:['Google a limitat cererile. Reîncearcă mai târziu.','Google rate-limited the requests. Try again later.']
+  cloudRate:['Google a limitat cererile. Reîncearcă mai târziu.','Google rate-limited the requests. Try again later.'],
+  cloudSize:['Copia depășește limita acestei încărcări (4 MiB) sau a formatului local. Folosește exportul JSON.','Copy exceeds this upload limit (4 MiB) or local format limit. Use JSON export.'],
+  cloudCorrupt:['Copia nu a trecut verificarea de integritate. Nu a fost restaurată.','Copy failed integrity verification. It was not restored.'],
+  cloudUnconfirmed:['Încărcarea nu a fost confirmată. Verifică lista Drive înainte de a reîncerca.','Upload was not confirmed. Check the Drive list before retrying.'],
+  cloudList:['Lista copiilor nu a putut fi confirmată. Actualizează lista.','Backup list could not be confirmed. Refresh the list.'],
+  cloudSlot:['Slotul nu este liber sau copia locală s-a schimbat.','Slot is not empty or local copy changed.'],
+  conflict:['Copia locală s-a schimbat. Redeschide cariera.','Local copy changed. Reopen the career.'],
+  storageBusy:['Salvarea locală este în curs. Reîncearcă.','Local save is in progress. Try again.'],
+  locked:['Altă filă deține dreptul de scriere.','Another tab holds the writer lock.']
  };
  const confirmed=()=>message('connected','Cont conectat. Acces Google Drive confirmat.','Account connected. Google Drive access confirmed.');
  function action(key,ro,en,fn,primary=false){
@@ -123,16 +208,68 @@ function open(trigger){
   if(busy||!alive())return;
   busy=true;paint();
   try{await fn();}catch(e){message('error',...(errors[e?.message]||['Conexiunea nu a putut fi verificată. Reîncearcă.','The connection could not be verified. Try again.']));}
-  finally{busy=false;connecting=false;if(alive())paint();}
+  finally{busy=false;connecting=false;transferring=false;if(alive())paint();}
  }
  async function load(){
   message('loading','Se încarcă Google…','Loading Google…');
   if(root.navigator.onLine===false)fail('cloudOffline');
   await googleReady(root);sdkReady=true;message('ready','Alege contul Google.','Choose your Google account.');
  }
+ function transferRun(fn){return run(async()=>{transferring=true;back.disabled=true;await fn();});}
+ function paintTransfer(a){
+  transfer.replaceChildren();transfer.hidden=!a||!bridge;
+  if(!a){remoteRows=null;remoteId='';accountSeen=false;return;}
+  if(!bridge)return;
+  if(!accountSeen){accountSeen=true;remoteRows=null;remoteId='';}
+  const heading=doc.createElement('h3');heading.textContent=tr('Copii de siguranță','Backups');transfer.append(heading);
+  let rows;try{rows=bridge.list();}catch(_){rows=[];}
+  const field=(label,select)=>{const l=doc.createElement('label');l.className='r23-field';const span=doc.createElement('span');span.textContent=label;l.append(span,select);transfer.append(l);};
+  const option=(s,value,label,disabled=false)=>{const o=doc.createElement('option');o.value=value;o.textContent=label;o.disabled=disabled;s.append(o);};
+  const local=doc.createElement('select');local.dataset.fr02LocalSlot='';local.disabled=busy;
+  option(local,'',tr('Alege slotul','Choose slot'));
+  for(const r of rows)option(local,String(r.id),'#'+r.id+' · '+(r.status==='occupied'?r.name+' · S'+r.season:r.status==='empty'?tr('Liber','Empty'):tr('Indisponibil','Unavailable')), !['occupied','empty'].includes(r.status));
+  if(!rows.some(r=>r.id===localSlot))localSlot=rows.length===1?rows[0].id:null;
+  local.value=localSlot===null?'':String(localSlot);
+  local.addEventListener('change',()=>{localSlot=Number(local.value)||null;paintTransfer(client.account());});
+  field(tr('Slot local','Local slot'),local);
+  const selected=rows.find(r=>r.id===localSlot);
+  const save=action('upload','Salvează în Drive','Back up to Drive',()=>transferRun(async()=>{
+   if(!selected||selected.status!=='occupied')fail('cloudSlot');
+   if(!root.confirm(tr('Creezi o copie Google Drive pentru acest club?','Create a Google Drive copy of this club?')))return;
+   message('checking','Se încarcă și se verifică copia…','Uploading and checking backup…');
+   const raw=await bridge.read(selected.id);await client.upload(raw,selected.id);
+   remoteRows=null;remoteId='';message('uploaded','Copia a fost salvată și verificată în Google Drive.','Backup saved and verified in Google Drive.');
+  }),true);
+  save.disabled=busy||selected?.status!=='occupied';
+  const refresh=action('list','Vezi copiile Drive','View Drive backups',()=>transferRun(async()=>{
+   message('checking','Se verifică lista Drive…','Checking Drive backups…');
+   remoteRows=null;remoteId='';remoteRows=await client.copies();
+   message('listed',remoteRows.length?'Alege copia pe care vrei să o restaurezi.':'Nu există copii Advanced în Drive.',remoteRows.length?'Choose the backup to restore.':'No Advanced backups in Drive.');
+  }));
+  transfer.append(save,refresh);
+  if(remoteRows?.length){
+   const remote=doc.createElement('select');remote.dataset.fr02RemoteCopy='';remote.disabled=busy;
+   option(remote,'',tr('Alege copia','Choose backup'));
+   for(const r of remoteRows)option(remote,r.id,r.name+' · '+r.createdTime.slice(0,10));
+   if(!remoteRows.some(r=>r.id===remoteId))remoteId='';
+   remote.value=remoteId;remote.addEventListener('change',()=>{remoteId=remote.value;paintTransfer(client.account());});
+   field(tr('Copie Google Drive','Google Drive backup'),remote);
+   const restore=action('restore','Restaurează în slotul liber','Restore into empty slot',()=>transferRun(async()=>{
+    if(!selected||selected.status!=='empty'||!remoteId)fail('cloudSlot');
+    if(!root.confirm(tr('Restaurezi copia selectată în slotul '+selected.id+'?','Restore the selected backup into slot '+selected.id+'?')))return;
+    message('checking','Se descarcă și se verifică copia…','Downloading and checking backup…');
+    const payload=await client.download(remoteId);if(!alive()||!client.account())fail('cloudAuth');
+    await bridge.restore(selected.id,payload);
+    message('restored','Cariera a fost restaurată și salvată local.','Career restored and saved locally.');
+   }),true);
+   restore.disabled=busy||selected?.status!=='empty'||!remoteId;transfer.append(restore);
+  }
+ }
  function paint(){
+  back.disabled=busy&&transferring;
   actions.replaceChildren();
   const a=enabled?client.account():null;identity.hidden=!a;identity.textContent=a?(a.email||a.name||tr('Cont Google','Google account')):'';
+  paintTransfer(a);
   if(!enabled)return;
   if(a){
    actions.append(action('verify','Verifică accesul','Verify access',()=>run(async()=>{
@@ -147,13 +284,14 @@ function open(trigger){
    }),true));
   }else actions.append(action('retry','Încarcă Google','Load Google',()=>run(load),true));
  }
- back.addEventListener('click',()=>d.close());
- d.addEventListener('close',()=>{closed=true;if(connecting&&client)client.disconnect();if(active===d)active=null;d.remove();if(trigger.isConnected)trigger.focus({preventScroll:true});});
- body.append(note,identity,status,actions);d.append(head,body);host.append(d);active=d;d.showModal();paint();
+ back.addEventListener('click',()=>{if(!transferring)d.close();});
+ d.addEventListener('cancel',e=>{if(transferring)e.preventDefault();});
+ d.addEventListener('close',()=>{closed=true;if(connecting&&client)client.disconnect();if(active===d)active=null;d.remove();bridge?.close();if(trigger.isConnected)trigger.focus({preventScroll:true});});
+ body.append(note,identity,status,actions,transfer);d.append(head,body);host.append(d);active=d;d.showModal();paint();
  if(!enabled)message('unavailable','Google Drive necesită configurarea OAuth și o adresă HTTPS autorizată.','Google Drive requires OAuth configuration and an authorized HTTPS address.');
  else if(client.account())message('connected','Cont conectat. Poți verifica din nou accesul.','Account connected. You can verify access again.');
  else if(sdkReady)message('ready','Alege contul Google.','Choose your Google account.');
  else run(load);
 }
-return Object.freeze({create,authorize,configured,open,SCOPE,ABOUT,CHECK});
+return Object.freeze({create,authorize,configured,open,snapshot,validatedPayload,SCOPE,ABOUT,CHECK,MARK,MAX_CLOUD,UPLOAD});
 });
