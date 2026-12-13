@@ -60,7 +60,7 @@ try:
     d,g=opened(p,'match:help');assert d.locator('.r24112-dialog-content').inner_text().strip()
     back(d);assert raw(p)==before
     ok(lang+' match help',bodyHeight=g['height'])
-    nav(p,'table');p.locator('[data-mfw129-choose]').tap()
+    nav(p,'table');p.locator('.mfw-cc1-primary [data-mfw129-value="competitions"]').tap();p.locator('[data-mfw129-choose]').tap()
     d,g=opened(p,'competition:choose')
     d.locator('[data-mfw129-action="kind"][data-mfw129-value="youth"]').tap()
     d,_=opened(p,'competition:choose')

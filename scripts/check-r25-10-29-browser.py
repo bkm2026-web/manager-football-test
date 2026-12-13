@@ -28,14 +28,14 @@ def choose(p,kind,fields=None):
  tap(p,d.locator('[data-mfw129-action="apply"]'));d.wait_for(state='hidden')
 def boot(b,lang,theme,w,he,fixture='rou-progress',expanded=False):
  ctx=b.new_context(viewport={'width':w,'height':he},has_touch=w<1000,is_mobile=w<1000,service_workers='block',reduced_motion='reduce');ctx.route('**/*',lambda route:route.abort());p=h.boot(ctx,root,r['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':theme,**({'mf.interface.sidebar.v1':'expanded'} if expanded else {})});p.set_default_timeout(10000)
- p.evaluate('''([ks,raw])=>{for(let i=0;i<3;i++)localStorage.setItem(ks[i],raw);window.dispatchEvent(new StorageEvent('storage',{key:null}));}''',[h.SLOT_KEYS,(fixtures/(fixture+'.json')).read_text()]);base=raw(p);tap(p,p.locator('#r23-entry [data-r23-slot="1"]'));tap(p,p.locator('.r251032-career-rail [data-r23-tab="table"]'));p.locator('[data-mfw129-center]').wait_for(state='visible');assert raw(p)==base;return ctx,p,base
+ p.evaluate('''([ks,raw])=>{for(let i=0;i<3;i++)localStorage.setItem(ks[i],raw);window.dispatchEvent(new StorageEvent('storage',{key:null}));}''',[h.SLOT_KEYS,(fixtures/(fixture+'.json')).read_text()]);base=raw(p);tap(p,p.locator('#r23-entry [data-r23-slot="1"]'));tap(p,p.locator('.r251032-career-rail [data-r23-tab="table"]'));p.locator('[data-mfw129-center]').wait_for(state='visible');act(p,'section','competitions');assert raw(p)==base;return ctx,p,base
 def check_geometry(p,lang,theme,w,he,base):
- items=p.locator('.mfw129-levels button,.mfw129-views button,[data-mfw129-choose]');assert items.count()==10
+ items=p.locator('.mfw-cc1-primary button,.mfw129-levels button,.mfw129-views button,[data-mfw129-choose]');assert items.count()==11
  for l in items.all():
   g=h.geometry(l);h.in_view(g,'main competition control');assert g['height']>=43.5,g;assert l.evaluate('e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}'),g
  g=h.geometry(p.locator('[data-mfw129-content]'));assert g['height']>=42,g;assert g['overflowX']<=2,g
  d=chooser(p);h.in_view(h.geometry(d),'chooser');assert d.locator('[data-mfw129-action="kind"]').count()==4;assert d.locator('[data-mfw129-action="kind"]').evaluate_all('els=>els.every(e=>e.getBoundingClientRect().height>=43.5)');p.keyboard.press('Escape');d.wait_for(state='hidden');assert raw(p)==base
- r['geometry'].append({'lang':lang,'theme':theme,'viewport':[w,he],'controls':10,'content':g});ok(f'{lang} {theme} {w}x{he}: 10 primary controls, chooser, no horizontal overflow')
+ r['geometry'].append({'lang':lang,'theme':theme,'viewport':[w,he],'controls':11,'content':g});ok(f'{lang} {theme} {w}x{he}: 11 primary and secondary controls, chooser, no horizontal overflow')
 def shot(p,name):p.screenshot(path=str(out.parent/(name+'.png')),animations='disabled')
 def actions(p,lang,base):
  assert p.locator('[data-mfw129-row]').count()==13;shot(p,'national-'+lang);act(p,'view','matches');assert p.locator('[data-mfw129-match][data-status="scheduled"]').count()==6;act(p,'round','1') if button(p,'round','1').count() else act(p,'round','2');assert p.locator('[data-mfw129-match][data-status="played"]').count()==6;shot(p,'matches-'+lang);ok(lang+' senior standings, completed and future fixtures')
@@ -43,7 +43,7 @@ def actions(p,lang,base):
  choose(p,'youth');assert p.locator('[data-mfw129-row]').count()==13;act(p,'view','matches');assert p.locator('[data-mfw129-match]').count()==6;ok(lang+' U20 standings and fixtures')
  choose(p,'senior',{'country':'ENG','tier':'1'});assert p.locator('[data-mfw129-row]').count()>10;act(p,'view','matches');assert p.locator('[data-mfw129-match]').count()>0;shot(p,'external-'+lang);ok(lang+' external synchronized league with actual round projection')
  act(p,'level','national');choose(p,'national-super');assert p.locator('[data-mfw129-content]').inner_text().find('PROPUNERE' if lang=='ro' else 'PROPOSAL')>=0;assert not p.locator('[data-mfw129-match]').count();act(p,'level','continental');d=chooser(p);assert d.locator('[data-mfw129-action="kind"][data-mfw129-value="super"]').count()==1;shot(p,'chooser-'+lang);p.keyboard.press('Escape');d.wait_for(state='hidden');act(p,'level','world');choose(p,'intercontinental');assert not p.locator('[data-mfw129-match]').count();choose(p,'club-world');assert not p.locator('[data-mfw129-match]').count();ok(lang+' domestic and continental super cups distinguished; planned world formats not playable')
- act(p,'level','calendar');act(p,'view','registration');act(p,'view','calendar');act(p,'level','explore');act(p,'explore-league','open');assert p.locator('.mfw129-toolbar').is_visible();assert raw(p)==base;ok(lang+' calendar, registration, explorer and exact saves')
+ act(p,'section','calendar');act(p,'view','registration');act(p,'view','calendar');act(p,'section','competitions');d=chooser(p);tap(p,d.locator('[data-mfw-cc1-explore]'));act(p,'explore-league','open');assert p.locator('.mfw129-toolbar').is_visible();assert raw(p)==base;ok(lang+' calendar, registration, explorer and exact saves')
 try:
  with sync_playwright() as pw:
   b=pw.chromium.launch(headless=True,executable_path=os.environ.get('MF_CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox']);r['browser']=b.version

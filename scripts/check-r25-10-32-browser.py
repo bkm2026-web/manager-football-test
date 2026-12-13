@@ -28,14 +28,14 @@ def choose(p,kind,fields=None):
  tap(p,d.locator('[data-mfw129-action="apply"]'));d.wait_for(state='hidden')
 def boot(b,lang,theme,w,he,fixture='managed-archived',expanded=False):
  ctx=b.new_context(viewport={'width':w,'height':he},has_touch=w<1000,is_mobile=w<1000,service_workers='block',reduced_motion='reduce');ctx.route('**/*',lambda route:route.abort());p=h.boot(ctx,root,r['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':theme,**({'mf.interface.sidebar.v1':'expanded'} if expanded else {})});p.set_default_timeout(10000);p.on('dialog',lambda dialog:dialog.accept())
- p.evaluate('''([ks,raw])=>{for(let i=0;i<3;i++)localStorage.setItem(ks[i],raw);window.dispatchEvent(new StorageEvent('storage',{key:null}));}''',[h.SLOT_KEYS,(fixtures/(fixture+'.json')).read_text()]);base=raw(p);tap(p,p.locator('#r23-entry [data-r23-slot="1"]'));tap(p,p.locator('.r251032-career-rail [data-r23-tab="table"]'));p.locator('[data-mfw129-center]').wait_for(state='visible');assert raw(p)==base;return ctx,p,base
+ p.evaluate('''([ks,raw])=>{for(let i=0;i<3;i++)localStorage.setItem(ks[i],raw);window.dispatchEvent(new StorageEvent('storage',{key:null}));}''',[h.SLOT_KEYS,(fixtures/(fixture+'.json')).read_text()]);base=raw(p);tap(p,p.locator('#r23-entry [data-r23-slot="1"]'));tap(p,p.locator('.r251032-career-rail [data-r23-tab="table"]'));p.locator('[data-mfw129-center]').wait_for(state='visible');act(p,'section','competitions');assert raw(p)==base;return ctx,p,base
 def check_geometry(p,lang,theme,w,he,base):
- items=p.locator('.mfw129-levels button,.mfw129-views button,[data-mfw129-choose]');assert items.count()==10
+ items=p.locator('.mfw-cc1-primary button,.mfw129-levels button,.mfw129-views button,[data-mfw129-choose]');assert items.count()==11
  for l in items.all():
   g=h.geometry(l);h.in_view(g,'main competition control');assert g['height']>=43.5,g;assert l.evaluate('e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}'),g
  g=h.geometry(p.locator('[data-mfw129-content]'));assert g['height']>=42,g;assert g['overflowX']<=2,g
  d=chooser(p);h.in_view(h.geometry(d),'chooser');assert d.locator('[data-mfw129-action="kind"]').count()==4;assert d.locator('[data-mfw129-action="kind"]').evaluate_all('els=>els.every(e=>e.getBoundingClientRect().height>=43.5)');p.keyboard.press('Escape');d.wait_for(state='hidden');assert raw(p)==base
- r['geometry'].append({'lang':lang,'theme':theme,'viewport':[w,he],'controls':10,'content':g});ok(f'{lang} {theme} {w}x{he}: 10 primary controls, chooser, no horizontal overflow')
+ r['geometry'].append({'lang':lang,'theme':theme,'viewport':[w,he],'controls':11,'content':g});ok(f'{lang} {theme} {w}x{he}: 11 primary and secondary controls, chooser, no horizontal overflow')
 def shot(p,name):p.screenshot(path=str(out.parent/(name+'.png')),animations='disabled')
 try:
  with sync_playwright() as pw:

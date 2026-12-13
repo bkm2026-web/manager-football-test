@@ -31,7 +31,7 @@ def touch_swipe(ctx,p,scroll,direction):
  finally:cdp.detach()
  p.wait_for_timeout(200)
 def scroll_metrics(scroll):
- return scroll.evaluate("""e=>{const b=e.getBoundingClientRect(),h=e.querySelector('thead').getBoundingClientRect(),rows=[...e.querySelectorAll('tbody tr')];const academy=e.closest('#r252-academy').getBoundingClientRect();return {top:e.scrollTop,max:e.scrollHeight-e.clientHeight,height:e.clientHeight,academyHeight:academy.height,ratio:e.clientHeight/academy.height,fullyVisible:rows.filter(r=>{const t=r.getBoundingClientRect();return t.top>=b.top+h.height-1&&t.bottom<=b.bottom+1}).length,lastVisible:rows.at(-1).getBoundingClientRect().bottom<=b.bottom+1&&rows.at(-1).getBoundingClientRect().top>=b.top+h.height-1,headerTop:h.top,outer:e.closest('.mfw-rule3-academy-tabs').querySelector(':scope > .r251032-pages-body').scrollTop};}""")
+ return scroll.evaluate("""e=>{const b=e.getBoundingClientRect(),h=e.querySelector('thead th').getBoundingClientRect(),rows=[...e.querySelectorAll('tbody tr')];const academy=e.closest('#r252-academy').getBoundingClientRect();return {top:e.scrollTop,max:e.scrollHeight-e.clientHeight,height:e.clientHeight,academyHeight:academy.height,ratio:e.clientHeight/academy.height,fullyVisible:rows.filter(r=>{const t=r.getBoundingClientRect();return t.top>=b.top+h.height-1&&t.bottom<=b.bottom+1}).length,lastVisible:rows.at(-1).getBoundingClientRect().bottom<=b.bottom+1&&rows.at(-1).getBoundingClientRect().top>=b.top+h.height-1,headerTop:h.top,outer:e.closest('.mfw-rule3-academy-tabs').querySelector(':scope > .r251032-pages-body').scrollTop};}""")
 def check_match(p,tag):
  room=visible(p,'.mfw-rule3-prematch');room.wait_for()
  title=room.locator('.mfw-rule3-match-title > span')
@@ -57,6 +57,36 @@ try:
     p.evaluate("""keys=>{const C=MFR23Career,make=()=>C.createCurrent({country:'ROU',manager:'QA',name:'Q',seed:42,color:'#15803d'}),go=(s,type,p={})=>C.commandCurrent(s,{type,...p});let s=make();while(!C.fixture(s))s=go(go(s,'bye'),'next');let cup=s;while(cup.phase==='ready'){cup=go(C.fixture(cup)?go(cup,'kickoff',{mode:'full'}):go(cup,'bye'),'next');}const kind=C.worldNavigation(cup).next[0];if(!kind)throw Error('Missing actual cup');cup=go(cup,'cup-open',{kind});if(!C.cupFixture(cup))throw Error('Missing user cup fixture');localStorage.setItem(keys[0],C.pack(s));localStorage.setItem(keys[1],C.pack(cup));window.dispatchEvent(new StorageEvent('storage',{key:null}));}""",h.SLOT_KEYS)
     before=raw(p)
     p.locator('#r23-entry [data-r23-slot="1"]').tap();nav(p,'match');check_match(p,lang+'-league')
+    # CC1 uses real current-career data and exactly three main destinations.
+    nav(p,'table');center=visible(p,'.mfw-cc1-center');center.wait_for()
+    primary=center.locator('.mfw-cc1-primary > button')
+    assert primary.count()==3
+    assert primary.evaluate_all('els=>els.map(e=>e.dataset.mfw129Value)')==['season','competitions','calendar']
+    assert center.locator('[data-mfw-cc1-season="1"]').count()==1
+    assert center.locator('[data-mfw129-action="my-competition"][data-mfw129-value="senior"]').count()==1
+    assert center.locator('[data-mfw129-action="my-competition"][data-mfw129-value="national"]').count()==1
+    assert center.locator('[data-mfw129-action="my-competition"][data-mfw129-value="youth"]').count()==1
+    assert center.locator('[data-mfw129-action="my-competition"][data-mfw129-value="club-world"]').count()==0
+    assert center.locator('[data-mfw-cc1-next][data-fixture-id]').count()==1
+    for b in primary.all():h.in_view(h.geometry(b),'CC1 primary');assert b.bounding_box()['height']>=43.5
+    p.screenshot(path=str(out.parent/(lang+'-cc1-season.png')))
+    center.locator('[data-mfw129-action="my-competition"][data-mfw129-value="senior"]').tap()
+    center.locator('.mfw129-table-wrap').wait_for()
+    assert center.locator('.mfw129-levels > button').count()==3
+    assert center.locator('[data-mfw129-row]').count()>0
+    center.locator('[data-mfw129-action="view"][data-mfw129-value="matches"]').tap()
+    center.locator('[data-mfw129-match]').first.wait_for()
+    center.locator('[data-mfw129-choose]').tap()
+    d=p.locator('dialog[data-r24112-key="competition:choose"][open]');d.wait_for()
+    assert d.locator('[data-mfw-cc1-explore]').count()==1
+    d.locator('[data-mfw129-action="apply"]').tap()
+    center.locator('.mfw-cc1-primary [data-mfw129-value="calendar"]').tap()
+    assert center.locator('.mfw129-secondary > button').count()==3
+    center.locator('#r24101-calendar').wait_for()
+    center.locator('.mfw-cc1-primary [data-mfw129-value="season"]').tap()
+    center.locator('[data-mfw-cc1-season="1"]').wait_for()
+    assert raw(p)==before
+    report['checks'].append({'screen':lang+'-cc1','primary':3,'readOnly':True})
     nav(p,'club');host=p.locator('[data-r251032-pages="club:workspace"]')
     host.locator('[data-r251032-page-button="club:section:r252-academy"]').tap()
     academy=visible(p,'#r252-academy');academy.wait_for()

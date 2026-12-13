@@ -28,14 +28,14 @@ def choose(p,kind,fields=None):
  tap(p,d.locator('[data-mfw129-action="apply"]'));d.wait_for(state='hidden')
 def boot(b,lang,theme,w,he,fixture='season-10',expanded=False):
  ctx=b.new_context(viewport={'width':w,'height':he},has_touch=w<1000,is_mobile=w<1000,service_workers='block',reduced_motion='reduce');ctx.route('**/*',lambda route:route.abort());p=h.boot(ctx,root,r['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':theme,**({'mf.interface.sidebar.v1':'expanded'} if expanded else {})});p.set_default_timeout(10000);p.on('dialog',lambda dialog:dialog.accept())
- p.evaluate('''([ks,raw])=>{const packed=window.MFWLocalCodec.compress(raw);if(window.MFWLocalCodec.expand(packed)!==raw||JSON.parse(packed).format!=='mfw-local-deflate1')throw Error('codec');for(let i=0;i<3;i++)localStorage.setItem(ks[i],packed);window.dispatchEvent(new StorageEvent('storage',{key:null}));}''',[h.SLOT_KEYS,(fixtures/(fixture+'.json')).read_text()]);base=raw(p);tap(p,p.locator('#r23-entry [data-r23-slot="1"]'));tap(p,p.locator('.r251032-career-rail [data-r23-tab="table"]'));p.locator('[data-mfw129-center]').wait_for(state='visible');assert raw(p)==base;return ctx,p,base
+ p.evaluate('''([ks,raw])=>{const packed=window.MFWLocalCodec.compress(raw);if(window.MFWLocalCodec.expand(packed)!==raw||JSON.parse(packed).format!=='mfw-local-deflate1')throw Error('codec');for(let i=0;i<3;i++)localStorage.setItem(ks[i],packed);window.dispatchEvent(new StorageEvent('storage',{key:null}));}''',[h.SLOT_KEYS,(fixtures/(fixture+'.json')).read_text()]);base=raw(p);tap(p,p.locator('#r23-entry [data-r23-slot="1"]'));tap(p,p.locator('.r251032-career-rail [data-r23-tab="table"]'));p.locator('[data-mfw129-center]').wait_for(state='visible');act(p,'section','competitions');assert raw(p)==base;return ctx,p,base
 def check_geometry(p,lang,theme,w,he,base):
- items=p.locator('.mfw129-levels button,.mfw129-views button,[data-mfw129-choose]');assert items.count()==10
+ items=p.locator('.mfw-cc1-primary button,.mfw129-levels button,.mfw129-views button,[data-mfw129-choose]');assert items.count()==11
  for l in items.all():
   g=h.geometry(l);h.in_view(g,'main competition control');assert g['height']>=43.5,g;assert l.evaluate('e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}'),g
  g=h.geometry(p.locator('[data-mfw129-content]'));assert g['height']>=42,g;assert g['overflowX']<=2,g
  d=chooser(p);h.in_view(h.geometry(d),'chooser');assert d.locator('[data-mfw129-action="kind"]').count()==4;assert d.locator('[data-mfw129-action="kind"]').evaluate_all('els=>els.every(e=>e.getBoundingClientRect().height>=43.5)');p.keyboard.press('Escape');d.wait_for(state='hidden');assert raw(p)==base
- r['geometry'].append({'lang':lang,'theme':theme,'viewport':[w,he],'controls':10,'content':g});ok(f'{lang} {theme} {w}x{he}: 10 primary controls, chooser, no horizontal overflow')
+ r['geometry'].append({'lang':lang,'theme':theme,'viewport':[w,he],'controls':11,'content':g});ok(f'{lang} {theme} {w}x{he}: 11 primary and secondary controls, chooser, no horizontal overflow')
 def shot(p,name):p.screenshot(path=str(out.parent/(name+'.png')),animations='disabled')
 try:
  with sync_playwright() as pw:
@@ -43,19 +43,19 @@ try:
   for theme in h.THEMES:
    for lang,w,he,expanded in [('ro',732,292,False),('en',844,390,False)]:
     ctx,p,base=boot(b,lang,theme,w,he,expanded=expanded)
-    act(p,'level','calendar');act(p,'view','timeline');t=p.locator('[data-mfw133-timeline]');t.wait_for(state='visible');assert t.locator('[data-mfw133-status="reserved"]').count()>0
-    controls=p.locator('.mfw129-levels button,.mfw129-secondary button');assert controls.count()==8
+    act(p,'section','calendar');act(p,'view','timeline');t=p.locator('[data-mfw133-timeline]');t.wait_for(state='visible');assert t.locator('[data-mfw133-status="reserved"]').count()>0
+    controls=p.locator('.mfw-cc1-primary button,.mfw129-secondary button');assert controls.count()==6
     for l in controls.all():
      g=h.geometry(l);h.in_view(g,'calendar control');assert g['height']>=43.5,g;assert l.evaluate('e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}'),g
     g=h.geometry(t);assert g['width']>0 and g['overflowX']<=2,g
     act(p,'timeline-year','10');act(p,'timeline-year','9');assert t.locator('[data-mfw133-kind="club-world"][data-mfw133-status="played"]').count()==7;assert t.locator('[data-mfw133-kind="youth"]').count()==18
     assert t.locator('[data-mfw133-kind="club-world"] .r24106-score b').all_inner_texts()==['16','16','16','8','4','2','1'];assert raw(p)==base
     if theme=='compact':shot(p,'calendar-'+lang)
-    r['geometry'].append({'lang':lang,'theme':theme,'viewport':[w,he],'controls':8,'content':g});ok(lang+' '+theme+' timeline navigation, exact group/knockout counts, compact codec and slot preservation');ctx.close()
+    r['geometry'].append({'lang':lang,'theme':theme,'viewport':[w,he],'controls':6,'content':g});ok(lang+' '+theme+' timeline navigation, exact group/knockout counts, compact codec and slot preservation');ctx.close()
   for lang,w,he,expanded in [('en',667,280,True),('ro',1366,768,True)]:
-   ctx,p,base=boot(b,lang,'compact',w,he,expanded=expanded);act(p,'level','calendar');act(p,'view','timeline');t=p.locator('[data-mfw133-timeline]');t.wait_for(state='visible');controls=p.locator('.mfw129-levels button,.mfw129-secondary button');assert controls.count()==8
+   ctx,p,base=boot(b,lang,'compact',w,he,expanded=expanded);act(p,'section','calendar');act(p,'view','timeline');t=p.locator('[data-mfw133-timeline]');t.wait_for(state='visible');controls=p.locator('.mfw-cc1-primary button,.mfw129-secondary button');assert controls.count()==6
    for l in controls.all():h.in_view(h.geometry(l),'calendar control')
-   act(p,'timeline-year','10');act(p,'timeline-year','9');assert t.locator('[data-mfw133-kind="club-world"]').count()==7;assert raw(p)==base;shot(p,'edge-'+lang);r['geometry'].append({'lang':lang,'theme':'compact','viewport':[w,he],'controls':8,'content':h.geometry(t)});ok(lang+' '+str(w)+'x'+str(he)+' expanded rail, no save mutation');ctx.close()
+   act(p,'timeline-year','10');act(p,'timeline-year','9');assert t.locator('[data-mfw133-kind="club-world"]').count()==7;assert raw(p)==base;shot(p,'edge-'+lang);r['geometry'].append({'lang':lang,'theme':'compact','viewport':[w,he],'controls':6,'content':h.geometry(t)});ok(lang+' '+str(w)+'x'+str(he)+' expanded rail, no save mutation');ctx.close()
   b.close()
  assert not r['errors'],r['errors'];r['status']='PASS'
 except Exception as e:r['status']='FAIL';r['failure']=str(e);raise
