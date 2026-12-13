@@ -161,6 +161,7 @@ def geometry_check(page, campus, decode_image=True):
     assert scene.evaluate('e=>e.scrollWidth<=e.clientWidth+1 && e.scrollHeight<=e.clientHeight+1'), 'Map overflow would detach labels from buildings'
     markers = campus.locator('.mfw-campus-marker')
     assert markers.count() == 4
+    assert scene.locator('.mfw-ax09-overlay').count() == 4
     rectangles = []
     for target in ('stadium', 'academy', 'training', 'medical'):
         marker = campus.locator(f'.mfw-campus-marker[data-facility="{target}"]')
@@ -169,6 +170,11 @@ def geometry_check(page, campus, decode_image=True):
         assert g['width'] >= 43.9 and g['height'] >= 43.9, (target, g)
         assert marker.inner_text().strip() and marker.get_attribute('data-tier') in ('1', '2', '3')
         assert marker.get_attribute('data-state') in ('idle', 'building', 'ready')
+        overlay = scene.locator(f'.mfw-ax09-overlay[data-facility="{target}"]')
+        assert overlay.get_attribute('data-tier') == marker.get_attribute('data-tier')
+        assert overlay.get_attribute('data-state') == marker.get_attribute('data-state')
+        assert overlay.locator('svg>g').count() == int(marker.get_attribute('data-tier'))
+        assert overlay.evaluate("e=>getComputedStyle(e).pointerEvents==='none'")
         rectangles.append({'target': target, **g})
     for i, a in enumerate(rectangles):
         for b in rectangles[i+1:]:
@@ -239,6 +245,13 @@ def facility_navigation(page, campus, method):
         detail = page.locator(f'dialog[data-r24112-key="club:facility:{target}"][open]')
         detail.wait_for(state='visible')
         assert detail.locator(f'[data-r24121-facility="{target}"]').is_visible()
+        comparison = detail.locator(f'[data-ax09-facility="{target}"]')
+        assert comparison.locator('[data-ax09-current]').get_attribute('data-ax09-current') == '1'
+        assert comparison.locator('[data-ax09-next]').get_attribute('data-ax09-next') == '3'
+        if target == 'stadium':
+            assert comparison.locator('[data-ax09-occupancy] progress').get_attribute('max') == '500'
+            assert '500' in comparison.locator('[data-ax09-current]').inner_text()
+            assert '2000' in comparison.locator('[data-ax09-next]').inner_text()
         return_to_origin(page, detail, marker, escape=index % 2 == 1)
     # These actions must reveal the real existing section even after a facility
     # changed the selected section page, without cloning forms or game commands.
@@ -343,6 +356,7 @@ def project_states(page, method, language, fixture, name):
     return_to_origin(page, detail, projects)
     assert stadium.get_attribute('data-tier') == '2' and stadium.get_attribute('data-state') == 'idle'
     assert 'Medium' in stadium.inner_text()
+    assert campus.locator('.mfw-ax09-overlay[data-facility="stadium"]').get_attribute('data-physical') == '3'
     geometry_check(page, campus)
     page.screenshot(path=str(output.parent / (name+'-completed.png')), animations='disabled')
     staff = campus.locator('.mfw-campus-action[data-campus-action="staff"]')

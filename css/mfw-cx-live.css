@@ -1573,3 +1573,26 @@ body.mf-manager-only #r23-panel .mfw-ax08-progress{display:flex;align-items:cent
 body.mf-manager-only #r23-panel .mfw-ax08-progress progress{flex:1;min-width:0;width:100%;height:7px;accent-color:var(--r2482-accent,currentColor)}
 body.mf-manager-only #r23-panel .mfw-ax08-progress b{font-size:.72rem;white-space:nowrap}
 body.mf-manager-only #r23-panel [data-ax08-candidate] small{font-size:.7rem;line-height:1.2}
+
+/* AX09 — real-tier campus overlays; no map controls or layout geometry changed. */
+html body.mf-manager-only #r23-panel .mfw-ax09-overlay{position:absolute;left:var(--campus-x);top:var(--campus-y);transform:translate(-50%,-50%);width:32%;height:39%;display:grid;place-items:center;pointer-events:none;z-index:0;color:#dceee4;filter:drop-shadow(0 1px 2px #091611)}
+html body.mf-manager-only #r23-panel .mfw-ax09-overlay[data-tier="2"]{color:#b4f1d2}
+html body.mf-manager-only #r23-panel .mfw-ax09-overlay[data-tier="3"]{color:#f5d686}
+html body.mf-manager-only #r23-panel .mfw-ax09-shape{width:100%;height:auto;max-height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+html body.mf-manager-only #r23-panel .mfw-ax09-overlay .mfw-ax09-shape{width:100%;height:100%;stroke-width:2}
+html body.mf-manager-only #r23-panel .mfw-ax09-overlay .mfw-ax09-perimeter{stroke-width:1.15;opacity:.85;fill:#0d292525}
+html body.mf-manager-only #r23-panel .mfw-ax09-overlay[data-state="building"] .mfw-ax09-perimeter{stroke:#ffcc7b;stroke-dasharray:4 4}
+html body.mf-manager-only #r23-panel .mfw-ax09-overlay[data-state="ready"] .mfw-ax09-perimeter{stroke:#8ff0b2;stroke-width:2.5}
+html body.mf-manager-only #r23-panel .mfw-ax09-stage-2{stroke-width:2.2}
+html body.mf-manager-only #r23-panel .mfw-ax09-stage-3{stroke-width:2.8}
+html body.mf-manager-only #r23-panel .mfw-ax09-comparison{min-width:0;margin:5px 0;display:grid;gap:5px}
+html body.mf-manager-only #r23-panel .mfw-ax09-stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:5px}
+html body.mf-manager-only #r23-panel .mfw-ax09-stage{min-width:0;display:grid;align-content:start;gap:3px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;overflow-wrap:anywhere}
+html body.mf-manager-only #r23-panel .mfw-ax09-stage .mfw-ax09-shape{height:40px;width:78px;max-width:100%;color:var(--text);margin:0 auto}
+html body.mf-manager-only #r23-panel .mfw-ax09-stage[data-tier="2"] .mfw-ax09-shape{color:#79cba5}
+html body.mf-manager-only #r23-panel .mfw-ax09-stage[data-tier="3"] .mfw-ax09-shape{color:#d8aa4d}
+html body.mf-manager-only #r23-panel .mfw-ax09-stage small,html body.mf-manager-only #r23-panel .mfw-ax09-occupancy small{font-size:.72rem;line-height:1.2;color:var(--muted)}
+html body.mf-manager-only #r23-panel .mfw-ax09-stage p{font-size:.8rem;margin:0;line-height:1.2}
+html body.mf-manager-only #r23-panel .mfw-ax09-occupancy{display:grid;gap:3px;min-width:0;font-size:.76rem}
+html body.mf-manager-only #r23-panel .mfw-ax09-occupancy>span{display:flex;justify-content:space-between;gap:5px}
+html body.mf-manager-only #r23-panel .mfw-ax09-occupancy>progress{width:100%;height:6px;accent-color:#79cba5}
