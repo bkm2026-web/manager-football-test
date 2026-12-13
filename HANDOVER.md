@@ -1,3 +1,8 @@
+# APPNAME1 — PWA installation branding · 13 decembrie 2026
+
+Denumirea completă cerută de owner: `MFW- Manager Football World`; `short_name` rămâne `MFW`. Manifest, title și Apple web app title aliniate. Cele patru iconuri din Test sunt deja MFW și rămân identice. ID/scope/start URL, orientare, motor și salvări neschimbate. Inventar PWA regenerat, 79 resurse, semnătură 1234e9caae22ee12fc5a4696d7bb8ead8d117062c64bc5463d2c33c5c1c337b2. SHA-256 bază, alias HTML, manifest și sintaxă worker: verificate. CI și actualizarea iconului pe Android real rămân neconfirmate; Prod R22 nemodificat. Nu șterge datele aplicației; exportă cariera înainte de orice reinstalare.
+
+---
 # UAT02 — Campus Experience · 13 decembrie 2026
 
 Campus: un singur control nativ pentru Proiecte și Personal, fără rail duplicat; lista celor patru facilități rămâne accesibilă, imaginea primește înălțimea disponibilă. Regula de 3, costuri, personal, investiții și motor neschimbate. CI UAT01: success; UAT02 CI și verificare fizică pending. [HANDOVER-UAT02](docs/advanced-evolution-ii/HANDOVER-UAT02.md). Producția HOLD.
