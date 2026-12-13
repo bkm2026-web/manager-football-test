@@ -74,6 +74,12 @@ jobs:
           python -m pip install playwright
           python -m playwright install --with-deps chromium
           echo "MF_CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
+      - name: FR02A Google account connection (mocked OAuth and Drive, actual UI)
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth/google-auth"
+          python scripts/check-fr02-google-browser.py . "$RUNNER_TEMP/mfw-growth/google-auth/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/google-auth/ui.log"
       - name: Campus2 building controls and live project states
         shell: bash
         run: |
