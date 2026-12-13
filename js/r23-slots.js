@@ -1,7 +1,8 @@
 /* R23.6 independent local slots; R24.7B optional, reversible local compression. */
 (function(root,factory){const node=typeof module!=='undefined'&&module.exports;const api=factory(node?require('./r23-career.js'):root.MFR23Career,node?require('./r24-save-codec.js'):root.MFWLocalCodec);if(node)module.exports=api;else root.MFR23Slots=api;})(globalThis,function(C,Z){
 'use strict';
-const ids=Object.freeze([1,2,3]),MAX_FILE_BYTES=Math.ceil((Z.MAX_BYTES+Math.ceil(Z.MAX_BYTES/128))/3)*4+256;
+// FR02D: standard JSON import has its own bounded byte budget, independent of compression.
+const ids=Object.freeze([1,2,3]),MAX_PORTABLE_BYTES=32*1024*1024,MAX_COMPACT_FILE_BYTES=Math.ceil((Z.MAX_BYTES+Math.ceil(Z.MAX_BYTES/128))/3)*4+256,MAX_FILE_BYTES=Math.max(MAX_PORTABLE_BYTES,MAX_COMPACT_FILE_BYTES);
 function key(id){if(!ids.includes(id))throw Error('slot');return id===1?C.KEY:C.KEY+'.'+id;}
 const portable=raw=>Z.isCompact(raw)?Z.expand(raw):raw;
 function parse(text){try{return C.unpack(text);}catch(e){throw Error('save');}}
@@ -18,6 +19,7 @@ function describeCopy(raw){
 function compactText(text){const value=Z.compress(text);if(Z.expand(value)!==text)throw Error('storageCodec');return value;}
 // Count UTF-8 bytes without allocating a second copy of a potentially large save.
 function utf8Length(text){if(!/[^\x00-\x7f]/.test(text))return text.length;const encoder=new TextEncoder(),buffer=new Uint8Array(32768);let i=0,n=0;while(i<text.length){let end=Math.min(text.length,i+buffer.length);if(end<text.length&&text.charCodeAt(end-1)>=0xd800&&text.charCodeAt(end-1)<=0xdbff&&text.charCodeAt(end)>=0xdc00&&text.charCodeAt(end)<=0xdfff)end--;const {read,written}=encoder.encodeInto(text.slice(i,end),buffer);i+=read;n+=written;}return n;}
+function importText(value){if(typeof value!=='string'||value.length>MAX_FILE_BYTES||utf8Length(value)>MAX_FILE_BYTES)throw Error('save');if(Z.isCompact(value)&&value.length>MAX_COMPACT_FILE_BYTES)throw Error('save');const text=portable(value);if(utf8Length(text)>MAX_PORTABLE_BYTES)throw Error('save');return text;}
 function info(raw){const compact=Z.isCompact(raw),storedBytes=utf8Length(raw);return {compact,storedBytes,portableBytes:compact?Z.expandInfo(raw).bytes:storedBytes};}
 // Raw sizes only, not validation of the other slots or an estimate of browser quota.
 function usage(adapter){const slots=ids.map(id=>{let raw;try{raw=adapter.getItem(key(id));}catch(e){return {id,status:'unavailable',storedBytes:null,codeUnits:null};}return raw===null?{id,status:'empty',storedBytes:0,codeUnits:0}:{id,status:'stored',storedBytes:utf8Length(raw),codeUnits:raw.length};});return {slots,complete:slots.every(s=>s.status!=='unavailable'),storedBytes:slots.reduce((n,s)=>n+(s.storedBytes??0),0),codeUnits:slots.reduce((n,s)=>n+(s.codeUnits??0),0)};}
@@ -28,16 +30,14 @@ function forSlot(adapter,id){
   // another writer may have committed between setItem and the readback.
   function write(expected,value,state){if(raw()!==expected)throw Error('conflict');adapter.setItem(k,value);if(raw()!==value)throw Error('readback');return {raw:value,state};}
   function read(){const value=raw();return {raw:value,state:value===null?null:decode(value)};}
-  function commit(expected,s){const text=C.pack(s);const value=Z.isCompact(expected)?compactText(text):text;return write(expected,value,s);}
+  function commit(expected,s){const text=C.pack(s);let value=text;if(Z.isCompact(expected)){try{value=compactText(text);}catch(e){if(e.message!=='storageLimit')throw e;/* Growing career continues in standard format; vault still checks transaction/quota. */}}return write(expected,value,s);}
   // Omitted representation preserves the input (legacy API); an explicit Standard/Compact choice is authoritative.
-  function restore(value,compact){if(typeof value!=='string'||value.length>MAX_FILE_BYTES||compact!==undefined&&typeof compact!=='boolean')throw Error('save');if(raw()!==null)throw Error('conflict');const text=portable(value);if(utf8Length(text)>Z.MAX_BYTES)throw Error('save');const s=parse(text);if(compact===false)value=text;else if(compact===true&&!Z.isCompact(value)){const packed=compactText(text);if(packed.length>=value.length)throw Error('storageCodec');value=packed;}return write(null,value,s);}
+  function restore(value,compact){if(compact!==undefined&&typeof compact!=='boolean')throw Error('save');if(raw()!==null)throw Error('conflict');const text=importText(value);const s=parse(text);if(compact===false)value=text;else if(compact===true&&!Z.isCompact(value)){const packed=compactText(text);if(packed.length>=value.length)throw Error('storageCodec');value=packed;}return write(null,value,s);}
   // FR02C: a replacement is explicit and CAS-bound. The transactional vault
   // retains the outgoing confirmed copy. Callers must verify a cloud backup first.
   function replace(expected,value){
     if(typeof expected!=='string'||raw()!==expected)throw Error('conflict');
-    if(typeof value!=='string'||value.length>MAX_FILE_BYTES)throw Error('save');
-    decode(expected);const text=portable(value);
-    if(utf8Length(text)>Z.MAX_BYTES)throw Error('save');
+    decode(expected);const text=importText(value);
     const state=parse(text);return write(expected,value,state);
   }
   function reencode(expected,compact){
@@ -66,5 +66,5 @@ function summaryList(adapter,variant,project){
     const summary=Object.freeze({...project(state)});cache.set(id,{raw,variant,project,summary});return {id,status:'occupied',summary:{...summary}};
   });
 }
-return Object.freeze({ids,key,forSlot,list,summaryList,decode,portable,info,usage,describeCopy,isCompact:Z.isCompact,MAX_IMPORT_BYTES:MAX_FILE_BYTES});
+return Object.freeze({ids,key,forSlot,list,summaryList,decode,portable,info,usage,describeCopy,isCompact:Z.isCompact,MAX_IMPORT_BYTES:MAX_FILE_BYTES,MAX_PORTABLE_BYTES,MAX_COMPACT_FILE_BYTES});
 });
