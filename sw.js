@@ -1,7 +1,7 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6-fa2-aeii1-dialogfix1-scoutfix1-aeii2a-aeii2b-rule3a-rule3b-rule3c-rule3d-risk1-landscape1-u20scroll1-cc1-cc2-cc3-cc4-cx1-cx2-cx3-cx4-cx5-brand1-campus1-campus2-focus1-map1-ax01-ax02-ax03-ax04-ax05-ax06-ax07-ax08-ax09-ax10-ax11-ax12-ax13-ax14-ax15-ax16-fr01a-fr01b-fr01c-fr01d-fr02a-google1-fr02b-fr02c-fr02d-fr03a-fr03b-fr03c-google-entry1-fr04b-lists1-fr04c-cloudlist1-fr04f-recovery1-fr04g-notice1-uat01-layout1-uat02-campus1-appname1-auth1-uat0306-uat07-brand2-uat08-team-uat09-rollover-uat10-compare-uat11-sponsor-uat12-finance-uat13-dashboard-r22-recovery-entry1-fix1";
-const SIGNATURE = "f40f1ce464d00a3ccb8d0f316ea3db5bb0559d0ae71ff1bcbd7f02944d10bdbc";
+const RELEASE = "3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6-fa2-aeii1-dialogfix1-scoutfix1-aeii2a-aeii2b-rule3a-rule3b-rule3c-rule3d-risk1-landscape1-u20scroll1-cc1-cc2-cc3-cc4-cx1-cx2-cx3-cx4-cx5-brand1-campus1-campus2-focus1-map1-ax01-ax02-ax03-ax04-ax05-ax06-ax07-ax08-ax09-ax10-ax11-ax12-ax13-ax14-ax15-ax16-fr01a-fr01b-fr01c-fr01d-fr02a-google1-fr02b-fr02c-fr02d-fr03a-fr03b-fr03c-google-entry1-fr04b-lists1-fr04c-cloudlist1-fr04f-recovery1-fr04g-notice1-uat01-layout1-uat02-campus1-appname1-auth1-uat0306-uat07-brand2-uat08-team-uat09-rollover-uat10-compare-uat11-sponsor-uat12-finance-uat13-dashboard-r22-recovery-entry1-fix1-return1";
+const SIGNATURE = "f5949ed739f6b5ae9789de45528d8d92e5560e6b9205257e672dadb17ee3f4a2";
 const ASSET_HASHES = {
   "css/mfw-cx-live.css": "36a643dd89263bc9cd367086af18c9fb401cff4af3ee373b7d4f09bfdec17158",
   "js/mfw-cx-live.js": "6c426f2f81582c39af96d28c744e2173274b6eb3ac24175365bd4a8f86a95add",
@@ -13,8 +13,8 @@ const ASSET_HASHES = {
   "css/r25-ui-workspace.css": "632162873a7033e7c4d08fa931f785554caf8b9b2712a7dca158ff2342d91b26",
   "js/r25-manage-workspace.js": "e6e7b2aec228b5288302b8a8e85066c7bcddaf1b9ca1d2723f92e8aaea178427",
   "css/r25-manage-workspace.css": "40d18b0992cd614db075a95e72e3950c9d121011f6666c543e39b6faf3ccb00b",
-  "js/r25-start-workspace.js": "d6b903e65b91744a8ad678db73bd3f6a4ca3814d7abf66496289524e2d863508",
-  "css/r25-start-workspace.css": "5644b3c18996797aac55d0a36591516c262880d2ae103061c9af955d6dcedc7f",
+  "js/r25-start-workspace.js": "f2435a7191601d9c17cb0d2243fffba8877a12d5f6a78ad66b35c509590cdef1",
+  "css/r25-start-workspace.css": "ff91dbef1176f99e83943bb3eebcf4686b364314ee8e9ba73a8de047cb5d5baf",
   "js/mf-landscape.js": "e5f175f64772162ad595bccdb124d0cc123d2a63a142b5a4440c9433c7e20957",
   "assets/mfw-stadium-signage.svg": "c5ef5e30f2d6824ab64fddbd2e82f672c01f00dbfd44ae7f4a2169ce753c65a4",
   "assets/mfw-tunnel.svg": "490e85b5e9123463a942e1ff3ba63fb045342f7909c62e68ca3166b127cbd753",
@@ -40,8 +40,8 @@ const ASSET_HASHES = {
   "js/r23-manager-ui.js": "b67d0d010de9d73cdf135e88959c3742d655ed2961ac53b2ec04427c4c186549",
   "privacy.html": "59256ec73fb083805c57ad5307431579d9a3503772eb20eeb4c30db8ac5be976",
   "terms.html": "aa69db8105f5eb6a1e1c97186fde718127a027d5b7c5eed16865614b406490cd",
-  "index.html": "18cc2b66e001b00e2c476be5cf2aa523a17b81e68a26687aaa736d73f25452d8",
-  "start.html": "18cc2b66e001b00e2c476be5cf2aa523a17b81e68a26687aaa736d73f25452d8",
+  "index.html": "5add29a3a38c2cadb07798a1e4f09fa712d652effd92e6f7b786e2b96ac48638",
+  "start.html": "5add29a3a38c2cadb07798a1e4f09fa712d652effd92e6f7b786e2b96ac48638",
   "js/mf-global-rankings.js": "8165d4ec9452e8be081122dbf00e167f527aa0b3d3342c26baea2d0a50911b81",
   "css/mf-global-rankings.css": "e535e6a22ff63b31ddf376d4890d40569f1746d190d200e166241a7fa0584b7b",
   "js/mf-legacy.js": "59649bb5f945d70c422039f4c1f424bf432b42c974638cc599eaf420f50c9973",
@@ -64,7 +64,7 @@ const ASSET_HASHES = {
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
   "js/stability.js": "f8abab5fc3565bcf638e24d064cfb1acb06ac5890de4208966113a1a0c8d8f79",
   "js/cloud-save.js": "6d718c41feaa60d61533e8f97386b32a780e19342163f24d8e8b40743aace301",
-  "manifest.webmanifest": "bac54f5bff4b6864d4f204204d53add6c279d4f3ba1de25c9c5a28fae3113b8a",
+  "manifest.webmanifest": "923254e02558c6390d4bd22e95ac89a8d33459c6856fb78940a112f04baa4707",
   "icon-192.png": "7e18d49b97116e915858b417a520755b4e1c84962833197c4ba74ac81b13c488",
   "icon-512.png": "474cc61b02598128821586def73ff948badcfb29f970e4c844a4c790d4512156",
   "icon-maskable-512.png": "474cc61b02598128821586def73ff948badcfb29f970e4c844a4c790d4512156",

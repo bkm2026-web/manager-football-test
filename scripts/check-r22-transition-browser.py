@@ -154,8 +154,20 @@ try:
         assert exported['length']>0
         assert all(exported[k]==expected[k] for k in ['name','season','step','budget','ids'])
         ok('Offline explicit historical recovery loads the real R22 career, produces a valid export and leaves Advanced data unchanged')
-        # Actual return control, not a synthetic redirect.
-        p.locator('[data-mfw-r22-return]').click()
+        # Actual visible return control, not a synthetic redirect.
+        back=p.locator('#top:not([hidden]) > [data-mfw-r22-return]')
+        assert p.locator('[data-mfw-r22-return]').count()==1
+        back.wait_for(state='visible')
+        for viewport in [{'width':1366,'height':768},{'width':812,'height':369}]:
+            p.set_viewport_size(viewport)
+            back.wait_for(state='visible')
+            rect=back.bounding_box()
+            assert rect and rect['height']>=43.5 and rect['width']>=43.5,rect
+            assert rect['x']>=-1 and rect['x']+rect['width']<=viewport['width']+1,rect
+            assert rect['y']>=-1 and rect['y']+rect['height']<=viewport['height']+1,rect
+        p.screenshot(path=str(out.parent/'r22-return-landscape.png'))
+        p.set_viewport_size({'width':1366,'height':768})
+        back.click()
         ready_current(p)
         assert current_db(p)==saved_current
         assert p.locator('#r23-entry .r249-saved').count()==1

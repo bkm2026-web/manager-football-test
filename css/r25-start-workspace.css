@@ -114,3 +114,6 @@
 #r23-entry .r251035-storage-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;min-width:0}
 #r23-entry .r251035-storage-actions .r23-btn{min-height:44px!important;height:auto;white-space:normal;overflow-wrap:anywhere;margin:0;padding:6px;font-size:.85rem}
 @media (max-width:900px){#r23-entry .r251035-storage-actions{grid-template-columns:repeat(2,minmax(0,1fr))}#r23-entry .r251035-storage-block{padding:9px!important;gap:6px}}
+
+/* R22 recovery: one compact, reachable return action in the active legacy header. */
+body:not(.mf-manager-only) :is(#top,.mf-language-bar)>[data-mfw-r22-return]{flex:0 0 auto;width:auto;min-width:44px;min-height:44px;padding:5px 8px;font-size:.78rem;line-height:1.15;white-space:nowrap;justify-content:center}

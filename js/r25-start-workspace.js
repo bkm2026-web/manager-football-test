@@ -183,10 +183,12 @@
  }
  function legacyRecoveryReturn(){
   if(new URLSearchParams(root.location.search).get('recovery')!=='1')return;
-  const bar=doc.querySelector('.mf-language-bar');if(!bar)return;
-  let back=bar.querySelector('[data-mfw-r22-return]');
+  // The legacy preferences bar is hidden while #top is active.
+  // Keep one return control in whichever header is actually in use.
+  const host=doc.querySelector('#top:not([hidden])')||doc.querySelector('.mf-language-bar');if(!host)return;
+  let back=doc.querySelector('[data-mfw-r22-return]');
   if(!back){
-   back=doc.createElement('button');back.type='button';back.className='r251032-global-trigger';back.dataset.mfwR22Return='';
+   back=doc.createElement('button');back.type='button';back.className='r251032-global-trigger';back.dataset.mfwR22Return='';back.dataset.mfStatic='';
    back.addEventListener('click',async()=>{
     if(back.disabled)return;
     if(!root.confirm(tr('Revii la MFW actual? Carierele R22 rămân separate.','Return to current MFW? R22 careers remain separate.')))return;
@@ -196,9 +198,11 @@
      root.location.assign('./index.html');
     }catch(_){back.disabled=false;root.alert(tr('Salvarea R22 nu a fost confirmată. Exportă copia și reîncearcă.','The R22 save could not be confirmed. Export a copy and retry.'));}
    });
-   bar.append(back);
   }
-  setText(back,tr('Revino la MFW actual','Return to current MFW'));
+  if(back.parentElement!==host)host.append(back);
+  setText(back,tr('MFW actual','Current MFW'));
+  const label=tr('Revino la MFW actual','Return to current MFW');
+  back.title=label;setAttr(back,'aria-label',label);
  }
  function compactEntry() {
   const entry=doc.getElementById('r23-entry');if(!entry)return;
@@ -248,6 +252,10 @@
   if(initialized)return;initialized=true;refresh();
   const entry=doc.getElementById('r23-entry'),bar=doc.querySelector('.mf-language-bar');
   if(entry)new root.MutationObserver(schedule).observe(entry,{childList:true});
+  if(new URLSearchParams(root.location.search).get('recovery')==='1'){
+   const top=doc.getElementById('top');
+   if(top)new root.MutationObserver(schedule).observe(top,{attributes:true,attributeFilter:['hidden'],childList:true});
+  }
   if(bar){
    new root.MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches('select,.mf-interface-setting')||n.querySelector('select')))))schedule();}).observe(bar,{childList:true,subtree:true});
    if(root.ResizeObserver)new root.ResizeObserver(scheduleMeasure).observe(bar);
