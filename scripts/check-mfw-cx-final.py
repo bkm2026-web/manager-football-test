@@ -1,0 +1,100 @@
+"""CX5: bounded, real UI smoke matrix. Not exhaustive visual or physical-device certification.
+16 profiles cover eight themes in mobile + desktop, both languages, six viewports.
+All navigation is through visible controls; only isolated test fixtures are seeded.
+"""
+import importlib.util
+import json
+import os
+import sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from mfw_cx_navigation import navigate
+root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.parent.mkdir(parents=True,exist_ok=True)
+spec=importlib.util.spec_from_file_location('helpers',root/'scripts/check-r25-10-3-2-ui-browser.py')
+h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
+report={'status':'RUNNING','profiles':[],'errors':[],'limits':'Injected Chromium with synthetic localStorage; no installed PWA, actual Android, cloud or exhaustive accessibility certification.'}
+def save():out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+def raw(p):return p.evaluate('keys=>keys.map(k=>localStorage.getItem(k))',h.SLOT_KEYS)
+def screen_metrics(p,key):
+ screen=p.locator(f'[data-r2482-screen="{key}"]')
+ screen.wait_for(state='visible')
+ g=h.geometry(screen)
+ h.in_view(g,'workspace '+key)
+ assert p.evaluate('()=>document.scrollingElement.scrollWidth<=innerWidth+2'),'page overflow '+key
+ assert screen.inner_text().strip(),'empty workspace '+key
+ info={'screen':key,'width':round(g['width'],1),'height':round(g['height'],1),'overflowX':g['overflowX'],'overflowY':g['overflowY']}
+ selectors={'squad':'.r24114-player-table:visible','market':'.r24114-player-table:visible','messages':'.r24114-message-list:visible'}
+ if key in selectors:
+  ls=screen.locator(selectors[key])
+  if ls.count():
+   info['list']=ls.first.evaluate("""e=>{const s=e.closest('.r2482-screen').getBoundingClientRect(),r=e.getBoundingClientRect();const rows=[...e.querySelectorAll('.r24114-list-row,[data-r247d-message]')].filter(n=>!n.hidden&&n.getClientRects().length);const visible=rows.filter(n=>{const q=n.getBoundingClientRect();return q.top>=Math.max(r.top,s.top)-1&&q.bottom<=Math.min(r.bottom,s.bottom)+1;});return {width:r.width,height:r.height,areaRatio:Math.round(100*Math.min(r.height,s.height)*Math.min(r.width,s.width)/(s.height*s.width))/100,rows:rows.length,fullyVisible:visible.length,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight};}""")
+   assert info['list']['width']>0 and info['list']['height']>0,info
+ return info
+def setting(p,select,value,method):
+ navigate(p,'settings',method)
+ menu=p.locator('dialog[data-mfw-cx4-settings][open]');menu.wait_for()
+ assert menu.locator('[data-mfw-cx4-settings-row]').count()==3
+ getattr(menu.locator(f'[data-mfw-cx4-settings-row="{select}"]'),method)()
+ picker=p.locator(f'dialog[data-r251041-select="{select}"][open]');picker.wait_for()
+ getattr(picker.locator(f'[data-r251032-value="{value}"]'),method)()
+ picker.wait_for(state='hidden')
+ assert p.locator('#'+select).input_value()==value
+try:
+ with sync_playwright() as pw:
+  browser=pw.chromium.launch(headless=True,executable_path=os.environ.get('MF_CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
+  mobile=[(732,292),(800,360),(812,369),(844,390)]
+  desktop=[(1366,768),(1920,1080)]
+  for i,theme in enumerate(h.THEMES):
+   for kind,sizes in [('mobile',mobile),('desktop',desktop)]:
+    w,he=sizes[i%len(sizes)];lang='ro' if (i+(kind=='desktop'))%2==0 else 'en'
+    method='tap' if kind=='mobile' else 'click'
+    case={'theme':theme,'language':lang,'viewport':[w,he],'kind':kind,'screens':[]};report['profiles'].append(case)
+    ctx=browser.new_context(viewport={'width':w,'height':he},has_touch=kind=='mobile',is_mobile=kind=='mobile',service_workers='block',reduced_motion='reduce')
+    ctx.route('**/*',lambda route:route.abort())
+    p=None
+    try:
+     p=h.boot(ctx,root,report['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':theme,'mf.interface.sidebar.v1':'expanded','mf.interface.section-sidebar.v1':'expanded'})
+     p.evaluate("""keys=>{const C=MFR23Career,make=()=>C.createCurrent({country:'ROU',manager:'QA Manager',name:'Long Name Athletic Football Club',seed:42,color:'#15803d'});let s=make();while(!C.fixture(s))s=C.commandCurrent(C.commandCurrent(s,{type:'bye'}),{type:'next'});localStorage.setItem(keys[0],C.pack(s));localStorage.setItem(keys[1],C.pack(make()));window.dispatchEvent(new StorageEvent('storage',{key:null}));}""",h.SLOT_KEYS)
+     before=raw(p)
+     assert p.evaluate('()=>MFInterface.get()')==theme
+     assert p.evaluate('()=>MFI18n.getLanguage()')==lang
+     getattr(p.locator('#r23-entry [data-r23-slot="1"]'),method)()
+     for key in ['home','match','squad','market','finance','table','club','messages']:
+      navigate(p,key,method)
+      case['screens'].append(screen_metrics(p,key))
+      assert raw(p)==before,'Career bytes changed by navigation '+key
+      if key in ['home','squad'] and (theme in ['classic','compact']):
+       p.screenshot(path=str(out.parent/f'{theme}-{kind}-{lang}-{w}x{he}-{key}.png'))
+     if i==0:
+      # Real preference changes while a career is open; verify both languages
+      # and theme/currency source values, without modifying career bytes.
+      other='en' if lang=='ro' else 'ro'
+      setting(p,'mf-language',other,method)
+      assert p.evaluate('()=>MFI18n.getLanguage()')==other
+      setting(p,'mf-interface-theme','compact',method)
+      assert p.evaluate('()=>MFInterface.get()')=='compact'
+      setting(p,'mf-currency','GBP',method)
+      setting(p,'mf-currency','EUR',method)
+      setting(p,'mf-language',lang,method)
+      setting(p,'mf-interface-theme',theme,method)
+      assert raw(p)==before
+      case['actualPreferences']=True
+     navigate(p,'close',method)
+     assert raw(p)==before
+     case['status']='PASS'
+     print('PASS',theme,kind,lang,f'{w}x{he}',flush=True)
+    except Exception as e:
+     case['status']='FAIL';case['failure']=str(e)
+     print('FAIL',theme,kind,lang,str(e),flush=True)
+     if p:
+      try:p.screenshot(path=str(out.parent/f'FAIL-{theme}-{kind}.png'))
+      except Exception:pass
+    finally:
+     ctx.close();save()
+  browser.close()
+ assert not report['errors'],report['errors']
+ assert all(c['status']=='PASS' for c in report['profiles']),[(c['theme'],c['kind'],c.get('failure')) for c in report['profiles'] if c['status']!='PASS']
+ report['status']='PASS'
+except Exception as e:
+ report['status']='FAIL';report['failure']=str(e);raise
+finally:save()

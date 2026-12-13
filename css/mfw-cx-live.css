@@ -1238,3 +1238,53 @@ html body.mf-manager-only #r23-panel #r23-found[data-mfw-cx4-founder] .r2411-kit
  html body.mf-manager-only #r23-panel.r2411-founding>.r23-top .r23-btn,html body.mf-manager-only #r23-panel:has(>.r251032-manage)>.r23-top .r23-btn{min-height:44px!important}
  body.mf-manager-only #r23-panel.r2411-founding>.r2411-heading p{display:none!important}
 }
+
+/* CX5 integrated audit: keep the actual start-career command in view and
+   constrain founder scrolling to the editor/preview, not the document. */
+body.mf-manager-only #r23-panel dialog.mfw-cx1-menu .mfw-cx5-menu-cue{flex:0 0 auto;white-space:nowrap;color:var(--muted);font-size:.73rem;font-variant-numeric:tabular-nums;padding-inline:3px}
+body.mf-manager-only #r23-panel dialog.mfw-cx1-menu>header h2{flex:1 1 auto;min-width:0}
+body.mf-manager-only #r23-panel dialog.mfw-cx1-menu .mfw-cx1-menu-list{scrollbar-gutter:stable;scroll-padding-block:3px}
+body.mf-manager-only #r23-panel .r251032-career-rail :is(.r251032-main-nav,.r251032-rail-footer)>button{min-height:44px!important}
+@media (orientation:landscape) and (max-height:500px){
+ html body.mf-manager-only.r2411-founding{height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;padding-block:0!important}
+ html body.mf-manager-only.r2411-founding #r23-panel.r2411-founding:not([hidden]){
+  height:calc(100dvh - var(--r251032-preferences-height,48px))!important;
+  max-height:calc(100dvh - var(--r251032-preferences-height,48px))!important;
+  min-height:0!important;box-sizing:border-box!important;grid-template-rows:auto minmax(0,1fr)!important;align-content:stretch!important;
+  overflow:hidden!important;padding-bottom:max(4px,env(safe-area-inset-bottom))!important;
+ }
+ html body.mf-manager-only.r2411-founding #r23-panel.r2411-founding:has(>.r23-error){
+  grid-template-areas:'back headline' 'error error' 'form form'!important;grid-template-rows:auto auto minmax(0,1fr)!important;
+ }
+ body.mf-manager-only #r23-panel.r2411-founding>.r23-error{grid-area:error;max-height:44px;overflow:auto;margin:0!important}
+ html body.mf-manager-only #r23-panel.r2411-founding>#r23-found[data-mfw-cx4-founder]{
+  height:100%!important;max-height:100%!important;min-height:0!important;box-sizing:border-box;
+  grid-template-areas:'steps preview' 'fields preview' 'fields start'!important;
+  grid-template-rows:auto minmax(0,1fr) auto!important;overflow:hidden!important;
+ }
+ html body.mf-manager-only #r23-panel #r23-found[data-mfw-cx4-founder] .r2411-fields{
+  height:100%!important;max-height:100%!important;min-height:0!important;align-self:stretch!important;overflow:auto!important;scroll-padding-bottom:6px;touch-action:pan-y;
+ }
+ html body.mf-manager-only #r23-panel #r23-found[data-mfw-cx4-founder] .r2411-block{
+  min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important;
+ }
+ html body.mf-manager-only #r23-panel #r23-found[data-mfw-cx4-founder] .r2411-preview{
+  min-height:0!important;max-height:100%!important;height:100%!important;box-sizing:border-box;overflow:auto!important;align-content:start!important;
+ }
+ html body.mf-manager-only #r23-panel #r23-found[data-mfw-cx4-founder] .r2411-start{
+  align-self:end!important;height:auto!important;max-height:none!important;min-height:0!important;padding:3px!important;margin:0!important;gap:3px!important;
+ }
+ html body.mf-manager-only #r23-panel #r23-found[data-mfw-cx4-founder] .r2411-start p{font-size:.65rem!important;line-height:1.15!important;white-space:normal!important;margin:0!important}
+ html body.mf-manager-only #r23-panel #r23-found[data-mfw-cx4-founder] .r2411-start>.r23-btn{
+  min-height:44px!important;height:auto!important;min-width:44px!important;white-space:normal!important;padding:3px 6px!important;margin:0!important;
+ }
+ body.mf-manager-only #r23-panel #r23-found[data-mfw-cx4-founder] .r2411-preview .r2411-tunnel{display:none!important}
+ body.mf-manager-only #r23-panel #r23-found[data-mfw-cx4-founder] .r2411-preview [data-r2411-preview]{min-height:0;align-content:start!important}
+}
+@media (orientation:landscape) and (max-height:330px){
+ body.mf-manager-only #r23-panel #r23-found[data-mfw-cx4-founder] .r2411-preview .r2411-big-crest svg{max-width:42px!important;max-height:46px!important}
+ body.mf-manager-only #r23-panel #r23-found[data-mfw-cx4-founder] .r2411-preview .r2411-kits svg{max-width:34px!important;max-height:38px!important}
+ body.mf-manager-only #r23-panel #r23-found[data-mfw-cx4-founder] .r2411-preview h2{font-size:.77rem!important;margin:0!important}
+ body.mf-manager-only #r23-panel #r23-found[data-mfw-cx4-founder] .r2411-preview .r2411-swatches{margin:0!important}
+ body.mf-manager-only #r23-panel #r23-found[data-mfw-cx4-founder] .r2411-preview [data-r2411-preview] p{font-size:.64rem!important;margin:0!important}
+}

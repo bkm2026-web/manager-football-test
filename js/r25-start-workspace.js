@@ -28,8 +28,8 @@
   if(themeLabel&&themeLabel.textContent!==label)themeLabel.textContent=label;
  }
  function focusSettingsReturn(button){
-  const fallback=doc.querySelector('#r23-panel [data-mfw128-shortcut="main"]')||doc.querySelector('[data-mfw-cx4-settings-launch]');
-  const target=button?.isConnected&&button.getClientRects().length?button:fallback;
+  const candidates=[button,doc.querySelector('#r23-panel [data-mfw-cx4-career-settings]'),doc.querySelector('#r23-panel [data-mfw128-shortcut="main"]'),doc.querySelector('[data-mfw-cx4-settings-launch]'),...doc.querySelectorAll('.mf-language-bar [data-r251032-global-select]')];
+  const target=candidates.find(b=>b?.isConnected&&b.getClientRects().length&&!b.disabled);
   if(target?.getClientRects().length)target.focus({preventScroll:true});
  }
  function closePicker(restore=true) {
@@ -92,6 +92,7 @@
  function closeSettings(restore=true){
   if(!activeSettings)return;
   const {dialog,button}=activeSettings;activeSettings=null;
+  button?.setAttribute('aria-expanded','false');
   if(dialog.open)dialog.close();dialog.remove();
   if(restore)focusSettingsReturn(button);
  }
@@ -113,12 +114,12 @@
   dialog.addEventListener('cancel',e=>{e.preventDefault();closeSettings();});
   dialog.addEventListener('close',()=>{if(activeSettings?.dialog===dialog)closeSettings();});
   dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSettings();});
-  doc.body.append(dialog);activeSettings={dialog,button};dialog.showModal();(list.querySelector('button:not(:disabled)')||back).focus({preventScroll:true});
+  doc.body.append(dialog);activeSettings={dialog,button};button?.setAttribute('aria-expanded','true');dialog.showModal();(list.querySelector('button:not(:disabled)')||back).focus({preventScroll:true});
  }
  function compactPreferences(){
   const bar=doc.querySelector('.mf-language-bar');if(!bar)return;
   let launch=bar.querySelector('[data-mfw-cx4-settings-launch]');
-  if(!launch){launch=doc.createElement('button');launch.type='button';launch.className='r251032-global-trigger mfw-cx4-settings-launch';launch.dataset.mfwCx4SettingsLaunch='';launch.setAttribute('aria-haspopup','dialog');launch.addEventListener('click',()=>openSettings(launch));bar.append(launch);}
+  if(!launch){launch=doc.createElement('button');launch.type='button';launch.className='r251032-global-trigger mfw-cx4-settings-launch';launch.dataset.mfwCx4SettingsLaunch='';launch.setAttribute('aria-haspopup','dialog');launch.setAttribute('aria-expanded','false');launch.addEventListener('click',()=>openSettings(launch));bar.append(launch);}
   const title=tr('Setări','Settings'),language=doc.getElementById('mf-language')?.value?.toUpperCase()||'',currency=doc.getElementById('mf-currency')?.value||'';
   const label=title+' · '+[language,currency].filter(Boolean).join(' / ');
   if(launch.textContent!==label)launch.textContent=label;

@@ -81,6 +81,8 @@ try:
     founder.locator('[data-r2411-step="kits"]').tap()
     assert founder.locator('[data-r2411-section="kits"]').is_visible()
     founder.locator('[data-r2411-step="identity"]').tap()
+    h.in_view(h.geometry(founder.locator('button[type="submit"]')),'CX5 create career')
+    assert founder.locator('button[type="submit"]').bounding_box()['height']>=43.9
     p.screenshot(path=str(out.parent/(lang+'-cx4-founder.png')))
     p.locator('#r23-panel > .r23-top [data-r23-act="close"]').tap()
     assert raw(p)==before
@@ -98,7 +100,8 @@ try:
     menu=p.locator('dialog[data-mfw-cx1-menu="main"][open]');menu.wait_for()
     options=menu.locator('.mfw-cx1-menu-list > button')
     keys=options.evaluate_all('els=>els.map(e=>e.dataset.mfw128Option)')
-    assert keys[:8]==['home','match','squad','market','finance','table','club','messages'],keys
+    assert keys==['home','match','squad','market','finance','table','club','messages','export','settings','close'],keys
+    assert menu.locator('.mfw-cx5-menu-cue').inner_text().strip().startswith('11')
     rects=options.evaluate_all('els=>els.map(e=>({x:e.offsetLeft,y:e.offsetTop,h:e.getBoundingClientRect().height,w:e.getBoundingClientRect().width}))')
     assert all(r['h']>=43.9 and r['w']>=44 and abs(r['x']-rects[0]['x'])<=1 for r in rects),rects
     assert all(rects[i]['y']>=rects[i-1]['y']+43 for i in range(1,len(rects))),rects

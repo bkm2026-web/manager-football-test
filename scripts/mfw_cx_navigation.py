@@ -1,7 +1,7 @@
 """Exercise the actual visible menu on mobile, or the original rail on desktop.
 Never invoke hidden DOM controls, game commands, or direct page state."""
 def navigate(p, key, method='tap'):
-    attr='data-r23-act' if key in ('close','export') else 'data-r23-tab'
+    attr='data-r23-act' if key in ('close','export','settings') else 'data-r23-tab'
     source=p.locator(f'.r251032-career-rail [{attr}="{key}"]')
     if source.is_visible():
         getattr(source,method)()
