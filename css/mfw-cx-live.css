@@ -1550,3 +1550,12 @@ body.mf-manager-only #r23-panel [data-ax06-ledger] .r24120-ledger-list>.r23-even
 body.mf-manager-only #r23-panel [data-ax06-ledger] .r24120-ledger-list>.r23-event :is(strong,small){min-width:0;white-space:normal!important;overflow-wrap:anywhere}
 body.mf-manager-only #r23-panel .mfw-ax06-after{font-size:.68rem;text-align:end;font-variant-numeric:tabular-nums}
 body.mf-manager-only #r23-panel .mfw-ax06-due-result{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;font-size:.75rem;line-height:1.2;margin:2px 0!important}
+
+/* AX07: contextual details only inside expanded U20 rows; preserve closed list geometry. */
+body.mf-manager-only #r23-panel #r252-academy .mfw-ax07-profile{display:grid;gap:4px;min-width:0;padding:3px 0;border-top:1px solid var(--line);font-size:.73rem;line-height:1.2;overflow-wrap:anywhere}
+body.mf-manager-only #r23-panel .mfw-ax07-history{display:grid;gap:2px;min-width:0}
+body.mf-manager-only #r23-panel .mfw-ax07-year{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 4px;border-bottom:1px solid var(--line);padding:2px 0;font-size:.7rem;line-height:1.2}
+body.mf-manager-only #r23-panel .mfw-ax07-history small{white-space:normal!important;font-size:.68rem}
+body.mf-manager-only #r23-panel .mfw-ax07-graduate{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:3px;min-width:0;padding:4px!important;line-height:1.2}
+body.mf-manager-only #r23-panel .mfw-ax07-graduate>:is(b,small,span,p){grid-column:1;min-width:0;overflow-wrap:anywhere}
+body.mf-manager-only #r23-panel .mfw-ax07-graduate>button{grid-column:2;grid-row:1/4;align-self:center;min-height:44px!important;max-width:100%;white-space:normal!important}

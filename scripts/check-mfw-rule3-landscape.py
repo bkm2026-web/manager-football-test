@@ -279,6 +279,21 @@ try:
     first=scroll.locator('[data-r252-player]').first
     first.locator('summary').tap()
     assert first.locator('details').evaluate('e=>e.open')
+    # AX07: actual junior and senior records; closed roster geometry unchanged.
+    ident=first.get_attribute('data-r252-player')
+    detail=first.locator('[data-ax07-profile]')
+    expected=p.evaluate("""([k,id])=>{const C=MFR23Career,M=MFR23Match,s=C.unpack(localStorage.getItem(k)),a=C.academy(s),v=a.players.find(x=>x.player.id===id),peers=C.user(s).players.filter(x=>x.role===v.player.role).sort((a,b)=>M.quality(a)-M.quality(b)||a.id.localeCompare(b.id));return {ovr:v.ovr,count:peers.length,ref:peers[0]?.id||'',delta:peers.length?v.ovr-M.quality(peers[0]):null,wage:v.wage,expires:v.expires,eligible:v.canPromote};}""",[h.SLOT_KEYS[0],ident])
+    assert int(detail.get_attribute('data-ovr'))==expected['ovr']
+    assert int(detail.get_attribute('data-senior-count'))==expected['count']
+    assert detail.get_attribute('data-reference')==expected['ref']
+    assert detail.get_attribute('data-delta')==('' if expected['delta'] is None else str(expected['delta']))
+    assert int(detail.get_attribute('data-wage'))==expected['wage']
+    assert int(detail.get_attribute('data-expires'))==expected['expires']
+    assert detail.get_attribute('data-can-promote')==str(expected['eligible']).lower()
+    assert detail.locator('[data-current="true"]').get_attribute('data-ovr')==str(expected['ovr'])
+    detail.scroll_into_view_if_needed()
+    p.screenshot(path=str(out.parent/(lang+'-ax07-junior.png')))
+    assert raw(p)==before
     picker=first.locator('.mfw-rule3-player-actions .r251031-picker-trigger')
     picker.scroll_into_view_if_needed()
     assert picker.bounding_box()['height']>=43.9
@@ -325,6 +340,31 @@ try:
     assert center.locator('[data-mfw129-match][data-status="scheduled"]').count()>0
     assert raw(p)==before
     report['checks'].append({'screen':lang+'-cc3','actualDraw':True,'exactCalendarRound':int(round_number),'readOnly':True})
+    # AX07: real native promotion, after all read-only fixture checks.
+    nav(p,'close');p.locator('#r23-entry [data-r23-slot="1"]').tap();nav(p,'club')
+    host=p.locator('[data-r251032-pages="club:workspace"]')
+    section(p,host.locator('[data-r251032-page-button="club:section:r252-academy"]'),'tap')
+    academy=visible(p,'#r252-academy')
+    academy.locator('[data-r251032-page-button="roster"]').tap()
+    row=academy.locator(f'[data-r252-player="{ident}"]')
+    if not row.locator('details').evaluate('e=>e.open'):row.locator('summary').tap()
+    model=p.evaluate("""([k,id])=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),a=C.academy(s),v=a.players.find(x=>x.player.id===id);return {rev:s.rev,youth:a.players.length,senior:a.seniorSize,wage:v.wage,expires:v.expires,finance:s.finance};}""",[h.SLOT_KEYS[0],ident])
+    p.once('dialog',lambda q:q.accept())
+    row.locator('[data-r23-act="academy-promote"]').tap()
+    p.wait_for_function("([k,id])=>MFR23Career.user(MFR23Career.unpack(localStorage.getItem(k))).players.some(x=>x.id===id)",arg=[h.SLOT_KEYS[0],ident])
+    promoted=p.evaluate("""([k,id])=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),a=C.academy(s);return {rev:s.rev,youth:a.players.length,senior:a.seniorSize,wage:s.squad.players[id].wage,expires:s.squad.players[id].expires,finance:s.finance,history:a.promotions.some(v=>v.player.id===id)};}""",[h.SLOT_KEYS[0],ident])
+    assert promoted['rev']==model['rev']+1 and promoted['youth']==model['youth']-1 and promoted['senior']==model['senior']+1
+    assert promoted['wage']==model['wage'] and promoted['expires']==model['expires'] and promoted['finance']==model['finance'] and promoted['history']
+    assert raw(p)[1:]==before[1:]
+    academy.locator('[data-r251032-page-button="history"]').tap()
+    grad=academy.locator(f'[data-ax07-graduate="{ident}"]');grad.wait_for()
+    assert grad.get_attribute('data-in-squad')=='true'
+    p.screenshot(path=str(out.parent/(lang+'-ax07-graduate.png')))
+    saved=raw(p)
+    grad.locator('[data-r24121-context="player"]').tap()
+    profile=p.locator(f'dialog[data-r24112-key="squad:player:{ident}"][open]');profile.wait_for()
+    assert raw(p)==saved
+    report['checks'].append({'screen':lang+'-ax07','actualPromotion':True,'seniorProfile':True,'sameFinance':True,'otherSlotsUnchanged':True})
    finally:ctx.close()
   browser.close()
  assert not report['errors'],report['errors'];report['status']='PASS'
