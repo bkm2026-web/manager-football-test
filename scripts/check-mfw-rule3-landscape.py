@@ -135,7 +135,10 @@ try:
     expected=p.evaluate("""k=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),f=C.finance(s),ps=C.user(s).players,o=C.overview(s),own=C.table(s).find(x=>x.id===C.USER);return {rank:o.rank,points:own?.pts??0,available:ps.filter(x=>C.availability(s,x.id).eligible).length,squad:ps.length,after:Math.max(0,f.balance+f.periodIncome-f.reserve),shortfall:Math.max(0,f.reserve-f.balance-f.periodIncome)};}""",h.SLOT_KEYS[0])
     for key,value in expected.items():
      attr='data-uat13-'+key
-     assert int(home.locator(f'[{attr}]').get_attribute(attr))==value
+     actual=home.locator(f'[{attr}]').get_attribute(attr)
+     # A newly founded club has no official rank until the first result.
+     if key=='rank' and value is None:assert actual==''
+     else:assert int(actual)==value
     assert raw(p)==before
     p.screenshot(path=str(out.parent/(lang+'-cx2-home.png')))
     nav(p,'messages')
