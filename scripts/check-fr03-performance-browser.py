@@ -108,6 +108,9 @@ try:
      cdp.send('HeapProfiler.collectGarbage')
      session['heapAfterCloseBytes']=cdp.send('Runtime.getHeapUsage')['usedSize']
      session['panelNodesAfterClose']=0;case['sessions'].append(session);save()
+    # Keep raw profile evidence visible in CI logs as well as the ZIP artifact.
+    # This adds no browser work or hardware-specific timing assertion.
+    print('FR04E_PROFILE '+json.dumps(case,ensure_ascii=False,separators=(',',':')),flush=True)
     ok(lang+' '+('mobile landscape' if mobile else 'desktop')+': 25-season fixture, repeated navigation at 4x CPU throttle, coalesced resize, scoped brand updates, closed DOM released, confirmed bytes unchanged')
    finally:ctx.close()
   browser.close()

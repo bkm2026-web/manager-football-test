@@ -1,3 +1,9 @@
+# FR04D–E — Engine audit & Performance/PWA · 13 decembrie 2026
+
+FR04D: documentat auditul anterior (85 sezoane istorice + 2 noi pereche AND; 11→20 puncte, loc 8→5, zero restanțe; fără schimbarea formulelor). FR04E: CI FR04C integral verde (361+19 teste), 79 resurse PWA, 83 fișiere staging/5.588.082 B, offline/update și benchmark Chromium 25 sezoane PASS; 50 sezoane fixture 9.281.699 B standard/2.480.980 B compact. Raportul existent va afișa și metricile profilurilor în logurile CI, fără test nou. Google real și dispozitiv fizic rămân de validat. [FR04D](docs/advanced-evolution-ii/HANDOVER-FR04D.md) · [FR04E](docs/advanced-evolution-ii/HANDOVER-FR04E.md). Fără modificări runtime; producția HOLD.
+
+---
+
 # FR04C — Google Drive continuity · 13 decembrie 2026
 
 Izolate copiile cu metadate nevalide, fără blocarea copiilor valide și fără ștergeri; avertisment RO/EN și identificare prin slot/data-ora UTC. Protecțiile de integritate și reconciliere manuală păstrate. FR03C.1 și FR04A CI verde; noul test mock a trecut, CI nou și Google real rămân de confirmat. [HANDOVER-FR04C](docs/advanced-evolution-ii/HANDOVER-FR04C.md). Producția HOLD.
