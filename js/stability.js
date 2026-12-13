@@ -39,6 +39,47 @@ function showBlocked(text){
   document.getElementById('top').hidden=true;document.getElementById('dock').hidden=true;document.getElementById('view').replaceChildren(node);
   for(const d of document.querySelectorAll('dialog[open]'))try{d.close();}catch(_){}
 }
+// FR03A: browser-managed installation and optional persistent local storage.
+function createDeviceControls({storage,standalone,notify}){
+ let promptEvent=null,installed=false,installing=false,installState='idle',storageState=typeof storage?.persisted==='function'?'unknown':'unavailable',storageBusy=false,inspection=0;
+ const status=()=>Object.freeze({standalone:standalone(),installed,installAvailable:!!promptEvent&&!installed&&!standalone()&&!installing,installing,installState,storageState,storageBusy,canPersist:typeof storage?.persist==='function'&&storageState!=='granted'&&!storageBusy});
+ function offer(event){event.preventDefault();if(!installed){promptEvent=event;installState='idle';notify();}}
+ function didInstall(){installed=true;promptEvent=null;installState='accepted';notify();}
+ async function install(){
+  if(!status().installAvailable)return false;
+  const event=promptEvent;promptEvent=null;installing=true;installState='prompting';notify();
+  try{
+   const result=await event.prompt(),choice=result?.outcome?result:await event.userChoice;
+   if(!installed)installState=choice?.outcome==='accepted'?'accepted':choice?.outcome==='dismissed'?'dismissed':'failed';
+   return installed||installState==='accepted';
+  }catch(_){if(!installed)installState='failed';return installed;}
+  finally{installing=false;notify();}
+ }
+ async function inspect(){
+  if(storageBusy||typeof storage?.persisted!=='function')return storageState;
+  const rev=++inspection;
+  try{const granted=await storage.persisted();if(rev===inspection&&!storageBusy){storageState=granted?'granted':'bestEffort';notify();}}
+  catch(_){if(rev===inspection&&!storageBusy){storageState='unavailable';notify();}}
+  return storageState;
+ }
+ async function persist(){
+  if(!status().canPersist)return false;
+  inspection++;storageBusy=true;notify();
+  try{const granted=await storage.persist();storageState=granted?'granted':'denied';return !!granted;}
+  catch(_){storageState='unavailable';return false;}
+  finally{storageBusy=false;notify();}
+ }
+ return Object.freeze({status,offer,didInstall,install,inspect,persist});
+}
+const standaloneMedia=window.matchMedia('(display-mode: standalone)');
+let deviceStorage;try{deviceStorage=navigator.storage;}catch(_){}
+const device=createDeviceControls({storage:deviceStorage,standalone:()=>standaloneMedia.matches||navigator.standalone===true,notify:()=>window.dispatchEvent(new Event('mfw-device-status'))});
+window.MFWDevice=Object.freeze({status:device.status,install:device.install,inspect:device.inspect,persist:device.persist});
+window.addEventListener('beforeinstallprompt',device.offer);
+window.addEventListener('appinstalled',device.didInstall);
+const deviceModeChanged=()=>window.dispatchEvent(new Event('mfw-device-status'));
+if(standaloneMedia.addEventListener)standaloneMedia.addEventListener('change',deviceModeChanged);else standaloneMedia.addListener?.(deviceModeChanged);
+
 const otherTab=()=>words('Jocul este deschis în altă filă sau accesul la salvări a expirat. Închide celelalte file și reîncearcă.','MFW is open in another tab or save access has expired. Close other tabs and retry.');
 function lose(){if(!writer)return;writer=false;if(recoveryMode)try{pauseAuto23(false);stopReplay();}catch(_){}showBlocked(otherTab());}
 function lease(){try{return JSON.parse(localStorage.getItem(LEASE)||'null');}catch(_){return null;}}

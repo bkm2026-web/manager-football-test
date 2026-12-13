@@ -138,6 +138,29 @@
   const label=select.closest('label')||doc.querySelector('label[for="'+select.id+'"]');
   if(label){button.id=select.id+'-picker';if(label.htmlFor)label.htmlFor=button.id;}
  }
+ // FR03A: a collapsed optional subsection of the existing help dialog.
+ function deviceControls(body){
+  const device=root.MFWDevice;if(!device||!body)return;
+  let section=body.querySelector('[data-fr03-device]');
+  if(!section){
+   section=doc.createElement('details');section.dataset.fr03Device='';
+   const heading=doc.createElement('summary');heading.dataset.fr03DeviceTitle='';
+   const installStatus=doc.createElement('p');installStatus.className='r23-note';installStatus.dataset.fr03InstallStatus='';installStatus.setAttribute('role','status');
+   const install=doc.createElement('button');install.type='button';install.className='r23-btn';install.dataset.fr03Install='';install.addEventListener('click',()=>{void device.install();});
+   const storageStatus=doc.createElement('p');storageStatus.className='r23-note';storageStatus.dataset.fr03StorageStatus='';storageStatus.setAttribute('role','status');
+   const persist=doc.createElement('button');persist.type='button';persist.className='r23-btn';persist.dataset.fr03Persist='';persist.addEventListener('click',()=>{void device.persist();});
+   section.append(heading,installStatus,install,storageStatus,persist);body.append(section);
+   section.addEventListener('toggle',()=>{if(section.open)void device.inspect();});
+  }
+  const state=device.status();
+  section.querySelector('[data-fr03-device-title]').textContent=tr('Aplicație și stocare','App and storage');
+  const message=state.standalone?tr('MFW rulează ca aplicație instalată.','MFW is running as an installed app.'):state.installed?tr('Instalarea a fost confirmată de browser.','Installation was confirmed by the browser.'):state.installing?tr('Confirmă instalarea în browser.','Confirm installation in the browser.'):state.installState==='accepted'?tr('Cererea de instalare a fost acceptată.','Installation request was accepted.'):state.installState==='dismissed'?tr('Instalarea a fost anulată. Poți continua în browser.','Installation was cancelled. You can continue in the browser.'):state.installState==='failed'?tr('Instalarea nu a fost confirmată. Folosește meniul browserului dacă este disponibilă.','Installation was not confirmed. Use the browser menu if available.'):state.installAvailable?tr('Instalează MFW direct pe acest dispozitiv.','Install MFW directly on this device.'):tr('Pentru instalare, folosește opțiunea Instalare / Adaugă pe ecranul de pornire din meniul browserului, dacă este disponibilă.','To install, use Install / Add to Home Screen in the browser menu, if available.');
+  section.querySelector('[data-fr03-install-status]').textContent=message;
+  const install=section.querySelector('[data-fr03-install]');install.textContent=tr('Instalează MFW','Install MFW');install.hidden=!state.installAvailable&&!state.installing;install.disabled=!state.installAvailable;
+  const descriptions={unknown:tr('Protecția stocării locale nu a fost verificată.','Local storage protection has not been checked.'),granted:tr('Browserul a acordat stocare persistentă. Păstrează și un backup extern.','Browser granted persistent storage. Keep an external backup too.'),bestEffort:tr('Stocarea locală poate fi eliberată de browser. Păstrează un backup.','The browser may reclaim local storage. Keep a backup.'),denied:tr('Browserul nu a acordat stocare persistentă. Păstrează un backup.','Browser did not grant persistent storage. Keep a backup.'),unavailable:tr('Protecția persistentă nu a putut fi confirmată. Păstrează un backup.','Persistent protection could not be confirmed. Keep a backup.')};
+  section.querySelector('[data-fr03-storage-status]').textContent=descriptions[state.storageState]||descriptions.unknown;
+  const persist=section.querySelector('[data-fr03-persist]');persist.textContent=state.storageBusy?tr('Se verifică…','Checking…'):tr('Protejează stocarea locală','Protect local storage');persist.hidden=(!state.canPersist&&!state.storageBusy);persist.disabled=!state.canPersist;
+ }
  function compactEntry() {
   const entry=doc.getElementById('r23-entry');if(!entry)return;
   entry.classList.add('r251032-entry');
@@ -160,9 +183,9 @@
    const release=root.MFWRelease, state=release?.status();
    const text=state?.waiting?tr('Actualizare MFW','MFW update'):tr('Salvări și ajutor','Saves & help');
    if(help.textContent!==text)help.textContent=text;
+   const dialog=help.closest('.r249-careers')?.querySelector('dialog.r24112-menu-dialog');
+   const body=dialog?.querySelector('.r24112-dialog-content');
    if(release){
-    const dialog=help.closest('.r249-careers')?.querySelector('dialog.r24112-menu-dialog');
-    const body=dialog?.querySelector('.r24112-dialog-content');
     if(body){
      let area=body.querySelector('[data-r25105-release]');
      if(!area){area=doc.createElement('section');area.dataset.r25105Release='';const status=doc.createElement('p');status.className='r23-note';status.dataset.r25105Status='';status.setAttribute('role','status');const action=doc.createElement('button');action.type='button';action.className='r23-btn';action.dataset.r25105Update='';action.addEventListener('click',async()=>{const current=release.status();if(current.waiting){dialog.close();await release.apply();}else{await release.check();}schedule();});area.append(status,action);body.append(area);}
@@ -171,6 +194,7 @@
      const action=area.querySelector('[data-r25105-update]');action.textContent=state.waiting?tr('Actualizează MFW','Update MFW'):tr('Verifică actualizări','Check updates');action.disabled=state.updating||state.state==='checking';
     }
    }
+   deviceControls(body);
   }
  }
  function refresh() {
@@ -190,7 +214,7 @@
   }
   new root.MutationObserver(schedule).observe(doc.documentElement,{attributes:true,attributeFilter:['lang','data-mf-interface']});
   doc.addEventListener('change',event=>{if(event.target.closest?.('.mf-language-bar'))schedule();});
-  root.addEventListener('resize',measure);root.addEventListener('mfw-release-status',schedule);
+  root.addEventListener('resize',measure);root.addEventListener('mfw-release-status',schedule);root.addEventListener('mfw-device-status',schedule);
  }
  root.MFWStartWorkspace=Object.freeze({refresh,closePicker,openSettings,closeSettings});
  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();
