@@ -46,7 +46,7 @@ init="""(() => {
   return Promise.all(records.map(async r=>({raw:await hash(r.raw),previous:await hash(r.previous)})));
  };
 })();"""
-cloud={};calls=[];flags={'corrupt':None,'deny':False};counter=0
+cloud={};calls=[];flags={'corrupt':None,'deny':False,'badMetadata':False};counter=0
 def response(value,status=200,media=False):
  return {'status':status,'body':value if media else json.dumps(value,ensure_ascii=False),'type':'text/plain;charset=utf-8' if media else 'application/json;charset=utf-8'}
 def drive(source,req):
@@ -68,7 +68,10 @@ def drive(source,req):
   key=u.split('/')[-1].split('?')[0];payload=cloud[key]['payload']
   return response(payload+('x' if flags['corrupt']==key else ''),media=True)
  if 'spaces=appDataFolder' in u:
-  return response({'files':[x['row'] for x in cloud.values()] if 'appProperties' in u else [],'incompleteSearch':False})
+  rows=[x['row'] for x in cloud.values()] if 'appProperties' in u else []
+  if 'appProperties' in u and flags['badMetadata'] and rows:
+   rows.append({**rows[0],'id':'qa_invalid','size':'0'})
+  return response({'files':rows,'incompleteSearch':False})
  raise AssertionError('unexpected Drive path')
 def fixture():
  code="""const C=require('./js/r23-career.js'),S=require('./js/r23-slots.js');
@@ -119,14 +122,19 @@ try:
    ra=records(a);rb=records(b);assert [x['raw'] for x in ra]==[original,advanced,None];assert [x['raw'] for x in rb]==[None,other,None]
    da=open_cloud(a);db=open_cloud(b,True)
    select(da,'local',1);action(da,'upload','uploaded');assert len(cloud)==1 and records(a)==ra
-   select(db,'local',1);action(db,'list','listed');select(db,'remote','qa_1')
+   flags['badMetadata']=True
+   select(db,'local',1);action(db,'list','listed')
+   assert db.locator('[data-fr04c-skipped="1"]').count()==1
+   assert db.locator('[data-fr02-remote-copy] option[value="qa_invalid"]').count()==0
+   select(db,'remote','qa_1');flags['badMetadata']=False
    flags['corrupt']='qa_1';action(db,'restore','error');assert records(b)==rb
    flags['corrupt']=None;action(db,'restore','restored');assert [x['raw'] for x in records(b)]==[original,other,None]
    action(db,'compare','compared');assert db.locator('[data-fr02-comparison="identical"]').count()==1
    assert db.locator('[data-fr02-google-action="reconcile"]').count()==0
    ok('Two native IndexedDB profiles: verified upload, corrupt download blocked, exact empty-slot restore, identical comparison')
    select(da,'local',2);action(da,'upload','uploaded');assert len(cloud)==2 and records(a)==ra
-   action(db,'list','listed');select(db,'remote','qa_2');action(db,'compare','compared')
+   action(db,'list','listed');assert db.locator('[data-fr04c-skipped]').count()==0
+   select(db,'remote','qa_2');action(db,'compare','compared')
    assert db.locator('[data-fr02-comparison="different"]').count()==1
    flags['deny']=True;action(db,'reconcile','error');assert [x['raw'] for x in records(b)]==[original,other,None]
    flags['deny']=False;action(db,'compare','compared');action(db,'reconcile','reconciled')

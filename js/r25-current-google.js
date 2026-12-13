@@ -64,8 +64,8 @@ async function boundedText(r){
  catch(e){try{await reader.cancel();}catch(_){}throw e;}finally{reader.releaseLock();}
 }
 function create({fetcher,online=()=>true,now=()=>Date.now(),abort=()=>new AbortController(),codec=null,hash=digest,bytes=measure,readText=boundedText,uuid=()=>crypto.randomUUID()}){
- let auth=null,generation=0,known=new Map(),plans=new WeakMap();
- function disconnect(){generation++;auth=null;known.clear();plans=new WeakMap();}
+ let auth=null,generation=0,known=new Map(),plans=new WeakMap(),skipped=0;
+ function disconnect(){generation++;auth=null;known.clear();plans=new WeakMap();skipped=0;}
  function account(){
   if(!auth)return null;
   if(auth.expires<=now()){disconnect();return null;}
@@ -105,17 +105,22 @@ function create({fetcher,online=()=>true,now=()=>Date.now(),abort=()=>new AbortC
  }
  function access(){if(!account()||!codec)fail('cloudAuth');return {a:auth,gen:generation};}
  async function copies(){
-  const {a,gen}=access(),rows=new Map(),pages=new Set();let page='';
+  const {a,gen}=access(),rows=new Map(),pages=new Set(),seen=new Set();let page='',invalid=0;
   do{
    if(pages.has(page)||pages.size>=10)fail('cloudList');pages.add(page);
    const q=new URLSearchParams({spaces:'appDataFolder',q:"trashed = false and appProperties has { key='mf' and value='"+MARK+"' }",fields:'nextPageToken,incompleteSearch,files('+FIELDS+')',pageSize:'100'});
    if(page)q.set('pageToken',page);
    const v=await get(API+'?'+q,a,gen);
    if(v?.incompleteSearch||!Array.isArray(v?.files)||v.nextPageToken&&typeof v.nextPageToken!=='string')fail('cloudList');
-   for(const f of v.files){const d=row(f);if(rows.has(d.id))fail('cloudList');rows.set(d.id,d);}
+   for(const f of v.files){
+    // A malformed individual backup must not make unrelated, valid backups inaccessible.
+    if(typeof f?.id==='string'){if(seen.has(f.id))fail('cloudList');seen.add(f.id);}
+    let d;try{d=row(f);}catch(e){if(e?.message!=='cloudCorrupt')throw e;invalid++;continue;}
+    rows.set(d.id,d);
+   }
    page=v.nextPageToken||'';
   }while(page);
-  guard(a,gen);known=rows;
+  guard(a,gen);known=rows;skipped=invalid;
   return [...rows.values()].sort((x,y)=>y.createdTime.localeCompare(x.createdTime)||x.id.localeCompare(y.id));
  }
  async function checked(d,a,gen){
@@ -175,7 +180,8 @@ function create({fetcher,online=()=>true,now=()=>Date.now(),abort=()=>new AbortC
   await bridge.replace(p.slot,p.expected,remote);
   return backup;
  }
- return Object.freeze({connect,verify,disconnect,account,copies,upload,download,compare,reconcile});
+ function skippedCopies(){return account()?skipped:0;}
+ return Object.freeze({connect,verify,disconnect,account,copies,skippedCopies,upload,download,compare,reconcile});
 }
 function authorize(oauth,id){
  if(!configured(id)||typeof oauth?.initTokenClient!=='function')return Promise.reject(Error('cloudConfig'));
@@ -285,13 +291,17 @@ function open(trigger,bridge=null){
   const refresh=action('list','Vezi copiile Drive','View Drive backups',()=>transferRun(async()=>{
    message('checking','Se verifică lista Drive…','Checking Drive backups…');
    comparison=null;remoteRows=null;remoteId='';remoteRows=await client.copies();
-   message('listed',remoteRows.length?'Alege copia pe care vrei să o restaurezi.':'Nu există copii Advanced în Drive.',remoteRows.length?'Choose the backup to restore.':'No Advanced backups in Drive.');
+   message('listed',remoteRows.length?'Alege copia pe care vrei să o restaurezi.':client.skippedCopies()?'Nu există copii valide disponibile.':'Nu există copii ale carierei în Drive.',remoteRows.length?'Choose the backup to restore.':client.skippedCopies()?'No valid backups available.':'No career backups in Drive.');
   }));
   transfer.append(save,refresh);
+  if(remoteRows!==null&&client.skippedCopies()){
+   const warning=doc.createElement('p');warning.className='r23-note';warning.dataset.fr04cSkipped=String(client.skippedCopies());
+   warning.textContent=tr('Copii omise din cauza metadatelor nevalide: ','Backups omitted because of invalid metadata: ')+client.skippedCopies()+'. '+tr('Nu au fost șterse.','They were not deleted.');transfer.append(warning);
+  }
   if(remoteRows?.length){
    const remote=doc.createElement('select');remote.dataset.fr02RemoteCopy='';remote.disabled=busy;
    option(remote,'',tr('Alege copia','Choose backup'));
-   for(const r of remoteRows)option(remote,r.id,r.name+' · '+r.createdTime.slice(0,10));
+   for(const r of remoteRows)option(remote,r.id,r.name+' · #'+r.slot+' · '+new Date(r.createdTime).toISOString().slice(0,19).replace('T',' ')+' UTC');
    if(!remoteRows.some(r=>r.id===remoteId))remoteId='';
    remote.value=remoteId;remote.addEventListener('change',()=>{remoteId=remote.value;comparison=null;paintTransfer(client.account());});
    field(tr('Copie Google Drive','Google Drive backup'),remote);

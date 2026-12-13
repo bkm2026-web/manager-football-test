@@ -1,3 +1,9 @@
+# FR04C — Google Drive continuity · 13 decembrie 2026
+
+Izolate copiile cu metadate nevalide, fără blocarea copiilor valide și fără ștergeri; avertisment RO/EN și identificare prin slot/data-ora UTC. Protecțiile de integritate și reconciliere manuală păstrate. FR03C.1 și FR04A CI verde; noul test mock a trecut, CI nou și Google real rămân de confirmat. [HANDOVER-FR04C](docs/advanced-evolution-ii/HANDOVER-FR04C.md). Producția HOLD.
+
+---
+
 # FR04B — List density and position · 13 decembrie 2026
 
 Lot/Transferuri: eliminat spațiul redundant dintre rânduri și separat scroll-ul pe filtre/ordonări, inclusiv orizontal; îmbunătățit auditul CX existent pentru măsurători reale. Testul funcției de scroll a trecut pe sursa exactă; CI și verificarea vizuală rămân de confirmat. Detalii: [HANDOVER-FR04B](docs/advanced-evolution-ii/HANDOVER-FR04B.md). Producția HOLD.
