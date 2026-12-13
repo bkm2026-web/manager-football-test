@@ -21,7 +21,7 @@ test('FR03A: persistence is opt-in; denied and granted states truthful, stale in
  granted=true;assert.equal(await d.persist(),true);assert.equal(requests,2);assert.equal(d.status().storageState,'granted');
  complete(false);await checking;assert.equal(d.status().storageState,'granted');assert.equal(d.status().canPersist,false);
 });
-test('FR03A: installation identity, landscape and scope remain stable',()=>{
+test('FR03A: installation identity and scope remain stable; recovery can rotate',()=>{
  const m=JSON.parse(readFileSync(new URL('../manifest.webmanifest',import.meta.url),'utf8'));
- assert.equal(m.id,m.start_url);assert.equal(m.scope,'./');assert.equal(m.orientation,'landscape');assert.equal(m.display,'standalone');
+ assert.equal(m.id,m.start_url);assert.equal(m.scope,'./');assert.equal(m.orientation,'any');assert.equal(m.display,'standalone');
 });

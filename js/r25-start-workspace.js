@@ -178,7 +178,7 @@
    section.append(heading,note,link);body.append(section);
   }
   setText(section.querySelector('[data-mfw-r22-title]'),tr('Cariere din versiunile anterioare (R22)','Careers from older versions (R22)'));
-  setText(section.querySelector('[data-mfw-r22-note]'),tr('Sloturile noi sunt separate: o carieră R22 nu este convertită automat. Verifică și exportă salvările vechi în modul de recuperare. Deschiderea acestuia poate actualiza salvarea istorică prin rutina existentă; păstrează o copie de siguranță. Nu șterge datele site-ului.','The new slots are separate: an R22 career is not automatically converted. Check and export older saves in recovery mode. Opening it may update a historical save through the existing load routine; keep a backup. Do not clear site data.'));
+  setText(section.querySelector('[data-mfw-r22-note]'),tr('Sloturile noi sunt separate: o carieră R22 nu este convertită automat. Verifică și exportă salvările vechi în modul de recuperare. Deschiderea acestuia poate actualiza salvarea istorică prin rutina existentă; păstrează o copie de siguranță. Poți roti telefonul în portrait pentru export. Nu șterge datele site-ului.','The new slots are separate: an R22 career is not automatically converted. Check and export older saves in recovery mode. Opening it may update a historical save through the existing load routine; keep a backup. You can rotate to portrait for export. Do not clear site data.'));
   setText(section.querySelector('[data-mfw-r22-open]'),tr('Deschide recuperarea R22','Open R22 recovery'));
  }
  function legacyRecoveryReturn(){
@@ -199,7 +199,19 @@
     }catch(_){back.disabled=false;root.alert(tr('Salvarea R22 nu a fost confirmată. Exportă copia și reîncearcă.','The R22 save could not be confirmed. Export a copy and retry.'));}
    });
   }
+  let exportButton=doc.querySelector('[data-mfw-r22-export]');
+  if(!exportButton){
+   exportButton=doc.createElement('button');exportButton.type='button';
+   exportButton.className='r251032-global-trigger';
+   exportButton.dataset.mfwR22Export='';exportButton.dataset.mfStatic='';
+   // Route through the existing legacy file preparation/download/slot selector.
+   exportButton.dataset.transfer2912='export';
+  }
+  if(exportButton.parentElement!==host)host.append(exportButton);
   if(back.parentElement!==host)host.append(back);
+  setText(exportButton,tr('Exportă R22','Export R22'));
+  const exportLabel=tr('Exportă cariera R22','Export R22 career');
+  exportButton.title=exportLabel;setAttr(exportButton,'aria-label',exportLabel);
   setText(back,tr('MFW actual','Current MFW'));
   const label=tr('Revino la MFW actual','Return to current MFW');
   back.title=label;setAttr(back,'aria-label',label);

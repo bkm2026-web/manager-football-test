@@ -85,7 +85,7 @@ try:
     origin=f'http://127.0.0.1:{server.server_port}'
     with sync_playwright() as pw:
         browser=pw.chromium.launch(headless=True,executable_path=os.environ.get('MF_CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox','--disable-background-networking'])
-        ctx=browser.new_context(viewport={'width':1366,'height':768},locale='ro-RO',service_workers='allow',reduced_motion='reduce')
+        ctx=browser.new_context(viewport={'width':1366,'height':768},locale='ro-RO',service_workers='allow',reduced_motion='reduce',accept_downloads=True)
         ctx.add_init_script("if(!localStorage.getItem('mf.global.language.v1'))localStorage.setItem('mf.global.language.v1','ro')")
         ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin+'/') else route.abort())
         p=ctx.new_page()
@@ -158,17 +158,40 @@ try:
         back=p.locator('#top:not([hidden]) > [data-mfw-r22-return]')
         assert p.locator('[data-mfw-r22-return]').count()==1
         back.wait_for(state='visible')
-        for viewport in [{'width':1366,'height':768},{'width':812,'height':369}]:
+        export_button=p.locator('#top:not([hidden]) > [data-mfw-r22-export]')
+        assert p.locator('[data-mfw-r22-export]').count()==1
+        for viewport in [{'width':1366,'height':768},{'width':812,'height':369},{'width':369,'height':812}]:
             p.set_viewport_size(viewport)
-            back.wait_for(state='visible')
-            rect=back.bounding_box()
-            assert rect and rect['height']>=43.5 and rect['width']>=43.5,rect
-            assert rect['x']>=-1 and rect['x']+rect['width']<=viewport['width']+1,rect
-            assert rect['y']>=-1 and rect['y']+rect['height']<=viewport['height']+1,rect
-        p.screenshot(path=str(out.parent/'r22-return-landscape.png'))
-        p.set_viewport_size({'width':1366,'height':768})
+            assert not p.locator('#mf-landscape-gate').is_visible()
+            for control in [back,export_button]:
+                control.wait_for(state='visible')
+                rect=control.bounding_box()
+                assert rect and rect['height']>=43.5 and rect['width']>=43.5,rect
+                assert rect['x']>=-1 and rect['x']+rect['width']<=viewport['width']+1,rect
+                assert rect['y']>=-1 and rect['y']+rect['height']<=viewport['height']+1,rect
+        export_button.click()
+        dialog=p.locator('#mfTransfer2912[open]')
+        dialog.wait_for(state='visible')
+        dialog.locator('#mfTransferPrepare2912').click()
+        dialog.locator('#mfTransferFormat2912').select_option('json')
+        with p.expect_download() as downloaded:
+            dialog.locator('#mfTransferLink2912').click()
+        file=downloaded.value
+        assert file.suggested_filename.endswith('.json')
+        raw=Path(file.path()).read_text(encoding='utf-8')
+        downloaded_state=p.evaluate("""raw=>{const s=parseCareer177(raw);validateSave(s);return {name:s.teams[0].name,season:s.season,step:s.stepN,budget:s.club.budget,ids:s.squad.map(x=>x.id)};}""",raw)
+        assert all(downloaded_state[k]==expected[k] for k in ['name','season','step','budget','ids'])
+        p.screenshot(path=str(out.parent/'r22-portrait-export.png'))
+        dialog.locator('#mfTransferClose2912').click()
+        assert fingerprint(p)==expected and current_db(p)==saved_current
+        ok('R22 supports portrait and landscape; actual direct export download in portrait validates with unchanged current records')
         back.click()
+        p.locator('#mf-landscape-gate[open]').wait_for(state='visible')
+        assert not p.locator('#r23-entry').is_visible()
+        p.set_viewport_size({'width':1366,'height':768})
         ready_current(p)
+        assert not p.locator('#mf-landscape-gate').is_visible()
+        assert p.locator('[data-mfw-r22-export],[data-mfw-r22-return]').count()==0
         assert current_db(p)==saved_current
         assert p.locator('#r23-entry .r249-saved').count()==1
         ok('Return to current MFW preserves confirmed current career while offline')

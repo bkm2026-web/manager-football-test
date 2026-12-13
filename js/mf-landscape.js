@@ -4,6 +4,18 @@
  'use strict';
  const gate=document.getElementById('mf-landscape-gate'),action=document.getElementById('mf-rotate-action'),language=document.getElementById('mf-language');
  if(!gate||!action)return;
+ // R22 is an explicit legacy support route, not a current playable workspace.
+ // The installed manifest is orientation-neutral; Advanced alone locks landscape.
+ if(new URLSearchParams(location.search).get('recovery')==='1'){
+  const releaseOrientation=()=>{
+   delete document.documentElement.dataset.mfOrientation;
+   if(gate.open)gate.close();
+   try{screen.orientation?.unlock?.();}catch{/* Platform owns the physical lock. */}
+  };
+  releaseOrientation();
+  window.addEventListener('pageshow',releaseOrientation);
+  return;
+ }
  const portrait=matchMedia('(orientation: portrait)');
  let priorFocus=null,lastLanguage=null,frame=0,locking=false;
  const restorable=el=>el instanceof HTMLElement&&el!==document.body&&el!==document.documentElement&&!gate.contains(el);
