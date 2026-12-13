@@ -27,3 +27,11 @@ test('UAT11 existing unsigned career gets only future receipts; no duplicate or 
  assert.deepEqual(s.finance.entries.slice(0,ledger.length),ledger);
  assert.equal(events(s).length,1);assert.ok(receipts(s).length>0);assert.ok(receipts(s).every(e=>e.day>day));
 });
+
+test('UAT11 renewed Basic after rollover when manager makes no choice',()=>{
+ let s=make();while(s.phase==='ready')s=advance(s);
+ while(C.worldView(s).next.length){s=go(s,'cup-open',{kind:C.worldView(s).next[0]});while(s.world.current.status!=='complete'){const phase=s.world.current.status;s=go(s,phase==='ready'?'cup-kickoff':phase==='live'?'cup-advance':'cup-next',phase==='report'?{}:{mode:'full'});}}
+ assert.equal(events(s).length,1);const first=structuredClone(events(s)[0]);s=go(s,'season');assert.equal(C.clubBasic(s).sponsor,null);assert.equal(events(s).length,1);
+ if(s.world?.current?.kind==='national-super'){assert.ok(C.cupFixture(s));s=go(s,'cup-kickoff',{mode:'full'});}else{s=C.commandCurrent(s,action(s));}
+ assert.equal(events(s).length,2);assert.deepEqual(events(s)[0],first);assert.equal(events(s)[1].plan,'local');assert.ok(events(s)[1].day>=366);assert.equal(C.pack(C.unpack(C.pack(s))),C.pack(s));
+});

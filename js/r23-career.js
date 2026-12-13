@@ -683,8 +683,8 @@ function command(input,action,currentPolicy=false){if(input?.unifiedMatchVersion
   if(a.keeperSupport!==1||s.teamShapeVersion!==1||s.matchEvolution!==1||!league)throw Error('keeperSupport');
   s.keeperSupportVersion=1;
  }
- // UAT11: the first sporting advance signs Basic only if no current-season contract exists.
- if(currentPolicy&&((['start','kickoff','bye'].includes(a.type)&&s.phase==='ready'&&!s.world?.current)||(a.type==='cup-kickoff'&&s.world?.current?.status==='ready')))H.ensureSponsor(s);
+ // UAT11/12: league advance or opening national Super Cup; historical post-league cup replay must remain exact.
+ if(currentPolicy&&((['start','kickoff','bye'].includes(a.type)&&s.phase==='ready'&&!s.world?.current)||(a.type==='cup-kickoff'&&s.phase==='ready'&&s.round===0&&s.world?.current?.kind==='national-super'&&s.world.current.status==='ready')))H.ensureSponsor(s);
  if(['market-propose','market-counter','market-cancel'].includes(a.type)){T.evolutionCommand(s,a);}else if(a.type==='academy-training'||a.type==='academy-lineup'){youthCommand(s,a);}else if(a.type==='advanced-enable'){activateAdvanced(s);}else if(a.type==='world-enable'){D.enableWorld(s);}else if(['scout-enable','scout-order'].includes(a.type)){T.scoutCommand(s,a);}else if(a.type==='market-advanced-enable'){T.enableNegotiation(s);}else if(a.type==='match-engine-enable'){if(!matchEngineBoundary(s))throw Error('matchEngine');s.matchEngineVersion=1;}else if(['academy-start','academy-promote'].includes(a.type))academyCommand(s,a);else if(a.type==='enable-registration')B.enableRegistration(s);else if(a.type==='registration-set')B.registrationCommand(s,a);else if(a.type==='enable-terms')T.enableTerms(s);else if(a.type==='enable-roster')T.enableRoster(s);else if(a.type==='enable-management'||['management-captain','management-delegate','management-read','management-scout'].includes(a.type))managementCommand(s,a);
  else if(typeof a.type==='string'&&a.type.startsWith('cup-'))cupCommand(s,a);
  else if(a.type==='enable-basic'){B.enable(s);}

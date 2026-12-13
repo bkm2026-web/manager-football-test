@@ -1969,3 +1969,17 @@ html body.mf-manager-only #r23-panel #r246-sponsors .mfw-uat11-offers>.mfw-cx3-s
 html body.mf-manager-only #r23-panel #r246-sponsors .mfw-uat11-offers>.mfw-cx3-sponsor-offer>.r23-btn{width:100%!important;max-width:none!important;min-height:44px!important}
 body.mf-manager-only #r23-panel #r246-sponsors .mfw-uat11-terms{margin:2px 0!important;gap:1px!important}
 body.mf-manager-only #r23-panel #r246-sponsors [data-uat11-policy],body.mf-manager-only #r23-panel #r246-sponsors [data-uat11-locked]{margin:3px 0!important;font-size:.74rem;line-height:1.2}
+
+/* UAT12: compact finance summary and expandable recurring detail. */
+body.mf-manager-only #r23-panel .mfw-uat12-cash{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr));gap:4px 8px;align-items:start}
+body.mf-manager-only #r23-panel .mfw-uat12-cash>div{display:grid;min-width:0;gap:2px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+body.mf-manager-only #r23-panel .mfw-uat12-cash small{font-size:.72rem;color:var(--muted)}
+body.mf-manager-only #r23-panel .mfw-uat12-cash .r23-budget{font-size:clamp(1rem,2vw,1.65rem)!important}
+body.mf-manager-only #r23-panel .mfw-uat12-cash b{font-size:1rem}
+body.mf-manager-only #r23-panel .mfw-uat12-breakdown{min-width:0;border-top:1px solid var(--line);font-size:.78rem}
+body.mf-manager-only #r23-panel .mfw-uat12-breakdown>summary{min-height:44px;align-content:center;cursor:pointer}
+body.mf-manager-only #r23-panel .mfw-uat12-breakdown .r24121-money-breakdown{margin:3px 0}
+body.mf-manager-only #r23-panel .mfw-uat12-breakdown .r24121-money-breakdown>div{padding:3px 0;gap:5px}
+
+body.mf-manager-only #r23-panel .mfw-uat12-projection{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr));gap:3px 6px;font-size:.72rem;line-height:1.2;font-variant-numeric:tabular-nums}
+body.mf-manager-only #r23-panel .mfw-uat12-projection span{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}

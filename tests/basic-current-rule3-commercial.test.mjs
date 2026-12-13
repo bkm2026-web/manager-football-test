@@ -26,7 +26,9 @@ test('Commercial: three alternatives, actual calendar comparison, locked terms a
  assert.equal(C.pack(s),raw);assert.equal(F.outlook(a).receipts-F.outlook(s).receipts,q.dues*(200+r));
 });
 test('Commercial: actual gate, no away/retroactive receipt, locked rates, existing services coexist',()=>{
- let s=make();s=go(s,'club-invest',{target:'services'});while(!C.clubBasic(s).services.pending.ready)s=round(s);s=go(s,'club-complete',{project:C.clubBasic(s).services.pending.id});
+ // Recreate a pre-UAT11 unsigned career to verify late-signing and historical receipts, not an impossible new-career policy state.
+ let s=make();s=go(s,'club-invest',{target:'services'});while(!C.clubBasic(s).services.pending.ready){s=C.command(s,C.fixture(s)?{type:'kickoff',mode:'full',assistantMode:'auto'}:{type:'bye'});s=C.command(s,{type:'next'});}s=go(s,'club-complete',{project:C.clubBasic(s).services.pending.id});
+ assert.equal(C.clubBasic(s).sponsor,null);
  assert.ok(s.finance.entries.some(e=>e.kind==='gate'));const pre=s,rate=200+C.clubBasic(s).reputation;
  s=sign(s);assert.equal(receipt(s).length,0);let home=0,away=0,control=pre;
  while(s.phase==='ready'&&(!home||!away)){
