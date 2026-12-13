@@ -146,7 +146,27 @@ try:
     assert raw(p)==before
     nav(p,'home')
     home.locator('[data-ax12-home-mode]').tap()
-    p.locator('[data-ax12-mode]:visible').wait_for()
+    mode=p.locator('[data-ax12-mode]:visible')
+    mode.wait_for()
+    tools=mode.locator('xpath=ancestor::section[@id="r24101-tools"][1]')
+    assert tools.locator('[data-r247d-captain]').count()==1
+    captain_info=tools.locator('.mfw-cx3-info').first
+    assert captain_info.locator('summary').inner_text()==('Ce rol are căpitanul?' if lang=='ro' else 'What does the captain do?')
+    assert not captain_info.evaluate('e=>e.open')
+    captain_info.locator('summary').tap()
+    assert captain_info.evaluate('e=>e.open')
+    assert '106%' in captain_info.inner_text()
+    captain_info.locator('summary').tap()
+    # FR01D: the details are a real modal. Return through its visible Back,
+    # never try tapping the inert main navigation behind a modal.
+    for _ in range(3):
+     dialogs=p.locator('#r23-panel dialog.r24112-dialog[open]')
+     if not dialogs.count():break
+     key=dialogs.last.get_attribute('data-r24112-key')
+     top=p.locator(f'#r23-panel dialog[data-r24112-key="{key}"]')
+     top.locator(':scope > header > button').tap()
+     top.locator('xpath=self::dialog[@open]').wait_for(state='hidden')
+    assert p.locator('#r23-panel dialog.r24112-dialog[open]').count()==0
     assert raw(p)==before
     nav(p,'finance')
     finance=p.locator('[data-r24-finance]')
