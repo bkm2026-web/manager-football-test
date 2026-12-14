@@ -1,3 +1,13 @@
+# GSCM-05 — Activation preflight (partial, 2026-12-14)
+
+Test only. GSCM-03 GitHub Actions run 49279967477: all six 10-season paired cohorts completed, 120 career-seasons (opening-only vs opening+recurring, seed 42). Runner checks ledger reconciliation, nonnegative cash and exact same-arm pack/unpack per season; not cross-policy compatibility. All 60 paired rows show zero peak user arrears and zero ending AI debt. S10 cash (EUR, opening-only → ecosystem): AND steady 91316→49541, prudent 24018→14317; ROU steady 120309→99381, prudent 17661→35277; CAN steady 44006→61757, prudent 2232→10439. AND prudent cumulative purchases 3→1, projects 6→5, refused actions 9→15; runner voluntarily retains three expense periods, not a game rule. Sporting trajectories may differ. Seed 42 and three nations are not universal balance evidence.
+
+Added .github/workflows/gscm-activation-preflight.yml (commit b8b47c540f93911276fff0352dacdafee069c5c5): five paired first-season holdouts, seed 73, prudent, AND/ROU/CAN/NGA/ENG; validates coverage, reports playability differences, preserves artifacts. Results pending; no runtime changes, no activation, no production deployment.
+
+GSCM-04 run 49280324302: full functional/PWA inventory PASS, practical UI FAIL: live coach dialog timeout, campus confirmation missing expected upkeep/risk text, energy label/bar mismatch across 16 profiles. Fix separately without weakening meaningful checks. 70/30 not measured in that final audit. Activation HOLD: review holdouts, reconcile opening reserve against recurring costs, version policy on new careers only, audit all transaction/replay paths and verify legacy byte-exact roundtrips; no automatic migration or mandatory reserve. Keep one sporting engine and simple RO/EN finance UX.
+
+---
+
 # GSCM-04 — Simple financial decisions
 Date: 2026-12-14. [Detailed handover](docs/advanced-evolution-ii/HANDOVER-GSCM-04-SIMPLE-FINANCE.md). Owner product rule: economic depth in the engine, plain financial decision UX. Three advisory states and one concise confirmation now integrated into current UI; unchanged full spendable cash and reserve, no new menus/financial rules. Targeted RO/EN tests and PWA integrity PASS; full CI/browser acceptance pending. GSCM-03 candidate remains isolated; production HOLD.
 
