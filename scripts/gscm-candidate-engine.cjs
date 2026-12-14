@@ -35,6 +35,16 @@ function fromSources(source,{extension}={}){
   model=buildModel(Catalog,F,Q);
   return {C:load('r23-career'),M:load('r23-match'),Catalog,F,Q,model};
  }
- const baseline=instance(false),candidate=instance(true);if(!extension)return {baseline,candidate};const {transform,policy}=extension(baseline);return {baseline,candidate,ecosystem:instance(true,transform,policy),policy};
+ const baseline=instance(false),candidate=instance(true);if(!extension)return {baseline,candidate};
+ const {transform,policy}=extension(baseline);
+ // Once the calibrated recurring policy is in the real engine, the same
+ // test harness drives that exact runtime, not a second production engine.
+ if(source['r23-career'].includes('globalEconomyVersion===1')){
+  const actual=instance(false),activate=s=>({...s,globalEconomyVersion:1});
+  const C=Object.freeze({...actual.C,createCurrent:opts=>actual.C.createCurrent({...opts,globalCapitalVersion:1,globalEconomyVersion:1})});
+  const F=Object.freeze({...actual.F,leagueTerms:(tier,clubs,upkeep=0,s)=>actual.F.leagueTerms(tier,clubs,upkeep,s?.country?activate(s):s)});
+  return {baseline,candidate,ecosystem:{...actual,C,F},policy};
+ }
+ return {baseline,candidate,ecosystem:instance(true,transform,policy),policy};
 }
 module.exports={loadEngines,fromSources};

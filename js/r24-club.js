@@ -1,6 +1,283 @@
 /* Club Basic: one financial ledger, durable sporting events, deterministic development. */
 (function(root,factory){const n=typeof module!=='undefined'&&module.exports;const api=factory(n?require('./r24-calendar.js'):root.MFWCalendar);if(n)module.exports=api;else root.MFWClub=api;})(globalThis,function(B){
 'use strict';
+// GSCM-03 calibrated recurring policy v1. Frozen factors, not live economic data.
+// This table is immutable for all careers bearing globalEconomyVersion:1.
+// Every historic operation and contract replays the original career's policy.
+const GSCM_NATIONS=Object.freeze({
+ "ROU":[1.0609798109576913,0.9991127938789373,1.1352281297582665],
+ "ENG":[1.1700798817306013,1.0202667098347773,1.353506748686077],
+ "ESP":[1.15173633346718,1.0141444901107866,1.3220169562383444],
+ "ITA":[1.1570492529676393,1.0202667098347773,1.316016895920701],
+ "GER":[1.1911765101108438,1.0370122167615543,1.3551492603198962],
+ "FRA":[1.1550944374873195,1.021750774485209,1.305332043031868],
+ "POR":[1.0931446070768582,1.0043378784178765,1.1975664049335417],
+ "NED":[1.180669552435186,1.0518290748066228,1.269036143084008],
+ "BEL":[1.14120694378992,1.0370122167615543,1.2138716672066183],
+ "TUR":[1.0665508728832542,0.9936419719639411,1.1647367479451596],
+ "CZE":[1.0761193396895945,1.0125646503000834,1.1301709963081108],
+ "GRE":[1.039548572543783,0.9898442401951264,1.1127378301013273],
+ "POL":[1.04957835374426,1.0026219060637405,1.0984638876445412],
+ "DEN":[1.1402060211952074,1.0470728634184903,1.175872757525493],
+ "NOR":[1.1751246910759714,1.069340479596821,1.187758594885938],
+ "SUI":[1.1668174649984575,1.0630328108474965,1.1888149022678507],
+ "AUT":[1.1215219631180404,1.0370122167615543,1.1625487042159206],
+ "ISR":[1.0614096838029154,1.0125646503000834,1.0957398350508072],
+ "SCO":[1.0969848247637002,1.0202667098347773,1.1564785510485134],
+ "CRO":[1.05078607190049,1.0008805101017346,1.1063491538822927],
+ "CYP":[1.0650578836450004,1.021750774485209,1.0759893772737101],
+ "SRB":[0.9730912120511084,0.9662607012634457,1.034167664202364],
+ "SWE":[1.1018518864373337,1.0343703407432787,1.122416229384863],
+ "HUN":[1.0354902847030785,0.9991127938789373,1.077131081337876],
+ "UKR":[0.9041874094042182,0.9254895596537936,0.9965691227740359],
+ "SVN":[1.0385664534847787,1.0125646503000834,1.0448091939546518],
+ "AZE":[0.9159154471573616,0.9450541631269433,0.9761080248823635],
+ "BUL":[0.9940707282293599,0.9859147446683465,1.025866817042714],
+ "SVK":[1.013985991868444,0.9973178100238254,1.0359815008817428],
+ "KAZ":[0.9774528130531256,0.9838971474431363,0.9980838764368214],
+ "MDA":[0.8492965979153243,0.9254895596537936,0.9064260030769722],
+ "ARM":[0.8776579959250372,0.9389673023551957,0.9243043331016874],
+ "IRL":[1.178044709459087,1.0981048607253046,1.0875412932295383],
+ "BIH":[0.9010760001893297,0.9450541631269433,0.950335058596736],
+ "LAT":[0.9624698274419898,0.9878966285496057,0.9594577017752077],
+ "FIN":[1.0420633300785944,1.0246666901875592,1.0166890977168825],
+ "FRO":[1.05419779795192,1.0470728634184903,0.9752675662687333],
+ "KOS":[0.8263767806707469,0.9217908744265564,0.8795044378748256],
+ "ISL":[1.076016879345075,1.04947220439392,1.0140887230205697],
+ "MKD":[0.8841619538238517,0.9507860466674103,0.9102446424212729],
+ "GEO":[0.9047090161535731,0.9535332363244073,0.9381311528520984],
+ "BLR":[0.9212288591271189,0.9662607012634457,0.9378124717771179],
+ "LTU":[0.9962391626008491,1.0093415336281193,0.9673030531031376],
+ "ALB":[0.8838591079673612,0.9507860466674103,0.9097606915405259],
+ "MLT":[1.0187332453605715,1.0316728383741605,0.9492489805412442],
+ "LUX":[1.148224413811062,1.105,0.9915101676296592],
+ "MNE":[0.9012496354570869,0.9686298608359183,0.8991698259868864],
+ "WAL":[0.9839223716739327,1.0202667098347773,0.9153356177714187],
+ "EST":[0.9696233823610497,1.0008805101017346,0.9396309890112782],
+ "NIR":[1.0010836368750582,1.0202667098347773,0.9469631422820615],
+ "GIB":[0.9364921802399646,1,0.8845079123961381],
+ "AND":[0.9894743595023383,1.0383131165048158,0.8782215694672036],
+ "SMR":[0.9901487146060666,1.0433901825310792,0.8663646003920935],
+ "RUS":[1.0523674405614571,0.9954945564518463,1.1258037876291767],
+ "BRA":[0.9698492695141726,0.9357738033247041,1.099847801897346],
+ "ARG":[1.006783288730954,0.9588140551525894,1.1232396874610848],
+ "URU":[0.9935786763443039,0.9732156416608718,1.0581790159759108],
+ "COL":[0.9335077667353188,0.9357738033247041,1.0284712374678788],
+ "CHI":[0.9909287751000124,0.9732156416608718,1.0526975374362597],
+ "MEX":[0.9696017867981149,0.947961451750199,1.071426309926073],
+ "USA":[1.1615566139366775,1.0518290748066228,1.2157630836973023],
+ "CAN":[1.0675528563332073,1.0246666901875592,1.0726640097345463],
+ "CRC":[0.9487139077983735,0.9613559489878516,0.9988622444585049],
+ "HON":[0.8515207195015195,0.9125,0.9339523233422942],
+ "MAR":[0.8857423012849402,0.9125,0.989850565427268],
+ "EGY":[0.9113799984958664,0.9254895596537936,1.0093852020039142],
+ "RSA":[0.8675715498955133,0.9125,0.9595451065142377],
+ "NGA":[0.8636345537611375,0.9125,0.9531654339994786],
+ "ALG":[0.8859617029352428,0.9217908744265564,0.9724192930861463],
+ "JPN":[1.0668979661810194,1.0043378784178765,1.1334953492348996],
+ "KOR":[1.0891477291131504,1.0187645826837546,1.1420609697610171],
+ "CHN":[0.9432168958394892,0.9507860466674103,1.0132221384629712],
+ "KSA":[1.1343137522595235,1.033028713502183,1.2094020476145333],
+ "IRN":[0.9088975815475209,0.929044998978761,0.9976649005760483],
+ "AUS":[1.0988775074896597,1.0343703407432787,1.115201370397659],
+ "NZL":[1.0113659337794223,1.0109638842767876,0.992647617025652],
+ "FIJ":[0.7970084653332388,0.9125,0.855276050242007],
+ "SOL":[0.7827747100781877,0.9125,0.8368296165966237],
+ "PNG":[0.78,0.9125,0.8214471395300611]
+});
+const GSCM_CENTRAL=Object.freeze({
+ "ROU:1":1.1159098255070856,
+ "ROU:2":1.0133919011432748,
+ "ROU:3":0.952033250617397,
+ "ROU:4":0.9092095514816524,
+ "ENG:1":1.3030057845880658,
+ "ENG:2":1.2002396420839352,
+ "ENG:3":1.1259431548343461,
+ "ENG:4":1.061434476618673,
+ "ENG:5":1.005900918850398,
+ "ENG:6":0.9593424815295211,
+ "ESP:1":1.2760145339185809,
+ "ESP:2":1.1661136603665914,
+ "ESP:3":1.0952046866625584,
+ "ESP:4":1.0339693150518232,
+ "ITA:1":1.2708716250748866,
+ "ITA:2":1.1598045095383365,
+ "ITA:3":1.0979603202054848,
+ "ITA:4":1.0356954221016614,
+ "GER:1":1.304413651702768,
+ "GER:2":1.188063109554273,
+ "GER:3":1.1179841022269348,
+ "GER:4":1.0529032413190076,
+ "FRA:1":1.261713179741601,
+ "FRA:2":1.13969642795056,
+ "FRA:3":1.0800798479660758,
+ "FRA:4":1.019818159549796,
+ "POR:1":1.1693426328001786,
+ "POR:2":1.0597664591813454,
+ "POR:3":1.0151579419061325,
+ "NED:1":1.2306024083577212,
+ "NED:2":1.1172301650394165,
+ "NED:3":1.065184693494541,
+ "BEL:1":1.183318571891387,
+ "BEL:2":1.0856792445012144,
+ "TUR:1":1.1412029268101367,
+ "TUR:2":1.0457147255815542,
+ "CZE:1":1.1115751396926665,
+ "CZE:2":1.0189579331577558,
+ "GRE:1":1.0966324258011377,
+ "GRE:2":1.0019047802083452,
+ "POL:1":1.084397617981035,
+ "POL:2":1.0056835551624557,
+ "DEN:1":1.150748077878994,
+ "DEN:2":1.050533180772375,
+ "NOR:1":1.160935938473661,
+ "NOR:2":1.0476556849011374,
+ "SUI:1":1.1618413448010148,
+ "SUI:2":1.061188801348323,
+ "AUT:1":1.1393274607565034,
+ "AUT:2":1.0404651188771405,
+ "ISR:1":1.0820627157578349,
+ "ISR:2":0.9962669780680806,
+ "SCO:1":1.1341244723272972,
+ "SCO:2":1.0290631887462065,
+ "CRO:1":1.0911564176133937,
+ "CRO:2":0.993370703282012,
+ "CYP:1":1.0651337519488944,
+ "CYP:2":0.9678252249697006,
+ "SRB:1":1.029286569316312,
+ "SRB:2":0.9327405582306489,
+ "SWE:1":1.1049281966155968,
+ "SWE:2":1.014055728655771,
+ "HUN:1":1.0661123554324652,
+ "HUN:2":0.9778097099085463,
+ "UKR:1":0.9970592480920306,
+ "UKR:2":0.9213622158859911,
+ "SVN:1":1.0384078805325587,
+ "SVN:2":0.9565640478277064,
+ "AZE:1":0.979521164184883,
+ "AZE:2":0.8988487255794522,
+ "BUL:1":1.0221715574651833,
+ "BUL:2":0.9277215733536981,
+ "SVK:1":1.0308412864700651,
+ "SVK:2":0.9475227179251842,
+ "KAZ:1":0.9983576083744183,
+ "KAZ:2":0.9205405573224293,
+ "MDA:1":0.919793716923119,
+ "MDA:2":0.85,
+ "ARM:1":0.9351179998014463,
+ "ARM:2":0.874243839783391,
+ "IRL:1":1.075035394196747,
+ "IRL:2":0.9890185849599771,
+ "BIH:1":0.9574300502257737,
+ "BIH:2":0.893253521423797,
+ "LAT:1":0.9652494586644638,
+ "LAT:2":0.8898555465711913,
+ "FIN:1":1.014304940900185,
+ "FIN:2":0.9418446017636428,
+ "FRO:1":0.9788007710874858,
+ "FRO:2":0.9020024111671352,
+ "KOS:1":0.8967180896069933,
+ "KOS:2":0.85,
+ "ISL:1":1.0120760483033453,
+ "ISL:2":0.9390355269965659,
+ "MKD:1":0.923066836361091,
+ "MKD:2":0.865978457980334,
+ "GEO:1":0.9469695595875128,
+ "GEO:2":0.8832505007747997,
+ "BLR:1":0.9466964043803867,
+ "BLR:2":0.8880863025059678,
+ "LTU:1":0.971974045516975,
+ "LTU:2":0.8997279998113654,
+ "ALB:1":0.9226520213204507,
+ "ALB:2":0.8665925215410483,
+ "MLT:1":0.9564991261782092,
+ "MLT:2":0.8913793236839087,
+ "LUX:1":0.9927230008254222,
+ "LUX:2":0.9145,
+ "MNE:1":0.9135741365601883,
+ "MNE:2":0.8594344683603901,
+ "WAL:1":0.9274305295183588,
+ "WAL:2":0.8745543060649664,
+ "EST:1":0.9482551334382384,
+ "EST:2":0.8789981668668914,
+ "NIR:1":0.954539836241767,
+ "NIR:2":0.8880055232028966,
+ "GIB:1":0.9010067820538327,
+ "AND:1":0.895618488114746,
+ "AND:2":0.8830618977808417,
+ "SMR:1":0.8854553717646515,
+ "RUS:1":1.1078318179678657,
+ "RUS:2":1.0076888841864617,
+ "BRA:1":1.0855838301977252,
+ "BRA:2":1.007816381007531,
+ "BRA:3":0.9678240585622718,
+ "BRA:4":0.9232312038620818,
+ "ARG:1":1.1056340178237871,
+ "ARG:2":1.023399745870313,
+ "ARG:3":0.9800894935665485,
+ "ARG:4":0.9328370722055133,
+ "URU:1":1.0498677279793522,
+ "URU:2":0.9660192758892686,
+ "COL:1":1.0244039178296105,
+ "COL:2":0.9514029472637137,
+ "CHI:1":1.0451693178025083,
+ "CHI:2":0.9653122756928054,
+ "MEX:1":1.0612225513652054,
+ "MEX:2":0.9907405663714268,
+ "USA:1":1.1849397860262592,
+ "USA:2":1.0909529742859096,
+ "CAN:1":1.0622834369153253,
+ "CRC:1":0.9990247809644328,
+ "CRC:2":0.9344291832601442,
+ "HON:1":0.9433877057219664,
+ "HON:2":0.8903565591546505,
+ "MAR:1":0.991300484651944,
+ "MAR:2":0.9319436688298587,
+ "EGY:1":1.0080444588604978,
+ "EGY:2":0.9443970651510412,
+ "RSA:1":0.9653243770122037,
+ "RSA:2":0.9088942454833491,
+ "NGA:1":0.9598560862852673,
+ "NGA:2":0.8997412452502593,
+ "ALG:1":0.9763593940738395,
+ "ALG:2":0.908495412067625,
+ "JPN:1":1.1144245850584853,
+ "JPN:2":1.0328685629871222,
+ "JPN:3":0.9866630346155272,
+ "KOR:1":1.1217665455094432,
+ "KOR:2":1.0380768626404513,
+ "CHN:1":1.0113332615396895,
+ "CHN:2":0.9382781598515054,
+ "KSA:1":1.1794874693838855,
+ "KSA:2":1.0646495088041967,
+ "IRN:1":0.9979984862080413,
+ "IRN:2":0.9287802932045878,
+ "AUS:1":1.0987440317694221,
+ "AUS:2":1.0163416421539597,
+ "NZL:1":0.9936979574505588,
+ "NZL:2":0.9212786837257264,
+ "FIJ:1":0.8759509002074346,
+ "FIJ:2":0.85,
+ "SOL:1":0.8601396713685345,
+ "PNG:1":0.85
+});
+for(const n of Object.values(GSCM_NATIONS))Object.freeze(n);
+const ECON=(()=>{
+ const active=s=>s?.globalEconomyVersion===1;
+ const scale=(amount,s,index)=>{
+  if(!active(s))return amount;
+  const n=GSCM_NATIONS[s.country];
+  if(!Object.hasOwn(GSCM_NATIONS,s.country)||!Number.isFinite(amount)||amount<0)throw Error('gscmAmount');
+  return Math.round(amount*n[index]);
+ };
+ const central=(amount,s,tier)=>{
+  if(!active(s))return amount;
+  const key=s.country+':'+tier;
+  if(!Object.hasOwn(GSCM_CENTRAL,key)||!Number.isFinite(amount)||amount<0)throw Error('gscmTier');
+  return Math.round(amount*GSCM_CENTRAL[key]);
+ };
+ return Object.freeze({active,central,commercial:(amount,s)=>scale(amount,s,0),cost:(amount,s)=>scale(amount,s,1),transfer:(amount,s)=>scale(amount,s,2)});
+})();
 const VERSION=1,PERIOD=30;
 const spendable=s=>Math.max(0,s.finance.balance);
 const specs=Object.freeze({stadium:{initial:1,max:5,cost:4000},academy:{initial:1,max:5,cost:3000},training:{initial:1,max:5,cost:2500},medical:{initial:1,max:5,cost:2200},coach:{initial:0,max:3,cost:2000},physio:{initial:0,max:3,cost:1800},scout:{initial:0,max:3,cost:1800},services:{initial:0,max:1,cost:900}});
@@ -16,17 +293,19 @@ const lowerLevel=(k,n,three)=>three?(n===5?3:n>1?1:null):n>specs[k].initial?n-1:
 const rangeSum=(start,end,fn)=>{let sum=0;for(let n=start;n<end;n++)sum+=fn(n);return sum;};
 // Extra recurring maintenance per completed upgrade, in integer EUR per 30 sporting days.
 const upkeepRates=Object.freeze({stadium:35,academy:20,training:20,medical:20,coach:25,physio:25,scout:25,services:15});
+const upkeepRate=(k,s)=>ECON.cost(upkeepRates[k],s);
 // Only completion/instant upgrade events change the charge. Strictly before a due day:
 // completing on a day already settled must not retroactively change that bill.
-function upkeepSchedule(s){const steps=[],specialists=[],levels=initialLevels();let total=0;for(const e of s.clubBasic?.events||[]){if(e.kind==='staff-contract'){specialists.push(e);continue;}if(!['investment','completion','downsizing'].includes(e.kind))continue;total+=(e.level-(levels[e.target]??0))*upkeepRates[e.target];levels[e.target]=e.level;steps.push([e.day,total]);}return day=>{const wage=specialists.reduce((n,e)=>n+(e.day<day&&day<=e.endDay?e.wage:0),0);for(let i=steps.length-1;i>=0;i--)if(steps[i][0]<day)return steps[i][1]+wage;return wage;};}
+function upkeepSchedule(s){const steps=[],specialists=[],levels=initialLevels();let total=0;for(const e of s.clubBasic?.events||[]){if(e.kind==='staff-contract'){specialists.push(e);continue;}if(!['investment','completion','downsizing'].includes(e.kind))continue;total+=(e.level-(levels[e.target]??0))*upkeepRate(e.target,s);levels[e.target]=e.level;steps.push([e.day,total]);}return day=>{const wage=specialists.reduce((n,e)=>n+(e.day<day&&day<=e.endDay?e.wage:0),0);for(let i=steps.length-1;i>=0;i--)if(steps[i][0]<day)return steps[i][1]+wage;return wage;};}
 const sponsors=Object.freeze({local:{period:400,win:0,perReputation:3},performance:{period:200,win:250,perReputation:2}});
 // Frozen commercial v1 terms; only current unified careers can sign attendance.
-const attendanceReceipt=attendance=>Math.floor(Math.min(500,attendance)/4);
+const attendanceReceipt=(attendance,s)=>ECON.commercial(Math.floor(Math.min(500,attendance)/4),s);
 const attendanceEdition=s=>!!s.clubBasic?.events.some(e=>e.kind==='sponsor'&&e.plan==='attendance');
 const attendanceBoundary=s=>ruleOf3Boundary(s);
 const allowedSponsor=(s,plan)=>Object.hasOwn(sponsors,plan)||plan==='attendance'&&attendanceBoundary(s);
 const sponsorPlans=s=>attendanceBoundary(s)?['local','attendance','performance']:Object.keys(sponsors);
-const offer=(plan,reputation,s)=>plan==='attendance'?{plan,period:200+reputation,win:0,attendanceCap:125}:s?.basicEdition?{plan,period:(plan==='local'?250:125)+reputation,win:plan==='local'?0:125}:{plan,period:sponsors[plan].period+sponsors[plan].perReputation*reputation,win:sponsors[plan].win};
+const rawOffer=(plan,reputation,s)=>plan==='attendance'?{plan,period:200+reputation,win:0,attendanceCap:125}:s?.basicEdition?{plan,period:(plan==='local'?250:125)+reputation,win:plan==='local'?0:125}:{plan,period:sponsors[plan].period+sponsors[plan].perReputation*reputation,win:sponsors[plan].win};
+const offer=(plan,reputation,s)=>{const o=rawOffer(plan,reputation,s),scale=x=>ECON.commercial(x,s);return {...o,period:scale(o.period),win:scale(o.win),...(o.attendanceCap!==undefined?{attendanceCap:scale(o.attendanceCap)}:{})};};
 const int=(n,a,b)=>Number.isSafeInteger(n)&&n>=a&&n<=b;
 const fail=()=>{throw Error('clubState');};
 const yr=d=>Math.floor((d-1)/B.SEASON_DAYS)+1;
@@ -38,15 +317,15 @@ const ticketPrice=s=>s.basicEdition?2:s.balanceVersion===1?3:4;
 const initialSupporters=tier=>250+50*Math.max(0,4-tier);
 const initialReputation=tier=>10+2*Math.max(0,4-tier);
 // A modest kiosk serves at most 500 spectators; receipts are net of variable costs.
-const serviceReceipt=attendance=>Math.floor(Math.min(500,attendance)/4);
+const serviceReceipt=(attendance,s)=>ECON.commercial(Math.floor(Math.min(500,attendance)/4),s);
 const servicesEdition=s=>!!s.clubBasic?.events.some(e=>e.kind==='project'&&e.target==='services');
 const servicesBoundary=s=>!!(s.basicEdition===1&&s.unifiedMatchVersion===1&&s.clubAdvanced&&s.finance?.economyStartDay!==undefined);
 const gateReceipt=(fans,seats,ticket,cup=false)=>Math.min(seats,Math.max(1,Math.floor(fans*(cup?1.25:1))))*ticket;
-const commercialBaseline=(s,tier)=>({gate:gateReceipt(initialSupporters(tier),capacity(initialLevels()),ticketPrice(s)),sponsor:offer('local',initialReputation(tier),s).period});
+const commercialBaseline=(s,tier)=>({gate:ECON.commercial(gateReceipt(initialSupporters(tier),capacity(initialLevels()),ticketPrice(s)),s),sponsor:offer('local',initialReputation(tier),s).period});
 // Snapshot estimate only: current demand held constant, no sporting forecast or recurring cost claim.
-function stadiumProjection(seats,fans,ticket,cost,nextSeats=seats*2){const gain=demand=>(Math.min(nextSeats,demand)-Math.min(seats,demand))*ticket;const leagueGain=gain(fans),cupGain=gain(Math.floor(fans*1.25));return {leagueGain,cupGain,leagueMatches:leagueGain?Math.ceil(cost/leagueGain):null};}
+function stadiumProjection(seats,fans,ticket,cost,nextSeats=seats*2,s){const gain=demand=>ECON.commercial(Math.min(nextSeats,demand)*ticket,s)-ECON.commercial(Math.min(seats,demand)*ticket,s);const leagueGain=gain(fans),cupGain=gain(Math.floor(fans*1.25));return {leagueGain,cupGain,leagueMatches:leagueGain?Math.ceil(cost/leagueGain):null};}
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
-const price=(k,l)=>specs[k].cost*2**(l[k]-specs[k].initial);
+const price=(k,l,s)=>ECON.cost(specs[k].cost*2**(l[k]-specs[k].initial),s);
 const mutable=s=>s.phase==='ready'&&!s.world?.current;
 // Sponsor choice is also possible before an opening national Super Cup; other club mutations stay locked.
 const sponsorMutable=s=>mutable(s)||s.phase==='ready'&&s.round===0&&s.world?.current?.kind==='national-super'&&s.world.current.status==='ready';
@@ -55,19 +334,19 @@ const sponsorMutable=s=>mutable(s)||s.phase==='ready'&&s.round===0&&s.world?.cur
 const staffTargets=['coach','physio','scout'], priorities=['balanced','youth','senior'];
 const group=k=>staffTargets.includes(k)?'staff':'facility';
 const projectDays=(k,l)=>group(k)==='staff'?14+7*l[k]:21+7*l[k];
-const upgradeCost=(k,n,to)=>rangeSum(n,to,i=>price(k,{[k]:i}));
+const upgradeCost=(k,n,to,s)=>rangeSum(n,to,i=>price(k,{[k]:i},s));
 const upgradeDays=(k,n,to)=>rangeSum(n,to,i=>projectDays(k,{[k]:i}));
 const advancedBoundary=s=>!!(s.basicEdition&&s.clubBasic&&s.finance&&!s.clubAdvanced&&mutable(s));
 function enableAdvanced(s){if(!advancedBoundary(s))throw Error('clubBoundary');s.clubAdvanced={version:1,openingDay:B.clock(s).day,firstEvent:s.clubBasic.events.length};}
 const priority=s=>s.clubAdvanced?(s.clubBasic.events.findLast(e=>e.kind==='staff-focus'||e.kind==='downsizing'&&e.target==='coach'&&e.level===0)?.priority??'balanced'):'balanced';
 const specialist=(s,day=B.clock(s).day)=>s.worldEvolution?s.clubBasic.events.findLast(e=>e.kind==='staff-contract'&&!B.medicalContract(e)&&e.day<=day&&day<=e.endDay):undefined;
-function staffCandidates(s,day=B.clock(s).day){return ['balanced','youth','senior'].map((focus,i)=>{const id=`coach:${yr(day)}:${i+1}`,skill=i===0?1:2;return {id,name:staffName(s,id,{id:yr(day)*10+i}),focus,skill,fee:[600,900,900][i],wage:[20,35,35][i],endDay:yr(day)*B.SEASON_DAYS};});}
+function staffCandidates(s,day=B.clock(s).day){return ['balanced','youth','senior'].map((focus,i)=>{const id=`coach:${yr(day)}:${i+1}`,skill=i===0?1:2;return {id,name:staffName(s,id,{id:yr(day)*10+i}),focus,skill,fee:ECON.cost([600,900,900][i],s),wage:ECON.cost([20,35,35][i],s),endDay:yr(day)*B.SEASON_DAYS};});}
 // The shared contract event and ledger remain authoritative. Do not reinterpret
 // historical coach contracts. Medical candidates are offered only in current careers.
 const medicalBoundary=s=>!!(s.basicEdition===1&&s.unifiedMatchVersion===1&&s.worldEvolution&&s.clubAdvanced&&s.finance?.economyStartDay!==undefined);
-function medicalCandidates(s,day=B.clock(s).day){return [1,2].map((skill,i)=>{const id=`physio:${yr(day)}:${i+1}`;return {id,name:staffName(s,id,{id:yr(day)*10+i}),focus:i?'rehab':'recovery',skill,fee:[450,750][i],wage:[15,30][i],endDay:yr(day)*B.SEASON_DAYS};});}
+function medicalCandidates(s,day=B.clock(s).day){return [1,2].map((skill,i)=>{const id=`physio:${yr(day)}:${i+1}`;return {id,name:staffName(s,id,{id:yr(day)*10+i}),focus:i?'rehab':'recovery',skill,fee:ECON.cost([450,750][i],s),wage:ECON.cost([15,30][i],s),endDay:yr(day)*B.SEASON_DAYS};});}
 const coachRate=(s,p,day=B.clock(s).day)=>{const level=s.clubBasic?.levels.coach||0,focus=priority(s),base=!level||focus==='balanced'?level:level+((focus==='youth')===(p.age<=23)?1:-1),c=specialist(s,day);return base+(level&&c&&(c.focus==='balanced'||(c.focus==='youth')===(p.age<=23))?c.skill:0);};
-const academyCost=level=>price('academy',{academy:level}),academyUpkeep=level=>(level-1)*upkeepRates.academy;
+const academyCost=(level,s)=>price('academy',{academy:level},s),academyUpkeep=(level,s)=>(level-1)*upkeepRate('academy',s);
 const boundary=s=>!!s.competitionBasic&&!s.clubBasic&&mutable(s)&&s.round===0;
 function enable(s){if(!boundary(s))throw Error('clubBoundary');s.clubBasic={version:VERSION,openingSeason:B.clock(s).season,openingDay:B.clock(s).day,openingTier:s.tier,levels:initialLevels(),events:[]};}
 // All event-derived money is reconciled against the shared finance ledger. No separate club account.
@@ -83,15 +362,15 @@ function model(s,observe=false){const c=s.clubBasic;if(!c)return null;const tick
   if(marked&&(!three||!threeFacility(e.target)||!['project','downsizing'].includes(e.kind)||!ruleOf3Boundary(s)||e.day<s.finance.economyStartDay))fail();
   if(rule3Seen&&threeFacility(e.target)&&['project','downsizing','investment'].includes(e.kind)&&!three)fail();
   if(three)rule3Seen=true;
-  if(e.kind==='project'){const k=e.target;if(k==='services'){if(!servicesBoundary(s)||e.day<s.finance.economyStartDay)fail();levels.services??=0;}if(!advanced||!Object.hasOwn(specs,k)||levels[k]>=specs[k].max||pending.has(group(k))||e.level!==nextLevel(k,levels[k],three)||e.cost!==upgradeCost(k,levels[k],e.level)||e.dueDay!==e.day+upgradeDays(k,levels[k],e.level)||three&&Object.keys(e).length!==7)fail();const p={...e,id:idx,completedDay:null};projects.set(idx,p);pending.set(group(k),p);add('club-invest:'+idx,e.day,'clubInvestment',-e.cost);}
+  if(e.kind==='project'){const k=e.target;if(k==='services'){if(!servicesBoundary(s)||e.day<s.finance.economyStartDay)fail();levels.services??=0;}if(!advanced||!Object.hasOwn(specs,k)||levels[k]>=specs[k].max||pending.has(group(k))||e.level!==nextLevel(k,levels[k],three)||e.cost!==upgradeCost(k,levels[k],e.level,s)||e.dueDay!==e.day+upgradeDays(k,levels[k],e.level)||three&&Object.keys(e).length!==7)fail();const p={...e,id:idx,completedDay:null};projects.set(idx,p);pending.set(group(k),p);add('club-invest:'+idx,e.day,'clubInvestment',-e.cost);}
   else if(e.kind==='completion'){const p=projects.get(e.project);if(!advanced||!p||p.completedDay!==null||pending.get(group(p.target))!==p||e.day<p.dueDay||e.target!==p.target||e.level!==p.level||e.level!==nextLevel(e.target,levels[e.target],p.ruleOf3===1))fail();p.completedDay=e.day;pending.delete(group(p.target));levels[e.target]=p.level;if(group(e.target)==='staff'&&!appointments.has(e.target))appointments.set(e.target,{day:e.day,id:e.project});}
   else if(e.kind==='downsizing'){const k=e.target;if(!advanced||s.finance?.economyStartDay===undefined||e.day<s.finance.economyStartDay||!Object.hasOwn(specs,k)||pending.has(group(k))||levels[k]<=specs[k].initial||e.level!==lowerLevel(k,levels[k],three)||Object.keys(e).length!==(three?5:4))fail();levels[k]=e.level;if(group(k)==='staff'&&!levels[k]){if(k==='coach'&&coachContracts.has(year)||k==='physio'&&medicalContracts.has(year))fail();appointments.delete(k);if(k==='coach')coachPriority='balanced';}}
   else if(e.kind==='staff-contract'){const medical=B.medicalContract(e),role=medical?'physio':'coach',signed=medical?medicalContracts:coachContracts,candidate=(medical?medicalCandidates(s,e.day):staffCandidates(s,e.day)).find(c=>c.id===e.id);if(!advanced||!s.worldEvolution||e.day<s.worldEvolution.openingDay||medical&&(!medicalBoundary(s)||e.day<s.finance.economyStartDay)||!levels[role]||!candidate||signed.has(year)||Object.keys(e).length!==Object.keys(candidate).length+2||Object.keys(candidate).some(k=>candidate[k]!==e[k]))fail();signed.add(year);add('club-invest:'+idx,e.day,'clubInvestment',-e.fee);}
   else if(e.kind==='staff-focus'){if(!advanced||!levels.coach||!priorities.includes(e.priority)||e.priority===coachPriority)fail();coachPriority=e.priority;}
-  else if(e.kind==='investment'){const k=e.target;if(advanced||k==='services')fail();if(!Object.hasOwn(specs,k)||levels[k]>=specs[k].max||e.level!==levels[k]+1||e.cost!==price(k,levels))fail();levels[k]++;if(group(k)==='staff'&&!appointments.has(k))appointments.set(k,{day:e.day,id:idx});add('club-invest:'+idx,e.day,'clubInvestment',-e.cost);}
+  else if(e.kind==='investment'){const k=e.target;if(advanced||k==='services')fail();if(!Object.hasOwn(specs,k)||levels[k]>=specs[k].max||e.level!==levels[k]+1||e.cost!==price(k,levels,s))fail();levels[k]++;if(group(k)==='staff'&&!appointments.has(k))appointments.set(k,{day:e.day,id:idx});add('club-invest:'+idx,e.day,'clubInvestment',-e.cost);}
   else if(e.kind==='sponsor'){if(!allowedSponsor(s,e.plan)||contracts.has(year)||e.plan==='attendance'&&(e.day<s.finance.economyStartDay||Object.keys(e).length!==3))fail();contracts.set(year,{...offer(e.plan,reputation,s),day:e.day});}
   else if(e.kind==='match'){if(typeof e.id!=='string'||matches.has(e.id)||!e.id.startsWith(year+':')||!['league','national','international'].includes(e.competition)||typeof e.home!=='boolean'||!int(e.gf,0,100)||!int(e.ga,0,100))fail();matches.set(e.id,e);const cup=e.competition!=='league';
-   if(e.home){const attendance=gateReceipt(fans,capacity(levels),ticket,cup)/ticket;lastAttendance={id:e.id,day:e.day,attendance,capacity:capacity(levels),income:attendance*ticket};add('gate:'+e.id,e.day,'gate',attendance*ticket);if(levels.services){const amount=serviceReceipt(attendance);lastAttendance.servicesIncome=amount;if(amount)add('services:'+e.id,e.day,'matchdayIncome',amount);}if(contracts.get(year)?.plan==='attendance'){const amount=attendanceReceipt(attendance);lastAttendance.sponsorBonus=amount;if(amount)add('club-attendance:'+e.id,e.day,'sponsorAttendance',amount);}if(observation){observation.recentHome.push({...lastAttendance,competition:e.competition});if(observation.recentHome.length>6)observation.recentHome.shift();}}
+   if(e.home){const attendance=gateReceipt(fans,capacity(levels),ticket,cup)/ticket;lastAttendance={id:e.id,day:e.day,attendance,capacity:capacity(levels),income:ECON.commercial(attendance*ticket,s)};add('gate:'+e.id,e.day,'gate',lastAttendance.income);if(levels.services){const amount=serviceReceipt(attendance,s);lastAttendance.servicesIncome=amount;if(amount)add('services:'+e.id,e.day,'matchdayIncome',amount);}if(contracts.get(year)?.plan==='attendance'){const amount=attendanceReceipt(attendance,s);lastAttendance.sponsorBonus=amount;if(amount)add('club-attendance:'+e.id,e.day,'sponsorAttendance',amount);}if(observation){observation.recentHome.push({...lastAttendance,competition:e.competition});if(observation.recentHome.length>6)observation.recentHome.shift();}}
    const contract=contracts.get(year),win=e.gf>e.ga;if(win&&contract&&contract.win)add('club-win:'+e.id,e.day,'sponsorWin',contract.win);
    fans=clamp(fans+(win?(cup?24:12):e.gf===e.ga?2:-8),50,100000);reputation=clamp(reputation+(win?(cup?2:1):e.gf===e.ga?0:-1),0,100);
   }else if(e.kind==='season'){if(seasons.has(year)||!int(e.promotion,-1,1)||!int(e.trophies,0,5))fail();seasons.set(year,e);fans=clamp(fans+e.promotion*100+e.trophies*80,50,100000);reputation=clamp(reputation+e.promotion*5+e.trophies*4,0,100);}
@@ -104,7 +383,7 @@ function model(s,observe=false){const c=s.clubBasic;if(!c)return null;const tick
 // Current-career fallback is invoked only by a sporting command on its private state copy.
 function ensureSponsor(s){if(!attendanceBoundary(s)||!s.clubBasic)return false;const day=B.clock(s).day;if(model(s).contracts.has(yr(day)))return false;s.clubBasic.events.push({kind:'sponsor',day,plan:'local'});return true;}
 function command(s,a){if(a.type==='club-advanced-enable'){enableAdvanced(s);return;}if(!s.clubBasic||!(a.type==='club-sponsor'?sponsorMutable(s):mutable(s)))throw Error('clubBoundary');const c=s.clubBasic,day=B.clock(s).day;
- if(a.type==='club-invest'){const k=a.target;if(k==='services'){if(!servicesBoundary(s))throw Error('clubBoundary');c.levels.services??=0;}if(!Object.hasOwn(specs,k)||c.levels[k]>=specs[k].max)throw Error('clubInvestment');const three=tierDecision(s,k),to=nextLevel(k,c.levels[k],three),cost=upgradeCost(k,c.levels[k],to);if(cost>spendable(s))throw Error('budget');if(s.clubAdvanced){const m=model(s);if(m.pending.has(group(k)))throw Error('clubProjectBusy');c.events.push({kind:'project',day,target:k,level:to,cost,dueDay:day+upgradeDays(k,c.levels[k],to),...(three?{ruleOf3:1}:{})});}else{c.levels[k]++;c.events.push({kind:'investment',day,target:k,level:c.levels[k],cost});}}
+ if(a.type==='club-invest'){const k=a.target;if(k==='services'){if(!servicesBoundary(s))throw Error('clubBoundary');c.levels.services??=0;}if(!Object.hasOwn(specs,k)||c.levels[k]>=specs[k].max)throw Error('clubInvestment');const three=tierDecision(s,k),to=nextLevel(k,c.levels[k],three),cost=upgradeCost(k,c.levels[k],to,s);if(cost>spendable(s))throw Error('budget');if(s.clubAdvanced){const m=model(s);if(m.pending.has(group(k)))throw Error('clubProjectBusy');c.events.push({kind:'project',day,target:k,level:to,cost,dueDay:day+upgradeDays(k,c.levels[k],to),...(three?{ruleOf3:1}:{})});}else{c.levels[k]++;c.events.push({kind:'investment',day,target:k,level:c.levels[k],cost});}}
  else if(a.type==='club-complete'){if(!s.clubAdvanced)throw Error('clubBoundary');const p=model(s).projects.get(a.project);if(!p||p.completedDay!==null||day<p.dueDay)throw Error('clubProjectDue');c.levels[p.target]=p.level;c.events.push({kind:'completion',day,project:p.id,target:p.target,level:p.level});}
  else if(a.type==='club-downsize'){const k=a.target;if(k==='coach'&&c.levels.coach===1&&specialist(s)||k==='physio'&&c.levels.physio===1&&B.medicalSpecialist(s))throw Error('staffContractActive');if(!s.clubAdvanced||s.finance?.economyStartDay===undefined||!Object.hasOwn(specs,k)||!Number.isInteger(c.levels[k])||c.levels[k]<=specs[k].initial)throw Error('clubDownsize');const m=model(s);if(m.pending.has(group(k)))throw Error('clubProjectBusy');const three=tierDecision(s,k);c.levels[k]=lowerLevel(k,c.levels[k],three);c.events.push({kind:'downsizing',day,target:k,level:c.levels[k],...(three?{ruleOf3:1}:{})});}
  else if(a.type==='staff-contract'){const medical=typeof a.id==='string'&&a.id.startsWith('physio:');if(!s.worldEvolution||!s.clubAdvanced||(medical?!medicalBoundary(s)||!c.levels.physio||B.medicalSpecialist(s):!c.levels.coach||specialist(s)))throw Error('staffContractActive');const v=(medical?medicalCandidates(s,day):staffCandidates(s,day)).find(v=>v.id===a.id);if(!v)throw Error('staffCandidate');if(v.fee>spendable(s))throw Error('budget');c.events.push({kind:'staff-contract',day,...v});}
@@ -135,18 +414,18 @@ function advancedView(s,m,day){if(!s.clubAdvanced)return {active:false,canEnable
 function servicesView(s,m,day){
  if(!servicesBoundary(s))return null;
  const level=m.levels.services||0,project=m.pending.get('facility'),pending=project?.target==='services'?{...project,remaining:Math.max(0,project.dueDay-day),ready:day>=project.dueDay}:null;
- const perHome=serviceReceipt(Math.min(capacity(m.levels),m.fans)),perCup=serviceReceipt(Math.min(capacity(m.levels),Math.floor(m.fans*1.25))),cost=specs.services.cost,upkeep=upkeepRates.services;
+ const perHome=serviceReceipt(Math.min(capacity(m.levels),m.fans),s),perCup=serviceReceipt(Math.min(capacity(m.levels),Math.floor(m.fans*1.25)),s),cost=price('services',{services:0},s),upkeep=upkeepRate('services',s);
  const homeMatches=s.teams.length-1,annualNet=homeMatches*perHome-13*upkeep;
  let income=0,seasonIncome=0;for(const e of m.money.values())if(e.kind==='matchdayIncome'){income+=e.amount;if(yr(e.day)===yr(day))seasonIncome+=e.amount;}
  return {level,pending,cost,upkeep,days:projectDays('services',{services:0}),affordable:spendable(s)>=cost,busy:!!project,canOrder:mutable(s)&&!project&&!level&&spendable(s)>=cost,canClose:mutable(s)&&!project&&!!level,perHome,perCup,homeMatches,annualNet,paybackSeasons:annualNet>0?Math.ceil(cost/annualNet):null,income,seasonIncome};
 }
 function investmentView(s,m,k){
- const level=m.levels[k],three=tierDecision(s,k),to=nextLevel(k,level,three),down=lowerLevel(k,level,three),cost=to===null?null:upgradeCost(k,level,to);
- return {target:k,level,max:specs[k].max,visibleLevel:three?visibleLevel(k,level):level,visibleMax:three?3:specs[k].max,nextVisibleLevel:to===null?null:three?visibleLevel(k,to):to,ruleOf3:three,cost,delta:to===null?0:to-level,affordable:cost!==null&&cost<=spendable(s),...(s.clubAdvanced?{days:to===null?0:upgradeDays(k,level,to),busy:m.pending.has(group(k))}:{}),...(s.finance?.economyStartDay!==undefined?{extraUpkeep:(to===null?0:to-level)*upkeepRates[k],downUpkeep:(down===null?0:level-down)*upkeepRates[k],downVisibleLevel:down===null?null:three?visibleLevel(k,down):down,canDownsize:!!s.clubAdvanced&&down!==null&&!m.pending.has(group(k))&&!(k==='coach'&&level===1&&specialist(s))&&!(k==='physio'&&level===1&&B.medicalSpecialist(s,dayOf(s)))}:{})};
+ const level=m.levels[k],three=tierDecision(s,k),to=nextLevel(k,level,three),down=lowerLevel(k,level,three),cost=to===null?null:upgradeCost(k,level,to,s);
+ return {target:k,level,max:specs[k].max,visibleLevel:three?visibleLevel(k,level):level,visibleMax:three?3:specs[k].max,nextVisibleLevel:to===null?null:three?visibleLevel(k,to):to,ruleOf3:three,cost,delta:to===null?0:to-level,affordable:cost!==null&&cost<=spendable(s),...(s.clubAdvanced?{days:to===null?0:upgradeDays(k,level,to),busy:m.pending.has(group(k))}:{}),...(s.finance?.economyStartDay!==undefined?{extraUpkeep:(to===null?0:to-level)*upkeepRate(k,s),downUpkeep:(down===null?0:level-down)*upkeepRate(k,s),downVisibleLevel:down===null?null:three?visibleLevel(k,down):down,canDownsize:!!s.clubAdvanced&&down!==null&&!m.pending.has(group(k))&&!(k==='coach'&&level===1&&specialist(s))&&!(k==='physio'&&level===1&&B.medicalSpecialist(s,dayOf(s)))}:{})};
 }
 // Advisory only: earliest possible completion of already paid projects.
-function pendingUpkeep(c,dueDay){
- return (c.advanced?.projects||[]).reduce((sum,p)=>sum+(p.dueDay<dueDay?(p.level-c.levels[p.target])*upkeepRates[p.target]:0),0);
+function pendingUpkeep(c,dueDay,s){
+ return (c.advanced?.projects||[]).reduce((sum,p)=>sum+(p.dueDay<dueDay?(p.level-c.levels[p.target])*upkeepRate(p.target,s):0),0);
 }
 const dayOf=s=>B.clock(s).day;
 // Separate comparison only; conservative finance outlook still excludes bonuses.
@@ -155,7 +434,7 @@ function commercialView(s,m,day,contract){
  const league=B.calendar(s).filter(x=>x.competition==='league'&&x.fixture&&!x.result&&x.day>=day&&x.day<=end);
  const home=league.filter(x=>x.fixture.home===s.clubId).length,games=league.length,attendance=Math.min(capacity(m.levels),m.fans);
  const plans=sponsorPlans(s).map(plan=>offer(plan,m.reputation,s)),local=plans.find(x=>x.plan==='local');
- const compare=x=>{const perHome=x.plan==='attendance'?attendanceReceipt(attendance):0,scenarioWins=Math.floor(games/2),floor=x.period*dues,example=floor+perHome*home+x.win*scenarioWins;
+ const compare=x=>{const perHome=x.plan==='attendance'?attendanceReceipt(attendance,s):0,scenarioWins=Math.floor(games/2),floor=x.period*dues,example=floor+perHome*home+x.win*scenarioWins;
   const gap=Math.max(0,(local.period-x.period)*dues),perEvent=perHome||x.win;
   return {floor,example,perHome,scenarioWins,breakEven:gap===0?0:perEvent?Math.ceil(gap/perEvent):null};
  };
@@ -164,6 +443,6 @@ function commercialView(s,m,day,contract){
  revenue.total=revenue.tickets+revenue.services+received.fixed+received.bonus;
  return {dues,home,games,attendance,received,revenue,reference:m.observation.reference,recentHome:m.observation.recentHome.slice().reverse(),offers:plans.map(x=>({...x,...compare(x)})),active:contract?compare(contract):null};
 }
-function view(s){if(!s.clubBasic)return null;const m=model(s,attendanceBoundary(s)),c=s.clubBasic,day=B.clock(s).day,contract=m.contracts.get(yr(day)),stadium=investmentView(s,m,'stadium'),nextCapacity=stadium.cost===null?null:capacity({stadium:m.levels.stadium+stadium.delta});const commercial=attendanceBoundary(s)?commercialView(s,m,day,contract):null;return {nextCapacity,ruleOf3:ruleOf3Boundary(s),...(commercial?{commercial}:{}),advanced:advancedView(s,m,day),levels:{...m.levels},capacity:capacity(m.levels),supporters:m.fans,stadiumProjection:stadium.cost!==null?stadiumProjection(capacity(m.levels),m.fans,ticketPrice(s),stadium.cost,nextCapacity):null,reputation:m.reputation,lastAttendance:m.lastAttendance,...(servicesBoundary(s)?{services:servicesView(s,m,day)}:{}),canManage:mutable(s),canSignSponsor:sponsorMutable(s),investments:Object.keys(specs).filter(k=>k!=='services').map(k=>investmentView(s,m,k)),sponsor:contract?{...contract,expiresSeason:yr(day)}:null,sponsors:commercial?commercial.offers:sponsorPlans(s).map(plan=>offer(plan,m.reputation,s)),recentInvestments:c.events.filter(e=>e.kind==='investment').slice(-5).reverse(),trainingBonus:(m.levels.training-1)*10+m.levels.coach*10,injuryReduction:(m.levels.medical-1)+m.levels.physio*2,academyBonus:(m.levels.academy-1)*2,scoutingLevel:m.levels.scout};}
-return Object.freeze({VERSION,academyCost,academyUpkeep,commercialBaseline,spendable,upkeepSchedule,pendingUpkeep,stadiumProjection,visibleLevel,ruleOf3Boundary,ruleOf3Edition,servicesEdition,serviceReceipt,attendanceEdition,attendanceBoundary,attendanceReceipt,ensureSponsor,advancedBoundary,coachRate,boundary,enable,command,advance,validate,finance,view});
+function view(s){if(!s.clubBasic)return null;const m=model(s,attendanceBoundary(s)),c=s.clubBasic,day=B.clock(s).day,contract=m.contracts.get(yr(day)),stadium=investmentView(s,m,'stadium'),nextCapacity=stadium.cost===null?null:capacity({stadium:m.levels.stadium+stadium.delta});const commercial=attendanceBoundary(s)?commercialView(s,m,day,contract):null;return {nextCapacity,ruleOf3:ruleOf3Boundary(s),...(commercial?{commercial}:{}),advanced:advancedView(s,m,day),levels:{...m.levels},capacity:capacity(m.levels),supporters:m.fans,stadiumProjection:stadium.cost!==null?stadiumProjection(capacity(m.levels),m.fans,ticketPrice(s),stadium.cost,nextCapacity,s):null,reputation:m.reputation,lastAttendance:m.lastAttendance,...(servicesBoundary(s)?{services:servicesView(s,m,day)}:{}),canManage:mutable(s),canSignSponsor:sponsorMutable(s),investments:Object.keys(specs).filter(k=>k!=='services').map(k=>investmentView(s,m,k)),sponsor:contract?{...contract,expiresSeason:yr(day)}:null,sponsors:commercial?commercial.offers:sponsorPlans(s).map(plan=>offer(plan,m.reputation,s)),recentInvestments:c.events.filter(e=>e.kind==='investment').slice(-5).reverse(),trainingBonus:(m.levels.training-1)*10+m.levels.coach*10,injuryReduction:(m.levels.medical-1)+m.levels.physio*2,academyBonus:(m.levels.academy-1)*2,scoutingLevel:m.levels.scout};}
+return Object.freeze({VERSION,globalEconomy:ECON,academyCost,academyUpkeep,commercialBaseline,spendable,upkeepSchedule,pendingUpkeep,stadiumProjection,visibleLevel,ruleOf3Boundary,ruleOf3Edition,servicesEdition,serviceReceipt,attendanceEdition,attendanceBoundary,attendanceReceipt,ensureSponsor,advancedBoundary,coachRate,boundary,enable,command,advance,validate,finance,view});
 });

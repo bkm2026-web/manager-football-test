@@ -60,5 +60,5 @@ test('GSCM-06B: portable restore, compact storage, isolated slots and restart pr
 });
 test('GSCM-06B: real UI founding selects policy automatically, with no user option',()=>{
  const src=readFileSync(new URL('../js/r23-manager-ui.js',import.meta.url),'utf8');
- assert.ok(src.includes('C.createCurrent({...founder,identity:founderIdentity(),seed,globalCapitalVersion:1,basic:true,'));
+ assert.ok(src.includes('C.createCurrent({...founder,identity:founderIdentity(),seed,globalCapitalVersion:1,globalEconomyVersion:1,basic:true,'));
 });

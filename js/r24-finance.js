@@ -1,6 +1,7 @@
 /* Financial Core Basic. Integer EUR, one cash balance, sporting clock only. */
 (function(root,factory){const api=factory(typeof module!=='undefined'&&module.exports?require('./r24-calendar.js'):root.MFWCalendar,typeof module!=='undefined'&&module.exports?require('./r24-club.js'):root.MFWClub);if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.MFWFinance=api;})(globalThis,function(B,H){
 'use strict';
+const ECON=H.globalEconomy;
 const VERSION=1, PERIOD=30, SUPPORT=2000, OPERATIONS=1500;
 const legacySupport=(s,cash)=>s.basicEdition?Math.max(1100,OPERATIONS-cash):s.balanceVersion===1?1500:SUPPORT;
 // R24.11.3: ordinary periodic revenue remains, but no cash-dependent rescue top-up.
@@ -12,16 +13,16 @@ const policyActive=(s,day)=>s.finance?.economyStartDay!==undefined&&day>s.financ
 const economyBoundary=s=>!!(s.basicEdition===1&&s.finance&&s.clubBasic&&s.finance.economyStartDay===undefined&&s.phase==='ready'&&!s.world?.current);
 function enableEconomy(s){if(!economyBoundary(s))throw Error('financeBoundary');s.finance.economyStartDay=B.clock(s).day;}
 // Same league terms and cash settlement for every persistent domestic club.
-function leagueTerms(tier,clubs,upkeep=0){const factor=Math.max(0,4-tier),base=OPERATIONS+100*factor;return {income:1400+25*Math.max(0,14-(clubs-1))+125*factor,operating:base+upkeep,base,upkeep};}
+function leagueTerms(tier,clubs,upkeep=0,s){const factor=Math.max(0,4-tier),base=ECON.cost(OPERATIONS+100*factor,s);return {income:ECON.central(1400+25*Math.max(0,14-(clubs-1))+125*factor,s,tier),operating:base+upkeep,base,upkeep};}
 function payObligation(cash,billed,arrears){const paid=Math.min(cash,billed+arrears);return {paid,balance:cash-paid,arrears:billed+arrears-paid};}
 function commercialTerms(s,tier,clubs,day){const year=yearOf(day),start=(year-1)*B.SEASON_DAYS,end=year*B.SEASON_DAYS,first=Math.floor(start/PERIOD),n=Math.floor(end/PERIOD)-first,i=Math.floor(day/PERIOD)-first,base=H.commercialBaseline(s,tier),total=base.gate*(clubs-1);return {sponsor:base.sponsor,gate:Math.floor(total*i/n)-Math.floor(total*(i-1)/n)};}
 // Read-only baseline projection, also used by domestic AI settlement. External
 // clubs have no persistent cash journal; never invent their balance or debt.
-function clubProjection(s,tier,clubs,day,payroll=0,upkeep=0){const core=leagueTerms(tier,clubs,upkeep),commercial=commercialTerms(s,tier,clubs,day),receipts=core.income+commercial.sponsor+commercial.gate;return {...core,...commercial,receipts,payroll,expenses:core.operating+payroll,net:receipts-core.operating-payroll};}
+function clubProjection(s,tier,clubs,day,payroll=0,upkeep=0){const core=leagueTerms(tier,clubs,upkeep,s),commercial=commercialTerms(s,tier,clubs,day),receipts=core.income+commercial.sponsor+commercial.gate;return {...core,...commercial,receipts,payroll,expenses:core.operating+payroll,net:receipts-core.operating-payroll};}
 function periodTerms(s){const upkeep=H.upkeepSchedule(s),current=B.clock(s).season;return day=>{
  if(!policyActive(s,day))return {income:support(s),operating:OPERATIONS,base:OPERATIONS,upkeep:0};
  const year=yearOf(day),league=year<current?s.journey.history[year-1]:{tier:s.tier,clubs:s.teams.length};
- return leagueTerms(league.tier,league.clubs,upkeep(day));
+ return leagueTerms(league.tier,league.clubs,upkeep(day),s);
 };}
 const operatingDebt=(s,terms=periodTerms(s))=>s.finance.entries.reduce((debt,e)=>e.kind==='operations'?debt+terms(e.day).operating+e.amount:debt,0);
 const integer=n=>Number.isSafeInteger(n), nonnegative=n=>integer(n)&&n>=0;
@@ -29,7 +30,7 @@ const fail=()=>{throw Error('financeState');};
 const boundary=s=>!!s.basic&&!s.finance&&['ready','complete'].includes(s.phase)&&(!s.world?.current||s.world.current.status==='complete');
 const available=H.spendable;
 const gate=(tier,competition)=>competition!=='league'?2000:600+200*Math.max(0,6-tier);
-const prize=(r,s)=>s?.basicEdition?500+200*(r.clubs-r.rank):1000+500*(r.clubs-r.rank);
+const prize=(r,s)=>{const amount=s?.basicEdition?500+200*(r.clubs-r.rank):1000+500*(r.clubs-r.rank);return ECON.central(amount,s,r.tier??s?.tier);};
 function enable(s,cash){if(!boundary(s))throw Error('financeBoundary');if(!nonnegative(cash))fail();const day=B.clock(s).day;s.finance={version:VERSION,openingDay:day,openingCash:cash,balance:cash,throughDay:day,entries:[]};}
 function post(f,id,day,kind,amount,policy){if(!integer(amount)||(!amount&&kind!=='operations')||!nonnegative(f.balance+amount))fail();f.entries.push({id,day,kind,amount,...(policy===2||policy===3?{policy}: {})});f.balance+=amount;}
 // All changes are part of the same cloned career command. No write on query.
@@ -113,10 +114,10 @@ function outlook(s,withPending=false){
  if(!s.finance||s.basicEdition!==1||!s.clubBasic)return null;
  const f=view(s),c=H.view(s),clock=B.clock(s),end=clock.season*B.SEASON_DAYS,terms=periodTerms(s);
  const days=[];let receipts=0,costs=0,home=0,dues=0,pendingCosts=0;
- const ticket=2*Math.min(c.capacity,c.supporters)+(c.services?.level?c.services.perHome:0); // Unified Basic/Advanced ticket price in r24-club.
+ const ticket=ECON.commercial(2*Math.min(c.capacity,c.supporters),s)+(c.services?.level?c.services.perHome:0); // Unified Basic/Advanced ticket price in r24-club.
  for(const x of B.calendar(s))if(x.competition==='league'&&x.fixture?.home===s.clubId&&!x.result&&x.day>=clock.day&&x.day<=end){home++;receipts+=ticket;days.push({day:x.day,order:1,amount:ticket});}
  let arrears=f.operationsArrears+(f.wageArrears||0);
- for(let d=f.nextDueDay;d<=end;d+=PERIOD){const t=terms(d),extra=withPending&&policyActive(s,d)?H.pendingUpkeep(c,d):0,income=t.income+(c.sponsor&&c.sponsor.day<d?c.sponsor.period:0),cost=t.operating+extra+(f.periodWages??f.periodExpense-OPERATIONS)+arrears;pendingCosts+=extra;arrears=0;dues++;receipts+=income;costs+=cost;days.push({day:d,order:0,amount:income-cost});}
+ for(let d=f.nextDueDay;d<=end;d+=PERIOD){const t=terms(d),extra=withPending&&policyActive(s,d)?H.pendingUpkeep(c,d,s):0,income=t.income+(c.sponsor&&c.sponsor.day<d?c.sponsor.period:0),cost=t.operating+extra+(f.periodWages??f.periodExpense-OPERATIONS)+arrears;pendingCosts+=extra;arrears=0;dues++;receipts+=income;costs+=cost;days.push({day:d,order:0,amount:income-cost});}
  // If there is no further due before rollover, existing arrears still count as an obligation.
  if(arrears){costs+=arrears;days.push({day:end,order:0,amount:-arrears});}
  days.sort((a,b)=>a.day-b.day||a.order-b.order);

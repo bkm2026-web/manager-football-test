@@ -1,0 +1,16 @@
+# GSCM-06C — Versioned recurring economy activation
+
+Date 2026-12-14. Test only. Base 63cee824847590dc043450f42c7d04c5b4da34cb.
+
+## Runtime
+The actual founder form now selects `globalCapitalVersion:1` and `globalEconomyVersion:1`. Envelope `mf-r25.10.42-gscm-eco1`. One sporting/financial engine, frozen calibrated GSCM-03 coefficients in the existing club module, shared by finance, club, market and squad. Central revenue/rank prize by archived tier, sponsor receipts, attendance/service income, base operating expense, wages, domestic transfer value, facility upgrades/upkeep, staff and scouting costs. Foreign club read-only projections use their own national context. No new UI, cash balance, reserve lock, online system or cross-border transaction. No changes to existing AI legacy fallback and form bonus. Existing economic policy and rounding preserved for unmarked and capital-only saves; explicit restart keeps each slot's original policy. New format rejected by older reader. No silent migration, no production deployment.
+
+## Verified
+- All 79 founder and 2590 catalogue club quotes checked against six scaled projected payroll/operation periods. Minimum discretionary headroom EUR 6966 founder / EUR 7966 AI. Keep existing capital rather than changing the calibrated opening values. These are reference projections, not guaranteed cash balances or minimum actual reserves.
+- Actual headless founding and first league command: AND/ROU/CAN/NGA/ENG. Exact original parent bytes for both legacy and capital-only policies, exact normalized state versus the prior isolated GSCM-03 engine (only two version markers differ), exact pack/unpack, wrong-version rejection and correct foreign projection. Actual initial projected six-period coverage in all five pilots.
+- Actual prudent first-period runs (day 36): AND EUR 11447, ROU EUR 6477, CAN EUR 13140, zero user/AI arrears, identical economics and sporting outcomes to prior isolated candidate; only save length differs. [Evidence](gscm-06c-eco-evidence.json).
+- Existing calibration harness now exercises the real versioned runtime for its recurring arm; original comparison arms retained. Added explicit new-format/legacy hash, reserve, factor, transaction, import and restart regression tests. Full CI and browser/device acceptance pending.
+- Ten changed cached assets regenerated within existing 79-resource inventory; signature 262bcb48862539a8ce394e6661241cd8b93749b42c871482edb285a89b47cba1. Existing release worker and aliases retained.
+
+## Open gates
+GSCM-06A functional CI passed. Practical CX5 still failed across eight desktop themes on Market shortcut radius (6px instead of expected capsule). Previous run 49283448774. Do not waive this visual requirement; fix separately. GSCM-06B full CI not fully certified when preparing this patch. Long-run calibration against the new runtime, individual transaction paths (all loan/renewal/staff/scouting/academy/attendance variants), slot and actual browser creation, 70/30 and Android device testing still required. Prior isolated 130 career-season evidence is not equivalent to this version's complete runtime validation. Production HOLD. Next GSCM-07: verify integrated sporting/economic runs, repair remaining UI regression, and complete transaction/compatibility acceptance.

@@ -1,6 +1,7 @@
 /* Squad Basic: deterministic player development, simple contracts, payroll obligations. */
 (function(root,factory){const n=typeof module!=='undefined'&&module.exports;const api=factory(n?require('./r23-match.js'):root.MFR23Match,n?require('./r24-calendar.js'):root.MFWCalendar,n?require('./r24-club.js'):root.MFWClub);if(n)module.exports=api;else root.MFWSquad=api;})(globalThis,function(M,B,H){
 'use strict';
+const ECON=H.globalEconomy;
 const VERSION=1,PERIOD=30,INTERVAL=28,MAX_GAINS=3,DEVELOPMENT_VERSION=1;
 // R25.1: existing attributes and broad positions remain authoritative. Specialization
 // training is available in every unified career, with no edition selector or migration.
@@ -18,7 +19,7 @@ const mutable=s=>['ready','complete'].includes(s.phase)&&(!s.world?.current||s.w
 const boundary=s=>!!s.finance&&!s.squad&&mutable(s);
 function hash(s,id){let h=s.seed>>>0;for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;}
 // New agreements only; existing signed wages and payroll records remain unchanged.
-function wage(p,s,version=s?.basicEdition?2:1){const q=p.ability??M.quality(p);return Math.max(10,Math.min(48,Math.round(q/2+(version===2?Math.max(0,q-44)*.22:0))));}
+function wage(p,s,version=s?.basicEdition?2:1){const q=p.ability??M.quality(p);return Math.max(10,Math.min(48,ECON.cost(Math.round(q/2+(version===2?Math.max(0,q-44)*.22:0)),s)));}
 const wagePercentages=[90,95,100,105,110];
 const wageFloor=years=>({1:110,2:100,3:90})[years];
 const wageAt=(p,s,pct)=>Math.max(10,Math.min(48,Math.round(wage(p,s)*pct/100)));
