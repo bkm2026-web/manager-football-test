@@ -30,6 +30,24 @@ def opened(p,key):
 def back(d):
  d.locator(':scope > header > button').tap();d.wait_for(state='hidden')
 def nav(p,tab):navigate(p,tab,'tap')
+def choose_visible(p,select,value):
+ # Use the actual picker and its normal change handler, not a synthetic event.
+ option=select.locator('option').evaluate_all('es=>es.map(e=>({value:e.value,label:e.textContent,disabled:e.disabled}))')
+ target=next(o for o in option if o['value']==value and not o['disabled'])
+ trigger=select.locator('xpath=..').locator(':scope > button.r251031-picker-trigger')
+ if trigger.count():
+  trigger.scroll_into_view_if_needed()
+  trigger.tap()
+  picker=p.locator('dialog.r251031-picker[open]')
+  picker.wait_for()
+  search=picker.locator('input[type="search"]')
+  if search.count():search.fill(target['label'])
+  picker.get_by_role('button',name=target['label'],exact=True).tap()
+  picker.wait_for(state='hidden')
+ else:
+  assert select.is_visible(),'Native selector and picker are both hidden'
+  select.select_option(value)
+ assert select.input_value()==value
 try:
  with sync_playwright() as pw:
   b=pw.chromium.launch(headless=True,executable_path=os.environ.get('MF_CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
@@ -161,7 +179,8 @@ try:
     roster=d.locator('[data-mfw-prep-roster]:visible')
     roster.wait_for()
     # Owner screenshot regression: the tab bar must never consume the roster.
-    for vw,vh in [(w,he),(812,310),(1366,768)]:
+    # DESIGN-06: include the owner's 812x369 viewport as well as very short landscape.
+    for vw,vh in [(w,he),(812,310),(812,369),(1366,768)]:
      p.set_viewport_size({'width':vw,'height':vh})
      geom=d.evaluate("""e=>{const h=e.querySelector('[data-mfw-match-prep-tabs]'),n=e.querySelector(':scope > .r24112-dialog-head > [data-mfw-prep-nav]'),b=h.querySelector(':scope > .r251032-pages-body'),r=h.querySelector('[data-mfw-prep-roster]'),l=r.querySelector('.mfw-prep-roster-scroll'),pitch=r.querySelector('.r24120-pitch'),row=l.querySelector('[data-mfw-prep-player]');const rect=x=>{const a=x.getBoundingClientRect();return {top:a.top,bottom:a.bottom,left:a.left,right:a.right,height:a.height,width:a.width}};return {host:rect(h),tabs:rect(n),tabButtons:[...n.children].map(rect),body:rect(b),roster:rect(r),list:rect(l),pitch:rect(pitch),row:rect(row),dialog:rect(e),layout:getComputedStyle(h).display,scroll:getComputedStyle(l).overflowY}}""")
      assert geom['layout']=='flex' and 43.9<=geom['tabs']['height']<=44.5 and all(43.9<=v['height']<=44.5 for v in geom['tabButtons']),geom
@@ -180,6 +199,10 @@ try:
      assert pitch_check['count']==11 and pitch_check['inside'] and not pitch_check['overlap'] and pitch_check['nowrap'],pitch_check
      assert pitch_check['positions']==['GK','DEF','MID','FWD'],pitch_check
      assert pitch_check['pitch']['bottom']<=pitch_check['pane']['bottom']+1,pitch_check
+     # DESIGN-03: verify the rendered shirt glyph, not merely a CSS source match.
+     shirts=roster.locator('.mfw-prep-horizontal-pitch').evaluate("""e=>{const markers=[...e.querySelectorAll('[data-r24120-xi]')];return markers.map(m=>{const v=m.querySelector('.r24130-pitch-metrics'),n=m.querySelector('.r24120-pitch-number'),s=getComputedStyle(v,'::before'),r=n.getBoundingClientRect(),b=m.getBoundingClientRect();return {role:m.dataset.r254Position,shirt:s.content!=='none'&&s.content!=='normal'&&s.clipPath.startsWith('polygon(')&&parseFloat(s.width)>0,ovr:n.textContent,visible:r.width>0&&r.height>0&&r.left>=b.left-1&&r.right<=b.right+1&&r.top>=b.top-1&&r.bottom<=b.bottom+1};});}""")
+     assert len(shirts)==11 and all(x['shirt'] and x['visible'] and x['ovr'].strip() for x in shirts),(vw,vh,shirts)
+     ok(lang+' DESIGN-03 pitch glyph and OVR '+str(vw)+'x'+str(vh),shirts=len(shirts),visibleOVR=sum(x['visible'] for x in shirts))
      p.screenshot(path=str(out.parent/f'cxmatch-layout-{lang}-{vw}x{vh}.png'))
     p.set_viewport_size({'width':w,'height':he})
     expected_roster=p.evaluate("""k=>{const C=MFR23Career,M=MFR23Match,s=C.unpack(localStorage.getItem(k));return Object.fromEntries(C.user(s).players.map(v=>[v.id,{ovr:M.quality(v),energy:Math.round(v.energy)}]));}""",h.SLOT_KEYS[0])
@@ -222,6 +245,8 @@ try:
     for key,pair in expected.items():
      row=scout.locator(f'[data-ax02-tactic="{key}"]')
      assert [row.get_attribute('data-own'),row.get_attribute('data-opponent')]==pair
+     expected_diff='unknown' if any(not isinstance(v,str) or not v or v=='—' for v in pair) else 'same' if pair[0]==pair[1] else 'different'
+     assert row.get_attribute('data-mfw-tactic-diff')==expected_diff,(key,pair,expected_diff)
     proposal=scout.locator('[data-r23-act="ax02-apply"]')
     if proposal.count():
      p.once('dialog',lambda msg:msg.dismiss())
@@ -345,6 +370,76 @@ try:
     t=verify_ax01()
     current=raw(p)
     assert live.locator('.mfw-ax01-live-actions > button').count()==3
+    # DESIGN-04: read the actual saved checkpoint and derived visual bars.
+    expected_live=p.evaluate("""k=>{const C=MFR23Career,M=MFR23Match,s=C.unpack(localStorage.getItem(k)),m=s.match;return {minute:M.minute(m),score:M.score(m),own:C.userSide(s),stats:M.stats(m)};}""",h.SLOT_KEYS[1])
+    for vw,vh in [(w,he),(812,369),(1366,768)]:
+     p.set_viewport_size({'width':vw,'height':vh})
+     p.wait_for_function("""()=>{const c=document.querySelector('[data-mfw109-pitch]');return !!c&&c.getBoundingClientRect().width>0&&c.getBoundingClientRect().height>0&&c.getContext('2d').getImageData(0,0,1,1).data[3]>0;}""")
+     board=live.locator('[data-mfw109-board]')
+     score=board.locator('.mfw109-score')
+     assert score.get_attribute('data-mfw-saved-minute')==str(expected_live['minute'])
+     assert score.locator('.r24102-score-value').inner_text()==' – '.join(map(str,expected_live['score']))
+     assert score.locator('[data-mfw-score-own="true"]').get_attribute('data-mfw-score-team')==expected_live['own']
+     assert abs(score.evaluate("e=>parseFloat(e.style.getPropertyValue('--mfw-saved-progress'))")-100*expected_live['minute']/90)<.001
+     assert board.locator('.mfw109-replay-tag').inner_text()==('Redare' if lang=='ro' else 'Replay')
+     assert board.locator('[data-mfw109-result]').count()==1
+     for metric in ('shots','onTarget','possession'):
+      home_value,away_value=expected_live['stats']['home'].get(metric),expected_live['stats']['away'].get(metric)
+      row=live.locator('[data-ax01-metric="'+metric+'"]')
+      comparable=isinstance(home_value,(int,float)) and isinstance(away_value,(int,float)) and home_value>=0 and away_value>=0 and home_value+away_value>0 and (metric!='possession' or expected_live['minute']>0)
+      assert row.get_attribute('data-mfw-comparable')==str(comparable).lower(),(metric,home_value,away_value)
+      if comparable:
+       assert abs(row.evaluate("e=>parseFloat(e.style.getPropertyValue('--mfw-home-share'))")-100*home_value/(home_value+away_value))<.001
+       assert row.evaluate("e=>getComputedStyle(e).backgroundImage.startsWith('linear-gradient(')")
+      else:assert row.evaluate("e=>!e.style.getPropertyValue('--mfw-home-share')")
+     assert raw(p)==current,'Replay or viewport resize wrote career bytes'
+     p.screenshot(path=str(out.parent/f'design04-live-{lang}-{vw}x{vh}.png'))
+     ok(lang+' DESIGN-04 actual scoreboard, bars and canvas '+str(vw)+'x'+str(vh),minute=expected_live['minute'],own=expected_live['own'])
+    p.set_viewport_size({'width':w,'height':he})
+    # DESIGN-05: edit then revert the formation and one instruction via visible controls.
+    live.locator('[data-r23-act="coach-panel"]').tap()
+    decisions=p.locator('#r23-decisions > dialog[open]')
+    decisions.wait_for()
+    formation=decisions.locator('[data-mfw109-formation]')
+    original=formation.input_value()
+    alternative=formation.locator('option').evaluate_all('es=>es.find(e=>!e.disabled&&!e.selected)?.value')
+    assert alternative and alternative!=original
+    preview=decisions.locator('[data-mfw-formation-preview]')
+    summary=decisions.locator('[data-mfw-decision-summary]')
+    assert preview.get_attribute('data-mfw-shape')==original
+    assert preview.locator('i').count()==11
+    choose_visible(p,formation,alternative)
+    assert preview.get_attribute('data-mfw-shape')==alternative
+    roles=p.evaluate('f=>MFR23Match.shapeRoles(f)',alternative)
+    for role in ('GK','DEF','MID','FWD'):
+     assert preview.locator('[data-mfw-shape-role="'+role+'"]').get_attribute('data-count')==str(roles.count(role))
+    assert formation.locator('xpath=..').get_attribute('data-mfw-tactic-pending')=='true'
+    assert summary.get_attribute('data-mfw-cx-pending')=='true'
+    press=decisions.locator('[data-r23-plan="press"]')
+    old_press=press.input_value()
+    new_press=press.locator('option').evaluate_all('es=>es.find(e=>!e.disabled&&!e.selected)?.value')
+    choose_visible(p,press,new_press)
+    assert press.locator('xpath=..').get_attribute('data-mfw-tactic-pending')=='true'
+    assert summary.text_content()==p.locator('[data-r24102-draft]').text_content()
+    assert raw(p)==current,'Unconfirmed tactical draft wrote career bytes'
+    p.screenshot(path=str(out.parent/f'design05-tactical-draft-{lang}.png'))
+    choose_visible(p,press,old_press)
+    choose_visible(p,formation,original)
+    assert preview.get_attribute('data-mfw-shape')==original
+    assert formation.locator('xpath=..').get_attribute('data-mfw-tactic-pending')=='false'
+    assert press.locator('xpath=..').get_attribute('data-mfw-tactic-pending')=='false'
+    assert summary.get_attribute('data-mfw-cx-pending')=='false'
+    assert raw(p)==current,'Reverting tactical draft wrote career bytes'
+    back(decisions)
+    # A nested dialog may leave its original parent open; close only visible Back controls.
+    for _ in range(3):
+     parents=p.locator('#r23-panel dialog.r24112-dialog[open]')
+     if not parents.count():break
+     key=parents.last.get_attribute('data-r24112-key')
+     back(p.locator(f'dialog[data-r24112-key="{key}"][open]'))
+    assert p.locator('#r23-panel dialog.r24112-dialog[open]').count()==0
+    assert raw(p)==current
+    ok(lang+' DESIGN-05 actual formation and tactic edit/revert, no save mutation')
     live.locator('[data-ax01-simulation]').tap();d,g=opened(p,'match:live-simulation')
     assert d.locator('[data-r23-mode="full"]').count()==1
     assert d.locator('[data-mfw109-chain]').count()==1

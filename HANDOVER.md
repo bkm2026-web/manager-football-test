@@ -1,3 +1,10 @@
+# DESIGN-06 — Visual quality gate
+Date: 2026-12-14. Test only; base 2b8cb2cc28e7eb704864a11fe70a1b48c7008520. [Detailed handover](docs/advanced-evolution-ii/HANDOVER-DESIGN-06-VISUAL-GATE.md).
+
+Extended existing real-browser audit for DESIGN-03/04/05, including all 11 pitch glyphs/OVRs, actual saved and replay values, computed stat shares, formation and tactical draft edit/revert without career writes. No runtime/PWA change. DESIGN-05 Pages deployment succeeded; full practical/FR01 CI pending at inspection. Prior filter failure remains open until verified. Production HOLD.
+
+---
+
 # DESIGN-05 — Tactical preparation and live intervention
 Date: 2026-12-14. Test only; base 325ff1829d0e19091560101e17cb915fb336d679. [Detailed handover](docs/advanced-evolution-ii/HANDOVER-DESIGN-05-TACTICS.md).
 
