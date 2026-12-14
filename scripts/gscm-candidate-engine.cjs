@@ -20,9 +20,14 @@ function fromSources(source,{extension}={}){
    if(candidate&&n==='r23-career')code=exact(code,
     'function openingBudget(s){return s.journey?s.journey.budget:Math.max(20000,allocation(s.tier));}',
     'function openingBudget(s){if(s.basicEdition===1&&!s.journey)return GSCM.founder(s.country).capital;return s.journey?s.journey.budget:Math.max(20000,allocation(s.tier));}');
-   if(candidate&&n==='r24-market')code=exact(code,
-    'function aiFunds(s){return Object.fromEntries(domesticCatalog(s).map(t=>[t.id,{opening:allocation(t),annualGrant:annualGrant(t,s),balance:allocation(t)}]));}',
-    'function aiFunds(s){return Object.fromEntries(domesticCatalog(s).map(t=>{const opening=s.basicEdition===1?GSCM.existing(s.country,t.id).capital:allocation(t);return [t.id,{opening,annualGrant:annualGrant(t,s),balance:opening}];}));}');
+   if(candidate&&n==='r24-market'){
+    const legacy='function aiFunds(s){return Object.fromEntries(domesticCatalog(s).map(t=>[t.id,{opening:allocation(t),annualGrant:annualGrant(t,s),balance:allocation(t)}]));}';
+    if(code.includes(legacy))code=exact(code,legacy,
+     'function aiFunds(s){return Object.fromEntries(domesticCatalog(s).map(t=>{const opening=s.basicEdition===1?GSCM.existing(s.country,t.id).capital:allocation(t);return [t.id,{opening,annualGrant:annualGrant(t,s),balance:opening}];}));}');
+    else code=exact(code,
+     'function openingAllocation(t,s){return s.globalCapitalVersion===1?globalOpeningCapital(s.country,t.id):allocation(t);}',
+     'function openingAllocation(t,s){return s.basicEdition===1?GSCM.existing(s.country,t.id).capital:allocation(t);}');
+   }
    new Function('module','exports','require','GSCM','ECON',code)(m,m.exports,p=>load(p.replace(/^\.\//,'').replace(/\.js$/,'')),model,ECON);
    return m.exports;
   }

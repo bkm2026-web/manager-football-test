@@ -1,3 +1,8 @@
+# GSCM-06B — Global opening capital in new careers
+Date: 2026-12-14. Test only. [Handover](docs/advanced-evolution-ii/HANDOVER-GSCM-06B-CAPITAL.md). [Evidence](docs/advanced-evolution-ii/gscm-06b-capital-evidence.json). Founding UI now selects frozen GSCM-01 opening capital for founder and AI via `globalCapitalVersion:1`, new envelope `mf-r25.10.41-gscm-capital1`. 79 associations, 174 divisions, 2590 clubs. Legacy careers and explicit restart policy preserved. Five actual engine pilot pairs passed old-byte parity at founding/first command, candidate parity, exact roundtrips and fail-closed new-envelope reading by the old parent. No recurring economy activation; no new menus/mandatory reserve, no sporting, storage or Drive changes. Build gscm6capital1; full CI/browser/device pending. Production HOLD. Next: recurring policy versioning and transaction-path QA; do not silently migrate legacy or capital-only careers.
+
+---
+
 # GSCM-06A — CX regression repairs before activation
 Date: 2026-12-14. Test only. Base 187800c6e9db201f5638e24d9c624bede45ba58d.
 - GSCM-05 run 49282645725: five paired first-season holdouts completed, 10 additional career-seasons, seed 73. AND/CAN/NGA/ROU/ENG: zero peak user and AI arrears. ROU and ENG each had one fewer approved purchase under candidate with the same prudent script; NGA one more. Review balance of recruitment and facilities before activation, no mandatory spending reserve.
