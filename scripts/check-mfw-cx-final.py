@@ -48,6 +48,21 @@ def screen_metrics(p,key):
  assert shell.locator('header[data-mfw-game-identity="1"]').count()==1
  assert shell.locator('header[data-mfw-game-identity="1"] [data-mfw-brand]').count()==1
  info={'screen':key,'width':round(g['width'],1),'height':round(g['height'],1),'overflowX':g['overflowX'],'overflowY':g['overflowY']}
+ info['workspaceShare']=screen.evaluate("""e=>{const s=e.getBoundingClientRect(),r=e.closest('.r251032-shell').getBoundingClientRect();return Math.round(1000*s.width*s.height/Math.max(1,r.width*r.height))/1000}""")
+ if key=='messages' and screen.locator('.mfw-cx2-inbox').count():
+  assert screen.locator(':scope > .r24112-strip').count()==0,'Inbox has a redundant bottom command band'
+  tools=screen.locator('.mfw-cx2-inbox-tools')
+  assert tools.count()==1
+  assert tools.locator('[data-mfw-cx2-inbox-filter]').count()==3
+  for button in tools.locator('button:visible').all():
+   assert button.bounding_box()['height']>=43.9,'Inbox command below touch minimum'
+ if key=='market':
+  info['marketRailShared']=screen.evaluate("""e=>{const r=e.querySelector(':scope > .r251032-section-rail'),b=e.querySelector(':scope > .r251032-market-body');return !!(r&&b&&Math.abs(r.getBoundingClientRect().left-b.getBoundingClientRect().left)<=6)}""")
+ if key in ('squad','market'):
+  pane=screen.locator('.mfw-adaptive-player-pane:visible')
+  if pane.count():
+   info['desktopContextShare']=pane.first.evaluate("""e=>Math.round(1000*e.getBoundingClientRect().width/e.parentElement.getBoundingClientRect().width)/1000""")
+   assert info['desktopContextShare']<=.30,info
  selectors={'squad':'.r24114-player-table:visible','market':'.r24114-player-table:visible','messages':'.r24114-message-list:visible'}
  if key in selectors:
   ls=screen.locator(selectors[key])
@@ -98,6 +113,8 @@ try:
       metrics=screen_metrics(p,key);metrics['navigationMs']=elapsed
       metrics['listTarget70']=metrics.get('list',{}).get('areaRatio',0)>=.70 if kind=='mobile' and 'list' in metrics else None
       case['screens'].append(metrics)
+      if 'list' in metrics:
+       print('RESPONSIVE',theme,kind,lang,f'{w}x{he}',key,'listAreaPct',round(100*metrics['list']['areaRatio'],1),'fullyVisible',metrics['list']['fullyVisible'],'workspacePct',round(100*metrics['workspaceShare'],1),flush=True)
       assert raw(p)==before,'Career bytes changed by navigation '+key
       if key in ['home','squad'] and (theme in ['classic','compact']):
        p.screenshot(path=str(out.parent/f'{theme}-{kind}-{lang}-{w}x{he}-{key}.png'))
@@ -113,6 +130,15 @@ try:
       assert all(abs(a-b)<=2 for a,b in zip(restored,scroll)), 'Squad list position not restored'
       assert raw(p)==before
       case['listScrollRestored']=True
+      if kind=='mobile':
+       p.set_viewport_size({'width':812,'height':369})
+       p.wait_for_function("()=>MFWAdaptive.profile()==='mobile-extended'")
+       case['resizedSquad']=screen_metrics(p,'squad')
+       p.set_viewport_size({'width':w,'height':he})
+       p.wait_for_function("()=>MFWAdaptive.profile()==='mobile-compact'")
+       assert raw(p)==before,'Resize changed career bytes'
+       assert screen_metrics(p,'squad')['list']['height']>0
+       case['resizeReadOnly']=True
       # Real preference changes while a career is open; verify both languages
       # and theme/currency source values, without modifying career bytes.
       other='en' if lang=='ro' else 'ro'
@@ -154,6 +180,12 @@ try:
     finally:
      ctx.close();save()
   browser.close()
+ # 70/30 is a transparent measured target, not a fabricated universal PASS.
+ # Desktop split views intentionally include a separately measured context pane.
+ observed=[{'theme':c['theme'],'viewport':c['viewport'],'language':c['language'],'screen':m['screen'],'areaRatio':m['list']['areaRatio'],'fullyVisible':m['list']['fullyVisible']} for c in report['profiles'] if c['kind']=='mobile' for m in c['screens'] if 'list' in m]
+ missed=[m for m in observed if m['areaRatio']<.70]
+ report['responsiveSummary']={'metric':'visible list rectangle / workspace rectangle','target':.70,'observations':len(observed),'met':len(observed)-len(missed),'belowTarget':missed,'minimum':min((m['areaRatio'] for m in observed),default=None),'status':'NOT_MEASURED' if not observed else 'BELOW_TARGET' if missed else 'MET'}
+ print('RESPONSIVE SUMMARY',json.dumps(report['responsiveSummary'],ensure_ascii=False),flush=True)
  assert not report['errors'],report['errors']
  assert all(c['status']=='PASS' for c in report['profiles']),[(c['theme'],c['kind'],c.get('failure')) for c in report['profiles'] if c['status']!='PASS']
  report['status']='PASS'

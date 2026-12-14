@@ -1,3 +1,10 @@
+# CX-RESPONSIVE-01 — content-first mobile and desktop
+Date: 2026-12-14. Test only. Base 9aef8519a2da7751cc27b5dd09ebca5d55b0e3f6; production HOLD.
+
+Observed CI #94 both jobs PASS (including 16 theme/device/language profiles). CI #95 full career/PWA job PASS; practical browser job still running at inspection. Changes: one Inbox toolbar containing existing briefing/news launchers and filters, no duplicate footer band; reduced panel padding; list-first short-landscape Market views share the 48px section launcher with the list toolbar, while other market views keep a narrower rail; desktop selected-player context constrained to 24% of available list host (200–320px); standalone landscape safe-area padding. Existing controls, dialogs, menu source actions, career, engine, finances and schema preserved. Expanded bounded browser audit to report actual visible list area relative to workspace, rows in view, workspace share and desktop context share; verifies Inbox toolbar and 44px controls, mobile resize without save changes, and emits explicit BELOW_TARGET/MET rather than claiming universal 70/30. The 70% threshold is observational for now; CI and measured new results remain pending. Only simulated Chromium coverage, not physical Android/installed-device certification. Regenerated PWA release with responsive1 suffix, five prior asset digests and signature verified. Production untouched.
+
+---
+
 # CX-IMMERSION-01 — Living Football World
 Date: 2026-12-14. Test only. Base e0d0c02e0ba1bd40afc470aa4d9093d5eb746ec7; production HOLD.
 

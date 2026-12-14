@@ -1,3 +1,9 @@
+# CX-RESPONSIVE-01 — 14 decembrie 2026
+
+Interfață mobilă cu mai mult spațiu pentru lot, piață și Inbox; comenzi Inbox pe o singură bară, meniu contextual integrat în toolbar pentru listele de transferuri, profil desktop secundar dimensionat la spațiul disponibil, margini PWA safe-area. Audit de suprafață 70/30 și redimensionare fără modificări ale carierelor. Test only.
+
+---
+
 # CX-IMMERSION-01 — 14 decembrie 2026
 
 Știri de fotbal bazate pe rezultate salvate din campionat și cupe, golgheterul lotului, schimburi AI confirmate și repere ale clubului. Buletin opțional în Inbox, fără o destinație principală suplimentară și fără modificări ale carierelor. Test only.
