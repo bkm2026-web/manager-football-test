@@ -151,6 +151,8 @@ try:
     assert roster.locator('[data-current="true"]').count()==1
     comparison=roster.evaluate("""e=>{const a=e.querySelector('[data-current=true]'),rows=[...e.querySelectorAll('[data-mfw-ovr-delta]')];return {count:rows.length,correct:rows.every(r=>{const d=Number(r.dataset.ovr)-Number(a.dataset.ovr),label=(d>0?'+':'')+d;return Number(r.dataset.mfwOvrDelta)===d&&r.querySelector('.mfw-studio-delta').textContent===label})}}""")
     assert comparison['count']>0 and comparison['correct'],comparison
+    swap_cx=roster.evaluate("""e=>{const ref=e.querySelector('[data-current=true]'),rows=[...e.querySelectorAll('[data-mfw-prep-player]')],candidates=rows.filter(r=>r.hasAttribute('data-mfw-prep-replacement'));return {marked:candidates.length,selected:e.querySelectorAll('[data-r24120-xi][aria-pressed=true]').length,icons:rows.every(r=>!!r.querySelector('.mfw-swap-glyph')===r.hasAttribute('data-mfw-prep-replacement')),energy:rows.filter(r=>r.hasAttribute('data-mfw-ovr-delta')).every(r=>Number(r.dataset.mfwEnergyDelta)===Number(r.dataset.energy)-Number(ref.dataset.energy)),form:rows.filter(r=>r.hasAttribute('data-mfw-ovr-delta')&&r.dataset.form!==undefined&&ref.dataset.form!==undefined).every(r=>Number(r.dataset.mfwFormDelta)===Number(r.dataset.form)-Number(ref.dataset.form)),buttons:candidates.every(r=>r.tagName==='BUTTON'&&r.dataset.mfwSwapReady==='true'&&r.getBoundingClientRect().height>=43.9)}}""")
+    assert swap_cx['marked']>0 and swap_cx['selected']==1 and swap_cx['icons'] and swap_cx['energy'] and swap_cx['form'] and swap_cx['buttons'],swap_cx
     comparison_ratio=d.evaluate("""e=>{const r=x=>x.getBoundingClientRect(),s=getComputedStyle(e),a=r(e),w=a.width-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight),h=a.height-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom),p=r(e.querySelector('.mfw-prep-horizontal-pitch')),t=r(e.querySelector('.mfw-prep-roster-pane')),c=r(e.querySelector('[data-mfw-prep-clear]'));return (p.width*p.height+t.width*t.height-c.width*c.height)/(w*h)}""")
     assert comparison_ratio>=.70,comparison_ratio
     assert raw(p)==before
@@ -185,6 +187,33 @@ try:
     assert raw(p)==before
     back(d)
     ok(lang+' AX02 actual opponent comparison and read-only/cancel preparation')
+
+    # Match Studio: two actual taps replace a starter with an eligible reserve.
+    p.locator('[data-mfw126-command="prepare"]').tap()
+    d,_=opened(p,'match:more')
+    section(p,d.locator('[data-r251032-page-button="match:section:r24-formation"]'))
+    roster=d.locator('[data-mfw-prep-roster]:visible')
+    choice=p.evaluate("""k=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),d=document.querySelector('dialog[data-r24112-key="match:more"][open]');for(const sel of d.querySelectorAll('select[data-r23-xi]')){const opt=[...sel.options].find(o=>!o.disabled&&!s.lineup.includes(o.value));if(opt)return {slot:Number(sel.dataset.r23Xi),player:opt.value,xi:s.lineup.slice()};}return null;}""",h.SLOT_KEYS[0])
+    assert choice is not None,'QA roster has no eligible reserve'
+    roster.locator('[data-r24120-xi="'+str(choice['slot'])+'"]').tap()
+    assert raw(p)==before
+    candidate=roster.locator('[data-mfw-prep-player="'+choice['player']+'"][data-mfw-swap-ready="true"]')
+    assert candidate.locator('.mfw-swap-glyph').inner_text()=='⇄'
+    p.screenshot(path=str(out.parent/f'cxmatch-swap-before-{lang}.png'))
+    candidate.tap()
+    p.wait_for_function("([k,i,id])=>MFR23Career.unpack(localStorage.getItem(k)).lineup[i]===id",arg=[h.SLOT_KEYS[0],choice['slot'],choice['player']])
+    d=p.locator('dialog[data-r24112-key="match:more"][open]')
+    roster=d.locator('[data-mfw-prep-roster]:visible')
+    roster.locator('[data-mfw-swap-result="success"]').wait_for()
+    expected_xi=choice['xi'][:];expected_xi[choice['slot']]=choice['player']
+    actual_xi=p.evaluate('k=>MFR23Career.unpack(localStorage.getItem(k)).lineup',h.SLOT_KEYS[0])
+    assert actual_xi==expected_xi and raw(p)[1:]==before[1:],(actual_xi,expected_xi)
+    assert roster.locator('[data-r24120-xi="'+str(choice['slot'])+'"]').get_attribute('data-mfw-pitch-player')==choice['player']
+    assert roster.locator('[data-current="true"]').get_attribute('data-mfw-prep-player')==choice['player']
+    p.screenshot(path=str(out.parent/f'cxmatch-swap-after-{lang}.png'))
+    before=raw(p)
+    back(d)
+    ok(lang+' Match Studio two taps persisted exact XI and preserved other slots')
 
     nav(p,'table');p.locator('.mfw-cc1-primary [data-mfw129-value="competitions"]').tap();p.locator('[data-mfw129-choose]').tap()
     d,g=opened(p,'competition:choose')

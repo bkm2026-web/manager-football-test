@@ -1,3 +1,9 @@
+# CX-MATCH-01 — Schimbare intuitivă a titularilor · 14 decembrie 2026
+
+Selectează titularul, apoi apasă un înlocuitor marcat ⇄. Contur auriu, diferențe de OVR, energie și formă, feedback după salvarea efectivă. Păstrează regula 70/30 și selecția existentă pentru campionat/cupe. Test only; motorul și schema salvărilor neschimbate.
+
+---
+
 # CX-MATCH-01 — Match Studio · 14 decembrie 2026
 
 Design sportiv rafinat: teren vectorial complet, marcaje pe posturi, indicatori de energie, statut vizual, diferențe OVR la comparație, tactică și analiză adversar compactate vizual. Păstrează cele trei file și criteriul 70/30. Corectat locatorul vechi din testul Opponent. Test only; motorul și salvările neschimbate.

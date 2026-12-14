@@ -1,3 +1,10 @@
+# CX-MATCH-01 — explicit two-tap lineup replacement
+Date: 2026-12-14. Test only. Base f930e90a76b8dcc8a07b54203eb6e5aa6b3a6d69; production HOLD.
+
+Owner approved clearer selection: the roster title explicitly requests a starter, then names the replacement target; selected starter has gold focus; actionable, eligible replacement/swap rows show ⇄ and a distinct accent; non-actionable candidates are subdued. Existing OVR comparison now includes energy percentage-point and form differences; missing form remains unknown. Selecting another starter already on the pitch swaps positions only when the original native XI selector permits it. Selecting a reserve replaces one starter. Retained existing native selector change event, league/cup command and durable storage flow. Transient success feedback is derived from the committed XI on redraw; no new persistent data. No confirmation dialog, extra page, additional layout band or engine change. Retained 70/30 and 44px main touch controls. Added QA assertions for action affordances, metric deltas, actual two-tap reserve replacement, exact persisted XI, pitch redraw, success feedback and other-slot isolation. Existing 70/30 tests retained. Parent Match Studio published; its focused browser step passed at inspection. New release suffix swapcx1, syntax and PWA integrity checked; full CI and Android physical validation pending.
+
+---
+
 # CX-MATCH-01 — Match Studio visual refinement
 Date: 2026-12-14. Test only. Base d3697e1022687fcd4db78471d10c2958c11d8a12; production HOLD.
 

@@ -1410,6 +1410,9 @@ function cx3FinanceLedger(screen,s){
   const c=cupActive(s),xi=c?.lineup||s.lineup,plan=c?.plan||s.tactics,roles=M.shapeRoles(M.shapeOf(plan)),players=C.user(s).players,q=C.squad(s);
   const key=slotId+':'+(c?.kind||'league'),saved=nativeTactics.get(key)||{page:0,slot:null,scroll:[]};nativeTactics.set(key,saved);
   if(!Number.isInteger(saved.slot)||saved.slot<0||saved.slot>=xi.length)saved.slot=null;
+  // Feedback follows a confirmed re-render, never the tap alone.
+  if(saved.pendingSwap){const pending=saved.pendingSwap;saved.swapFeedback={...pending,ok:xi[pending.slot]===pending.id};delete saved.pendingSwap;}
+  if(saved.swapFeedback&&(saved.swapFeedback.slot!==saved.slot||(saved.swapFeedback.ok&&xi[saved.slot]!==saved.swapFeedback.id)))delete saved.swapFeedback;
   const node=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=String(txt);return e;};
   const layout=node('div','mfw-prep-roster-layout'),left=node('section','mfw-prep-pitch-pane'),right=node('section','mfw-prep-roster-pane');
   layout.dataset.mfwPrepRoster='';right.setAttribute('aria-label',tr('Lot și comparație','Squad and comparison'));
@@ -1425,7 +1428,7 @@ function cx3FinanceLedger(screen,s){
   for(const marker of pitch.querySelectorAll('[data-r24120-xi]')){
    const i=Number(marker.dataset.r24120Xi),p=players.find(v=>v.id===xi[i]);if(!p)continue;
    const label=[p.name,role(roles[i]),M.positionQuality(p,roles[i])+' OVR',Math.round(p.energy)+'%'].join(' · ');
-   marker.setAttribute('aria-label',label);marker.title=label;
+   marker.setAttribute('aria-label',tr('Alege titularul','Select starter')+' · '+label);marker.title=tr('Alege pentru înlocuire','Select to replace')+' · '+label;
    marker.dataset.mfwPitchReady=String(C.availability(s,p.id).eligible);
    marker.dataset.mfwPitchEnergy=p.energy<70?'low':'normal';
    marker.dataset.mfwPitchPlayer=p.id;
@@ -1440,7 +1443,8 @@ function cx3FinanceLedger(screen,s){
   info.addEventListener('click',()=>{extra.hidden=!extra.hidden;info.setAttribute('aria-expanded',String(!extra.hidden));if(!extra.hidden)extra.scrollTop=0;});
   controls.append(info);left.append(controls,pitch,extra);
   const titlebar=node('div','mfw-prep-roster-title'),title=node('b',''),clear=node('button','r23-btn',tr('Tot lotul','Full squad'));
-  clear.type='button';clear.dataset.mfwPrepClear='';titlebar.append(title,clear);
+  title.setAttribute('aria-live','polite');title.setAttribute('aria-atomic','true');
+  clear.type='button';clear.dataset.mfwPrepClear='';clear.setAttribute('aria-label',tr('Revino la tot lotul','Return to full squad'));titlebar.append(title,clear);
   const header=node('div','mfw-prep-roster-columns');header.setAttribute('aria-hidden','true');
   [tr('Jucător','Player'),tr('Post','Pos'),'OVR',tr('Energie','Energy'),tr('Formă','Form'),tr('Statut','Status')].forEach(t=>header.append(node('span','',t)));
   const list=node('div','mfw-prep-roster-scroll');list.setAttribute('role','list');list.setAttribute('aria-label',tr('Jucători pentru selecție','Players for selection'));
@@ -1449,20 +1453,26 @@ function cx3FinanceLedger(screen,s){
   host.replaceChildren(layout,native);
   const selects=[...native.querySelectorAll('[data-r23-xi]')],order=['GK','DEF','MID','FWD'];
   function highlight(){for(const b of pitch.querySelectorAll('[data-r24120-xi]'))b.setAttribute('aria-pressed',String(Number(b.dataset.r24120Xi)===saved.slot));}
-  function choose(i){saved.slot=i; saved.rosterScroll=0;renderRows();list.scrollTop=0;highlight();}
+  function choose(i){if(storageBusy)return;saved.slot=i;delete saved.swapFeedback;saved.rosterScroll=0;renderRows();list.scrollTop=0;highlight();}
   function renderRows(){
    const i=saved.slot,sel=i===null?null:selects.find(e=>Number(e.dataset.r23Xi)===i),target=sel?roles[i]:null,options=sel?new Map([...sel.options].map(o=>[o.value,o])):null;
    const ovr=p=>target?M.positionQuality(p,target):M.quality(p);
    const reference=target?players.find(p=>p.id===xi[i]):null,referenceOvr=reference?ovr(reference):null;
+   const formOf=p=>{const f=q?.players?.[p.id]?.form;return Number.isFinite(f)?f:null;};
+   const appendDelta=(el,delta,unit,attribute,row)=>{const label=(delta>0?'+':'')+delta+(unit||''),diff=node('small','mfw-studio-delta mfw-swap-delta',label);diff.dataset.sign=delta>0?'up':delta<0?'down':'equal';row.dataset[attribute]=String(delta);el.append(diff);};
    layout.dataset.mfwComparing=String(!!reference);
-   title.textContent=target?tr('Compară pentru','Compare for')+' '+role(target)+' · '+(players.find(p=>p.id===xi[i])?.name||''):tr('Lot complet','Full squad')+' · '+players.length;
+   titlebar.dataset.mfwSwapResult=reference&&saved.swapFeedback?(saved.swapFeedback.ok?'success':'error'):'none';
+   title.textContent=reference?(saved.swapFeedback?.ok?tr('✓ Titular: ','✓ Starter: '):saved.swapFeedback?tr('Schimbare nereușită · ','Change failed · '):tr('⇄ Înlocuiește: ','⇄ Replace: '))+reference.name:tr('Alege un titular','Select a starter')+' · '+tr('Lot','Squad')+' '+players.length;
+   title.title=title.textContent;
    clear.hidden=!target;list.replaceChildren();
    const rows=players.filter(p=>!options||options.has(p.id)).sort((a,b)=>target?Number(b.id===xi[i])-Number(a.id===xi[i])||ovr(b)-ovr(a)||b.energy-a.energy||a.id.localeCompare(b.id):order.indexOf(a.role)-order.indexOf(b.role)||ovr(b)-ovr(a)||b.energy-a.energy||a.id.localeCompare(b.id));
    for(const p of rows){
     const starter=xi.indexOf(p.id),status=playerReadiness(s,p),opt=options?.get(p.id),eligible=!!opt&&!opt.disabled&&p.id!==sel?.value,canChoose=!target&&starter>=0,action=!!target&&eligible&&!storageBusy;
     const row=node(action||canChoose?'button':'div','mfw-prep-roster-row');row.dataset.mfwPrepPlayer=p.id;row.dataset.ovr=String(ovr(p));row.dataset.energy=String(Math.round(p.energy));row.dataset.starter=String(starter>=0);row.dataset.eligible=String(status.eligible);row.dataset.current=String(!!target&&p.id===xi[i]);
     if(row.tagName==='BUTTON')row.type='button';
-    const name=node('span','mfw-prep-player-name',p.name),position=node('span','',p.role),rating=node('strong','',ovr(p)),energy=node('span','',Math.round(p.energy)+'%'),form=node('span','',q?.players?.[p.id]?.form??'—'),badge=node('span','mfw-prep-player-status',!status.eligible?tr('Indisp.','Out'):starter>=0?'XI':tr('Rez.','Res.'));
+    const formValue=formOf(p);
+    if(formValue!==null)row.dataset.form=String(formValue);
+    const name=node('span','mfw-prep-player-name',p.name),position=node('span','',p.role),rating=node('strong','',ovr(p)),energy=node('span','',Math.round(p.energy)+'%'),form=node('span','mfw-swap-form',formValue??'—'),badge=node('span','mfw-prep-player-status',!status.eligible?tr('Indisp.','Out'):starter>=0?'XI':tr('Rez.','Res.'));
     position.title=role(p.role);badge.title=status.detail;name.title=p.name;energy.dataset.low=String(p.energy<70);
     row.dataset.mfwRosterPosition=p.role;
     position.classList.add('mfw-studio-position');rating.classList.add('mfw-studio-rating');energy.classList.add('mfw-studio-energy');
@@ -1470,13 +1480,23 @@ function cx3FinanceLedger(screen,s){
     energy.dataset.band=p.energy<70?'low':p.energy<90?'mid':'high';
     badge.dataset.kind=!status.eligible?'out':starter>=0?'starter':'reserve';
     if(referenceOvr!==null&&p.id!==reference.id){
-     const delta=ovr(p)-referenceOvr,deltaLabel=(delta>0?'+':'')+delta,diff=node('small','mfw-studio-delta',deltaLabel);
-     diff.dataset.sign=delta>0?'up':delta<0?'down':'equal';row.dataset.mfwOvrDelta=String(delta);
-     rating.title=ovr(p)+' OVR · '+deltaLabel+' '+tr('față de titular','vs starter');rating.append(diff);
+     const delta=ovr(p)-referenceOvr;
+     appendDelta(rating,delta,'','mfwOvrDelta',row);
+     rating.title=ovr(p)+' OVR · '+(delta>0?'+':'')+delta+' '+tr('față de titular','vs starter');
+     appendDelta(energy,Math.round(p.energy)-Math.round(reference.energy),'','mfwEnergyDelta',row);
+     energy.title=tr('Energie · diferență în puncte procentuale față de titular','Energy · percentage-point difference vs starter');
+     if(formValue!==null&&formOf(reference)!==null){appendDelta(form,formValue-formOf(reference),'','mfwFormDelta',row);form.title=tr('Formă · diferență față de titular','Form · difference vs starter');}
     }
     row.append(name,position,rating,energy,form,badge);row.title=[p.name,role(p.role),ovr(p)+' OVR',Math.round(p.energy)+'%',status.detail].join(' · ');
-    if(canChoose){row.dataset.mfwPrepStarter=String(starter);row.addEventListener('click',()=>choose(starter));}
-    if(action){row.dataset.mfwPrepReplacement=String(i);row.addEventListener('click',()=>{if(storageBusy||!sel.isConnected||opt.disabled)return;saved.rosterScroll=list.scrollTop;sel.value=p.id;sel.dispatchEvent(new Event('change',{bubbles:true}));});}
+    if(canChoose){row.dataset.mfwPrepStarter=String(starter);row.setAttribute('aria-label',tr('Alege pentru înlocuire','Select to replace')+' · '+row.title);row.addEventListener('click',()=>choose(starter));}
+    if(target&&reference&&p.id!==reference.id&&!action)row.dataset.mfwSwapBlocked='true';
+    if(action){
+     const glyph=node('span','mfw-swap-glyph','⇄');glyph.setAttribute('aria-hidden','true');name.prepend(glyph);
+     row.dataset.mfwPrepReplacement=String(i);row.dataset.mfwSwapReady='true';
+     const actionLabel=starter>=0?tr('Schimbă pozițiile: ','Swap positions: '):tr('Înlocuiește: ','Replace: ');
+     row.setAttribute('aria-label',actionLabel+(reference?.name||'')+' → '+p.name+' · '+row.title);row.title=row.getAttribute('aria-label');
+     row.addEventListener('click',()=>{if(storageBusy||!sel.isConnected||opt.disabled)return;saved.rosterScroll=list.scrollTop;saved.pendingSwap={slot:i,id:p.id};delete saved.swapFeedback;title.textContent=tr('Se salvează schimbarea…','Saving change…');sel.value=p.id;sel.dispatchEvent(new Event('change',{bubbles:true}));});
+    }
     list.append(row);
    }
    if(!rows.length)list.append(node('p','r23-note',tr('Nicio alternativă pentru acest post.','No alternative for this position.')));
