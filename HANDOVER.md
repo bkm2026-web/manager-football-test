@@ -1,3 +1,7 @@
+# TRX-01 — Three transfer destinations
+
+Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-TRX-01-THREE-TRANSFER-DESTINATIONS.md). Buy / Sell / Activity, full own squad with real bids and loans, independent sale first where permitted, advanced terms optional. Two isolated helper tests and syntax PASS; integrated geometry and write journeys pending. Test only.
+
 # CPX-07E — Content visibility and scroll
 
 Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-07E-CONTENT-VISIBILITY.md). Scoped natural-height pages and existing scroll owner for plan/opponent/training; removed nested readiness scroll only there. Isolated Chromium 8/8; actual last-player and optional Market action integrated into existing journeys. Previous 07B integrated PASS; newer practical CI pending. Test only.

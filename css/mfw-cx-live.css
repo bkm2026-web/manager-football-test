@@ -3173,3 +3173,39 @@ html:root body.mf-manager-only #r23-panel dialog[data-r24112-key="squad:team-act
 html:root body.mf-manager-only #r23-panel dialog[data-r24112-key="squad:team-actions"][open] [data-r251032-pages="sections:squad:team-actions"]>.r251032-pages-body:has(>[data-r251032-page="squad:section:r24101-training"]:not([hidden])){
  min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;scroll-padding-block:6px;overscroll-behavior-y:contain;
 }
+
+/* TRX-01: exactly three permanent transfer destinations. Internal route
+   controls are still the source of the context picker, never duplicate menus.
+   Keep the player's table in the remaining space and do not add a toolbar row. */
+html:root body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx]{
+ --mfw-trx-rail:clamp(76px,10vw,120px);
+ --r251032-rail:var(--mfw-trx-rail)!important;
+ display:grid!important;grid-template-columns:var(--mfw-trx-rail) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:3px!important;min-width:0!important;min-height:0!important;overflow:hidden!important;
+}
+html:root body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx]>.r251032-market-rail{
+ grid-area:1/1!important;position:relative!important;inset:auto!important;align-self:stretch!important;justify-self:stretch!important;
+ display:flex!important;flex-direction:column!important;gap:3px!important;width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;
+ padding:2px!important;margin:0!important;overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box;scroll-padding:2px!important;
+}
+html:root body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx]>.r251032-market-body{
+ grid-area:1/2!important;width:100%!important;min-width:0!important;min-height:0!important;margin:0!important;
+}
+html:root body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx]>.r251032-market-rail>:is(.r251032-market-nav,.r251041-rail-action){display:contents!important}
+html:root body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx]>.r251032-market-rail>:is(.r251032-market-nav,.r251041-rail-action)>button,
+html:root body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx]>.r251032-market-rail>[data-r251032-toggle],
+html:root body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx]>.r251032-market-rail>.r251032-market-nav>.r251041-rail-action>button{display:none!important}
+html:root body.mf-manager-only #r23-panel .mfw-trx-primary{
+ display:grid!important;grid-template-columns:minmax(0,1fr);gap:3px!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
+}
+html:root body.mf-manager-only #r23-panel .mfw-trx-primary>[data-mfw-trx-primary],
+html:root body.mf-manager-only #r23-panel .r251032-market-rail>.mfw-trx-context{
+ display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;min-width:44px!important;width:100%!important;max-width:100%!important;min-height:44px!important;height:44px!important;max-height:44px!important;box-sizing:border-box!important;margin:0!important;padding:3px!important;white-space:normal!important;text-align:center!important;overflow-wrap:anywhere;line-height:1.12!important;font-size:clamp(.65rem,1.05vw,.85rem)!important;border-radius:8px!important;
+}
+html:root body.mf-manager-only #r23-panel .mfw-trx-primary>[aria-pressed=true]{background:var(--r2482-accent)!important;color:var(--r2482-accent-ink,#13221a)!important;border-color:transparent!important;font-weight:800!important}
+html:root body.mf-manager-only #r23-panel .r251032-market-rail>.mfw-trx-context{flex-direction:column!important;gap:2px!important;border-radius:12px!important;font-size:.68rem!important}
+html:root body.mf-manager-only #r23-panel .r251032-market-rail>.mfw-trx-context>svg{width:13px!important;height:13px!important;flex:0 0 13px!important}
+html:root body.mf-manager-only #r23-panel .r251032-market-rail>.mfw-trx-context>.mfw-desktop-market-current{display:none!important}
+html:root body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx] .r24114-list-toolbar{padding-inline-start:4px!important}
+html:root body.mf-manager-only #r23-panel .mfw-trx-optional{min-width:0;max-width:100%;margin-block:4px}
+html:root body.mf-manager-only #r23-panel .mfw-trx-optional>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+html:root body.mf-manager-only #r23-panel .mfw-trx-loan-action{min-width:0;margin-block:4px;border-top:1px solid var(--line);padding-top:4px}

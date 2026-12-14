@@ -167,12 +167,22 @@ def screen_metrics(p,key):
     if key=='market':
      rail=screen.locator(':scope > .r251032-market-rail')
      launch=rail.locator(':scope > .mfw128-shortcut')
-     assert info['marketRailShared'] and launch.is_visible(),info
-     assert launch.bounding_box()['height']>=43.9
-     assert launch.locator('.mfw-desktop-market-current').is_visible()
-     assert rail.locator('.r251032-market-nav [data-r24-view]').count()==9
-     assert launch.get_attribute('data-mfw-desktop-market-current')==rail.locator('.r251032-market-nav [aria-pressed="true"]').get_attribute('data-r24-view')
-     assert screen.evaluate("""e=>{const r=e.querySelector(':scope > .r251032-market-rail > .mfw128-shortcut').getBoundingClientRect(),t=e.querySelector('.r24114-player-table').getBoundingClientRect();return r.bottom<=t.top+1;}"""),'Market launcher overlaps player rows'
+     if screen.get_attribute('data-mfw-trx'):
+      primary=rail.locator('[data-mfw-trx-primary]:visible')
+      assert primary.count()==3
+      assert primary.locator('xpath=self::button[@aria-pressed="true"]').count()==1
+      assert all(b.bounding_box()['height']>=43.9 for b in primary.all())
+      assert rail.locator('.r251032-market-nav [data-r24-view]').count()==10
+      assert rail.locator('.r251032-market-nav [data-r24-view]:visible').count()==0
+      assert screen.evaluate("""e=>{const r=e.querySelector(':scope > .r251032-market-rail').getBoundingClientRect(),t=e.querySelector('.r24114-player-table').getBoundingClientRect();return r.right<=t.left+1;}"""),'Transfer destinations overlap list'
+      assert launch.is_visible() and launch.bounding_box()['height']>=43.9
+     else:
+      assert info['marketRailShared'] and launch.is_visible(),info
+      assert launch.bounding_box()['height']>=43.9
+      assert launch.locator('.mfw-desktop-market-current').is_visible()
+      assert rail.locator('.r251032-market-nav [data-r24-view]').count()==9
+      assert launch.get_attribute('data-mfw-desktop-market-current')==rail.locator('.r251032-market-nav [aria-pressed="true"]').get_attribute('data-r24-view')
+      assert screen.evaluate("""e=>{const r=e.querySelector(':scope > .r251032-market-rail > .mfw128-shortcut').getBoundingClientRect(),t=e.querySelector('.r24114-player-table').getBoundingClientRect();return r.bottom<=t.top+1;}"""),'Market launcher overlaps player rows'
  return info
 def desktop_secondary(p,method):
  # Read-only actual routes; detailed mobile journeys already execute the same
@@ -430,6 +440,18 @@ try:
        assert source.get_attribute('aria-pressed')=='true',view
        capture_responsive(p,'market:'+view)
        assert raw(p)==before,'Market category changed career '+view
+      if p.locator('[data-mfw-trx]').count():
+       for group in ('buy','sell','activity'):
+        primary=p.locator(f'[data-mfw-trx-primary="{group}"]')
+        getattr(primary,method)()
+        assert primary.get_attribute('aria-pressed')=='true'
+        assert p.locator('[data-mfw-trx-primary]:visible').count()==3
+        assert raw(p)==before
+        if group=='sell':
+         expected=p.evaluate("k=>MFR23Career.user(MFR23Career.unpack(localStorage.getItem(k))).players.map(p=>p.id).sort()",h.SLOT_KEYS[0])
+         actual=p.locator('[data-mfw-trx-own]').evaluate_all("es=>es.map(e=>e.dataset.mfwTrxOwn).sort()")
+         assert actual==expected,(actual,expected)
+       getattr(p.locator('[data-mfw-trx-primary="buy"]'),method)()
       case['marketCategoriesResponsive']=True
      if i in (0,1) and kind=='desktop':
       # Open the original full player profile from the desktop context pane.

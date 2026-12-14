@@ -16,6 +16,15 @@ def section(p, source, method='tap'):
     if source.is_visible():
         getattr(source,method)()
         return
+    # TRX-01: use the real three-button destination before its contextual filter.
+    route=source.get_attribute('data-r24-view')
+    if route and p.locator('[data-mfw-trx]').count():
+        group='sell' if route in ('sell','loans') else 'activity' if route in ('negotiations','history','reports') else 'buy'
+        primary=p.locator(f'[data-mfw-trx-primary="{group}"]')
+        if primary.get_attribute('aria-pressed')!='true':
+            getattr(primary,method)()
+        if source.get_attribute('aria-pressed')=='true':
+            return
     key=source.get_attribute('data-mfw-cx1-option')
     assert key, 'Hidden section has no labelled menu route'
     rail=source.locator('xpath=ancestor::aside[contains(@class,"r251032-section-rail")][1]')
