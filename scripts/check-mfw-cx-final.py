@@ -71,6 +71,23 @@ def screen_metrics(p,key):
    assert info['list']['width']>0 and info['list']['height']>0,info
    if key in ('squad','market') and info['list']['rows']:
     assert info['list']['rowGap']<=0.1, 'Player rows have redundant gaps: '+str(info)
+   if key in ('squad','market') and 'desktopContextShare' in info:
+    # Useful area is the union of the visible list and selected player's
+    # actual detail pane, clipped to both workspace and viewport.
+    useful=ls.first.evaluate("""e=>{const s=e.closest('.r2482-screen').getBoundingClientRect(),a=e.getBoundingClientRect(),b=e.parentElement.querySelector(':scope > .mfw-adaptive-player-pane').getBoundingClientRect();const clip=r=>({l:Math.max(r.left,s.left,0),t:Math.max(r.top,s.top,0),r:Math.min(r.right,s.right,innerWidth),b:Math.min(r.bottom,s.bottom,innerHeight)}),area=r=>Math.max(0,r.r-r.l)*Math.max(0,r.b-r.t),u=clip(a),v=clip(b),overlap=area({l:Math.max(u.l,v.l),t:Math.max(u.t,v.t),r:Math.min(u.r,v.r),b:Math.min(u.b,v.b)}),d=s.width*s.height;return {ratio:Math.round(1000*(area(u)+area(v)-overlap)/d)/1000,paneRatio:Math.round(1000*area(v)/d)/1000,overlap};}""")
+    info['desktopUsefulShare']=useful['ratio']
+    info['desktopPaneAreaShare']=useful['paneRatio']
+    assert useful['overlap']<=2 and useful['ratio']>=.70,info
+    assert info['list']['areaRatio']>= (.65 if key=='market' else .68),info
+    if key=='market':
+     rail=screen.locator(':scope > .r251032-market-rail')
+     launch=rail.locator(':scope > .mfw128-shortcut')
+     assert info['marketRailShared'] and launch.is_visible(),info
+     assert launch.bounding_box()['height']>=43.9
+     assert launch.locator('.mfw-desktop-market-current').is_visible()
+     assert rail.locator('.r251032-market-nav [data-r24-view]').count()==9
+     assert launch.get_attribute('data-mfw-desktop-market-current')==rail.locator('.r251032-market-nav [aria-pressed="true"]').get_attribute('data-r24-view')
+     assert screen.evaluate("""e=>{const r=e.querySelector(':scope > .r251032-market-rail > .mfw128-shortcut').getBoundingClientRect(),t=e.querySelector('.r24114-player-table').getBoundingClientRect();return r.bottom<=t.top+1;}"""),'Market launcher overlaps player rows'
  return info
 def setting(p,select,value,method):
  navigate(p,'settings',method)
@@ -116,8 +133,35 @@ try:
       if 'list' in metrics:
        print('RESPONSIVE',theme,kind,lang,f'{w}x{he}',key,'listAreaPct',round(100*metrics['list']['areaRatio'],1),'fullyVisible',metrics['list']['fullyVisible'],'workspacePct',round(100*metrics['workspaceShare'],1),flush=True)
       assert raw(p)==before,'Career bytes changed by navigation '+key
-      if key in ['home','squad'] and (theme in ['classic','compact']):
+      if 'desktopUsefulShare' in metrics:
+       print('DESKTOP CONTENT',theme,lang,f'{w}x{he}',key,'listPct',round(100*metrics['list']['areaRatio'],1),'listAndProfilePct',round(100*metrics['desktopUsefulShare'],1),flush=True)
+      if key in ['home','squad','market'] and (theme in ['classic','compact']):
        p.screenshot(path=str(out.parent/f'{theme}-{kind}-{lang}-{w}x{he}-{key}.png'))
+     if i in (0,1) and kind=='desktop':
+      # Actual desktop controls: every category remains reachable; return to
+      # the list and open the original full player profile from the context pane.
+      navigate(p,'market',method)
+      for view in ('club','free','negotiations','sell','loans','history','scouting','watch','reports','club'):
+       source=p.locator('.r251032-market-nav [data-r24-view="'+view+'"]')
+       section(p,source,method)
+       assert source.get_attribute('aria-pressed')=='true',view
+       assert raw(p)==before,'Market category changed career '+view
+      roster=p.locator('.r24114-player-table:visible').first
+      pane=p.locator('.mfw-adaptive-player-pane:visible')
+      row=roster.locator('.r24114-player-line').nth(1)
+      row.click()
+      name=row.locator('[data-field="name"]').inner_text().strip()
+      assert pane.locator('.mfw-adaptive-player-name').inner_text().strip()==name
+      assert row.get_attribute('aria-pressed')=='true'
+      pane.locator('button.mfw-adaptive-open').click()
+      profile=p.locator('dialog.r24114-profile-dialog[open]')
+      profile.wait_for()
+      assert profile.get_attribute('aria-label')==name
+      profile.locator(':scope > header > button').click()
+      profile.wait_for(state='hidden')
+      assert raw(p)==before,'Desktop profile wrote a career'
+      case['desktopMarketRoutesAndProfile']=True
+      navigate(p,'squad',method)
      if i==0:
       navigate(p,'squad',method)
       roster=p.locator('.r24114-player-table:visible').first
@@ -186,8 +230,13 @@ try:
  missed=[m for m in observed if m['areaRatio']<.70]
  report['responsiveSummary']={'metric':'visible list rectangle / workspace rectangle','target':.70,'observations':len(observed),'met':len(observed)-len(missed),'belowTarget':missed,'minimum':min((m['areaRatio'] for m in observed),default=None),'status':'NOT_MEASURED' if not observed else 'BELOW_TARGET' if missed else 'MET'}
  print('RESPONSIVE SUMMARY',json.dumps(report['responsiveSummary'],ensure_ascii=False),flush=True)
+ desktop_observed=[{'theme':c['theme'],'viewport':c['viewport'],'language':c['language'],'screen':m['screen'],'listRatio':m['list']['areaRatio'],'usefulRatio':m['desktopUsefulShare']} for c in report['profiles'] if c['kind']=='desktop' for m in c['screens'] if 'desktopUsefulShare' in m]
+ report['desktopSummary']={'metric':'visible list + visible player pane / workspace, union area','target':.70,'observations':len(desktop_observed),'met':sum(m['usefulRatio']>=.70 for m in desktop_observed),'listOnlyBelowTarget':[m for m in desktop_observed if m['listRatio']<.70],'observed':desktop_observed}
+ print('DESKTOP SUMMARY',json.dumps(report['desktopSummary'],ensure_ascii=False),flush=True)
  assert not report['errors'],report['errors']
  assert all(c['status']=='PASS' for c in report['profiles']),[(c['theme'],c['kind'],c.get('failure')) for c in report['profiles'] if c['status']!='PASS']
+ assert len(observed)==24 and not missed,report['responsiveSummary']
+ assert len(desktop_observed)==16 and report['desktopSummary']['met']==16,report['desktopSummary']
  report['status']='PASS'
 except Exception as e:
  report['status']='FAIL';report['failure']=str(e);raise
