@@ -1,3 +1,9 @@
+# CX-HOME-01 — Club Overview · 14 decembrie 2026
+
+Home: nou dashboard compact, 9 zone cu date reale din sport, business și dezvoltarea clubului. Acces direct prin apăsarea cardului; acțiunile prioritare nu mai ocupă spațiu când sunt absente. Fără modificări de motor sau salvări. Test only.
+
+---
+
 # CX-MATCH-01 — Schimbare intuitivă a titularilor · 14 decembrie 2026
 
 Selectează titularul, apoi apasă un înlocuitor marcat ⇄. Contur auriu, diferențe de OVR, energie și formă, feedback după salvarea efectivă. Păstrează regula 70/30 și selecția existentă pentru campionat/cupe. Test only; motorul și schema salvărilor neschimbate.

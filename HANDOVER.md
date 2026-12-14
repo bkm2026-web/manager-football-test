@@ -1,3 +1,10 @@
+# CX-HOME-01 — Club Overview
+Date: 2026-12-14. Test only. Base 694dfdbb7d586f9df7862083045a55e27b3ceb0c; production HOLD.
+
+Owner identified Home as the second impression of the game; requested concise visibility into each important part of the club, not a match shortcut and empty priorities. Replaced the former three large panels with a 3x3 data-first dashboard in landscape. Sport: match context (including live/result/rest), league position/goal/recent form, squad availability/energy. Business: cash and estimated after-due or shortfall, real market window, manager agenda (actions and unread). Development: stadium capacity/supporters/projects, academy youth and promotions, occupied staff roles and delegation. Every tile is an existing read-only destination link. Actual priority actions remain reachable in a compact panel only when nonempty; original priority grouping and commands retained. No fictitious values or new state; missing legacy modules show unavailable or a destination. Header remains unchanged, 44px main touch minimum; nine data tiles target a single screen with mobile/desktop sizing. Rule 70/30 stays the design objective, not yet verified on physical Android. Added browser tests for nine visible tiles, live values, navigation without writes, screenshot evidence at both original mobile sizes, 812x310 and desktop. Existing Match Studio tests retained. New PWA release suffix homeclub1; asset digests and JS syntax verified. Browser validation pending. Production untouched.
+
+---
+
 # CX-MATCH-01 — explicit two-tap lineup replacement
 Date: 2026-12-14. Test only. Base f930e90a76b8dcc8a07b54203eb6e5aa6b3a6d69; production HOLD.
 

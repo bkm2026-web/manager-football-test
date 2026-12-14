@@ -39,7 +39,27 @@ try:
    p=h.boot(ctx,root,report['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':theme})
    try:
     p.evaluate("""keys=>{const C=MFR23Career,make=()=>C.createCurrent({country:'ROU',manager:'QA',name:'Dialog QA',seed:42,color:'#15803d'});let s=make();while(!C.fixture(s))s=C.commandCurrent(C.commandCurrent(s,{type:'bye'}),{type:'next'});localStorage.setItem(keys[0],C.pack(s));localStorage.setItem(keys[1],C.pack(s));window.dispatchEvent(new StorageEvent('storage',{key:null}));}""",h.SLOT_KEYS)
-    p.locator('#r23-entry [data-r23-slot="1"]').tap();nav(p,'match')
+    p.locator('#r23-entry [data-r23-slot="1"]').tap()
+    home=p.locator('[data-mfw-home-studio]:visible');home.wait_for()
+    before_home=raw(p)
+    home_data=p.evaluate("""k=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),u=C.user(s),d=C.clubBasic(s),a=C.academy(s),f=C.finance(s),m=C.management(s);return {rank:C.overview(s).rank??'',available:u.players.filter(p=>C.availability(s,p.id).eligible).length,squad:u.players.length,cash:f?.balance??C.market(s).budget,market:C.marketStatus(s).open,capacity:d?.capacity??'',youth:a?.players.length??'',unread:m?.unread??0,staff:d?['coach','physio','scout'].filter(k=>d.levels[k]>0).length:''}}""",h.SLOT_KEYS[0])
+    assert home.locator('[data-mfw-home-tile]').count()==9
+    for key,attr,expected in [('league','data-uat13-rank',home_data['rank']),('squad','data-uat13-available',home_data['available']),('finance','data-home-cash',home_data['cash']),('market','data-home-market-open',str(home_data['market']).lower()),('campus','data-home-capacity',home_data['capacity']),('academy','data-home-youth',home_data['youth']),('staff','data-home-staff',home_data['staff']),('inbox','data-home-unread',home_data['unread'])]:
+     assert home.locator('[data-mfw-home-tile="'+key+'"]').get_attribute(attr)==str(expected),(key,attr,expected)
+    for vw,vh in [(w,he),(812,310),(1366,768)]:
+     p.set_viewport_size({'width':vw,'height':vh})
+     g=home.evaluate("""e=>{const b=e.getBoundingClientRect(),tiles=[...e.querySelectorAll('[data-mfw-home-tile]')],r=tiles.map(t=>t.getBoundingClientRect()),screen=e.closest('.r2482-screen').getBoundingClientRect(),shell=e.closest('.r251032-shell')?.getBoundingClientRect()||screen,area=r.reduce((n,x)=>n+Math.max(0,Math.min(x.right,b.right)-Math.max(x.left,b.left))*Math.max(0,Math.min(x.bottom,b.bottom)-Math.max(x.top,b.top)),0);return {columns:getComputedStyle(e).gridTemplateColumns.split(' ').length,ratio:area/(shell.width*shell.height),allWidth:r.every(x=>x.width>=44),allHeight:r.every(x=>x.height>=44),horizontal:e.scrollWidth-e.clientWidth,visible:r.filter(x=>x.top>=b.top-1&&x.bottom<=b.bottom+1).length}}""")
+     assert g['columns']==3 and g['allWidth'] and g['allHeight'] and g['horizontal']<=2,g
+     assert g['visible']==9,g
+     p.screenshot(path=str(out.parent/f'home-club-{lang}-{vw}x{vh}.png'))
+     ok(lang+' Club Overview '+str(vw)+'x'+str(vh),visibleTiles=g['visible'],contentAreaPct=round(g['ratio']*100,1))
+    p.set_viewport_size({'width':w,'height':he})
+    for key,target in [('squad','squad'),('market','market'),('campus','club'),('inbox','messages')]:
+     home.locator('[data-mfw-home-tile="'+key+'"]').tap()
+     p.locator('.r2482-screen[data-r2482-screen="'+target+'"]:visible').wait_for()
+     nav(p,'home');home.wait_for()
+     assert raw(p)==before_home,(key,'overview navigation wrote career')
+    home.locator('[data-mfw-home-tile="match"]').tap()
     before=raw(p)
     room=p.locator('.mfw-rule3-prematch:visible');room.wait_for()
     commands=room.locator('.mfw126-commands > [data-mfw126-command]')
