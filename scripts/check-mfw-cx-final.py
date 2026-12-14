@@ -436,7 +436,7 @@ try:
       profile.wait_for()
       assert profile.get_attribute('aria-label')==name
       capture_responsive(p,'desktop:full-player-profile')
-      case['desktopProfileFit']=profile.evaluate("""d=>{const b=d.querySelector(':scope > .r24112-dialog-content'),l=b.querySelector('.r24114-profile-layout'),h=d.querySelector(':scope > header');const available=b.clientWidth-parseFloat(getComputedStyle(b).paddingLeft)-parseFloat(getComputedStyle(b).paddingRight);return {available,layout:l?.getBoundingClientRect().width||0,header:h.getBoundingClientRect().width};}""")
+      case['desktopProfileFit']=profile.evaluate("""d=>{const l=d.querySelector(':scope > .r24114-profile-layout'),h=d.querySelector(':scope > header');const available=d.clientWidth-parseFloat(getComputedStyle(d).paddingLeft)-parseFloat(getComputedStyle(d).paddingRight);return {available,layout:l?.getBoundingClientRect().width||0,header:h.getBoundingClientRect().width};}""")
       assert case['desktopProfileFit']['layout']>=case['desktopProfileFit']['available']*.95,case['desktopProfileFit']
       profile.locator(':scope > header > button').click()
       profile.wait_for(state='hidden')

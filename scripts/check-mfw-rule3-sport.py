@@ -91,6 +91,10 @@ try:
     training.locator('[data-mfw-rule3-custom] > summary').tap()
     assert training.locator('[data-mfw-rule3-custom]').evaluate('e=>e.open')
     assert training.locator('[data-mfw110-day]').count()==7
+    # CPX-07D: the original seven controls reflow by actual available width.
+    geometry=training.locator('.mfw110-days').evaluate("""e=>{const s=getComputedStyle(e),w=e.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight),columns=s.gridTemplateColumns.split(' ').filter(x=>parseFloat(x)>0).length;return {width:w,columns,overflow:e.scrollWidth-e.clientWidth,fields:e.children.length,expected:Math.min(3,Math.max(1,Math.floor((w+6+.5)/216)))};}""")
+    assert geometry['fields']==7 and geometry['overflow']<=2 and geometry['columns']==geometry['expected'],geometry
+    capture_responsive(p,'training:custom-grid')
     p.screenshot(path=str(out.parent/('rule3-sport-'+lang+'.png')))
     report['checks'].append(lang+' 3 actual choices, one revision, customization reachable, other slots unchanged')
     after_preset=raw(p)

@@ -31,12 +31,13 @@
    const viewport=[innerWidth,innerHeight],theme=window.MFInterface?.get?.()||document.documentElement.dataset.mfInterface||'',language=window.MFI18n?.getLanguage?.()||'',profile=document.documentElement.dataset.mfwLayout||'';
    const key=JSON.stringify([viewport,theme,language,profile,route,selected,editing,hiddenDialogs,label]);
    if(seen.has(key)||seen.size>=450)return null;seen.add(key);
-   const body=dialog?.querySelector(':scope > .r24112-dialog-content')||scope;
+   const body=dialog?.querySelector(':scope > .r24112-dialog-content, :scope > .r24114-profile-layout')||scope;
    const head=dialog?.querySelector(':scope > header');
    const surface=box(scope),content=box(body),header=box(head),issues=[];
    if(surface.width<=0||surface.height<=0)issues.push('collapsed-surface');
    if(surface.left<-2||surface.top<-2||surface.right>innerWidth+2||surface.bottom>innerHeight+2)issues.push('surface-outside-viewport');
-   if(dialog&&head&&header&&content&&(content.height<24||content.top<header.bottom-2||content.bottom>surface.bottom+2))issues.push('dialog-header-body-geometry');
+   // Native pickers have no separate body. Never compare their entire dialog to its own header.
+   if(dialog&&body!==dialog&&head&&header&&content&&(content.height<24||content.top<header.bottom-2||content.bottom>surface.bottom+2))issues.push('dialog-header-body-geometry');
    if(hiddenDialogs.length)issues.push('hidden-open-dialog');
    let available=null;
    if(!dialog&&scope===screen){

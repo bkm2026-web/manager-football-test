@@ -1,3 +1,7 @@
+# CPX-07D — Content calibration
+
+Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-07D-CONTENT-CALIBRATION.md). CPX-07B exact integrated run SUCCESS; 430/430 +19/19, 16/16 profiles, 24/24 mobile list share and 16/16 desktop useful area. Training 1-3 columns and profile facts 1-2 columns use actual width. Isolated Chromium 5/5 PASS; full game CI pending. Corrected observer's false dialog geometry comparison and desktop profile locator. Remaining training/opponent clipping candidates require actual validation. Test only.
+
 # CPX-07C — Desktop full-width workspaces
 
 Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-07C-DESKTOP-FILL.md). Removed five legacy desktop width caps in original declarations; mobile rules untouched. Isolated Chromium comparison 5/5 PASS; fixed Campus audit selector and recorded shell/profile fit. CPX-07B integrated run in progress at inspection. Exact game CI and physical Android UAT pending. Test only.
