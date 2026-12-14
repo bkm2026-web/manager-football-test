@@ -235,6 +235,10 @@
   }
   if(extras.children.length>1)groups[2].nodes.push(extras);
   host.dataset.mfwMatchPrepTabs='';makePages(host,groups,key);host.classList.remove('r251032-section-layout','r251041-launcher-workspace');
+  // Content-first (70/30): navigation and match actions occupy ONE band.
+  // Move the existing live tabs, retaining their listeners and ARIA links.
+  const head=host.parentElement.querySelector(':scope > .r24112-dialog-head'),nav=host.querySelector(':scope > .r251032-page-nav'),actions=head?.querySelector('.mfw-prep-play-actions');
+  if(head&&nav&&actions){nav.dataset.mfwPrepNav='';head.insertBefore(nav,actions);host.parentElement.dataset.mfwCx7030='';}
   for(const [d,id,wrapper] of inline){d._mfwInlineReveal=()=>{const parent=d.parentElement.closest('dialog:not(.r251041-inline-stub)');if(parent&&!parent.open)parent._mfwOpen?.();host._mfwSelectPage(id);const more=wrapper.closest('.mfw-prep-context');if(more)more.open=true;};d._mfwOpen=d._mfwInlineReveal;}
   return true;
  }

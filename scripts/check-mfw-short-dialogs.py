@@ -112,18 +112,24 @@ try:
     p.locator('[data-mfw126-command="prepare"]').tap()
     d,g=opened(p,'match:more')
     # CX-MATCH-01: full squad next to the pitch; selecting a position is read-only.
-    tabs=d.locator('[data-mfw-match-prep-tabs] > .r251032-page-nav > button')
+    tabs=d.locator(':scope > .r24112-dialog-head > [data-mfw-prep-nav] > button')
     assert [b.get_attribute('data-r251032-page-button') for b in tabs.all()]==['match:section:r24-formation','match:section:ax02-plan','match:section:ax02-opponent']
     roster=d.locator('[data-mfw-prep-roster]:visible')
     roster.wait_for()
     # Owner screenshot regression: the tab bar must never consume the roster.
     for vw,vh in [(w,he),(812,310),(1366,768)]:
      p.set_viewport_size({'width':vw,'height':vh})
-     geom=d.evaluate("""e=>{const h=e.querySelector('[data-mfw-match-prep-tabs]'),n=h.querySelector(':scope > .r251032-page-nav'),b=h.querySelector(':scope > .r251032-pages-body'),r=h.querySelector('[data-mfw-prep-roster]'),l=r.querySelector('.mfw-prep-roster-scroll'),pitch=r.querySelector('.r24120-pitch'),row=l.querySelector('[data-mfw-prep-player]');const rect=x=>{const a=x.getBoundingClientRect();return {top:a.top,bottom:a.bottom,left:a.left,right:a.right,height:a.height,width:a.width}};return {host:rect(h),tabs:rect(n),tabButtons:[...n.children].map(rect),body:rect(b),roster:rect(r),list:rect(l),pitch:rect(pitch),row:rect(row),dialog:rect(e),layout:getComputedStyle(h).display,scroll:getComputedStyle(l).overflowY}}""")
+     geom=d.evaluate("""e=>{const h=e.querySelector('[data-mfw-match-prep-tabs]'),n=e.querySelector(':scope > .r24112-dialog-head > [data-mfw-prep-nav]'),b=h.querySelector(':scope > .r251032-pages-body'),r=h.querySelector('[data-mfw-prep-roster]'),l=r.querySelector('.mfw-prep-roster-scroll'),pitch=r.querySelector('.r24120-pitch'),row=l.querySelector('[data-mfw-prep-player]');const rect=x=>{const a=x.getBoundingClientRect();return {top:a.top,bottom:a.bottom,left:a.left,right:a.right,height:a.height,width:a.width}};return {host:rect(h),tabs:rect(n),tabButtons:[...n.children].map(rect),body:rect(b),roster:rect(r),list:rect(l),pitch:rect(pitch),row:rect(row),dialog:rect(e),layout:getComputedStyle(h).display,scroll:getComputedStyle(l).overflowY}}""")
      assert geom['layout']=='flex' and 43.9<=geom['tabs']['height']<=44.5 and all(43.9<=v['height']<=44.5 for v in geom['tabButtons']),geom
      assert geom['body']['height']>=85 and geom['body']['top']>=geom['tabs']['bottom']-1 and geom['body']['bottom']<=geom['dialog']['bottom']+1,geom
      assert geom['list']['height']>=44 and geom['row']['top']>=geom['list']['top']-1 and geom['row']['bottom']<=geom['list']['bottom']+1 and geom['scroll']=='auto',geom
      assert geom['pitch']['width']>80 and geom['list']['width']>100 and geom['pitch']['left']<geom['list']['left'],geom
+     # 70/30 is an area budget, not the width split between pitch and table.
+     # Count the visible pitch and the real squad table (including its data headings),
+     # exclude toolbar/clear-selection controls and the dialog's safe padding.
+     budget=d.evaluate("""e=>{const box=x=>x.getBoundingClientRect(),a=box(e),s=getComputedStyle(e),inner={left:a.left+parseFloat(s.paddingLeft),right:a.right-parseFloat(s.paddingRight),top:a.top+parseFloat(s.paddingTop),bottom:a.bottom-parseFloat(s.paddingBottom)},area=r=>Math.max(0,Math.min(r.right,inner.right)-Math.max(r.left,inner.left))*Math.max(0,Math.min(r.bottom,inner.bottom)-Math.max(r.top,inner.top)),pitch=e.querySelector('.mfw-prep-horizontal-pitch'),table=e.querySelector('.mfw-prep-roster-pane'),clear=table.querySelector('[data-mfw-prep-clear]'),head=e.querySelector(':scope > header'),nav=head.querySelector('[data-mfw-prep-nav]'),usable=area(inner),content=area(box(pitch))+area(box(table))-(clear.hidden?0:area(box(clear))),controls=[...head.querySelectorAll('button')].map(b=>{const r=box(b);return {width:r.width,height:r.height,inside:r.left>=box(head).left-1&&r.right<=box(head).right+1&&r.top>=box(head).top-1&&r.bottom<=box(head).bottom+1}});return {content,usable,ratio:content/usable,headerHeight:box(head).height,navHeight:box(nav).height,controls}}""")
+     assert budget['ratio']>=.70 and budget['headerHeight']<=48.5 and all(v['inside'] and v['width']>=43.9 and v['height']>=43.9 for v in budget['controls']),budget
+     ok(lang+' CX 70/30 '+str(vw)+'x'+str(vh),primaryContentPct=round(budget['ratio']*100,1),controlsAndSpacingPct=round((1-budget['ratio'])*100,1))
      # Physical Android report: all eleven pitch tokens must stay inside
      # their own column, without overlapping or wrapping the OVR number.
      pitch_check=roster.locator('.mfw-prep-horizontal-pitch').evaluate("""e=>{const box=x=>{const r=x.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}};const pitch=box(e),pane=box(e.parentElement),markers=[...e.querySelectorAll('[data-r24120-xi]')],rects=markers.map(box),inside=rects.every(r=>r.left>=pitch.left-1&&r.right<=pitch.right+1&&r.top>=pitch.top-1&&r.bottom<=pitch.bottom+1),overlap=rects.some((r,i)=>rects.slice(i+1).some(q=>Math.min(r.right,q.right)-Math.max(r.left,q.left)>1&&Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top)>1)),nowrap=markers.every(m=>getComputedStyle(m.querySelector('.r24120-pitch-number')).whiteSpace==='nowrap'),positions=[...e.children].map(c=>c.querySelector('[data-r254-position]')?.dataset.r254Position);return {count:markers.length,inside,overlap,nowrap,positions,pitch,pane}}""")
@@ -141,6 +147,8 @@ try:
     assert roster.locator('.mfw-prep-roster-scroll').evaluate("e=>e.clientHeight>0&&getComputedStyle(e).overflowY==='auto'")
     roster.locator('[data-mfw-prep-starter]').first.tap()
     assert roster.locator('[data-current="true"]').count()==1
+    comparison_ratio=d.evaluate("""e=>{const r=x=>x.getBoundingClientRect(),s=getComputedStyle(e),a=r(e),w=a.width-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight),h=a.height-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom),p=r(e.querySelector('.mfw-prep-horizontal-pitch')),t=r(e.querySelector('.mfw-prep-roster-pane')),c=r(e.querySelector('[data-mfw-prep-clear]'));return (p.width*p.height+t.width*t.height-c.width*c.height)/(w*h)}""")
+    assert comparison_ratio>=.70,comparison_ratio
     assert raw(p)==before
     roster.locator('[data-mfw-prep-clear]').tap()
     assert rows.count()==len(expected_roster)
@@ -154,7 +162,7 @@ try:
     if host.count():
      body=host.locator(':scope > .r251032-pages-body')
      body.evaluate('e=>{e.scrollTop=e.scrollHeight}')
-     controls=host.locator(':scope > .r251032-page-nav [data-r251032-page-button]')
+     controls=d.locator(':scope > .r24112-dialog-head > [data-mfw-prep-nav] [data-r251032-page-button]')
      alternate=controls.locator('xpath=self::button[@data-r251032-page-button!="match:section:ax02-opponent"]').first
      if alternate.count():
       section(p,alternate)

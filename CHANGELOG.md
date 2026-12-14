@@ -1,3 +1,9 @@
+# CX-MATCH-01 — Regula 70/30 · 14 decembrie 2026
+
+O singură bandă pentru navigare și comenzi. Terenul și tabelul primesc minimum 70% din zona utilă, conform criteriului geometric adăugat în testele browser. Butoane tactile 44px. Motorul și salvările neschimbate. Test only.
+
+---
+
 # CX-MATCH-01 — Teren compact landscape · 14 decembrie 2026
 
 Teren pe orizontală cu patru coloane, marcaje compacte fără suprapuneri, OVR pe un singur rând, energia în tabel și detalii la apăsarea indicatorului XI. Bară unică de 44px pentru formație, recomandare și pregătire. Motorul și salvările neschimbate. Test only.

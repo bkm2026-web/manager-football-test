@@ -1,3 +1,10 @@
+# CX-MATCH-01 — enforce MFW 70/30 content budget
+Date: 2026-12-14. Test only. Base 757bee09c5824f218cf10b8bf76050e7263ee18a; production HOLD.
+
+Owner reiterated the global rule: at least 70% of available workspace for primary content, at most 30% for controls/navigation (especially mobile landscape). Match Day now moves Team/Tactics/Opponent into the existing single 48px header band with Back, Play 2D, Simulate and MFW branding; touch controls remain 44px. The title remains accessible; the full brand is retained and can wrap in its allotted width. The pitch and squad table remain side by side, with the local team controls only above the pitch. No engine, save, command or selection rule changed. Added actual rendered area tests: visible pitch plus squad table including data headings, subtract visible clear-selection control; denominator is dialog usable area excluding safe padding. Require >=70% on both language/mobile fixtures, 812x310 and desktop 1366x768, and when comparing a selected starter. This verifies Match Day only; the rule remains a global MFW requirement, not a claim that every screen has been re-audited. Prior pitchfix1 full workflow and publication SUCCESS. New release suffix cx7030; asset digests and JS syntax checked, new browser and physical Android validation pending.
+
+---
+
 # CX-MATCH-01 — Horizontal pitch density correction
 Date: 2026-12-14. Test only. Base 74a9a02e68bba7a5a65eee5f290e443fb8f7edc2; production HOLD.
 
