@@ -1,3 +1,7 @@
+# CPX-04 — Decision impact
+
+Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-04.md). Single compact inline receipt after successful durable management actions, actual before/after effects; max three visible. 10 synthetic checks and 8 real engine transactions checked; full CI/browser pending. Build cpx04. Next CPX-05 progression milestones. Test only.
+
 # CPX-03 — Recruitment alternatives
 
 Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-03.md). Existing Squad page compares up to one actual academy/free/paid offer, conservative wage and fee forecast, internal priority, direct existing player routes. Five detached checks passed; integration tests added, full CI/browser pending. Build cpx03. Next CPX-04: decision impact in existing views. Test only.
