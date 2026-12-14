@@ -1,3 +1,10 @@
+# CX-NEWS-02 — archived football world and contextual stories
+Date: 2026-12-14. Test only. Base 064c541c26439922efe8d5864649319aa7fea3fd; production HOLD.
+
+Observed CI #97 full current-career/PWA job PASS; practical browser job still running at inspection, not yet validated. Extend existing Inbox bulletin to max seven actual stories across same three groups: retain domestic league/cup and current player spotlight; add one confirmed archived AI continental/world final (most recent recorded season, world-priority tie break, exact score/winner/penalties) and a foreign D1 champion from latest completed archived season (association rotated deterministically, not global ranking). No simulation invoked merely to produce news: read persisted continentalRecords/globalRecords and one archived league via C.leagueView. Add completed-season best points per match to club milestone if history exists; no invented dates, matches or individual statistics. International final opens exact region/edition/round in current Competition Center, foreign champion opens exact archived league, AI deal links to the exact visible last-12 exchange, milestone opens existing Club story. All existing commands remain, no new main page, no state writes or economy/engine/schema change. Home may prefer a confirmed international story from current season when priorities permit. Existing RO/EN and compact styles retained. Added actual UI navigation verification with a retained natural S10 archive prepared through the real current reader; compare source/season/score/winner, standings points, latest milestone and completed-season PPG, check AI route when source exists, career bytes unchanged and no invented records. New test has not yet run; if fixture lacks qualifying AI exchange, explicitly report coverage false. New CI, physical Android/Google UAT remain pending. PWA suffix news2, prior five asset hashes and signature checked and regenerated.
+
+---
+
 # CX-DESKTOP-01 — one Market command band and wider player lists
 Date: 2026-12-14. Test only. Base cce31cfd16e26ebc0ec30b53ee83fc0f53a9717d; audited runtime 806100cd92d38562826067b99f5a1b341dbc574e. Production HOLD.
 

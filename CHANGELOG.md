@@ -1,3 +1,9 @@
+# CX-NEWS-02 — 14 decembrie 2026
+
+Știri din finalele internaționale arhivate și campionatele externe, record de puncte pe meci din sezoane încheiate, acces contextual la ediția și tranzacția reală. Maximum șapte informări în cele trei grupuri Inbox, fără date inventate sau motor nou. Test only.
+
+---
+
 # CX-DESKTOP-01 — 14 decembrie 2026
 
 Optimizare desktop: list-first Market cu secțiuni integrate în bara existentă și categorie activă, profil jucător secundar la aproximativ 20%, toate cele nouă rute păstrate. Audit separat pentru listă și listă+profil, inclusiv regresie mobilă. Test only.

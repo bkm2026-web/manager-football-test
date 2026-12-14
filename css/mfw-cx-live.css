@@ -2529,3 +2529,9 @@ html[data-mfw-split=true] body.mf-manager-only #r23-panel .mfw-adaptive-player-p
 html[data-mfw-split=true] body.mf-manager-only #r23-panel .mfw-adaptive-player-pane .mfw-adaptive-open{
  min-height:44px!important;min-width:44px!important;margin:0!important;
 }
+
+/* CX-NEWS-02: compact source labels and long translated names in the existing bulletin. */
+html body.mf-manager-only #r23-panel #mfw-immersion-news .mfw-news-copy>small{font-weight:650}
+html body.mf-manager-only #r23-panel #mfw-immersion-news [data-news-origin] .mfw-news-copy>small{color:var(--hq-link,var(--ink))}
+html body.mf-manager-only #r23-panel #mfw-immersion-news .mfw-news-copy>b{overflow-wrap:anywhere;line-height:1.15}
+html body.mf-manager-only #r23-panel [data-mfw-ai-deal]:focus-within{box-shadow:inset 3px 0 0 var(--mf-accent,#b8d589)}

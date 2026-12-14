@@ -5,6 +5,7 @@ careers; no network, installed PWA or physical-device claim.
 import importlib.util
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -292,7 +293,7 @@ try:
     news=p.locator('#mfw-immersion-news > dialog[open]');news.wait_for()
     g=h.geometry(news);h.in_view(g,'Football news')
     assert news.locator('.mfw-news-group').count()<=3
-    assert news.locator('[data-mfw-news-item]').count()<=5
+    assert news.locator('[data-mfw-news-item]').count()<=7
     league=news.locator('[data-mfw-news-item="league"]')
     rounds=[(i+1,rows) for i,rows in enumerate(evidence['rounds']) if rows]
     if rounds:
@@ -366,6 +367,90 @@ try:
     assert verify_ax01()==90 and raw(p)[0]==current[0] and raw(p)[2:]==current[2:]
     ok(lang+' AX01 native live step, analysis read-only, real interval statistics, full match and slot isolation')
 
+   finally:ctx.close()
+  # Retained naturally simulated S10 archive, prepared with the real current
+  # reader. Source evidence is calculated in Node independently of the UI.
+  code="""const C=require('./js/r23-career.js'),D=require('./js/r24-competition.js'),fs=require('fs');const s=C.prepareCurrent(C.unpack(fs.readFileSync('docs/r25-10-33-qa/fixtures/season-10.json','utf8')));const last=s.competitionBasic?.seasons.at(-1),foreign=Object.keys(last?.foreign||{}).map(code=>({code,season:last.season,row:D.archivedTable(s,code,last.season,1)?.[0]})).filter(x=>x.row),international=[...(s.world?.globalRecords||[]).map(c=>({c,source:'globalArchive'})),...(s.world?.continentalRecords||[]).map(c=>({c,source:'continentalArchive'}))].map(({c,source})=>({source,kind:c.kind,region:c.region||C.competitionRegion(s.country),season:c.season,round:c.rounds.length,winner:c.winner,final:c.rounds.at(-1)?.[0]})),deals=(s.rosterBasic?.aiDeals||[]).slice(-12),growth=C.clubJourney(s);process.stdout.write(JSON.stringify({raw:C.pack(s),season:C.seasonNumber(s),foreign,international,deals,milestone:growth.milestone,history:s.journey?.history||[]}));"""
+  archive=json.loads(subprocess.check_output(['node','-e',code],cwd=root))
+  assert archive['foreign'] and archive['international'],'Retained fixture lacks international/foreign archives'
+  assert archive['milestone'],'Retained fixture lacks club milestone'
+  for lang,w,he,theme in [('en',1366,768,'compact'),('ro',800,360,'classic')]:
+   method='tap' if lang=='ro' else 'click'
+   ctx=b.new_context(viewport={'width':w,'height':he},has_touch=lang=='ro',is_mobile=lang=='ro',service_workers='block',reduced_motion='reduce')
+   ctx.route('**/*',lambda route:route.abort())
+   p=h.boot(ctx,root,report['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':theme,h.SLOT_KEYS[0]:archive['raw']})
+   try:
+    getattr(p.locator('#r23-entry [data-r23-slot="1"]'),method)()
+    before=raw(p)
+    def show_news():
+     navigate(p,'messages',method)
+     launch=p.locator('#mfw-immersion-news > button.r24112-open:visible')
+     launch.wait_for()
+     getattr(launch,method)()
+     d=p.locator('#mfw-immersion-news > dialog[open]');d.wait_for()
+     h.in_view(h.geometry(d),'Archived football news')
+     assert d.locator('.mfw-news-group').count()<=3
+     assert d.locator('[data-mfw-news-item]').count()<=7
+     return d
+    news=show_news()
+    final=news.locator('[data-mfw-news-item="international"]')
+    assert final.count()==1
+    source=final.get_attribute('data-news-origin')
+    region=final.get_attribute('data-news-region')
+    kind=final.get_attribute('data-news-competition')
+    year=int(final.get_attribute('data-news-season'))
+    round_no=int(final.get_attribute('data-news-round'))
+    match=final.get_attribute('data-news-source')
+    recorded=[r for r in archive['international'] if r['source']==source and r['region']==region and r['kind']==kind and r['season']==year and r['round']==round_no and r['winner']==final.get_attribute('data-news-winner') and r['final'] and r['final']['home']+'|'+r['final']['away']==match]
+    assert len(recorded)==1 and final.get_attribute('data-news-score')==str(recorded[0]['final']['h'])+'-'+str(recorded[0]['final']['a'])
+    assert year==max(r['season'] for r in archive['international'])
+    getattr(final.locator('[data-r24121-context="international-cup"]'),method)()
+    p.locator('.r2482-screen[data-r2482-screen="table"]:visible').wait_for()
+    rendered=p.locator('[data-mfw129-source="'+source+'"] [data-mfw129-match="'+match+'"]:visible')
+    rendered.wait_for()
+    assert rendered.locator('b').first.inner_text().strip()==str(recorded[0]['final']['h'])+' – '+str(recorded[0]['final']['a'])
+    assert raw(p)==before,'International news navigation wrote a career'
+    news=show_news()
+    champion=news.locator('[data-mfw-news-item="foreign-champion"]')
+    assert champion.count()==1
+    country=champion.get_attribute('data-news-country')
+    winner=champion.get_attribute('data-news-source')
+    year=int(champion.get_attribute('data-news-season'))
+    expected=next(r for r in archive['foreign'] if r['code']==country and r['season']==year)
+    assert winner==expected['row']['id'] and int(champion.get_attribute('data-news-points'))==expected['row']['pts']
+    getattr(champion.locator('[data-r24121-context="foreign-league"]'),method)()
+    p.locator('.r2482-screen[data-r2482-screen="table"]:visible').wait_for()
+    table=p.locator('.mfw129-table-wrap:visible tbody tr').first
+    assert table.get_attribute('data-mfw129-row')==winner
+    assert table.locator('td').last.inner_text().strip()==str(expected['row']['pts'])
+    assert raw(p)==before,'Foreign championship news wrote a career'
+    news=show_news()
+    deal=news.locator('[data-mfw-news-item="transfer"]')
+    covered_ai=bool(deal.count())
+    if covered_ai:
+     ident=deal.get_attribute('data-news-source')
+     expected=next(d for d in archive['deals'] if d['id']==ident)
+     assert int(deal.get_attribute('data-news-amount'))==expected['amount']
+     getattr(deal.locator('[data-r24121-context="ai-deal"]'),method)()
+     p.locator('[data-mfw-ai-deal="'+ident+'"]:visible').wait_for()
+     assert raw(p)==before,'AI exchange navigation wrote a career'
+     news=show_news()
+    milestone=news.locator('[data-mfw-news-item="milestone"]')
+    assert milestone.count()==1
+    assert milestone.get_attribute('data-news-source')==archive['milestone']['kind']
+    assert int(milestone.get_attribute('data-news-season'))==archive['milestone']['season']
+    eligible=[r for r in archive['history'] if r.get('played',0)>0]
+    if eligible:
+     best=next(r for r in eligible if r['season']==int(milestone.get_attribute('data-news-best-season')))
+     assert int(milestone.get_attribute('data-news-best-points'))==best['points']
+     assert int(milestone.get_attribute('data-news-best-played'))==best['played']
+     assert best['points']/best['played']==max(r['points']/r['played'] for r in eligible)
+    p.screenshot(path=str(out.parent/f'immersion-archive-{lang}.png'))
+    getattr(milestone.locator('[data-r24121-context="club-story"]'),method)()
+    p.locator('.r2482-screen[data-r2482-screen="club"]:visible').wait_for()
+    p.locator('[data-ax13-legacy]:visible').wait_for()
+    assert raw(p)==before,'Club milestone navigation wrote a career'
+    ok(lang+' archived international final, foreign standings and milestone routes',season=archive['season'],aiExchangeCovered=covered_ai)
    finally:ctx.close()
   b.close()
  assert not report['errors'],report['errors'];report['status']='PASS'
