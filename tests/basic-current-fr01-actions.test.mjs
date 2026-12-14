@@ -179,3 +179,29 @@ test('CX-FLOW-06: primary Market history sections bypass modal compaction',()=>{
  assert.ok(loop.includes('if(inlineMarketHistory(page,el))continue;'));
  assert.ok(loop.indexOf('if(inlineMarketHistory(page,el))continue;')<loop.indexOf('compactSection(el,key,title)'));
 });
+
+test('DESIGN-02: profile progress decoration uses only existing finite percentages',()=>{
+ const from=ui.indexOf('function profileMetricAttrs('),to=ui.indexOf('function playerProfileOverview(',from);
+ assert.ok(from>=0&&to>from);
+ const decorate=new Function(ui.slice(from,to)+';return profileMetricAttrs;')();
+ for(const kind of ['energy','form','morale'])for(const value of [0,42,99,100]){
+  assert.equal(decorate(kind,value),' data-mfw-player-kpi="'+kind+'" style="--mfw-kpi-value:'+value+'%"');
+ }
+ for(const value of [-1,101,NaN,Infinity,null,'42'])assert.equal(decorate('energy',value),'');
+ assert.equal(decorate('potential',99),'');
+});
+test('DESIGN-02: existing player profile values remain visible in both languages',()=>{
+ const from=ui.indexOf('function profileMetricAttrs('),to=ui.indexOf('function referencePlayers(',from);
+ const p={id:'p1',energy:74.6,apps:5,goals:2,minutes:300},q={players:{p1:{form:61,morale:83,expires:9,wage:500,focus:'team',progress:12}},teamFocus:'fitness'};
+ const ready={eligible:true,competition:'League',detail:'Available'};
+ for(const lang of ['ro','en']){
+  const view=new Function('C','tr','esc','euro','focusLabel',ui.slice(from,to)+';return playerProfileOverview;')({marketLoan:()=>null,seasonNumber:()=>8},(ro,en)=>lang==='ro'?ro:en,String,String,String);
+  const html=view({},p,q,ready);
+  for(const [kind,value,label] of [['energy',75,lang==='ro'?'Energie':'Energy'],['form',61,lang==='ro'?'Formă':'Form'],['morale',83,lang==='ro'?'Moral':'Morale']]){
+   assert.ok(html.includes('data-mfw-player-kpi="'+kind+'" style="--mfw-kpi-value:'+value+'%"><small>'+label+'</small><b>'+value+'%</b>'));
+  }
+  const limited=view({},p,null,ready);
+  assert.ok(limited.includes('data-mfw-player-kpi="energy"'));
+  assert.ok(!limited.includes('data-mfw-player-kpi="morale"')&&!limited.includes('data-mfw-player-kpi="form"'));
+ }
+});

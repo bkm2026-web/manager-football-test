@@ -1,3 +1,12 @@
+# DESIGN-02 — Studio detail system / filters and player data
+Date: 2026-12-14. Test only. Base e70317af437828555f04f61945700c8306547fb7; production HOLD.
+
+Follow owner feedback on retro, heavy chrome and square outlines. Reuse DESIGN-01 palette-aware tokens, not a ninth theme. Cohesive 1.65 stroke icons, shared wallet geometry for Finance and a sliders icon for filters, system typography and tabular digits, capsules for filter/sort triggers and rating values; lighter unselected picker rows, retain selected/keyboard focus states. Existing player list ratings keep their original classifications (base/mid/high), energy keeps actual fill and thresholds. Existing player-profile Energy, Form and Morale gain a thin progress accent from their already displayed real numeric percentages, only when finite and within 0..100. No new metric when unavailable; no additional list columns or larger rows. Softer profile surfaces and dividers, no nested decorative frames, keep pitch, tactical swap/status signals and touch hit sizes. No engine, save schema, economy, account or route change. No external fonts or images.
+
+Two isolated executable tests against extracted production functions PASS (finite-percent validation, rendered RO/EN values and absent-data case). JS parse passed for two changed presentation scripts and service worker. Prior six asset digests/signature verified; index/start alias, three manifest icon URLs and 79-resource signature aligned; suffix design2. Existing cross-theme audit extended with rating/filter computed-radius and actual energy-label/fill assertions; existing 70/30 and navigation checks retained. CI #105 on design1 code job succeeded at inspection, practical browser job still running, no observed failed steps at that point. Full design2 CI and visual screenshot/physical Android verification not performed yet; aesthetic acceptance and computed CSS remain provisional. Do not equate style changes with verified user-facing deployment. Commit only to Test; no production write. Next: review actual Test screenshots and prioritize measured weak spots (main menu typography and nested controls; Home hierarchy and consistent match/profile styling). No more broad overlays without reviewing existing cascade.
+
+---
+
 # DESIGN-01 — Soft Studio / modernized visual chrome
 Date: 2026-12-14. Test only. Base 9f8cb4efd2cb48faf01191897352cb960470d49c; production HOLD.
 

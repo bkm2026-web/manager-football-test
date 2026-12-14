@@ -84,6 +84,19 @@ def screen_metrics(p,key):
    assert info['list']['width']>0 and info['list']['height']>0,info
    if key in ('squad','market') and info['list']['rows']:
     assert info['list']['rowGap']<=0.1, 'Player rows have redundant gaps: '+str(info)
+    rating=ls.first.locator('[data-field="ovr"] > b:visible').first
+    rating.wait_for()
+    info['ovrCapsuleRadius']=rating.evaluate('e=>parseFloat(getComputedStyle(e).borderTopLeftRadius)')
+    assert info['ovrCapsuleRadius']>=20,info
+    assert rating.inner_text().strip().isdigit(), 'OVR text lost'
+    triggers=screen.locator('.r251032-filter-trigger:visible,[data-mfw128-shortcut="filters"]:visible')
+    for trigger in triggers.all():
+     assert trigger.evaluate('e=>parseFloat(getComputedStyle(e).borderTopLeftRadius)')>=20,'Filter not a capsule'
+    info['filterCapsules']=triggers.count()
+    if key=='squad':
+     energy=ls.first.locator('[data-field="energy"]').first
+     if energy.count():
+      assert energy.evaluate("""e=>{const b=e.querySelector('b'),i=e.querySelector('.r24130-energy-track > i');return !!b&&!!i&&Math.abs(parseFloat(b.textContent)-parseFloat(i.style.width))<=1;}"""),'Energy label and existing bar disagree'
    if key in ('squad','market') and 'desktopContextShare' in info:
     # Useful area is the union of the visible list and selected player's
     # actual detail pane, clipped to both workspace and viewport.

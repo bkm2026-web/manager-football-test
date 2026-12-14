@@ -2685,7 +2685,7 @@ html:root body.mf-manager-only #r23-panel dialog.mfw128-menu .mfw128-option[data
  box-shadow:inset 0 0 0 1px var(--mfw-modern-ring)!important;
  font-weight:650!important;
 }
-html:root body.mf-manager-only :is(#r23-panel,#r23-entry) :is(dialog.r251031-picker,dialog.r251032-global-picker) button:is([data-r251031-value],[data-r251032-value]){
+html:root body.mf-manager-only :is(#r23-panel,#r23-entry) :is(dialog.r251031-picker,dialog.r251032-global-picker) :is(button.r251031-option,button[data-r251031-value],button[data-r251032-value]){
  border-color:transparent!important;
  border-radius:var(--mfw-modern-control)!important;
  box-shadow:none!important;
@@ -2755,4 +2755,127 @@ html:root body.mf-manager-only :is(#r23-panel,#r23-entry) :is(.r251031-picker-tr
 @media (forced-colors:active){
  html:root body.mf-manager-only :is(#r23-panel,#r23-entry) :is(.r251031-picker-trigger,.r251032-rail-item,.mfw128-option,.mfw128-shortcut):focus-visible{outline-color:Highlight!important}
  html:root body.mf-manager-only #r23-panel :is(.mfw128-option[data-selected=true],.r251032-rail-item[aria-current=page],.r251032-rail-item[aria-selected=true],.r251032-rail-item[aria-pressed=true]){outline:2px solid Highlight!important;outline-offset:-2px}
+}
+
+/* MFW DESIGN-02 / Studio details. Reuse DESIGN-01 tokens; preserve the
+   actual 70/30 workspace, row dimensions, native keyboard behavior and
+   all underlying values. No additional metrics, columns or font requests. */
+html:root body.mf-manager-only :is(#r23-panel,#r23-entry){
+ font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --mfw-metric-track:color-mix(in srgb,var(--ink) 12%,transparent);
+}
+html:root body.mf-manager-only :is(#r23-panel,#r23-entry) :is(h1,h2,h3){
+ letter-spacing:-.025em;
+}
+html:root body.mf-manager-only #r23-panel :is(.r24114-list-heading,.mfw-cx2-menu-group,.r251032-filter-label){
+ letter-spacing:.005em;
+ font-weight:550!important;
+ text-transform:none!important;
+}
+html:root body.mf-manager-only #r23-panel :is(.r2482-icon,.r251032-icon){
+ stroke-width:1.65!important;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+html:root body.mf-manager-only #r23-panel :is(.r24114-cell,.mfw-adaptive-facts dd,.r24104-ability strong,.r24104-player-kpis b,.r24120-balance,.mfw-home-metric strong){
+ font-variant-numeric:tabular-nums lining-nums;
+}
+html:root body.mf-manager-only #r23-panel :is(.r24114-player-line [data-field=name],.mfw-adaptive-player-name,.r24104-player-name>b){
+ font-weight:650!important;
+ letter-spacing:-.012em;
+}
+/* Capsules only for filters / sort: avoid turning every command into a pill. */
+html:root body.mf-manager-only :is(#r23-panel,#r23-entry) :is(.r251032-filter-trigger,.r251031-picker-trigger,[data-mfw128-shortcut="filters"]){
+ border-radius:999px!important;
+ background:var(--mfw-modern-fill)!important;
+ border-color:transparent!important;
+ box-shadow:inset 0 0 0 1px var(--mfw-modern-edge)!important;
+}
+html:root body.mf-manager-only #r23-panel :is(.r251032-filter-fields,.r24104-filters) :is(.r23-field,label){
+ border-color:transparent!important;
+ background:transparent!important;
+ box-shadow:none!important;
+}
+html:root body.mf-manager-only #r23-panel dialog.r251031-picker .r251031-option{
+ background:transparent!important;
+ color:var(--ink)!important;
+ border-color:transparent!important;
+ border-radius:var(--mfw-modern-control)!important;
+ box-shadow:none!important;
+ font-weight:550!important;
+}
+html:root body.mf-manager-only #r23-panel dialog.r251031-picker .r251031-option[aria-pressed=true],
+html:root body.mf-manager-only #r23-panel [data-mfw128-shortcut="filters"]:is([data-mfw128-active=true],[aria-expanded=true]){
+ background:var(--mfw-modern-selected)!important;
+ color:var(--ink)!important;
+ box-shadow:inset 0 0 0 1px var(--mfw-modern-ring)!important;
+ font-weight:650!important;
+}
+/* Rating: preserve the existing base/mid/high classifications and ink
+   contrast; energy retains its actual width and status thresholds. */
+html:root body.mf-manager-only #r23-panel .r24130-shell .r24114-player-line [data-field=ovr]{
+ --mfw-rating-tone:var(--ink);
+}
+html:root body.mf-manager-only #r23-panel .r24130-shell .r24114-player-line [data-field=ovr][data-rating=mid]{
+ --mfw-rating-tone:var(--hq-warn,#d6a64f);
+}
+html:root body.mf-manager-only #r23-panel .r24130-shell .r24114-player-line [data-field=ovr][data-rating=high]{
+ --mfw-rating-tone:var(--good,#4cae76);
+}
+html:root body.mf-manager-only #r23-panel .r24130-shell .r24114-player-line [data-field=ovr]>b{
+ border-radius:999px!important;
+ border-color:transparent!important;
+ background:color-mix(in srgb,var(--mfw-rating-tone) 15%,var(--surface))!important;
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mfw-rating-tone) 28%,transparent)!important;
+ color:var(--ink)!important;
+ font-weight:750!important;
+}
+html:root body.mf-manager-only #r23-panel .r24130-shell .r24130-energy-track{
+ border-radius:999px!important;
+ background:var(--mfw-metric-track)!important;
+}
+html:root body.mf-manager-only #r23-panel .r24130-shell .r24130-energy-track>i{
+ border-radius:999px!important;
+}
+html:root body.mf-manager-only #r23-panel .r24130-shell [data-energy=high] .r24130-energy-track>i{background:var(--good,#4fbb78)!important}
+html:root body.mf-manager-only #r23-panel .r24130-shell [data-energy=mid] .r24130-energy-track>i{background:var(--hq-warn,#d6a64f)!important}
+html:root body.mf-manager-only #r23-panel .r24130-shell [data-energy=low] .r24130-energy-track>i{background:var(--bad,#da796a)!important}
+/* One surface, not a frame inside another frame. Preserve border widths
+   for geometry. Use soft fills and dividers only on passive profile facts. */
+html:root body.mf-manager-only #r23-panel :is(.r24130-shell,.r24112-dialog) .r24114-profile-identity{
+ border-color:var(--mfw-modern-edge)!important;
+ border-radius:var(--mfw-modern-card)!important;
+ background:var(--mfw-modern-fill)!important;
+}
+html:root body.mf-manager-only #r23-panel :is(.r24130-shell,.r24112-dialog) .r24114-profile-details .r24104-player-kpis>div{
+ border-color:transparent!important;
+ border-radius:var(--mfw-modern-control)!important;
+ background:var(--mfw-modern-fill)!important;
+ box-shadow:none!important;
+}
+html:root body.mf-manager-only #r23-panel :is(.r24130-shell,.r24112-dialog) .r24114-profile-details .r24104-player-kpis>div[data-mfw-player-kpi]{
+ background:linear-gradient(to right,var(--mf-accent,#b8d589) 0 var(--mfw-kpi-value),var(--mfw-metric-track) var(--mfw-kpi-value) 100%) center bottom / 100% 3px no-repeat,var(--mfw-modern-fill)!important;
+}
+html:root body.mf-manager-only #r23-panel :is(.r24121-profile-facts,.mfw-adaptive-facts)>div{
+ border-bottom-color:var(--mfw-modern-divider)!important;
+}
+html:root body.mf-manager-only #r23-panel .r24130-shell .r24114-list-row{
+ border-color:var(--mfw-modern-divider)!important;
+}
+/* Match preparation retains the exact pitch and swap affordance. */
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-match-prep][data-mfw-cx7030][open]>.r24112-dialog-content.mfw-match-prep-tabs>.r251032-pages-body .mfw-prep-roster-layout :is(.mfw-studio-position,.mfw-prep-player-status){
+ border-radius:999px!important;
+}
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-match-prep][data-mfw-cx7030][open]>.r24112-dialog-content.mfw-match-prep-tabs>.r251032-pages-body .mfw-prep-roster-layout .mfw-studio-rating{
+ font-variant-numeric:tabular-nums!important;
+}
+@media (hover:hover) and (pointer:fine){
+ html:root body.mf-manager-only #r23-panel dialog.r251031-picker .r251031-option:not([aria-pressed=true]):hover{
+  background:var(--mfw-modern-hover)!important;
+ }
+}
+@media (forced-colors:active){
+ html:root body.mf-manager-only #r23-panel dialog.r251031-picker .r251031-option[aria-pressed=true]{
+  outline:2px solid Highlight!important;outline-offset:-2px;
+ }
 }

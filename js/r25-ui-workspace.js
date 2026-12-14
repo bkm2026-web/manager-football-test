@@ -22,7 +22,7 @@
     storage: 'M4 4h16v16H4zM8 4v6h8V4M8 20v-6h8v6',
     advanced: 'm12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',
     restore: 'M4 7v5h5M4 12a8 8 0 1 1 2 6',
-    filter: 'M3 5h18l-7 8v6l-4 2v-8z',
+    filter: 'M4 6h16M8 3v6M4 12h16M16 9v6M4 18h16M11 15v6',
     sort: 'M7 3v18m-4-4 4 4 4-4M14 5h7m-7 5h5m-5 5h3',
     club: 'm12 3 8 3v6c0 5-5 8-8 9-3-1-8-4-8-9V6z',
     market: 'M3 8h17m-5-5 5 5-5 5M21 16H4m5-5-5 5 5 5',
@@ -34,7 +34,7 @@
     reports: 'M5 3h14v18H5zM8 7h8m-8 5h8m-8 5h5',
     scouting: 'M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14m5-2 6 6',
     calendar: 'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16',
-    finance: 'M4 6h16v14H4zM4 10h16m-7 5h4M7 3h11',
+    finance: 'M4 6h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm0 0 12-3v3m4 5h-5a2 2 0 0 0 0 4h5',
     exit: 'M9 3H4v18h5m5-15 6 6-6 6m-6-6h12',
     collapse: 'm14 5-7 7 7 7',
     expand: 'm9 5 7 7-7 7'
