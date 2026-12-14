@@ -1,9 +1,9 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6-fa2-aeii1-dialogfix1-scoutfix1-aeii2a-aeii2b-rule3a-rule3b-rule3c-rule3d-risk1-landscape1-u20scroll1-cc1-cc2-cc3-cc4-cx1-cx2-cx3-cx4-cx5-brand1-campus1-campus2-focus1-map1-ax01-ax02-ax03-ax04-ax05-ax06-ax07-ax08-ax09-ax10-ax11-ax12-ax13-ax14-ax15-ax16-fr01a-fr01b-fr01c-fr01d-fr02a-google1-fr02b-fr02c-fr02d-fr03a-fr03b-fr03c-google-entry1-fr04b-lists1-fr04c-cloudlist1-fr04f-recovery1-fr04g-notice1-uat01-layout1-uat02-campus1-appname1-auth1-uat0306-uat07-brand2-uat08-team-uat09-rollover-uat10-compare-uat11-sponsor-uat12-finance-uat13-dashboard-r22-recovery-entry1-fix1-return1-portrait1-brandname1-mobileux1-r22import1-driveux1-cxmatch1-layoutfix1-pitchfix1-cx7030-matchstudio1-swapcx1-homeclub1-homehero1-entry2-visual1-gridfix1-nav1-immersion1-responsive1-desktop1-news2";
-const SIGNATURE = "b638ff1a5b72f8a398fa33e4aaa6d7cf7a26a4c20e2087c56be6877bba7682e4";
+const RELEASE = "3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6-fa2-aeii1-dialogfix1-scoutfix1-aeii2a-aeii2b-rule3a-rule3b-rule3c-rule3d-risk1-landscape1-u20scroll1-cc1-cc2-cc3-cc4-cx1-cx2-cx3-cx4-cx5-brand1-campus1-campus2-focus1-map1-ax01-ax02-ax03-ax04-ax05-ax06-ax07-ax08-ax09-ax10-ax11-ax12-ax13-ax14-ax15-ax16-fr01a-fr01b-fr01c-fr01d-fr02a-google1-fr02b-fr02c-fr02d-fr03a-fr03b-fr03c-google-entry1-fr04b-lists1-fr04c-cloudlist1-fr04f-recovery1-fr04g-notice1-uat01-layout1-uat02-campus1-appname1-auth1-uat0306-uat07-brand2-uat08-team-uat09-rollover-uat10-compare-uat11-sponsor-uat12-finance-uat13-dashboard-r22-recovery-entry1-fix1-return1-portrait1-brandname1-mobileux1-r22import1-driveux1-cxmatch1-layoutfix1-pitchfix1-cx7030-matchstudio1-swapcx1-homeclub1-homehero1-entry2-visual1-gridfix1-nav1-immersion1-responsive1-desktop1-news2-fix1";
+const SIGNATURE = "0ee5e9374a0bc2a334b73cafab0aaabf6284cedb00bb6313cacf5dcb9990e723";
 const ASSET_HASHES = {
-  "css/mfw-cx-live.css": "0ff27578445055c9dc2c3f0cc9e1694a1ef46b2be0a73f1f6a10146a3b0b8de0",
+  "css/mfw-cx-live.css": "b9c2171b257beeac0f763eaf18350e4c669cdd863165523bac4a9ebdcab00534",
   "js/mfw-cx-live.js": "46164621d4db670b6d4f7e8811827f685bf687b67647a339d46482ac39e55f52",
   "ui-patch/mfw-ui-density-pass3.css": "da8fabc65f3bba504746e3cfc65af3a0fb35ee52bc38075ac0285adaa21c145c",
   "ui-patch/mfw-ui-density-pass3.js": "64e802e3a376da12362dc5590c00cd40fb3be11403a3f7cdd05372f431f2a199",
@@ -40,8 +40,8 @@ const ASSET_HASHES = {
   "js/r23-manager-ui.js": "f26b460cbf8211c6eed9af7075d985a4a87b61f3d9c6664f1c07181bdf1fd478",
   "privacy.html": "59256ec73fb083805c57ad5307431579d9a3503772eb20eeb4c30db8ac5be976",
   "terms.html": "aa69db8105f5eb6a1e1c97186fde718127a027d5b7c5eed16865614b406490cd",
-  "index.html": "72a7be777373ea66e10307102346d7f615843363fd9872e2457214b665c55211",
-  "start.html": "72a7be777373ea66e10307102346d7f615843363fd9872e2457214b665c55211",
+  "index.html": "908fd46b5525d64eca8aea8c563181dffdbfbba9758a06c1eaf640eebc1462c9",
+  "start.html": "908fd46b5525d64eca8aea8c563181dffdbfbba9758a06c1eaf640eebc1462c9",
   "js/mf-global-rankings.js": "8165d4ec9452e8be081122dbf00e167f527aa0b3d3342c26baea2d0a50911b81",
   "css/mf-global-rankings.css": "e535e6a22ff63b31ddf376d4890d40569f1746d190d200e166241a7fa0584b7b",
   "js/mf-legacy.js": "59649bb5f945d70c422039f4c1f424bf432b42c974638cc599eaf420f50c9973",

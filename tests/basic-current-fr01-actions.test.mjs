@@ -59,7 +59,22 @@ test('FR01B: historic cup links always open competition data, not a match',()=>{
  assert.equal(route('cup'),'table');assert.equal(route('finance'),'finance');assert.equal(route('captain'),'squad');assert.equal(route('sponsor'),'club');assert.equal(route('unknown'),null);
  assert.doesNotMatch(ui,/if\(sameCup\)destination='match'/);
  assert.match(ui,/history\?\.find\(h=>h.season===options.season\)/);
- assert.match(ui,/country:s.country,region:C.competitionRegion\(s.country\),year:options.season\?\?null,view:'matches'/);
+ // Execute the current route rather than matching the pre-NEWS-02 object literal.
+ const from=ui.indexOf('function competitionContextRoute('),to=ui.indexOf('// AX11:',from);
+ assert.ok(from>=0&&to>from);
+ const center={},levels=[],state={country:'ROU',tier:1,competitionBasic:{}};
+ const C={competitionRegion:code=>code==='BRA'?'south-america':'europe',seasonNumber:()=>10,leagueView:()=>({source:'foreignArchive'})};
+ const cat={countries:[{code:'ROU'},{code:'BRA'}]};
+ const select=new Function('C','cat','competitionRegions','competitionSetLevel','competitionCenterState',ui.slice(from,to)+';return competitionContextRoute;')(C,cat,['europe','south-america'],(_s,level)=>levels.push(level),center);
+ select(state,'cup',{competition:'national',season:7});
+ assert.deepEqual(center,{kind:'national',country:'ROU',region:'europe',year:7,view:'matches',round:null});
+ select(state,'international-cup',{competition:'elite',id:'south-america',season:8,round:4});
+ assert.deepEqual(center,{kind:'elite',country:'BRA',region:'south-america',year:8,view:'matches',round:4});
+ select(state,'international-cup',{competition:'club-world',season:9,round:3});
+ assert.deepEqual(center,{kind:'club-world',country:'ROU',region:'europe',year:9,view:'matches',round:3});
+ select(state,'foreign-league',{id:'BRA',season:9});
+ assert.equal(center.country,'BRA');assert.equal(center.year,9);assert.equal(center.kind,'senior');assert.equal(center.tier,1);assert.equal(center.view,'table');
+ assert.deepEqual(levels,['national','continental','world','national']);
 });
 test('FR01B: context focus reveals workspace and maps compact select to visible trigger',()=>{
  const start=ui.indexOf('function fr01RevealFocus('),end=ui.indexOf('function openContext(',start);

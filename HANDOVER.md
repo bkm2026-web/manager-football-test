@@ -1,3 +1,10 @@
+# CX-NEWS-02-FIX1 — archived news navigation regression
+Date: 2026-12-14. Test only. Base 0926b744b38ca4916554bd7cb6a577b5bb604de1; production HOLD.
+
+CI #98 failed: 372/373 current tests (historic cup route static assertion matched an obsolete object literal); practical browser test reached the archived AI exchange, then the desktop Market content intercepted the real Inbox rail click. The news routes reached before that click remain tested. Replace obsolete source-string assertion with executed route behavior for domestic archived cup, different-region continental final, global final and foreign league, retaining the read-only destination and history checks. Constrain desktop Market to the primary grid screen, isolate it from the primary rail, clip the containing shell so focus cannot scroll it over the rail, and retain vertical scrolling in the AI exchange history. Keep the existing browser test's actual Inbox click and its byte-for-byte career assertions; no forced click, skip or weakened test. No engine, save schema, cloud, economy or new navigation level change. Release suffix news2-fix1; verified original hashes and regenerated changed hashes and signature. New browser and full CI run pending; no physical Android or publication claim. Next: verify CI, then CX-FLOW-02 direct Finance and standings routes.
+
+---
+
 # CX-NEWS-02 — archived football world and contextual stories
 Date: 2026-12-14. Test only. Base 064c541c26439922efe8d5864649319aa7fea3fd; production HOLD.
 

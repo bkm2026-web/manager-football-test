@@ -2535,3 +2535,22 @@ html body.mf-manager-only #r23-panel #mfw-immersion-news .mfw-news-copy>small{fo
 html body.mf-manager-only #r23-panel #mfw-immersion-news [data-news-origin] .mfw-news-copy>small{color:var(--hq-link,var(--ink))}
 html body.mf-manager-only #r23-panel #mfw-immersion-news .mfw-news-copy>b{overflow-wrap:anywhere;line-height:1.15}
 html body.mf-manager-only #r23-panel [data-mfw-ai-deal]:focus-within{box-shadow:inset 3px 0 0 var(--mf-accent,#b8d589)}
+
+/* CX-NEWS-02 hotfix: history focus must scroll the market body, never the
+   containing desktop shell or across the primary career navigation. */
+html[data-mfw-split=true] body.mf-manager-only #r23-panel .r251032-shell.r24120-shell.r24130-shell:has(>.r2482-screen[data-r2482-screen=market]){
+ overflow:clip!important;
+}
+html[data-mfw-split=true] body.mf-manager-only #r23-panel .r251032-shell>.r251032-career-rail{
+ grid-area:rail!important;position:relative;z-index:2;min-width:0;
+}
+html[data-mfw-split=true] body.mf-manager-only #r23-panel .r251032-shell>.r2482-screen[data-r2482-screen=market]{
+ grid-area:screen!important;position:relative;isolation:isolate;z-index:0;
+ min-width:0!important;max-width:100%!important;min-height:0!important;overflow:hidden!important;
+}
+html body.mf-manager-only #r23-panel .r251032-market-body:has(>[data-r247d2-ai-history]){
+ min-width:0!important;min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+}
+html body.mf-manager-only #r23-panel .r251032-market-body>[data-r247d2-ai-history]{
+ flex:0 0 auto;min-width:0;max-width:100%;overflow-wrap:anywhere;
+}
