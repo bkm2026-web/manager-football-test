@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-14",
+  "base": "9362f3ba2100543c9ab99ee522eebcb19e3d6edd",
+  "status": "PASS",
+  "evidence": [
+    {
+      "country": "AND",
+      "seed": 42,
+      "commands": 97,
+      "rounds": 36,
+      "paths": [
+        {
+          "path": "purchase",
+          "day": 1,
+          "cash": 15962,
+          "fee": -4038
+        },
+        {
+          "path": "free-agent",
+          "day": 1,
+          "cash": 20000
+        },
+        {
+          "path": "loan-out",
+          "day": 1,
+          "cash": 20285,
+          "fee": 285
+        },
+        {
+          "path": "loan-in",
+          "day": 1,
+          "cash": 18765,
+          "fee": -1235
+        },
+        {
+          "path": "sale",
+          "day": 1,
+          "cash": 22993,
+          "fee": 2993
+        },
+        {
+          "path": "renewal",
+          "day": 1,
+          "cash": 20000
+        },
+        {
+          "path": "academy-promotion",
+          "day": 1,
+          "cash": 20000
+        },
+        {
+          "path": "scouting",
+          "day": 15,
+          "cash": 21162,
+          "fee": 208
+        },
+        {
+          "path": "medical-contract",
+          "day": 15,
+          "cash": 18722,
+          "fee": 779,
+          "wage": 31
+        },
+        {
+          "path": "coach-contract",
+          "day": 15,
+          "cash": 18359,
+          "fee": 934,
+          "wage": 36
+        },
+        {
+          "path": "commercial-services",
+          "day": 85,
+          "cash": 20837,
+          "home": 1,
+          "away": 7,
+          "bonusCap": 124
+        },
+        {
+          "path": "rollover-loan-return",
+          "day": 371,
+          "cash": 23466
+        }
+      ]
+    },
+    {
+      "country": "ROU",
+      "seed": 42,
+      "commands": 61,
+      "rounds": 22,
+      "paths": [
+        {
+          "path": "purchase",
+          "day": 1,
+          "cash": 15017,
+          "fee": -5483
+        },
+        {
+          "path": "free-agent",
+          "day": 1,
+          "cash": 20500
+        },
+        {
+          "path": "loan-out",
+          "day": 1,
+          "cash": 21215,
+          "fee": 715
+        },
+        {
+          "path": "loan-in",
+          "day": 1,
+          "cash": 18620,
+          "fee": -1880
+        },
+        {
+          "path": "sale",
+          "day": 1,
+          "cash": 28008,
+          "fee": 7508
+        },
+        {
+          "path": "renewal",
+          "day": 1,
+          "cash": 20500
+        },
+        {
+          "path": "academy-promotion",
+          "day": 1,
+          "cash": 20500
+        },
+        {
+          "path": "scouting",
+          "day": 15,
+          "cash": 21365,
+          "fee": 200
+        },
+        {
+          "path": "medical-contract",
+          "day": 15,
+          "cash": 19018,
+          "fee": 749,
+          "wage": 30
+        },
+        {
+          "path": "coach-contract",
+          "day": 15,
+          "cash": 18668,
+          "fee": 899,
+          "wage": 35
+        },
+        {
+          "path": "commercial-services",
+          "day": 113,
+          "cash": 20520,
+          "home": 1,
+          "away": 11,
+          "bonusCap": 133
+        }
+      ]
+    },
+    {
+      "country": "CAN",
+      "seed": 42,
+      "commands": 53,
+      "rounds": 18,
+      "paths": [
+        {
+          "path": "purchase",
+          "day": 1,
+          "cash": 21160,
+          "fee": -8840
+        },
+        {
+          "path": "free-agent",
+          "day": 1,
+          "cash": 30000
+        },
+        {
+          "path": "loan-out",
+          "day": 1,
+          "cash": 30648,
+          "fee": 648
+        },
+        {
+          "path": "loan-in",
+          "day": 1,
+          "cash": 27335,
+          "fee": -2665
+        },
+        {
+          "path": "sale",
+          "day": 1,
+          "cash": 36799,
+          "fee": 6799
+        },
+        {
+          "path": "renewal",
+          "day": 1,
+          "cash": 30000
+        },
+        {
+          "path": "academy-promotion",
+          "day": 1,
+          "cash": 30000
+        },
+        {
+          "path": "scouting",
+          "day": 15,
+          "cash": 31486,
+          "fee": 205
+        },
+        {
+          "path": "medical-contract",
+          "day": 15,
+          "cash": 29078,
+          "fee": 769,
+          "wage": 31
+        },
+        {
+          "path": "coach-contract",
+          "day": 15,
+          "cash": 28720,
+          "fee": 922,
+          "wage": 36
+        },
+        {
+          "path": "commercial-services",
+          "day": 85,
+          "cash": 31560,
+          "home": 1,
+          "away": 7,
+          "bonusCap": 133
+        }
+      ]
+    }
+  ],
+  "limits": "Real runtime isolated module execution. No physical device/browser, Cloud/Drive sync, or complete long-run matrix claim. Each transaction path starts from legally created career; outbound return one full season in AND."
+}
