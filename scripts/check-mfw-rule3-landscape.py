@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from mfw_cx_navigation import navigate, section
+from mfw_responsive_audit import attach_responsive_audit, capture_responsive
 root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.parent.mkdir(parents=True,exist_ok=True)
 spec=importlib.util.spec_from_file_location('helpers',root/'scripts/check-r25-10-3-2-ui-browser.py')
 h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
@@ -54,6 +55,7 @@ try:
    ctx=browser.new_context(viewport={'width':w,'height':he},has_touch=True,is_mobile=True,service_workers='block',reduced_motion='reduce')
    ctx.route('**/*',lambda route:route.abort())
    p=h.boot(ctx,root,report['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':theme,'mf.interface.sidebar.v1':'expanded','mf.interface.section-sidebar.v1':'expanded'})
+   attach_responsive_audit(p,root,report)
    try:
     # Generate a league and an actual eligible cup fixture via the real commands.
     calendar_expected=p.evaluate("""keys=>{const C=MFR23Career,make=()=>C.createCurrent({country:'ROU',manager:'QA',name:'Q',seed:42,color:'#15803d'}),go=(s,type,p={})=>C.commandCurrent(s,{type,...p});let s=make();while(!C.fixture(s))s=go(go(s,'bye'),'next');let cup=s;while(cup.phase==='ready'){cup=go(C.fixture(cup)?go(cup,'kickoff',{mode:'full'}):go(cup,'bye'),'next');}const kind=C.worldNavigation(cup).next[0];if(!kind)throw Error('Missing actual cup');cup=go(cup,'cup-open',{kind});if(!C.cupFixture(cup))throw Error('Missing user cup fixture');localStorage.setItem(keys[0],C.pack(s));localStorage.setItem(keys[1],C.pack(cup));window.dispatchEvent(new StorageEvent('storage',{key:null}));return C.calendar(s);}""",h.SLOT_KEYS)

@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from mfw_cx_navigation import navigate, section
+from mfw_responsive_audit import attach_responsive_audit, capture_responsive
 root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.parent.mkdir(parents=True,exist_ok=True)
 spec=importlib.util.spec_from_file_location('helpers',root/'scripts/check-r25-10-3-2-ui-browser.py')
 h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
@@ -58,22 +59,33 @@ def control_geometry(p,screen):
  # rows, hidden dialogs, disabled controls and deliberate overlays.
  return screen.evaluate("""e=>{
   if(document.querySelector('dialog[open]'))return {checked:0,occluded:[],modalOpen:true};
-  const hits=[],issues=[];
+  const hits=[],issues=[];let stickyClipped=0;
   for(const b of e.querySelectorAll('button:not(:disabled),a[href],summary')){
    if(b.closest('dialog:not([open]),[hidden],[inert]')||!b.getClientRects().length)continue;
-   const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
-   if(r.width<=0||r.height<=0||x<0||y<0||x>=innerWidth||y>=innerHeight)continue;
-   let clipped=false;
+   const r=b.getBoundingClientRect();
+   let left=Math.max(0,r.left),right=Math.min(innerWidth,r.right),top=Math.max(0,r.top),bottom=Math.min(innerHeight,r.bottom);
    for(let a=b.parentElement;a&&a!==document.body;a=a.parentElement){
     const c=getComputedStyle(a),q=a.getBoundingClientRect();
-    if((['auto','scroll','hidden','clip'].includes(c.overflowX)&&(x<q.left+a.clientLeft||x>q.left+a.clientLeft+a.clientWidth))||(['auto','scroll','hidden','clip'].includes(c.overflowY)&&(y<q.top+a.clientTop||y>q.top+a.clientTop+a.clientHeight))){clipped=true;break;}
+    if(['auto','scroll','hidden','clip'].includes(c.overflowX)){left=Math.max(left,q.left+a.clientLeft);right=Math.min(right,q.left+a.clientLeft+a.clientWidth);}
+    if(['auto','scroll','hidden','clip'].includes(c.overflowY)){top=Math.max(top,q.top+a.clientTop);bottom=Math.min(bottom,q.top+a.clientTop+a.clientHeight);}
    }
-   if(clipped)continue;
+   // A scrolling row can be partly behind its own sticky table heading.
+   // Hit-test its exposed area, not the invisible portion, and never
+   // exempt other overlays or another table's header.
+   if(b.matches('.r24114-player-line')){
+    const list=b.closest('.r24114-player-table'),head=list?.querySelector(':scope > .r24114-list-heading');
+    if(head&&getComputedStyle(head).position==='sticky'){
+     const q=head.getBoundingClientRect(),t=list.getBoundingClientRect();
+     if(q.top<=t.top+3&&q.bottom>top&&q.right>left&&q.left<right){top=Math.max(top,q.bottom);stickyClipped++;}
+    }
+   }
+   if(right-left<2||bottom-top<2)continue;
+   const x=(left+right)/2,y=(top+bottom)/2;
    const hit=document.elementFromPoint(x,y),label=(b.getAttribute('aria-label')||b.title||b.textContent.trim()).slice(0,80);
    hits.push(label);
-   if(hit&&!b.contains(hit)&&!hit.contains(b))issues.push({label,action:b.dataset.r23Act||b.dataset.r24121Context||b.dataset.r251032PageButton||null,cover:hit.tagName+':'+String(hit.className).slice(0,100)});
+   if(!hit||!b.contains(hit)&&!hit.contains(b))issues.push({label,action:b.dataset.r23Act||b.dataset.r24121Context||b.dataset.r251032PageButton||null,cover:hit?hit.tagName+':'+String(hit.className).slice(0,100):'no hit target'});
   }
-  return {checked:hits.length,occluded:issues};
+  return {checked:hits.length,occluded:issues,stickyClipped};
  }""")
 def screen_metrics(p,key):
  screen=p.locator(f'[data-r2482-screen="{key}"]')
@@ -158,6 +170,73 @@ def screen_metrics(p,key):
      assert launch.get_attribute('data-mfw-desktop-market-current')==rail.locator('.r251032-market-nav [aria-pressed="true"]').get_attribute('data-r24-view')
      assert screen.evaluate("""e=>{const r=e.querySelector(':scope > .r251032-market-rail > .mfw128-shortcut').getBoundingClientRect(),t=e.querySelector('.r24114-player-table').getBoundingClientRect();return r.bottom<=t.top+1;}"""),'Market launcher overlaps player rows'
  return info
+def desktop_secondary(p,method):
+ # Read-only actual routes; detailed mobile journeys already execute the same
+ # features. The observer records sizing and clipping without manufacturing
+ # a PASS from mere DOM presence.
+ routes=[]
+ def visit(label):
+  capture_responsive(p,'desktop:'+label)
+  routes.append(label)
+ def close_leaf():
+  top=p.locator('dialog.r24112-dialog[open]:not(:has(dialog[open]))')
+  assert top.count()==1
+  key=top.get_attribute('data-r24112-key')
+  d=p.locator('dialog.r24112-dialog[data-r24112-key='+json.dumps(key)+']')
+  getattr(d.locator(':scope > header > button'),method)()
+  d.wait_for(state='hidden')
+ navigate(p,'match',method)
+ getattr(p.locator('[data-mfw126-command="prepare"]:visible'),method)()
+ d=p.locator('dialog[data-r24112-key="match:more"][open]');d.wait_for()
+ for key in ('match:section:r24-formation','match:section:ax02-plan','match:section:ax02-opponent'):
+  section(p,d.locator('[data-r251032-page-button="'+key+'"]'),method)
+  visit(key)
+ close_cpx_details(p,method)
+ navigate(p,'squad',method)
+ getattr(p.locator('[data-ax03-open]:visible'),method)()
+ visit('squad-analysis');close_cpx_details(p,method)
+ source=p.locator('dialog[data-r24112-key="squad:team-actions"]').locator('xpath=preceding-sibling::button[1]')
+ section(p,source,method)
+ host=p.locator('[data-r251032-pages="sections:squad:team-actions"]')
+ host.wait_for()
+ for key in host.locator('[data-r251032-page-button]').evaluate_all("es=>es.map(e=>e.dataset.r251032PageButton)"):
+  section(p,host.locator('[data-r251032-page-button="'+key+'"]'),method);visit('team:'+key)
+ close_cpx_details(p,method)
+ navigate(p,'finance',method)
+ detail=p.locator('[data-mfw-finance-detail]:visible')
+ if detail.count():
+  getattr(detail,method)();visit('finance-detail');close_cpx_details(p,method)
+ navigate(p,'club',method)
+ campus_source=p.locator('[data-r246-club] > .r24112-open')
+ section(p,campus_source,method)
+ campus=p.locator('dialog[open]:has(> .r24112-dialog-content .mfw-cx3-campus)')
+ campus.wait_for()
+ visit('campus')
+ for key in ('stadium','academy','training','medical'):
+  getattr(campus.locator('.mfw-campus-marker[data-facility="'+key+'"]'),method)()
+  child=p.locator('dialog[data-r24112-key="club:facility:'+key+'"][open]');child.wait_for()
+  visit('facility:'+key);close_leaf()
+ for key in ('projects','staff'):
+  source=campus.locator('[data-campus-action="'+key+'"]')
+  if source.count():
+   getattr(source,method)();p.locator('dialog[data-r24112-key="club:r259:'+key+'"][open]').wait_for();visit('campus:'+key);close_leaf()
+ close_cpx_details(p,method)
+ host=p.locator('[data-r251032-pages="club:workspace"]')
+ section(p,host.locator('[data-r251032-page-button="club:section:r252-academy"]'),method)
+ academy=p.locator('#r252-academy:visible');academy.wait_for()
+ for key in ('roster','league','history'):
+  getattr(academy.locator('[data-r251032-page-button="'+key+'"]'),method)();visit('academy:'+key)
+ getattr(academy.locator('[data-mfw-rule3-club-back]'),method)()
+ section(p,host.locator('[data-r251032-page-button="club:section:r246-sponsors"]'),method);visit('sponsors')
+ navigate(p,'table',method)
+ getattr(p.locator('.mfw-cc1-primary [data-mfw129-value="competitions"]'),method)()
+ getattr(p.locator('[data-mfw129-choose]'),method)();visit('competition-chooser');close_cpx_details(p,method)
+ navigate(p,'messages',method)
+ news=p.locator('#mfw-immersion-news > button.r24112-open:visible')
+ if news.count():
+  getattr(news,method)();visit('news');close_cpx_details(p,method)
+ return routes
+
 def setting(p,select,value,method):
  navigate(p,'settings',method)
  menu=p.locator('dialog[data-mfw-cx4-settings][open]');menu.wait_for()
@@ -182,6 +261,7 @@ try:
     p=None
     try:
      p=h.boot(ctx,root,report['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':theme,'mf.interface.sidebar.v1':'expanded','mf.interface.section-sidebar.v1':'expanded'})
+     attach_responsive_audit(p,root,report)
      case['firstEntry']=entry_metrics(p,'first')
      if i in (0,7):p.screenshot(path=str(out.parent/f'{theme}-{kind}-{lang}-first-entry.png'))
      p.evaluate("""keys=>{const C=MFR23Career,make=()=>C.createCurrent({country:'ROU',manager:'QA Manager',name:'Long Name Athletic Football Club',seed:42,color:'#15803d'});let s=make();while(!C.fixture(s))s=C.commandCurrent(C.commandCurrent(s,{type:'bye'}),{type:'next'});localStorage.setItem(keys[0],C.pack(s));localStorage.setItem(keys[1],C.pack(make()));window.dispatchEvent(new StorageEvent('storage',{key:null}));}""",h.SLOT_KEYS)
@@ -197,6 +277,7 @@ try:
       p.locator(f'[data-r2482-screen="{key}"]').wait_for(state='visible')
       elapsed=round((time.perf_counter()-started)*1000,1)
       metrics=screen_metrics(p,key);metrics['navigationMs']=elapsed
+      capture_responsive(p,'main:'+key)
       metrics['listTarget70']=metrics.get('list',{}).get('areaRatio',0)>=.70 if kind=='mobile' and 'list' in metrics else None
       case['screens'].append(metrics)
       if 'list' in metrics:
@@ -327,15 +408,18 @@ try:
        print('DESKTOP CONTENT',theme,lang,f'{w}x{he}',key,'listPct',round(100*metrics['list']['areaRatio'],1),'listAndProfilePct',round(100*metrics['desktopUsefulShare'],1),flush=True)
       if key in ['home','squad','market'] and (theme in ['classic','compact']):
        p.screenshot(path=str(out.parent/f'{theme}-{kind}-{lang}-{w}x{he}-{key}.png'))
-     if i in (0,1) and kind=='desktop':
-      # Actual desktop controls: every category remains reachable; return to
-      # the list and open the original full player profile from the context pane.
+     if i in (0,1):
+      # All real Market categories on short touch and desktop layouts.
       navigate(p,'market',method)
       for view in ('club','free','negotiations','sell','loans','history','scouting','watch','reports','club'):
        source=p.locator('.r251032-market-nav [data-r24-view="'+view+'"]')
        section(p,source,method)
        assert source.get_attribute('aria-pressed')=='true',view
+       capture_responsive(p,'market:'+view)
        assert raw(p)==before,'Market category changed career '+view
+      case['marketCategoriesResponsive']=True
+     if i in (0,1) and kind=='desktop':
+      # Open the original full player profile from the desktop context pane.
       roster=p.locator('.r24114-player-table:visible').first
       pane=p.locator('.mfw-adaptive-player-pane:visible')
       row=roster.locator('.r24114-player-line').nth(1)
@@ -351,6 +435,9 @@ try:
       profile.wait_for(state='hidden')
       assert raw(p)==before,'Desktop profile wrote a career'
       case['desktopMarketRoutesAndProfile']=True
+      if i==0:
+       case['desktopSecondaryResponsive']=desktop_secondary(p,method)
+       assert raw(p)==before,'Responsive secondary navigation changed career'
       navigate(p,'squad',method)
      if i==0:
       navigate(p,'squad',method)
@@ -372,6 +459,17 @@ try:
        p.wait_for_function("()=>MFWAdaptive.profile()==='mobile-compact'")
        assert raw(p)==before,'Resize changed career bytes'
        assert screen_metrics(p,'squad')['list']['height']>0
+       # Exercise a genuinely exposed row after restoring a scrolled list.
+       # This must open the original player dialog on touch layouts.
+       index=roster.evaluate("""e=>{const t=e.getBoundingClientRect(),h=e.querySelector(':scope > .r24114-list-heading').getBoundingClientRect();return [...e.querySelectorAll('.r24114-player-line')].findIndex(b=>{const r=b.getBoundingClientRect();return r.top>=h.bottom-1&&r.bottom<=t.bottom+1&&r.width>0;});}""")
+       assert index>=0,'No fully exposed squad row after resize'
+       row=roster.locator('.r24114-player-line').nth(index)
+       row.tap()
+       profile=p.locator('dialog.r24114-profile-dialog[open]')
+       profile.wait_for()
+       capture_responsive(p,'resized-squad-player')
+       close_cpx_details(p,method)
+       assert raw(p)==before
        case['resizeReadOnly']=True
       # Real preference changes while a career is open; verify both languages
       # and theme/currency source values, without modifying career bytes.
@@ -423,6 +521,8 @@ try:
  desktop_observed=[{'theme':c['theme'],'viewport':c['viewport'],'language':c['language'],'screen':m['screen'],'listRatio':m['list']['areaRatio'],'usefulRatio':m['desktopUsefulShare']} for c in report['profiles'] if c['kind']=='desktop' for m in c['screens'] if 'desktopUsefulShare' in m]
  report['desktopSummary']={'metric':'visible list + visible player pane / workspace, union area','target':.70,'observations':len(desktop_observed),'met':sum(m['usefulRatio']>=.70 for m in desktop_observed),'listOnlyBelowTarget':[m for m in desktop_observed if m['listRatio']<.70],'observed':desktop_observed}
  print('DESKTOP SUMMARY',json.dumps(report['desktopSummary'],ensure_ascii=False),flush=True)
+ print('RESPONSIVE COVERAGE',json.dumps({'observations':len(report.get('responsiveObservations',[])),'routes':sorted(set(o['route'] for o in report.get('responsiveObservations',[]))),'observerErrors':report.get('responsiveObserverErrors',[])},ensure_ascii=False),flush=True)
+ assert not report.get('responsiveObserverErrors'),report.get('responsiveObserverErrors')
  assert not report['errors'],report['errors']
  assert all(c['status']=='PASS' for c in report['profiles']),[(c['theme'],c['kind'],c.get('failure')) for c in report['profiles'] if c['status']!='PASS']
  assert len(observed)==24 and not missed,report['responsiveSummary']

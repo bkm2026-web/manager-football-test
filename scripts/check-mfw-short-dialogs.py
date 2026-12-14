@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from mfw_cx_navigation import navigate, section
+from mfw_responsive_audit import attach_responsive_audit, capture_responsive
 
 root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.parent.mkdir(parents=True,exist_ok=True)
 spec=importlib.util.spec_from_file_location('helpers',root/'scripts/check-r25-10-3-2-ui-browser.py')
@@ -56,6 +57,7 @@ try:
    ctx=b.new_context(viewport={'width':w,'height':he},has_touch=True,is_mobile=True,service_workers='block',reduced_motion='reduce')
    ctx.route('**/*',lambda route:route.abort())
    p=h.boot(ctx,root,report['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':theme})
+   attach_responsive_audit(p,root,report)
    try:
     p.evaluate("""keys=>{const C=MFR23Career,make=()=>C.createCurrent({country:'ROU',manager:'QA',name:'Dialog QA',seed:42,color:'#15803d'});let s=make();while(!C.fixture(s))s=C.commandCurrent(C.commandCurrent(s,{type:'bye'}),{type:'next'});localStorage.setItem(keys[0],C.pack(s));localStorage.setItem(keys[1],C.pack(s));window.dispatchEvent(new StorageEvent('storage',{key:null}));}""",h.SLOT_KEYS)
     p.locator('#r23-entry [data-r23-slot="1"]').tap()
@@ -486,6 +488,7 @@ try:
    ctx=b.new_context(viewport={'width':w,'height':he},has_touch=lang=='ro',is_mobile=lang=='ro',service_workers='block',reduced_motion='reduce')
    ctx.route('**/*',lambda route:route.abort())
    p=h.boot(ctx,root,report['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':theme,h.SLOT_KEYS[0]:archive['raw']})
+   attach_responsive_audit(p,root,report)
    try:
     getattr(p.locator('#r23-entry [data-r23-slot="1"]'),method)()
     before=raw(p)

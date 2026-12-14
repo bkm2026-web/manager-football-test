@@ -1,0 +1,16 @@
+# CPX-07B — Android and desktop responsive surfaces
+Date: 2026-12-14. Test only. Base 78691227a7f042e8f2fc968f78811fb7c0174ab5. Build suffix cpx07b.
+
+## Observed evidence before patch
+CPX-06E cross-theme run 49355302897 reached all 16 profiles: 15 passed; remaining Classic short-landscape squad hit test reported a row center covered by its sticky table header after resize/restored scroll. 24/24 mobile list measurements met 70% (minimum 76%); 16/16 desktop list + context measurements met 70%, while list alone was 68–70%. CPX-07A current regression 430/430 and legacy 19/19 PASS; owner landscape including compact Identity geometry PASS; complete cross-theme run still in progress at inspection. These are emulated browser measurements, not physical Android certification.
+
+## Product correction
+- Bound ordinary full-window native details to the current dynamic viewport, keeping deliberately content-sized quick dialogs untouched and existing safe-area padding/scrolling.
+- Reserve the sticky table heading in scroll padding so programmatic/keyboard reveal does not aim behind it; preserve native list scrolling and scroll restoration. The existing hit-test now clips to the actual exposed row rectangle before testing its hit target; unrelated overlays are still errors. Add a real touch on a fully exposed row after resize and verify original profile and unchanged career.
+- Desktop list context allocation reduced from 20% (200–300px) to 17% (190–280px), retaining existing independent scroll and wrapping. Aim to improve list-only area without enlarging chrome. Exact new 70% result pending.
+
+## Wider audit, without new production instrumentation
+Passive test-only observer records viewport, theme, language, route, selected subpage, dialog bounds, header/body geometry, workspace fill, true scroll owners and potential clipped controls. Attached to existing cross-theme, short-dialog, landscape and sporting scenarios. The observer does not invoke game commands or navigate, and heuristic findings are candidates for review, not universal defects or fabricated PASS results. Record observations in the existing JSON artifacts; log findings. Main matrix still covers all eight primary screens, eight themes and six viewports; actual Market categories extended to mobile. Classic desktop actual secondary route sweep: preparation tabs, squad analysis and team actions, finance detail, campus/facilities/projects/staff, academy tabs, sponsors, competition chooser and news when available. Preserve existing independent geometry tests, no forced clicks. Coverage is actual observed routes, not every possible career state.
+
+## Validation and limitation
+Parent asset hashes and signature checked; regenerated 79-entry PWA inventory, manifest release and entry aliases; observer and worker JS parse PASS. New browser measurements and Python script execution depend on exact-SHA CI. Local repository clone unavailable (network/DNS denied); physical Android unavailable. No claim all pages have passed or all heuristic findings are real bugs. Production HOLD. Next: review responsiveObservations by route/viewport and correct measured product defects, not merely add more assertions.

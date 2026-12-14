@@ -2518,7 +2518,7 @@ html[data-mfw-split=true] body.mf-manager-only #r23-panel .r251032-market-worksp
 }
 html[data-mfw-split=true] body.mf-manager-only #r23-panel .r251032-market-workspace:has(>.r251032-market-body>.r24114-list-view:first-child>.r24114-list-toolbar):has(>.r251032-section-rail[data-mfw-cx1-drawer]>.mfw128-shortcut)>.r251032-market-body>.r24114-list-view:first-child>.r24114-list-toolbar{padding:0 4px 3px calc(var(--mfw-desktop-market-trigger) + 10px)!important;min-height:44px!important;box-sizing:border-box;gap:6px!important}
 html[data-mfw-split=true] body.mf-manager-only #r23-panel .r24130-shell .mfw-adaptive-player-split{
- grid-template-columns:minmax(0,1fr) clamp(200px,20%,300px)!important;gap:8px!important;
+ grid-template-columns:minmax(0,1fr) clamp(190px,17%,280px)!important;gap:8px!important;
 }
 html[data-mfw-split=true] body.mf-manager-only #r23-panel .mfw-adaptive-player-pane{
  padding:9px!important;gap:7px!important;
@@ -3140,4 +3140,17 @@ html:root body.mf-manager-only #r23-panel .mfw-identity-editor-note{
  html:root body.mf-manager-only #r23-panel .mfw-identity-editor-fields{gap:3px!important}
  html:root body.mf-manager-only #r23-panel .mfw-identity-editor-fields>fieldset{padding:1px 3px 2px!important}
  html:root body.mf-manager-only #r23-panel .mfw-identity-editor-note{font-size:.67rem!important}
+}
+
+/* CPX-07B: bound full-window details to the current browser viewport;
+   compact native pickers retain their own intrinsic sizes. A sticky table
+   heading reserves scroll padding, not a second list or a page scroll. */
+@supports (height:100dvh){
+ html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[open]:not(.mfw126-quick-dialog,.mfw129-dialog){
+  max-block-size:100dvh;max-inline-size:100dvw;box-sizing:border-box;
+ }
+}
+html:root body.mf-manager-only #r23-panel .r24114-player-table.r23-player-list{
+ scroll-padding-block-start:calc(var(--mfw-player-head,26px) + 3px);
+ scroll-padding-block-end:3px;
 }

@@ -1,3 +1,7 @@
+# CPX-07B — Responsive / Auto Size
+
+Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-07B-RESPONSIVE-AUDIT.md). CPX-06E 15/16; mobile 24/24 and desktop useful area 16/16. CPX-07A 430/430 +19/19 and owner landscape PASS; integrated matrix pending at inspection. Bounded detail sizing, sticky-list reveal padding, desktop list allocation and actual secondary-route geometry evidence across existing tests. New CI and Android physical UAT pending. Test only.
+
 # CPX-07A — Compact Club Identity
 
 Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-07A-IDENTITY-ONE-PAGE.md). Owner screenshot addressed with narrow live preview + all three edit groups + actions on one landscape page. All ten original fields and two actions retained; isolated round-trip and JS parse PASS. Browser geometry and physical UAT pending. Test only.
