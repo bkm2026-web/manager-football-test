@@ -287,3 +287,26 @@ test('DESIGN-05: formation miniature and draft refresh use actual selection with
  assert.equal(summary.dataset.mfwCxPending,'false');assert.equal(summary.invalid,false);
  assert.equal(JSON.stringify(plan),before);
 });
+
+test('GSCM-04: financial status is plain, conservative and advisory; no duplicate warning or lost confirmation',()=>{
+ const source=section('function financialHealth(','async function commit(action,confirmation)');
+ for(const lang of ['ro','en']){
+  const tr=(ro,en)=>lang==='ro'?ro:en,euro=n=>String(n)+' EUR';
+  const {financialHealth,financialDecisionQuestion}=new Function('tr','euro',source+';return {financialHealth,financialDecisionQuestion};')(tr,euro);
+  const f={balance:10000,reserve:2000,periodIncome:1500,operationsArrears:0,wageArrears:0},out={shortfall:0,low:8000,closing:12000};
+  const before=JSON.stringify([f,out]);
+  assert.equal(financialHealth(f,out).state,'stable');
+  assert.equal(financialHealth({...f,balance:1500},out).state,'caution');
+  assert.equal(financialHealth({...f,balance:100},out).state,'risk');
+  assert.equal(financialHealth(f,{...out,shortfall:400,low:-400}).state,'risk');
+  assert.equal(financialHealth({...f,wageArrears:1},out).state,'caution');
+  assert.equal(financialHealth(f,{...out,low:1999}).state,'caution');
+  assert.equal(financialDecisionQuestion(null,f,f,out,out,false),null);
+  const prompt=financialDecisionQuestion('Existing confirmation',{...f,balance:0},f,{...out,shortfall:300,low:-300,closing:-100},out,true);
+  assert.ok(prompt.startsWith('Existing confirmation\\n'.replace('\\n','\n')));
+  assert.equal((prompt.match(lang==='ro'?/Risc financiar:/g:/Financial risk:/g)||[]).length,1);
+  assert.ok(prompt.includes('0 EUR')&&prompt.includes('500 EUR'));
+  assert.ok(prompt.length<230);
+  assert.equal(JSON.stringify([f,out]),before);
+ }
+});

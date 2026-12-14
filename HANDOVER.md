@@ -1,3 +1,8 @@
+# GSCM-04 — Simple financial decisions
+Date: 2026-12-14. [Detailed handover](docs/advanced-evolution-ii/HANDOVER-GSCM-04-SIMPLE-FINANCE.md). Owner product rule: economic depth in the engine, plain financial decision UX. Three advisory states and one concise confirmation now integrated into current UI; unchanged full spendable cash and reserve, no new menus/financial rules. Targeted RO/EN tests and PWA integrity PASS; full CI/browser acceptance pending. GSCM-03 candidate remains isolated; production HOLD.
+
+---
+
 # GSCM-03 — Global economic ecosystem candidate
 Date: 2026-12-14. [Design and evidence](docs/advanced-evolution-ii/HANDOVER-GSCM-03-ECOSYSTEM.md). Added third isolated test-engine arm for shared country/tier recurring economics, no runtime or PWA changes. Eight opening pairs and three first-period prudent pairs executed, full season calibration configured, not yet verified. GSCM-02 all six jobs completed successfully. Owner rule: simple financial decisions, optional detailed analysis, no reserve lock or additional accounting UI. Production HOLD.
 
