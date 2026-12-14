@@ -2585,3 +2585,174 @@ html body.mf-manager-only #r23-panel .mfw-market-history-section>article{
 html body.mf-manager-only #r23-panel .mfw-market-history-section>article:focus-visible{
  outline:2px solid var(--mf-accent,#b8d589);outline-offset:-2px;
 }
+
+/* MFW DESIGN-01 / Soft Studio. Presentation only: one coherent shape and
+   surface vocabulary across the existing eight palettes. Preserve the 44px
+   hit boxes, dimensions, scroll owners, visibility, semantic status colors,
+   page routes and sporting pitch geometry. No blur or animated layout. */
+html:root body.mf-manager-only :is(#r23-panel,#r23-entry){
+ --mfw-modern-card:14px;
+ --mfw-modern-control:11px;
+ --mfw-modern-dialog:18px;
+ --mfw-modern-edge:color-mix(in srgb,var(--ink) 15%,transparent);
+ --mfw-modern-divider:color-mix(in srgb,var(--ink) 10%,transparent);
+ --mfw-modern-fill:color-mix(in srgb,var(--ink) 4%,var(--surface));
+ --mfw-modern-hover:color-mix(in srgb,var(--ink) 8%,var(--surface));
+ --mfw-modern-selected:color-mix(in srgb,var(--mf-accent,#b8d589) 17%,var(--surface));
+ --mfw-modern-ring:color-mix(in srgb,var(--mf-accent,#b8d589) 44%,transparent);
+ --mfw-cx-radius:var(--mfw-modern-control);
+}
+html:root body.mf-manager-only #r23-panel .r24130-shell{
+ --mfw-radius:var(--mfw-modern-card);
+ --mfw-panel-edge:var(--mfw-modern-edge);
+ --r2482-radius:var(--mfw-modern-card);
+}
+/* Cards and large surfaces: round the container, not every data row. */
+html:root body.mf-manager-only #r23-panel :is(.r23-card,.mfw-adaptive-pane,.r24114-player-table,.mfw129-table-wrap,.r24120-finance-layout,.mfw-news-group,.r251032-career-rail,.r251032-section-rail){
+ border-radius:var(--mfw-modern-card)!important;
+ border-color:var(--mfw-modern-edge)!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r251032-career-rail{
+ background:color-mix(in srgb,var(--surface) 86%,var(--bg))!important;
+ box-shadow:none!important;
+}
+html:root body.mf-manager-only #r23-panel .r251032-section-rail{
+ border-color:transparent!important;
+ box-shadow:none!important;
+}
+/* Compact action chrome. Keep primary/destructive/selected semantic fills. */
+html:root body.mf-manager-only :is(#r23-panel,#r23-entry) :is(.r23-btn,.r24112-open,.r251031-picker-trigger):not(.r24114-player-line,.mfw-home-tile,.r24120-pitch-player,.mfw-cc2-row,.mfw-cc1-entry,.mfw-cx2-message-line){
+ border-radius:var(--mfw-modern-control)!important;
+}
+html:root body.mf-manager-only :is(#r23-panel,#r23-entry) :is(.r251031-picker-trigger,.r251032-filter-trigger,.mfw128-shortcut){
+ border-color:transparent!important;
+ background:var(--mfw-modern-fill)!important;
+ box-shadow:inset 0 0 0 1px var(--mfw-modern-edge)!important;
+ font-weight:550!important;
+}
+html:root body.mf-manager-only #r23-panel .mfw128-shortcut:is([data-mfw128-active=true],[aria-expanded=true]){
+ background:var(--mfw-modern-selected)!important;
+ box-shadow:inset 0 0 0 1px var(--mfw-modern-ring)!important;
+}
+html:root body.mf-manager-only #r23-panel :is(.r24114-list-toolbar,.r24114-league-toolbar,.r251041-inline-toolbar,.mfw-cx2-inbox-tools,.mfw129-toolbar){
+ border-color:var(--mfw-modern-divider)!important;
+ box-shadow:none!important;
+}
+html:root body.mf-manager-only #r23-panel :is(.r251041-inline-filters,.r24104-filters,.r251032-page-nav,.r251032-market-nav){
+ border-color:transparent!important;
+ box-shadow:none!important;
+}
+/* Side navigation: quiet text/icon rows. Only the current section is tinted. */
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] :is(.r251032-career-rail,.r251032-section-rail) :is(.r251032-rail-item,.r251032-rail-toggle){
+ border-color:transparent!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ border-radius:var(--mfw-modern-control)!important;
+ font-weight:550!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] :is(.r251032-career-rail,.r251032-section-rail) :is(.r251032-rail-item,.r251032-rail-toggle):is([aria-selected=true],[aria-pressed=true],[aria-current=page]){
+ background:var(--mfw-modern-selected)!important;
+ box-shadow:inset 0 0 0 1px var(--mfw-modern-ring)!important;
+ color:var(--ink)!important;
+ font-weight:650!important;
+}
+/* Dialogs, main menu, submenus and picker: no dark blocks around every row. */
+html:root body.mf-manager-only :is(#r23-panel,#r23-entry) :is(dialog.r24112-dialog,dialog.mfw128-menu,dialog.r251031-picker,dialog.r251032-global-picker,dialog[data-mfw-cx4-settings])[open]{
+ border-radius:var(--mfw-modern-dialog)!important;
+ border-color:var(--mfw-modern-edge)!important;
+ box-shadow:0 12px 32px #0005!important;
+}
+html:root body.mf-manager-only #r23-panel dialog.mfw-cx1-menu[data-mfw-cx1-menu] :is(.mfw-cx1-menu-list[data-mfw-nav-grouped],.mfw128-menu-grid)>.mfw-cx2-menu-group,
+html:root body.mf-manager-only #r23-panel dialog.mfw128-menu .mfw-cx2-menu-group{
+ background:transparent!important;
+ border-color:transparent!important;
+ border-radius:0!important;
+ color:var(--muted)!important;
+ font-weight:650!important;
+}
+html:root body.mf-manager-only #r23-panel dialog.mfw-cx1-menu[data-mfw-cx1-menu] .mfw-cx1-menu-list[data-mfw-nav-grouped]>.mfw128-option,
+html:root body.mf-manager-only #r23-panel dialog.mfw128-menu .mfw128-option{
+ border-color:transparent!important;
+ border-radius:var(--mfw-modern-control)!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ color:var(--ink)!important;
+ font-weight:550!important;
+}
+html:root body.mf-manager-only #r23-panel dialog.mfw-cx1-menu[data-mfw-cx1-menu] .mfw-cx1-menu-list[data-mfw-nav-grouped]>.mfw128-option[data-selected=true],
+html:root body.mf-manager-only #r23-panel dialog.mfw128-menu .mfw128-option[data-selected=true]{
+ background:var(--mfw-modern-selected)!important;
+ box-shadow:inset 0 0 0 1px var(--mfw-modern-ring)!important;
+ font-weight:650!important;
+}
+html:root body.mf-manager-only :is(#r23-panel,#r23-entry) :is(dialog.r251031-picker,dialog.r251032-global-picker) button:is([data-r251031-value],[data-r251032-value]){
+ border-color:transparent!important;
+ border-radius:var(--mfw-modern-control)!important;
+ box-shadow:none!important;
+}
+html:root body.mf-manager-only #r23-panel :is(.r24112-card-tabs,.r24120-tactics-tabs,.mfw-cc1-primary,.mfw129-levels,.mfw129-views,.mfw129-secondary,.mfw-cx2-inbox-filters,.mfw-cx3-ledger-tools)>button:not([aria-pressed=true]):not([aria-selected=true]){
+ border-color:transparent!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ font-weight:550!important;
+}
+html:root body.mf-manager-only #r23-panel :is(.r24112-card-tabs,.r24120-tactics-tabs,.mfw-cc1-primary,.mfw129-levels,.mfw129-views,.mfw129-secondary,.mfw-cx2-inbox-filters,.mfw-cx3-ledger-tools)>button:is([aria-pressed=true],[aria-selected=true]){
+ background:var(--mfw-modern-selected)!important;
+ border-color:transparent!important;
+ box-shadow:inset 0 0 0 1px var(--mfw-modern-ring)!important;
+ color:var(--ink)!important;
+ font-weight:650!important;
+}
+/* Preserve Home content weights and semantic attention stripes. */
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>.mfw-cx2-home.mfw-home-studio[data-mfw-home-hierarchy]>.mfw-home-tile{
+ border-radius:var(--mfw-modern-card)!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>.mfw-cx2-home.mfw-home-studio[data-mfw-home-hierarchy]>.mfw-home-tile:not([data-mfw-home-tile=match]){
+ border-color:var(--mfw-modern-edge)!important;
+ border-inline-start-color:var(--mfw-modern-edge)!important;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--home-accent) 5%,var(--surface)),var(--surface) 72%)!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>.mfw-cx2-home.mfw-home-studio[data-mfw-home-hierarchy]>.mfw-home-tile>.mfw-home-tile-head{
+ border-bottom-color:var(--mfw-modern-divider)!important;
+}
+html:root body.mf-manager-only #r23-entry.r251032-entry[data-mfw-entry-mode]>.mfw-entry-premium .r23-slot-card{
+ border-radius:var(--mfw-modern-card)!important;
+ border-color:var(--mfw-modern-edge)!important;
+}
+html:root body.mf-manager-only #r23-entry.r251032-entry[data-mfw-entry-mode]>.mfw-entry-premium .r249-slot-actions>.r23-btn{
+ border-radius:var(--mfw-modern-control)!important;
+}
+html:root body.mf-manager-only #r23-panel .r24114-player-line{
+ border-bottom-color:var(--mfw-modern-divider)!important;
+}
+/* Preparation had stronger local overrides; soften controls without
+   changing the formation, field, roster columns or 44px targets. */
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-match-prep][data-mfw-cx7030][open]>.r24112-dialog-head>[data-mfw-prep-nav]>.r23-btn,
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-match-prep][data-mfw-cx7030][open]>.r24112-dialog-content.mfw-match-prep-tabs>.r251032-pages-body .mfw-prep-roster-layout .mfw-prep-team-controls :is(.r23-btn,.r251031-picker-trigger),
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-match-prep][data-mfw-cx7030][open]>.r24112-dialog-content.mfw-match-prep-tabs>.r251032-pages-body #ax02-plan .r251031-picker-trigger{
+ border-radius:var(--mfw-modern-control)!important;
+ border-color:transparent!important;
+ box-shadow:inset 0 0 0 1px var(--mfw-modern-edge)!important;
+}
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-match-prep][data-mfw-cx7030][open]>.r24112-dialog-head>[data-mfw-prep-nav]>.r23-btn:is([aria-pressed=true],[aria-selected=true]){
+ background:var(--mfw-modern-selected)!important;
+ color:var(--ink)!important;
+ box-shadow:inset 0 0 0 1px var(--mfw-modern-ring)!important;
+}
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-match-prep][data-mfw-cx7030][open]>.r24112-dialog-content.mfw-match-prep-tabs>.r251032-pages-body .mfw-prep-roster-layout .mfw-prep-roster-pane{
+ border-radius:var(--mfw-modern-card)!important;
+}
+@media (hover:hover) and (pointer:fine){
+ html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] :is(.r251032-career-rail,.r251032-section-rail) .r251032-rail-item:not([aria-current=page]):not([aria-selected=true]):not([aria-pressed=true]):hover,
+ html:root body.mf-manager-only #r23-panel dialog.mfw-cx1-menu[data-mfw-cx1-menu] .mfw-cx1-menu-list[data-mfw-nav-grouped]>.mfw128-option:not([data-selected=true]):hover,
+ html:root body.mf-manager-only #r23-panel dialog.mfw128-menu .mfw128-option:not([data-selected=true]):hover{
+  background:var(--mfw-modern-hover)!important;
+ }
+}
+html:root body.mf-manager-only :is(#r23-panel,#r23-entry) :is(.r251031-picker-trigger,.r251032-rail-item,.mfw128-option,.mfw128-shortcut):focus-visible{
+ outline:2px solid var(--hq-focus,var(--mf-accent))!important;outline-offset:-2px!important;
+}
+@media (forced-colors:active){
+ html:root body.mf-manager-only :is(#r23-panel,#r23-entry) :is(.r251031-picker-trigger,.r251032-rail-item,.mfw128-option,.mfw128-shortcut):focus-visible{outline-color:Highlight!important}
+ html:root body.mf-manager-only #r23-panel :is(.mfw128-option[data-selected=true],.r251032-rail-item[aria-current=page],.r251032-rail-item[aria-selected=true],.r251032-rail-item[aria-pressed=true]){outline:2px solid Highlight!important;outline-offset:-2px}
+}

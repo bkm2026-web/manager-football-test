@@ -1,3 +1,12 @@
+# DESIGN-01 — Soft Studio / modernized visual chrome
+Date: 2026-12-14. Test only. Base 9f8cb4efd2cb48faf01191897352cb960470d49c; production HOLD.
+
+Owner feedback: interface still feels retro; square frames, filters, menus and submenus visually too heavy. Chosen solution: one theme-aware visual refresh in the existing last-loaded CSS, 14px card corners, 11px controls, 18px dialogs; low-contrast borders, quiet inactive rows, softly tinted selected items, consistent filter and section triggers, lighter menu group headings, softer Home/entry cards and existing match-preparation chrome. Preserve eight theme palettes (including intentional retro palette), all routes, existing visual status colors, pitch/roster geometry, 44px touch targets, scroll owners and data. No new theme, extra screen, animation/blur, or change to engine/economy/storage. This is a styling pass, not a claim of final art direction or physical-device usability. Existing CSS cascade is extensive; exact computed style and 70/30 gate must pass. Add measured Home and Market radius checks to existing eight-theme audit and real main-menu radius checks to landscape test; retain existing navigation, hit-size, density and byte-identical save assertions.
+
+Prior completed CI #104 (FLOW-06): 379/379 current and 19/19 retained legacy tests, responsive mobile 24/24 (minimum 76%) passed. Archived EN transfer route now passed including actual Inbox navigation and milestone; only short-dialog step failed later because a desktop Finance test attempted a hidden section rail in deliberately paired view. Update that test to use real visible ledger filters on paired desktop, assert both panes and hidden redundant rail, retain actual tab selection on single-pane/mobile, preserve due-date focus, data and read-only assertions. RO archive path still needs integrated confirmation. No forced clicks or hidden-control execution. Original asset digests/signature verified; changed CSS and entry/manifest digests regenerated, index/start exact match and all three manifest icon URLs aligned; 79 worker assets. New release suffix design1. Integrated browser, screenshots and CI not yet verified; no claim of deployed HTTPS or production approval. Local Git network unavailable, so no local full-browser execution. Review Test on phone before further design decisions.
+ 
+---
+
 # CX-FLOW-06 — History is a primary workspace, not a nested modal
 Date: 2026-12-14. Test only. Base 4440ec85cc798c83c648debd0448dc96616930f5; production HOLD.
 

@@ -121,6 +121,8 @@ try:
     p.locator('[data-mfw128-shortcut="main"]').tap()
     menu=p.locator('dialog[data-mfw-cx1-menu="main"][open]');menu.wait_for()
     options=menu.locator('.mfw-cx1-menu-list > button')
+    assert menu.evaluate('e=>parseFloat(getComputedStyle(e).borderTopLeftRadius)')>=16
+    assert options.evaluate_all('es=>es.every(e=>parseFloat(getComputedStyle(e).borderTopLeftRadius)>=10)')
     keys=options.evaluate_all('els=>els.map(e=>e.dataset.mfw128Option)')
     assert keys==['home','match','squad','table','market','finance','club','messages','export','settings','close'],keys
     assert menu.locator('.mfw-cx5-menu-cue').inner_text().strip().startswith('11')

@@ -48,6 +48,19 @@ def screen_metrics(p,key):
  assert shell.locator('header[data-mfw-game-identity="1"]').count()==1
  assert shell.locator('header[data-mfw-game-identity="1"] [data-mfw-brand]').count()==1
  info={'screen':key,'width':round(g['width'],1),'height':round(g['height'],1),'overflowX':g['overflowX'],'overflowY':g['overflowY']}
+ if key=='home':
+  tile=screen.locator('.mfw-home-tile[data-mfw-home-tile="league"]')
+  tile.wait_for(state='visible')
+  radius=tile.evaluate('e=>parseFloat(getComputedStyle(e).borderTopLeftRadius)')
+  assert radius>=12,('Home visual radius',radius)
+  info['homeCardRadius']=radius
+ if key=='market':
+  shortcut=screen.locator(':scope > .r251032-market-rail > .mfw128-shortcut')
+  if shortcut.is_visible():
+   radius=shortcut.evaluate('e=>parseFloat(getComputedStyle(e).borderTopLeftRadius)')
+   assert radius>=10,('Market shortcut visual radius',radius)
+   assert shortcut.bounding_box()['height']>=43.9
+   info['marketShortcutRadius']=radius
  info['workspaceShare']=screen.evaluate("""e=>{const s=e.getBoundingClientRect(),r=e.closest('.r251032-shell').getBoundingClientRect();return Math.round(1000*s.width*s.height/Math.max(1,r.width*r.height))/1000}""")
  if key=='messages' and screen.locator('.mfw-cx2-inbox').count():
   assert screen.locator(':scope > .r24112-strip').count()==0,'Inbox has a redundant bottom command band'

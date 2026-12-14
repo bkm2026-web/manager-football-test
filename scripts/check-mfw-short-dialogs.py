@@ -488,23 +488,37 @@ try:
      assert host.locator(':scope > .r251032-pages-body').evaluate('e=>e.scrollTop')<=1
      assert raw(p)==before,'Finance overview changed the career'
      return host
+    def exercise_ledger(host):
+     ledger=host.locator('[data-ax06-ledger]')
+     if host.evaluate("e=>e.classList.contains('mfw-adaptive-paired')"):
+      # On split desktop both panes are visible and the redundant rail is
+      # intentionally hidden. Exercise actual visible ledger controls instead.
+      assert not host.locator(':scope > .r251032-section-rail').is_visible()
+      assert host.locator('.r24120-finance-summary').is_visible()
+     else:
+      section(p,host.locator('[data-r251032-page-button="1"]'),method)
+      assert host.locator('[data-r251032-page-button="1"]').get_attribute('aria-selected')=='true'
+     ledger.wait_for(state='visible')
+     for kind in ('expense','all'):
+      control=ledger.locator('[data-mfw-cx3-ledger-filter="'+kind+'"]')
+      getattr(control,method)()
+      assert control.get_attribute('aria-pressed')=='true'
+     assert raw(p)==before,'Ledger controls changed the career'
     navigate(p,'finance',method)
     host=finance_overview()
-    section(p,host.locator('[data-r251032-page-button="1"]'),method)
-    p.locator('[data-ax06-ledger]:visible').wait_for()
-    assert host.locator('[data-r251032-page-button="1"]').get_attribute('aria-selected')=='true'
+    exercise_ledger(host)
     navigate(p,'home',method)
     getattr(p.locator('[data-mfw-home-tile="finance"]'),method)()
     host=finance_overview()
-    section(p,host.locator('[data-r251032-page-button="1"]'),method)
+    exercise_ledger(host)
     header=p.locator('.r24120-balance')
     if header.is_visible():
      getattr(header,method)()
      host=finance_overview()
-    # Deliberately leave the ledger selected on both mobile and paired desktop.
+    # On single-pane layouts leave the ledger selected. On paired desktop
+    # exercise its visible controls, never a hidden tab or hidden launcher.
     host=p.locator('[data-r251032-pages="finance:main"]')
-    section(p,host.locator('[data-r251032-page-button="1"]'),method)
-    assert host.locator('[data-r251032-page-button="1"]').get_attribute('aria-selected')=='true'
+    exercise_ledger(host)
     navigate(p,'table',method)
     getattr(p.locator('[data-mfw129-action="section"][data-mfw129-value="calendar"]'),method)()
     getattr(p.locator('[data-mfw129-action="view"][data-mfw129-value="deadlines"]'),method)()
