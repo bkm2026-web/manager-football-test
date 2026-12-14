@@ -1,3 +1,11 @@
+# CX-MATCH-01 — Match Studio visual refinement
+Date: 2026-12-14. Test only. Base d3697e1022687fcd4db78471d10c2958c11d8a12; production HOLD.
+
+Owner requested a more advanced design while retaining the 70/30 content budget and three direct tabs. Match Studio adds a vector pitch with goal/penalty areas and center markings, role-colored compact markers, selection and eligibility accents, alternating roster rows, energy gauges with explicit percentages, XI/reserve/unavailable labels and actual positional OVR deltas against the selected starter. Tactics retains the existing controls in a compact visual grid; Opponent highlights the real own/estimated comparison and puts the existing advice alongside it at suitable landscape widths. All sporting values remain authoritative; colors and the additional 90% energy display threshold are presentation only, not engine policy. No changes to saves, engine, player selection, commands, or monetization. Existing 48px command/navigation band and 44px main touch controls retained. Small pitch markers remain an alternative to the 44px roster rows.
+
+Previous cx7030 publication succeeded; English area checks passed at 732x292, 812x310 and 1366x768. The focused browser job failed afterward because a test still looked for Opponent within the old body, after navigation moved into the header. Fixed that stale locator; kept all geometry and 70/30 assertions. Added assertions that energy bars, pitch marker IDs and positional rating deltas match the existing roster values. JS syntax and asset digests/signature verified. Browser validation of this new release (matchstudio1) and physical Android acceptance pending at commit. No production modification.
+
+---
 # CX-MATCH-01 — enforce MFW 70/30 content budget
 Date: 2026-12-14. Test only. Base 757bee09c5824f218cf10b8bf76050e7263ee18a; production HOLD.
 

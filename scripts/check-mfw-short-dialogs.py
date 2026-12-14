@@ -145,8 +145,12 @@ try:
      pid=row.get_attribute('data-mfw-prep-player')
      assert int(row.get_attribute('data-ovr'))==expected_roster[pid]['ovr'] and int(row.get_attribute('data-energy'))==expected_roster[pid]['energy']
     assert roster.locator('.mfw-prep-roster-scroll').evaluate("e=>e.clientHeight>0&&getComputedStyle(e).overflowY==='auto'")
+    studio=roster.evaluate("""e=>{const rows=[...e.querySelectorAll('[data-mfw-prep-player]')],markers=[...e.querySelectorAll('[data-mfw-pitch-player]')];return {rows:rows.every(r=>{const energy=r.querySelector('.mfw-studio-energy');return !!r.dataset.mfwRosterPosition&&!!r.querySelector('.mfw-studio-position')&&!!r.querySelector('.mfw-prep-player-status[data-kind]')&&energy.style.getPropertyValue('--mfw-energy')===r.dataset.energy+'%'}),markers:markers.length,field:getComputedStyle(e.querySelector('.mfw-prep-horizontal-pitch'),'::before').backgroundImage.startsWith('url(')}}""")
+    assert studio['rows'] and studio['markers']==11 and studio['field'],studio
     roster.locator('[data-mfw-prep-starter]').first.tap()
     assert roster.locator('[data-current="true"]').count()==1
+    comparison=roster.evaluate("""e=>{const a=e.querySelector('[data-current=true]'),rows=[...e.querySelectorAll('[data-mfw-ovr-delta]')];return {count:rows.length,correct:rows.every(r=>{const d=Number(r.dataset.ovr)-Number(a.dataset.ovr),label=(d>0?'+':'')+d;return Number(r.dataset.mfwOvrDelta)===d&&r.querySelector('.mfw-studio-delta').textContent===label})}}""")
+    assert comparison['count']>0 and comparison['correct'],comparison
     comparison_ratio=d.evaluate("""e=>{const r=x=>x.getBoundingClientRect(),s=getComputedStyle(e),a=r(e),w=a.width-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight),h=a.height-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom),p=r(e.querySelector('.mfw-prep-horizontal-pitch')),t=r(e.querySelector('.mfw-prep-roster-pane')),c=r(e.querySelector('[data-mfw-prep-clear]'));return (p.width*p.height+t.width*t.height-c.width*c.height)/(w*h)}""")
     assert comparison_ratio>=.70,comparison_ratio
     assert raw(p)==before
@@ -166,7 +170,7 @@ try:
      alternate=controls.locator('xpath=self::button[@data-r251032-page-button!="match:section:ax02-opponent"]').first
      if alternate.count():
       section(p,alternate)
-      section(p,host.locator('[data-r251032-page-button="match:section:ax02-opponent"]'))
+      section(p,d.locator(':scope > .r24112-dialog-head > [data-mfw-prep-nav] [data-r251032-page-button="match:section:ax02-opponent"]'))
       assert body.evaluate('e=>e.scrollTop')<=1
     expected=p.evaluate("""k=>{const C=MFR23Career,M=MFR23Match,s=C.unpack(localStorage.getItem(k)),q=C.opponentPlan(s,C.opponent(s));return {formation:[M.shapeOf(s.tactics),M.shapeOf(q)],build:[s.tactics.build,q.build],press:[s.tactics.press,q.press],line:[s.tactics.line,q.line]};}""",h.SLOT_KEYS[0])
     for key,pair in expected.items():

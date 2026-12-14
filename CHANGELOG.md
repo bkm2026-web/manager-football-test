@@ -1,3 +1,8 @@
+# CX-MATCH-01 — Match Studio · 14 decembrie 2026
+
+Design sportiv rafinat: teren vectorial complet, marcaje pe posturi, indicatori de energie, statut vizual, diferențe OVR la comparație, tactică și analiză adversar compactate vizual. Păstrează cele trei file și criteriul 70/30. Corectat locatorul vechi din testul Opponent. Test only; motorul și salvările neschimbate.
+
+---
 # CX-MATCH-01 — Regula 70/30 · 14 decembrie 2026
 
 O singură bandă pentru navigare și comenzi. Terenul și tabelul primesc minimum 70% din zona utilă, conform criteriului geometric adăugat în testele browser. Butoane tactile 44px. Motorul și salvările neschimbate. Test only.

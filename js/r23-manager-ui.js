@@ -1426,6 +1426,9 @@ function cx3FinanceLedger(screen,s){
    const i=Number(marker.dataset.r24120Xi),p=players.find(v=>v.id===xi[i]);if(!p)continue;
    const label=[p.name,role(roles[i]),M.positionQuality(p,roles[i])+' OVR',Math.round(p.energy)+'%'].join(' · ');
    marker.setAttribute('aria-label',label);marker.title=label;
+   marker.dataset.mfwPitchReady=String(C.availability(s,p.id).eligible);
+   marker.dataset.mfwPitchEnergy=p.energy<70?'low':'normal';
+   marker.dataset.mfwPitchPlayer=p.id;
   }
   const extra=node('section','mfw-prep-readiness-extra');extra.hidden=true;
   const detailTitle=node('h3','',tr('Pregătirea lotului','Squad readiness'));
@@ -1450,6 +1453,8 @@ function cx3FinanceLedger(screen,s){
   function renderRows(){
    const i=saved.slot,sel=i===null?null:selects.find(e=>Number(e.dataset.r23Xi)===i),target=sel?roles[i]:null,options=sel?new Map([...sel.options].map(o=>[o.value,o])):null;
    const ovr=p=>target?M.positionQuality(p,target):M.quality(p);
+   const reference=target?players.find(p=>p.id===xi[i]):null,referenceOvr=reference?ovr(reference):null;
+   layout.dataset.mfwComparing=String(!!reference);
    title.textContent=target?tr('Compară pentru','Compare for')+' '+role(target)+' · '+(players.find(p=>p.id===xi[i])?.name||''):tr('Lot complet','Full squad')+' · '+players.length;
    clear.hidden=!target;list.replaceChildren();
    const rows=players.filter(p=>!options||options.has(p.id)).sort((a,b)=>target?Number(b.id===xi[i])-Number(a.id===xi[i])||ovr(b)-ovr(a)||b.energy-a.energy||a.id.localeCompare(b.id):order.indexOf(a.role)-order.indexOf(b.role)||ovr(b)-ovr(a)||b.energy-a.energy||a.id.localeCompare(b.id));
@@ -1459,6 +1464,16 @@ function cx3FinanceLedger(screen,s){
     if(row.tagName==='BUTTON')row.type='button';
     const name=node('span','mfw-prep-player-name',p.name),position=node('span','',p.role),rating=node('strong','',ovr(p)),energy=node('span','',Math.round(p.energy)+'%'),form=node('span','',q?.players?.[p.id]?.form??'—'),badge=node('span','mfw-prep-player-status',!status.eligible?tr('Indisp.','Out'):starter>=0?'XI':tr('Rez.','Res.'));
     position.title=role(p.role);badge.title=status.detail;name.title=p.name;energy.dataset.low=String(p.energy<70);
+    row.dataset.mfwRosterPosition=p.role;
+    position.classList.add('mfw-studio-position');rating.classList.add('mfw-studio-rating');energy.classList.add('mfw-studio-energy');
+    energy.style.setProperty('--mfw-energy',Math.max(0,Math.min(100,Math.round(p.energy)))+'%');
+    energy.dataset.band=p.energy<70?'low':p.energy<90?'mid':'high';
+    badge.dataset.kind=!status.eligible?'out':starter>=0?'starter':'reserve';
+    if(referenceOvr!==null&&p.id!==reference.id){
+     const delta=ovr(p)-referenceOvr,deltaLabel=(delta>0?'+':'')+delta,diff=node('small','mfw-studio-delta',deltaLabel);
+     diff.dataset.sign=delta>0?'up':delta<0?'down':'equal';row.dataset.mfwOvrDelta=String(delta);
+     rating.title=ovr(p)+' OVR · '+deltaLabel+' '+tr('față de titular','vs starter');rating.append(diff);
+    }
     row.append(name,position,rating,energy,form,badge);row.title=[p.name,role(p.role),ovr(p)+' OVR',Math.round(p.energy)+'%',status.detail].join(' · ');
     if(canChoose){row.dataset.mfwPrepStarter=String(starter);row.addEventListener('click',()=>choose(starter));}
     if(action){row.dataset.mfwPrepReplacement=String(i);row.addEventListener('click',()=>{if(storageBusy||!sel.isConnected||opt.disabled)return;saved.rosterScroll=list.scrollTop;sel.value=p.id;sel.dispatchEvent(new Event('change',{bubbles:true}));});}
