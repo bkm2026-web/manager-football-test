@@ -1084,6 +1084,37 @@ function uat13CashAfterDue(f){
  const net=f.balance+f.periodIncome-f.reserve;
  return {cash:Math.max(0,net),shortfall:Math.max(0,-net)};
 }
+// CX-IMMERSION-01: read-only projection of recorded football events, never an RNG or a new save field.
+function immersionNews(s,growth=C.clubJourney(s)){
+ const season=C.seasonNumber(s),items=[],teams=new Map([...s.teams,...(s.journey?.inactive||[])].map(t=>[t.id,t.name]));
+ const scored=f=>Number.isSafeInteger(f?.h)&&f.h>=0&&Number.isSafeInteger(f?.a)&&f.a>=0;
+ const interesting=fs=>fs.filter(scored).slice().sort((a,b)=>Math.abs(b.h-b.a)-Math.abs(a.h-a.a)||(b.h+b.a)-(a.h+a.a)||String(a.home+'|'+a.away).localeCompare(String(b.home+'|'+b.away)))[0];
+ const addResult=(kind,f,names,round,year,competition,label,link)=>{
+  if(!f||!names.get(f.home)||!names.get(f.away))return;
+  const headline=names.get(f.home)+' '+f.h+'–'+f.a+' '+names.get(f.away);
+  const detail=label+' · S'+year+' · '+tr('Runda','Round')+' '+round+(Number.isInteger(f.pen?.h)&&Number.isInteger(f.pen?.a)?' · '+tr('Penalty-uri','Penalties')+' '+f.pen.h+'–'+f.pen.a:'');
+  items.push({kind,group:'sport',title:kind==='league'?tr('Rezultat din campionat','League result'):tr('Rezultat din cupă','Cup result'),headline,detail,source:f.home+'|'+f.away,attrs:`data-news-round="${round}" data-news-season="${year}" data-news-score="${f.h}-${f.a}" data-news-competition="${esc(competition)}"`,link});
+ };
+ for(let i=s.results.length-1;i>=0;i--){const f=interesting(s.results[i].filter(r=>r.home!==C.USER&&r.away!==C.USER&&teams.has(r.home)&&teams.has(r.away)));if(f){addResult('league',f,teams,i+1,season,'league',tr('Campionat','League'),contextLink('competition',tr('Vezi campionatul','View league'),{season}));break;}}
+ const cups=[...(s.world?.history||[]),...(s.world?.current?[s.world.current]:[])].reverse();
+ let cupFound=false;
+ for(const c of cups){
+  const names=new Map((c.teams||c.entrants||[]).map(t=>[t.id,t.name])),kind=c.kind||'world';
+  for(let i=(c.rounds||[]).length-1;i>=0;i--){const f=interesting(c.rounds[i].filter(r=>names.has(r.home)&&names.has(r.away)));if(!f)continue;addResult('cup',f,names,i+1,c.season,kind,cupName(kind,C.worldNavigation(s).region)||tr('Cupă','Cup'),contextLink('cup',tr('Vezi competiția','View competition'),{competition:kind,season:c.season}));cupFound=true;break;}
+  if(cupFound)break;
+ }
+ const active=C.user(s).players.filter(p=>Number.isFinite(p.minutes)&&p.minutes>0&&Number.isFinite(p.goals)).sort((a,b)=>b.goals-a.goals||b.minutes-a.minutes||a.id.localeCompare(b.id))[0];
+ if(active){const title=active.goals>0?tr('Golgheterul lotului actual','Current squad top scorer'):tr('Cele mai multe minute în lot','Most minutes in current squad');items.push({kind:'player',group:'player',title,headline:active.name,detail:tr('Campionat','League')+' · '+active.goals+' '+tr('goluri','goals')+' · '+active.minutes+' min · '+role(active.role),source:active.id,attrs:`data-news-goals="${active.goals}" data-news-minutes="${active.minutes}"`,link:contextLink('player',tr('Profil jucător','Player profile'),{id:active.id})});}
+ const deal=(s.rosterBasic?.aiDeals||[]).findLast(d=>teams.get(d.buyer)&&teams.get(d.seller)&&d.in?.name&&d.out?.name&&Number.isFinite(d.amount));
+ if(deal)items.push({kind:'transfer',group:'club',title:tr('Schimb confirmat între cluburi','Confirmed club exchange'),headline:teams.get(deal.buyer)+' ↔ '+teams.get(deal.seller),detail:deal.in.name+' ↔ '+deal.out.name+' · '+tr('Plătit de primul club','Paid by first club')+': '+euro(deal.amount)+' · '+sportingDate(deal.day),source:deal.id,attrs:`data-news-amount="${deal.amount}"`,link:contextLink('market-history',tr('Istoric transferuri','Transfer history'))});
+ if(growth.milestone){const m=growth.milestone;items.push({kind:'milestone',group:'club',title:tr('Reperele clubului','Club milestones'),headline:growthMilestoneLabel(s,m),detail:tr('Promovări','Promotions')+' '+growth.promotions+' · '+tr('Titluri','Titles')+' '+growth.titles+' · '+tr('Cupe','Cups')+' '+growth.cups,source:m.kind,attrs:`data-news-season="${m.season}"`,link:dashLink('club',tr('Povestea clubului','Club story'))});}
+ return items;
+}
+function immersionNewsPanel(s){
+ const news=immersionNews(s);if(!news.length)return '';
+ const groups=[['sport',tr('Rezultate','Results'),'table'],['player',tr('Jucătorul momentului','Player spotlight'),'squad'],['club',tr('Viața cluburilor','Club life'),'club']];
+ return `<section id="mfw-immersion-news" class="r23-card"><h2>${tr('Știri din fotbal','Football news')}</h2><div class="mfw-news-list" data-mfw-news-list>${groups.map(([group,label,glyph])=>{const rows=news.filter(n=>n.group===group);return rows.length?`<section class="mfw-news-group" aria-label="${esc(label)}"><div class="mfw-news-group-label">${navIcon(glyph)}<b>${esc(label)}</b></div>${rows.map(n=>`<article class="mfw-news-item" data-mfw-news-item="${n.kind}" data-news-source="${esc(n.source)}" ${n.attrs}><div class="mfw-news-copy"><small>${esc(n.title)}</small><b>${esc(n.headline)}</b><span>${esc(n.detail)}</span></div>${n.link}</article>`).join('')}</section>`:'';}).join('')}</div></section>`;
+}
 function dashboard(s){
  const u=C.user(s),rows=C.table(s),own=rows.find(x=>x.id===C.USER),o=C.overview(s),f=C.finance(s),players=u.players,ctx=homeMatchContext(s);
  const {cup,phase,match,ownSide,opponent,score,live}=ctx,brief=readView(s,'briefing'),growth=C.clubJourney(s);
@@ -1146,19 +1177,20 @@ function dashboard(s){
  const academyNote=academy?clubLevelText(s,'academy',academy.level)+' · '+academy.promotions.length+' '+tr('promovați','promoted'):tr('Vezi dezvoltarea juniorilor','Review youth development');
  const nextPriority=priorities.actions[0],priorityLabel=nextPriority?({finance:tr('Scadențe / restanțe','Due dates / arrears'),contracts:tr('Contracte','Contracts'),availability:tr('Disponibilitate lot','Squad availability'),training:tr('Pregătire lot','Squad readiness'),sponsor:tr('Sponsor','Sponsor')})[nextPriority.kind]||tr('De verificat','Review'):tr('Nicio acțiune urgentă','No urgent actions');
  const staffNote=delegation?tr('Delegare','Delegation')+': '+ax12DelegationLabel(delegation.mode):tr('Managementul echipei','Team management');
+ const headline=immersionNews(s,growth)[0];
  return `<div class="r2482-dashboard mfw-cx2-home mfw-home-studio" data-r2482-dashboard data-mfw-cx2-home data-uat13-home data-mfw-home-studio data-mfw-home-hierarchy>
  ${tile('match','sport','match',ctx.title,matchBody,`data-r2482-next data-uat13-phase="${text(phase)}"`)}
  ${tile('league','sport','table',tr('Clasament','Standings'),metric((o.rank??'—')+'/'+rows.length,(own?.pts??0)+' '+tr('pct','pts'))+leagueFeed+note(objective)+formLine,`data-r24121-home-summary="${text(rank)}" data-uat13-rank="${o.rank??''}" data-uat13-points="${own?.pts??0}" data-mfw-growth-objective="${text(growth.goal.status)}"`,'r24101-table')}
  ${tile('squad','sport','squad',tr('Lot și pregătire','Squad & fitness'),metric((players.length-unavailable)+'/'+players.length,tr('disponibili','available'))+`<span class="mfw-home-line">${note(energy===null?'—':energy+'% '+tr('energie medie','avg energy'))}${meter(energy)}</span>`,`data-r24121-home-summary="${players.length-unavailable}/${players.length}" data-uat13-available="${players.length-unavailable}" data-uat13-squad="${players.length}" data-home-energy="${energy??''}"`)}
  ${tile('finance','business','finance',tr('Finanțe','Finances'),metric(euro(budget),tr('sold','cash'))+note(f?(cash.shortfall?tr('Deficit estimat','Est. shortfall')+' '+euro(cash.shortfall):tr('După scadență (est.)','After due (est.)')+' '+due):tr('Buget de recrutare','Recruitment budget')),`data-r24121-home-summary="${text(due)}" data-uat13-after="${cash?.cash??''}" data-uat13-shortfall="${cash?.shortfall??''}" data-home-cash="${budget}"`)}
  ${tile('market','business','market',tr('Transferuri și scouting','Transfers & scouting'),`<span class="mfw-home-market-status">${text(market.open?tr('Piață deschisă','Market open'):tr('Piață închisă','Market closed'))} · ${watchCount} ${tr('urmăriți','watched')}</span>`+dealFeed,`data-home-market-open="${market.open}" data-home-watch="${watchCount}"`)}
- ${tile('inbox','business','messages',tr('Agenda managerului','Manager inbox'),metric(unread,tr('necitite','unread'))+inboxFeed+note(priorities.actions.length?priorityLabel:tr('Nicio acțiune urgentă','No urgent actions')),`data-ax12-priority-total="${priorities.actions.length}" data-uat13-other="${priorities.other}" data-home-unread="${unread}" data-home-attention="${priorities.actions.length>0}"`)}
+ ${tile('inbox','business','messages',tr('Agenda managerului','Manager inbox'),metric(unread,tr('necitite','unread')) +inboxFeed+(priorities.actions.length?note(priorityLabel):headline?`<small class="mfw-home-note mfw-news-headline" data-home-news-kind="${headline.kind}" title="${text(headline.headline)}">${text(tr('Știri','News')+': '+headline.headline)}</small>`:note(tr('Nicio acțiune urgentă','No urgent actions'))),`data-ax12-priority-total="${priorities.actions.length}" data-uat13-other="${priorities.other}" data-home-unread="${unread}" data-home-attention="${priorities.actions.length>0}"`)}
  ${tile('campus','development','club',tr('Campus și stadion','Campus & stadium'),metric(dev?dev.capacity:'—',tr('locuri','seats'))+note(dev?dev.supporters+' '+tr('suporteri','supporters')+(projects?' · '+projects.length+' '+tr('proiecte','projects'):''):tr('Vezi facilitățile','Review facilities')),`data-home-capacity="${dev?.capacity??''}" data-home-supporters="${dev?.supporters??''}"`)}
  ${tile('academy','development','club',tr('Academie U20','U20 Academy'),metric(academyValue,tr('juniori','youth'))+note(academyNote),`data-home-youth="${academy?.players.length??''}" data-home-promoted="${academy?.promotions.length??''}"`,academy?'r252-academy':'')}
  ${tile('staff','development','squad',tr('Staff și antrenament','Staff & training'),metric(staff===null?'—':staff+'/3',tr('posturi ocupate','staff roles filled'))+note(staffNote),`data-home-staff="${staff??''}"${delegation?` data-ax12-home-mode="${delegation.mode}"`:''}`,management?'r24101-tools':'')}
  ${visible.length?`<section class="r23-card r24121-priorities mfw-cx2-home-priorities mfw-home-active-priorities"><header class="mfw-cx2-home-heading"><h2>${tr('Acțiuni de urmărit','Actions to review')}</h2><span>${visible.length}/${priorities.actions.length}</span></header><div class="r24121-priority-list">${visible.join('')}</div><div class="mfw-ax12-home-footer">${dashLink('messages',tr('Toate informările','All updates'))}</div></section>`:''}</div>`;
 }
-function messagesPanel(s){const briefing=managerBriefing(s),inbox=managerInbox(s);return (briefing||inbox)?briefing+inbox:`<section class="r23-card"><h2>${tr('Mesaje','Messages')}</h2>${notice(tr('Nu sunt informări disponibile.','No messages available.'))}${!s.managementBasic?dashLink('squad',tr('Instrumentele managerului','Manager tools')):''}</section>`;}
+function messagesPanel(s){const briefing=managerBriefing(s),inbox=managerInbox(s);return ((briefing||inbox)?briefing+inbox:`<section class="r23-card"><h2>${tr('Mesaje','Messages')}</h2>${notice(tr('Nu sunt informări disponibile.','No messages available.'))}${!s.managementBasic?dashLink('squad',tr('Instrumentele managerului','Manager tools')):''}</section>`)+immersionNewsPanel(s);}
 function financesView(s){const {budget:v,finance}=readView(s,'club');return finance?financePanel(finance,C.financeOutlook(s),s):`<section class="r23-card"><h2>${tr('Bugetul clubului','Club budget')}</h2><div class="r23-budget">${euro(v.budget)}</div><p>${tr('Alocare pentru recrutare','Recruitment allocation')}: ${euro(v.initial)}</p><p>${tr('Cheltuit pentru recrutare','Spent on recruitment')}: ${euro(v.initial-v.budget)}</p>${dashLink('market',tr('Deschide piața','Open market'))}</section>`+financeUpgrade(s);}
 
 // R24.11.2: presentation-only, full-viewport object cards. Existing controls stay in the DOM

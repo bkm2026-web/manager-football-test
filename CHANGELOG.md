@@ -1,3 +1,9 @@
+# CX-IMMERSION-01 — 14 decembrie 2026
+
+Știri de fotbal bazate pe rezultate salvate din campionat și cupe, golgheterul lotului, schimburi AI confirmate și repere ale clubului. Buletin opțional în Inbox, fără o destinație principală suplimentară și fără modificări ale carierelor. Test only.
+
+---
+
 # CX-NAV-01 — 14 decembrie 2026
 
 Meniu de carieră landscape cu trei grupuri și 11 destinații directe, navigare contextuală Home către Campus și piața de jucători. Păstrează comenzile existente și salvările. Test only.

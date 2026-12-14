@@ -1,3 +1,10 @@
+# CX-IMMERSION-01 — Living Football World
+Date: 2026-12-14. Test only. Base e0d0c02e0ba1bd40afc470aa4d9093d5eb746ec7; production HOLD.
+
+Observed CI #93 both jobs PASS. CI #94 current-career and PWA job PASS and reported-short-dialogs including direct Campus route PASS; remaining practical UI steps pending at inspection. Added read-only football news derived from current save: most decisive recorded rival result in latest available league round; recent recorded cup result from retained career cup rounds; current squad spotlight ranked by recorded league goals then minutes (no invented match award); last identifiable recorded AI club exchange; latest existing club milestone with actual promotion/title/cup counters. No claim of live real-world news or coverage of every simulated foreign competition. Three groups, max five items; no empty news destination and no extra main Home tile. Home Inbox shows one compact headline only when no urgent action takes priority. News is reachable from existing Inbox and links to existing competition, player, market history and club screens. No RNG, new save schema, fake dates, news marked-read flags, engine or economic change. Retained all nine Home destinations and existing Inbox filters/read-state. Browser regression compares real simulated fixture and player statistics to persisted state, checks no career write from viewing or navigation, captures screenshots in RO/EN. Cup, transfer and milestone cases still need dedicated progressed-career coverage. PWA suffix immersion1; five prior asset hashes and prior signature verified, changed asset hashes regenerated. New CI, actual Android and production approval pending.
+
+---
+
 # CX-NAV-01 — three-group main menu and direct Home destinations
 Date: 2026-12-14. Test only. Base 0525e01a2f30acc3337f85eab31d909342931275; production HOLD.
 

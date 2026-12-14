@@ -279,6 +279,45 @@ try:
     assert raw(p)[1:]==before[1:]
     p.locator('[data-r24102-state="final"]:visible').wait_for()
     ok(lang+' full simulation and other slots untouched',bodyHeight=g['height'])
+    # CX-IMMERSION-01: inspect actual completed fixture and current player records,
+    # then use the real Home / Inbox / News UI without writing either career.
+    played=raw(p)
+    evidence=p.evaluate("""k=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),players=C.user(s).players.filter(p=>p.minutes>0&&Number.isFinite(p.goals));return {rounds:s.results.map(rs=>rs.filter(f=>f.home!==C.USER&&f.away!==C.USER&&Number.isInteger(f.h)&&Number.isInteger(f.a)).map(f=>[f.home+'|'+f.away,f.h+'-'+f.a])),players:players.map(p=>[p.id,p.goals,p.minutes]),season:C.seasonNumber(s)}}""",h.SLOT_KEYS[0])
+    nav(p,'home');home.wait_for()
+    assert home.locator('[data-mfw-home-tile]').count()==9
+    home.locator('[data-mfw-home-tile="inbox"]').tap()
+    launcher=p.locator('#mfw-immersion-news > button.r24112-open:visible')
+    launcher.wait_for()
+    launcher.tap()
+    news=p.locator('#mfw-immersion-news > dialog[open]');news.wait_for()
+    g=h.geometry(news);h.in_view(g,'Football news')
+    assert news.locator('.mfw-news-group').count()<=3
+    assert news.locator('[data-mfw-news-item]').count()<=5
+    league=news.locator('[data-mfw-news-item="league"]')
+    rounds=[(i+1,rows) for i,rows in enumerate(evidence['rounds']) if rows]
+    if rounds:
+     assert league.count()==1
+     round_no,rows=rounds[-1]
+     assert int(league.get_attribute('data-news-round'))==round_no
+     assert [league.get_attribute('data-news-source'),league.get_attribute('data-news-score')] in rows
+     assert int(league.get_attribute('data-news-season'))==evidence['season']
+    else:assert league.count()==0
+    spotlight=news.locator('[data-mfw-news-item="player"]')
+    if evidence['players']:
+     assert spotlight.count()==1
+     source=spotlight.get_attribute('data-news-source')
+     goals=int(spotlight.get_attribute('data-news-goals'));minutes=int(spotlight.get_attribute('data-news-minutes'))
+     assert [source,goals,minutes] in evidence['players']
+     assert (goals,minutes)==max((row[1],row[2]) for row in evidence['players'])
+    else:assert spotlight.count()==0
+    assert raw(p)==played,'News wrote a career'
+    p.screenshot(path=str(out.parent/f'immersion-news-{lang}.png'))
+    if league.count():
+     league.locator('[data-r24121-context="competition"]').tap()
+     p.locator('.r2482-screen[data-r2482-screen="table"]:visible').wait_for()
+    else:back(news)
+    assert raw(p)==played,'News navigation wrote a career'
+    ok(lang+' actual football news and spotlight, read-only')
     # AX01: a separate identical fixture exercises native live actions.
     nav(p,'close');p.locator('#r23-entry [data-r23-slot="2"]').tap();nav(p,'match')
     p.locator('[data-mfw126-command="prepare"]').tap()
