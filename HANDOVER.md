@@ -1,3 +1,10 @@
+# CX-HOME-02 — Club Overview regression alignment
+Date: 2026-12-14. Test only. Base 901ec6ebd09106ad43078a73e138074cc15eba0d; production HOLD.
+
+CI #90: FR01 full current-career regression and PWA inventory passed. Dedicated Home browser checks passed for EN 732x292, RO 800x360, both 812x310 and 1366x768, including all nine visible tiles, live values and read-only navigation. Two existing practical UI scripts failed because they expected the removed nested match button and three-panel Home structure. This patch updates those scripts to the actual nine-tile contract, retaining existing career isolation, live finance/league/squad values, match navigation, delegation, due-date focus, and priority uniqueness checks. Adds assertions for all nine destinations, groups and conditional priority panel. No runtime, engine, world, PWA assets or save-schema changes. No change to production. Full CI on this commit and physical Android validation remain pending.
+
+---
+
 # CX-HOME-01 — Club Overview
 Date: 2026-12-14. Test only. Base 694dfdbb7d586f9df7862083045a55e27b3ceb0c; production HOLD.
 

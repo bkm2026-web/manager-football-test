@@ -55,7 +55,7 @@ try:
     assert raw(p)==before
     section(p,host.locator('[data-r251032-page-button="overview"]'),'click')
     nav(p,'home')
-    assert p.locator('.r2482-next [data-r23-tab="match"]:visible').count()==1
+    assert p.locator('[data-mfw-home-studio] [data-mfw-home-tile="match"][data-r23-tab="match"]:visible').count()==1
     assert raw(p)==before
     navigate(p,'close','click')
     p.locator('#r23-entry [data-r23-slot="1"]:visible').wait_for()
@@ -121,7 +121,7 @@ try:
      top.locator(':scope > .r24112-dialog-head > button').click()
     assert p.locator('dialog[open]').count()==0
     nav(p,'home')
-    match=p.locator('.r2482-next [data-r23-tab="match"]:visible')
+    match=p.locator('[data-mfw-home-studio] [data-mfw-home-tile="match"][data-r23-tab="match"]:visible')
     assert match.count()==1
     match.click()
     p.locator('[data-r2482-screen="match"]:visible').wait_for()

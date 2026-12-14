@@ -137,17 +137,23 @@ try:
     assert settings.locator('[data-mfw-cx4-settings-row]').count()==3
     settings.locator('header button').tap()
     assert raw(p)==before
-    # CX2: real home data, at most three priority actions, no duplicate dashboard cards.
-    nav(p,'home');home=p.locator('[data-mfw-cx2-home]');home.wait_for()
-    assert home.locator('.r2482-next [data-r23-tab="match"]').count()==1
+    # CX-HOME: nine live destinations, at most three distinct priority actions,
+    # no obsolete cards, and no empty priority panel.
+    nav(p,'home');home=p.locator('[data-mfw-home-studio]');home.wait_for()
+    assert home.locator('[data-mfw-home-tile="match"][data-r23-tab="match"]:visible').count()==1
+    tiles=home.locator(':scope > button[data-mfw-home-tile]')
+    assert tiles.count()==9
+    assert tiles.evaluate_all('es=>es.map(e=>e.dataset.mfwHomeTile)')==['match','league','squad','finance','market','inbox','campus','academy','staff']
+    assert tiles.evaluate_all('es=>es.map(e=>e.dataset.mfwHomeGroup)')==['sport']*3+['business']*3+['development']*3
     assert home.locator('.r24121-priority').count()<=3
     topics=home.locator('[data-ax12-priority]').evaluate_all('es=>es.map(e=>e.dataset.ax12Priority)')
-    assert len(topics)==len(set(topics))
-    assert home.locator('[data-ax12-home-mode]').count()==1
-    assert int(home.locator('[data-ax12-priority-total]').get_attribute('data-ax12-priority-total'))>=len(topics)
-    assert home.locator('.mfw-cx2-home-row').count()==3
-    assert home.locator('.r24112-home-card').count()==0
-    assert home.locator(':scope > .r23-card').count()==3
+    assert len(topics)<=3 and len(topics)==len(set(topics))
+    assert home.locator('[data-mfw-home-tile="staff"][data-ax12-home-mode]').count()==1
+    total=int(home.locator('[data-mfw-home-tile="inbox"][data-ax12-priority-total]').get_attribute('data-ax12-priority-total'))
+    assert total>=len(topics)
+    assert home.locator(':scope > .mfw-home-active-priorities').count()==int(total>0)
+    assert home.locator(':scope > .r23-card').count()==int(total>0)
+    assert home.locator('.mfw-cx2-home-row, .r24112-home-card').count()==0
     assert all(t not in ('market','cup-result') for t in topics)
     expected=p.evaluate("""k=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),f=C.finance(s),ps=C.user(s).players,o=C.overview(s),own=C.table(s).find(x=>x.id===C.USER);return {rank:o.rank,points:own?.pts??0,available:ps.filter(x=>C.availability(s,x.id).eligible).length,squad:ps.length,after:Math.max(0,f.balance+f.periodIncome-f.reserve),shortfall:Math.max(0,f.reserve-f.balance-f.periodIncome)};}""",h.SLOT_KEYS[0])
     for key,value in expected.items():
@@ -201,7 +207,7 @@ try:
     sections=finance.locator('[data-r251032-pages="finance:main"]')
     section(p,sections.locator('[data-r251032-page-button="1"]'),'tap')
     nav(p,'home')
-    home.locator('.mfw-cx2-home-row[data-r24121-context="finance"]').tap()
+    home.locator('[data-mfw-home-tile="finance"][data-r24121-context="finance"]').tap()
     due=p.locator('[data-r24121-due]:visible')
     due.wait_for()
     assert due.evaluate('e=>e===document.activeElement||e.contains(document.activeElement)')
