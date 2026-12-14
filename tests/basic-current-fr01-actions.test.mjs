@@ -205,3 +205,24 @@ test('DESIGN-02: existing player profile values remain visible in both languages
   assert.ok(!limited.includes('data-mfw-player-kpi="morale"')&&!limited.includes('data-mfw-player-kpi="form"'));
  }
 });
+
+test('DESIGN-03: canvas preserves actual frame positions, number, ball, score and progress',()=>{
+ const source=section('function drawSpatial(','function spatialChoices(');
+ const draw=new Function('root','tr',source+';return drawSpatial;')({devicePixelRatio:1},(ro,en)=>en);
+ const calls=[],nodes={};const ctx=new Proxy({},{
+  get:(o,k)=>k in o?o[k]:(...args)=>{calls.push([k,...args]);if(k==='createLinearGradient')return {addColorStop(){}};},
+  set:(o,k,v)=>(o[k]=v,true)
+ });
+ const frame={positions:{home:[{id:'a',at:[110,300],role:'GK',slot:0},{id:'b',at:[300,200],role:'MID',slot:5}],away:[{id:'c',at:[890,300],role:'GK',slot:0},{id:'d',at:[700,400],role:'FWD',slot:10}]},from:[300,200],to:[700,400],actor:'b',target:'d',side:'home',kind:'pass',ok:true,score:[0,0],minute:5};
+ const p={canvas:{width:0,height:0,getBoundingClientRect:()=>({width:700,height:400})},ctx,m:{},frames:[frame],i:0,palette:{home:'#123456',away:'#efefff'},names:{b:'Player B'},userSide:'home',kit:{pattern:'vertical'},trim:'#abcdef',host:{querySelector:k=>nodes[k]??=({textContent:''})}};
+ const snapshot=JSON.stringify(frame);
+ draw(p,.5);
+ assert.equal(JSON.stringify(frame),snapshot);
+ assert.deepEqual(calls.filter(x=>x[0]==='strokeText').map(x=>x.slice(1)),[['1',110,307],['6',300,207],['1',890,307],['11',700,407]]);
+ assert.ok(calls.some(x=>x[0]==='arc'&&x[1]===500&&x[2]===300&&x[3]===6.5),'saved ball interpolation missing');
+ assert.equal(nodes['[data-mfw109-frame]'].textContent,'5′ · Player B · Pass');
+ assert.equal(nodes['[data-mfw109-progress]'].textContent,'1/1');
+ assert.equal(nodes['[data-mfw109-result]'].textContent,'0 – 0');
+ draw({...p,frames:[]},0);
+ assert.equal(nodes['[data-mfw109-progress]'].textContent,'0/0');
+});
