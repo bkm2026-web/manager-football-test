@@ -234,7 +234,7 @@
    else if(wrapper!==opponent){if(wrapper.matches('.r23-opponent-memory'))groups[2].nodes.push(wrapper);else extras.append(wrapper);}
   }
   if(extras.children.length>1)groups[2].nodes.push(extras);
-  host.dataset.mfwMatchPrepTabs='';host.classList.add('r251041-launcher-workspace');makePages(host,groups,key);
+  host.dataset.mfwMatchPrepTabs='';makePages(host,groups,key);host.classList.remove('r251032-section-layout','r251041-launcher-workspace');
   for(const [d,id,wrapper] of inline){d._mfwInlineReveal=()=>{const parent=d.parentElement.closest('dialog:not(.r251041-inline-stub)');if(parent&&!parent.open)parent._mfwOpen?.();host._mfwSelectPage(id);const more=wrapper.closest('.mfw-prep-context');if(more)more.open=true;};d._mfwOpen=d._mfwInlineReveal;}
   return true;
  }
@@ -304,7 +304,7 @@
   }
   function detailPages(panel) {
     for(const d of panel.querySelectorAll('.r24112-dialog:not(.r24114-profile-dialog):not(.r251041-inline-stub)')){
-      const content=d.querySelector(':scope > .r24112-dialog-content');if(!content||content.classList.contains('r251032-section-layout')||content.querySelector('.r251032-section-layout')||content.querySelector('.r24120-tactics-layout,.r24120-campus-layout'))continue;
+      const content=d.querySelector(':scope > .r24112-dialog-content');if(d.hasAttribute('data-mfw-match-prep')||!content||content.classList.contains('r251032-section-layout')||content.querySelector('.r251032-section-layout')||content.querySelector('.r24120-tactics-layout,.r24120-campus-layout'))continue;
       if(singleIdentity(d,content))continue;
       let target=content;
       const elements=[...content.children];if(elements.length===1&&elements[0].matches('section,div,details')&&!elements[0].matches('.r24112-strip'))target=elements[0];

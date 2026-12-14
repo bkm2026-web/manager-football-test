@@ -1,3 +1,9 @@
+# CX-MATCH-01 layout hotfix — 14 December 2026
+
+Fix stretched Match Day tabs and collapsed roster by isolating layout and assigning the tab band a fixed 44px height. Remaining content is independently bounded and scrollable. No game engine or save changes. Test only.
+
+---
+
 # CX-MATCH-01 — Ziua meciului și lotul de selecție · 14 decembrie 2026
 
 Pregătirea meciului: trei file directe (Echipă, Tactică, Adversar), teren și lista completă a jucătorilor alăturate, comparație pe postul selectat cu OVR adaptat, acțiuni de joc accesibile din antet. Refolosește selecția și regulile existente, fără schimbări de motor/salvări. Contextul secundar rămâne opțional. Test only; producția HOLD.

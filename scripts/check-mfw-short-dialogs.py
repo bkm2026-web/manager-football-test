@@ -116,6 +116,16 @@ try:
     assert [b.get_attribute('data-r251032-page-button') for b in tabs.all()]==['match:section:r24-formation','match:section:ax02-plan','match:section:ax02-opponent']
     roster=d.locator('[data-mfw-prep-roster]:visible')
     roster.wait_for()
+    # Owner screenshot regression: the tab bar must never consume the roster.
+    for vw,vh in [(w,he),(812,310),(1366,768)]:
+     p.set_viewport_size({'width':vw,'height':vh})
+     geom=d.evaluate("""e=>{const h=e.querySelector('[data-mfw-match-prep-tabs]'),n=h.querySelector(':scope > .r251032-page-nav'),b=h.querySelector(':scope > .r251032-pages-body'),r=h.querySelector('[data-mfw-prep-roster]'),l=r.querySelector('.mfw-prep-roster-scroll'),pitch=r.querySelector('.r24120-pitch'),row=l.querySelector('[data-mfw-prep-player]');const rect=x=>{const a=x.getBoundingClientRect();return {top:a.top,bottom:a.bottom,left:a.left,right:a.right,height:a.height,width:a.width}};return {host:rect(h),tabs:rect(n),tabButtons:[...n.children].map(rect),body:rect(b),roster:rect(r),list:rect(l),pitch:rect(pitch),row:rect(row),dialog:rect(e),layout:getComputedStyle(h).display,scroll:getComputedStyle(l).overflowY}}""")
+     assert geom['layout']=='flex' and 43.9<=geom['tabs']['height']<=44.5 and all(43.9<=v['height']<=44.5 for v in geom['tabButtons']),geom
+     assert geom['body']['height']>=85 and geom['body']['top']>=geom['tabs']['bottom']-1 and geom['body']['bottom']<=geom['dialog']['bottom']+1,geom
+     assert geom['list']['height']>=44 and geom['row']['top']>=geom['list']['top']-1 and geom['row']['bottom']<=geom['list']['bottom']+1 and geom['scroll']=='auto',geom
+     assert geom['pitch']['width']>80 and geom['list']['width']>100 and geom['pitch']['left']<geom['list']['left'],geom
+     p.screenshot(path=str(out.parent/f'cxmatch-layout-{lang}-{vw}x{vh}.png'))
+    p.set_viewport_size({'width':w,'height':he})
     expected_roster=p.evaluate("""k=>{const C=MFR23Career,M=MFR23Match,s=C.unpack(localStorage.getItem(k));return Object.fromEntries(C.user(s).players.map(v=>[v.id,{ovr:M.quality(v),energy:Math.round(v.energy)}]));}""",h.SLOT_KEYS[0])
     rows=roster.locator('[data-mfw-prep-player]')
     assert rows.count()==len(expected_roster)
@@ -138,7 +148,7 @@ try:
     if host.count():
      body=host.locator(':scope > .r251032-pages-body')
      body.evaluate('e=>{e.scrollTop=e.scrollHeight}')
-     controls=host.locator(':scope > .r251032-section-rail [data-r251032-page-button]')
+     controls=host.locator(':scope > .r251032-page-nav [data-r251032-page-button]')
      alternate=controls.locator('xpath=self::button[@data-r251032-page-button!="match:section:ax02-opponent"]').first
      if alternate.count():
       section(p,alternate)

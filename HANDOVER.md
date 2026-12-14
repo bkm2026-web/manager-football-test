@@ -1,3 +1,10 @@
+# CX-MATCH-01 layout hotfix — 14 December 2026
+Test only. Base d5afed6841aabd46b335eff6238bb54f9e4bddd8; production HOLD.
+
+Owner's physical Android screenshot shows three stretched tabs and missing pitch/roster. Prior focused browser step also failed; exact log unavailable while its job was running. Removed the generic section-grid class from Match Day and prevent generic detail regrouping. Dedicated bounded flex column: fixed 44px three-tab band, remaining body, independent roster scroll, actual pitch. Existing UI/data/actions unchanged. Added geometry checks for original short mobile sizes, 812x310 and desktop 1366x768, checking real row visibility rather than only DOM existence. PWA suffix layoutfix1, hashes and syntax checked. Full browser run and Android acceptance pending at commit. No production modification.
+
+---
+
 # CX-MATCH-01 — Direct match preparation and squad comparison
 Date: 2026-12-14. Test only. Base 615976d15a1893636112ae71f8acf4e137a60ddd; production HOLD.
 
