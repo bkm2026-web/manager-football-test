@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const ui=readFileSync(new URL('../js/r23-manager-ui.js',import.meta.url),'utf8');
+const css=readFileSync(new URL('../css/mfw-cx-live.css',import.meta.url),'utf8');
+const start=ui.indexOf('function clubIdentityEditor(s){'),end=ui.indexOf('function previewClubAppearance(',start);
+const tr=(a,b)=>b,esc=x=>String(x).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;'),lang=()=>'en';
+const {clubIdentityEditor,readClubAppearance}=new Function('tr','esc','lang',ui.slice(start,end)+';return {clubIdentityEditor,readClubAppearance};')(tr,esc,lang);
+test('CPX-07A: one identity form retains all ten inputs, three groups and two real actions',()=>{
+ const state={color:'#33aa55',identity:{version:1,text:'QA Badge',shape:'shield',symbol:'star',secondary:'#102820',accent:'#ffffff',home:{pattern:'sash',base:'primary'},away:{pattern:'vertical',base:'accent'}}};
+ const html=clubIdentityEditor(state);
+ assert.deepEqual([...html.matchAll(/data-mfw-identity-group="([^"]+)"/g)].map(m=>m[1]),['badge','colours','kits']);
+ const names=[...html.matchAll(/<(?:input|select) name="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(names,['text','shape','symbol','color','secondary','accent','homePattern','homeBase','awayPattern','awayBase']);
+ assert.equal(new Set(names).size,10);
+ assert.equal((html.match(/data-mfw-identity-form/g)||[]).length,1);
+ assert.ok(html.includes('data-mfw-identity-cancel'));assert.ok(html.includes('type="submit"'));
+ const v={text:'QA Badge',shape:'shield',symbol:'star',color:'#33aa55',secondary:'#102820',accent:'#ffffff',homePattern:'sash',homeBase:'primary',awayPattern:'vertical',awayBase:'accent'};
+ assert.deepEqual(readClubAppearance({elements:{namedItem:k=>({value:v[k]})}}),state);
+ assert.equal(clubIdentityEditor({}), '');
+ assert.ok(css.includes('grid-area:1/2/3/3!important'));assert.ok(css.includes('grid-template-rows:auto 44px!important'));
+});

@@ -588,6 +588,17 @@ try:
     identity_dialog.wait_for()
     identity_dialog.locator('[data-mfw-identity-edit]').tap()
     form=identity_dialog.locator('[data-mfw-identity-form]')
+    # CPX-07A: all ten appearance fields and both actions on one landscape
+    # page, with real hit targets. No scrollIntoView, forced action or clipping.
+    for iw,ih in [(732,292),(800,360),(812,310),(1366,768)]:
+     p.set_viewport_size({'width':iw,'height':ih})
+     geometry=form.evaluate("""f=>{const d=f.closest('dialog'),b=d.querySelector(':scope > .r24112-dialog-content'),r=b.getBoundingClientRect();const controls=[...f.querySelectorAll('input,select,.r251031-picker-trigger,.mfw-identity-editor-actions>button')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');const preview=[...d.querySelectorAll('.r2411-big-crest>svg,.r2411-kits>div>svg')];const inside=e=>{const q=e.getBoundingClientRect();return q.width>0&&q.height>0&&q.left>=r.left-1&&q.right<=r.right+1&&q.top>=r.top-1&&q.bottom<=r.bottom+1;};return {controls:controls.length,preview:preview.length,allVisible:controls.every(inside)&&preview.every(inside),allTouchable:controls.every(e=>{const q=e.getBoundingClientRect(),hit=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);return q.height>=43.9&&q.width>=44-0.1&&!!hit&&e.contains(hit)}),overflowY:b.scrollHeight-b.clientHeight,overflowX:b.scrollWidth-b.clientWidth,formOverflow:f.scrollWidth-f.clientWidth,groups:[...f.querySelectorAll('[data-mfw-identity-group]')].map(e=>e.dataset.mfwIdentityGroup)};}""")
+     assert geometry['controls']==12 and geometry['preview']==3 and geometry['groups']==['badge','colours','kits'],geometry
+     assert geometry['allVisible'] and geometry['allTouchable'] and geometry['overflowY']<=2 and geometry['overflowX']<=2 and geometry['formOverflow']<=2,(iw,ih,geometry)
+     assert raw(p)==before_identity
+     p.screenshot(path=str(out.parent/(lang+'-identity-one-page-'+str(iw)+'x'+str(ih)+'.png')))
+     report['checks'].append({'screen':lang+'-identity-one-page','viewport':[iw,ih],**geometry})
+    p.set_viewport_size({'width':w,'height':he})
     form.locator('input[name="text"]').fill('Cancelled preview')
     assert identity_dialog.locator('.r2411-big-crest svg').get_attribute('aria-label')=='Cancelled preview'
     form.locator('[data-mfw-identity-cancel]').tap()

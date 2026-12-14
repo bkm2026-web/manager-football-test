@@ -1,3 +1,7 @@
+# CPX-07A — Compact Club Identity
+
+Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-07A-IDENTITY-ONE-PAGE.md). Owner screenshot addressed with narrow live preview + all three edit groups + actions on one landscape page. All ten original fields and two actions retained; isolated round-trip and JS parse PASS. Browser geometry and physical UAT pending. Test only.
+
 # CPX-06E — Direct Club rail navigation
 
 Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-06E-CLUB-RAIL.md). CPX-06D: 428/428 + 19/19, Academy landscape PASS; 14/16 theme/device profiles, remaining Classic facility route. Reveal now restores Club overview only for targets in Academy-suppressed rail. Isolated executable test and JS syntax PASS. Build cpx06e. Integrated CI and physical device checks pending; Test only.
