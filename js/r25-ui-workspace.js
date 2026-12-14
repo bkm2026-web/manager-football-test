@@ -308,7 +308,7 @@
   }
   function detailPages(panel) {
     for(const d of panel.querySelectorAll('.r24112-dialog:not(.r24114-profile-dialog):not(.r251041-inline-stub)')){
-      const content=d.querySelector(':scope > .r24112-dialog-content');if(d.hasAttribute('data-mfw-match-prep')||!content||content.classList.contains('r251032-section-layout')||content.querySelector('.r251032-section-layout')||content.querySelector('.r24120-tactics-layout,.r24120-campus-layout'))continue;
+      const content=d.querySelector(':scope > .r24112-dialog-content');if(d.hasAttribute('data-mfw-match-prep')||d.hasAttribute('data-mfw-live-decisions')||!content||content.classList.contains('r251032-section-layout')||content.querySelector('.r251032-section-layout')||content.querySelector('.r24120-tactics-layout,.r24120-campus-layout'))continue;
       if(singleIdentity(d,content))continue;
       let target=content;
       const elements=[...content.children];if(elements.length===1&&elements[0].matches('section,div,details')&&!elements[0].matches('.r24112-strip'))target=elements[0];

@@ -1,3 +1,14 @@
+# GSCM-06A — CX regression repairs before activation
+Date: 2026-12-14. Test only. Base 187800c6e9db201f5638e24d9c624bede45ba58d.
+- GSCM-05 run 49282645725: five paired first-season holdouts completed, 10 additional career-seasons, seed 73. AND/CAN/NGA/ROU/ENG: zero peak user and AI arrears. ROU and ENG each had one fewer approved purchase under candidate with the same prudent script; NGA one more. Review balance of recruitment and facilities before activation, no mandatory spending reserve.
+- Direct live coach action now owns its original decision controls in a dedicated modal, no detour through More and no duplicated forms. Keeps delegated playback pause and original commands/draft; no saved-state changes.
+- Rule of 3 investment confirmation restores one concise, estimated remaining-season pending-project upkeep amount when positive. It remains advice only; the risk sentence and original confirmation stay intact.
+- Squad energy uses one rounded clamped value for bar, text and status; browser check now targets actual player cells, not the sticky column header, and checks all rendered rows for exact agreement.
+- JavaScript syntax and extracted advisory tests passed; old hashes for five changed PWA resources and existing manifest signature verified, new hashes and release regenerated. Full CI/browser acceptance pending. No new economic formulas active, no save/storage/Drive changes, production HOLD.
+Next: review actual browser CI; implement explicit new-career economic policy marker and legacy compatibility with reconciled opening reserve and coverage of all recurring transaction paths. Never enable candidate rules on old saves or silently migrate. Keep 70/30, Rule of 3, one match engine and simple RO/EN UX.
+
+---
+
 # GSCM-05 — Activation preflight (partial, 2026-12-14)
 
 Test only. GSCM-03 GitHub Actions run 49279967477: all six 10-season paired cohorts completed, 120 career-seasons (opening-only vs opening+recurring, seed 42). Runner checks ledger reconciliation, nonnegative cash and exact same-arm pack/unpack per season; not cross-policy compatibility. All 60 paired rows show zero peak user arrears and zero ending AI debt. S10 cash (EUR, opening-only → ecosystem): AND steady 91316→49541, prudent 24018→14317; ROU steady 120309→99381, prudent 17661→35277; CAN steady 44006→61757, prudent 2232→10439. AND prudent cumulative purchases 3→1, projects 6→5, refused actions 9→15; runner voluntarily retains three expense periods, not a game rule. Sporting trajectories may differ. Seed 42 and three nations are not universal balance evidence.

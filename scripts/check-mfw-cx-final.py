@@ -95,9 +95,10 @@ def screen_metrics(p,key):
      assert radius>=20,'Filter not a capsule: '+str(radius)+'px · '+str(trigger.get_attribute('class'))+' · '+str(trigger.get_attribute('data-mfw128-shortcut'))
     info['filterCapsules']=triggers.count()
     if key=='squad':
-     energy=ls.first.locator('[data-field="energy"]').first
-     if energy.count():
-      assert energy.evaluate("""e=>{const b=e.querySelector('b'),i=e.querySelector('.r24130-energy-track > i');return !!b&&!!i&&Math.abs(parseFloat(b.textContent)-parseFloat(i.style.width))<=1;}"""),'Energy label and existing bar disagree'
+     # The sticky header also has data-field="energy", but is not a player.
+     energy=ls.first.locator('.r24114-list-row > .r24114-player-line [data-field="energy"]')
+     assert energy.count()>0,'Missing player energy cells'
+     assert energy.evaluate_all("""es=>es.every(e=>{const b=e.querySelector('b'),i=e.querySelector('.r24130-energy-track > i');if(!b||!i)return false;const n=parseFloat(b.textContent),w=parseFloat(i.style.width);return Number.isFinite(n)&&n>=0&&n<=100&&n===w;})"""),'Player energy label and bar disagree'
    if key in ('squad','market') and 'desktopContextShare' in info:
     # Useful area is the union of the visible list and selected player's
     # actual detail pane, clipped to both workspace and viewport.

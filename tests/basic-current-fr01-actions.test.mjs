@@ -307,6 +307,11 @@ test('GSCM-04: financial status is plain, conservative and advisory; no duplicat
   assert.equal((prompt.match(lang==='ro'?/Risc financiar:/g:/Financial risk:/g)||[]).length,1);
   assert.ok(prompt.includes('0 EUR')&&prompt.includes('500 EUR'));
   assert.ok(prompt.length<230);
+  const planned=financialDecisionQuestion('Existing confirmation',f,f,{...out,pendingCosts:420},out,true);
+  assert.ok(planned.includes(lang==='ro'?'Întreținere suplimentară':'Extra upkeep for pending projects'));
+  assert.ok(planned.includes('420 EUR'));
+  assert.equal((planned.match(lang==='ro'?/Risc financiar:/g:/Financial risk:/g)||[]).length,1);
+  assert.ok(!financialDecisionQuestion('Existing confirmation',f,f,{...out,pendingCosts:0},out,true).includes(lang==='ro'?'Întreținere suplimentară':'Extra upkeep for pending projects'));
   assert.equal(JSON.stringify([f,out]),before);
  }
 });
