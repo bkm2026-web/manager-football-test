@@ -91,7 +91,8 @@ def screen_metrics(p,key):
     assert rating.inner_text().strip().isdigit(), 'OVR text lost'
     triggers=screen.locator('.r251032-filter-trigger:visible,[data-mfw128-shortcut="filters"]:visible')
     for trigger in triggers.all():
-     assert trigger.evaluate('e=>parseFloat(getComputedStyle(e).borderTopLeftRadius)')>=20,'Filter not a capsule'
+     radius=trigger.evaluate('e=>parseFloat(getComputedStyle(e).borderTopLeftRadius)')
+     assert radius>=20,'Filter not a capsule: '+str(radius)+'px · '+str(trigger.get_attribute('class'))+' · '+str(trigger.get_attribute('data-mfw128-shortcut'))
     info['filterCapsules']=triggers.count()
     if key=='squad':
      energy=ls.first.locator('[data-field="energy"]').first

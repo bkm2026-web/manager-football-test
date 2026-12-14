@@ -1,3 +1,10 @@
+# DESIGN-05 — Tactical preparation and live intervention
+Date: 2026-12-14. Test only; base 325ff1829d0e19091560101e17cb915fb336d679. [Detailed handover](docs/advanced-evolution-ii/HANDOVER-DESIGN-05-TACTICS.md).
+
+Formation miniature from actual roles, saved-vs-pending field markers and decision summary, clearer estimated opponent comparisons. No engine/save changes. Prior DESIGN-03/04 practical CI failed at CX5 filter capsule assertion in all 16 profiles; fixed competing radius declarations without weakening assertion. Two targeted executable regressions and JS parse PASS, PWA signature regenerated. Full CI/browser acceptance pending; production HOLD.
+
+---
+
 # DESIGN-04 — Live match broadcast and command polish
 Date: 2026-12-14. Test only; base 47b9c8c35b5c82e35de7e9ae95ff282ca52a0441. See [detailed handover](docs/advanced-evolution-ii/HANDOVER-DESIGN-04-MATCH-LIVE.md). Continues [DESIGN-03](docs/advanced-evolution-ii/HANDOVER-DESIGN-03-PITCH.md).
 

@@ -2504,7 +2504,7 @@ html[data-mfw-split=true] body.mf-manager-only #r23-panel .r251032-market-worksp
  display:grid!important;grid-template-columns:18px minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;
  align-items:center!important;justify-items:start!important;gap:0 6px!important;box-sizing:border-box!important;
  width:100%!important;min-width:44px!important;min-height:44px!important;height:44px!important;max-height:44px!important;
- padding:3px 6px!important;margin:0!important;border:1px solid var(--line)!important;border-radius:6px!important;
+ padding:3px 6px!important;margin:0!important;border:1px solid var(--line)!important;border-radius:var(--mfw-filter-radius,6px)!important;
  background:var(--surface)!important;color:var(--ink)!important;text-align:left!important;overflow:hidden!important;
 }
 html[data-mfw-split=true] body.mf-manager-only #r23-panel .r251032-market-workspace:has(>.r251032-market-body>.r24114-list-view:first-child>.r24114-list-toolbar):has(>.r251032-section-rail[data-mfw-cx1-drawer]>.mfw128-shortcut)>.r251032-section-rail[data-mfw-cx1-drawer]>.mfw128-shortcut>svg{grid-column:1;grid-row:1/3;width:18px!important;height:18px!important;flex-basis:18px}
@@ -2622,7 +2622,7 @@ html:root body.mf-manager-only #r23-panel .r251032-section-rail{
 }
 /* Compact action chrome. Keep primary/destructive/selected semantic fills. */
 html:root body.mf-manager-only :is(#r23-panel,#r23-entry) :is(.r23-btn,.r24112-open,.r251031-picker-trigger):not(.r24114-player-line,.mfw-home-tile,.r24120-pitch-player,.mfw-cc2-row,.mfw-cc1-entry,.mfw-cx2-message-line){
- border-radius:var(--mfw-modern-control)!important;
+ border-radius:var(--mfw-filter-radius,var(--mfw-modern-control))!important;
 }
 html:root body.mf-manager-only :is(#r23-panel,#r23-entry) :is(.r251031-picker-trigger,.r251032-filter-trigger,.mfw128-shortcut){
  border-color:transparent!important;
@@ -2940,3 +2940,33 @@ html:root body.mf-manager-only #r23-panel .mfw-ax01-analysis-dialog .mfw-ax01-ba
 @media (forced-colors:active){
  html:root body.mf-manager-only #r23-panel .mfw109-room .mfw109-score>[data-mfw-score-own=true]{text-decoration:underline}
 }
+
+/* DESIGN-05: actual filter controls opt out of the generic rounded rectangle,
+   including the more-specific desktop market rail. Preserve all hit sizes. */
+html:root body.mf-manager-only #r23-panel :is(button.r251032-filter-trigger,button[data-mfw128-shortcut="filters"]){--mfw-filter-radius:999px}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] :is(.r24114-list-toolbar,.r251032-section-rail) :is(button.r251032-filter-trigger,button[data-mfw128-shortcut="filters"]){border-radius:var(--mfw-filter-radius,999px)!important}
+/* Existing preparation tabs remain Team / Tactics / Opponent. */
+html:root body.mf-manager-only #r23-panel [data-mfw-tactic-panel] .r23-fields>.r23-field,
+html:root body.mf-manager-only #r23-panel #r23-decisions .r23-lineups>.r23-field{border-color:var(--mfw-modern-edge)!important;background:var(--mfw-modern-fill)!important;border-radius:8px!important;min-width:0}
+html:root body.mf-manager-only #r23-panel [data-mfw-tactic-panel] .r23-fields>.r23-field>span{font-weight:600;line-height:1.2}
+html:root body.mf-manager-only #r23-panel [data-mfw-tactic-panel] .r23-fields>.r23-field>.r251031-picker-trigger{border-radius:8px!important}
+html:root body.mf-manager-only #r23-panel [data-mfw-tactic-panel] h3{font-weight:700!important}
+html:root body.mf-manager-only #r23-panel #ax02-opponent .mfw-ax02-compare{border-radius:9px!important;border-color:var(--mfw-modern-edge)!important}
+html:root body.mf-manager-only #r23-panel #ax02-opponent .mfw-ax02-compare>[data-mfw-tactic-diff=same]>b{font-weight:500!important}
+html:root body.mf-manager-only #r23-panel #ax02-opponent .mfw-ax02-compare>[data-mfw-tactic-diff=different]>b{font-weight:750!important}
+html:root body.mf-manager-only #r23-panel #ax02-opponent .mfw-ax02-compare>[data-mfw-tactic-diff=different]>b:nth-child(2){background:color-mix(in srgb,var(--r2482-accent) 10%,transparent);border-radius:4px}
+html:root body.mf-manager-only #r23-panel #ax02-opponent .mfw-ax02-advice{border-radius:8px!important}
+/* The miniature shows formation counts only: the engine still owns the pitch. */
+html:root body.mf-manager-only #r23-panel .mfw-tactic-shape-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(64px,100px);align-items:center;gap:6px;min-width:0}
+html:root body.mf-manager-only #r23-panel .mfw-tactic-shape-row>.r23-field{margin:0!important;min-width:0}
+html:root body.mf-manager-only #r23-panel .mfw-tactic-formation{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:54px;padding:4px 3px;box-sizing:border-box;gap:2px;align-items:stretch;border:1px solid #85ad8799;border-radius:7px;background:linear-gradient(90deg,transparent 49%,#dcebd87a 49%,#dcebd87a 51%,transparent 51%),repeating-linear-gradient(90deg,#236544 0 25%,#296c49 25% 50%);overflow:hidden}
+html:root body.mf-manager-only #r23-panel .mfw-tactic-formation>span{display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;min-height:0}
+html:root body.mf-manager-only #r23-panel .mfw-tactic-formation i{display:block;width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#a7d998;box-shadow:0 0 0 1px #163c2a}
+html:root body.mf-manager-only #r23-panel .mfw-tactic-formation [data-mfw-shape-role=GK]>i{background:#e2bf70}
+html:root body.mf-manager-only #r23-panel .mfw-tactic-formation [data-mfw-shape-role=DEF]>i{background:#80bde2}
+html:root body.mf-manager-only #r23-panel .mfw-tactic-formation [data-mfw-shape-role=FWD]>i{background:#d1a7ef}
+html:root body.mf-manager-only #r23-panel label[data-mfw-tactic-pending=true]{box-shadow:inset 3px 0 var(--r2482-accent,var(--ink))!important}
+html:root body.mf-manager-only #r23-panel label[data-mfw-tactic-pending=true]>span:first-child{font-weight:750!important}
+html:root body.mf-manager-only #r23-panel .mfw-tactic-draft-summary{margin:3px 0!important;padding:5px 7px!important;font-size:.78rem;line-height:1.25;color:var(--muted);background:var(--mfw-modern-fill);border-radius:7px}
+html:root body.mf-manager-only #r23-panel .mfw-tactic-draft-summary[data-mfw-cx-pending=true]{box-shadow:inset 3px 0 var(--r2482-accent,var(--ink));color:var(--ink);font-weight:650}
+html:root body.mf-manager-only #r23-panel .mfw-tactic-draft-summary.r24102-invalid{box-shadow:inset 3px 0 var(--bad,#da796a);color:var(--ink)}

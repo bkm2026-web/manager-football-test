@@ -257,3 +257,33 @@ test('DESIGN-04: comparative mini-bars never invent data or equal shares',()=>{
  assert.ok(!missing.includes('style="--mfw-home-share:'));
  assert.equal(JSON.stringify(stats),snapshot);
 });
+
+test('DESIGN-05: comparison distinguishes different settings from unknown data',()=>{
+ const source=section('function tacticCompareState(','function scout(');
+ const compare=new Function(source+';return tacticCompareState;')();
+ assert.equal(compare('high','high'),'same');
+ assert.equal(compare('high','low'),'different');
+ assert.equal(compare('4-3-3','4-4-2'),'different');
+ for(const a of [undefined,null,'','—',4])assert.equal(compare(a,'high'),'unknown');
+});
+test('DESIGN-05: formation miniature and draft refresh use actual selection without changing match data',()=>{
+ const source=section('function formationPreview(','function spatialChoices(');
+ const M={shapeOf:p=>p.formation,shapeRoles:f=>f==='4-4-2'?['GK',...Array(4).fill('DEF'),...Array(4).fill('MID'),...Array(2).fill('FWD')]:['GK',...Array(4).fill('DEF'),...Array(3).fill('MID'),...Array(3).fill('FWD')]};
+ const {formationPreview,refreshTacticPresentation}=new Function('M','esc','role','tr',source+';return {formationPreview,refreshTacticPresentation};')(M,String,String,(ro,en)=>en);
+ const plan={formation:'4-4-2'},before=JSON.stringify(plan),html=formationPreview(plan);
+ assert.equal((html.match(/<i><\/i>/g)||[]).length,11);
+ assert.ok(html.includes('data-mfw-shape-role="MID" data-count="4"'));
+ assert.ok(html.includes('data-mfw-shape-role="FWD" data-count="2"'));
+ const select={value:'high'},label={dataset:{mfwTacticBase:'low'},querySelector:()=>select},preview={dataset:{mfwShape:'4-3-3'}},summary={dataset:{},classList:{toggle:(k,v)=>summary.invalid=v}};
+ const status={textContent:'2 pending edits',dataset:{mfwCxPending:'true'},classList:{contains:()=>true}};
+ const host={querySelectorAll:()=>[label],querySelector:q=>q==='[data-mfw-formation-preview]'?preview:summary};
+ refreshTacticPresentation(host,plan,status);
+ assert.equal(label.dataset.mfwTacticPending,'true');
+ assert.ok(preview.outerHTML.includes('data-mfw-shape="4-4-2"'));
+ assert.equal(summary.textContent,status.textContent);assert.equal(summary.invalid,true);
+ select.value='low';status.dataset.mfwCxPending='false';status.classList.contains=()=>false;
+ refreshTacticPresentation(host,plan,status);
+ assert.equal(label.dataset.mfwTacticPending,'false');
+ assert.equal(summary.dataset.mfwCxPending,'false');assert.equal(summary.invalid,false);
+ assert.equal(JSON.stringify(plan),before);
+});
