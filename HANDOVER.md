@@ -1,3 +1,7 @@
+# CPX-03 — Recruitment alternatives
+
+Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-03.md). Existing Squad page compares up to one actual academy/free/paid offer, conservative wage and fee forecast, internal priority, direct existing player routes. Five detached checks passed; integration tests added, full CI/browser pending. Build cpx03. Next CPX-04: decision impact in existing views. Test only.
+
 # CPX-02 — Squad Intelligence
 Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-02.md). [Evidence](docs/advanced-evolution-ii/cpx-02-evidence.json). 25 actual formation/country combinations; coverage, bench alternatives, natural depth and positional OVR. Existing Home Squad tile opens existing role filter, roster summary shows eligible XI and reserves. CPX-01 single growth note retained. Build cpx02. Full CI/browser pending. Next CPX-03: eligible affordable academy/free/paid alternatives against identified role. No new engine or save changes; production HOLD.
 
