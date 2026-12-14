@@ -195,7 +195,16 @@ def desktop_secondary(p,method):
  for key in ('match:section:r24-formation','match:section:ax02-plan','match:section:ax02-opponent'):
   section(p,d.locator('[data-r251032-page-button="'+key+'"]'),method)
   visit(key)
- close_cpx_details(p,method)
+ # The optional recruitment action is at the end of the opponent page.
+ # A real click must reach Market without forcing a hidden control.
+ market=d.locator('[data-r251032-page="match:section:ax02-opponent"] .r23-market-link [data-r23-tab="market"]:visible')
+ if market.count():
+  getattr(market.first,method)()
+  p.locator('[data-r2482-screen="market"]').wait_for()
+  d.wait_for(state='hidden')
+  visit('opponent-market-action')
+ else:
+  close_cpx_details(p,method)
  navigate(p,'squad',method)
  getattr(p.locator('[data-ax03-open]:visible'),method)()
  visit('squad-analysis');close_cpx_details(p,method)

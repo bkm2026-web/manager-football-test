@@ -1,3 +1,7 @@
+# CPX-07E — Content visibility and scroll
+
+Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-07E-CONTENT-VISIBILITY.md). Scoped natural-height pages and existing scroll owner for plan/opponent/training; removed nested readiness scroll only there. Isolated Chromium 8/8; actual last-player and optional Market action integrated into existing journeys. Previous 07B integrated PASS; newer practical CI pending. Test only.
+
 # CPX-07D — Content calibration
 
 Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-07D-CONTENT-CALIBRATION.md). CPX-07B exact integrated run SUCCESS; 430/430 +19/19, 16/16 profiles, 24/24 mobile list share and 16/16 desktop useful area. Training 1-3 columns and profile facts 1-2 columns use actual width. Isolated Chromium 5/5 PASS; full game CI pending. Corrected observer's false dialog geometry comparison and desktop profile locator. Remaining training/opponent clipping candidates require actual validation. Test only.

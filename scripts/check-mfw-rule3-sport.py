@@ -100,7 +100,9 @@ try:
     after_preset=raw(p)
     review=training.locator('[data-ax04-review]')
     review.locator('summary').tap()
-    player=review.locator('[data-ax04-player]').first
+    # The final readiness row must be reachable through the actual page
+    # scroller, not only the first row in a nested fixed-height roster.
+    player=review.locator('[data-ax04-player]:visible').last
     pid=player.get_attribute('data-ax04-player')
     player.locator('[data-r24121-context="player"]').tap()
     profile=p.locator(f'dialog[data-r24112-key="squad:player:{pid}"][open]')

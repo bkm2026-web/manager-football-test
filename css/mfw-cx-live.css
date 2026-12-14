@@ -3156,3 +3156,20 @@ html:root body.mf-manager-only #r23-panel .r24114-player-table.r23-player-list{
  scroll-padding-block-start:calc(var(--mfw-player-head,26px) + 3px);
  scroll-padding-block-end:3px;
 }
+
+/* CPX-07E: long analysis and training content belongs to the existing page
+   scroller. Do not apply to the team/pitch, academy or finance list layouts. */
+html:root body.mf-manager-only #r23-panel dialog[data-mfw-match-prep][open]>.mfw-match-prep-tabs:not(.mfw-prep-team-active)>.r251032-pages-body:has(>.r251032-page:not([hidden]):is([data-r251032-page="match:section:ax02-plan"],[data-r251032-page="match:section:ax02-opponent"])){
+ min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;scroll-padding-block:6px;overscroll-behavior-y:contain;
+}
+html:root body.mf-manager-only #r23-panel dialog[data-mfw-match-prep][open]>.mfw-match-prep-tabs:not(.mfw-prep-team-active)>.r251032-pages-body>.r251032-page:not([hidden]):is([data-r251032-page="match:section:ax02-plan"],[data-r251032-page="match:section:ax02-opponent"]),
+html:root body.mf-manager-only #r23-panel dialog[data-r24112-key="squad:team-actions"][open] [data-r251032-page="squad:section:r24101-training"]:not([hidden]){
+ display:block!important;box-sizing:border-box;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+}
+html:root body.mf-manager-only #r23-panel dialog[data-mfw-match-prep][open]>.mfw-match-prep-tabs:not(.mfw-prep-team-active)>.r251032-pages-body>.r251032-page:not([hidden]):is([data-r251032-page="match:section:ax02-plan"],[data-r251032-page="match:section:ax02-opponent"])>.r23-card,
+html:root body.mf-manager-only #r23-panel dialog[data-r24112-key="squad:team-actions"][open] [data-r251032-page="squad:section:r24101-training"]:not([hidden]) :is(#r24101-training,.mfw110-week,.mfw-ax04-review,.mfw-ax04-roster){
+ box-sizing:border-box;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;flex:0 0 auto!important;overflow:visible!important;
+}
+html:root body.mf-manager-only #r23-panel dialog[data-r24112-key="squad:team-actions"][open] [data-r251032-pages="sections:squad:team-actions"]>.r251032-pages-body:has(>[data-r251032-page="squad:section:r24101-training"]:not([hidden])){
+ min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;scroll-padding-block:6px;overscroll-behavior-y:contain;
+}
