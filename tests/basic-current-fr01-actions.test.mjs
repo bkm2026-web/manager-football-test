@@ -226,3 +226,34 @@ test('DESIGN-03: canvas preserves actual frame positions, number, ball, score an
  draw({...p,frames:[]},0);
  assert.equal(nodes['[data-mfw109-progress]'].textContent,'0/0');
 });
+
+test('DESIGN-04: saved scoreboard and replay are distinguished, home/away identity and controls preserved',()=>{
+ const source=section('function spatialBoard(','function mountSpatial(');
+ const board=new Function('C','BRAND','brandMark','tr','esc','spatialSpeed','spatialFocus','spatialWatch',source+';return spatialBoard;')({USER:'user'},'MFW',()=>'<i>MFW</i>',(ro,en)=>en,s=>String(s).replaceAll('<','&lt;').replaceAll('"','&quot;'),2,false,'all');
+ const m={home:{id:'rival',name:'Rival <FC>'},away:{id:'user',name:'My FC'}};
+ for(const [t,phase,key,progress] of [[0,'LIVE','live',0],[45,'HALF-TIME','half',50],[90,'FULL-TIME','final',100]]){
+  const html=board({},m,[2,1],phase,t);
+  assert.ok(html.includes('data-mfw-saved-minute="'+t+'" data-mfw-score-phase="'+key+'" style="--mfw-saved-progress:'+progress+'%"'));
+  assert.ok(html.includes('data-mfw-score-team="away" data-mfw-score-own="true"'));
+  assert.ok(html.includes('data-mfw-score-team="home" data-mfw-score-own="false"'));
+  assert.ok(html.includes('Rival &lt;FC>'));
+  assert.ok(html.includes('title="Saved score">2 – 1'));
+  assert.ok(html.includes('class="mfw109-replay-tag" aria-hidden="true">Replay'));
+  for(const key of ['data-mfw109-pitch','data-mfw109-frame','data-mfw109-result','data-mfw109-play','data-mfw109-speed','data-mfw109-restart','data-mfw109-watch="all"','data-mfw109-watch="highlights"','data-mfw109-focus','data-mfw109-progress'])assert.ok(html.includes(key),key);
+ }
+});
+test('DESIGN-04: comparative mini-bars never invent data or equal shares',()=>{
+ const source=section('function ax01Snapshot(','function ax01Flow(');
+ const view=new Function('tr',source+';return ax01Snapshot;')((ro,en)=>en);
+ const stats={home:{shots:3,onTarget:0,possession:60},away:{shots:1,onTarget:0,possession:40}};
+ const snapshot=JSON.stringify(stats),html=view({},stats,30,'away');
+ assert.ok(html.includes('data-mfw-own-side="away"'));
+ assert.ok(html.includes('data-ax01-metric="shots" data-home="3" data-away="1" data-mfw-comparable="true" style="--mfw-home-share:75%"'));
+ assert.ok(html.includes('data-ax01-metric="onTarget" data-home="0" data-away="0" data-mfw-comparable="false"><small>On target</small><b>0 – 0'));
+ assert.ok(html.includes('data-ax01-metric="possession" data-home="60" data-away="40" data-mfw-comparable="true" style="--mfw-home-share:60%"'));
+ const kickoff=view({},stats,0,'home');
+ assert.ok(kickoff.includes('data-ax01-metric="possession" data-home="" data-away="" data-mfw-comparable="false"><small>Est. possession</small><b>—'));
+ const missing=view({},{home:{shots:NaN,onTarget:-1},away:{shots:1,onTarget:2}},10,'home');
+ assert.ok(!missing.includes('style="--mfw-home-share:'));
+ assert.equal(JSON.stringify(stats),snapshot);
+});

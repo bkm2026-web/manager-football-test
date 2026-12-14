@@ -1,3 +1,10 @@
+# DESIGN-04 — Live match broadcast and command polish
+Date: 2026-12-14. Test only; base 47b9c8c35b5c82e35de7e9ae95ff282ca52a0441. See [detailed handover](docs/advanced-evolution-ii/HANDOVER-DESIGN-04-MATCH-LIVE.md). Continues [DESIGN-03](docs/advanced-evolution-ii/HANDOVER-DESIGN-03-PITCH.md).
+
+Saved checkpoint vs recorded replay separated visually; actual shot/on-target/estimated-possession shares, clear own-side identity, softer controls and timeline. No new engine, save or layout changes. Two targeted executable regressions and JS parse PASS; PWA integrity regenerated. Browser/mobile validation and full CI pending. Production HOLD.
+
+---
+
 # DESIGN-02 — Studio detail system / filters and player data
 Date: 2026-12-14. Test only. Base e70317af437828555f04f61945700c8306547fb7; production HOLD.
 
