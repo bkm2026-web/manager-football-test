@@ -557,7 +557,14 @@ try:
     assert promoted['rev']==model['rev']+1 and promoted['youth']==model['youth']-1 and promoted['senior']==model['senior']+1
     assert promoted['wage']==model['wage'] and promoted['expires']==model['expires'] and promoted['finance']==model['finance'] and promoted['history']
     assert raw(p)[1:]==before[1:]
-    academy.locator('[data-r251032-page-button="history"]').tap()
+    # The promotion receipt must not expand the navigation's auto column.
+    receipt=academy.locator('.mfw-cpx-receipt')
+    receipt.wait_for(state='attached')
+    assert academy.locator('.mfw-rule3-academy-head .mfw-cpx-receipt').count()==0
+    history=academy.locator('[data-r251032-page-button="history"]')
+    h.in_view(h.geometry(history),'History after promotion')
+    assert history.evaluate("e=>{const r=e.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!h&&e.contains(h)}"),'History hit target after promotion'
+    history.tap()
     grad=academy.locator(f'[data-ax07-graduate="{ident}"]');grad.wait_for()
     assert grad.get_attribute('data-in-squad')=='true'
     p.screenshot(path=str(out.parent/(lang+'-ax07-graduate.png')))

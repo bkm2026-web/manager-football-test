@@ -1,3 +1,7 @@
+# CPX-06D — Academy promotion and Campus route
+
+Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-06D-ACADEMY-CAMPUS.md). CPX-06C 426/426 + 19/19 passed; 14/16 UI profiles passed, mobile 70/30 21/21 and desktop useful area 14/14 measured. Corrected receipt placement and exact Campus parent/child route; two isolated executable tests PASS. Integrated acceptance pending. Test only.
+
 # CPX-06C — One Squad Analysis workspace
 
 Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-06C-SQUAD-ANALYSIS.md). CPX-06B full regression and inventory passed: 425/425 + 19/19, browser still in progress at inspection. Removed unintended recruitment subpage in existing analysis; original links preserved, direct first recommendation and caller-focus checks. Detached executable and syntax checks PASS. Build cpx06c. Test only; integrated CI, 70/30 and physical-device acceptance pending.

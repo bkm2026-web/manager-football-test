@@ -1136,6 +1136,19 @@ function cpxScrollWithinWorkspace(target){
   else if(t.bottom>bottom-2)owner.scrollTop+=t.bottom-bottom+2;
  }
 }
+// CPX-06D: open the real Campus parent first. The same building control
+// used by a player establishes the native origin and the exact child route.
+// Never leave an invisible open child blocking its visible parent.
+function cpxOpenCampusFacility(campus,facility,key){
+ if(!campus||!facility)return false;
+ campus._mfwOpen?.();
+ if(!campus.open||!campus.getClientRects().length)return false;
+ const marker=[...campus.querySelectorAll('[data-campus-launcher]')].find(b=>b.dataset.campusLauncher==='facility-'+key&&b.getClientRects().length&&!b.disabled);
+ if(marker){marker.click();}else facility._mfwOpen?.();
+ if(facility.open&&facility.getClientRects().length)return true;
+ if(facility.open)facility.close();
+ return false;
+}
 function openContext(kind,options={}){
  const s=current?.state;if(!s)return;
  const destination=fr01ContextDestination(kind);if(!destination)return;
@@ -1166,7 +1179,11 @@ function openContext(kind,options={}){
   // CPX-06: use the existing exact facility or project destination, then
   // retain native modal Back and the normal Campus overview as fallback.
   const id=String(options.id||'');
-  if(id.startsWith('facility:')&&focus(dialog('club:facility:'+id.slice(9))))return;
+  const campus=panel.querySelector('[data-r246-club] > .r24112-dialog');
+  if(id.startsWith('facility:')){
+   const key=id.slice(9),facility=dialog('club:facility:'+key);
+   if(cpxOpenCampusFacility(campus,facility,key))return;
+  }
   if(id.startsWith('project:')){
    const project=[...panel.querySelectorAll('[data-r259-project]')].find(el=>el.dataset.r259Project===id.slice(8));
    if(project&&focus(project))return;
@@ -2171,6 +2188,21 @@ function cpxCaptureDecision(before,action){
   if(effects.length)cpxDecisionReceipt={state:current.state,session,tab,effects};
  }catch(_){/* Optional feedback cannot turn a committed action into a failure. */}
 }
+// CPX-06D: confirmations belong to the active content, never to the
+// academy's intrinsic-width navigation header or its grid track sizing.
+function cpxMountReceipt(screen,host,heading,note){
+ if(host){host.prepend(note);return true;}
+ const academy=screen.querySelector('#r252-academy .mfw-rule3-academy-tabs');
+ if(academy&&academy.getClientRects().length){
+  const active=academy.querySelector(':scope > .r251032-pages-body > .r251032-page:not([hidden])');
+  if(active){
+   const scroll=active.querySelector('.mfw-rule3-player-scroll');
+   (scroll||active).prepend(note);return true;
+  }
+ }
+ if(heading){heading.after(note);return true;}
+ return false;
+}
 function cpxShowDecisionReceipt(){
  try{
   const r=cpxDecisionReceipt;if(!r||r.state!==current?.state||r.session!==session||r.tab!==tab||error||stale)return;
@@ -2182,7 +2214,7 @@ function cpxShowDecisionReceipt(){
   const label=tr('Salvat: ','Saved: '),lines=r.effects.map(cpxDecisionCopy);
   note.textContent=label+lines.slice(0,3).join(' · ');note.title=label+lines.join(' · ');
   note.style.cssText='margin:2px 0;max-width:100%;font-size:0.78rem;line-height:1.2;overflow-wrap:anywhere;';note.setAttribute('aria-label',note.title);
-  if(host)host.prepend(note);else h.after(note);
+  cpxMountReceipt(screen,host,h,note);
  }catch(_){/* A receipt is supplementary; navigation must remain available. */}
 }
 function financialDecisionText(f,out=null){

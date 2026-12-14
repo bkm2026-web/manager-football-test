@@ -45,3 +45,24 @@ test('CPX-06C: recruitment remains first in existing analysis; original actions 
  assert.ok(workspace.includes('if(singleIdentity(d,content)||singleSquadAnalysis(d,content))continue;'));
  assert.ok(css.includes('dialog.r24112-dialog.mfw-cpx-squad-analysis[open]>.r24112-dialog-content'));
 });
+
+test('CPX-06D: academy receipt stays within active content rather than navigation',()=>{
+ const start=ui.indexOf('function cpxMountReceipt('),end=ui.indexOf('function cpxShowDecisionReceipt(',start);
+ const mount=new Function(ui.slice(start,end)+';return cpxMountReceipt;')();
+ const calls=[],note={},scroll={prepend:n=>calls.push(['scroll',n])},active={querySelector:q=>scroll,prepend:n=>calls.push(['page',n])};
+ const academy={getClientRects:()=>[1],querySelector:q=>active},screen={querySelector:q=>academy},heading={after:n=>calls.push(['heading',n])},host={prepend:n=>calls.push(['modal',n])};
+ assert.equal(mount(screen,null,heading,note),true);assert.deepEqual(calls.pop(),['scroll',note]);
+ active.querySelector=()=>null;assert.equal(mount(screen,null,heading,note),true);assert.deepEqual(calls.pop(),['page',note]);
+ assert.equal(mount(screen,host,heading,note),true);assert.deepEqual(calls.pop(),['modal',note]);
+ academy.getClientRects=()=>[];assert.equal(mount(screen,null,heading,note),true);assert.deepEqual(calls.pop(),['heading',note]);assert.equal(mount(screen,null,null,note),false);
+});
+test('CPX-06D: facility uses visible parent, actual marker and closes invisible child',()=>{
+ const start=ui.indexOf('function cpxOpenCampusFacility('),end=ui.indexOf('function openContext(',start);
+ const open=new Function(ui.slice(start,end)+';return cpxOpenCampusFacility;')();
+ const calls=[],child={open:false,visible:true,getClientRects(){return this.visible?[1]:[];},close(){this.open=false;calls.push('close');},_mfwOpen(){this.open=true;calls.push('fallback');}};
+ const marker={dataset:{campusLauncher:'facility-training'},getClientRects:()=>[1],click(){assert.ok(parent.open);child.open=true;calls.push('marker');}};
+ const parent={open:false,visible:true,getClientRects(){return this.visible?[1]:[];},_mfwOpen(){this.open=true;calls.push('parent');},querySelectorAll:()=>[marker]};
+ assert.equal(open(parent,child,'training'),true);assert.deepEqual(calls.splice(0),['parent','marker']);
+ child.visible=false;assert.equal(open(parent,child,'training'),false);assert.equal(child.open,false);assert.deepEqual(calls.splice(0),['parent','marker','close']);
+ parent.visible=false;assert.equal(open(parent,child,'training'),false);assert.deepEqual(calls.splice(0),['parent']);assert.equal(open(null,child,'training'),false);
+});

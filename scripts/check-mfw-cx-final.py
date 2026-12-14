@@ -291,7 +291,10 @@ try:
         if tile=='campus':
          assert route.startswith(('facility:','project:')),route
          if route.startswith('facility:'):
-          p.locator('dialog[data-r24112-key="club:'+route+'"][open]').wait_for()
+          facility=p.locator('dialog[data-r24112-key="club:'+route+'"][open]')
+          facility.wait_for()
+          assert facility.locator(':scope > header > button').is_visible()
+          assert p.locator('dialog[open]:has(.mfw-campus-actions)').count()>=1
          else:
           p.locator('dialog[data-r24112-key="club:r259:projects"][open] [data-r259-project="'+route.split(':',1)[1]+'"]:visible').wait_for()
          close_cpx_details(p,method)
