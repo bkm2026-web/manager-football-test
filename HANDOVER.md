@@ -1,3 +1,10 @@
+# CX-MATCH-01 — Horizontal pitch density correction
+Date: 2026-12-14. Test only. Base 74a9a02e68bba7a5a65eee5f290e443fb8f7edc2; production HOLD.
+
+Owner's Android screenshot 08:25 confirms direct tabs and roster are visible after layoutfix1, but the four stacked pitch rows overlap, OVR wraps, and GK is clipped. Prior focused short-dialog and full-career regression steps succeeded on layoutfix1. Match Day now reverses the existing position rows into four horizontal columns (GK, DEF, MID, FWD), uses compact single-line labels and OVR markers without duplicate energy, and retains full accessible marker names. The readiness data remains accessible through the compact XI energy button. The formation control, recommend XI and readiness control share a single 44px toolbar. Existing player table and selection commands are unchanged. Compact pitch markers are smaller than 44px to fit five players in a line; 44px roster rows provide the alternative interaction. No changes to engine or career schema. PWA suffix pitchfix1; hashes and JS syntax verified. Added geometry checks for eleven visible non-overlapping markers at prior mobile and desktop sizes. Full browser run and Android acceptance pending.
+
+---
+
 # CX-MATCH-01 layout hotfix — 14 December 2026
 Test only. Base d5afed6841aabd46b335eff6238bb54f9e4bddd8; production HOLD.
 

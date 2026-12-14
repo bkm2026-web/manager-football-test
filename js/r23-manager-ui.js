@@ -1416,9 +1416,26 @@ function cx3FinanceLedger(screen,s){
   const recommend=native.querySelector('[data-r23-act="recommend"]'),controls=node('div','mfw-prep-team-controls');controls.append(formation);if(recommend){recommend.textContent=tr('Recomandă XI','Recommend XI');controls.append(recommend);}
   const readiness=host.querySelector('[data-ax02-readiness]'),summary=node('div','mfw-prep-readiness');
   if(readiness){const values=readiness.dataset;summary.textContent=tr('Energie XI','XI energy')+' '+(values.energy?values.energy+'%':'—')+' · '+tr('Sub 70%','Below 70%')+' '+values.low+' · '+tr('Indisponibili XI','XI unavailable')+' '+values.blocked;}
-  const extra=node('details','mfw-prep-readiness-extra');extra.append(node('summary','',tr('Detalii pregătire','Readiness details')));
+  // Landscape pitch: four position columns, compact markers. Full metrics
+  // remain in the squad table and the marker's accessible name.
+  formation.firstElementChild?.classList.add('mfw-prep-sr-only');
+  formation.querySelector('select')?.setAttribute('aria-label',tr('Formație','Formation'));
+  pitch.classList.add('mfw-prep-horizontal-pitch');
+  pitch.append(...[...pitch.children].reverse());
+  for(const marker of pitch.querySelectorAll('[data-r24120-xi]')){
+   const i=Number(marker.dataset.r24120Xi),p=players.find(v=>v.id===xi[i]);if(!p)continue;
+   const label=[p.name,role(roles[i]),M.positionQuality(p,roles[i])+' OVR',Math.round(p.energy)+'%'].join(' · ');
+   marker.setAttribute('aria-label',label);marker.title=label;
+  }
+  const extra=node('section','mfw-prep-readiness-extra');extra.hidden=true;
+  const detailTitle=node('h3','',tr('Pregătirea lotului','Squad readiness'));
+  extra.append(detailTitle,summary);
   for(const n of [...host.childNodes])if(n!==pitch&&n!==native&&n!==bench&&n!==formation&&!(n.nodeType===1&&n.matches('h2')))extra.append(n);
-  left.append(controls,summary,pitch,extra);
+  const values=readiness?.dataset||{},warnings=Number(values.low||0)+Number(values.blocked||0);
+  const info=node('button','r23-btn mfw-prep-readiness-toggle','XI '+(values.energy?values.energy+'%':'—')+(warnings?' · !':''));
+  info.type='button';info.title=summary.textContent;info.setAttribute('aria-expanded','false');info.setAttribute('aria-label',tr('Detalii pregătire','Readiness details')+' · '+summary.textContent);
+  info.addEventListener('click',()=>{extra.hidden=!extra.hidden;info.setAttribute('aria-expanded',String(!extra.hidden));if(!extra.hidden)extra.scrollTop=0;});
+  controls.append(info);left.append(controls,pitch,extra);
   const titlebar=node('div','mfw-prep-roster-title'),title=node('b',''),clear=node('button','r23-btn',tr('Tot lotul','Full squad'));
   clear.type='button';clear.dataset.mfwPrepClear='';titlebar.append(title,clear);
   const header=node('div','mfw-prep-roster-columns');header.setAttribute('aria-hidden','true');

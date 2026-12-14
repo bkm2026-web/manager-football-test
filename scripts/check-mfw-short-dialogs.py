@@ -124,6 +124,12 @@ try:
      assert geom['body']['height']>=85 and geom['body']['top']>=geom['tabs']['bottom']-1 and geom['body']['bottom']<=geom['dialog']['bottom']+1,geom
      assert geom['list']['height']>=44 and geom['row']['top']>=geom['list']['top']-1 and geom['row']['bottom']<=geom['list']['bottom']+1 and geom['scroll']=='auto',geom
      assert geom['pitch']['width']>80 and geom['list']['width']>100 and geom['pitch']['left']<geom['list']['left'],geom
+     # Physical Android report: all eleven pitch tokens must stay inside
+     # their own column, without overlapping or wrapping the OVR number.
+     pitch_check=roster.locator('.mfw-prep-horizontal-pitch').evaluate("""e=>{const box=x=>{const r=x.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}};const pitch=box(e),pane=box(e.parentElement),markers=[...e.querySelectorAll('[data-r24120-xi]')],rects=markers.map(box),inside=rects.every(r=>r.left>=pitch.left-1&&r.right<=pitch.right+1&&r.top>=pitch.top-1&&r.bottom<=pitch.bottom+1),overlap=rects.some((r,i)=>rects.slice(i+1).some(q=>Math.min(r.right,q.right)-Math.max(r.left,q.left)>1&&Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top)>1)),nowrap=markers.every(m=>getComputedStyle(m.querySelector('.r24120-pitch-number')).whiteSpace==='nowrap'),positions=[...e.children].map(c=>c.querySelector('[data-r254-position]')?.dataset.r254Position);return {count:markers.length,inside,overlap,nowrap,positions,pitch,pane}}""")
+     assert pitch_check['count']==11 and pitch_check['inside'] and not pitch_check['overlap'] and pitch_check['nowrap'],pitch_check
+     assert pitch_check['positions']==['GK','DEF','MID','FWD'],pitch_check
+     assert pitch_check['pitch']['bottom']<=pitch_check['pane']['bottom']+1,pitch_check
      p.screenshot(path=str(out.parent/f'cxmatch-layout-{lang}-{vw}x{vh}.png'))
     p.set_viewport_size({'width':w,'height':he})
     expected_roster=p.evaluate("""k=>{const C=MFR23Career,M=MFR23Match,s=C.unpack(localStorage.getItem(k));return Object.fromEntries(C.user(s).players.map(v=>[v.id,{ovr:M.quality(v),energy:Math.round(v.energy)}]));}""",h.SLOT_KEYS[0])

@@ -1,3 +1,9 @@
+# CX-MATCH-01 — Teren compact landscape · 14 decembrie 2026
+
+Teren pe orizontală cu patru coloane, marcaje compacte fără suprapuneri, OVR pe un singur rând, energia în tabel și detalii la apăsarea indicatorului XI. Bară unică de 44px pentru formație, recomandare și pregătire. Motorul și salvările neschimbate. Test only.
+
+---
+
 # CX-MATCH-01 layout hotfix — 14 December 2026
 
 Fix stretched Match Day tabs and collapsed roster by isolating layout and assigning the tab band a fixed 44px height. Remaining content is independently bounded and scrollable. No game engine or save changes. Test only.
