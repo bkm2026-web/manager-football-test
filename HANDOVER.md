@@ -1,3 +1,10 @@
+# CX-FLOW-05 — explicit finance deadline selection on paired desktop
+Date: 2026-12-14. Test only. Base 724473e2ca349f3595a1fe5f52ca11e00bd8e5a8; production HOLD.
+
+CI #101 static 4/4, current career 377/377, legacy 19/19 PASS; browser job remains running at inspection, with failed short-dialog and landscape steps; detailed browser log not yet accessible. #102 pending at inspection. No claim that archived AI navigation is fixed or that those failures arise from Finance. Source review identified a separate definite selection inconsistency: in paired desktop Finance both overview and ledger pages remain visible, while MFWWorkspace.reveal only selects hidden pages. Explicit finance deadline previously relied on reveal and could retain the ledger as active. Route through existing financeOverview selector first for both summary and deadline; deadline uses existing contextual focus without subsequent summary scroll reset. Legacy fallback retained. No new action, data or navigation level. Actual-click progressed-career test now deliberately leaves ledger selected before explicit calendar deadline on both layouts. Two extracted function checks (existing overview and new paired deadline), JavaScript parsing, prior asset hash/signature and new icon/alias alignment passed; full browser/CI not yet run on this commit. Update release suffix flow5 and worker inventory of 79 assets. No changes to gameplay, finances calculations, career storage, cloud or production. Next: inspect actual CI #101/#102 detailed failures before claiming any fix or proceeding to Advanced. Physical Android, live Google and explicit owner acceptance remain open.
+
+---
+
 # CX-FLOW-04 — reconcile navigation contracts and measured acceptance
 Date: 2026-12-14. Test only. Base 952ae77851a98c7b9b63f57705c4da6c9faa4170; production HOLD.
 

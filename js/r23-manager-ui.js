@@ -1021,12 +1021,16 @@ function fr01RevealFocus(el){
 // CX-FLOW-02: ordinary Finance entry means cash overview, not the last
 // ledger page or an automatically scrolled due-date detail. Explicit alerts
 // still use the existing due-date context. Select only presentation state.
-function financeOverview(){
+function financeOverview(focusDue=false){
  const screen=panel.querySelector('.r2482-screen[data-r2482-screen="finance"]');
  const summary=screen?.querySelector('.r24120-finance-summary');if(!summary)return false;
  const layout=screen.querySelector('[data-r251032-pages="finance:main"]');
  layout?._mfwSelectPage?.('0');
  root.MFWWorkspace?.reveal(summary);
+ // Both panes are visible on desktop, so reveal() alone does not select
+ // the overview when the ledger was last active. Select it above, then
+ // preserve the explicit deadline focus instead of resetting to the heading.
+ if(focusDue){const due=summary.querySelector('[data-r24121-due]');if(due&&fr01RevealFocus(due))return true;}
  const page=summary.closest('.r251032-page'),body=layout?.querySelector(':scope > .r251032-pages-body');
  for(const el of [body,page,summary,screen])if(el)el.scrollTop=0;
  const title=summary.querySelector('h2')||summary;title.tabIndex=-1;title.focus({preventScroll:true});
@@ -1053,7 +1057,7 @@ function openContext(kind,options={}){
  if(kind==='player'&&focus(dialog('squad:player:'+options.id)))return;
  if(kind==='offer'&&focus(dialog('market:'+marketView+':offer:player:'+options.id)))return;
  if(kind==='captain'&&focus(panel.querySelector('[data-r247d-captain]')||panel.querySelector('#r24101-tools')))return;
- if(kind==='finance'&&options.id==='summary'&&financeOverview())return;
+ if(kind==='finance'&&financeOverview(options.id!=='summary'))return;
  if(kind==='finance'&&focus(panel.querySelector('[data-r24121-due]')||panel.querySelector('[data-r24-finance] > h2')||panel.querySelector('[data-r24-finance]')))return;
  if(kind==='sponsor'&&focus(panel.querySelector('[data-r246-sponsor] > .r24112-dialog')||panel.querySelector('[data-r246-sponsor]')))return;
  if(kind==='campus'&&focus(panel.querySelector('[data-r246-club] > .r24112-dialog')||panel.querySelector('[data-r246-club]')))return;

@@ -493,6 +493,10 @@ try:
     if header.is_visible():
      getattr(header,method)()
      host=finance_overview()
+    # Deliberately leave the ledger selected on both mobile and paired desktop.
+    host=p.locator('[data-r251032-pages="finance:main"]')
+    section(p,host.locator('[data-r251032-page-button="1"]'),method)
+    assert host.locator('[data-r251032-page-button="1"]').get_attribute('aria-selected')=='true'
     navigate(p,'table',method)
     getattr(p.locator('[data-mfw129-action="section"][data-mfw129-value="calendar"]'),method)()
     getattr(p.locator('[data-mfw129-action="view"][data-mfw129-value="deadlines"]'),method)()
