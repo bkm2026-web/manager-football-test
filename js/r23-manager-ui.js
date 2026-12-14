@@ -1203,7 +1203,14 @@ function compactPrematch(main,controls){
  // dialog and every analysis/club section. The former direct XI shortcut is redundant.
  decorate(prepButton,'prepare',tr('Pregătire','Preparation'));prepButton.setAttribute('aria-haspopup','dialog');grid.append(prepButton);controls.append(prepDialog);prep.remove();
  const prepStrip=prepDialog.querySelector(':scope > .r24112-dialog-content > .r24112-strip');if(prepStrip){const priority=['#ax02-opponent','#ax02-plan','#r24-formation'].map(sel=>prepStrip.querySelector(':scope > '+sel)).filter(Boolean);prepStrip.prepend(...priority);}
- prepDialog.setAttribute('aria-label',tr('Pregătire meci','Match preparation'));prepDialog.querySelector(':scope > header > h2').textContent=tr('Pregătire meci','Match preparation');
+ prepDialog.dataset.mfwMatchPrep='';
+ prepDialog.setAttribute('aria-label',tr('Ziua meciului','Match day'));prepDialog.querySelector(':scope > header > h2').textContent=tr('Ziua meciului','Match day');
+ const prepActions=document.createElement('div');prepActions.className='mfw-prep-play-actions';
+ for(const [key,label,original] of [['play',tr('Joacă 2D','Play 2D'),play],['simulate',tr('Simulează','Simulate'),sim]]){
+  const b=document.createElement('button');b.type='button';b.className='r23-btn'+(key==='play'?' r23-primary':'');b.dataset.mfwPrepAction=key;b.textContent=label;b.disabled=original.disabled;
+  b.addEventListener('click',()=>{if(storageBusy||original.disabled||!original.isConnected)return;compactOpen=null;prepDialog.close();original.click();});prepActions.append(b);
+ }
+ prepDialog.querySelector(':scope > header').insertBefore(prepActions,prepDialog.querySelector(':scope > header > .r251042-dialog-brand'));
 
  const assistant=launch('assistant','');
  const shortMode=v=>v==='auto'?'Basic':v==='semi'?'Medium':'Advanced';
@@ -1394,9 +1401,63 @@ function cx3FinanceLedger(screen,s){
  select.addEventListener('change',()=>{page=0;renderPage();});prev.addEventListener('click',()=>{page--;renderPage();});next.addEventListener('click',()=>{page++;renderPage();});
  renderPage();
 }
+
+ // CX-MATCH-01: an actual roster next to the pitch. Native XI selects remain
+ // the authoritative eligibility and command source; no extra sporting writes.
+ function matchPrepRoster(pitch,s){
+  const host=pitch.parentElement,formation=host.querySelector(':scope > label:has([data-r23-formation])'),native=host.querySelector(':scope > .r23-xi-details'),bench=host.querySelector(':scope > .r24120-bench');
+  if(!native||!formation)return false;
+  const c=cupActive(s),xi=c?.lineup||s.lineup,plan=c?.plan||s.tactics,roles=M.shapeRoles(M.shapeOf(plan)),players=C.user(s).players,q=C.squad(s);
+  const key=slotId+':'+(c?.kind||'league'),saved=nativeTactics.get(key)||{page:0,slot:null,scroll:[]};nativeTactics.set(key,saved);
+  if(!Number.isInteger(saved.slot)||saved.slot<0||saved.slot>=xi.length)saved.slot=null;
+  const node=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=String(txt);return e;};
+  const layout=node('div','mfw-prep-roster-layout'),left=node('section','mfw-prep-pitch-pane'),right=node('section','mfw-prep-roster-pane');
+  layout.dataset.mfwPrepRoster='';right.setAttribute('aria-label',tr('Lot și comparație','Squad and comparison'));
+  const recommend=native.querySelector('[data-r23-act="recommend"]'),controls=node('div','mfw-prep-team-controls');controls.append(formation);if(recommend){recommend.textContent=tr('Recomandă XI','Recommend XI');controls.append(recommend);}
+  const readiness=host.querySelector('[data-ax02-readiness]'),summary=node('div','mfw-prep-readiness');
+  if(readiness){const values=readiness.dataset;summary.textContent=tr('Energie XI','XI energy')+' '+(values.energy?values.energy+'%':'—')+' · '+tr('Sub 70%','Below 70%')+' '+values.low+' · '+tr('Indisponibili XI','XI unavailable')+' '+values.blocked;}
+  const extra=node('details','mfw-prep-readiness-extra');extra.append(node('summary','',tr('Detalii pregătire','Readiness details')));
+  for(const n of [...host.childNodes])if(n!==pitch&&n!==native&&n!==bench&&n!==formation&&!(n.nodeType===1&&n.matches('h2')))extra.append(n);
+  left.append(controls,summary,pitch,extra);
+  const titlebar=node('div','mfw-prep-roster-title'),title=node('b',''),clear=node('button','r23-btn',tr('Tot lotul','Full squad'));
+  clear.type='button';clear.dataset.mfwPrepClear='';titlebar.append(title,clear);
+  const header=node('div','mfw-prep-roster-columns');header.setAttribute('aria-hidden','true');
+  [tr('Jucător','Player'),tr('Post','Pos'),'OVR',tr('Energie','Energy'),tr('Formă','Form'),tr('Statut','Status')].forEach(t=>header.append(node('span','',t)));
+  const list=node('div','mfw-prep-roster-scroll');list.setAttribute('role','list');list.setAttribute('aria-label',tr('Jucători pentru selecție','Players for selection'));
+  right.append(titlebar,header,list);layout.append(left,right);
+  native.hidden=true;native.classList.add('mfw-prep-native');for(const sel of native.querySelectorAll('[data-r23-xi]'))sel.dataset.r251031Native='';
+  host.replaceChildren(layout,native);
+  const selects=[...native.querySelectorAll('[data-r23-xi]')],order=['GK','DEF','MID','FWD'];
+  function highlight(){for(const b of pitch.querySelectorAll('[data-r24120-xi]'))b.setAttribute('aria-pressed',String(Number(b.dataset.r24120Xi)===saved.slot));}
+  function choose(i){saved.slot=i; saved.rosterScroll=0;renderRows();list.scrollTop=0;highlight();}
+  function renderRows(){
+   const i=saved.slot,sel=i===null?null:selects.find(e=>Number(e.dataset.r23Xi)===i),target=sel?roles[i]:null,options=sel?new Map([...sel.options].map(o=>[o.value,o])):null;
+   const ovr=p=>target?M.positionQuality(p,target):M.quality(p);
+   title.textContent=target?tr('Compară pentru','Compare for')+' '+role(target)+' · '+(players.find(p=>p.id===xi[i])?.name||''):tr('Lot complet','Full squad')+' · '+players.length;
+   clear.hidden=!target;list.replaceChildren();
+   const rows=players.filter(p=>!options||options.has(p.id)).sort((a,b)=>target?Number(b.id===xi[i])-Number(a.id===xi[i])||ovr(b)-ovr(a)||b.energy-a.energy||a.id.localeCompare(b.id):order.indexOf(a.role)-order.indexOf(b.role)||ovr(b)-ovr(a)||b.energy-a.energy||a.id.localeCompare(b.id));
+   for(const p of rows){
+    const starter=xi.indexOf(p.id),status=playerReadiness(s,p),opt=options?.get(p.id),eligible=!!opt&&!opt.disabled&&p.id!==sel?.value,canChoose=!target&&starter>=0,action=!!target&&eligible&&!storageBusy;
+    const row=node(action||canChoose?'button':'div','mfw-prep-roster-row');row.dataset.mfwPrepPlayer=p.id;row.dataset.ovr=String(ovr(p));row.dataset.energy=String(Math.round(p.energy));row.dataset.starter=String(starter>=0);row.dataset.eligible=String(status.eligible);row.dataset.current=String(!!target&&p.id===xi[i]);
+    if(row.tagName==='BUTTON')row.type='button';
+    const name=node('span','mfw-prep-player-name',p.name),position=node('span','',p.role),rating=node('strong','',ovr(p)),energy=node('span','',Math.round(p.energy)+'%'),form=node('span','',q?.players?.[p.id]?.form??'—'),badge=node('span','mfw-prep-player-status',!status.eligible?tr('Indisp.','Out'):starter>=0?'XI':tr('Rez.','Res.'));
+    position.title=role(p.role);badge.title=status.detail;name.title=p.name;energy.dataset.low=String(p.energy<70);
+    row.append(name,position,rating,energy,form,badge);row.title=[p.name,role(p.role),ovr(p)+' OVR',Math.round(p.energy)+'%',status.detail].join(' · ');
+    if(canChoose){row.dataset.mfwPrepStarter=String(starter);row.addEventListener('click',()=>choose(starter));}
+    if(action){row.dataset.mfwPrepReplacement=String(i);row.addEventListener('click',()=>{if(storageBusy||!sel.isConnected||opt.disabled)return;saved.rosterScroll=list.scrollTop;sel.value=p.id;sel.dispatchEvent(new Event('change',{bubbles:true}));});}
+    list.append(row);
+   }
+   if(!rows.length)list.append(node('p','r23-note',tr('Nicio alternativă pentru acest post.','No alternative for this position.')));
+  }
+  clear.addEventListener('click',()=>choose(null));for(const b of pitch.querySelectorAll('[data-r24120-xi]'))b.addEventListener('click',()=>choose(Number(b.dataset.r24120Xi)));
+  list.addEventListener('scroll',()=>{saved.rosterScroll=list.scrollTop;},{passive:true});renderRows();highlight();nativeTacticsFocus=null;
+  root.requestAnimationFrame(()=>{if(list.isConnected)list.scrollTop=saved.rosterScroll||0;});return true;
+ }
+
 function nativeDetails(screen,s){if(!s)return;if(screen.dataset.r2482Screen==='club')ax13Setup(screen,s);if(screen.dataset.r2482Screen==='finance')cx3FinanceLedger(screen,s);if(screen.dataset.r2482Screen==='squad'){ax03SetupComparison(screen);ax04Setup(screen);}if(screen.dataset.r2482Screen==='market')ax05Setup(screen);
  const pitch=screen.querySelector('.r24120-pitch');
- if(pitch){
+ if(pitch?.closest('dialog[data-mfw-match-prep]')&&matchPrepRoster(pitch,s)){}
+ else if(pitch){
   const host=pitch.parentElement,layout=document.createElement('div'),tools=document.createElement('div');
   host.classList.add('r24130-formation-host');layout.className='r24120-tactics-layout';tools.className='r24120-tactics-tools';
   const formation=host.querySelector(':scope > label:has([data-r23-formation])'),details=host.querySelector(':scope > .r23-xi-details'),bench=host.querySelector(':scope > .r24120-bench');

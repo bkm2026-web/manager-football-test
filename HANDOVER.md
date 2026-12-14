@@ -1,3 +1,12 @@
+# CX-MATCH-01 — Direct match preparation and squad comparison
+Date: 2026-12-14. Test only. Base 615976d15a1893636112ae71f8acf4e137a60ddd; production HOLD.
+
+Owner requested a preparation workspace organized around manager decisions, including a visible player list to compare the starting XI. Existing Preparation action now opens a three-page Match Day workspace (Team / Tactics / Opponent), initially Team. The pitch and independently scrollable full roster show actual position, OVR, energy, form when recorded, XI/reserve/unavailable state. Select a starter on the pitch or list to compare the original eligible replacement options using role-adjusted OVR; choosing an option dispatches the same existing XI change handler, including cup commands. Full squad restores the unfiltered read-only view. Existing recommendation, formation and kickoff/simulation commands are reused. The previous ancillary career context is retained under optional Other career context; it has not been relocated or removed. Advanced tactics are collapsed by default.
+
+No new engine, eligibility rule, career schema, stored tactical policy or premium feature. Match Day is the direct existing preparation dialog, not a reconstruction of the entire match screen. PWA suffix cxmatch1; parent asset digests and signature verified and regenerated; changed JS parsed. Existing real-browser suite now asserts three tabs, actual roster metrics, independent scrolling and read-only selection. Full CI and physical Android validation pending at commit time. Production unchanged.
+
+---
+
 # UAT hotfix — Google Drive landscape workspace
 Date: 2026-12-13. Test only. Base 524312382c69443048594c0591791151e7c5dc78; production HOLD.
 

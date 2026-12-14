@@ -1,3 +1,9 @@
+# CX-MATCH-01 — Ziua meciului și lotul de selecție · 14 decembrie 2026
+
+Pregătirea meciului: trei file directe (Echipă, Tactică, Adversar), teren și lista completă a jucătorilor alăturate, comparație pe postul selectat cu OVR adaptat, acțiuni de joc accesibile din antet. Refolosește selecția și regulile existente, fără schimbări de motor/salvări. Contextul secundar rămâne opțional. Test only; producția HOLD.
+
+---
+
 # UAT — Google Drive landscape · 13 decembrie 2026
 
 Zona Google Drive folosește întreaga lățime pentru sloturi, două acțiuni de backup alăturate și un singur scroll vertical sub antetul fix. Contul și acțiunile de conectare sunt compacte. Fără modificări la salvări, autorizare sau motor. Test only; producția HOLD.

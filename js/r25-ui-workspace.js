@@ -141,7 +141,7 @@
   function makePages(host,groups,key) {
     groups=groups.filter(g=>g.nodes?.length);if(!groups.length||host.dataset.r251032Ready!==undefined)return;
     host.dataset.r251032Ready='';host.dataset.r251032Pages=key;host.dataset.r251032Collapsible='';host.classList.add('r251032-section-layout');
-    const horizontal=key==='academy:workspace',aside=rail(tr('Secțiuni','Sections')),nav=document.createElement('nav'),body=document.createElement('div');
+    const matchPrep=host.hasAttribute('data-mfw-match-prep-tabs'),horizontal=key==='academy:workspace'||matchPrep,aside=rail(tr('Secțiuni','Sections')),nav=document.createElement('nav'),body=document.createElement('div');
     nav.className='r251032-page-nav';nav.setAttribute('role','tablist');nav.setAttribute('aria-orientation',horizontal?'horizontal':'vertical');nav.setAttribute('aria-label',tr('Secțiuni','Sections'));body.className='r251032-pages-body';
     if(host.closest('.r2482-screen')&&!horizontal)nav.dataset.mfwDensityMenu='vertical';
     const prefix='r251032-pages-'+(++serial),buttons=[],pages=[];
@@ -154,7 +154,7 @@
     });
     const rosterToolbar=horizontal?pages.find(p=>p.dataset.r251032Page==='roster')?.querySelector(':scope > .mfw-rule3-roster-toolbar'):null;
     let selected=0,desktop=false;
-    function updatePages(){if(horizontal){const roster=pages[selected].dataset.r251032Page==='roster';host.classList.toggle('mfw-rule3-roster-active',roster);if(rosterToolbar)rosterToolbar.hidden=!roster;}const academy=key==='club:workspace'&&!!pages[selected].querySelector('[data-r251032-pages="academy:workspace"]');if(key==='club:workspace')host.classList.toggle('mfw-rule3-academy-active',academy);const paired=desktop&&((key==='finance:main'&&pages.length===2)||(key==='manage'&&pages.some(p=>p.dataset.r251032Page==='storage')&&['overview','storage'].includes(pages[selected].dataset.r251032Page))||(key==='club:workspace'&&pages.length>1&&!pages[selected].querySelector('[data-r251032-pages="academy:workspace"]')));
+    function updatePages(){if(matchPrep)host.classList.toggle('mfw-prep-team-active',pages[selected].dataset.r251032Page==='match:section:r24-formation');if(horizontal&&!matchPrep){const roster=pages[selected].dataset.r251032Page==='roster';host.classList.toggle('mfw-rule3-roster-active',roster);if(rosterToolbar)rosterToolbar.hidden=!roster;}const academy=key==='club:workspace'&&!!pages[selected].querySelector('[data-r251032-pages="academy:workspace"]');if(key==='club:workspace')host.classList.toggle('mfw-rule3-academy-active',academy);const paired=desktop&&((key==='finance:main'&&pages.length===2)||(key==='manage'&&pages.some(p=>p.dataset.r251032Page==='storage')&&['overview','storage'].includes(pages[selected].dataset.r251032Page))||(key==='club:workspace'&&pages.length>1&&!pages[selected].querySelector('[data-r251032-pages="academy:workspace"]')));
       const secondary=key==='finance:main'?1:key==='manage'?pages.findIndex(p=>p.dataset.r251032Page==='storage'):selected===0?1:selected;
       host.classList.toggle('mfw-adaptive-paired',!!paired);body.classList.toggle('mfw-adaptive-pair-body',!!paired);
       pages.forEach((p,j)=>{const visible=paired?(j===0||j===secondary):j===selected;p.hidden=!visible;p.setAttribute('role',paired?'region':'tabpanel');buttons[j].setAttribute('aria-selected',String(j===selected));buttons[j].setAttribute('aria-pressed',String(j===selected));buttons[j].tabIndex=j===selected?0:-1;});
@@ -169,7 +169,7 @@
     nav.addEventListener('keydown',e=>{if([...(horizontal?['ArrowRight','ArrowLeft']:['ArrowDown','ArrowUp']),'Home','End'].includes(e.key)){const i=buttons.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1)+buttons.length)%buttons.length;select(next);buttons[next].focus({preventScroll:true});}});
     host.addEventListener('click',e=>{const b=e.target.closest('[data-r251032-page-link]');if(b){const owner=b.closest('[data-r251032-pages]');if(owner===host){e.preventDefault();host._mfwSelectPage(b.dataset.r251032PageLink);}}});
     for(const g of actions){const wrapper=g.nodes[0],b=wrapper.querySelector(':scope > button');if(!b)continue;wrapper.classList.add('r251041-rail-action');b.replaceChildren(document.createTextNode(g.label));decorate(b,g.icon||'overview',g.label);nav.append(wrapper);}
-    if(horizontal){host.classList.add('mfw-rule3-academy-tabs');delete host.dataset.r251032Collapsible;host.replaceChildren(nav,body);if(rosterToolbar)host.insertBefore(rosterToolbar,body);}else{aside.append(nav);host.replaceChildren(aside,body);}const saved=selections.get(key);select(Math.max(0,pages.findIndex(p=>p.dataset.r251032Page===saved)));sync();
+    if(horizontal){host.classList.add(matchPrep?'mfw-match-prep-tabs':'mfw-rule3-academy-tabs');delete host.dataset.r251032Collapsible;host.replaceChildren(nav,body);if(rosterToolbar)host.insertBefore(rosterToolbar,body);}else{aside.append(nav);host.replaceChildren(aside,body);}const saved=selections.get(key);select(Math.max(0,pages.findIndex(p=>p.dataset.r251032Page===saved)));sync();
   }
   function markedPages(panel) {
     for(const host of panel.querySelectorAll('[data-r251032-pages]:not([data-r251032-ready])')) {
@@ -219,8 +219,28 @@
   }
   // Reuse the original launcher content as pages. Keep the hidden dialog stub for
   // section jumps and leave large tactical/Campus tools in their original modal.
+
+ // Match day is three direct pages, not an index of nested launchers.
+ function matchPrepGroups(host,strip,key){
+  const wrappers=[...strip.children],team=wrappers.find(w=>w.matches('#r24-formation')),tactics=wrappers.find(w=>w.matches('#ax02-plan')),opponent=wrappers.find(w=>w.matches('#ax02-opponent'));
+  if(!team||!tactics||!opponent||!team.querySelector('[data-mfw-prep-roster]'))return false;
+  const ids=new Map([[team,'match:section:r24-formation'],[tactics,'match:section:ax02-plan'],[opponent,'match:section:ax02-opponent']]),groups=[{id:ids.get(team),label:tr('Echipă','Team'),icon:'club',nodes:[team]},{id:ids.get(tactics),label:tr('Tactică','Tactics'),icon:'attributes',nodes:[tactics]},{id:ids.get(opponent),label:tr('Adversar','Opponent'),icon:'overview',nodes:[opponent]}],inline=[];
+  const extras=document.createElement('details');extras.className='mfw-prep-context';const summary=document.createElement('summary');summary.textContent=tr('Alte informații de carieră','Other career context');extras.append(summary);
+  for(const wrapper of wrappers){
+   const d=wrapper.querySelector(':scope > dialog.r24112-dialog'),trigger=wrapper.querySelector(':scope > .r24112-open'),content=d?.querySelector(':scope > .r24112-dialog-content');
+   if(d&&trigger&&content){wrapper.classList.remove('r23-card','r24112-launcher');wrapper.classList.add('r251041-inline-content');trigger.hidden=true;d.classList.add('r251041-inline-stub');d.hidden=true;wrapper.append(...content.childNodes);inline.push([d,ids.get(wrapper)||ids.get(opponent),wrapper]);}
+   if(wrapper===team)wrapper.classList.add('mfw-prep-team-host');
+   else if(wrapper===tactics){const advanced=wrapper.querySelector(':scope > [data-r254-tactics]');if(advanced?.querySelector('[data-r23-plan]')){const detail=document.createElement('details'),label=document.createElement('summary');detail.className='mfw-prep-advanced';label.textContent=tr('Setări tactice avansate','Advanced tactical settings');advanced.before(detail);detail.append(label,advanced);}}
+   else if(wrapper!==opponent){if(wrapper.matches('.r23-opponent-memory'))groups[2].nodes.push(wrapper);else extras.append(wrapper);}
+  }
+  if(extras.children.length>1)groups[2].nodes.push(extras);
+  host.dataset.mfwMatchPrepTabs='';host.classList.add('r251041-launcher-workspace');makePages(host,groups,key);
+  for(const [d,id,wrapper] of inline){d._mfwInlineReveal=()=>{const parent=d.parentElement.closest('dialog:not(.r251041-inline-stub)');if(parent&&!parent.open)parent._mfwOpen?.();host._mfwSelectPage(id);const more=wrapper.closest('.mfw-prep-context');if(more)more.open=true;};d._mfwOpen=d._mfwInlineReveal;}
+  return true;
+ }
+
   function launcherGroups(host,strip,key,initial=[]){
-    if(!strip)return;const groups=[...initial],inline=[];
+    if(!strip)return;if(key==='sections:match:more'&&host.closest('dialog[data-mfw-match-prep]')&&matchPrepGroups(host,strip,key))return;const groups=[...initial],inline=[];
     for(const [i,wrapper] of [...strip.children].entries()){
       const d=wrapper.querySelector(':scope > dialog.r24112-dialog'),trigger=wrapper.querySelector(':scope > .r24112-open'),content=d?.querySelector(':scope > .r24112-dialog-content');if(!d||!trigger||!content)continue;
       const id=d.dataset.r24112Key||key+':'+i,title=(wrapper.matches('[data-r246-club]')?'MFW Campus':d.getAttribute('aria-label'))||trigger.textContent.trim().replace(/\s*›\s*$/,'');

@@ -111,6 +111,26 @@ try:
     # AX02: compare the actual plan and estimate, with read-only preparation.
     p.locator('[data-mfw126-command="prepare"]').tap()
     d,g=opened(p,'match:more')
+    # CX-MATCH-01: full squad next to the pitch; selecting a position is read-only.
+    tabs=d.locator('[data-mfw-match-prep-tabs] > .r251032-page-nav > button')
+    assert [b.get_attribute('data-r251032-page-button') for b in tabs.all()]==['match:section:r24-formation','match:section:ax02-plan','match:section:ax02-opponent']
+    roster=d.locator('[data-mfw-prep-roster]:visible')
+    roster.wait_for()
+    expected_roster=p.evaluate("""k=>{const C=MFR23Career,M=MFR23Match,s=C.unpack(localStorage.getItem(k));return Object.fromEntries(C.user(s).players.map(v=>[v.id,{ovr:M.quality(v),energy:Math.round(v.energy)}]));}""",h.SLOT_KEYS[0])
+    rows=roster.locator('[data-mfw-prep-player]')
+    assert rows.count()==len(expected_roster)
+    for row in rows.all():
+     pid=row.get_attribute('data-mfw-prep-player')
+     assert int(row.get_attribute('data-ovr'))==expected_roster[pid]['ovr'] and int(row.get_attribute('data-energy'))==expected_roster[pid]['energy']
+    assert roster.locator('.mfw-prep-roster-scroll').evaluate("e=>e.clientHeight>0&&getComputedStyle(e).overflowY==='auto'")
+    roster.locator('[data-mfw-prep-starter]').first.tap()
+    assert roster.locator('[data-current="true"]').count()==1
+    assert raw(p)==before
+    roster.locator('[data-mfw-prep-clear]').tap()
+    assert rows.count()==len(expected_roster)
+    assert raw(p)==before
+    p.screenshot(path=str(out.parent/f'cxmatch-roster-{lang}.png'))
+    ok(lang+' CX-MATCH direct team roster and contextual comparison without writes')
     section(p,d.locator('[data-r251032-page-button="match:section:ax02-opponent"]'))
     scout=d.locator('[data-ax02-opponent]:visible');scout.wait_for()
     # UAT07: return to a detail section at its start, not a stale scroll offset.
