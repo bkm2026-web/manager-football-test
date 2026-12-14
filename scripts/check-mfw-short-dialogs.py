@@ -94,7 +94,19 @@ try:
      if key=='campus':
       campus=p.locator('dialog[open]:has(.r24120-campus-side > .mfw-campus-actions)')
       campus.wait_for()
-      campus.locator(':scope > header > button').tap()
+      # Home can open the exact recommended facility inside Campus.
+      # Close the actual innermost native detail before the parent.
+      for _ in range(6):
+       leaf=p.locator('dialog.r24112-dialog[open]:not(:has(dialog[open]))')
+       if not leaf.count():break
+       assert leaf.count()==1
+       key=leaf.get_attribute('data-r24112-key')
+       assert key
+       current=p.locator('dialog.r24112-dialog[data-r24112-key='+json.dumps(key)+']')
+       assert current.count()==1
+       current.locator(':scope > header > button').tap()
+       current.wait_for(state='hidden')
+      assert p.locator('dialog[open]').count()==0
       campus.wait_for(state='hidden')
       p.locator('[data-r23-act="native-back"]').tap()
       home.wait_for()

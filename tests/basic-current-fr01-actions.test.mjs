@@ -82,8 +82,17 @@ test('FR01B: context focus reveals workspace and maps compact select to visible 
  const target={classList:{contains:()=>false},closest:()=>null,getClientRects:()=>[1],matches:()=>true,focus:()=>trace.push('focus'),scrollIntoView:()=>trace.push('scroll')};
  const el={matches:q=>q.includes('select'),closest:()=>null,classList:{contains:k=>k==='r251031-native-select'},nextElementSibling:target,disabled:false};
  const focus=new Function('root',ui.slice(start,end)+';return fr01RevealFocus;')({MFWWorkspace:{reveal:e=>trace.push(e===el?'reveal-select':'reveal-target')}});
- assert.equal(focus(el),true);assert.deepEqual(trace,['reveal-select','reveal-target','focus','scroll']);
+ assert.equal(focus(el),true);assert.deepEqual(trace,['reveal-select','reveal-target','focus']); // document-wide scroll is intentionally forbidden
  target.getClientRects=()=>[];el.getClientRects=()=>[];assert.equal(focus(el),false);
+});
+
+test('CPX-06B: contextual scrolling stays inside the real workspace',()=>{
+ const start=ui.indexOf('function cpxScrollWithinWorkspace('),end=ui.indexOf('function openContext(',start);
+ assert.ok(start>=0&&end>start);
+ const boundary={scrollTop:99},owner={parentElement:boundary,scrollHeight:500,clientHeight:100,clientTop:0,scrollTop:0,getBoundingClientRect:()=>({top:20})};
+ const target={parentElement:owner,closest:q=>q==='.r2482-screen'?boundary:null,getBoundingClientRect:()=>({top:140,bottom:184,height:44}),scrollIntoView:()=>assert.fail('Must not scroll the document')};
+ const scroll=new Function('getComputedStyle',ui.slice(start,end)+';return cpxScrollWithinWorkspace;')(()=>({overflowY:'auto'}));
+ scroll(target);assert.equal(owner.scrollTop,66);assert.equal(boundary.scrollTop,99);
 });
 
 test('FR04B: list position stays with its own filter and sort, including horizontal scroll',()=>{

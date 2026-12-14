@@ -23,8 +23,14 @@ def close_cpx_details(p,method):
   top=p.locator('dialog.r24112-dialog[open]:not(:has(dialog[open]))')
   if not top.count():break
   assert top.count()==1,'Ambiguous open detail stack'
-  getattr(top.locator(':scope > .r24112-dialog-head > button'),method)()
-  top.wait_for(state='hidden')
+  # Pin the leaf by its key before clicking: the leaf selector would
+  # otherwise re-resolve to its still-open parent after a child closes.
+  key=top.get_attribute('data-r24112-key')
+  assert key
+  current=p.locator('dialog.r24112-dialog[data-r24112-key='+json.dumps(key)+']')
+  assert current.count()==1
+  getattr(current.locator(':scope > .r24112-dialog-head > button'),method)()
+  current.wait_for(state='hidden')
  assert p.locator('dialog[open]').count()==0,'Context route did not return to workspace'
 def entry_metrics(p,mode):
  entry=p.locator('#r23-entry[data-mfw-entry-mode="'+mode+'"]')
@@ -212,7 +218,9 @@ try:
         analysis=p.locator('[data-ax03-open]:visible')
         analysis.wait_for()
         getattr(analysis,method)()
-        alternatives=p.locator('[data-cpx-recruitment]:visible')
+        overview=p.locator('dialog[data-r24112-key="squad:overview"][open]')
+        overview.wait_for()
+        alternatives=overview.locator('[data-cpx-recruitment]:visible')
         alternatives.wait_for()
         getattr(alternatives.locator(':scope > summary'),method)()
         candidates=alternatives.locator('[data-cpx-candidate]')

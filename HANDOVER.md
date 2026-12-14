@@ -1,3 +1,7 @@
+# CPX-06B — Hit targets and truthful CX gates
+
+Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-06B-HIT-TARGETS.md). Prior CI 423/424 current and 19/19 legacy; four practical steps failed. Candidate fixes AX04 sticky overlap, Academy tab placement and leaf modal test contract, strengthens scoped-scroll and recruitment diagnostics. Build cpx06b. Integrated CI and physical devices pending. Production HOLD.
+
 # CPX-06 / STAFF1 — CX stabilization
 
 Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-06-STAFF1.md). Fix merged Staff rows and scroll, exact Campus routes, same-wage contract feedback, context-aware header Back. Expanded practical geometry and navigation tests. Base CPX-05 regression 420/420 plus 19 legacy passed; practical UI failed. New build cpx06-staff1 requires CI and device confirmation. Stop feature expansion pending CX acceptance. Test only.

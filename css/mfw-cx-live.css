@@ -1517,7 +1517,7 @@ body.mf-manager-only #r23-panel .mfw-ax04-filters button[aria-pressed=true]{bord
 body.mf-manager-only #r23-panel [data-ax04-count]{font-size:.72rem;margin-inline-start:auto}
 body.mf-manager-only #r23-panel .mfw-ax04-roster{max-height:min(50vh,420px);overflow-y:auto;overscroll-behavior:contain;min-width:0}
 body.mf-manager-only #r23-panel .mfw-ax04-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(40px,.65fr) minmax(43px,.65fr) minmax(0,1.1fr);align-items:center;gap:4px;min-width:0;padding:3px;border-bottom:1px solid var(--line);font-size:.74rem;line-height:1.2}
-body.mf-manager-only #r23-panel .mfw-ax04-header{font-size:.68rem;position:sticky;top:0;background:var(--panel,var(--bg));z-index:1}
+body.mf-manager-only #r23-panel .mfw-ax04-header{font-size:.68rem;position:static;background:var(--panel,var(--bg));z-index:auto}
 body.mf-manager-only #r23-panel .mfw-ax04-row>*{min-width:0;overflow-wrap:anywhere}
 body.mf-manager-only #r23-panel .mfw-ax04-row[data-attention=true]{border-inline-start:3px solid var(--accent,currentColor)}
 body.mf-manager-only #r23-panel .mfw-ax04-row button{min-height:44px!important;max-width:100%;width:100%;white-space:normal!important;text-align:start;padding:2px 4px!important;overflow-wrap:anywhere}
@@ -3016,4 +3016,16 @@ html:root body.mf-manager-only #r23-panel [data-mfw-staff-layout] :is([data-mfw1
  html:root body.mf-manager-only #r23-panel [data-mfw-staff-layout] [data-mfw-cx3-staff-register]>.mfw-staff-role-action{grid-template-columns:minmax(0,1fr) minmax(90px,auto)!important}
  html:root body.mf-manager-only #r23-panel [data-mfw-staff-layout] .mfw-staff-next{grid-column:1;grid-row:2}
  html:root body.mf-manager-only #r23-panel [data-mfw-staff-layout] .r25104-invest-actions{grid-column:2;grid-row:1/span 2}
+}
+
+/* CPX-06B: the academy's actual tab row must remain in its own grid cell.
+   Reset inherited generic section-rail sizing and positioning. No extra chrome. */
+html:root body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule3-academy-tabs>.mfw-rule3-academy-head{
+ position:relative!important;grid-column:1!important;grid-row:1!important;min-width:0!important;min-height:44px!important;height:auto!important;align-self:stretch!important;overflow:hidden!important;
+}
+html:root body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule3-academy-tabs>.r251032-page-nav{
+ position:relative!important;inset:auto!important;grid-column:2!important;grid-row:1!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:44px!important;align-content:start!important;align-items:stretch!important;justify-self:stretch!important;min-width:0!important;width:auto!important;min-height:44px!important;height:44px!important;max-height:44px!important;box-sizing:border-box!important;overflow:hidden!important;z-index:auto!important;
+}
+html:root body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule3-academy-tabs>.r251032-page-nav>.r23-btn{
+ position:relative!important;inset:auto!important;grid-column:auto!important;grid-row:auto!important;min-width:0!important;max-width:100%!important;width:100%!important;min-height:44px!important;height:44px!important;max-height:44px!important;box-sizing:border-box!important;
 }
