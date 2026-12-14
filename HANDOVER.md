@@ -1,3 +1,7 @@
+# CPX-05 — Genuine progression
+
+Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-05.md). Existing Home and Club summaries show personal cumulative milestones, real wins, completed upgrades and youth promotions. Ten synthetic checks and real engine five-country founder/progression checks passed; full CI/browser pending. Build cpx05. Next CPX-06 integrated CX acceptance. Test only.
+
 # CPX-04 — Decision impact
 
 Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-04.md). Single compact inline receipt after successful durable management actions, actual before/after effects; max three visible. 10 synthetic checks and 8 real engine transactions checked; full CI/browser pending. Build cpx04. Next CPX-05 progression milestones. Test only.
