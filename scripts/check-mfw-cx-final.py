@@ -22,6 +22,7 @@ def entry_metrics(p,mode):
  hero=entry.locator('.mfw-entry-brand');careers=entry.locator('.r249-careers')
  title=hero.locator('#mfw-entry-title')
  assert title.inner_text().replace('\n',' ').lower()=='manager football world'
+ assert hero.get_attribute('data-mfw-game-identity')=='1'
  # The career container also owns a hidden backups dialog with its own h2.
  # Measure the actual entry heading, rather than both unrelated descendants.
  google=careers.locator('[data-fr02-google-entry]');assert google.count()==1
@@ -42,6 +43,10 @@ def screen_metrics(p,key):
  h.in_view(g,'workspace '+key)
  assert p.evaluate('()=>document.scrollingElement.scrollWidth<=innerWidth+2'),'page overflow '+key
  assert screen.inner_text().strip(),'empty workspace '+key
+ shell=screen.locator('xpath=ancestor::div[@data-mfw-visual="1"][1]')
+ assert shell.get_attribute('data-mfw-visual-section')==key
+ assert shell.locator('header[data-mfw-game-identity="1"]').count()==1
+ assert shell.locator('header[data-mfw-game-identity="1"] [data-mfw-brand]').count()==1
  info={'screen':key,'width':round(g['width'],1),'height':round(g['height'],1),'overflowX':g['overflowX'],'overflowY':g['overflowY']}
  selectors={'squad':'.r24114-player-table:visible','market':'.r24114-player-table:visible','messages':'.r24114-message-list:visible'}
  if key in selectors:

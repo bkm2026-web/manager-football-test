@@ -1,3 +1,9 @@
+# CX-VISUAL-01 — 14 decembrie 2026
+
+Identitate MFW coerentă în carieră: antet și navigare tematice, simboluri stadion/academie/staff, detalii grafice sportive și stări financiare reale. Grila Home landscape corectată pentru cardul central, fără relaxarea testelor. Test only.
+
+---
+
 # CX-HOME-03 / CX-ENTRY-01 — 14 decembrie 2026
 
 Dashboard ierarhizat: meci central, clasament și Inbox cu date concrete, transferuri confirmate și carduri compacte. Ecran de intrare cu identitate MFW și cariere evidențiate. RO/EN, salvări, Google și navigare existente. Test only.

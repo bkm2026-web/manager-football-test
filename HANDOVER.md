@@ -1,3 +1,10 @@
+# CX-VISUAL-01 — Game Identity and Home track correction
+Date: 2026-12-14. Test only. Base 00a76196fb0760bdd28bd76ed729f523368a2205; production HOLD.
+
+CI #91 passed both jobs. CI #92: full current-career and PWA regression PASS, Google/Drive mocks, recovery R22, growth, campus, navigation, landscape and cross-theme audit PASS. Only short-dialogs test failed: 812x310 hero 317x137.609 vs staff 156x75.688, height ratio 1.818 instead of required 1.9; prior 732x292 passed. Root UI issue: the optional priority panel selected content-sized Home rows. Fix reserves three equal first-screen tracks at landscape >=620px, optional real-priority panel below in existing scroll; original 1.9 width/height and all-nine-visible assertions remain. Added hero area-ratio evidence. Shared game identity: theme-aware stadium-inspired shell/header and navigation paint, preserved logo, focused action styling, existing match board/own standings emphasis, distinctive stadium/academy/staff SVG symbols, fixture pitch markings, finance shortfall and agenda attention indicators. No new UI bands, assets, invented data, or state writes. The eight existing theme palettes, R22/import, career/save engine, Google, commands and monetization are not modified. Added visual identity/section and icon assertions to retained browser tests. PWA suffix visual1-gridfix1; verified prior changed asset digests and signature and regenerated the five changed asset hashes. New CI, physical Android, screenshots, and measured 70/30 gate remain pending.
+
+---
+
 # CX-HOME-03 / CX-ENTRY-01 — hierarchy and MFW welcome polish
 Date: 2026-12-14. Test only. Base 705b6f7db8b504e895d65a8e7918d114f12f3509; production HOLD.
 

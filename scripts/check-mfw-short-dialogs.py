@@ -45,6 +45,8 @@ try:
     home_data=p.evaluate("""k=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),u=C.user(s),d=C.clubBasic(s),a=C.academy(s),f=C.finance(s),m=C.management(s);return {rank:C.overview(s).rank??'',available:u.players.filter(p=>C.availability(s,p.id).eligible).length,squad:u.players.length,cash:f?.balance??C.market(s).budget,market:C.marketStatus(s).open,capacity:d?.capacity??'',youth:a?.players.length??'',unread:m?.unread??0,staff:d?['coach','physio','scout'].filter(k=>d.levels[k]>0).length:''}}""",h.SLOT_KEYS[0])
     assert home.locator('[data-mfw-home-tile]').count()==9
     assert home.get_attribute('data-mfw-home-hierarchy') is not None
+    for key,icon in [('campus','stadium'),('academy','academy'),('staff','staff')]:
+     assert home.locator('[data-mfw-home-tile="'+key+'"] [data-mfw-icon="'+icon+'"]').count()==1
     previews=p.evaluate("""k=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),rows=C.table(s);return {leaders:rows.some(t=>t.p>0)?rows.slice(0,3).map(t=>[String(t.id),String(t.pts)]):[],events:(s.managementBasic?.inbox||[]).slice(-3).reverse().map(m=>String(m.id)),deals:(s.marketBasic?.deals||[]).slice(-2).reverse().map(d=>[String(d.id),String(d.amount)]),watch:String(s.marketBasic?.watch?.length??0)}}""",h.SLOT_KEYS[0])
     assert home.locator('[data-home-leader]').evaluate_all('es=>es.map(e=>[e.dataset.homeLeader,e.dataset.homePoints])')==previews['leaders']
     assert home.locator('[data-home-event]').evaluate_all('es=>es.map(e=>e.dataset.homeEvent)')==previews['events']
@@ -60,9 +62,10 @@ try:
      hero=home.locator('[data-mfw-home-tile="match"]').bounding_box()
      compact=home.locator('[data-mfw-home-tile="staff"]').bounding_box()
      assert hero['width']>=compact['width']*1.9 and hero['height']>=compact['height']*1.9,(hero,compact)
+     g['heroAreaRatio']=round(hero['width']*hero['height']/(compact['width']*compact['height']),2)
      assert home.locator('.mfw-home-match-cta').count()==1
      p.screenshot(path=str(out.parent/f'home-club-{lang}-{vw}x{vh}.png'))
-     ok(lang+' Club Overview '+str(vw)+'x'+str(vh),visibleTiles=g['visible'],contentAreaPct=round(g['ratio']*100,1))
+     ok(lang+' Club Overview '+str(vw)+'x'+str(vh),visibleTiles=g['visible'],contentAreaPct=round(g['ratio']*100,1),heroAreaRatio=g['heroAreaRatio'])
     p.set_viewport_size({'width':w,'height':he})
     for key,target in [('squad','squad'),('market','market'),('campus','club'),('inbox','messages')]:
      home.locator('[data-mfw-home-tile="'+key+'"]').tap()
