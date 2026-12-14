@@ -1,3 +1,7 @@
+# CPX-06C — One Squad Analysis workspace
+
+Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-06C-SQUAD-ANALYSIS.md). CPX-06B full regression and inventory passed: 425/425 + 19/19, browser still in progress at inspection. Removed unintended recruitment subpage in existing analysis; original links preserved, direct first recommendation and caller-focus checks. Detached executable and syntax checks PASS. Build cpx06c. Test only; integrated CI, 70/30 and physical-device acceptance pending.
+
 # CPX-06B — Hit targets and truthful CX gates
 
 Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-06B-HIT-TARGETS.md). Prior CI 423/424 current and 19/19 legacy; four practical steps failed. Candidate fixes AX04 sticky overlap, Academy tab placement and leaf modal test contract, strengthens scoped-scroll and recruitment diagnostics. Build cpx06b. Integrated CI and physical devices pending. Production HOLD.

@@ -26,3 +26,22 @@ test('CPX-06: staff merges original live actions into the canonical role records
  assert.ok(css.includes('overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain'));
  assert.ok(css.includes('min-block-size:max-content!important'));
 });
+
+test('CPX-06C: recruitment remains first in existing analysis; original actions and other dialogs untouched',()=>{
+ const workspace=readFileSync(new URL('../js/r25-ui-workspace.js',import.meta.url),'utf8');
+ const start=workspace.indexOf('function singleSquadAnalysis('),end=workspace.indexOf('function detailPages(',start);
+ assert.ok(start>=0&&end>start);
+ const arrange=new Function(workspace.slice(start,end)+';return singleSquadAnalysis;')();
+ const link={id:'actual-player'},recommendation={open:false,link},compare={kind:'compare'},info={kind:'info'};
+ const nodes=[compare,info,recommendation],classes=new Set(),d={dataset:{r24112Key:'squad:overview'},classList:{add:k=>classes.add(k)}};
+ const content={querySelector:q=>q===':scope > [data-cpx-recruitment]'?recommendation:null,prepend:n=>{nodes.splice(nodes.indexOf(n),1);nodes.unshift(n);}};
+ assert.equal(arrange(d,content),true);
+ assert.deepEqual(nodes,[recommendation,compare,info]);
+ assert.equal(nodes[0].link,link);assert.equal(recommendation.open,false);
+ assert.ok(classes.has('mfw-cpx-squad-analysis'));
+ assert.equal(arrange(d,content),true);assert.equal(nodes.length,3);
+ d.dataset.r24112Key='market:overview';assert.equal(arrange(d,content),false);
+ d.dataset.r24112Key='squad:overview';assert.equal(arrange(d,{querySelector:()=>null}),false);
+ assert.ok(workspace.includes('if(singleIdentity(d,content)||singleSquadAnalysis(d,content))continue;'));
+ assert.ok(css.includes('dialog.r24112-dialog.mfw-cpx-squad-analysis[open]>.r24112-dialog-content'));
+});

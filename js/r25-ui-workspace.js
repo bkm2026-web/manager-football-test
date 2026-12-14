@@ -306,10 +306,21 @@
     if(headings.length>1&&headings[0].textContent.trim()===d.getAttribute('aria-label'))headings[0].classList.add('mfw-cx-identity-repeat');
     return true;
   }
+  // CPX-06C: a recruitment recommendation is part of Squad Analysis, not
+  // a new semantic destination. Keep the actual details and player links,
+  // put the collapsed recommendation first, and retain one scrolling body.
+  function singleSquadAnalysis(d,content) {
+    if(d.dataset.r24112Key!=='squad:overview')return false;
+    const recommendation=content.querySelector(':scope > [data-cpx-recruitment]');
+    if(!recommendation)return false;
+    content.prepend(recommendation);
+    d.classList.add('mfw-cpx-squad-analysis');
+    return true;
+  }
   function detailPages(panel) {
     for(const d of panel.querySelectorAll('.r24112-dialog:not(.r24114-profile-dialog):not(.r251041-inline-stub)')){
       const content=d.querySelector(':scope > .r24112-dialog-content');if(d.hasAttribute('data-mfw-match-prep')||d.hasAttribute('data-mfw-live-decisions')||!content||content.classList.contains('r251032-section-layout')||content.querySelector('.r251032-section-layout')||content.querySelector('.r24120-tactics-layout,.r24120-campus-layout'))continue;
-      if(singleIdentity(d,content))continue;
+      if(singleIdentity(d,content)||singleSquadAnalysis(d,content))continue;
       let target=content;
       const elements=[...content.children];if(elements.length===1&&elements[0].matches('section,div,details')&&!elements[0].matches('.r24112-strip'))target=elements[0];
       const groups=semanticGroups(target);if(groups.length>1){d.classList.add('r251032-detail-dialog');makePages(target,groups,'detail:'+d.dataset.r24112Key);target.classList.add('r251032-detail-pages');}

@@ -220,15 +220,24 @@ try:
         getattr(analysis,method)()
         overview=p.locator('dialog[data-r24112-key="squad:overview"][open]')
         overview.wait_for()
-        alternatives=overview.locator('[data-cpx-recruitment]:visible')
+        assert overview.get_attribute('class') and 'mfw-cpx-squad-analysis' in overview.get_attribute('class').split()
+        assert overview.locator(':scope > .r24112-dialog-content > .r251032-section-rail').count()==0
+        alternatives=overview.locator(':scope > .r24112-dialog-content > [data-cpx-recruitment]:visible')
         alternatives.wait_for()
-        getattr(alternatives.locator(':scope > summary'),method)()
+        assert alternatives.evaluate("e=>e.parentElement.firstElementChild===e&&!e.open"),'Recommendation not first or unexpectedly open'
+        summary=alternatives.locator(':scope > summary')
+        assert summary.bounding_box()['height']>=43.9
+        assert summary.evaluate("e=>{const r=e.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!h&&e.contains(h)}"),'Recommendation summary is occluded'
+        getattr(summary,method)()
+        assert alternatives.evaluate('e=>e.open'),'Recommendation did not expand'
         candidates=alternatives.locator('[data-cpx-candidate]')
         assert candidates.count()<=3
         assert candidates.count()==len(set(candidates.evaluate_all("es=>es.map(e=>e.dataset.cpxCandidate)")))
         links=alternatives.locator('[data-r24121-context]')
         if links.count():
          candidate=links.first
+         assert candidate.is_visible()
+         assert candidate.bounding_box()['height']>=43.9
          dest=candidate.get_attribute('data-r24121-context')
          player=candidate.get_attribute('data-r24121-id')
          getattr(candidate,method)()
@@ -246,13 +255,14 @@ try:
          case['cpx03Route']='no eligible alternative'
         close_cpx_details(p,method)
         assert raw(p)==before,'Recruitment review changed career'
-        if links.count() or case.get('cpx03Route') not in (None,'no eligible alternative'):
+        if case.get('cpx03Route') not in (None,'no eligible alternative'):
          back=p.locator('[data-r23-act="native-back"]:visible')
          getattr(back,method)()
          p.locator('[data-r2482-screen="squad"]').wait_for()
          assert p.locator('[data-r24104-squad-filter]').input_value()==role
          restored=p.locator('dialog[data-r24112-key="squad:overview"][open] [data-cpx-recruitment][open]')
          restored.wait_for()
+         assert restored.evaluate("(e,v)=>{const a=document.activeElement;return !!a&&e.contains(a)&&a.dataset.r24121Context===v[0]&&a.dataset.r24121Id===v[1]}",[dest,player]),'Back did not restore the actual caller focus'
          close_cpx_details(p,method)
          assert raw(p)==before,'Back changed career bytes'
          case['cpxBackRestoredSquad']=True

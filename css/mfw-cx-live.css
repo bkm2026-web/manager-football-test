@@ -3029,3 +3029,21 @@ html:root body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule
 html:root body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule3-academy-tabs>.r251032-page-nav>.r23-btn{
  position:relative!important;inset:auto!important;grid-column:auto!important;grid-row:auto!important;min-width:0!important;max-width:100%!important;width:100%!important;min-height:44px!important;height:44px!important;max-height:44px!important;box-sizing:border-box!important;
 }
+
+/* CPX-06C: Squad Analysis stays one native detail, with the original
+   recommendation above the comparison. No extra rail or duplicated action. */
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog.mfw-cpx-squad-analysis[open]>.r24112-dialog-content{
+ display:flex!important;flex-direction:column!important;flex:1 1 0!important;align-items:stretch!important;justify-content:flex-start!important;min-height:0!important;min-width:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain;gap:4px!important;scroll-padding-block:4px;
+}
+html:root body.mf-manager-only #r23-panel dialog.mfw-cpx-squad-analysis[open]>.r24112-dialog-content>*{
+ flex:0 0 auto!important;min-width:0!important;
+}
+html:root body.mf-manager-only #r23-panel dialog.mfw-cpx-squad-analysis [data-cpx-recruitment]{
+ margin:0!important;padding:3px 6px!important;border-radius:8px!important;background:var(--mfw-modern-fill);overflow:visible!important;
+}
+html:root body.mf-manager-only #r23-panel dialog.mfw-cpx-squad-analysis [data-cpx-recruitment]>summary{
+ min-height:44px!important;height:auto!important;box-sizing:border-box!important;white-space:normal!important;cursor:pointer;
+}
+html:root body.mf-manager-only #r23-panel dialog.mfw-cpx-squad-analysis [data-cpx-recruitment] [data-r24121-context]{
+ min-height:44px!important;height:auto!important;white-space:normal!important;
+}
