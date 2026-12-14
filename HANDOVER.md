@@ -1,3 +1,8 @@
+# GSCM-02 — Paired calibration
+Date: 2026-12-14. [Design, method and evidence](docs/advanced-evolution-ii/HANDOVER-GSCM-02-CALIBRATION.md). First-period actual 3 paired steady cohorts executed; Andorra steady 5 seasons and Romania prudent 1 season completed per arm (12 career-seasons), no arrears, identical sporting results in these pilots. Direct S10 exceeded execution limit. Full 120 career-season matrix configured, not yet validated. No runtime or PWA changes. Previous practical UI failures still open; production HOLD.
+
+---
+
 # GSCM-01 — Global starting capital candidate
 Date: 2026-12-14. Test only. [Design, data, evidence and activation gate](docs/advanced-evolution-ii/HANDOVER-GSCM-01-OPENING-CAPITAL.md).
 
