@@ -2570,3 +2570,18 @@ html body.mf-manager-only #r23-panel .r251032-market-workspace>.r251032-market-b
 html body.mf-manager-only #r23-panel .r251032-market-workspace:has(>.r251032-market-body>#r24121-market-history)>.r251032-market-rail{
  grid-column:1!important;grid-row:1!important;min-width:0!important;
 }
+
+/* FLOW-06: History records remain direct children of the actual Market
+   body. One scroll owner for both club and AI records, no modal layer. */
+html body.mf-manager-only #r23-panel .r251032-market-body:has(>.mfw-market-history-section){
+ overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;
+}
+html body.mf-manager-only #r23-panel .r251032-market-body>.mfw-market-history-section{
+ flex:0 0 auto!important;min-width:0!important;min-height:0!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;box-sizing:border-box;overflow:visible!important;overflow-wrap:anywhere;align-content:start;
+}
+html body.mf-manager-only #r23-panel .mfw-market-history-section>article{
+ min-width:0;max-width:100%;overflow-wrap:anywhere;
+}
+html body.mf-manager-only #r23-panel .mfw-market-history-section>article:focus-visible{
+ outline:2px solid var(--mf-accent,#b8d589);outline-offset:-2px;
+}

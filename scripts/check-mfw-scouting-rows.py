@@ -95,6 +95,12 @@ try:
       rows=p.locator('[data-mfw112-thread]:visible')
       assert rows.count()==8
       assert rows.evaluate_all("""es=>es.every(e=>{const r=e.getBoundingClientRect();return r.height>=44&&[...e.children].filter(c=>c.getClientRects().length).every(c=>{const q=c.getBoundingClientRect();return q.top>=r.top-1&&q.bottom<=r.bottom+1})})""")
+     if view=='history':
+      history=p.locator('.r251032-market-body > #r24121-market-history')
+      history.wait_for()
+      assert history.evaluate("e=>!e.closest('dialog')&&!e.classList.contains('r24112-launcher')")
+      assert p.locator('.r251032-market-body > [data-r247d2-ai-history]').count()==1
+      assert p.locator('#r23-panel dialog[open]').count()==0
      if view=='watch':
       empty=p.locator('[data-mfw-market-empty="watch"]:visible')
       empty.wait_for()

@@ -164,3 +164,18 @@ test('CX-FLOW-05: explicit Finance deadline selects the overview even when both 
  assert.deepEqual(calls,[['select','0'],['reveal',true],['focusDue',true]]);
  assert.match(ui,/if\(kind==='finance'&&financeOverview\(options.id!=='summary'\)\)return;/);
 });
+
+test('CX-FLOW-06: primary Market history sections bypass modal compaction',()=>{
+ const from=ui.indexOf('function inlineMarketHistory('),to=ui.indexOf('function compactLayout(',from);
+ assert.ok(from>=0&&to>from);
+ const classify=new Function(ui.slice(from,to)+';return inlineMarketHistory;')();
+ const make=matched=>{const added=[];return {added,el:{matches:q=>{assert.equal(q,'#r24121-market-history,[data-r247d2-ai-history]');return matched;},classList:{add:k=>added.push(k)}}};};
+ for(const label of ['own club deals','AI exchanges']){
+  const x=make(true);assert.equal(classify('market',x.el),true,label);assert.deepEqual(x.added,['mfw-market-history-section']);
+ }
+ const other=make(false);assert.equal(classify('market',other.el),false);assert.deepEqual(other.added,[]);
+ const club=make(true);assert.equal(classify('club',club.el),false);assert.deepEqual(club.added,[]);
+ const loop=ui.slice(ui.indexOf('for(const [i,el] of direct.entries())'),ui.indexOf(' if(main){main.classList.add'));
+ assert.ok(loop.includes('if(inlineMarketHistory(page,el))continue;'));
+ assert.ok(loop.indexOf('if(inlineMarketHistory(page,el))continue;')<loop.indexOf('compactSection(el,key,title)'));
+});

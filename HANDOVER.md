@@ -1,3 +1,10 @@
+# CX-FLOW-06 — History is a primary workspace, not a nested modal
+Date: 2026-12-14. Test only. Base 4440ec85cc798c83c648debd0448dc96616930f5; production HOLD.
+
+Observed completed CI #103 on FLOW-05: current career 378/378, legacy 19/19, static 4/4 PASS; landscape match/academy and measured cross-theme audit PASS. Only short-dialog browser step fails. #101/#102/#103 all fail at archive geometry diagnostic: TypeError reading getBoundingClientRect on null at column 217, specifically the expected Market body ancestor. Source trace confirms compactLayout wrapped both history sections as r24112-launcher dialogs; filters(panel) then relocated the strip to the Market rail. fr01RevealFocus opened the containing modal, so FLOW-03's body-local scroll branch did not apply and primary navigation was blocked. FLOW-06 leaves both primary history sections inline before generic compactSection, so the existing market-body scroll and focus rules can operate on their real owner. Preserve club/AI records, existing menu destinations, finance, economy, engine and save behavior; no new layer or page. CSS keeps history sections full-width, natural-height and independently reachable by the one scrolling body. Add explicit assertions for direct history children, zero open modals, exact focused archive card, geometry and original unforced Inbox click; direct History menu checked in existing scouting test even on a fresh career. One extracted behavior test and JS syntax passed; previous digests, alias, three manifest icon URLs and 79-resource signature aligned; integrated CI/Chromium still required. No claim that browser regression is closed until new exact SHA passes. Production and physical-device/live OAuth acceptance remain HOLD. Release suffix flow6.
+
+---
+
 # CX-FLOW-05 — explicit finance deadline selection on paired desktop
 Date: 2026-12-14. Test only. Base 724473e2ca349f3595a1fe5f52ca11e00bd8e5a8; production HOLD.
 

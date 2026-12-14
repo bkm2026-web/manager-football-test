@@ -445,8 +445,16 @@ try:
      getattr(deal.locator('[data-r24121-context="ai-deal"]'),method)()
      exchange=p.locator('[data-mfw-ai-deal="'+ident+'"]:visible')
      exchange.wait_for()
+     # Primary History content must stay in the scroll owner, not in a
+     # top-layer dialog relocated to the Market rail by compactLayout.
+     market_body=p.locator('.r2482-screen[data-r2482-screen="market"] > .r251032-market-body')
+     assert market_body.locator(':scope > #r24121-market-history').count()==1
+     assert market_body.locator(':scope > [data-r247d2-ai-history]').count()==1
+     assert exchange.evaluate("e=>!!e.closest('.r251032-market-body')&&!e.closest('dialog')"),'Archive record is not in the primary Market body'
+     assert p.locator('#r23-panel dialog[open]').count()==0,'Archive route opened a modal over career navigation'
+     assert exchange.evaluate('e=>e===document.activeElement||e.contains(document.activeElement)')
      placement=exchange.evaluate("""e=>{const body=e.closest('.r251032-market-body'),screen=e.closest('.r2482-screen'),shell=e.closest('.r251032-shell'),rail=shell.querySelector(':scope > .r251032-career-rail');const a=e.getBoundingClientRect(),b=body.getBoundingClientRect(),s=screen.getBoundingClientRect(),q=rail.getBoundingClientRect();return {card:[a.left,a.top,a.right,a.bottom],body:[b.left,b.top,b.right,b.bottom],screen:[s.left,s.top,s.right,s.bottom],rail:[q.left,q.top,q.right,q.bottom],railVisible:!!rail.getClientRects().length,bodyScroll:body.scrollTop,shellScroll:[shell.scrollLeft,shell.scrollTop],screenScroll:[screen.scrollLeft,screen.scrollTop]};}""")
-     print('CX-FLOW-03 archive placement',lang,json.dumps(placement),flush=True)
+     print('CX-FLOW-06 archive placement',lang,json.dumps(placement),flush=True)
      assert placement['card'][3]>placement['body'][1] and placement['card'][1]<placement['body'][3],placement
      if placement['railVisible']:
       assert placement['rail'][2]<=placement['screen'][0]+1,placement

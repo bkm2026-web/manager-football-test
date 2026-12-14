@@ -1403,6 +1403,13 @@ function ax01CompactMatch(main,controls){
  const d=compactDialog('match:ax01-analysis',tr('Analiză meci','Match analysis'),[analysis],controls,b);d.classList.add('mfw-ax01-analysis-dialog');
  if(more){const launch=more.querySelector(':scope > button');if(launch)launch.textContent=tr('Alte detalii','Other details')+'  ›';}
 }
+// CX-FLOW-06: History is already a primary Market destination. Do not
+// convert its actual records into launchers and move them into the rail.
+function inlineMarketHistory(page,el){
+ if(page!=='market'||!el.matches('#r24121-market-history,[data-r247d2-ai-history]'))return false;
+ el.classList.add('mfw-market-history-section');
+ return true;
+}
 function compactLayout(){
  const screen=panel.querySelector('.r2482-screen');if(!screen)return;
  const page=screen.dataset.r2482Screen;screen.classList.add('r24112-screen');
@@ -1452,6 +1459,7 @@ function compactLayout(){
  const main=page==='squad'?screen.querySelector('#r24101-players'):page==='market'?screen.querySelector('[data-r24-market]'):page==='table'?screen.querySelector('#r24101-table'):page==='match'?(screen.querySelector('.r24102-match-room')||[...screen.children].find(e=>e.querySelector('[data-r23-act=bye],[data-r23-act=season],[data-r23-act=cup-open]'))):page==='finance'?screen.querySelector('[data-r24-finance]'):page==='club'?screen.querySelector('[data-r24106-story]'):page==='messages'?(screen.querySelector('[data-r247d-inbox]')||screen.querySelector('[data-r247-briefing]')):null;
  for(const [i,el] of direct.entries()){
   if(el===main||el.matches('nav,.r2482-dashboard,button'))continue;
+  if(inlineMarketHistory(page,el))continue;
   if(page==='market'&&el.querySelector('.r24104-offers')){el.classList.add('r24112-list-panel');continue;}
   if(page==='market'&&el.querySelector('.r23-player-list')){el.classList.add('r24112-list-panel');continue;}
   if(!el.matches('section,div,details'))continue;
