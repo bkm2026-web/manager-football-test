@@ -217,12 +217,18 @@ try:
     sections=finance.locator('[data-r251032-pages="finance:main"]')
     section(p,sections.locator('[data-r251032-page-button="1"]'),'tap')
     nav(p,'home')
-    home.locator('[data-mfw-home-tile="finance"][data-r24121-context="finance"]').tap()
+    # FLOW-02 deliberately separates overview entry from due-date navigation.
+    home.locator('[data-mfw-home-tile="finance"][data-r24121-context="finance"][data-r24121-id="summary"]').tap()
+    summary=finance.locator('.r24120-finance-summary:visible')
+    summary.wait_for()
+    assert sections.locator('[data-r251032-page-button="0"]').get_attribute('aria-selected')=='true'
+    assert summary.locator('[data-uat12-cash]:visible').count()==1
+    assert summary.evaluate('e=>e===document.activeElement||e.contains(document.activeElement)')
     due=p.locator('[data-r24121-due]:visible')
     due.wait_for()
-    assert due.evaluate('e=>e===document.activeElement||e.contains(document.activeElement)')
     assert raw(p)==before
     scroll=sections.locator(':scope > .r251032-pages-body')
+    assert scroll.evaluate('e=>e.scrollTop')<=1
     finance.locator('.mfw-uat12-breakdown').first.locator('summary').tap()
     scroll.evaluate('e=>e.scrollTop=0')
     assert scroll.evaluate('e=>e.scrollHeight>e.clientHeight'),h.geometry(scroll)
@@ -366,6 +372,22 @@ try:
      center.locator('.mfw-cc2-deadlines [data-mfw129-value="registration"]').tap()
      center.locator('#r24101-registration').wait_for()
      center.locator('.mfw-cc2-deadlines [data-mfw129-value="deadlines"]').tap()
+    # The original due-date focus guarantee is retained at the explicit
+    # calendar deadline, with a different previous Finance page (ledger).
+    link=center.locator('.mfw-cc2-deadlines [data-r24121-context="finance"]')
+    link.wait_for()
+    expected_due=p.evaluate("k=>{const C=MFR23Career;return C.finance(C.unpack(localStorage.getItem(k))).nextDueDay}",h.SLOT_KEYS[0])
+    link.tap()
+    due=p.locator('[data-r24121-due]:visible')
+    due.wait_for()
+    assert int(due.get_attribute('data-uat12-due'))==expected_due
+    assert sections.locator('[data-r251032-page-button="0"]').get_attribute('aria-selected')=='true'
+    assert due.evaluate('e=>e===document.activeElement||e.contains(document.activeElement)')
+    assert raw(p)==before
+    report['checks'].append({'screen':lang+'-finance-destinations','overviewFocus':True,'dueFocus':True,'readOnly':True})
+    nav(p,'table')
+    center.wait_for()
+    center.locator('.mfw-cc2-deadlines .r24106-deadlines').wait_for()
     assert raw(p)==before
     report['checks'].append({'screen':lang+'-cc2','confirmedFixtures':len(actual),'period':True,'readOnly':True})
     center.locator('.mfw-cc1-primary [data-mfw129-value="season"]').tap()

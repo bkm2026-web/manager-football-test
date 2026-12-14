@@ -1,3 +1,12 @@
+# CX-FLOW-04 — reconcile navigation contracts and measured acceptance
+Date: 2026-12-14. Test only. Base 952ae77851a98c7b9b63f57705c4da6c9faa4170; production HOLD.
+
+Observed completed CI #100 on f2976264 (FLOW-02): full regression SUCCESS, static 4/4, current career 375/375, retained legacy 19/19, PWA inventory/regeneration SUCCESS. Browser overall FAILURE: (1) desktop archived AI exchange still intercepted Inbox click at 1366x768; FLOW-03 already changed the scroll owner and added geometry diagnostics, so do not stack another speculative CSS fix before #101 evidence; (2) landscape test expected due-date focus when Home Finance now intentionally opens the overview. The latter is a stale test contract, not evidence that the explicit due-date route is broken. Preserve original meaningful focus assertion for actual calendar deadline and test date against career reader, selected summary and unchanged career. Home tile must select overview, expose cash, focus summary and reset scroll, retaining touch swipe, detail dialog and ledger tests. Progressed-career test also asserts explicit due focus. No forced clicks, skips, weaker generic visibility checks or gameplay changes. Test edits pending actual CI verification.
+
+Measured cross-theme audit #100 passed: 24/24 mobile list observations >=70% of workspace (minimum 76%); desktop useful area (list plus profile) 16/16 >=70%, 88.2–91.8%. Desktop list-only still 68–70%, 12/16 below 70%. These measurements are not whole-screen percentages or physical Android certification. No new runtime or PWA release: this commit only updates two browser tests and this handover, preserving FLOW-03 release and its cache signature. #101 on FLOW-03 running at inspection; its outcome, then exact FLOW-04 CI, determine next steps. No production authorization. Finish remaining archive navigation regression, actual Android and live Google continuity UAT before release.
+
+---
+
 # CX-FLOW-03 — meaningful Market empty states and archive-local scrolling
 Date: 2026-12-14. Test only. Base f2976264be4ffd4f2958b1a8fad989c87299e176; production HOLD.
 

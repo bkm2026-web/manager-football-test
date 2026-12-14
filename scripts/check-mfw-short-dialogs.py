@@ -499,6 +499,7 @@ try:
     getattr(p.locator('.mfw-cc2-deadlines [data-r24121-context="finance"]'),method)()
     due=p.locator('[data-r24121-due]:visible');due.wait_for()
     assert int(due.get_attribute('data-uat12-due'))==expected_finance['due']
+    assert due.evaluate('e=>e===document.activeElement||e.contains(document.activeElement)')
     assert p.locator('[data-r251032-pages="finance:main"] [data-r251032-page-button="0"]').get_attribute('aria-selected')=='true'
     assert raw(p)==before,'Due-date route changed the career'
     ok(lang+' finance overview, retained ledger access and actual calendar due-date route')
