@@ -1,3 +1,8 @@
+# CPX-02 — Squad Intelligence
+Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-02.md). [Evidence](docs/advanced-evolution-ii/cpx-02-evidence.json). 25 actual formation/country combinations; coverage, bench alternatives, natural depth and positional OVR. Existing Home Squad tile opens existing role filter, roster summary shows eligible XI and reserves. CPX-01 single growth note retained. Build cpx02. Full CI/browser pending. Next CPX-03: eligible affordable academy/free/paid alternatives against identified role. No new engine or save changes; production HOLD.
+
+---
+
 # CPX-01 — Contextual club growth advice
 Date: 2026-12-14. Test only. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-01.md). [Evidence](docs/advanced-evolution-ii/cpx-01-evidence.json). One read-only next step in existing Finance/Campus Home tile, nine destinations retained. Actual projected risk, existing projects and prudent facility quotes; optional reserve, no automatic expenditure or new engine. 15 actual founding cases over five countries and all three economic policies; project lifecycle and no-write checks passed headlessly. Added browser and RO/EN regression coverage; full CI pending. Build cpx01. Next CPX-02 squad weak-position and depth analysis. Production unchanged.
 

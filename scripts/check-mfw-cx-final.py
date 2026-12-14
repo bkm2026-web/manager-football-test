@@ -162,6 +162,19 @@ try:
        print('RESPONSIVE',theme,kind,lang,f'{w}x{he}',key,'listAreaPct',round(100*metrics['list']['areaRatio'],1),'fullyVisible',metrics['list']['fullyVisible'],'workspacePct',round(100*metrics['workspaceShare'],1),flush=True)
       assert raw(p)==before,'Career bytes changed by navigation '+key
       if key=='home':
+       squad_tile=p.locator('[data-mfw-home-tile="squad"][data-cpx-squad-role]')
+       assert squad_tile.count()==1,'Missing current-XI diagnostic'
+       role=squad_tile.get_attribute('data-cpx-squad-role')
+       assert role in ('GK','DEF','MID','FWD')
+       assert squad_tile.locator('[data-cpx-squad-insight]').is_visible()
+       getattr(squad_tile,method)()
+       p.locator('[data-r2482-screen="squad"]').wait_for(state='visible')
+       assert p.locator('[data-r24104-squad-filter]').input_value()==role
+       assert raw(p)==before,'Squad diagnostic changed career'
+       case['cpx02Role']=role
+       # Restore the original all-player measurement state using the existing filter.
+       p.locator('[data-r24104-squad-filter]').evaluate("""e=>{e.value='all';e.dispatchEvent(new Event('change',{bubbles:true}));}""")
+       navigate(p,'home',method)
        advice=p.locator('[data-mfw-home-tile][data-cpx-advice]')
        assert advice.count()<=1,'More than one growth recommendation'
        assert p.locator('[data-mfw-home-tile]').count()==9,'Home destinations changed'
