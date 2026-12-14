@@ -16,6 +16,16 @@ h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
 report={'status':'RUNNING','profiles':[],'errors':[],'limits':'Injected Chromium with synthetic localStorage; no installed PWA, actual Android, cloud or exhaustive accessibility certification.'}
 def save():out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
 def raw(p):return p.evaluate('keys=>keys.map(k=>localStorage.getItem(k))',h.SLOT_KEYS)
+def close_cpx_details(p,method):
+ # Native modal dialogs intentionally block the navigation behind them.
+ # Exercise the actual Back control, never a forced click or script close.
+ for _ in range(6):
+  top=p.locator('dialog.r24112-dialog[open]:not(:has(dialog[open]))')
+  if not top.count():break
+  assert top.count()==1,'Ambiguous open detail stack'
+  getattr(top.locator(':scope > .r24112-dialog-head > button'),method)()
+  top.wait_for(state='hidden')
+ assert p.locator('dialog[open]').count()==0,'Context route did not return to workspace'
 def entry_metrics(p,mode):
  entry=p.locator('#r23-entry[data-mfw-entry-mode="'+mode+'"]')
  entry.wait_for(state='visible')
@@ -36,6 +46,29 @@ def entry_metrics(p,mode):
  assert entry.locator('[data-r23-slot]').count()==3
  for b in entry.locator('[data-r23-slot]').all():assert b.bounding_box()['height']>=43.9
  return g
+def control_geometry(p,screen):
+ # Measure actionable controls whose centers are genuinely within the
+ # visible workspace and every clipping/scroll ancestor. Ignore offscreen
+ # rows, hidden dialogs, disabled controls and deliberate overlays.
+ return screen.evaluate("""e=>{
+  if(document.querySelector('dialog[open]'))return {checked:0,occluded:[],modalOpen:true};
+  const hits=[],issues=[];
+  for(const b of e.querySelectorAll('button:not(:disabled),a[href],summary')){
+   if(b.closest('dialog:not([open]),[hidden],[inert]')||!b.getClientRects().length)continue;
+   const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+   if(r.width<=0||r.height<=0||x<0||y<0||x>=innerWidth||y>=innerHeight)continue;
+   let clipped=false;
+   for(let a=b.parentElement;a&&a!==document.body;a=a.parentElement){
+    const c=getComputedStyle(a),q=a.getBoundingClientRect();
+    if((['auto','scroll','hidden','clip'].includes(c.overflowX)&&(x<q.left+a.clientLeft||x>q.left+a.clientLeft+a.clientWidth))||(['auto','scroll','hidden','clip'].includes(c.overflowY)&&(y<q.top+a.clientTop||y>q.top+a.clientTop+a.clientHeight))){clipped=true;break;}
+   }
+   if(clipped)continue;
+   const hit=document.elementFromPoint(x,y),label=(b.getAttribute('aria-label')||b.title||b.textContent.trim()).slice(0,80);
+   hits.push(label);
+   if(hit&&!b.contains(hit)&&!hit.contains(b))issues.push({label,action:b.dataset.r23Act||b.dataset.r24121Context||b.dataset.r251032PageButton||null,cover:hit.tagName+':'+String(hit.className).slice(0,100)});
+  }
+  return {checked:hits.length,occluded:issues};
+ }""")
 def screen_metrics(p,key):
  screen=p.locator(f'[data-r2482-screen="{key}"]')
  screen.wait_for(state='visible')
@@ -48,6 +81,8 @@ def screen_metrics(p,key):
  assert shell.locator('header[data-mfw-game-identity="1"]').count()==1
  assert shell.locator('header[data-mfw-game-identity="1"] [data-mfw-brand]').count()==1
  info={'screen':key,'width':round(g['width'],1),'height':round(g['height'],1),'overflowX':g['overflowX'],'overflowY':g['overflowY']}
+ info['controlGeometry']=control_geometry(p,screen)
+ assert not info['controlGeometry']['occluded'],('Overlapping active controls',key,info['controlGeometry'])
  if key=='home':
   tile=screen.locator('.mfw-home-tile[data-mfw-home-tile="league"]')
   tile.wait_for(state='visible')
@@ -172,21 +207,85 @@ try:
        assert p.locator('[data-r24104-squad-filter]').input_value()==role
        assert raw(p)==before,'Squad diagnostic changed career'
        case['cpx02Role']=role
+       if i==0:
+        # The same real ROU fixture exposes current recruitment choices.
+        analysis=p.locator('[data-ax03-open]:visible')
+        analysis.wait_for()
+        getattr(analysis,method)()
+        alternatives=p.locator('[data-cpx-recruitment]:visible')
+        alternatives.wait_for()
+        getattr(alternatives.locator(':scope > summary'),method)()
+        candidates=alternatives.locator('[data-cpx-candidate]')
+        assert candidates.count()<=3
+        assert candidates.count()==len(set(candidates.evaluate_all("es=>es.map(e=>e.dataset.cpxCandidate)")))
+        links=alternatives.locator('[data-r24121-context]')
+        if links.count():
+         candidate=links.first
+         dest=candidate.get_attribute('data-r24121-context')
+         player=candidate.get_attribute('data-r24121-id')
+         getattr(candidate,method)()
+         if dest=='academy-player':
+          p.locator('[data-r2482-screen="club"]').wait_for()
+          p.locator('[data-r252-player="'+player+'"] summary:visible').wait_for()
+         elif dest=='offer':
+          p.locator('[data-r2482-screen="market"]').wait_for()
+          p.locator('dialog[data-r24112-key$=":offer:player:'+player+'"][open]').wait_for()
+         else:
+          assert dest=='player'
+          p.locator('dialog[data-r24112-key="squad:player:'+player+'"][open]').wait_for()
+         case['cpx03Route']=dest
+        else:
+         case['cpx03Route']='no eligible alternative'
+        close_cpx_details(p,method)
+        assert raw(p)==before,'Recruitment review changed career'
+        if links.count() or case.get('cpx03Route') not in (None,'no eligible alternative'):
+         back=p.locator('[data-r23-act="native-back"]:visible')
+         getattr(back,method)()
+         p.locator('[data-r2482-screen="squad"]').wait_for()
+         assert p.locator('[data-r24104-squad-filter]').input_value()==role
+         restored=p.locator('dialog[data-r24112-key="squad:overview"][open] [data-cpx-recruitment][open]')
+         restored.wait_for()
+         close_cpx_details(p,method)
+         assert raw(p)==before,'Back changed career bytes'
+         case['cpxBackRestoredSquad']=True
+        else:
+         navigate(p,'squad',method)
        # Restore the original all-player measurement state using the existing filter.
        p.locator('[data-r24104-squad-filter]').evaluate("""e=>{e.value='all';e.dispatchEvent(new Event('change',{bubbles:true}));}""")
        navigate(p,'home',method)
        advice=p.locator('[data-mfw-home-tile][data-cpx-advice]')
        assert advice.count()<=1,'More than one growth recommendation'
        assert p.locator('[data-mfw-home-tile]').count()==9,'Home destinations changed'
+       win=p.locator('[data-cpx-progress-wins]:visible')
+       assert win.count()==1
+       counts=p.evaluate('k=>MFR23Career.overview(MFR23Career.unpack(localStorage.getItem(k))).wins',h.SLOT_KEYS[0])
+       assert int(win.get_attribute('data-cpx-progress-wins'))==counts
+       assert int(win.get_attribute('data-cpx-progress-next'))>counts
+       case['cpx05HomeWins']=counts
        if advice.count():
         tile=advice.get_attribute('data-mfw-home-tile')
         assert tile in ('finance','campus'),tile
         assert advice.locator('[data-cpx-note]').count()==1
         assert advice.locator('[data-cpx-note]').is_visible()
+        route=advice.get_attribute('data-r24121-id') or ''
         getattr(advice,method)()
         p.locator('[data-r2482-screen="'+('finance' if tile=='finance' else 'club')+'"]').wait_for(state='visible')
-        assert raw(p)==before,'Growth recommendation changed career'
-        case['cpx01Route']=tile
+        if tile=='campus':
+         assert route.startswith(('facility:','project:')),route
+         if route.startswith('facility:'):
+          p.locator('dialog[data-r24112-key="club:'+route+'"][open]').wait_for()
+         else:
+          p.locator('dialog[data-r24112-key="club:r259:projects"][open] [data-r259-project="'+route.split(':',1)[1]+'"]:visible').wait_for()
+         close_cpx_details(p,method)
+        getattr(p.locator('[data-r23-act="native-back"]:visible'),method)()
+        p.locator('[data-r2482-screen="home"]').wait_for()
+        assert raw(p)==before,'Growth recommendation or Back changed career'
+        case['cpx01Route']=tile+':'+route
+      if key=='club':
+       tracks=p.locator('[data-cpx-progress-track]:visible')
+       assert tracks.count()==3
+       assert tracks.evaluate_all("es=>es.every(e=>Number(e.dataset.next)>Number(e.dataset.count))")
+       case['cpx05ClubTracks']=tracks.evaluate_all("es=>es.map(e=>[e.dataset.cpxProgressTrack,Number(e.dataset.count),Number(e.dataset.next)])")
       if 'desktopUsefulShare' in metrics:
        print('DESKTOP CONTENT',theme,lang,f'{w}x{he}',key,'listPct',round(100*metrics['list']['areaRatio'],1),'listAndProfilePct',round(100*metrics['desktopUsefulShare'],1),flush=True)
       if key in ['home','squad','market'] and (theme in ['classic','compact']):

@@ -1,3 +1,7 @@
+# CPX-06 / STAFF1 — CX stabilization
+
+Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-06-STAFF1.md). Fix merged Staff rows and scroll, exact Campus routes, same-wage contract feedback, context-aware header Back. Expanded practical geometry and navigation tests. Base CPX-05 regression 420/420 plus 19 legacy passed; practical UI failed. New build cpx06-staff1 requires CI and device confirmation. Stop feature expansion pending CX acceptance. Test only.
+
 # CPX-05 — Genuine progression
 
 Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-05.md). Existing Home and Club summaries show personal cumulative milestones, real wins, completed upgrades and youth promotions. Ten synthetic checks and real engine five-country founder/progression checks passed; full CI/browser pending. Build cpx05. Next CPX-06 integrated CX acceptance. Test only.

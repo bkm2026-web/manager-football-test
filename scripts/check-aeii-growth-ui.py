@@ -86,6 +86,7 @@ try:
     assert ('Până la' if lang=='ro' else 'Until') in row.inner_text()
     assert staff.locator('[data-mfw113-staff] [data-r23-act="staff-contract"]').count()==3
     assert raw(p)==before
+    assert p.locator('[data-cpx-receipt]').count()==0
     contract.scroll_into_view_if_needed()
     p.once('dialog',lambda d:d.dismiss());contract.click();assert raw(p)==before
     old=snapshot(p)
@@ -95,6 +96,10 @@ try:
     assert event['kind']=='staff-contract'
     assert new['finance']['balance']==old['finance']['balance']-event['fee']
     assert len(new['finance']['entries'])==len(old['finance']['entries'])+1
+    receipt=p.locator('dialog[data-r24112-key="club:r259:staff"][open] > .r24112-dialog-content > [data-cpx-receipt="saved"]:visible')
+    receipt.wait_for()
+    assert ('Salvat:' if lang=='ro' else 'Saved:') in receipt.inner_text()
+    assert ('Sold:' if lang=='ro' else 'Cash:') in receipt.inner_text()
     assert raw(p)[1:]==before[1:]
     ok(lang+': actual project milestone, clear terms, cancelled contract unchanged, confirmed fee once')
     for _ in range(6):
