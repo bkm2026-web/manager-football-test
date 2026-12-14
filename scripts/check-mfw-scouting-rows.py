@@ -95,7 +95,19 @@ try:
       rows=p.locator('[data-mfw112-thread]:visible')
       assert rows.count()==8
       assert rows.evaluate_all("""es=>es.every(e=>{const r=e.getBoundingClientRect();return r.height>=44&&[...e.children].filter(c=>c.getClientRects().length).every(c=>{const q=c.getBoundingClientRect();return q.top>=r.top-1&&q.bottom<=r.bottom+1})})""")
+     if view=='watch':
+      empty=p.locator('[data-mfw-market-empty="watch"]:visible')
+      empty.wait_for()
+      assert p.locator('[data-ax05-watch]:visible').count()==0
+      empty.locator('[data-r24121-context="market"]').tap()
+      assert p.locator('.r251032-market-nav [data-r24-view="club"]').get_attribute('aria-pressed')=='true'
+     if view=='reports' and not p.locator('[data-r247d-report]').count():
+      empty=p.locator('[data-mfw-market-empty="reports"]:visible')
+      empty.wait_for()
+      empty.locator('[data-r24121-context="market"]').tap()
+      assert p.locator('.r251032-market-nav [data-r24-view="club"]').get_attribute('aria-pressed')=='true'
      assert raw(p)==before
+    ok(lang+' empty watchlist and available report routes, no career write')
     g=measure(p)
     assert g['count']>=10 and g['scrollHeight']>g['viewportHeight'],g
     assert g['overlap']==g['outside']==g['under44']==g['buttonsUnder44']==0 and g['overflowX']<=2,g

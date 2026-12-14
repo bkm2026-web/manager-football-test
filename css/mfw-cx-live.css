@@ -2554,3 +2554,19 @@ html body.mf-manager-only #r23-panel .r251032-market-body:has(>[data-r247d2-ai-h
 html body.mf-manager-only #r23-panel .r251032-market-body>[data-r247d2-ai-history]{
  flex:0 0 auto;min-width:0;max-width:100%;overflow-wrap:anywhere;
 }
+
+/* CX-FLOW-03: one honest empty-state action, not an empty comparison or table hint. */
+html body.mf-manager-only #r23-panel .mfw-market-empty{
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-width:0;max-width:100%;padding:8px;grid-column:1/-1;overflow-wrap:anywhere;
+}
+html body.mf-manager-only #r23-panel .mfw-market-empty>.r23-note{margin:0}
+html body.mf-manager-only #r23-panel .mfw-market-empty>button{min-height:44px!important;min-width:44px!important;width:auto!important;max-width:100%;margin:0!important}
+html body.mf-manager-only #r23-panel .r251032-market-workspace:has(>.r251032-market-body>#r24121-market-history){
+ overflow:clip!important;
+}
+html body.mf-manager-only #r23-panel .r251032-market-workspace>.r251032-market-body:has(>#r24121-market-history){
+ grid-column:2!important;grid-row:1!important;box-sizing:border-box;min-width:0!important;width:100%!important;max-width:100%!important;overflow-x:hidden!important;overflow-y:auto!important;contain:paint;
+}
+html body.mf-manager-only #r23-panel .r251032-market-workspace:has(>.r251032-market-body>#r24121-market-history)>.r251032-market-rail{
+ grid-column:1!important;grid-row:1!important;min-width:0!important;
+}

@@ -132,3 +132,23 @@ test('CX-FLOW-02: Finance overview selects cash and resets only scroll positions
  assert.deepEqual(calls,[['page','0'],['reveal',true],['focus',{preventScroll:true}]]);
  assert.deepEqual([body.scrollTop,page.scrollTop,summary.scrollTop,screen.scrollTop],[0,0,0,0]);
 });
+
+test('CX-FLOW-03: Market empty states distinguish no watches, filters and absent offers',()=>{
+ const from=ui.indexOf('function marketEmptyState('),to=ui.indexOf('function basicMarketPanel(',from);
+ assert.ok(from>=0&&to>from);
+ const empty=new Function('notice','tr','contextLink','button',ui.slice(from,to)+';return marketEmptyState;')(x=>x,(_ro,en)=>en,(kind,label)=>'route:'+kind+':'+label,(action,label,_primary,attrs)=>'action:'+action+':'+label+':'+attrs);
+ assert.match(empty('watch',0,false,false),/data-mfw-market-empty="watch".*route:market:Browse players/);
+ assert.match(empty('club',0,true,false),/data-mfw-market-empty="filter".*action:market-need:Reset filters:data-position="all"/);
+ assert.equal(empty('watch',2,false,true),'');
+ assert.match(empty('free',0,false,false),/data-mfw-market-empty="no-offers"/);
+ assert.doesNotMatch(empty('free',0,false,false),/Reset filters/);
+});
+test('CX-FLOW-03: archive context scrolls the Market body, never its ancestors',()=>{
+ const from=ui.indexOf('function fr01RevealFocus('),to=ui.indexOf('function financeOverview(',from);
+ const owner={scrollTop:0,scrollLeft:8,clientTop:0,clientHeight:100,getBoundingClientRect:()=>({top:20})};
+ let focusCount=0,globalScroll=0;
+ const target={matches:()=>false,closest:q=>q.startsWith('[data-mfw-ai-deal]')?{closest:()=>owner}:null,querySelector:()=>null,classList:{contains:()=>false},getClientRects:()=>[1],getBoundingClientRect:()=>({top:145,bottom:175,height:30}),focus:()=>focusCount++,scrollIntoView:()=>globalScroll++};
+ const reveal=new Function('root',ui.slice(from,to)+';return fr01RevealFocus;')({});
+ assert.equal(reveal(target),true);
+ assert.equal(owner.scrollTop,59);assert.equal(owner.scrollLeft,0);assert.equal(focusCount,1);assert.equal(globalScroll,0);
+});

@@ -1,3 +1,10 @@
+# CX-FLOW-03 — meaningful Market empty states and archive-local scrolling
+Date: 2026-12-14. Test only. Base f2976264be4ffd4f2958b1a8fad989c87299e176; production HOLD.
+
+Observed completed CI #99: full regression stopped at stale manifest icon URL (corrected in flow2), practical browser job failed at actual desktop Inbox click after archived AI exchange, same pointer interception as #98 despite CSS-only fix. CI #100 running at inspection. Change historic deal/AI exchange focus to scroll only owning Market body, never global scrollIntoView; constrain history body grid column and paint, retain ordinary touch scroll and exact read-only route. Add actual geometry diagnostics and preserve original unforced navigation click in progressed-career RO/EN test. Narrow UX cleanup: distinguish empty watchlist, existing offers excluded by position/goal filters, and no available source offers; retain watched players with no current offer without a misleading empty message; hide gain hint when no result and comparison when fewer than two comparable offers. Empty watchlist, negotiations and reports now have one useful Browse players action reusing existing market context; filter-empty route reuses existing market-need action for position=all and goal=all. No new pages, no new game commands, no engine/economy/storage change. Two extracted behavior tests executed successfully, JS parsing, prior digest verification, current icon/alias alignment and new 79-resource signature checked; full Node/Chromium/physical device validation still pending. Extended existing scouting UI tests for actual empty-watchlist and report navigation without career writes. This is a bounded Market audit, not a claim that every screen or 70/30 metric passed. Next: verify CI, fix residual regressions before further development, finish cross-theme/device acceptance and explicit owner UAT. Release suffix flow3.
+
+---
+
 # CX-FLOW-02 — direct own standings and finance overview
 Date: 2026-12-14. Test only. Base 7446ea42b87f252f00970d952b5eae1fd801c890; production HOLD.
 
