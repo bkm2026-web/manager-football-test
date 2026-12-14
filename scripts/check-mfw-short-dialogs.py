@@ -44,13 +44,23 @@ try:
     before_home=raw(p)
     home_data=p.evaluate("""k=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),u=C.user(s),d=C.clubBasic(s),a=C.academy(s),f=C.finance(s),m=C.management(s);return {rank:C.overview(s).rank??'',available:u.players.filter(p=>C.availability(s,p.id).eligible).length,squad:u.players.length,cash:f?.balance??C.market(s).budget,market:C.marketStatus(s).open,capacity:d?.capacity??'',youth:a?.players.length??'',unread:m?.unread??0,staff:d?['coach','physio','scout'].filter(k=>d.levels[k]>0).length:''}}""",h.SLOT_KEYS[0])
     assert home.locator('[data-mfw-home-tile]').count()==9
+    assert home.get_attribute('data-mfw-home-hierarchy') is not None
+    previews=p.evaluate("""k=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),rows=C.table(s);return {leaders:rows.some(t=>t.p>0)?rows.slice(0,3).map(t=>[String(t.id),String(t.pts)]):[],events:(s.managementBasic?.inbox||[]).slice(-3).reverse().map(m=>String(m.id)),deals:(s.marketBasic?.deals||[]).slice(-2).reverse().map(d=>[String(d.id),String(d.amount)]),watch:String(s.marketBasic?.watch?.length??0)}}""",h.SLOT_KEYS[0])
+    assert home.locator('[data-home-leader]').evaluate_all('es=>es.map(e=>[e.dataset.homeLeader,e.dataset.homePoints])')==previews['leaders']
+    assert home.locator('[data-home-event]').evaluate_all('es=>es.map(e=>e.dataset.homeEvent)')==previews['events']
+    assert home.locator('[data-home-deal]').evaluate_all('es=>es.map(e=>[e.dataset.homeDeal,e.dataset.homeAmount])')==previews['deals']
+    assert home.locator('[data-home-watch]').get_attribute('data-home-watch')==previews['watch']
     for key,attr,expected in [('league','data-uat13-rank',home_data['rank']),('squad','data-uat13-available',home_data['available']),('finance','data-home-cash',home_data['cash']),('market','data-home-market-open',str(home_data['market']).lower()),('campus','data-home-capacity',home_data['capacity']),('academy','data-home-youth',home_data['youth']),('staff','data-home-staff',home_data['staff']),('inbox','data-home-unread',home_data['unread'])]:
      assert home.locator('[data-mfw-home-tile="'+key+'"]').get_attribute(attr)==str(expected),(key,attr,expected)
     for vw,vh in [(w,he),(812,310),(1366,768)]:
      p.set_viewport_size({'width':vw,'height':vh})
      g=home.evaluate("""e=>{const b=e.getBoundingClientRect(),tiles=[...e.querySelectorAll('[data-mfw-home-tile]')],r=tiles.map(t=>t.getBoundingClientRect()),screen=e.closest('.r2482-screen').getBoundingClientRect(),shell=e.closest('.r251032-shell')?.getBoundingClientRect()||screen,area=r.reduce((n,x)=>n+Math.max(0,Math.min(x.right,b.right)-Math.max(x.left,b.left))*Math.max(0,Math.min(x.bottom,b.bottom)-Math.max(x.top,b.top)),0);return {columns:getComputedStyle(e).gridTemplateColumns.split(' ').length,ratio:area/(shell.width*shell.height),allWidth:r.every(x=>x.width>=44),allHeight:r.every(x=>x.height>=44),horizontal:e.scrollWidth-e.clientWidth,visible:r.filter(x=>x.top>=b.top-1&&x.bottom<=b.bottom+1).length}}""")
-     assert g['columns']==3 and g['allWidth'] and g['allHeight'] and g['horizontal']<=2,g
+     assert g['columns']==5 and g['allWidth'] and g['allHeight'] and g['horizontal']<=2,g
      assert g['visible']==9,g
+     hero=home.locator('[data-mfw-home-tile="match"]').bounding_box()
+     compact=home.locator('[data-mfw-home-tile="staff"]').bounding_box()
+     assert hero['width']>=compact['width']*1.9 and hero['height']>=compact['height']*1.9,(hero,compact)
+     assert home.locator('.mfw-home-match-cta').count()==1
      p.screenshot(path=str(out.parent/f'home-club-{lang}-{vw}x{vh}.png'))
      ok(lang+' Club Overview '+str(vw)+'x'+str(vh),visibleTiles=g['visible'],contentAreaPct=round(g['ratio']*100,1))
     p.set_viewport_size({'width':w,'height':he})

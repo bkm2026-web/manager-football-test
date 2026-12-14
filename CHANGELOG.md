@@ -1,3 +1,9 @@
+# CX-HOME-03 / CX-ENTRY-01 — 14 decembrie 2026
+
+Dashboard ierarhizat: meci central, clasament și Inbox cu date concrete, transferuri confirmate și carduri compacte. Ecran de intrare cu identitate MFW și cariere evidențiate. RO/EN, salvări, Google și navigare existente. Test only.
+
+---
+
 # CX-HOME-01 — Club Overview · 14 decembrie 2026
 
 Home: nou dashboard compact, 9 zone cu date reale din sport, business și dezvoltarea clubului. Acces direct prin apăsarea cardului; acțiunile prioritare nu mai ocupă spațiu când sunt absente. Fără modificări de motor sau salvări. Test only.

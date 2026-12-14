@@ -1,3 +1,10 @@
+# CX-HOME-03 / CX-ENTRY-01 — hierarchy and MFW welcome polish
+Date: 2026-12-14. Test only. Base 705b6f7db8b504e895d65a8e7918d114f12f3509; production HOLD.
+
+Owner supplied two Soccer Manager landscape references and approved a distinct MFW visual direction. Replaced equal tiles at landscape >=620px with a 5-column 3-row hierarchy: match hero spans 2x2, league and inbox span two rows, market spans two columns; compact squad, finance, campus, academy and staff remain direct destinations. Portrait/narrow fallback remains. Larger MFW crests, green pitch visual, phase-specific match CTA, actual average squad OVR where player data exist; no fabricated numbers for unavailable opposition. League preview shows real top three only after a played fixture; actual persisted inbox events and actual latest confirmed club deals/watch count are bounded previews, with explicit no-data states. Existing actions, finance jump, delegation, priorities and save flow retained. Welcome polish uses existing MFW artwork, visible franchise label and visually distinct career cards; retains existing Google connection, preferences, all slots, restore and recovery controls rather than inventing unsupported game modes. No new assets, data schema, engine or monetization change. PWA release suffix homehero1-entry2; old hashes and signature checked before regenerating changed hashes. Added automated live preview and match hierarchy assertions, retained all nine tiles and screenshot evidence at multiple viewports. Browser CI, actual 70/30 measurement and physical Android remain to be verified. No production merge.
+
+---
+
 # CX-HOME-02 — Club Overview regression alignment
 Date: 2026-12-14. Test only. Base 901ec6ebd09106ad43078a73e138074cc15eba0d; production HOLD.
 
