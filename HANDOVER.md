@@ -1,3 +1,8 @@
+# GSCM-03 — Global economic ecosystem candidate
+Date: 2026-12-14. [Design and evidence](docs/advanced-evolution-ii/HANDOVER-GSCM-03-ECOSYSTEM.md). Added third isolated test-engine arm for shared country/tier recurring economics, no runtime or PWA changes. Eight opening pairs and three first-period prudent pairs executed, full season calibration configured, not yet verified. GSCM-02 all six jobs completed successfully. Owner rule: simple financial decisions, optional detailed analysis, no reserve lock or additional accounting UI. Production HOLD.
+
+---
+
 # GSCM-02 — Paired calibration
 Date: 2026-12-14. [Design, method and evidence](docs/advanced-evolution-ii/HANDOVER-GSCM-02-CALIBRATION.md). First-period actual 3 paired steady cohorts executed; Andorra steady 5 seasons and Romania prudent 1 season completed per arm (12 career-seasons), no arrears, identical sporting results in these pilots. Direct S10 exceeded execution limit. Full 120 career-season matrix configured, not yet validated. No runtime or PWA changes. Previous practical UI failures still open; production HOLD.
 

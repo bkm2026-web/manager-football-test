@@ -1,0 +1,250 @@
+[
+  {
+    "country": "AND",
+    "tier": 2,
+    "capital": 20000,
+    "central": [
+      1800,
+      1590
+    ],
+    "operating": [
+      1700,
+      1765
+    ],
+    "wages": [
+      308,
+      326
+    ],
+    "sponsor": [
+      264,
+      261
+    ],
+    "training": [
+      7500,
+      7788
+    ],
+    "factors": {
+      "central": 0.8830618977808417,
+      "commercial": 0.9894743595023383,
+      "cost": 1.0383131165048158,
+      "transfer": 0.8782215694672036
+    }
+  },
+  {
+    "country": "ROU",
+    "tier": 4,
+    "capital": 20500,
+    "central": [
+      1450,
+      1318
+    ],
+    "operating": [
+      1500,
+      1499
+    ],
+    "wages": [
+      357,
+      357
+    ],
+    "sponsor": [
+      260,
+      276
+    ],
+    "training": [
+      7500,
+      7494
+    ],
+    "factors": {
+      "central": 0.9092095514816524,
+      "commercial": 1.0609798109576913,
+      "cost": 0.9991127938789373,
+      "transfer": 1.1352281297582665
+    }
+  },
+  {
+    "country": "CAN",
+    "tier": 1,
+    "capital": 30000,
+    "central": [
+      1925,
+      2045
+    ],
+    "operating": [
+      1800,
+      1844
+    ],
+    "wages": [
+      576,
+      594
+    ],
+    "sponsor": [
+      266,
+      284
+    ],
+    "training": [
+      7500,
+      7685
+    ],
+    "factors": {
+      "central": 1.0622834369153253,
+      "commercial": 1.0675528563332073,
+      "cost": 1.0246666901875592,
+      "transfer": 1.0726640097345463
+    }
+  },
+  {
+    "country": "ENG",
+    "tier": 6,
+    "capital": 22500,
+    "central": [
+      1450,
+      1391
+    ],
+    "operating": [
+      1500,
+      1530
+    ],
+    "wages": [
+      344,
+      344
+    ],
+    "sponsor": [
+      260,
+      304
+    ],
+    "training": [
+      7500,
+      7652
+    ],
+    "factors": {
+      "central": 0.9593424815295211,
+      "commercial": 1.1700798817306013,
+      "cost": 1.0202667098347773,
+      "transfer": 1.353506748686077
+    }
+  },
+  {
+    "country": "NGA",
+    "tier": 2,
+    "capital": 22000,
+    "central": [
+      1650,
+      1485
+    ],
+    "operating": [
+      1700,
+      1551
+    ],
+    "wages": [
+      503,
+      459
+    ],
+    "sponsor": [
+      264,
+      228
+    ],
+    "training": [
+      7500,
+      6844
+    ],
+    "factors": {
+      "central": 0.8997412452502593,
+      "commercial": 0.8636345537611375,
+      "cost": 0.9125,
+      "transfer": 0.9531654339994786
+    }
+  },
+  {
+    "country": "GIB",
+    "tier": 1,
+    "capital": 21000,
+    "central": [
+      1875,
+      1689
+    ],
+    "operating": [
+      1800,
+      1800
+    ],
+    "wages": [
+      403,
+      403
+    ],
+    "sponsor": [
+      266,
+      249
+    ],
+    "training": [
+      7500,
+      7500
+    ],
+    "factors": {
+      "central": 0.9010067820538327,
+      "commercial": 0.9364921802399646,
+      "cost": 1,
+      "transfer": 0.8845079123961381
+    }
+  },
+  {
+    "country": "SMR",
+    "tier": 1,
+    "capital": 20500,
+    "central": [
+      1775,
+      1572
+    ],
+    "operating": [
+      1800,
+      1878
+    ],
+    "wages": [
+      356,
+      374
+    ],
+    "sponsor": [
+      266,
+      263
+    ],
+    "training": [
+      7500,
+      7825
+    ],
+    "factors": {
+      "central": 0.8854553717646515,
+      "commercial": 0.9901487146060666,
+      "cost": 1.0433901825310792,
+      "transfer": 0.8663646003920935
+    }
+  },
+  {
+    "country": "SOL",
+    "tier": 1,
+    "capital": 20000,
+    "central": [
+      1825,
+      1570
+    ],
+    "operating": [
+      1800,
+      1643
+    ],
+    "wages": [
+      437,
+      401
+    ],
+    "sponsor": [
+      266,
+      208
+    ],
+    "training": [
+      7500,
+      6844
+    ],
+    "factors": {
+      "central": 0.8601396713685345,
+      "commercial": 0.7827747100781877,
+      "cost": 0.9125,
+      "transfer": 0.8368296165966237
+    }
+  }
+]
