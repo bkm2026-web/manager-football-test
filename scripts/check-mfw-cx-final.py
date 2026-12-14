@@ -99,6 +99,10 @@ def screen_metrics(p,key):
  assert shell.locator('header[data-mfw-game-identity="1"]').count()==1
  assert shell.locator('header[data-mfw-game-identity="1"] [data-mfw-brand]').count()==1
  info={'screen':key,'width':round(g['width'],1),'height':round(g['height'],1),'overflowX':g['overflowX'],'overflowY':g['overflowY']}
+ if p.evaluate("()=>matchMedia('(orientation:landscape) and (min-width:1000px) and (min-height:540px)').matches"):
+  fill=shell.evaluate("""e=>{const panel=e.closest('#r23-panel'),style=getComputedStyle(panel),available=panel.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),width=e.getBoundingClientRect().width;return {available,width,gap:available-width};}""")
+  assert abs(fill['gap'])<=4,('Desktop shell does not fill the panel',key,fill)
+  info['desktopShellFit']=fill
  info['controlGeometry']=control_geometry(p,screen)
  assert not info['controlGeometry']['occluded'],('Overlapping active controls',key,info['controlGeometry'])
  if key=='home':
@@ -209,7 +213,7 @@ def desktop_secondary(p,method):
  navigate(p,'club',method)
  campus_source=p.locator('[data-r246-club] > .r24112-open')
  section(p,campus_source,method)
- campus=p.locator('dialog[open]:has(> .r24112-dialog-content .mfw-cx3-campus)')
+ campus=p.locator('dialog.r24112-dialog[open]:has(> .r24112-dialog-content > .r24120-campus-layout)')
  campus.wait_for()
  visit('campus')
  for key in ('stadium','academy','training','medical'):
@@ -431,6 +435,9 @@ try:
       profile=p.locator('dialog.r24114-profile-dialog[open]')
       profile.wait_for()
       assert profile.get_attribute('aria-label')==name
+      capture_responsive(p,'desktop:full-player-profile')
+      case['desktopProfileFit']=profile.evaluate("""d=>{const b=d.querySelector(':scope > .r24112-dialog-content'),l=b.querySelector('.r24114-profile-layout'),h=d.querySelector(':scope > header');const available=b.clientWidth-parseFloat(getComputedStyle(b).paddingLeft)-parseFloat(getComputedStyle(b).paddingRight);return {available,layout:l?.getBoundingClientRect().width||0,header:h.getBoundingClientRect().width};}""")
+      assert case['desktopProfileFit']['layout']>=case['desktopProfileFit']['available']*.95,case['desktopProfileFit']
       profile.locator(':scope > header > button').click()
       profile.wait_for(state='hidden')
       assert raw(p)==before,'Desktop profile wrote a career'

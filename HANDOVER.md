@@ -1,3 +1,7 @@
+# CPX-07C — Desktop full-width workspaces
+
+Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-07C-DESKTOP-FILL.md). Removed five legacy desktop width caps in original declarations; mobile rules untouched. Isolated Chromium comparison 5/5 PASS; fixed Campus audit selector and recorded shell/profile fit. CPX-07B integrated run in progress at inspection. Exact game CI and physical Android UAT pending. Test only.
+
 # CPX-07B — Responsive / Auto Size
 
 Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-07B-RESPONSIVE-AUDIT.md). CPX-06E 15/16; mobile 24/24 and desktop useful area 16/16. CPX-07A 430/430 +19/19 and owner landscape PASS; integrated matrix pending at inspection. Bounded detail sizing, sticky-list reveal padding, desktop list allocation and actual secondary-route geometry evidence across existing tests. New CI and Android physical UAT pending. Test only.
