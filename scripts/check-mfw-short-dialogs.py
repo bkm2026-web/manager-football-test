@@ -424,6 +424,17 @@ try:
     assert table.get_attribute('data-mfw129-row')==winner
     assert table.locator('td').last.inner_text().strip()==str(expected['row']['pts'])
     assert raw(p)==before,'Foreign championship news wrote a career'
+    # CX-FLOW-02: the Home standings shortcut must not retain the foreign
+    # association/edition just inspected. Compare every own-league row.
+    expected_own=p.evaluate("""k=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),v=C.competitionLeague(s,s.country,C.seasonNumber(s),s.tier,false);return v.rows.map(t=>[String(t.id),String(t.pts)]);}""",h.SLOT_KEYS[0])
+    navigate(p,'home',method)
+    getattr(p.locator('[data-mfw-home-tile="league"]'),method)()
+    own_table=p.locator('.mfw129-table-wrap:visible');own_table.wait_for()
+    actual_own=own_table.locator('tbody tr').evaluate_all("es=>es.map(e=>[e.dataset.mfw129Row,e.lastElementChild.textContent.trim()])")
+    assert actual_own==expected_own,'Home standings retained another competition'
+    assert p.locator('[data-mfw129-action="view"][data-mfw129-value="table"]').get_attribute('aria-pressed')=='true'
+    assert raw(p)==before,'Own-league navigation wrote a career'
+    ok(lang+' direct current own-league standings from archived foreign league',rows=len(actual_own))
     news=show_news()
     deal=news.locator('[data-mfw-news-item="transfer"]')
     covered_ai=bool(deal.count())
@@ -451,6 +462,40 @@ try:
     p.locator('[data-ax13-legacy]:visible').wait_for()
     assert raw(p)==before,'Club milestone navigation wrote a career'
     ok(lang+' archived international final, foreign standings and milestone routes',season=archive['season'],aiExchangeCovered=covered_ai)
+    # Enter Finance after the ledger has been selected; the overview is the
+    # default entry, but a real calendar due-date link still focuses the due date.
+    expected_finance=p.evaluate("""k=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),f=C.finance(s);return {cash:f.balance,due:f.nextDueDay};}""",h.SLOT_KEYS[0])
+    def finance_overview():
+     host=p.locator('[data-r251032-pages="finance:main"]')
+     host.wait_for()
+     assert host.locator('[data-r251032-page-button="0"]').get_attribute('aria-selected')=='true'
+     cash=p.locator('[data-uat12-cash]:visible');cash.wait_for()
+     assert int(cash.get_attribute('data-uat12-cash'))==expected_finance['cash']
+     assert host.locator(':scope > .r251032-pages-body').evaluate('e=>e.scrollTop')<=1
+     assert raw(p)==before,'Finance overview changed the career'
+     return host
+    navigate(p,'finance',method)
+    host=finance_overview()
+    section(p,host.locator('[data-r251032-page-button="1"]'),method)
+    p.locator('[data-ax06-ledger]:visible').wait_for()
+    assert host.locator('[data-r251032-page-button="1"]').get_attribute('aria-selected')=='true'
+    navigate(p,'home',method)
+    getattr(p.locator('[data-mfw-home-tile="finance"]'),method)()
+    host=finance_overview()
+    section(p,host.locator('[data-r251032-page-button="1"]'),method)
+    header=p.locator('.r24120-balance')
+    if header.is_visible():
+     getattr(header,method)()
+     host=finance_overview()
+    navigate(p,'table',method)
+    getattr(p.locator('[data-mfw129-action="section"][data-mfw129-value="calendar"]'),method)()
+    getattr(p.locator('[data-mfw129-action="view"][data-mfw129-value="deadlines"]'),method)()
+    getattr(p.locator('.mfw-cc2-deadlines [data-r24121-context="finance"]'),method)()
+    due=p.locator('[data-r24121-due]:visible');due.wait_for()
+    assert int(due.get_attribute('data-uat12-due'))==expected_finance['due']
+    assert p.locator('[data-r251032-pages="finance:main"] [data-r251032-page-button="0"]').get_attribute('aria-selected')=='true'
+    assert raw(p)==before,'Due-date route changed the career'
+    ok(lang+' finance overview, retained ledger access and actual calendar due-date route')
    finally:ctx.close()
   b.close()
  assert not report['errors'],report['errors'];report['status']='PASS'

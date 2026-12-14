@@ -106,3 +106,29 @@ test('FR04B: list position stays with its own filter and sort, including horizon
  q.market('club','all','gain','all');q.restore();assert.deepEqual(position(),[300,90]);
  q.inbox('all');q.restore();set(25,0);q.capture();q.inbox('unread');q.restore();assert.deepEqual(position(),[0,0]);q.inbox('all');q.restore();assert.deepEqual(position(),[25,0]);
 });
+
+test('CX-FLOW-02: own standings resets archived selection and renders once',()=>{
+ const from=ui.indexOf('function competitionNavigateAnchor('),to=ui.indexOf('function competitionContextRoute(',from);
+ assert.ok(from>=0&&to>from);
+ const center={country:'BRA',tier:2,year:7,kind:'elite',view:'matches',more:'history'},renders=[],focuses=[];
+ const content={scrollTop:99,querySelector:()=>null,focus:o=>focuses.push(o)};
+ const panel={querySelector:q=>q==='[data-mfw129-content]'?content:null};
+ const route=new Function('C','panel','competitionCenterState','competitionSetLevel','render', 'let compactOpen=null;'+ui.slice(from,to)+';return competitionNavigateAnchor;')({seasonNumber:()=>10},panel,center,(_s,level)=>{center.level=level;},()=>renders.push(1));
+ assert.equal(route({country:'ROU',tier:1,competitionBasic:{}},'r24101-table'),true);
+ assert.deepEqual(center,{country:'ROU',tier:1,year:10,kind:'senior',view:'table',more:'overview',level:'national'});
+ assert.equal(renders.length,1);assert.equal(content.scrollTop,0);assert.deepEqual(focuses,[{preventScroll:true}]);
+ assert.equal(route({country:'ROU',tier:1},'r24101-table'),false);
+ assert.equal(renders.length,1);
+});
+test('CX-FLOW-02: Finance overview selects cash and resets only scroll positions',()=>{
+ const from=ui.indexOf('function financeOverview('),to=ui.indexOf('function openContext(',from);
+ assert.ok(from>=0&&to>from);
+ const calls=[],title={focus:x=>calls.push(['focus',x])},body={scrollTop:80},page={scrollTop:45};
+ const summary={scrollTop:29,closest:()=>page,querySelector:()=>title};
+ const layout={_mfwSelectPage:id=>calls.push(['page',id]),querySelector:()=>body};
+ const screen={scrollTop:10,querySelector:q=>q==='.r24120-finance-summary'?summary:layout};
+ const go=new Function('panel','root',ui.slice(from,to)+';return financeOverview;')({querySelector:()=>screen},{MFWWorkspace:{reveal:x=>calls.push(['reveal',x===summary])}});
+ assert.equal(go(),true);
+ assert.deepEqual(calls,[['page','0'],['reveal',true],['focus',{preventScroll:true}]]);
+ assert.deepEqual([body.scrollTop,page.scrollTop,summary.scrollTop,screen.scrollTop],[0,0,0,0]);
+});

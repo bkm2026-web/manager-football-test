@@ -1,3 +1,10 @@
+# CX-FLOW-02 — direct own standings and finance overview
+Date: 2026-12-14. Test only. Base 7446ea42b87f252f00970d952b5eae1fd801c890; production HOLD.
+
+CI #99 full regression stopped at stale versioned manifest icon URLs (manifest missed in previous release increment); JavaScript syntax and all 79 asset hashes passed, retained legacy tests 19/19 PASS, practical browser job still running at inspection. Align manifest icon URLs, index/start alias, worker release and four changed asset digests/signature; verified preceding asset digests. Normal Finance entry (primary nav/header and Home Finance tile) selects existing cash & due-date overview and resets its owning scroll position, rather than retaining last ledger page; explicit due-date context links retain the due-date focus. No new finance section, calculation, action, payment or schema. Home standings shortcut directly selects the user's own current association, division and season and renders once instead of rendering previous competition and then rerendering; focus stays on the actual scrollable standings, with historic routes unchanged. Two isolated behavior tests executed against actual extracted functions, JS parsing passed, manifest URL and alias checks passed; integrated Node/browser checks pending. Expanded existing RO/EN archived-career actual-click test to verify current league rows after foreign archive, finance overview after ledger, header if visible, and calendar due-date route; career bytes unchanged throughout. Do not equate this narrow flow improvement with full product acceptance; empty/error and physical UAT remain. No production, engine, economic policy, cloud or save change. Release suffix news2-fix1-flow2.
+
+---
+
 # CX-NEWS-02-FIX1 — archived news navigation regression
 Date: 2026-12-14. Test only. Base 0926b744b38ca4916554bd7cb6a577b5bb604de1; production HOLD.
 
