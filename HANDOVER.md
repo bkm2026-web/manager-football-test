@@ -1,3 +1,7 @@
+# CPX-06E — Direct Club rail navigation
+
+Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-06E-CLUB-RAIL.md). CPX-06D: 428/428 + 19/19, Academy landscape PASS; 14/16 theme/device profiles, remaining Classic facility route. Reveal now restores Club overview only for targets in Academy-suppressed rail. Isolated executable test and JS syntax PASS. Build cpx06e. Integrated CI and physical device checks pending; Test only.
+
 # CPX-06D — Academy promotion and Campus route
 
 Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-06D-ACADEMY-CAMPUS.md). CPX-06C 426/426 + 19/19 passed; 14/16 UI profiles passed, mobile 70/30 21/21 and desktop useful area 14/14 measured. Corrected receipt placement and exact Campus parent/child route; two isolated executable tests PASS. Integrated acceptance pending. Test only.

@@ -339,8 +339,21 @@
       if(body.closest('dialog')===dialog&&body.getClientRects().length)body.scrollTop=0;
     }
   }
+  // CPX-06E: Academy expands over the Club rail, which also owns native
+  // Campus/identity dialogs. Those rail actions are not semantic tab panels.
+  // Restore the existing Club overview before revealing any rail-owned target;
+  // an Academy target itself must keep its full-width workspace.
+  function revealClubRailAction(target) {
+    const club=target?.closest?.('[data-r251032-pages="club:workspace"]');
+    if(!club?.classList.contains('mfw-rule3-academy-active'))return false;
+    const rail=club.querySelector(':scope > .r251032-section-rail');
+    if(!rail?.contains(target)||typeof club._mfwSelectPage!=='function')return false;
+    club._mfwSelectPage('overview');
+    return true;
+  }
   function reveal(target) {
     if(!target)return;
+    revealClubRailAction(target);
     const chain=[];for(let p=target;p;p=p.parentElement)if(p.hasAttribute?.('data-r251032-page'))chain.unshift(p);
     for(const p of chain)if(p.hidden)p._mfwReveal?.();
   }

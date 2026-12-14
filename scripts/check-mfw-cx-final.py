@@ -286,6 +286,21 @@ try:
         assert advice.locator('[data-cpx-note]').count()==1
         assert advice.locator('[data-cpx-note]').is_visible()
         route=advice.get_attribute('data-r24121-id') or ''
+        if tile=='campus' and i==0:
+         # Reproduce the actual remembered full-width Academy state before
+         # taking the Home recommendation. No hidden control or JS navigation.
+         navigate(p,'club',method)
+         club=p.locator('[data-r251032-pages="club:workspace"]')
+         academy_button=club.locator(':scope > .r251032-section-rail [data-r251032-page-button="club:section:r252-academy"]')
+         if academy_button.get_attribute('aria-selected')!='true':
+          section(p,academy_button,method)
+         assert club.evaluate("e=>e.classList.contains('mfw-rule3-academy-active')")
+         assert not club.locator(':scope > .r251032-section-rail').is_visible()
+         navigate(p,'home',method)
+         advice=p.locator('[data-mfw-home-tile][data-cpx-advice]')
+         assert advice.get_attribute('data-r24121-id')==route
+         assert raw(p)==before
+         case['cpxCampusAfterAcademy']=True
         getattr(advice,method)()
         p.locator('[data-r2482-screen="'+('finance' if tile=='finance' else 'club')+'"]').wait_for(state='visible')
         if tile=='campus':
@@ -293,6 +308,7 @@ try:
          if route.startswith('facility:'):
           facility=p.locator('dialog[data-r24112-key="club:'+route+'"][open]')
           facility.wait_for()
+          assert not p.locator('[data-r251032-pages="club:workspace"]').evaluate("e=>e.classList.contains('mfw-rule3-academy-active')")
           assert facility.locator(':scope > header > button').is_visible()
           assert p.locator('dialog[open]:has(.mfw-campus-actions)').count()>=1
          else:

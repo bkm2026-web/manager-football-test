@@ -66,3 +66,22 @@ test('CPX-06D: facility uses visible parent, actual marker and closes invisible 
  child.visible=false;assert.equal(open(parent,child,'training'),false);assert.equal(child.open,false);assert.deepEqual(calls.splice(0),['parent','marker','close']);
  parent.visible=false;assert.equal(open(parent,child,'training'),false);assert.deepEqual(calls.splice(0),['parent']);assert.equal(open(null,child,'training'),false);
 });
+
+test('CPX-06E: remembered Academy selection reveals the real Club rail before native modal routing',()=>{
+ const workspace=readFileSync(new URL('../js/r25-ui-workspace.js',import.meta.url),'utf8');
+ const start=workspace.indexOf('function revealClubRailAction('),end=workspace.indexOf('// R25.10.28:',start);
+ assert.ok(start>=0&&end>start);
+ const {reveal}=new Function(workspace.slice(start,end)+';return {reveal};')();
+ const calls=[],railTargets=new Set(),rail={contains:t=>railTargets.has(t)};
+ let active=true;
+ const club={classList:{contains:k=>k==='mfw-rule3-academy-active'&&active},querySelector:q=>q===':scope > .r251032-section-rail'?rail:null,_mfwSelectPage:id=>{calls.push(id);active=false;}};
+ const page={hidden:true,hasAttribute:k=>k==='data-r251032-page',_mfwReveal:()=>calls.push('nested'),parentElement:null};
+ const campus={closest:q=>club,hasAttribute:()=>false,parentElement:page};
+ const academy={closest:q=>club,hasAttribute:()=>false,parentElement:null};
+ railTargets.add(campus);
+ reveal(academy);assert.deepEqual(calls,[]);assert.ok(active);
+ reveal(campus);assert.deepEqual(calls.splice(0),['overview','nested']);assert.equal(active,false);
+ page.hidden=false;reveal(campus);assert.deepEqual(calls,[]);
+ active=true;reveal({closest:()=>null,parentElement:null});assert.deepEqual(calls,[]);assert.ok(active);
+ assert.ok(workspace.includes('revealClubRailAction(target);'));
+});
