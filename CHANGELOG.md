@@ -1,3 +1,9 @@
+# CX-NAV-01 — 14 decembrie 2026
+
+Meniu de carieră landscape cu trei grupuri și 11 destinații directe, navigare contextuală Home către Campus și piața de jucători. Păstrează comenzile existente și salvările. Test only.
+
+---
+
 # CX-VISUAL-01 — 14 decembrie 2026
 
 Identitate MFW coerentă în carieră: antet și navigare tematice, simboluri stadion/academie/staff, detalii grafice sportive și stări financiare reale. Grila Home landscape corectată pentru cardul central, fără relaxarea testelor. Test only.

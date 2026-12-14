@@ -70,7 +70,17 @@ try:
     for key,target in [('squad','squad'),('market','market'),('campus','club'),('inbox','messages')]:
      home.locator('[data-mfw-home-tile="'+key+'"]').tap()
      p.locator('.r2482-screen[data-r2482-screen="'+target+'"]:visible').wait_for()
-     nav(p,'home');home.wait_for()
+     if key=='market':
+      assert p.locator('[data-r24-view="club"][aria-pressed="true"]').count()==1
+     if key=='campus':
+      campus=p.locator('dialog[open]:has(.r24120-campus-side > .mfw-campus-actions)')
+      campus.wait_for()
+      campus.locator(':scope > header > button').tap()
+      campus.wait_for(state='hidden')
+      p.locator('[data-r23-act="native-back"]').tap()
+      home.wait_for()
+     else:
+      nav(p,'home');home.wait_for()
      assert raw(p)==before_home,(key,'overview navigation wrote career')
     home.locator('[data-mfw-home-tile="match"]').tap()
     before=raw(p)

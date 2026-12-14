@@ -965,7 +965,7 @@ function careerHeader(s){const u=C.user(s),clock=C.calendarClock(s),f=C.finance(
 
 function jumpTo(id){if(tab==='table'&&competitionNavigateAnchor(current?.state,id))return;if(compactJump(id))return;const section=panel.querySelector('#'+id);if(!section)return;fr01RevealFocus(section);}
 function fr01ContextDestination(kind){
- return ({player:'squad',squad:'squad',contracts:'squad',loans:'squad',captain:'squad',finance:'finance',registration:'table',competition:'table',sponsor:'club',market:'market','market-history':'market',offer:'market',deal:'market',cup:'table'})[kind]||null;
+ return ({player:'squad',squad:'squad',contracts:'squad',loans:'squad',captain:'squad',finance:'finance',registration:'table',competition:'table',sponsor:'club',campus:'club',market:'market','market-history':'market',offer:'market',deal:'market',cup:'table'})[kind]||null;
 }
 function fr01RevealFocus(el){
  if(!el)return false;
@@ -1012,6 +1012,7 @@ function openContext(kind,options={}){
  if(kind==='captain'&&focus(panel.querySelector('[data-r247d-captain]')||panel.querySelector('#r24101-tools')))return;
  if(kind==='finance'&&focus(panel.querySelector('[data-r24121-due]')||panel.querySelector('[data-r24-finance] > h2')||panel.querySelector('[data-r24-finance]')))return;
  if(kind==='sponsor'&&focus(panel.querySelector('[data-r246-sponsor] > .r24112-dialog')||panel.querySelector('[data-r246-sponsor]')))return;
+ if(kind==='campus'&&focus(panel.querySelector('[data-r246-club] > .r24112-dialog')||panel.querySelector('[data-r246-club]')))return;
  if(kind==='registration'){
   const competition=['league','national','international'].includes(options.competition)?options.competition:C.calendarClock(s).competition;
   const list=[...panel.querySelectorAll('[data-r247d4-list]')].find(el=>el.dataset.r247d4List===competition);
@@ -1125,7 +1126,7 @@ function dashboard(s){
  const metric=(value,caption='')=>`<div class="mfw-home-metric"><strong>${text(value)}</strong>${caption?`<span>${text(caption)}</span>`:''}</div>`;
  const note=(v)=>`<small class="mfw-home-note">${text(v)}</small>`;
  const meter=(v)=>Number.isFinite(v)?`<span class="mfw-home-meter" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></span>`:'';
- const tile=(key,group,tab,label,body,attrs='',anchor='')=>`<button type="button" class="r23-btn mfw-home-tile" data-mfw-home-tile="${key}" data-mfw-home-group="${group}" ${tab==='finance'?'data-r24121-context="finance"':`data-r23-act="tab" data-r23-tab="${tab}"`}${anchor?` data-r24101-jump="${text(anchor)}"`:''} ${attrs}><span class="mfw-home-tile-head">${navIcon(({campus:'stadium',academy:'academy',staff:'staff'})[key]||tab)}<b>${text(label)}</b><i aria-hidden="true">›</i></span><span class="mfw-home-tile-data">${body}</span></button>`;
+ const tile=(key,group,tab,label,body,attrs='',anchor='')=>`<button type="button" class="r23-btn mfw-home-tile" data-mfw-home-tile="${key}" data-mfw-home-group="${group}" ${['finance','market','campus'].includes(key)?`data-r24121-context="${key}"`:`data-r23-act="tab" data-r23-tab="${tab}"`}${anchor?` data-r24101-jump="${text(anchor)}"`:''} ${attrs}><span class="mfw-home-tile-head">${navIcon(({campus:'stadium',academy:'academy',staff:'staff'})[key]||tab)}<b>${text(label)}</b><i aria-hidden="true">›</i></span><span class="mfw-home-tile-data">${body}</span></button>`;
  // CX-HOME-03: small, bounded previews of actual persisted events, no generated stories.
  const listRow=(key,label,value,attrs='')=>`<span class="mfw-home-feed-row" ${attrs}><span title="${text(label)}">${text(label)}</span><b>${text(value)}</b></span>`;
  const ranked=rows.some(t=>t.p>0),leaders=ranked?rows.slice(0,3):[];

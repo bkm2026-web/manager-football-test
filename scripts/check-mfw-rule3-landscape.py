@@ -122,11 +122,21 @@ try:
     menu=p.locator('dialog[data-mfw-cx1-menu="main"][open]');menu.wait_for()
     options=menu.locator('.mfw-cx1-menu-list > button')
     keys=options.evaluate_all('els=>els.map(e=>e.dataset.mfw128Option)')
-    assert keys==['home','match','squad','market','finance','table','club','messages','export','settings','close'],keys
+    assert keys==['home','match','squad','table','market','finance','club','messages','export','settings','close'],keys
     assert menu.locator('.mfw-cx5-menu-cue').inner_text().strip().startswith('11')
-    rects=options.evaluate_all('els=>els.map(e=>({x:e.offsetLeft,y:e.offsetTop,h:e.getBoundingClientRect().height,w:e.getBoundingClientRect().width}))')
-    assert all(r['h']>=43.9 and r['w']>=44 and abs(r['x']-rects[0]['x'])<=1 for r in rects),rects
-    assert all(rects[i]['y']>=rects[i-1]['y']+43 for i in range(1,len(rects))),rects
+    assert menu.locator('.mfw-cx2-menu-group').count()==3
+    rects=options.evaluate_all("""els=>els.map(e=>{const r=e.getBoundingClientRect(),g=e.parentElement.getBoundingClientRect();return {x:r.x,y:r.y,h:r.height,w:r.width,col:Number(e.dataset.mfwNavColumn),row:Number(e.dataset.mfwNavRow),visible:r.left>=g.left-1&&r.right<=g.right+1&&r.top>=g.top-1&&r.bottom<=g.bottom+1}})""")
+    assert all(r['h']>=43.9 and r['w']>=44 and r['visible'] for r in rects),rects
+    for col in (1,2,3):
+     group=[r for r in rects if r['col']==col]
+     assert len(group)==(4 if col<3 else 3),group
+     assert all(abs(r['x']-group[0]['x'])<=1 for r in group),group
+     assert all(group[i]['y']>=group[i-1]['y']+43 for i in range(1,len(group))),group
+    assert rects[4]['x']>=rects[0]['x']+rects[0]['w']-1 and rects[8]['x']>=rects[4]['x']+rects[4]['w']-1,rects
+    assert menu.locator('[data-mfw-nav-grouped]').evaluate('e=>getComputedStyle(e).gridTemplateColumns.split(" ").length')==3
+    menu.locator('[data-mfw128-option="home"]').focus()
+    p.keyboard.press('ArrowRight')
+    assert menu.locator('[data-mfw128-option="market"]').evaluate('e=>document.activeElement===e')
     p.screenshot(path=str(out.parent/(lang+'-cx1-main-menu.png')))
     menu.locator('header button').tap();menu.wait_for(state='hidden')
     assert raw(p)==before

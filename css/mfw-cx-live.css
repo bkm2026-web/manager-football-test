@@ -2388,3 +2388,12 @@ html body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>.mfw-
 @media (forced-colors:active){
 html body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] :is(.r2482-nav-item,.r251032-main-nav button,.r251032-section-rail button,.r24120-header button):focus-visible{outline-color:Highlight!important}
 }
+
+/* CX-NAV-01: one main-menu screen with three groups, no submenus. */
+@media (orientation:landscape) and (min-width:620px) and (min-height:270px){
+html body.mf-manager-only #r23-panel dialog.mfw-cx1-menu[data-mfw-cx1-menu=main][open]{width:min(720px,calc(100vw - 20px))!important;max-width:calc(100vw - 20px)!important;gap:3px!important;padding:5px!important}
+html body.mf-manager-only #r23-panel dialog.mfw-cx1-menu[data-mfw-cx1-menu=main] .mfw-cx1-menu-list[data-mfw-nav-grouped]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:minmax(18px,auto) repeat(4,minmax(44px,auto));grid-auto-rows:minmax(44px,auto);align-content:start!important;align-items:stretch!important;gap:2px 6px!important;scrollbar-gutter:auto}
+html body.mf-manager-only #r23-panel dialog.mfw-cx1-menu[data-mfw-cx1-menu=main] .mfw-cx1-menu-list[data-mfw-nav-grouped]>.mfw-cx2-menu-group{margin:0!important;padding:2px 6px!important;line-height:1.15!important;background:color-mix(in srgb,var(--mf-accent,#b8d589) 8%,var(--surface))!important;color:var(--ink)!important;border-bottom:1px solid var(--line);border-radius:4px 4px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.mf-manager-only #r23-panel dialog.mfw-cx1-menu[data-mfw-cx1-menu=main] .mfw-cx1-menu-list[data-mfw-nav-grouped]>.mfw128-option{border-radius:5px!important;border:1px solid var(--line)!important;background:color-mix(in srgb,var(--mf-accent,#b8d589) 3%,var(--surface))!important;gap:4px!important;padding:3px 5px!important;font-size:clamp(.72rem,1.3vw,.9rem)!important;min-height:44px!important}
+html body.mf-manager-only #r23-panel dialog.mfw-cx1-menu[data-mfw-cx1-menu=main] .mfw-cx1-menu-list[data-mfw-nav-grouped]>.mfw128-option[data-selected=true]{background:var(--mfw-cx-selection)!important;box-shadow:inset 3px 0 var(--mf-accent,#b8d589)!important}
+}

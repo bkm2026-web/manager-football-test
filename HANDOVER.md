@@ -1,3 +1,10 @@
+# CX-NAV-01 — three-group main menu and direct Home destinations
+Date: 2026-12-14. Test only. Base 0525e01a2f30acc3337f85eab31d909342931275; production HOLD.
+
+CI #93 observed full current-career and PWA job PASS and previously failing short-dialogs/landscape Home geometry step PASS; remaining practical UI job still running at inspection. New scope: mobile landscape >=620x270 main menu groups all eleven existing destinations in a three-column one-screen grid (Sport: Home, Match, Squad, Competitions; Club: Market, Finance, Club, Inbox; Administration: Export, Settings, Exit). No additional submenu, unchanged source buttons and commands, 44px controls and narrow/short fallback vertical scroll; arrow left/right follows adjacent group in grid. Home Campus opens existing interactive campus via read-only context; Market opens the existing club-player market instead of whichever subsection was last viewed. Preserve current career, settings, exports, desktop rail, and original navigation fallback. Updated landscape regression for all eleven visible, no overlap, group ordering, minimum target size and keyboard focus; short-dialog test checks direct campus and Back plus Market default. No game state, motor or save schema changes. PWA suffix nav1, verified six prior asset hashes and prior signature, regenerated changed hashes. New CI, physical Android and actual screenshot review pending. Rule 3 remains design target beyond these scoped routes, not certified for entire app.
+
+---
+
 # CX-VISUAL-01 — Game Identity and Home track correction
 Date: 2026-12-14. Test only. Base 00a76196fb0760bdd28bd76ed729f523368a2205; production HOLD.
 
