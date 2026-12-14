@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-14",
+  "base": "121428ea98be35d97a33c3c7c796efed84b9932c",
+  "status": "PASS",
+  "evidence": {
+    "founding": [
+      {
+        "country": "AND",
+        "policy": "legacy",
+        "tile": "campus",
+        "kind": "invest",
+        "target": "training",
+        "cost": 7500,
+        "upkeep": 40,
+        "days": 63,
+        "headroom": 34020
+      },
+      {
+        "country": "AND",
+        "policy": "capital",
+        "tile": "campus",
+        "kind": "invest",
+        "target": "training",
+        "cost": 7500,
+        "upkeep": 40,
+        "days": 63,
+        "headroom": 12020
+      },
+      {
+        "country": "AND",
+        "policy": "recurring",
+        "tile": "campus",
+        "kind": "invest",
+        "target": "training",
+        "cost": 7788,
+        "upkeep": 42,
+        "days": 63,
+        "headroom": 11240
+      },
+      {
+        "country": "ROU",
+        "policy": "legacy",
+        "tile": "campus",
+        "kind": "invest",
+        "target": "training",
+        "cost": 7500,
+        "upkeep": 40,
+        "days": 63,
+        "headroom": 17799
+      },
+      {
+        "country": "ROU",
+        "policy": "capital",
+        "tile": "campus",
+        "kind": "invest",
+        "target": "training",
+        "cost": 7500,
+        "upkeep": 40,
+        "days": 63,
+        "headroom": 12299
+      },
+      {
+        "country": "ROU",
+        "policy": "recurring",
+        "tile": "campus",
+        "kind": "invest",
+        "target": "training",
+        "cost": 7494,
+        "upkeep": 40,
+        "days": 63,
+        "headroom": 11972
+      },
+      {
+        "country": "CAN",
+        "policy": "legacy",
+        "tile": "campus",
+        "kind": "invest",
+        "target": "training",
+        "cost": 7500,
+        "upkeep": 40,
+        "days": 63,
+        "headroom": 42020
+      },
+      {
+        "country": "CAN",
+        "policy": "capital",
+        "tile": "campus",
+        "kind": "invest",
+        "target": "training",
+        "cost": 7500,
+        "upkeep": 40,
+        "days": 63,
+        "headroom": 22020
+      },
+      {
+        "country": "CAN",
+        "policy": "recurring",
+        "tile": "campus",
+        "kind": "invest",
+        "target": "training",
+        "cost": 7685,
+        "upkeep": 40,
+        "days": 63,
+        "headroom": 21835
+      },
+      {
+        "country": "ENG",
+        "policy": "legacy",
+        "tile": "campus",
+        "kind": "invest",
+        "target": "training",
+        "cost": 7500,
+        "upkeep": 40,
+        "days": 63,
+        "headroom": 11838
+      },
+      {
+        "country": "ENG",
+        "policy": "capital",
+        "tile": "campus",
+        "kind": "invest",
+        "target": "training",
+        "cost": 7500,
+        "upkeep": 40,
+        "days": 63,
+        "headroom": 14338
+      },
+      {
+        "country": "ENG",
+        "policy": "recurring",
+        "tile": "campus",
+        "kind": "invest",
+        "target": "training",
+        "cost": 7652,
+        "upkeep": 40,
+        "days": 63,
+        "headroom": 14089
+      },
+      {
+        "country": "NGA",
+        "policy": "legacy",
+        "tile": "campus",
+        "kind": "invest",
+        "target": "training",
+        "cost": 7500,
+        "upkeep": 40,
+        "days": 63,
+        "headroom": 32655
+      },
+      {
+        "country": "NGA",
+        "policy": "capital",
+        "tile": "campus",
+        "kind": "invest",
+        "target": "training",
+        "cost": 7500,
+        "upkeep": 40,
+        "days": 63,
+        "headroom": 12655
+      },
+      {
+        "country": "NGA",
+        "policy": "recurring",
+        "tile": "campus",
+        "kind": "invest",
+        "target": "training",
+        "cost": 6844,
+        "upkeep": 36,
+        "days": 63,
+        "headroom": 13309
+      }
+    ],
+    "project": {
+      "country": "AND",
+      "readyDay": 64,
+      "project": 1,
+      "completed": true
+    },
+    "risk": "risk",
+    "budget": "budget"
+  },
+  "limits": "Actual headless engine with extracted presentation selector; browser suite added but not yet executed. Finance guard boundary uses synthetic read-only view, not a modified career."
+}

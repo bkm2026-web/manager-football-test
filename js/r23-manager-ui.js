@@ -1220,6 +1220,43 @@ function immersionNewsPanel(s){
  const groups=[['sport',tr('Rezultate','Results'),'table'],['player',tr('Jucătorul momentului','Player spotlight'),'squad'],['club',tr('Viața cluburilor','Club life'),'club']];
  return `<section id="mfw-immersion-news" class="r23-card"><h2>${tr('Știri din fotbal','Football news')}</h2><div class="mfw-news-list" data-mfw-news-list>${groups.map(([group,label,glyph])=>{const rows=news.filter(n=>n.group===group);return rows.length?`<section class="mfw-news-group" aria-label="${esc(label)}"><div class="mfw-news-group-label">${navIcon(glyph)}<b>${esc(label)}</b></div>${rows.map(n=>`<article class="mfw-news-item" data-mfw-news-item="${n.kind}" data-news-source="${esc(n.source)}" ${n.attrs}><div class="mfw-news-copy"><small>${esc(n.title)}</small><b>${esc(n.headline)}</b><span>${esc(n.detail)}</span></div>${n.link}</article>`).join('')}</section>`:'';}).join('')}</div></section>`;
 }
+// CPX-01: one read-only next step, using existing quotes and conservative cash outlook.
+// No new budget, save field, command, menu or automatic purchase.
+function cpxProgressAdvice(s,dev,f,out){
+ if(s?.basicEdition!==1||s.phase!=='ready'||s.world?.current||!dev?.advanced?.active||!dev.canManage||!f||!out)return null;
+ if(![f.balance,f.reserve,f.periodIncome,out.low,out.shortfall,out.dues].every(Number.isFinite))return null;
+ const arrears=(f.operationsArrears||0)+(f.wageArrears||0),dueGap=Math.max(0,f.reserve-f.balance-f.periodIncome),risk=Math.max(arrears,dueGap,out.shortfall);
+ if(risk>0)return {tile:'finance',kind:'risk',amount:risk};
+ const projects=dev.advanced.projects.slice().sort((a,b)=>Number(b.ready)-Number(a.ready)||a.dueDay-b.dueDay||String(a.id).localeCompare(String(b.id)));
+ if(projects.length){
+  const p=projects[0];
+  return {tile:'campus',kind:p.ready?'complete':'follow',target:p.target,project:p.id,remaining:p.remaining,cost:0};
+ }
+ // Prefer demand-backed capacity, otherwise the lowest visible tier of
+ // development facilities. Cash/reserve check is advice only; commands
+ // continue to apply their own original rules.
+ const demand=dev.supporters>dev.capacity&&dev.stadiumProjection?.leagueGain>0;
+ const order=demand?['stadium','training','academy','medical']:['training','academy','medical'];
+ const candidates=dev.investments.filter(x=>order.includes(x.target)&&Number.isFinite(x.cost)&&x.cost>0&&Number.isFinite(x.extraUpkeep)&&x.extraUpkeep>=0&&!x.busy)
+  .sort((a,b)=>Number(demand&&b.target==='stadium')-Number(demand&&a.target==='stadium')||a.visibleLevel-b.visibleLevel||order.indexOf(a.target)-order.indexOf(b.target));
+ const q=candidates.find(x=>x.affordable&&x.cost<=f.balance&&out.low-x.cost-out.dues*x.extraUpkeep>=f.reserve);
+ if(q)return {tile:'campus',kind:'invest',target:q.target,cost:q.cost,upkeep:q.extraUpkeep,days:q.days??0,headroom:out.low-q.cost-out.dues*q.extraUpkeep};
+ if(candidates.length)return {tile:'finance',kind:'budget',amount:Math.max(0,out.low)};
+ return null;
+}
+function cpxFacilityName(target){
+ return ({stadium:tr('stadion','stadium'),training:tr('antrenament','training'),academy:tr('academie','academy'),medical:tr('medical','medical'),coach:tr('antrenor','coach'),physio:tr('fizioterapie','physio'),scout:tr('scouting','scouting'),services:tr('servicii','services')})[target]||tr('proiect','project');
+}
+function cpxHomeNote(key,original,a){
+ if(!a||a.tile!==key)return '<small class="mfw-home-note">'+esc(original)+'</small>';
+ const name=cpxFacilityName(a.target);
+ const copy=a.kind==='risk'?{label:tr('Verifică riscul','Review risk')+' · '+euro(a.amount),why:tr('Restanțe sau deficit estimat; verifică finanțele înainte de investiții.','Arrears or estimated shortfall; review finances before investing.')}:
+ a.kind==='budget'?{label:tr('Păstrează bugetul','Preserve cash'),why:tr('Nicio investiție evaluată nu păstrează rezerva orientativă în prognoza prudentă. Poți decide altfel.','No evaluated investment preserves the advisory reserve in the conservative outlook. You may decide otherwise.')}:
+ a.kind==='complete'?{label:tr('Finalizează ','Complete ')+name,why:tr('Proiect achitat și gata; fără plată nouă de construcție. Verifică întreținerea.','Paid project ready; no new construction payment. Review upkeep.')}:
+ a.kind==='follow'?{label:name+' · '+a.remaining+' '+tr('zile rămase','days left'),why:tr('Urmărește proiectul deja plătit.','Review the project already paid for.')}:
+ {label:name+' · '+euro(a.cost),why:tr('Investiție posibilă, nu obligatorie. Cost: ','Possible investment, not mandatory. Cost: ')+euro(a.cost)+' · '+tr('Întreținere suplimentară / 30 zile: ','Extra upkeep / 30 days: ')+euro(a.upkeep)+' · '+tr('Prognoză prudentă, nu garanție.','Conservative estimate, not a guarantee.')};
+ return '<small class="mfw-home-note" data-cpx-note="'+esc(a.kind)+'" title="'+esc(copy.why+' · '+original)+'"><b>'+tr('Pas: ','Next: ')+'</b>'+esc(copy.label)+'</small>';
+}
 function dashboard(s){
  const u=C.user(s),rows=C.table(s),own=rows.find(x=>x.id===C.USER),o=C.overview(s),f=C.finance(s),players=u.players,ctx=homeMatchContext(s);
  const {cup,phase,match,ownSide,opponent,score,live}=ctx,brief=readView(s,'briefing'),growth=C.clubJourney(s);
@@ -1256,13 +1293,14 @@ function dashboard(s){
  const cash=uat13CashAfterDue(f),due=cash?euro(cash.cash):'—',dueNote=f?sportingDate(f.nextDueDay)+' · '+tr('De achitat','Due')+' '+euro(f.reserve)+(cash.shortfall?' · '+tr('Deficit','Shortfall')+' '+euro(cash.shortfall):''):tr('Vezi situația financiară','View financial position');
  // Home Club Overview: nine data-first destinations, grouped by role, not nested menus.
  const dev=C.clubBasic(s),academy=s.basicEdition?C.academy(s):null,market=C.marketStatus(s),levels=dev?.levels;
+ const progress=dev?.advanced?.active&&dev.canManage&&f?cpxProgressAdvice(s,dev,f,C.financeOutlook(s,true)):null;
  const staff=levels?['coach','physio','scout'].filter(k=>levels[k]>0).length:null,projects=dev?.advanced?.active?dev.advanced.projects:null;
  const budget=f?.balance??C.market(s).budget,unread=management?.unread??0;
  const text=(x)=>esc(x??'—'),micro=(label,value)=>`<span class="mfw-home-micro"><span>${text(label)}</span><b>${text(value)}</b></span>`;
  const metric=(value,caption='')=>`<div class="mfw-home-metric"><strong>${text(value)}</strong>${caption?`<span>${text(caption)}</span>`:''}</div>`;
  const note=(v)=>`<small class="mfw-home-note">${text(v)}</small>`;
  const meter=(v)=>Number.isFinite(v)?`<span class="mfw-home-meter" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></span>`:'';
- const tile=(key,group,tab,label,body,attrs='',anchor='')=>`<button type="button" class="r23-btn mfw-home-tile" data-mfw-home-tile="${key}" data-mfw-home-group="${group}" ${['finance','market','campus'].includes(key)?`data-r24121-context="${key}"${key==='finance'?' data-r24121-id="summary"':''}`:`data-r23-act="tab" data-r23-tab="${tab}"`}${anchor?` data-r24101-jump="${text(anchor)}"`:''} ${attrs}><span class="mfw-home-tile-head">${navIcon(({campus:'stadium',academy:'academy',staff:'staff'})[key]||tab)}<b>${text(label)}</b><i aria-hidden="true">›</i></span><span class="mfw-home-tile-data">${body}</span></button>`;
+ const tile=(key,group,tab,label,body,attrs='',anchor='')=>`<button type="button" class="r23-btn mfw-home-tile" data-mfw-home-tile="${key}" data-mfw-home-group="${group}" ${progress?.tile===key?`data-cpx-advice="${text(progress.kind)}" data-cpx-target="${text(progress.target||key)}"`:'' } ${['finance','market','campus'].includes(key)?`data-r24121-context="${key}"${key==='finance'?' data-r24121-id="summary"':''}`:`data-r23-act="tab" data-r23-tab="${tab}"`}${anchor?` data-r24101-jump="${text(anchor)}"`:''} ${attrs}><span class="mfw-home-tile-head">${navIcon(({campus:'stadium',academy:'academy',staff:'staff'})[key]||tab)}<b>${text(label)}</b><i aria-hidden="true">›</i></span><span class="mfw-home-tile-data">${body}</span></button>`;
  // CX-HOME-03: small, bounded previews of actual persisted events, no generated stories.
  const listRow=(key,label,value,attrs='')=>`<span class="mfw-home-feed-row" ${attrs}><span title="${text(label)}">${text(label)}</span><b>${text(value)}</b></span>`;
  const ranked=rows.some(t=>t.p>0),leaders=ranked?rows.slice(0,3):[];
@@ -1287,10 +1325,10 @@ function dashboard(s){
  ${tile('match','sport','match',ctx.title,matchBody,`data-r2482-next data-uat13-phase="${text(phase)}"`)}
  ${tile('league','sport','table',tr('Clasament','Standings'),metric((o.rank??'—')+'/'+rows.length,(own?.pts??0)+' '+tr('pct','pts'))+leagueFeed+note(objective)+formLine,`data-r24121-home-summary="${text(rank)}" data-uat13-rank="${o.rank??''}" data-uat13-points="${own?.pts??0}" data-mfw-growth-objective="${text(growth.goal.status)}"`,'r24101-table')}
  ${tile('squad','sport','squad',tr('Lot și pregătire','Squad & fitness'),metric((players.length-unavailable)+'/'+players.length,tr('disponibili','available'))+`<span class="mfw-home-line">${note(energy===null?'—':energy+'% '+tr('energie medie','avg energy'))}${meter(energy)}</span>`,`data-r24121-home-summary="${players.length-unavailable}/${players.length}" data-uat13-available="${players.length-unavailable}" data-uat13-squad="${players.length}" data-home-energy="${energy??''}"`)}
- ${tile('finance','business','finance',tr('Finanțe','Finances'),metric(euro(budget),tr('sold','cash'))+note(f?(cash.shortfall?tr('Deficit estimat','Est. shortfall')+' '+euro(cash.shortfall):tr('După scadență (est.)','After due (est.)')+' '+due):tr('Buget de recrutare','Recruitment budget')),`data-r24121-home-summary="${text(due)}" data-uat13-after="${cash?.cash??''}" data-uat13-shortfall="${cash?.shortfall??''}" data-home-cash="${budget}"`)}
+ ${tile('finance','business','finance',tr('Finanțe','Finances'),metric(euro(budget),tr('sold','cash')) +cpxHomeNote('finance',f?(cash.shortfall?tr('Deficit estimat','Est. shortfall')+' '+euro(cash.shortfall):tr('După scadență (est.)','After due (est.)')+' '+due):tr('Buget de recrutare','Recruitment budget'),progress),`data-r24121-home-summary="${text(due)}" data-uat13-after="${cash?.cash??''}" data-uat13-shortfall="${cash?.shortfall??''}" data-home-cash="${budget}"`)}
  ${tile('market','business','market',tr('Transferuri și scouting','Transfers & scouting'),`<span class="mfw-home-market-status">${text(market.open?tr('Piață deschisă','Market open'):tr('Piață închisă','Market closed'))} · ${watchCount} ${tr('urmăriți','watched')}</span>`+dealFeed,`data-home-market-open="${market.open}" data-home-watch="${watchCount}"`)}
  ${tile('inbox','business','messages',tr('Agenda managerului','Manager inbox'),metric(unread,tr('necitite','unread')) +inboxFeed+(priorities.actions.length?note(priorityLabel):headline?`<small class="mfw-home-note mfw-news-headline" data-home-news-kind="${headline.kind}" title="${text(headline.headline)}">${text(tr('Știri','News')+': '+headline.headline)}</small>`:note(tr('Nicio acțiune urgentă','No urgent actions'))),`data-ax12-priority-total="${priorities.actions.length}" data-uat13-other="${priorities.other}" data-home-unread="${unread}" data-home-attention="${priorities.actions.length>0}"`)}
- ${tile('campus','development','club',tr('Campus și stadion','Campus & stadium'),metric(dev?dev.capacity:'—',tr('locuri','seats'))+note(dev?dev.supporters+' '+tr('suporteri','supporters')+(projects?' · '+projects.length+' '+tr('proiecte','projects'):''):tr('Vezi facilitățile','Review facilities')),`data-home-capacity="${dev?.capacity??''}" data-home-supporters="${dev?.supporters??''}"`)}
+ ${tile('campus','development','club',tr('Campus și stadion','Campus & stadium'),metric(dev?dev.capacity:'—',tr('locuri','seats')) +cpxHomeNote('campus',dev?dev.supporters+' '+tr('suporteri','supporters')+(projects?' · '+projects.length+' '+tr('proiecte','projects'):''):tr('Vezi facilitățile','Review facilities'),progress),`data-home-capacity="${dev?.capacity??''}" data-home-supporters="${dev?.supporters??''}"`)}
  ${tile('academy','development','club',tr('Academie U20','U20 Academy'),metric(academyValue,tr('juniori','youth'))+note(academyNote),`data-home-youth="${academy?.players.length??''}" data-home-promoted="${academy?.promotions.length??''}"`,academy?'r252-academy':'')}
  ${tile('staff','development','squad',tr('Staff și antrenament','Staff & training'),metric(staff===null?'—':staff+'/3',tr('posturi ocupate','staff roles filled'))+note(staffNote),`data-home-staff="${staff??''}"${delegation?` data-ax12-home-mode="${delegation.mode}"`:''}`,management?'r24101-tools':'')}
  ${visible.length?`<section class="r23-card r24121-priorities mfw-cx2-home-priorities mfw-home-active-priorities"><header class="mfw-cx2-home-heading"><h2>${tr('Acțiuni de urmărit','Actions to review')}</h2><span>${visible.length}/${priorities.actions.length}</span></header><div class="r24121-priority-list">${visible.join('')}</div><div class="mfw-ax12-home-footer">${dashLink('messages',tr('Toate informările','All updates'))}</div></section>`:''}</div>`;

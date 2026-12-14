@@ -161,6 +161,19 @@ try:
       if 'list' in metrics:
        print('RESPONSIVE',theme,kind,lang,f'{w}x{he}',key,'listAreaPct',round(100*metrics['list']['areaRatio'],1),'fullyVisible',metrics['list']['fullyVisible'],'workspacePct',round(100*metrics['workspaceShare'],1),flush=True)
       assert raw(p)==before,'Career bytes changed by navigation '+key
+      if key=='home':
+       advice=p.locator('[data-mfw-home-tile][data-cpx-advice]')
+       assert advice.count()<=1,'More than one growth recommendation'
+       assert p.locator('[data-mfw-home-tile]').count()==9,'Home destinations changed'
+       if advice.count():
+        tile=advice.get_attribute('data-mfw-home-tile')
+        assert tile in ('finance','campus'),tile
+        assert advice.locator('[data-cpx-note]').count()==1
+        assert advice.locator('[data-cpx-note]').is_visible()
+        getattr(advice,method)()
+        p.locator('[data-r2482-screen="'+('finance' if tile=='finance' else 'club')+'"]').wait_for(state='visible')
+        assert raw(p)==before,'Growth recommendation changed career'
+        case['cpx01Route']=tile
       if 'desktopUsefulShare' in metrics:
        print('DESKTOP CONTENT',theme,lang,f'{w}x{he}',key,'listPct',round(100*metrics['list']['areaRatio'],1),'listAndProfilePct',round(100*metrics['desktopUsefulShare'],1),flush=True)
       if key in ['home','squad','market'] and (theme in ['classic','compact']):

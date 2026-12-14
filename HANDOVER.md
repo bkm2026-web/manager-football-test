@@ -1,3 +1,8 @@
+# CPX-01 — Contextual club growth advice
+Date: 2026-12-14. Test only. [Handover](docs/advanced-evolution-ii/HANDOVER-CPX-01.md). [Evidence](docs/advanced-evolution-ii/cpx-01-evidence.json). One read-only next step in existing Finance/Campus Home tile, nine destinations retained. Actual projected risk, existing projects and prudent facility quotes; optional reserve, no automatic expenditure or new engine. 15 actual founding cases over five countries and all three economic policies; project lifecycle and no-write checks passed headlessly. Added browser and RO/EN regression coverage; full CI pending. Build cpx01. Next CPX-02 squad weak-position and depth analysis. Production unchanged.
+
+---
+
 # GSCM-07B — Technical acceptance completed in Test
 Date: 2026-12-14. [Final handover](docs/advanced-evolution-ii/HANDOVER-GSCM-07B-FINAL.md). [Season-by-season evidence](docs/advanced-evolution-ii/gscm-07b-season-audit.json). Validated game commit 309d0340783ae5fbab9c7dc8bf5683dffa435c77, build gscm7a. All three CI workflows 49287309097 / 49287309128 / 49287309118 passed. 406 current + 19 legacy tests, 16 browser profiles; 24/24 mobile list observations >=70% (min 76%), desktop list + detail 16/16 >=70% (88.2–91.8%, list alone 68–70%). 130 comparative career-seasons, 65 paired rows, no observed user/AI arrears or zero user cash steps. Progression is not uniformly improved; AND recruitment and CAN sporting stagnation remain playability signals. No runtime changes in this documentation commit, no release bump, no new engine. GSCM technical scope closed; owner UAT on Test (physical device, real Drive, live hosting and actual progression) pending before production. Next: existing manager advice and affordable club progression, not another economic rewrite.
 
