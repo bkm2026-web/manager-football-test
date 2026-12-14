@@ -1,3 +1,10 @@
+# GSCM-01 — Global starting capital candidate
+Date: 2026-12-14. Test only. [Design, data, evidence and activation gate](docs/advanced-evolution-ii/HANDOVER-GSCM-01-OPENING-CAPITAL.md).
+
+Implemented pure global formula and isolated actual-engine A/B for founders and AI, 79 associations / 174 divisions / 2590 clubs. Eleven real career creation and save roundtrip pilots passed, all formula invariants passed. No runtime, current save, PWA or production change; experimental saves must not be used by the normal app. Long-career calibration and versioned activation remain open.
+
+---
+
 # DESIGN-06 — Visual quality gate
 Date: 2026-12-14. Test only; base 2b8cb2cc28e7eb704864a11fe70a1b48c7008520. [Detailed handover](docs/advanced-evolution-ii/HANDOVER-DESIGN-06-VISUAL-GATE.md).
 
