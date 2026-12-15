@@ -36,6 +36,9 @@ test('WLIVE-01 results remain read-only and follow the current sport day',()=>{
  for(const code of ['ROU','ENG','BRA']){const v=C.competitionLeague(s,code,1,1);assert.equal(v.playedRounds,0);replay(v);}
  assert.equal(C.pack(s),before);
  s=C.commandCurrent(s,{type:'kickoff',mode:'full'});C.validate(s);
+ // The manager's match is committed to the season ledger by Next, not Kickoff.
+ // Background rounds should advance with that same sporting clock.
+ s=C.commandCurrent(s,{type:'next'});C.validate(s);
  for(const code of ['ROU','ENG','BRA']){
   const v=C.competitionLeague(s,code,1,1);
   assert.ok(v.playedRounds>=1,code);
