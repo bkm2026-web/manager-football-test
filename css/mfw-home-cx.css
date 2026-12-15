@@ -26,7 +26,7 @@ html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>
   color:var(--mfw-uds-muted) !important;
 }
 html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>.mfw-cx2-home.mfw-home-studio[data-mfw-home-hierarchy][data-mfw-ucx-home]>.mfw-home-tile[data-mfw-home-tile=match] {
-  background:var(--mfw-uds-surface) !important;
+  background:color-mix(in srgb,var(--mfw-uds-accent) 7%,var(--mfw-uds-surface)) !important;
   border-color:var(--mfw-uds-edge) !important;
   color:var(--mfw-uds-text) !important;
 }
@@ -653,80 +653,24 @@ html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>
 }
 }
 
-/* UDS-03B: Home's first native destination has exactly the same surface as
- * all other destination cards. The only primary accent is the action label.
- * This scope cannot change the actual match preparation or playback screens. */
+/* UDS-03B-HOMEFIX: only the first Home card. Existing peer and header styles are untouched. */
 html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>.mfw-cx2-home.mfw-home-studio[data-mfw-home-hierarchy][data-mfw-ucx-home]>.mfw-home-tile[data-mfw-home-tile=match] {
-  --home-accent:var(--mfw-uds-link) !important;
   background:var(--mfw-uds-surface) !important;
   border-color:var(--mfw-uds-edge) !important;
-  border-radius:var(--mfw-uds-panel-radius) !important;
   color:var(--mfw-uds-text) !important;
-  box-shadow:none !important;
-}
-html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>.mfw-cx2-home.mfw-home-studio[data-mfw-home-hierarchy][data-mfw-ucx-home]>.mfw-home-tile[data-mfw-home-tile=match]>.mfw-home-tile-head {
-  color:var(--mfw-uds-muted) !important;
-  border-bottom-color:var(--mfw-uds-divider) !important;
-}
-html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>.mfw-cx2-home.mfw-home-studio[data-mfw-home-hierarchy][data-mfw-ucx-home]>.mfw-home-tile[data-mfw-home-tile=match]>.mfw-home-tile-head>b {
-  color:inherit !important;
-}
-html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>.mfw-cx2-home.mfw-home-studio[data-mfw-home-hierarchy][data-mfw-ucx-home]>.mfw-home-tile[data-mfw-home-tile=match] .mfw-cx2-fixture>strong {
-  color:var(--mfw-uds-text) !important;
-  text-shadow:none !important;
 }
 html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>.mfw-cx2-home.mfw-home-studio[data-mfw-home-hierarchy][data-mfw-ucx-home]>.mfw-home-tile[data-mfw-home-tile=match] .mfw-cx2-fixture::before {
   background:none !important;
   border-color:transparent !important;
 }
-html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>.mfw-cx2-home.mfw-home-studio[data-mfw-home-hierarchy][data-mfw-ucx-home]>.mfw-home-tile[data-mfw-home-tile=match] .mfw-home-match-cta,
-html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual][data-mfw-visual-section=home]>.r24120-header[data-mfw-game-identity] .r24120-continue {
-  background:var(--mfw-uds-accent) !important;
-  color:var(--mfw-uds-on-accent) !important;
-  border-color:transparent !important;
-  border-radius:var(--mfw-uds-control-radius) !important;
-  box-shadow:none !important;
-}
-html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual][data-mfw-visual-section=home]>.r24120-header[data-mfw-game-identity] .r24120-continue :is(b,small) {
-  color:inherit !important;
-}
-html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual][data-mfw-visual-section=home]>.r24120-header[data-mfw-game-identity] :is([data-r24120-menu],[data-r24120-home],.r24120-balance,.r24120-inbox) {
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>.mfw-cx2-home.mfw-home-studio[data-mfw-home-hierarchy][data-mfw-ucx-home]>.mfw-home-tile[data-mfw-home-tile=match] .mfw-home-match-cta {
   background:var(--mfw-uds-soft) !important;
   color:var(--mfw-uds-text) !important;
-  border-color:var(--mfw-uds-edge) !important;
   border-radius:var(--mfw-uds-control-radius) !important;
-  box-shadow:none !important;
-}
-html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual][data-mfw-visual-section=home]>.r24120-header[data-mfw-game-identity] [data-r24120-menu] svg {
-  color:inherit !important;
-}
-html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual][data-mfw-visual-section=home] .r251032-career-rail .r251032-rail-item {
-  border-radius:var(--mfw-uds-control-radius) !important;
-  color:var(--mfw-uds-text) !important;
-}
-html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual][data-mfw-visual-section=home] .r251032-career-rail .r251032-rail-item:is([aria-selected=true],[aria-pressed=true],[aria-current=page]) {
-  background:var(--mfw-uds-accent) !important;
-  color:var(--mfw-uds-on-accent) !important;
-  border-color:transparent !important;
-  box-shadow:none !important;
-  font-weight:var(--mfw-uds-active-weight) !important;
-}
-html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual][data-mfw-visual-section=home] .r251032-career-rail .r251032-rail-item:is([aria-selected=true],[aria-pressed=true],[aria-current=page]) :is(svg,.r251032-icon) {
-  color:inherit !important;
-}
-html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>.mfw-cx2-home.mfw-home-studio[data-mfw-home-hierarchy][data-mfw-ucx-home]>.mfw-home-tile:focus-visible,
-html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual][data-mfw-visual-section=home]>.r24120-header[data-mfw-game-identity] button:focus-visible,
-html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual][data-mfw-visual-section=home] .r251032-career-rail .r251032-rail-item:focus-visible {
-  outline:2px solid var(--mfw-uds-focus) !important;
-  outline-offset:-2px !important;
 }
 @media (hover:hover) and (pointer:fine) {
-html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>.mfw-cx2-home.mfw-home-studio[data-mfw-home-hierarchy][data-mfw-ucx-home]>.mfw-home-tile:not(:disabled):hover {
-  background:var(--mfw-uds-hover) !important;
-  border-color:var(--mfw-uds-edge) !important;
-}
 html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>.mfw-cx2-home.mfw-home-studio[data-mfw-home-hierarchy][data-mfw-ucx-home]>.mfw-home-tile[data-mfw-home-tile=match]:not(:disabled):hover {
-  background:var(--mfw-uds-hover) !important;
-  border-color:var(--mfw-uds-edge) !important;
+  background:color-mix(in srgb,var(--home-accent) 10%,var(--surface)) !important;
+  border-color:var(--home-accent) !important;
 }
 }

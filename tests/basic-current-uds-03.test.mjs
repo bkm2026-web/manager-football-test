@@ -36,14 +36,15 @@ test('UDS-03 retains full-size Home destinations and short landscape Campus faci
  assert.ok(live.includes('grid-template-rows:repeat(2,44px)'));
 });
 
-test('UDS-03B Home first card has the shared neutral surface; native action and header share the accent',()=>{
+test('UDS-03B-HOMEFIX targets only the first Home card, using the existing neutral palette',()=>{
  const css=read('css/mfw-home-cx.css');
- const block=css.split('/* UDS-03B:')[1];
+ const block=css.split('/* UDS-03B-HOMEFIX:')[1];
  assert.ok(block);
- assert.doesNotMatch(css,/background:color-mix\(in srgb,var\(--mfw-uds-accent\) 7%,var\(--mfw-uds-surface\)\)/);
- assert.match(block,/\[data-mfw-home-tile=match\] \{\s*--home-accent:var\(--mfw-uds-link\) !important;\s*background:var\(--mfw-uds-surface\) !important;/);
- assert.ok(block.includes('.mfw-home-match-cta,')&&block.includes('.r24120-continue {'));
- assert.ok(block.includes('background:var(--mfw-uds-accent) !important;')&&block.includes('color:var(--mfw-uds-on-accent) !important;'));
- assert.ok(block.includes('border-radius:var(--mfw-uds-control-radius) !important;'));
- assert.doesNotMatch(block,/\[data-r2482-screen=match\]|\[data-mfw-visual-section=match\]|#[0-9a-f]{3,8}\b/i);
+ const selectors=block.split('\n').filter(l=>l.startsWith('html:root '));
+ assert.equal(selectors.length,4);
+ assert.ok(selectors.every(l=>l.includes('[data-r2482-screen=home]')&&l.includes('>.mfw-home-tile[data-mfw-home-tile=match]')));
+ assert.ok(block.includes('background:var(--mfw-uds-surface) !important;'));
+ assert.ok(block.includes('background:var(--mfw-uds-soft) !important;'));
+ assert.ok(block.includes('color:var(--mfw-uds-text) !important;'));
+ assert.doesNotMatch(block,/r24120-continue|r251032-career-rail|\[data-r2482-screen=match\]|#[0-9a-f]{3,8}\b/i);
 });
