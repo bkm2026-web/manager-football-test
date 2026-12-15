@@ -84,9 +84,10 @@ function facts(before,after,worldId,i){
   const results=(rounds,from,competition)=>{for(let r=from;r<rounds.length;r++)for(const f of rounds[r])out.push({type:'fixture.finalized',fixture:fixtureRef(worldId,season,competition,r,f),result:clone(f)});};
   if(now===season){
     results(after.results,before.results.length,'league:'+before.country+':'+before.tier);
-    const a=before.world?.current,b=after.world?.current;
-    if(b)results(b.rounds,a&&a.kind===b.kind&&a.season===b.season?a.rounds.length:0,'cup:'+(b.kind||'world'));
-    else if(a?.kind==='national'&&Number.isSafeInteger(after.nationalBlockFromSeason)&&now>=after.nationalBlockFromSeason&&after.world?.history?.at(-1)?.kind==='national')results(after.world.history.at(-1).rounds,a.rounds.length,'cup:national');
+    const a=before.world?.current,b=after.world?.current,split=Number.isSafeInteger(after.nationalInterleaveFromSeason)&&now>=after.nationalInterleaveFromSeason;
+    if(b&&!(split&&b.kind==='national'))results(b.rounds,a&&a.kind===b.kind&&a.season===b.season?a.rounds.length:0,'cup:'+(b.kind||'world'));
+    if(split){const national=s=>s.world?.current?.kind==='national'?s.world.current:s.world?.pendingNational||s.world?.history?.find(h=>h.season===season&&h.kind==='national');const old=national(before),next=national(after);if(next)results(next.rounds,old?.rounds.length||0,'cup:national');}
+    else if(!b&&a?.kind==='national'&&Number.isSafeInteger(after.nationalBlockFromSeason)&&now>=after.nationalBlockFromSeason&&after.world?.history?.at(-1)?.kind==='national')results(after.world.history.at(-1).rounds,a.rounds.length,'cup:national');
     const previous=before.market?.transfers?.length||0;
     const recruited=(playerInId,playerOutId,cost,roundIndex,source)=>out.push({type:'market.recruited',club:ref(worldId,'club',after.clubId),playerIn:ref(worldId,'player',playerInId),playerOut:ref(worldId,'player',playerOutId),cost,season,roundIndex,source});
     for(const t of (after.market?.transfers||[]).slice(previous))recruited(t.in.id,t.out.id,t.cost,t.round,'window');

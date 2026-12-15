@@ -448,7 +448,7 @@ function careerProgress(s){
  if(phase==='live'||phase==='half')return {type:'tab',label:tr('Reia meciul','Resume match'),short:tr('Reia meciul','Resume match')};
  if(phase==='report'){
   if(c){const next=root.MFWCalendar.cupFixtures(c.teams,c.rounds,c.kind).some(f=>[f.home,f.away].includes(C.USER));
-   if(c.kind==='national'&&root.MFWCalendar.nationalBlockActive(s)&&!next)return {type:'cup-next',label:tr('Revino la campionat','Return to league'),short:tr('Campionat','League')};
+   if(c.kind==='national'&&root.MFWCalendar.nationalBlockActive(s)&&(!next||root.MFWCalendar.nationalInterleaveActive(s)))return {type:'cup-next',label:tr('Revino la campionat','Return to league'),short:tr('Campionat','League')};
    return {type:'cup-next',label:c.kind==='national-super'?tr('Continuă în campionat','Continue to league'):next?tr('Următorul meci din cupă','Next cup match'):tr('Încheie cupa și vezi bilanțul','Finish cup and review'),short:c.kind==='national-super'?tr('Campionat','League'):next?tr('Următorul tur','Next round'):tr('Încheie cupa','Finish cup')};}
   if(C.nationalBlockDue(s))return {type:'next',label:tr('Continuă cu Cupa Națională','Continue to National Cup'),short:tr('Cupa Națională','National Cup')};
   const last=s.round===s.schedule.length;
