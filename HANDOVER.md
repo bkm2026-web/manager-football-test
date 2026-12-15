@@ -1,3 +1,7 @@
+# TRX-04 — Persistent sale list
+
+Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-TRX-04-PERSISTENT-SALE-LIST.md). Own-player list toggle, real additional funded youth demand, no forced sales; versioned optional save, prune on departure, reversible. Isolated engine 6/6 PASS, browser/full CI pending. Test only.
+
 # TRX-03 — Transfer write journeys
 
 Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-TRX-03-TRANSFER-WRITE-JOURNEYS.md). TRX-02 CI #135 green. Three isolated engine tests PASS; actual visible Buy/Sell/Loan, cash/contract/roster and slot isolation browser coverage added to existing Market job. Browser CI pending; no runtime changes. Test only.
