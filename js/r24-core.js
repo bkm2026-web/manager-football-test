@@ -85,7 +85,9 @@ function facts(before,after,worldId,i){
   if(now===season){
     results(after.results,before.results.length,'league:'+before.country+':'+before.tier);
     const a=before.world?.current,b=after.world?.current,split=Number.isSafeInteger(after.nationalInterleaveFromSeason)&&now>=after.nationalInterleaveFromSeason;
-    if(b&&!(split&&b.kind==='national'))results(b.rounds,a&&a.kind===b.kind&&a.season===b.season?a.rounds.length:0,'cup:'+(b.kind||'world'));
+    const continentalSplit=Number.isSafeInteger(after.continentalInterleaveFromSeason)&&now>=after.continentalInterleaveFromSeason,isContinental=k=>['elite','federation','horizon','regional'].includes(k);
+    if(b&&!(split&&b.kind==='national')&&!(continentalSplit&&isContinental(b.kind)))results(b.rounds,a&&a.kind===b.kind&&a.season===b.season?a.rounds.length:0,'cup:'+(b.kind||'world'));
+    if(continentalSplit){const continental=s=>isContinental(s.world?.current?.kind)?s.world.current:s.world?.pendingContinental||s.world?.history?.find(h=>h.season===season&&isContinental(h.kind));const old=continental(before),next=continental(after);if(next)results(next.rounds,old?.rounds.length||0,'cup:'+next.kind);}
     if(split){const national=s=>s.world?.current?.kind==='national'?s.world.current:s.world?.pendingNational||s.world?.history?.find(h=>h.season===season&&h.kind==='national');const old=national(before),next=national(after);if(next)results(next.rounds,old?.rounds.length||0,'cup:national');}
     else if(!b&&a?.kind==='national'&&Number.isSafeInteger(after.nationalBlockFromSeason)&&now>=after.nationalBlockFromSeason&&after.world?.history?.at(-1)?.kind==='national')results(after.world.history.at(-1).rounds,a.rounds.length,'cup:national');
     const previous=before.market?.transfers?.length||0;
