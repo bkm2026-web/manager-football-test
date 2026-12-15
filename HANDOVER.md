@@ -1,3 +1,7 @@
+# SQX-01 — Squad Center CX
+
+Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-SQX-01-SQUAD-CX.md). List-first Squad, compact direct left navigation, all sortable columns, Age in contracts, existing management tools preserved, new focused tests. Test only; integrated CI/device acceptance pending.
+
 # TRX-08 — Transfer validation and date coverage
 
 Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-TRX-08-TRANSFER-VALIDATION.md). Exact TRX-07 regression 443/443 + 19/19 and PWA 79/79; focused Market browser step passed, including previous Sell geometry gate. Four new isolated date tests pass; stronger all-route and exact date browser tests pending. No runtime changes. Test only.

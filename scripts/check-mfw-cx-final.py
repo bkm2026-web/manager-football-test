@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from mfw_cx_navigation import navigate, section
+from mfw_sqx import check_squad_center
 from mfw_responsive_audit import attach_responsive_audit, capture_responsive
 root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.parent.mkdir(parents=True,exist_ok=True)
 spec=importlib.util.spec_from_file_location('helpers',root/'scripts/check-r25-10-3-2-ui-browser.py')
@@ -152,6 +153,11 @@ def screen_metrics(p,key):
      assert radius>=20,'Filter not a capsule: '+str(radius)+'px · '+str(trigger.get_attribute('class'))+' · '+str(trigger.get_attribute('data-mfw128-shortcut'))
     info['filterCapsules']=triggers.count()
     if key=='squad':
+     if screen.get_attribute('data-mfw-sqx'):
+      assert screen.locator('.r24114-list-toolbar:visible,[data-mfw128-shortcut="filters"]:visible').count()==0
+      rail=screen.locator('.mfw-sqx-rail')
+      assert rail.evaluate("""e=>{const r=e.getBoundingClientRect();return e.scrollHeight<=e.clientHeight+2&&[...e.querySelectorAll('[data-mfw-sqx-view],[data-mfw-sqx-tool],[data-mfw-sqx-selection]')].every(b=>{const q=b.getBoundingClientRect();return q.height>=24&&q.top>=r.top-1&&q.bottom<=r.bottom+1&&q.right<=r.right+1;});}"""),'Squad navigation clips or scrolls'
+      assert screen.locator('[data-mfw-trx-sort-heading="squad"] [data-mfw-trx-sort="age"]').count()==1
      # The sticky header also has data-field="energy", but is not a player.
      energy=ls.first.locator('.r24114-list-row > .r24114-player-line [data-field="energy"]')
      assert energy.count()>0,'Missing player energy cells'
@@ -435,6 +441,10 @@ try:
       if key in ['home','squad','market'] and (theme in ['classic','compact']):
        p.screenshot(path=str(out.parent/f'{theme}-{kind}-{lang}-{w}x{he}-{key}.png'))
      if i in (0,1):
+      navigate(p,'squad',method)
+      if p.locator('[data-mfw-sqx]').count():
+       case['sqx01']=check_squad_center(p,method,raw)
+       assert raw(p)==before
       # All real Market categories on short touch and desktop layouts.
       navigate(p,'market',method)
       for view in ('all','club','free','negotiations','sell','loans','history','scouting','watch','reports','club'):
