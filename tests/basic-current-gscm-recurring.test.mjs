@@ -68,5 +68,8 @@ test('GSCM-06C: slot import and explicit restart retain all three distinct polic
 });
 test('GSCM-06C: only newly founded UI careers select recurring policy',()=>{
  const src=readFileSync(new URL('../js/r23-manager-ui.js',import.meta.url),'utf8');
- assert.ok(src.includes('seed,inauguralWorldVersion:1,globalCapitalVersion:1,globalEconomyVersion:1,basic:true,'));
+ const founderCall=src.match(/C\.createCurrent\(\{\.\.\.founder,identity:founderIdentity\(\),seed,([^}]+)\}\)/)?.[1];
+ assert.ok(founderCall,'Missing actual founder options');
+ const flags=new Set(founderCall.split(',').map(x=>x.trim()));
+ for(const expected of ['inauguralWorldVersion:1','nationalBlockVersion:5','globalCapitalVersion:1','globalEconomyVersion:1','basic:true'])assert.ok(flags.has(expected),expected);
 });

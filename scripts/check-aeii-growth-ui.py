@@ -103,6 +103,31 @@ def flow_check(browser, lang, width, height, touch):
   press(end.locator('[data-r23-act="season"]'))
   p.wait_for_function('k=>MFR23Career.seasonNumber(MFR23Career.unpack(localStorage.getItem(k)))===2',arg=h.SLOT_KEYS[0],timeout=120000)
   ok(lang+': FLOW-02 AI-only progression stops before rollover and explicit Start season works')
+  # WLIVE-14A: use an eligible earlier save, cancel the one-time warning,
+  # then confirm via the same Start season button. No migration menu.
+  ctx.close()
+  ctx=browser.new_context(viewport={'width':width,'height':height},has_touch=touch,is_mobile=touch,service_workers='block',reduced_motion='reduce')
+  ctx.route('**/*',lambda route:route.abort())
+  p=h.boot(ctx,root,report['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':'compact'})
+  p.set_default_timeout(30000)
+  p.evaluate("""keys=>{const C=MFR23Career;let s=C.createCurrent({country:'AND',manager:'QA',name:'Migration QA',color:'#15803d',seed:42,inauguralWorldVersion:1,globalCapitalVersion:1,globalEconomyVersion:1});for(let i=0;i<120&&C.progression(s).action.type!=='season';i++)s=C.commandCurrent(s,C.progression(s).action);if(!C.calendarUpgradeAvailable(s))throw Error('migration fixture');localStorage.setItem(keys[0],C.pack(s));window.dispatchEvent(new StorageEvent('storage',{key:null}));}""",h.SLOT_KEYS)
+  press(p.locator('#r23-entry [data-r23-slot="1"]'))
+  p.locator('[data-mfw-home-studio]:visible').wait_for()
+  saved=raw(p)
+  end=p.locator('[data-mfw-flow-next-kind="season"]:visible');end.wait_for()
+  advance=end.locator('[data-r23-act="season"]')
+  warnings=[]
+  def decide(dialog,accept):
+   warnings.append(dialog.message)
+   dialog.accept() if accept else dialog.dismiss()
+  p.once('dialog',lambda dialog:decide(dialog,False));press(advance)
+  assert len(warnings)==1 and raw(p)==saved
+  expected=p.evaluate('k=>MFR23Career.pack(MFR23Career.commandCurrent(MFR23Career.unpack(localStorage.getItem(k)),{type:"season",calendarUpgrade:5}))',h.SLOT_KEYS[0])
+  p.once('dialog',lambda dialog:decide(dialog,True));press(advance)
+  p.wait_for_function('k=>MFR23Career.seasonNumber(MFR23Career.unpack(localStorage.getItem(k)))===2&&!MFWCareerStorageStatus.pending()',arg=h.SLOT_KEYS[0],timeout=120000)
+  assert len(warnings)==2 and raw(p)[0]==expected and raw(p)[1:]==saved[1:]
+  assert snapshot(p)['followOnFromSeason']==2
+  ok(lang+': WLIVE-14A actual season rollover warning cancels safely and confirmed migration is atomic')
  finally:ctx.close()
 
 try:

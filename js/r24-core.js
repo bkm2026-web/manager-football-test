@@ -72,6 +72,7 @@ function facts(before,after,worldId,i){
   if(after.domesticGovernanceFromSeason!==undefined&&before.domesticGovernanceFromSeason===undefined)out.push({type:'competition.domestic.governance',season:after.domesticGovernanceFromSeason});
   for(const q of (after.world?.continentalRecords||[]).slice(before.world?.continentalRecords?.length||0))out.push({type:'competition.continental.completed',season:q.season,region:q.region,kind:q.kind,winner:q.winner,fixtures:q.rounds.flat().length});
   for(const q of (after.world?.globalRecords||[]).slice(before.world?.globalRecords?.length||0))out.push({type:'competition.global.completed',season:q.season,kind:q.kind,winner:q.winner,fixtures:q.rounds.flat().length});
+  if(after.followOnFromSeason!==undefined&&before.followOnFromSeason===undefined)out.push({type:'competition.calendar.synchronized',season:after.followOnFromSeason});
   if(after.calendarGovernanceFromSeason!==before.calendarGovernanceFromSeason)out.push({type:'competition.calendar.enabled',season:after.calendarGovernanceFromSeason});
   if(after.globalGovernanceFromSeason!==before.globalGovernanceFromSeason)out.push({type:'competition.global.enabled',season:after.globalGovernanceFromSeason});
   if(after.unifiedMatchVersion===1&&before.unifiedMatchVersion!==1)out.push({type:'match.policy.consolidated',version:1});
@@ -88,14 +89,14 @@ function facts(before,after,worldId,i){
     const continentalSplit=Number.isSafeInteger(after.continentalInterleaveFromSeason)&&now>=after.continentalInterleaveFromSeason,isContinental=k=>['elite','federation','horizon','regional'].includes(k);
     if(b&&!(split&&b.kind==='national')&&!(continentalSplit&&isContinental(b.kind)))results(b.rounds,a&&a.kind===b.kind&&a.season===b.season?a.rounds.length:0,'cup:'+(b.kind||'world'));
     if(continentalSplit){const continental=s=>isContinental(s.world?.current?.kind)?s.world.current:s.world?.pendingContinental||s.world?.history?.find(h=>h.season===season&&isContinental(h.kind));const old=continental(before),next=continental(after);if(next)results(next.rounds,old?.rounds.length||0,'cup:'+next.kind);}
-    if(after.continentalAIFromSeason===1){
+    if(Number.isSafeInteger(after.continentalAIFromSeason)&&now>=after.continentalAIFromSeason){
       const aiRows=s=>[...(s.world?.pendingContinentalAI||[]),...(s.world?.continentalRecords||[]).filter(q=>q.season===season&&isContinental(q.kind))];
       const prior=new Map(aiRows(before).map(q=>[q.region+':'+q.kind,q.rounds.length])),fresh=[];
       for(const q of aiRows(after)){const key=q.region+':'+q.kind;for(let round=prior.get(key)||0;round<q.rounds.length;round++)fresh.push({q,key,round});}
       fresh.sort((a,b)=>a.round-b.round||a.key.localeCompare(b.key));
       for(const {q,key,round} of fresh)for(const f of q.rounds[round])out.push({type:'fixture.finalized',fixture:fixtureRef(worldId,season,'cup:'+key,round,f),result:clone(f)});
     }
-    if(after.followOnFromSeason===1){
+    if(Number.isSafeInteger(after.followOnFromSeason)&&now>=after.followOnFromSeason){
       const rows=s=>[...(s.world?.pendingFollowOn?[s.world.pendingFollowOn]:[]),...(s.world?.continentalRecords||[]).filter(q=>q.season===season&&q.kind==='super'),...(s.world?.globalRecords||[]).filter(q=>q.season===season)];
       const prior=new Map(rows(before).map(q=>[q.kind,q.rounds.length]));
       for(const q of rows(after))results(q.rounds,prior.get(q.kind)||0,'cup:'+ (q.kind==='super'?'EU:':'GLOBAL:')+q.kind);
