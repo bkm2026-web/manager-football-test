@@ -1,0 +1,169 @@
+/* MFW UDS-01 — shared theme-aware visual contract.
+ * Loaded last. Scope: management workspaces only; no match layout, pitch,
+ * simulation, game state, sizing, navigation routing or save mutations.
+ * The selected interface/premium theme remains authoritative. */
+body.mf-manager-only #r23-panel {
+  --mfw-uds-bg: var(--bg);
+  --mfw-uds-surface: var(--surface);
+  --mfw-uds-text: var(--ink);
+  --mfw-uds-muted: var(--muted);
+  --mfw-uds-line: var(--line);
+  --mfw-uds-accent: var(--r2482-accent);
+  --mfw-uds-on-accent: var(--r2482-accent-ink);
+  --mfw-uds-good: var(--good);
+  --mfw-uds-bad: var(--bad);
+  --mfw-uds-warning: var(--hq-warn);
+  --mfw-uds-focus: var(--hq-focus, var(--mfw-uds-accent));
+  --mfw-uds-panel-radius: var(--hq-radius, 8px);
+  --mfw-uds-control-radius: max(0px, calc(var(--mfw-uds-panel-radius) - 3px));
+  --mfw-uds-hover: color-mix(in srgb, var(--mfw-uds-accent) 12%, var(--mfw-uds-surface));
+  --mfw-uds-header: var(--chip, var(--mfw-uds-surface));
+  --mfw-uds-nav-weight: 650;
+  --mfw-uds-active-weight: 800;
+}
+/* Shared rails: keep existing per-device dimensions and overflow. */
+html:root body.mf-manager-only #r23-panel .r251032-market-rail,
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-mfw-sqx] .mfw-sqx-nav,
+html:root body.mf-manager-only #r23-panel [data-mfw-center-rail]:not(.mfw-rule3-academy-active)>[data-mfw-center-direct],
+html:root body.mf-manager-only #r23-panel .mfw-cc1-center[data-mfw129-center][data-mfw-comp-cx]>.mfw-cc1-navigation,
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=messages]>.mfw-cx2-inbox[data-mfw-inbox-cx]>.mfw-cx2-inbox-tools[data-mfw-inbox-rail],
+html:root body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule3-academy-tabs[data-mfw-academy-cx]>.r251032-page-nav,
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .mfw-cx3-campus[data-mfw-campus-cx]>.r24120-campus-side[data-mfw-campus-rail] {
+  background: var(--mfw-uds-surface) !important;
+  border-color: var(--mfw-uds-line) !important;
+  border-radius: var(--mfw-uds-panel-radius) !important;
+  box-shadow: none !important;
+}
+/* Rail controls: retain native commands and selected state; no layout overrides. */
+html:root body.mf-manager-only #r23-panel .r251032-market-rail .mfw-trx-primary>button,
+html:root body.mf-manager-only #r23-panel .r251032-market-rail .r251032-market-nav>button.r251032-rail-item,
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-mfw-sqx] .mfw-sqx-nav button,
+html:root body.mf-manager-only #r23-panel [data-mfw-center-direct]>.r251032-page-nav :is(button.r251032-rail-item,button[data-mfw-finance-detail]),
+html:root body.mf-manager-only #r23-panel .mfw-cc1-center[data-mfw129-center][data-mfw-comp-cx]>.mfw-cc1-navigation :is(.mfw-cc1-primary,.mfw129-levels,.mfw129-secondary)>button,
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=messages]>.mfw-cx2-inbox[data-mfw-inbox-cx]>.mfw-cx2-inbox-tools[data-mfw-inbox-rail]>button,
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=messages]>.mfw-cx2-inbox[data-mfw-inbox-cx]>.mfw-cx2-inbox-tools[data-mfw-inbox-rail] .mfw-cx2-inbox-filters>button,
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=messages]>.mfw-cx2-inbox[data-mfw-inbox-cx]>.mfw-cx2-inbox-tools[data-mfw-inbox-rail] [data-mfw-responsive-inbox-actions]>.r24112-launcher>button.r24112-open,
+html:root body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule3-academy-tabs[data-mfw-academy-cx]>.r251032-page-nav>.r23-btn,
+html:root body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule3-academy-tabs[data-mfw-academy-cx]>.mfw-rule3-academy-head>button,
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .mfw-cx3-campus[data-mfw-campus-cx] .mfw-campus-actions .mfw-campus-action,
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .mfw-cx3-campus[data-mfw-campus-cx] .r24121-facilities .mfw-cx3-campus-row {
+  border-radius: var(--mfw-uds-control-radius) !important;
+  font-weight: var(--mfw-uds-nav-weight) !important;
+  text-shadow: none !important;
+}
+html:root body.mf-manager-only #r23-panel .r251032-market-rail .mfw-trx-primary>button:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary),
+html:root body.mf-manager-only #r23-panel .r251032-market-rail .r251032-market-nav>button.r251032-rail-item:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary),
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-mfw-sqx] .mfw-sqx-nav button:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary),
+html:root body.mf-manager-only #r23-panel [data-mfw-center-direct]>.r251032-page-nav :is(button.r251032-rail-item,button[data-mfw-finance-detail]):not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary),
+html:root body.mf-manager-only #r23-panel .mfw-cc1-center[data-mfw129-center][data-mfw-comp-cx]>.mfw-cc1-navigation :is(.mfw-cc1-primary,.mfw129-levels,.mfw129-secondary)>button:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary),
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=messages]>.mfw-cx2-inbox[data-mfw-inbox-cx]>.mfw-cx2-inbox-tools[data-mfw-inbox-rail]>button:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary),
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=messages]>.mfw-cx2-inbox[data-mfw-inbox-cx]>.mfw-cx2-inbox-tools[data-mfw-inbox-rail] .mfw-cx2-inbox-filters>button:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary),
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=messages]>.mfw-cx2-inbox[data-mfw-inbox-cx]>.mfw-cx2-inbox-tools[data-mfw-inbox-rail] [data-mfw-responsive-inbox-actions]>.r24112-launcher>button.r24112-open:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary),
+html:root body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule3-academy-tabs[data-mfw-academy-cx]>.r251032-page-nav>.r23-btn:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary),
+html:root body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule3-academy-tabs[data-mfw-academy-cx]>.mfw-rule3-academy-head>button:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary),
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .mfw-cx3-campus[data-mfw-campus-cx] .mfw-campus-actions .mfw-campus-action:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary),
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .mfw-cx3-campus[data-mfw-campus-cx] .r24121-facilities .mfw-cx3-campus-row:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary) {
+  background: transparent !important;
+  color: var(--mfw-uds-text) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html:root body.mf-manager-only #r23-panel .r251032-market-rail .mfw-trx-primary>button:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary):not(:disabled):hover,
+html:root body.mf-manager-only #r23-panel .r251032-market-rail .r251032-market-nav>button.r251032-rail-item:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary):not(:disabled):hover,
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-mfw-sqx] .mfw-sqx-nav button:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary):not(:disabled):hover,
+html:root body.mf-manager-only #r23-panel [data-mfw-center-direct]>.r251032-page-nav :is(button.r251032-rail-item,button[data-mfw-finance-detail]):not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary):not(:disabled):hover,
+html:root body.mf-manager-only #r23-panel .mfw-cc1-center[data-mfw129-center][data-mfw-comp-cx]>.mfw-cc1-navigation :is(.mfw-cc1-primary,.mfw129-levels,.mfw129-secondary)>button:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary):not(:disabled):hover,
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=messages]>.mfw-cx2-inbox[data-mfw-inbox-cx]>.mfw-cx2-inbox-tools[data-mfw-inbox-rail]>button:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary):not(:disabled):hover,
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=messages]>.mfw-cx2-inbox[data-mfw-inbox-cx]>.mfw-cx2-inbox-tools[data-mfw-inbox-rail] .mfw-cx2-inbox-filters>button:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary):not(:disabled):hover,
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=messages]>.mfw-cx2-inbox[data-mfw-inbox-cx]>.mfw-cx2-inbox-tools[data-mfw-inbox-rail] [data-mfw-responsive-inbox-actions]>.r24112-launcher>button.r24112-open:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary):not(:disabled):hover,
+html:root body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule3-academy-tabs[data-mfw-academy-cx]>.r251032-page-nav>.r23-btn:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary):not(:disabled):hover,
+html:root body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule3-academy-tabs[data-mfw-academy-cx]>.mfw-rule3-academy-head>button:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary):not(:disabled):hover,
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .mfw-cx3-campus[data-mfw-campus-cx] .mfw-campus-actions .mfw-campus-action:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary):not(:disabled):hover,
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .mfw-cx3-campus[data-mfw-campus-cx] .r24121-facilities .mfw-cx3-campus-row:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary):not(:disabled):hover {
+  background: var(--mfw-uds-hover) !important;
+}
+html:root body.mf-manager-only #r23-panel .r251032-market-rail .mfw-trx-primary>button:is([aria-selected=true],[aria-pressed=true],[aria-current=page]),
+html:root body.mf-manager-only #r23-panel .r251032-market-rail .r251032-market-nav>button.r251032-rail-item:is([aria-selected=true],[aria-pressed=true],[aria-current=page]),
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-mfw-sqx] .mfw-sqx-nav button:is([aria-selected=true],[aria-pressed=true],[aria-current=page]),
+html:root body.mf-manager-only #r23-panel [data-mfw-center-direct]>.r251032-page-nav :is(button.r251032-rail-item,button[data-mfw-finance-detail]):is([aria-selected=true],[aria-pressed=true],[aria-current=page]),
+html:root body.mf-manager-only #r23-panel .mfw-cc1-center[data-mfw129-center][data-mfw-comp-cx]>.mfw-cc1-navigation :is(.mfw-cc1-primary,.mfw129-levels,.mfw129-secondary)>button:is([aria-selected=true],[aria-pressed=true],[aria-current=page]),
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=messages]>.mfw-cx2-inbox[data-mfw-inbox-cx]>.mfw-cx2-inbox-tools[data-mfw-inbox-rail]>button:is([aria-selected=true],[aria-pressed=true],[aria-current=page]),
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=messages]>.mfw-cx2-inbox[data-mfw-inbox-cx]>.mfw-cx2-inbox-tools[data-mfw-inbox-rail] .mfw-cx2-inbox-filters>button:is([aria-selected=true],[aria-pressed=true],[aria-current=page]),
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=messages]>.mfw-cx2-inbox[data-mfw-inbox-cx]>.mfw-cx2-inbox-tools[data-mfw-inbox-rail] [data-mfw-responsive-inbox-actions]>.r24112-launcher>button.r24112-open:is([aria-selected=true],[aria-pressed=true],[aria-current=page]),
+html:root body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule3-academy-tabs[data-mfw-academy-cx]>.r251032-page-nav>.r23-btn:is([aria-selected=true],[aria-pressed=true],[aria-current=page]),
+html:root body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule3-academy-tabs[data-mfw-academy-cx]>.mfw-rule3-academy-head>button:is([aria-selected=true],[aria-pressed=true],[aria-current=page]),
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .mfw-cx3-campus[data-mfw-campus-cx] .mfw-campus-actions .mfw-campus-action:is([aria-selected=true],[aria-pressed=true],[aria-current=page]),
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .mfw-cx3-campus[data-mfw-campus-cx] .r24121-facilities .mfw-cx3-campus-row:is([aria-selected=true],[aria-pressed=true],[aria-current=page]) {
+  background: var(--mfw-uds-accent) !important;
+  color: var(--mfw-uds-on-accent) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  font-weight: var(--mfw-uds-active-weight) !important;
+}
+html:root body.mf-manager-only #r23-panel .r251032-market-rail .mfw-trx-primary>button:is([aria-selected=true],[aria-pressed=true],[aria-current=page])::before,
+html:root body.mf-manager-only #r23-panel .r251032-market-rail .r251032-market-nav>button.r251032-rail-item:is([aria-selected=true],[aria-pressed=true],[aria-current=page])::before,
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-mfw-sqx] .mfw-sqx-nav button:is([aria-selected=true],[aria-pressed=true],[aria-current=page])::before,
+html:root body.mf-manager-only #r23-panel [data-mfw-center-direct]>.r251032-page-nav :is(button.r251032-rail-item,button[data-mfw-finance-detail]):is([aria-selected=true],[aria-pressed=true],[aria-current=page])::before,
+html:root body.mf-manager-only #r23-panel .mfw-cc1-center[data-mfw129-center][data-mfw-comp-cx]>.mfw-cc1-navigation :is(.mfw-cc1-primary,.mfw129-levels,.mfw129-secondary)>button:is([aria-selected=true],[aria-pressed=true],[aria-current=page])::before,
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=messages]>.mfw-cx2-inbox[data-mfw-inbox-cx]>.mfw-cx2-inbox-tools[data-mfw-inbox-rail]>button:is([aria-selected=true],[aria-pressed=true],[aria-current=page])::before,
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=messages]>.mfw-cx2-inbox[data-mfw-inbox-cx]>.mfw-cx2-inbox-tools[data-mfw-inbox-rail] .mfw-cx2-inbox-filters>button:is([aria-selected=true],[aria-pressed=true],[aria-current=page])::before,
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=messages]>.mfw-cx2-inbox[data-mfw-inbox-cx]>.mfw-cx2-inbox-tools[data-mfw-inbox-rail] [data-mfw-responsive-inbox-actions]>.r24112-launcher>button.r24112-open:is([aria-selected=true],[aria-pressed=true],[aria-current=page])::before,
+html:root body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule3-academy-tabs[data-mfw-academy-cx]>.r251032-page-nav>.r23-btn:is([aria-selected=true],[aria-pressed=true],[aria-current=page])::before,
+html:root body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule3-academy-tabs[data-mfw-academy-cx]>.mfw-rule3-academy-head>button:is([aria-selected=true],[aria-pressed=true],[aria-current=page])::before,
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .mfw-cx3-campus[data-mfw-campus-cx] .mfw-campus-actions .mfw-campus-action:is([aria-selected=true],[aria-pressed=true],[aria-current=page])::before,
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .mfw-cx3-campus[data-mfw-campus-cx] .r24121-facilities .mfw-cx3-campus-row:is([aria-selected=true],[aria-pressed=true],[aria-current=page])::before {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html:root body.mf-manager-only #r23-panel .r251032-market-rail .mfw-trx-primary>button:focus-visible,
+html:root body.mf-manager-only #r23-panel .r251032-market-rail .r251032-market-nav>button.r251032-rail-item:focus-visible,
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-mfw-sqx] .mfw-sqx-nav button:focus-visible,
+html:root body.mf-manager-only #r23-panel [data-mfw-center-direct]>.r251032-page-nav :is(button.r251032-rail-item,button[data-mfw-finance-detail]):focus-visible,
+html:root body.mf-manager-only #r23-panel .mfw-cc1-center[data-mfw129-center][data-mfw-comp-cx]>.mfw-cc1-navigation :is(.mfw-cc1-primary,.mfw129-levels,.mfw129-secondary)>button:focus-visible,
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=messages]>.mfw-cx2-inbox[data-mfw-inbox-cx]>.mfw-cx2-inbox-tools[data-mfw-inbox-rail]>button:focus-visible,
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=messages]>.mfw-cx2-inbox[data-mfw-inbox-cx]>.mfw-cx2-inbox-tools[data-mfw-inbox-rail] .mfw-cx2-inbox-filters>button:focus-visible,
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=messages]>.mfw-cx2-inbox[data-mfw-inbox-cx]>.mfw-cx2-inbox-tools[data-mfw-inbox-rail] [data-mfw-responsive-inbox-actions]>.r24112-launcher>button.r24112-open:focus-visible,
+html:root body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule3-academy-tabs[data-mfw-academy-cx]>.r251032-page-nav>.r23-btn:focus-visible,
+html:root body.mf-manager-only #r23-panel #r252-academy .mfw111-academy.mfw-rule3-academy-tabs[data-mfw-academy-cx]>.mfw-rule3-academy-head>button:focus-visible,
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .mfw-cx3-campus[data-mfw-campus-cx] .mfw-campus-actions .mfw-campus-action:focus-visible,
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .mfw-cx3-campus[data-mfw-campus-cx] .r24121-facilities .mfw-cx3-campus-row:focus-visible {
+  outline: 2px solid var(--mfw-uds-focus) !important;
+  outline-offset: -2px !important;
+}
+/* Sort controls share semantic states without changing columns, row height or sort logic. */
+html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted] .mfw-trx-sort,
+html:root body.mf-manager-only #r23-panel [data-mfw-finance-sorted] .mfw-trx-sort,
+html:root body.mf-manager-only #r23-panel [data-mfw-comp-sorted] .mfw-comp-sort,
+html:root body.mf-manager-only #r23-panel [data-mfw-inbox-cx] .mfw-trx-sort,
+html:root body.mf-manager-only #r23-panel [data-mfw-academy-table] .mfw-comp-sort,
+html:root body.mf-manager-only #r23-panel [data-mfw-staff-sorted] .mfw-trx-sort {
+  border-radius: var(--mfw-uds-control-radius) !important;
+  color: var(--mfw-uds-muted) !important;
+  background: transparent !important;
+  font-weight: var(--mfw-uds-nav-weight) !important;
+}
+html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted] .mfw-trx-sort:is([aria-selected=true],[aria-pressed=true],[aria-current=page]),
+html:root body.mf-manager-only #r23-panel [data-mfw-finance-sorted] .mfw-trx-sort:is([aria-selected=true],[aria-pressed=true],[aria-current=page]),
+html:root body.mf-manager-only #r23-panel [data-mfw-comp-sorted] .mfw-comp-sort:is([aria-selected=true],[aria-pressed=true],[aria-current=page]),
+html:root body.mf-manager-only #r23-panel [data-mfw-inbox-cx] .mfw-trx-sort:is([aria-selected=true],[aria-pressed=true],[aria-current=page]),
+html:root body.mf-manager-only #r23-panel [data-mfw-academy-table] .mfw-comp-sort:is([aria-selected=true],[aria-pressed=true],[aria-current=page]),
+html:root body.mf-manager-only #r23-panel [data-mfw-staff-sorted] .mfw-trx-sort:is([aria-selected=true],[aria-pressed=true],[aria-current=page]) {
+  background: var(--mfw-uds-header) !important;
+  color: var(--mfw-uds-accent) !important;
+  font-weight: var(--mfw-uds-active-weight) !important;
+}
+html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted] .mfw-trx-sort:focus-visible,
+html:root body.mf-manager-only #r23-panel [data-mfw-finance-sorted] .mfw-trx-sort:focus-visible,
+html:root body.mf-manager-only #r23-panel [data-mfw-comp-sorted] .mfw-comp-sort:focus-visible,
+html:root body.mf-manager-only #r23-panel [data-mfw-inbox-cx] .mfw-trx-sort:focus-visible,
+html:root body.mf-manager-only #r23-panel [data-mfw-academy-table] .mfw-comp-sort:focus-visible,
+html:root body.mf-manager-only #r23-panel [data-mfw-staff-sorted] .mfw-trx-sort:focus-visible {
+  outline: 2px solid var(--mfw-uds-focus) !important;
+  outline-offset: -2px !important;
+}
+html:root body.mf-manager-only #r23-panel [data-mfw-finance-sorted]>.mfw-finance-sort-head,
+html:root body.mf-manager-only #r23-panel [data-mfw-inbox-cx] .mfw-inbox-heading,
+html:root body.mf-manager-only #r23-panel [data-mfw-staff-sorted]>.mfw-staff-sort-heading {
+  background: var(--mfw-uds-surface) !important;
+  border-color: var(--mfw-uds-line) !important;
+}
