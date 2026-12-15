@@ -6,13 +6,15 @@ import B from '../js/r24-calendar.js';
 import {readFileSync} from 'node:fs';
 const uiSource=readFileSync(new URL('../js/r23-manager-ui.js',import.meta.url),'utf8');
 const progressSource=uiSource.slice(uiSource.indexOf('function careerProgress(s)'),uiSource.indexOf('async function advanceCareer()'));
-const progress=new Function('C','root','tr','cupActive','cupName','button','esc',progressSource+';return {careerProgress,careerCupRequired,careerEndActions};')(C,{MFWCalendar:B},(ro,en)=>en,s=>s.world?.current,k=>k,(a,l,p)=>a+':'+l+'; ',String);
+const dateSource=uiSource.slice(uiSource.indexOf('function sportingDate(day)'),uiSource.indexOf('const sportingDateTag='));
+assert.ok(dateSource.startsWith('function sportingDate(day)'));
+const progress=new Function('C','root','tr','cupActive','cupName','button','esc',dateSource+progressSource+';return {careerProgress,careerCupRequired,careerEndActions,sportingDate};')(C,{MFWCalendar:B},(ro,en)=>en,s=>s.world?.current,k=>k,(a,l,p)=>a+':'+l+'; ',String);
 
 const opts={country:'AND',manager:'QA',name:'Chronology QA',seed:42,color:'#15803d',globalCapitalVersion:1,globalEconomyVersion:1,inauguralWorldVersion:1};
 const go=(s,type,p={})=>C.commandCurrent(s,{type,...p});
 function cup(s){for(let i=0;s.world?.current&&s.world.current.status!=='complete';i++){assert.ok(i<40);const status=s.world.current.status;s=go(s,status==='ready'?'cup-kickoff':status==='live'?'cup-advance':'cup-next',{mode:'full'});}return s;}
 function league(s){s=cup(s);for(let i=0;s.phase!=='complete';i++){assert.ok(i<120);const p=progress.careerProgress(s);if(s.phase==='ready'&&!C.fixture(s)){assert.equal(p.type,'bye');const old=s.round;s=go(s,'bye');assert.equal(s.round,old+1);assert.equal(progress.careerProgress(s).type,'next');s=go(s,'next');assert.equal(s.round,old+1);}else{s=go(s,s.phase==='ready'?'kickoff':'next',{mode:'full'});}}return s;}
-function finish(s){s=league(s);for(let i=0;C.worldNavigation(s).next.length;i++){assert.ok(i<12);const p=progress.careerProgress(s);assert.equal(p.type,'cup-open');assert.equal(p.kind,C.worldNavigation(s).next[0]);assert.ok(!progress.careerEndActions(s).includes('season:'));s=cup(go(s,p.type,{kind:p.kind}));}assert.equal(progress.careerProgress(s).type,'season');assert.equal(progress.careerProgress(s).label,'Start season '+(C.seasonNumber(s)+1));return s;}
+function finish(s){s=league(s);for(let i=0;C.worldNavigation(s).next.length;i++){assert.ok(i<12);const p=progress.careerProgress(s);assert.equal(p.type,'cup-open');assert.equal(p.kind,C.worldNavigation(s).next[0]);const end=progress.careerEndActions(s),plan=C.progression(s);assert.ok(!end.includes('season:'));assert.ok(end.includes('data-mfw-flow-next-day="'+plan.day+'"'));assert.ok(end.includes('<small>'+progress.sportingDate(plan.day)+'</small>'));s=cup(go(s,p.type,{kind:p.kind}));}assert.equal(progress.careerProgress(s).type,'season');assert.equal(progress.careerProgress(s).label,'Start season '+(C.seasonNumber(s)+1));const rollover=progress.careerEndActions(s),nextDay=C.progression(s).day;assert.ok(rollover.includes('data-mfw-flow-next-day="'+nextDay+'"'));assert.ok(rollover.includes('<small>S'+(C.seasonNumber(s)+1)+' · Day 1</small>'));return s;}
 const open=C.createCurrent(opts),foreign=Catalog.countries.filter(c=>c.code!==open.country);
 test('WLIVE-09A: new careers synchronize foreign league windows and national cup dates',()=>{
  const raw=C.pack(open);assert.equal(open.worldChronologyFromSeason,1);
