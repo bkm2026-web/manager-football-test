@@ -5,7 +5,13 @@
  */
 (function(root,factory){const node=typeof module!=='undefined'&&module.exports;const api=factory(node?require('./vendor/pako-1.0.11.min.js'):root.pako);if(node)module.exports=api;else root.MFWLocalCodec=api;})(globalThis,function(Deflate){
 'use strict';
-const FORMAT='mfw-local-lz1', DEFLATE_FORMAT='mfw-local-deflate1', MAX_BYTES=16*1024*1024;
+const FORMAT='mfw-local-lz1', DEFLATE_FORMAT='mfw-local-deflate1', MAX_BYTES=16*1024*1024, MAX_DEFLATE_BYTES=32*1024*1024;
+// Current production save formats share the already-supported portable limit.
+// Legacy codecs and save formats keep their previous 16 MiB boundary.
+const largeFormats=['mf-r25.10.41-gscm-capital1','mf-r25.10.42-gscm-eco1','mf-r25.10.43-trx04'];
+const deflateFormats=['mf-r25.10.33','mf-r25.10.37-staff1','mf-r25.10.38-campus1','mf-r25.10.39-rule3','mf-r25.10.40-commercial1',...largeFormats];
+const hasFormat=(raw,formats)=>typeof raw==='string'&&formats.some(format=>raw.startsWith('{"format":"'+format+'",'));
+const limitFor=raw=>hasFormat(raw,largeFormats)?MAX_DEFLATE_BYTES:MAX_BYTES;
 const prefix='{"format":"'+FORMAT+'",';
 const isCompact=raw=>typeof raw==='string'&&(raw.startsWith(prefix)||raw.startsWith('{"format":"'+DEFLATE_FORMAT+'",'));
 const fail=()=>{throw Error('save');};
@@ -24,16 +30,17 @@ function from64(text,length){
 function compress(raw){
   // New career editions only: portable JSON and its checksum are unchanged.
   // Legacy saves retain their exact prior encoder and both envelopes decode.
-  if(typeof raw==='string'&&['mf-r25.10.33','mf-r25.10.37-staff1','mf-r25.10.38-campus1','mf-r25.10.39-rule3','mf-r25.10.40-commercial1'].some(format=>raw.startsWith('{"format":"'+format+'",')))return compressDeflate(raw);
+  if(hasFormat(raw,deflateFormats))return compressDeflate(raw);
   return compressLegacy(raw);
 }
 function compressDeflate(raw){
-  if(typeof raw!=='string'||raw.length>MAX_BYTES)throw Error('storageLimit');
-  const bytes=new TextEncoder().encode(raw),n=bytes.length;if(!n||n>MAX_BYTES)throw Error('storageLimit');
+  const limit=limitFor(raw);
+  if(typeof raw!=='string'||raw.length>limit)throw Error('storageLimit');
+  const bytes=new TextEncoder().encode(raw),n=bytes.length;if(!n||n>limit)throw Error('storageLimit');
   if(!Deflate?.deflate)throw Error('storageCodec');
   const compressed=Deflate.deflate(bytes,{level:3});
   // The old decoder is available if an incompressible payload exceeds the bound.
-  if(compressed.length>n+Math.ceil(n/128))return compressLegacy(raw);
+  if(compressed.length>n+Math.ceil(n/128)){if(n<=MAX_BYTES)return compressLegacy(raw);throw Error('storageLimit');}
   return JSON.stringify({format:DEFLATE_FORMAT,length:n,checksum:checksum(bytes),data:base64(compressed)});
 }
 function compressLegacy(raw){
@@ -58,10 +65,10 @@ function compressLegacy(raw){
   return JSON.stringify({format:FORMAT,length:n,checksum:checksum(bytes),data:base64(output.subarray(0,w))});
 }
 function expandInfo(raw){
-  if(!isCompact(raw)||raw.length>Math.ceil((MAX_BYTES+Math.ceil(MAX_BYTES/128))/3)*4+256)fail();
+  if(!isCompact(raw)||raw.length>Math.ceil((MAX_DEFLATE_BYTES+Math.ceil(MAX_DEFLATE_BYTES/128))/3)*4+256)fail();
   let e;try{e=JSON.parse(raw);}catch(err){fail();}
-  if(!e||![FORMAT,DEFLATE_FORMAT].includes(e.format)||!Number.isSafeInteger(e.length)||e.length<1||e.length>MAX_BYTES||typeof e.checksum!=='string'||!/^([0-9a-f]{8})$/.test(e.checksum))fail();
-  const src=from64(e.data,e.length),out=new Uint8Array(e.length);if(e.format===DEFLATE_FORMAT)return expandDeflate(e,src,out);let i=0,w=0;
+  if(!e||![FORMAT,DEFLATE_FORMAT].includes(e.format)||!Number.isSafeInteger(e.length)||e.length<1||e.length>(e.format===DEFLATE_FORMAT?MAX_DEFLATE_BYTES:MAX_BYTES)||typeof e.checksum!=='string'||!/^([0-9a-f]{8})$/.test(e.checksum))fail();
+  const src=from64(e.data,e.length),out=new Uint8Array(e.length);if(e.format===DEFLATE_FORMAT){const info=expandDeflate(e,src,out);if(info.bytes>limitFor(info.text))fail();return info;}let i=0,w=0;
   while(i<src.length){const token=src[i++];if(token<128){const n=token+1;if(i+n>src.length||w+n>out.length)fail();out.set(src.subarray(i,i+n),w);w+=n;i+=n;}else{
     const n=token-128+4;if(i+2>src.length||w+n>out.length)fail();const d=src[i]|src[i+1]<<8;i+=2;if(!d||d>w)fail();// Long non-overlapping copies can use a native bulk operation. For
     // overlapping LZ references expand the pattern progressively; a single
@@ -76,5 +83,5 @@ function expandInfo(raw){
 function expandDeflate(e,src,out){let w=0;try{if(!Deflate?.Inflate)fail();const inf=new Deflate.Inflate({windowBits:15,chunkSize:32768});inf.onData=chunk=>{if(w+chunk.length>out.length)fail();out.set(chunk,w);w+=chunk.length;};if(!inf.push(src,false)||!inf.ended||inf.err!==0||inf.strm.avail_in!==0||w!==out.length||checksum(out)!==e.checksum)fail();return {text:new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(out),bytes:w};}catch(err){fail();}}
 function expand(raw){return expandInfo(raw).text;}
 
-return Object.freeze({FORMAT,DEFLATE_FORMAT,MAX_BYTES,isCompact,compress,expand,expandInfo});
+return Object.freeze({FORMAT,DEFLATE_FORMAT,MAX_BYTES,MAX_DEFLATE_BYTES,limitFor,isCompact,compress,expand,expandInfo});
 });

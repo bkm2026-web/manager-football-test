@@ -11,6 +11,15 @@ function validationMemo(s,key,build){const scope=validationScope;if(scope?.state
 // Memoization lives only for one synchronous read. No cached mutable state
 // crosses a command, a save validation, or a revision.
 function worldRead(s,build){if(validationScope?.state===s)return build();const previous=validationScope;validationScope={state:s,values:new Map()};try{return build();}finally{validationScope=previous;}}
+// WLIVE-09B: index immutable archive rows only during the current validation/read.
+function worldRecordLookup(s,field,kind,year,r){
+ const list=s.world?.[field];
+ if(validationScope?.state!==s)return list?.find(q=>q.season===year&&q.kind===kind&&(r===undefined||q.region===r))||null;
+ const index=validationMemo(s,'world-index:'+field,()=>{
+  const m=new Map();for(const q of list||[]){const k=[q.season,q.kind,field==='continentalRecords'?q.region:''].join(':');if(!m.has(k))m.set(k,q);}return m;
+ });
+ return index.get([year,kind,r??''].join(':'))||null;
+}
 const synchronizedWorld=(s,y)=>Number.isSafeInteger(s.worldChronologyFromSeason)&&y>=s.worldChronologyFromSeason;
 
 function roster(s,team,country){const usedNames=new Set();const [first,last]=country.names;const roles=['GK','GK',...Array(6).fill('DEF'),...Array(6).fill('MID'),...Array(4).fill('FWD')];return roles.map((role,i)=>{let name;for(let attempt=0;attempt<30;attempt++){name=M.pick(s,first)+' '+M.pick(s,last);if(!usedNames.has(name))break;}if(usedNames.has(name))name+=' '+(i+1);usedNames.add(name);const r=team.rating;const attr=(bonus=0)=>Math.round(M.clamp(r+bonus+Math.floor(M.rand(s)*21)-10,15,95));return {id:team.id+':p'+(i+1),name,role,age:18+Math.floor(M.rand(s)*18),pace:attr(role==='FWD'?7:0),pass:attr(role==='MID'?8:-4),defend:attr(role==='DEF'?8:-8),finish:attr(role==='FWD'?8:-12),save:attr(role==='GK'?8:-22),stamina:attr(12),energy:100,apps:0,goals:0,minutes:0};});}
@@ -220,7 +229,7 @@ function continentalOrder(s,r,kind,year,entries){return seededKnockout(internati
 function globalOrder(s,kind,year){const q=globalQualification(s,kind,year);if(!q)return null;if(!B.seededCalendar(s,year))return shuffled(internationalRng(s,'GLOBAL',kind,year,'global-draw'),q.entries);const rng=internationalRng(s,'GLOBAL',kind,year,'global-seeds-v2'),compare=(a,b)=>b.titles-a.titles||b.points/b.editions-a.points/a.editions||b.rating-a.rating;if(kind==='intercontinental')return seededKnockout(rng,q.entries,(a,b)=>b.rating-a.rating);const ranked=shuffled(rng,q.entries).sort(compare),pots=Array.from({length:4},(_,i)=>shuffled(rng,ranked.slice(i*8,(i+1)*8)));return Array.from({length:8},(_,g)=>pots.map(p=>p[g])).flat();}
 
 function globalTeams(s,ordered){return ordered.map(b=>{const c=Catalog.countries.find(c=>c.code===b.country),base=b.country===s.country?nationalBase(s,b.id):c.divisions.flatMap(d=>d.clubs).find(t=>t.id===b.id);if(!base)bad();const t=internationalTeam(s,{id:base.id,name:base.name,rating:base.rating,country:b.country},c);return {...t,ability:freshStrength(t)};});}
-function globalRecord(s,kind,year){return s.world?.globalRecords?.find(q=>q.kind===kind&&q.season===year)||s.world?.history?.find(q=>q.kind===kind&&q.season===year)||(s.world?.current?.kind===kind&&s.world.current.season===year&&s.world.current.status==='complete'?cupRecord(s.world.current):null);}
+function globalRecord(s,kind,year){return worldRecordLookup(s,'globalRecords',kind,year)||worldRecordLookup(s,'history',kind,year)||(s.world?.current?.kind===kind&&s.world.current.season===year&&s.world.current.status==='complete'?cupRecord(s.world.current):null);}
 function globalPrerequisites(s,year){return ['elite','federation','horizon','super'].every(k=>!!continentalWinner(s,'EU',k,year))&&regions.filter(r=>r!=='EU').every(r=>!!continentalWinner(s,r,'regional',year));}
 function globalNext(s,year,records){if(!globalPrerequisites(s,year))return [];for(const kind of ['intercontinental','club-world']){const q=globalQualification(s,kind,year);if(!q)continue;const done=records.some(h=>h.kind===kind)||s.world?.globalRecords?.some(h=>h.kind===kind&&h.season===year);if(!done)return q.entries.some(t=>t.id===USER)?[kind]:[];}return [];}
 function sealGlobalBackground(s){const year=seasonNumber(s);if(!globalActive(s,year)||!globalPrerequisites(s,year))return;for(const kind of ['intercontinental','club-world']){const q=globalQualification(s,kind,year);if(!q||globalRecord(s,kind,year))continue;if(q.entries.some(t=>t.id===USER))return;const ordered=globalOrder(s,kind,year),teams=globalTeams(s,ordered),rng=internationalRng(s,'GLOBAL',kind,year,'global-play');const scratch={...s,basic:{...s.basic,availability:copy(s.basic.availability)},registrationBasic:{...s.registrationBasic,deferred:copy(s.registrationBasic.deferred)},world:{history:[],current:null}};const c={kind,season:year,rng:rng.rng,teams,rounds:[],status:'ready',match:null,plan:copy(s.tactics),lineup:s.lineup.slice()};while(c.rounds.length<B.cupRounds(kind,teams.length))cupRound(scratch,c,null);(s.world.globalRecords??=[]).push({kind,season:year,entrants:teams.map(entryMeta),rounds:copy(c.rounds),winner:c.rounds.at(-1)[0].winner});}}
@@ -318,7 +327,7 @@ function domesticTop(s,year=seasonNumber(s)){
  return fastTable(internationalRng(s,s.country,year,'domestic-governance-top'),ids.map(id=>nationalBase(s,id)));
 }
 function nationalWinner(s,year){return validationMemo(s,["national",year].join(":"),()=>nationalWinnerUncached(s,year));}
-function nationalWinnerUncached(s,year){const h=s.world?.history.find(h=>h.season===year&&h.kind==='national');if(h)return h.winner;const c=s.world?.current;return c?.season===year&&c.kind==='national'&&c.status==='complete'?c.rounds.at(-1)[0].winner:null;}
+function nationalWinnerUncached(s,year){const h=worldRecordLookup(s,'history','national',year);if(h)return h.winner;const c=s.world?.current;return c?.season===year&&c.kind==='national'&&c.status==='complete'?c.rounds.at(-1)[0].winner:null;}
 // European federation berth reserved for the cup winner unless already qualified for Elite.
 // Fill remaining berths by D1 order, without duplicates or additional berths.
 function domesticBerths(s,year=seasonNumber(s)){
@@ -480,10 +489,10 @@ function projectedCupRounds(s,kind,key,year,clubs){
 function encodeForeignCup(clubs,rounds){
  return [clubs.map(t=>t.id),rounds.flat().map(f=>f.pen?[f.h,f.a,f.pen.h,f.pen.a,f.pen.kicks]:[f.h,f.a])];
 }
-function decodeForeignCup(c,kind,record){
+function decodeForeignCup(c,kind,record,catalog=new Map(c.divisions.flatMap(d=>d.clubs.map(t=>[t.id,t])))){
  const n=kind==='national'?8:2;
  if(!Array.isArray(record)||record.length!==2||!Array.isArray(record[0])||record[0].length!==n||new Set(record[0]).size!==n||!Array.isArray(record[1])||record[1].length!==n-1)bad();
- const catalog=new Map(c.divisions.flatMap(d=>d.clubs.map(t=>[t.id,t]))),clubs=record[0].map(id=>{const t=catalog.get(id);if(!t)bad();return entryMeta({...t,country:c.code});});
+ const clubs=record[0].map(id=>{const t=catalog.get(id);if(!t)bad();return entryMeta({...t,country:c.code});});
  const rounds=[];let cursor=0;
  while(cursor<record[1].length){
   const fs=B.knockoutFixtures(clubs,rounds);if(!fs.length)bad();
@@ -501,7 +510,7 @@ function decodeForeignCup(c,kind,record){
 function foreignArchivedCup(s,c,kind,year){
  const a=s.foreignCupArchive;if(!a||c.code===s.country||year<a.fromSeason||year>=seasonNumber(s))return null;
  const record=a.seasons[year-a.fromSeason]?.countries?.[c.code]?.[kind==='national'?0:1];
- return record?validationMemo(s,['foreignCup',c.code,kind,year].join(':'),()=>decodeForeignCup(c,kind,record)):null;
+ return record?validationMemo(s,['foreignCup',c.code,kind,year].join(':'),()=>decodeForeignCup(c,kind,record,validationMemo(s,'foreign-catalog:'+c.code,()=>new Map(c.divisions.flatMap(d=>d.clubs.map(t=>[t.id,t])))))):null;
 }
 function sealForeignDomesticArchive(s,year){
  if(s.inauguralWorldVersion!==1)return;
@@ -775,8 +784,8 @@ function entrant(q,id){return q.entrants.find(t=>t.id===id);}
 // A scratch availability/registration context isolates non-managed competitions
 // from the career's financial clock. All actual fixtures use cupSetup/cupResult.
 function backgroundRecord(s,r,kind,year){return validationMemo(s,["background",r,kind,year].join(":"),()=>backgroundRecordUncached(s,r,kind,year));}
-function backgroundRecordUncached(s,r,kind,year){return s.world?.continentalRecords?.find(q=>q.season===year&&q.region===r&&q.kind===kind)||null;}
-function continentalWinner(s,r,kind,year){const q=backgroundRecord(s,r,kind,year);if(q)return q;return r===region(s.country)?(s.world?.history.find(h=>h.season===year&&h.kind===kind)||(s.world?.current?.season===year&&s.world.current.kind===kind&&s.world.current.status==='complete'?cupRecord(s.world.current):null)):null;}
+function backgroundRecordUncached(s,r,kind,year){return worldRecordLookup(s,'continentalRecords',kind,year,r);}
+function continentalWinner(s,r,kind,year){const q=backgroundRecord(s,r,kind,year);if(q)return q;return r===region(s.country)?(worldRecordLookup(s,'history',kind,year)||(s.world?.current?.season===year&&s.world.current.kind===kind&&s.world.current.status==='complete'?cupRecord(s.world.current):null)):null;}
 function backgroundCup(s,r,kind,entrants){
  const year=seasonNumber(s),rng=internationalRng(s,r,kind,year,'continental-governance');
  const ordered=kind==='super'?entrants:B.seededCalendar(s,year)?continentalOrder(s,r,kind,year,entrants):shuffled(rng,entrants),teams=ordered.map(t=>internationalTeam(s,t,Catalog.countries.find(c=>c.code===t.country)));

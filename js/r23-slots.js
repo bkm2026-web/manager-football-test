@@ -2,7 +2,7 @@
 (function(root,factory){const node=typeof module!=='undefined'&&module.exports;const api=factory(node?require('./r23-career.js'):root.MFR23Career,node?require('./r24-save-codec.js'):root.MFWLocalCodec);if(node)module.exports=api;else root.MFR23Slots=api;})(globalThis,function(C,Z){
 'use strict';
 // FR02D: standard JSON import has its own bounded byte budget, independent of compression.
-const ids=Object.freeze([1,2,3]),MAX_PORTABLE_BYTES=32*1024*1024,MAX_COMPACT_FILE_BYTES=Math.ceil((Z.MAX_BYTES+Math.ceil(Z.MAX_BYTES/128))/3)*4+256,MAX_FILE_BYTES=Math.max(MAX_PORTABLE_BYTES,MAX_COMPACT_FILE_BYTES);
+const ids=Object.freeze([1,2,3]),MAX_PORTABLE_BYTES=32*1024*1024,MAX_COMPACT_FILE_BYTES=Math.ceil(((Z.MAX_DEFLATE_BYTES??Z.MAX_BYTES)+Math.ceil((Z.MAX_DEFLATE_BYTES??Z.MAX_BYTES)/128))/3)*4+256,MAX_FILE_BYTES=Math.max(MAX_PORTABLE_BYTES,MAX_COMPACT_FILE_BYTES);
 const MAX_LEGACY_IMPORT_BYTES=96*1024*1024;
 function key(id){if(!ids.includes(id))throw Error('slot');return id===1?C.KEY:C.KEY+'.'+id;}
 const portable=raw=>Z.isCompact(raw)?Z.expand(raw):raw;
@@ -41,7 +41,7 @@ async function readImportFile(file){
   }else raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
   const envelope=JSON.parse(raw),legacy=envelope?.format==='MF177'?envelope.data:!envelope?.format?envelope:null;
   if(legacy&&Number.isInteger(legacy.season)&&legacy.season>0&&Number.isInteger(legacy.week)&&Array.isArray(legacy.teams)&&typeof legacy.teams[0]?.name==='string'&&Array.isArray(legacy.squad)&&legacy.club&&typeof legacy.club==='object')return {kind:'legacy'};
-  if(bytes>MAX_FILE_BYTES)throw Error('importCurrentTooLarge');
+  if(bytes>(Z.isCompact(raw)?MAX_COMPACT_FILE_BYTES:MAX_PORTABLE_BYTES))throw Error('importCurrentTooLarge');
   return {kind:'current',raw};
  }catch(e){if(['importFileTooLarge','importCurrentTooLarge','importGzipUnsupported'].includes(e.message))throw e;throw Error('importFile');}
 }

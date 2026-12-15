@@ -40,16 +40,21 @@ const measure=text=>new TextEncoder().encode(text).length;
 const digest=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))),b=>b.toString(16).padStart(2,'0')).join('');
 function validatedPayload(raw,S,Z){
  if(typeof raw!=='string'||raw.length>MAX_CLOUD||measure(raw)>MAX_CLOUD)fail('cloudSize');
- let text,d;try{text=S.portable(raw);if(measure(text)>Z.MAX_BYTES)fail('cloudSize');d=S.describeCopy(text);}catch(e){if(e.message==='cloudSize')throw e;fail('cloudCorrupt');}
+ let text,d;try{text=S.portable(raw);if(measure(text)>(Z.limitFor?.(text)??Z.MAX_BYTES))fail('cloudSize');d=S.describeCopy(text);}catch(e){if(e.message==='cloudSize')throw e;fail('cloudCorrupt');}
  if(d?.status!=='valid')fail('cloudCorrupt');
  return {text,d};
 }
 function snapshot(raw,S,Z){
  if(typeof raw!=='string'||raw.length>S.MAX_IMPORT_BYTES)fail('cloudSize');
  let text,d,payload;try{
-  text=S.portable(raw);if(measure(text)>Z.MAX_BYTES)fail('cloudSize');
+  text=S.portable(raw);if(measure(text)>(Z.limitFor?.(text)??Z.MAX_BYTES))fail('cloudSize');
   d=S.describeCopy(text);if(d?.status!=='valid')fail('cloudCorrupt');
   payload=S.isCompact(raw)?raw:Z.compress(text);
+  // A modern save stored by an older build may still use the larger LZ envelope.
+  // Choose the smaller lossless cloud representation without altering local bytes.
+  if(S.isCompact(raw)&&Z.limitFor?.(text)>Z.MAX_BYTES&&raw.startsWith('{"format":"'+Z.FORMAT+'",')){
+   const candidate=Z.compress(text);if(measure(candidate)<measure(payload))payload=candidate;
+  }
   if(measure(text)<measure(payload))payload=text;
   if(S.portable(payload)!==text)fail('cloudCorrupt');
  }catch(e){if(['cloudSize','cloudCorrupt'].includes(e?.message))throw e;fail('cloudCorrupt');}
