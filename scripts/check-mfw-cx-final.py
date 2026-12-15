@@ -152,6 +152,34 @@ def ucx_home_metrics(p,screen):
   assert all(q['h']>=43.9 and q['w']>=43.9 for q in data['items'] if q['key']!='priorities'),('UDS-03 Home native destination targets',data)
   assert all(q['h']>=23 for q in data['controls']),('UCX-05 usable compact priority actions',data)
  return data
+def desktop_visual_metrics(p,shell,key):
+ # Desktop must actually use the same visual tokens as the management UX.
+ # Match and Home content geometry are not altered by the desktop stylesheet.
+ if key=='match' or p.evaluate("()=>!['desktop','desktop-wide'].includes(document.documentElement.dataset.mfwLayout)"):
+  return None
+ data=shell.evaluate("""e=>{
+  const ctx=document.createElement('canvas').getContext('2d');
+  const norm=v=>{ctx.fillStyle='#000000';ctx.fillStyle=v;return ctx.fillStyle;};
+  const get=getComputedStyle(e),token=k=>norm(get.getPropertyValue(k).trim());
+  const style=n=>{const c=getComputedStyle(n),r=n.getBoundingClientRect();return {background:norm(c.backgroundColor),color:norm(c.color),image:c.backgroundImage,radius:c.borderTopLeftRadius,w:r.width,h:r.height};};
+  const header=e.querySelector(':scope > .r24120-header'),rail=e.querySelector(':scope > .r251032-career-rail'),screen=e.querySelector(':scope > .r2482-screen'),active=rail?.querySelector('[aria-current=page]'),visible=n=>n.getClientRects().length&&!n.closest('[hidden],dialog');
+  const secondary=[...screen.querySelectorAll('.r251032-market-rail,.mfw-sqx-rail,[data-mfw-center-direct],.mfw-cc1-center[data-mfw-comp-cx]>.mfw-cc1-navigation,[data-mfw-inbox-rail],#r252-academy [data-mfw-academy-cx]>.r251032-page-nav')].filter(visible).map(n=>({name:n.className,...style(n),fit:n.scrollHeight<=n.clientHeight+2&&n.scrollWidth<=n.clientWidth+2}));
+  const panes=[...screen.querySelectorAll('.mfw-adaptive-player-split>.mfw-adaptive-player-pane')].filter(visible).map(style);
+  return {header:style(header),rail:style(rail),active:active?style(active):null,continue:style(header.querySelector('.r24120-continue')),surface:token('--mfw-uds-surface'),accent:token('--mfw-uds-accent'),onAccent:token('--mfw-uds-on-accent'),radius:get.getPropertyValue('--mfw-uds-panel-radius').trim(),controlRadius:get.getPropertyValue('--mfw-uds-control-radius').trim(),commandWidth:Math.min(144,Math.max(112,innerWidth*.085)),secondary,panes,railFit:rail.scrollHeight<=rail.clientHeight+2&&rail.scrollWidth<=rail.clientWidth+2};
+ }""")
+ for name in ('header','rail'):
+  q=data[name]
+  assert q['background']==data['surface'] and q['image']=='none' and q['radius']==data['radius'],('Desktop shared shell design',key,name,data)
+ for name in ('continue','active'):
+  q=data[name]
+  assert q is not None and q['background']==data['accent'] and q['color']==data['onAccent'] and q['image']=='none' and q['radius']==data['controlRadius'],('Desktop primary/active design',key,name,data)
+ assert data['railFit'],('Desktop navigation clipping',key,data)
+ for q in data['secondary']:
+  assert q['background']==data['surface'] and q['image']=='none' and q['radius']==data['radius'],('Desktop secondary design',key,q,data)
+  assert abs(q['w']-data['commandWidth'])<=3 and q['fit'],('Desktop command alignment',key,q,data)
+ for q in data['panes']:
+  assert q['background']==data['surface'] and q['radius']==data['radius'],('Desktop player context design',key,q,data)
+ return data
 def screen_metrics(p,key):
  screen=p.locator(f'[data-r2482-screen="{key}"]')
  screen.wait_for(state='visible')
@@ -170,6 +198,7 @@ def screen_metrics(p,key):
   fill=shell.evaluate("""e=>{const panel=e.closest('#r23-panel'),style=getComputedStyle(panel),available=panel.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),width=e.getBoundingClientRect().width;return {available,width,gap:available-width};}""")
   assert abs(fill['gap'])<=4,('Desktop shell does not fill the panel',key,fill)
   info['desktopShellFit']=fill
+  info['desktopVisual']=desktop_visual_metrics(p,shell,key)
  info['controlGeometry']=control_geometry(p,screen)
  assert not info['controlGeometry']['occluded'],('Overlapping active controls',key,info['controlGeometry'])
  if key=='home':
@@ -530,7 +559,7 @@ try:
        case['cpx05ClubTracks']=tracks.evaluate_all("es=>es.map(e=>[e.dataset.cpxProgressTrack,Number(e.dataset.count),Number(e.dataset.next)])")
       if 'desktopUsefulShare' in metrics:
        print('DESKTOP CONTENT',theme,lang,f'{w}x{he}',key,'listPct',round(100*metrics['list']['areaRatio'],1),'listAndProfilePct',round(100*metrics['desktopUsefulShare'],1),flush=True)
-      if key in ['home','squad','market'] and (theme in ['classic','compact']):
+      if (kind=='desktop' and key!='match') or (kind=='mobile' and key in ['home','squad','market'] and theme in ['classic','compact']):
        p.screenshot(path=str(out.parent/f'{theme}-{kind}-{lang}-{w}x{he}-{key}.png'))
      if i in (0,1):
       navigate(p,'squad',method)

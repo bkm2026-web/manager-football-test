@@ -25,7 +25,7 @@ function checkFlatCSS(source){
  return ruleCount;
 }
 test('UDS-03 generated styles have balanced flat rules, not invalid nested selectors',()=>{
- for(const path of ['css/mfw-uds.css','css/mfw-home-cx.css','css/mfw-career-cx.css'])checkFlatCSS(read(path));
+ for(const path of ['css/mfw-uds.css','css/mfw-home-cx.css','css/mfw-career-cx.css','css/mfw-desktop-cx.css'])checkFlatCSS(read(path));
 });
 test('UDS-03 retains full-size Home destinations and short landscape Campus facility targets',()=>{
  const home=read('css/mfw-home-cx.css'),live=read('css/mfw-cx-live.css');
