@@ -3656,3 +3656,8 @@ html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=match]
   line-height:1.06 !important;
 }
 }
+
+/* WLIVE-11: bracket club links keep the existing compact card geometry. */
+html body.mf-manager-only #r23-panel .mfw-cc3-team .mfw-ax11-club-link{min-height:0;padding:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
+html body.mf-manager-only #r23-panel .mfw-cc3-champion> b{min-width:0}
+html body.mf-manager-only #r23-panel .mfw-cc3-champion .mfw-ax11-club-link{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

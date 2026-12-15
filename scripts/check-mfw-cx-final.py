@@ -591,6 +591,34 @@ def home_route_audit(p,method,case):
     elif primary=='competitions':
      for level in ('national','continental','world'):
       click(screen.locator('.mfw-cc1-navigation .mfw129-levels [data-mfw129-value='+json.dumps(level)+']:visible'),card+':level:'+level)
+   # WLIVE-11: real click/tap through the existing competition chooser, not engine mutation.
+   click(screen.locator('.mfw-cc1-navigation .mfw129-levels [data-mfw129-value="national"]:visible'),card+':wlive-national')
+   getattr(screen.locator('[data-mfw129-choose]'),method)()
+   chooser=p.locator('dialog.mfw129-dialog[open]');chooser.wait_for()
+   getattr(chooser.locator('[data-mfw129-action="kind"][data-mfw129-value="youth"]'),method)()
+   getattr(p.locator('dialog.mfw129-dialog[open] [data-mfw129-action="apply"]'),method)()
+   click(screen.locator('.mfw129-views [data-mfw129-value="qual"]'),card+':wlive-youth-qualification')
+   assert screen.locator('[data-mfw129-content]').inner_text().strip(),'Empty U20 qualification'
+   getattr(screen.locator('[data-mfw129-choose]'),method)()
+   chooser=p.locator('dialog.mfw129-dialog[open]');chooser.wait_for()
+   getattr(chooser.locator('[data-mfw129-action="kind"][data-mfw129-value="national"]'),method)()
+   getattr(p.locator('dialog.mfw129-dialog[open] [data-mfw129-action="apply"]'),method)()
+   link=screen.locator('.mfw-cc3-tie [data-ax11-club]:visible').first
+   link.wait_for(state='visible')
+   club_id=link.get_attribute('data-ax11-club')
+   getattr(link,method)()
+   profile=screen.locator('[data-ax11-profile]:visible');profile.wait_for()
+   assert profile.get_attribute('data-ax11-profile')==club_id
+   assert not screen.locator('.mfw-cc3-bracket-scroll').is_visible(),'Bracket remained visible over club profile'
+   trophies=profile.locator('[data-wlive-trophy-total]')
+   assert trophies.count()==1,'Senior profile is missing trophy record'
+   getattr(trophies.locator(':scope > summary'),method)()
+   assert trophies.evaluate('e=>e.open'),'Trophy record did not open'
+   record(card+':wlive-bracket-club')
+   getattr(profile.locator('[data-ax11-back]'),method)()
+   assert screen.locator('.mfw-cc3-bracket-scroll').is_visible()
+   assert link.evaluate('e=>document.activeElement===e'),'Profile back did not restore the bracket club'
+   assert raw(p)==start,'Competition profile navigation changed career'
   elif card=='finance':
    for page in ('1','0'):
     click(screen.locator('[data-r251032-pages="finance:main"] [data-r251032-page-button='+json.dumps(page)+']:visible'),card+':'+page)
