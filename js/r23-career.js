@@ -389,8 +389,8 @@ function competitionTimeline(s,year=seasonNumber(s)){
  for(let i=0;i<len;i++){const day=offset+1+B.leagueOffset(s,year)+i*B.leagueStep({schedule:{length:len}});rows.push({kind:'league',region:local,round:i+1,day,seasonDay:day-offset,status:year<now||i<s.round?'played':'scheduled',matches:year===now?s.results[i]?.length??s.schedule[i].length:Math.floor(league.clubs/2)});}
  const e=s.academyEvolution,youth=year===now?(e&&e.openingSeason<=year?{openingRound:e.openingRound,results:e.results}:null):e?.history.find(h=>h.season===year);if(youth){const opening=youth.openingRound||0;for(let i=opening;i<len;i++){const day=offset+1+B.leagueOffset(s,year)+i*B.leagueStep({schedule:{length:len}}),rs=youth.results[i-opening];rows.push({kind:'youth',region:local,round:i+1,day,seasonDay:day-offset,status:rs?'played':'scheduled',matches:rs?.length??(year===now?s.schedule[i].length:Math.floor(league.clubs/2))});}}
  const kinds=[['national-super',local],['national',local],...regions.flatMap(r=>(r==='EU'?['elite','federation','horizon','super']:['regional']).map(k=>[k,r])),...(globalActive(s,year)?[['intercontinental',local],...(B.worldEdition(s,year)?[['club-world',local]]:[])]:[['world',local]])];
- for(const [kind,r] of kinds){const records=competitionCups(s,kind,year,r);const v=records.find(q=>['careerCurrent','careerArchive','continentalArchive','globalArchive'].includes(q.source));let n=v?.clubs.length??(kind==='national-super'?superParticipants(s,year)?.length:kind==='national'?8:continentalKind(kind)?continentalPool(s,r,kind,year).length:kind==='super'?2:kind==='intercontinental'?6:kind==='club-world'?32:0);if(!n||n<2)continue;
-  for(let i=0;i<B.cupRounds(kind,n);i++){const rs=v?.rounds[i],draw=i===v?.rounds.length?v.draw:null,day=B.cupDate(s,kind,i,0,year);if(day===null)continue;rows.push({kind,region:r,round:i+1,day,seasonDay:day-offset,status:rs?'played':draw?.length?'confirmed':'reserved',matches:rs?.length??draw?.length??null});}}
+ for(const [kind,r] of kinds){const records=year===now&&continentalActive(s,year)&&(continentalKind(kind)||kind==='super')?competitionWorldCups(s,kind,year,r,s.country):competitionCups(s,kind,year,r);const v=records.find(q=>['careerCurrent','careerArchive','continentalArchive','globalArchive','scheduledContinental','continentalLive'].includes(q.source));let n=v?.clubs.length??(kind==='national-super'?superParticipants(s,year)?.length:kind==='national'?8:continentalKind(kind)?continentalPool(s,r,kind,year).length:kind==='super'?2:kind==='intercontinental'?6:kind==='club-world'?32:0);if(!n||n<2)continue;
+  for(let i=0;i<B.cupRounds(kind,n);i++){const rs=v?.rounds[i],draw=i===v?.rounds.length?v.draw:null,day=v?.days?.[i]??B.cupDate(s,kind,i,0,year);if(day===null)continue;rows.push({kind,region:r,round:i+1,day,seasonDay:day-offset,status:rs?'played':draw?.length?'confirmed':'reserved',matches:rs?.length??draw?.length??null});}}
  return rows.sort((a,b)=>a.day-b.day||a.kind.localeCompare(b.kind)||a.region.localeCompare(b.region));
 }
 function competitionCups(s,kind,year=seasonNumber(s),r=region(s.country)){
@@ -467,6 +467,43 @@ function projectedCupView(s,kind,year,r,code,clubs,own=false){
   winner:played===n?rounds.at(-1)?.[0]?.winner||null:null,players:null,qualificationSources:[],
   qualificationMode:kind==='national'?'openPyramid':'initialRating'};
 }
+// WLIVE-05: reconstruct the exact canonical draw without simulating a match.
+// Keep the original RNG sequence for both old unseeded and seeded editions.
+function scheduledContinental(s,kind,year,r){
+ const pool=continentalPool(s,r,kind,year);
+ if(pool.length<2)return null;
+ const own=pool.find(b=>b.id===USER);
+ let ordered;
+ if(B.seededCalendar(s,year))ordered=continentalOrder(s,r,kind,year,pool);
+ else if(own){
+  const rng=internationalRng(s,s.country,year,kind,'draw');
+  ordered=shuffled(rng,[own,...shuffled(rng,pool.filter(b=>b.id!==USER))]);
+ }else ordered=shuffled(internationalRng(s,r,kind,year,'continental-governance'),pool);
+ const clubs=ordered.map(b=>{
+  const c=Catalog.countries.find(c=>c.code===b.country),t=b.id===USER?user(s):c.divisions.flatMap(d=>d.clubs).find(t=>t.id===b.id);
+  if(!t)bad();
+  return entryMeta({...t,name:b.name,country:b.country,rank:b.rank,qualification:continentalQualification(s,b,year)});
+ });
+ const days=continentalDates(s,kind,year,clubs.length),draw=B.knockoutFixtures(clubs,[]);
+ return {source:'scheduledContinental',season:year,kind,region:r,sourceSeason:year-1,
+  clubs,days,byes:clubs.slice(draw.length*2).map(t=>t.id),rounds:[],draw,status:'ready',
+  winner:null,players:null,qualificationSources:[],qualificationMode:'previousSeason'};
+}
+// AI cups are canonically settled in the existing end-of-season transaction.
+// During an active managed journey, expose only sporting rounds reached by the
+// clock. If no managed action remains, the season is settled and all canonical
+// results may be inspected before rollover. Never re-simulate or mutate here.
+function continentalPresentationClosed(s){
+ return s.phase==='complete'&&(!s.world?.current||s.world.current.status==='complete')&&!eligibleCups(s).length;
+}
+function continentalRecordView(s,v,settled){
+ if(v.season!==seasonNumber(s)||v.source!=='continentalArchive'||settled)return v;
+ const today=B.clock(s).day,c=s.world?.current,atDay=c&&['report','complete'].includes(c.status);
+ const n=v.days.filter(d=>d<today||atDay&&d===today).length;
+ if(n>=v.rounds.length)return v;
+ const rounds=v.rounds.slice(0,n);
+ return {...v,source:'continentalLive',rounds,draw:B.knockoutFixtures(v.clubs,rounds),status:'ready',winner:null,players:null};
+}
 function competitionWorldCups(s,kind,year=seasonNumber(s),r=region(s.country),code=s.country){
  const original=competitionCups(s,kind,year,r),c=Catalog.countries.find(c=>c.code===code);
  if(!s.competitionBasic||year<1||year>seasonNumber(s)||!c||!regions.includes(r))return original;
@@ -477,6 +514,22 @@ function competitionWorldCups(s,kind,year=seasonNumber(s),r=region(s.country),co
    return [projectedCupView(s,kind,year,region(code),code,draw,true)].filter(Boolean);
   }
   return [projectedCupView(s,kind,year,region(code),code,backgroundNationalEntrants(s,c,year))].filter(Boolean);
+ }
+ if(year===seasonNumber(s)&&continentalActive(s,year)&&(continentalKind(kind)||kind==='super')){
+  if(kind==='super'&&r!=='EU'||kind==='regional'&&r==='EU'||continentalKind(kind)&&kind!=='regional'&&r!=='EU')return original;
+  const settled=continentalPresentationClosed(s);
+  if(kind==='super'){
+   // Do not leak the two winners through a future Super Cup draw.
+   const elite=competitionWorldCups(s,'elite',year,'EU',code)[0],fed=competitionWorldCups(s,'federation',year,'EU',code)[0];
+   if(!elite?.winner||!fed?.winner)return original.filter(v=>v.source==='careerCurrent');
+   if(original.length)return original.map(v=>continentalRecordView(s,{...v,days:v.days||continentalDates(s,kind,year,v.clubs.length)},settled));
+   const a=elite.clubs.find(t=>t.id===elite.winner),b=fed.clubs.find(t=>t.id===fed.winner);
+   if(!a||!b)return [];
+   const teams=[a,b],own=teams.find(t=>t.id===USER),clubs=own?shuffled(internationalRng(s,s.country,year,kind,'draw'),[own,teams.find(t=>t.id!==USER)]):teams;
+   return [{source:'scheduledContinental',season:year,kind,region:r,sourceSeason:year,clubs:copy(clubs),days:continentalDates(s,kind,year,2),byes:[],rounds:[],draw:B.knockoutFixtures(clubs,[]),status:'ready',winner:null,players:null,qualificationSources:[{kind:'elite',region:'EU',winner:a.id,name:a.name},{kind:'federation',region:'EU',winner:b.id,name:b.name}]}];
+  }
+  if(original.length)return original.map(v=>continentalRecordView(s,v,settled));
+  const scheduled=scheduledContinental(s,kind,year,r);return scheduled?[scheduled]:[];
  }
  if(year!==1||!['elite','federation','horizon','regional','super'].includes(kind))return original;
  if(original.some(v=>['careerCurrent','careerArchive','continentalArchive'].includes(v.source)))return original;

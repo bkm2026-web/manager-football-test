@@ -10,7 +10,8 @@ test('ROUTECX-01 uses real management route ownership, never Match or save mutat
  assert.ok(js.includes("if(!['squad','market','finance','table','club','messages'].includes(key))return;"));
  assert.ok(js.includes('d.dataset.mfwRouteCx=key'));
  assert.ok(js.includes('compactShortcuts(panel);markRouteCX(panel);'));
- assert.ok(css.split('\n').filter(l=>l.startsWith('html:root')).every(l=>l.includes('[data-mfw-route-cx]')));
+ // The world chronology is also isolated by an explicit, unique component marker.
+ assert.ok(css.split('\n').filter(l=>l.startsWith('html:root')).every(l=>l.includes('[data-mfw-route-cx]')||/^html:root body\.mf-manager-only #r23-panel \.mfw-cc2-panel\[data-mfw-world-chronology\]>\.mfw-cc2-filters(?:>label(?::last-child)?| select(?::focus-visible)?)?\{$/.test(l)));
  assert.ok(css.includes('var(--mfw-uds-panel-radius)'));
  assert.ok(css.includes('var(--mfw-uds-dialog-radius)'));
  assert.ok(css.includes('table-layout:fixed!important'));
