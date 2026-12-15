@@ -420,3 +420,43 @@ html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-s
   --mfw-comp-rail:clamp(98px,12.5vw,120px)!important;
 }
 }
+
+/* WLIVE-02: narrow and consistent, applies only to the global world calendar. */
+html:root body.mf-manager-only #r23-panel .mfw-cc2-panel[data-mfw-world-chronology]>.mfw-cc2-filters{
+ display:flex;align-items:end;gap:6px;min-width:0;max-width:100%;
+ padding:3px 4px;box-sizing:border-box;flex:0 0 auto;
+ background:var(--mfw-uds-surface);border:1px solid var(--mfw-uds-edge);
+ border-radius:var(--mfw-uds-panel-radius);
+}
+html:root body.mf-manager-only #r23-panel .mfw-cc2-panel[data-mfw-world-chronology]>.mfw-cc2-filters>label{
+ min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);
+ align-items:center;gap:5px;flex:1 1 0;max-width:55%;
+ color:var(--mfw-uds-muted);font-size:.77rem;line-height:1.12;
+}
+html:root body.mf-manager-only #r23-panel .mfw-cc2-panel[data-mfw-world-chronology]>.mfw-cc2-filters>label:last-child{
+ flex:0 0 118px;max-width:35%;
+}
+html:root body.mf-manager-only #r23-panel .mfw-cc2-panel[data-mfw-world-chronology]>.mfw-cc2-filters select{
+ width:100%;min-width:0;max-width:100%;box-sizing:border-box;
+ min-height:32px;padding:3px 7px;margin:0;
+ background:var(--mfw-uds-soft);color:var(--mfw-uds-text);
+ border:1px solid var(--mfw-uds-divider);border-radius:var(--mfw-uds-control-radius);
+ box-shadow:none;font-size:.8rem;cursor:pointer;
+}
+html:root body.mf-manager-only #r23-panel .mfw-cc2-panel[data-mfw-world-chronology]>.mfw-cc2-filters select:focus-visible{
+ outline:2px solid var(--mfw-uds-focus);outline-offset:1px;
+}
+@media (orientation:landscape) and (max-height:500px){
+ html:root body.mf-manager-only #r23-panel .mfw-cc2-panel[data-mfw-world-chronology]>.mfw-cc2-filters{
+  padding:1px 3px;gap:3px;
+ }
+ html:root body.mf-manager-only #r23-panel .mfw-cc2-panel[data-mfw-world-chronology]>.mfw-cc2-filters>label{
+  gap:3px;font-size:.67rem;
+ }
+ html:root body.mf-manager-only #r23-panel .mfw-cc2-panel[data-mfw-world-chronology]>.mfw-cc2-filters>label:last-child{
+  flex:0 0 92px;
+ }
+ html:root body.mf-manager-only #r23-panel .mfw-cc2-panel[data-mfw-world-chronology]>.mfw-cc2-filters select{
+  min-height:27px;font-size:.71rem;padding:1px 5px;
+ }
+}

@@ -17,7 +17,7 @@ function replay(v) {
 test('WLIVE-01 S1 D1 through lower tiers: all countries have scheduled matches and tables on day one',()=>{
  const s=C.createCurrent(opts),raw=C.pack(s);assert.equal(C.seasonNumber(s),1);
  let n=0;for(const c of Catalog.countries)for(const d of c.divisions){
-  const v=C.competitionLeague(s,c.code,1,d.tier);
+  const v=C.competitionWorldLeague(s,c.code,1,d.tier);
   assert.ok(v?.rows?.length&&v?.rounds?.length,c.code+' D'+d.tier);
   assert.equal(v.rows.length,d.clubs.length+(c.code===s.country&&d.tier===s.tier?1:0));
   assert.equal(v.rounds[0].day,1,c.code+' D'+d.tier);
@@ -33,14 +33,14 @@ test('WLIVE-01 S1 D1 through lower tiers: all countries have scheduled matches a
 });
 test('WLIVE-01 results remain read-only and follow the current sport day',()=>{
  let s=C.createCurrent(opts),before=C.pack(s);
- for(const code of ['ROU','ENG','BRA']){const v=C.competitionLeague(s,code,1,1);assert.equal(v.playedRounds,0);replay(v);}
+ for(const code of ['ROU','ENG','BRA']){const v=C.competitionWorldLeague(s,code,1,1);assert.equal(v.playedRounds,0);replay(v);}
  assert.equal(C.pack(s),before);
  s=C.commandCurrent(s,{type:'kickoff',mode:'full'});C.validate(s);
  // The manager's match is committed to the season ledger by Next, not Kickoff.
  // Background rounds should advance with that same sporting clock.
  s=C.commandCurrent(s,{type:'next'});C.validate(s);
  for(const code of ['ROU','ENG','BRA']){
-  const v=C.competitionLeague(s,code,1,1);
+  const v=C.competitionWorldLeague(s,code,1,1);
   assert.ok(v.playedRounds>=1,code);
   assert.ok(v.rounds.filter(r=>r.status==='played').every(r=>r.day<=C.calendarClock(s).day));
   replay(v);
