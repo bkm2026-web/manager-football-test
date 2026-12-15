@@ -257,12 +257,22 @@ try:
     assert raw(p)==before
     scroll=sections.locator(':scope > .r251032-pages-body')
     assert scroll.evaluate('e=>e.scrollTop')<=1
-    finance.locator('.mfw-uat12-breakdown').first.locator('summary').tap()
+    breakdown=finance.locator('.mfw-uat12-breakdown').first
+    breakdown.locator('summary').tap()
+    assert breakdown.get_attribute('open') is not None
+    facts=breakdown.locator('dl > div')
+    assert facts.count()>=2
     scroll.evaluate('e=>e.scrollTop=0')
-    assert scroll.evaluate('e=>e.scrollHeight>e.clientHeight'),h.geometry(scroll)
-    touch_swipe(ctx,p,scroll,'down')
-    distance=scroll.evaluate('e=>e.scrollTop')
-    assert distance>0,('finance touch scroll',distance)
+    needs_scroll=scroll.evaluate('e=>e.scrollHeight>e.clientHeight+2')
+    if needs_scroll:
+     touch_swipe(ctx,p,scroll,'down')
+     distance=scroll.evaluate('e=>e.scrollTop')
+     assert distance>0,('finance touch scroll',distance)
+     facts.last.scroll_into_view_if_needed()
+    else:
+     distance=0
+     assert breakdown.evaluate("""e=>{const b=e.closest('.r251032-pages-body').getBoundingClientRect();return [...e.querySelectorAll('dl > div')].every(n=>{const q=n.getBoundingClientRect();return q.height>0&&q.top>=b.top-1&&q.bottom<=b.bottom+1&&q.left>=b.left-1&&q.right<=b.right+1;});}"""),'Finance facts must be fully visible if no scroll is required'
+    assert all(f.is_visible() for f in facts.all())
     detail=finance.locator('[data-mfw-finance-detail]')
     detail.scroll_into_view_if_needed()
     assert detail.is_visible()
@@ -272,7 +282,7 @@ try:
     fd.locator(':scope > header > button').tap()
     fd.wait_for(state='hidden')
     assert raw(p)==before
-    report['checks'].append({'screen':lang+'-uat-mobile-finance','touchScroll':distance,'detailReachable':True,'readOnly':True})
+    report['checks'].append({'screen':lang+'-uat-mobile-finance','touchScroll':distance,'neededScroll':needs_scroll,'detailReachable':True,'readOnly':True})
     section(p,sections.locator('[data-r251032-page-button="1"]'),'tap')
     ledger=finance.locator('.r24120-finance-ledger')
     ledger.wait_for()

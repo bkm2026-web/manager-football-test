@@ -26,7 +26,8 @@ test('UCX-05 final UDS-aware stylesheet is in PWA inventory',()=>{
  assert.ok(page.indexOf('css/mfw-home-cx.css?v=')>page.indexOf('css/mfw-uds.css?v='));
  assert.ok(pwaAssets.includes('css/mfw-home-cx.css'));
  assert.ok(read('sw.js').includes(createHash('sha256').update(css).digest('hex')));
- assert.ok(css.includes("grid-template-areas:'match match match match priorities priorities'"));
+ assert.ok(css.includes("grid-template-columns:repeat(15,minmax(0,1fr))"));
+ assert.ok(css.includes("grid-template-areas:'match match match match match match match match match match priorities priorities priorities priorities priorities' 'league league league league league squad squad squad squad squad finance finance finance finance finance' 'market market market campus campus campus academy academy academy staff staff staff inbox inbox inbox'"));
  assert.ok(css.includes('var(--mfw-uds-surface)'));
  assert.doesNotMatch(css,/\[data-r2482-screen=match\]|\[data-mfw-visual-section=match\]|#[0-9a-f]{3,8}\b/i);
 });

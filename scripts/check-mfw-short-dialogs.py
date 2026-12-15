@@ -78,11 +78,15 @@ try:
     for vw,vh in [(w,he),(812,310),(1366,768)]:
      p.set_viewport_size({'width':vw,'height':vh})
      g=home.evaluate("""e=>{const b=e.getBoundingClientRect(),tiles=[...e.querySelectorAll('[data-mfw-home-tile]')],r=tiles.map(t=>t.getBoundingClientRect()),screen=e.closest('.r2482-screen').getBoundingClientRect(),shell=e.closest('.r251032-shell')?.getBoundingClientRect()||screen,area=r.reduce((n,x)=>n+Math.max(0,Math.min(x.right,b.right)-Math.max(x.left,b.left))*Math.max(0,Math.min(x.bottom,b.bottom)-Math.max(x.top,b.top)),0);return {columns:getComputedStyle(e).gridTemplateColumns.split(' ').length,ratio:area/(shell.width*shell.height),allWidth:r.every(x=>x.width>=44),allHeight:r.every(x=>x.height>=44),horizontal:e.scrollWidth-e.clientWidth,visible:r.filter(x=>x.top>=b.top-1&&x.bottom<=b.bottom+1).length}}""")
-     assert g['columns']==5 and g['allWidth'] and g['allHeight'] and g['horizontal']<=2,g
+     assert g['columns']==15 and g['allWidth'] and g['allHeight'] and g['horizontal']<=2,g
      assert g['visible']==9,g
      hero=home.locator('[data-mfw-home-tile="match"]').bounding_box()
      compact=home.locator('[data-mfw-home-tile="staff"]').bounding_box()
-     assert hero['width']>=compact['width']*1.9 and hero['height']>=compact['height']*1.9,(hero,compact)
+     priority=home.locator('[data-mfw-home-priority-count]').bounding_box()
+     assert .64<=hero['width']/(hero['width']+priority['width'])<=.70,(hero,priority)
+     assert hero['width']>=compact['width']*3 and hero['height']>=compact['height'],(hero,compact)
+     assert home.evaluate('e=>e.scrollHeight<=e.clientHeight+2'),'Home vertical overflow'
+     assert abs(hero['y']-priority['y'])<2 and hero['x']+hero['width']<=priority['x']+1
      g['heroAreaRatio']=round(hero['width']*hero['height']/(compact['width']*compact['height']),2)
      assert home.locator('.mfw-home-match-cta').count()==1
      p.screenshot(path=str(out.parent/f'home-club-{lang}-{vw}x{vh}.png'))

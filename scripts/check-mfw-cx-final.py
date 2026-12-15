@@ -132,7 +132,8 @@ def ucx_home_metrics(p,screen):
  if p.evaluate("()=>matchMedia('(orientation: landscape) and (min-width: 541px)').matches"):
   assert data['fit'] and data['controlsFit'] and not data['overlap'] and data['topAligned'],('UCX-05 home geometry',data)
   assert .64<=data['heroShare']<=.70,('UCX-05 hero priority share',data)
-  assert all(q['h']>=23 for q in data['controls']),('UCX-05 usable compact actions',data)
+  assert all(q['h']>=43.9 and q['w']>=43.9 for q in data['items'] if q['key']!='priorities'),('UDS-03 Home native destination targets',data)
+  assert all(q['h']>=23 for q in data['controls']),('UCX-05 usable compact priority actions',data)
  return data
 def screen_metrics(p,key):
  screen=p.locator(f'[data-r2482-screen="{key}"]')
