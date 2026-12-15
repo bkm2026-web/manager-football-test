@@ -478,7 +478,7 @@ def desktop_secondary(p,method):
 def home_route_audit(p,method,case):
  # Begin every journey at the real Home card. No gameplay or write actions.
  expected={'match':'match','league':'table','squad':'squad','finance':'finance','market':'market','inbox':'messages','campus':'club','academy':'club','staff':'squad'}
- start=raw(p);observed=[]
+ start=raw(p);observed=[];case['routes']=observed
  def record(label):
   screen=p.locator('.r2482-screen:visible');screen.wait_for()
   key=screen.get_attribute('data-r2482-screen')
@@ -497,7 +497,9 @@ def home_route_audit(p,method,case):
     assert metrics['radius']==metrics['expected'] and metrics['header']==metrics['panel'],(label,metrics)
    assert dialogs.inner_text().strip(),('Empty child route',label)
   capture_responsive(p,'home-route:'+label)
-  observed.append({'route':label,'screen':key,'detail':dialogs.get_attribute('data-r24112-key') if dialogs.count()==1 else None})
+  image='home-route-'+case['kind']+'-'+re.sub(r'[^a-zA-Z0-9_-]+','-',label)+'.png'
+  p.screenshot(path=str(out.parent/image),animations='disabled')
+  observed.append({'route':label,'screen':key,'detail':dialogs.get_attribute('data-r24112-key') if dialogs.count()==1 else None,'screenshot':image})
   assert raw(p)==start,('Read-only Home journey wrote career',label)
  def click(locator,label):
   assert locator.count()==1,('Ambiguous or missing route',label,locator.count())
@@ -944,6 +946,7 @@ try:
  print('RESPONSIVE COVERAGE',json.dumps({'observations':len(report.get('responsiveObservations',[])),'routes':sorted(set(o['route'] for o in report.get('responsiveObservations',[]))),'observerErrors':report.get('responsiveObserverErrors',[])},ensure_ascii=False),flush=True)
  assert not report.get('responsiveObserverErrors'),report.get('responsiveObserverErrors')
  assert not report['errors'],report['errors']
+ assert len(report['homeRouteAudit'])==2 and all(c['status']=='PASS' for c in report['homeRouteAudit']),[(c['kind'],c.get('failure')) for c in report['homeRouteAudit'] if c['status']!='PASS']
  assert all(c['status']=='PASS' for c in report['profiles']),[(c['theme'],c['kind'],c.get('failure')) for c in report['profiles'] if c['status']!='PASS']
  assert len(observed)==24 and not missed,report['responsiveSummary']
  assert len(desktop_observed)==16 and report['desktopSummary']['met']==16,report['desktopSummary']
