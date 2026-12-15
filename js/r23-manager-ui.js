@@ -1939,10 +1939,17 @@ function ax06LedgerRecords(f,span=365){
  let balance=f.openingCash;
  return f.entries.map((e,i)=>{balance+=e.amount;return {...e,index:i,season:Math.floor((e.day-1)/span)+1,balance};});
 }
-function ax06LedgerPage(records,period,kind,page,size=12){
+function ax06LedgerPage(records,period,kind,page,size=12,order=null,locale='en',label=e=>e.kind){
  const selected=records.filter(e=>period==='all'||e.season===Number(period));
  const income=selected.reduce((sum,e)=>sum+Math.max(0,e.amount),0),expense=selected.reduce((sum,e)=>sum+Math.max(0,-e.amount),0);
  const filtered=selected.filter(e=>kind==='all'||(kind==='income'?e.amount>0:e.amount<0)).slice().reverse();
+ // Sorting is a view operation over the ENTIRE selected period, not the
+ // current page. Never recalculate the historical balance in display order.
+ if(order&&['kind','date','amount','balance'].includes(order.field)&&['asc','desc'].includes(order.direction)){
+  const collator=new Intl.Collator(locale,{numeric:true,sensitivity:'base'}),sign=order.direction==='asc'?1:-1;
+  const value=e=>order.field==='kind'?label(e):order.field==='date'?e.day:e[order.field];
+  filtered.sort((a,b)=>{const x=value(a),y=value(b);return sign*(typeof x==='number'&&typeof y==='number'?x-y:collator.compare(String(x),String(y)));});
+ }
  const pages=Math.max(1,Math.ceil(filtered.length/size)),current=Math.min(Math.max(0,page),pages-1);
  return {income,expense,net:income-expense,total:selected.length,count:filtered.length,pages,page:current,rows:filtered.slice(current*size,(current+1)*size)};
 }
@@ -1951,15 +1958,35 @@ function cx3FinanceLedger(screen,s){
  const list=ledger.querySelector('.r24120-ledger-list'),buttons=[...ledger.querySelectorAll('[data-mfw-cx3-ledger-filter]')],count=ledger.querySelector('[data-mfw-cx3-ledger-count]'),select=ledger.querySelector('[data-ax06-period]'),prev=ledger.querySelector('[data-ax06-prev]'),next=ledger.querySelector('[data-ax06-next]'),summary=ledger.querySelector('[data-ax06-summary]');
  if(!list||!count||!select||!prev||!next||!summary)return;
  const records=ax06LedgerRecords(s.finance,root.MFWCalendar?.SEASON_DAYS||365),labels=ax06FinanceLabels();
- let kind='all',page=0;
+ let kind='all',page=0,order=null;
+ const currentCX=s.basicEdition===1,label=e=>e.kind==='support'&&e.policy===3?tr('Distribuție ligă','League distribution'):labels[e.kind]||e.kind;
+ const head=currentCX?document.createElement('div'):null,sortControls=new Map();
+ if(head){
+  list.dataset.mfwFinanceSorted='';
+  head.className='mfw-finance-sort-head';head.setAttribute('role','group');head.setAttribute('aria-label',tr('Sortează operațiunile','Sort transactions'));
+  for(const [field,title] of [['kind',tr('Operațiune','Transaction')],['date',tr('Dată','Date')],['amount',tr('Sumă','Amount')],['balance',tr('Sold după','Balance after')]]){
+   const cell=document.createElement('span'),b=document.createElement('button'),caption=document.createElement('span'),arrow=document.createElement('i');
+   cell.dataset.field=field;b.type='button';b.className='mfw-trx-sort';b.dataset.mfwFinanceSort=field;caption.textContent=title;arrow.setAttribute('aria-hidden','true');b.append(caption,arrow);cell.append(b);head.append(cell);sortControls.set(field,b);
+   b.addEventListener('click',()=>{order={field,direction:order?.field===field&&order.direction==='asc'?'desc':'asc'};page=0;renderPage();b.focus({preventScroll:true});});
+  }
+ }
  const signedMoney=n=>(n<0?'−':n>0?'+':'')+euro(Math.abs(n));
  function renderPage(){
-  const v=ax06LedgerPage(records,select.value,kind,page);page=v.page;
+  const v=ax06LedgerPage(records,select.value,kind,page,12,order,lang(),label);page=v.page;
   for(const [k,n] of [['income',v.income],['expense',v.expense],['net',v.net]]){const el=summary.querySelector('[data-ax06-total="'+k+'"]');el.dataset.value=String(n);el.textContent=k==='expense'?'−'+euro(n):signedMoney(n);}
   count.textContent=(v.page+1)+'/'+v.pages+' · '+v.count+'/'+v.total;
   prev.disabled=v.page===0;next.disabled=v.page+1>=v.pages;
   for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.mfwCx3LedgerFilter===kind));
-  list.innerHTML=v.rows.map(e=>`<div class="r23-event" data-mfw-cx3-ledger-entry="${e.amount>0?'income':e.amount<0?'expense':'zero'}" data-ax06-index="${e.index}" data-ax06-id="${esc(e.id)}" data-amount="${e.amount}" data-balance="${e.balance}"><span><b>${esc(e.kind==='support'&&e.policy===3?tr('Distribuție ligă','League distribution'):labels[e.kind]||e.kind)}</b><small>${esc(sportingDate(e.day))}</small></span><strong>${signedMoney(e.amount)}</strong><small class="mfw-ax06-after">${tr('Sold după','Balance after')} <b>${euro(e.balance)}</b></small></div>`).join('')||`<p class="r23-note" data-mfw-cx3-ledger-empty>${tr('Nicio operațiune în acest filtru.','No transactions in this filter.')}</p>`;
+  list.innerHTML=v.rows.map(e=>`<div class="r23-event" data-mfw-cx3-ledger-entry="${e.amount>0?'income':e.amount<0?'expense':'zero'}" data-ax06-index="${e.index}" data-ax06-id="${esc(e.id)}" data-amount="${e.amount}" data-balance="${e.balance}" data-day="${e.day}">${currentCX?`<span data-field="kind" title="${esc(label(e))}"><b>${esc(label(e))}</b></span><small data-field="date" title="${esc(sportingDate(e.day))}">${esc(sportingDate(e.day))}</small><strong data-field="amount">${signedMoney(e.amount)}</strong><small class="mfw-ax06-after" data-field="balance"><b>${euro(e.balance)}</b></small>`:`<span><b>${esc(label(e))}</b><small>${esc(sportingDate(e.day))}</small></span><strong>${signedMoney(e.amount)}</strong><small class="mfw-ax06-after">${tr('Sold după','Balance after')} <b>${euro(e.balance)}</b></small>`}</div>`).join('')||`<p class="r23-note" data-mfw-cx3-ledger-empty>${tr('Nicio operațiune în acest filtru.','No transactions in this filter.')}</p>`;
+  if(head){
+   for(const [field,b] of sortControls){
+    const active=order?.field===field,direction=active?order.direction:'none';
+    b.dataset.mfwTrxDirection=direction;b.setAttribute('aria-pressed',String(active));b.querySelector('i').textContent=active?(direction==='asc'?'▲':'▼'):'';
+    const title=b.querySelector('span').textContent;b.setAttribute('aria-label',title+' · '+(direction==='asc'?tr('crescător; sortează descrescător','ascending; sort descending'):direction==='desc'?tr('descrescător; sortează crescător','descending; sort ascending'):tr('sortează crescător','sort ascending')));b.title=b.getAttribute('aria-label');
+   }
+   list.prepend(head);
+   list.setAttribute('aria-label',order?tr('Operațiuni sortate; soldul după fiecare înregistrare rămâne istoric','Sorted transactions; each balance after posting remains historical'):tr('Operațiuni în ordinea înregistrării, cele mai noi primele','Transactions in posting order, newest first'));
+  }
   list.scrollTop=0;
  }
  for(const b of buttons)b.addEventListener('click',()=>{kind=b.dataset.mfwCx3LedgerFilter;page=0;renderPage();});
@@ -2399,7 +2426,7 @@ function financePanel(f,forecast=null,s=null){
  const health=financialHealth(f,forecast),dueStatus=shortfall?tr('Lipsesc ','Short by ')+euro(shortfall)+tr(' la următoarea plată.',' at the next due date.'):health.futureGap?tr('Deficit posibil în sezon.','Possible season shortfall.'):health.arrears?tr('Există restanțe.','Outstanding bills.'):health.below?tr('Rezervă redusă.','Low reserve.'):tr('Plăți acoperite în scenariul actual.','Payments covered in the current scenario.');
  const current=s?C.seasonNumber(s):1,span=root.MFWCalendar?.SEASON_DAYS||365,seasons=[...new Set([current,...(s?.finance?.entries||[]).map(e=>Math.floor((e.day-1)/span)+1)])].sort((a,b)=>b-a);
  const ledger=notice(tr('Nicio operațiune în acest filtru.','No transactions in this filter.'));
- return `<section class="r23-card r24120-finance-main" data-r24-finance><div class="r24120-finance-layout">
+ return `<section class="r23-card r24120-finance-main" data-r24-finance><div class="r24120-finance-layout" ${s?.basicEdition===1?'data-mfw-center-current=""':''}>
   <div class="r24120-finance-summary"><h2>${brandLabel('Finanțe','Finance')}</h2><div class="r24121-cash mfw-uat12-cash" data-uat12-cash="${f.balance}"><div><small>${tr('Sold disponibil','Available cash')}</small><div class="r23-budget" data-r24-cash>${euro(f.balance)}</div></div>${forecast?`<div data-uat12-closing="${forecast.closing}"><small>${tr('Final de sezon · estimat','Season end · estimated')}</small><b>${forecast.closing<0?'−':''}${euro(Math.abs(forecast.closing))}</b></div>`:''}<div data-uat12-arrears="${arrears}"><small>${tr('Restanțe','Arrears')}</small><b>${euro(arrears)}</b></div></div>
    <section class="r24121-due" data-r24121-due data-uat12-due="${f.nextDueDay}" tabindex="-1"><div class="r24121-due-date"><b>${tr('Următoarea scadență','Next due date')}</b><span>${sportingDate(f.nextDueDay)}</span></div><div class="r24121-due-totals"><div data-uat12-income="${f.periodIncome}"><small>${tr('Venit periodic','Periodic income')}</small><strong>+${euro(f.periodIncome)}</strong></div><div data-uat12-expense="${f.reserve}"><small>${tr('De achitat','Total due')}</small><strong>−${euro(f.reserve)}</strong></div></div><details class="mfw-uat12-breakdown"><summary>${tr('Costuri și venituri recurente','Recurring costs and income')}</summary><dl class="r24131-due-breakdown"><div><dt>${tr('Costuri operaționale','Operating costs')}</dt><dd>${euro(operations)}</dd></div><div><dt>${tr('Salarii','Wages')}</dt><dd>${euro(wages)}</dd></div>${f.economyStartDay!==undefined?`<div><dt>${tr('Sponsor','Sponsor')}</dt><dd>${euro(f.sponsorIncome)}</dd></div><div><dt>${tr('Distribuție ligă','League distribution')}</dt><dd>${euro(f.centralIncome)}</dd></div>`:''}</dl></details><p class="r23-note${shortfall?' r24121-risk':''}" data-r24113-financial-risk data-mfw-financial-health="${health.state}" data-uat12-shortfall="${shortfall}"><b>${financialHealthLabel(health)}</b> · ${esc(dueStatus)}</p><p class="mfw-ax06-due-result" data-ax06-due-after="${Math.max(0,f.balance+f.periodIncome-f.reserve)}">${tr('Sold estimat după scadență','Estimated cash after due date')} <b>${euro(Math.max(0,f.balance+f.periodIncome-f.reserve))}</b></p></section>${forecast?`<div class="mfw-uat12-projection" data-uat12-projection><span>${tr('Venituri rămase (est.)','Remaining income (est.)')} <b data-uat12-receipts="${forecast.receipts}">${euro(forecast.receipts)}</b></span><span>${tr('Costuri rămase','Remaining costs')} <b data-uat12-costs="${forecast.costs}">${euro(forecast.costs)}</b></span><span>${tr('Deficit maxim (est.)','Peak shortfall (est.)')} <b data-uat12-peak="${forecast.shortfall}">${euro(forecast.shortfall)}</b></span></div><details class="mfw-uat12-breakdown" data-uat12-forecast><summary>${tr('Prognoză și riscuri','Forecast and risks')}</summary>${seasonOutlook(forecast,f.reserve,f)}</details>`:''}
   </div>
@@ -2644,7 +2671,7 @@ function ax13Setup(screen,s){
 }
 function clubPanel(s){const {overview:o,summary:r,development}=readView(s,'club'),growth=C.clubJourney(s),h=s.journey?.history||[],completed=s.phase==='complete'?[...h,r]:h,c=s.world?.current,records=[...(s.world?.history||[]),...(c?[{...c,entrants:c.teams,winner:c.status==='complete'?c.rounds.at(-1)?.[0]?.winner:null}]:[])],region=C.worldNavigation(s).region;
 
- return `${s.identity?`<section class="r23-card r2411-club-identity"><h2>${tr('Identitatea clubului','Club identity')}</h2>${identityPreview(C.user(s).name,s.color,s.identity)}${clubIdentityEditor(s)}</section>`:''}<section class="r23-card r241-club" data-r24106-story><h2>${brandLabel('Clubul meu','My club')}</h2><div class="r24131-club-preview">${crest(C.user(s).name,s.color,true,s.identity)}<div><strong>${esc(C.user(s).name)}</strong><small>${esc(s.manager)} · ${esc(countryLabel(countryOf(s)))} · ${tr('Divizia','Division')} ${s.tier}</small></div></div>${cx3ClubSummary(development)}${cpxProgressClub(s,growth,cpxProgressTracks(o,growth))}<div class="r24106-league-summary"><div><b data-stat="seasons">${completed.length}</b><small>${tr('Campionate încheiate','Completed leagues')}</small></div><div><b data-stat="wins">${o.wins}</b><small>${tr('Victorii în campionat','League wins')}</small></div><div><b data-stat="promotions">${completed.filter(x=>x.to<x.tier).length}</b><small>${tr('Promovări','Promotions')}</small></div><div><b data-stat="titles">${completed.filter(x=>x.rank===1).length}</b><small>${tr('Titluri','League titles')}</small></div><div><b data-stat="cups">${records.filter(x=>x.winner===C.USER).length}</b><small>${tr('Cupe','Cups')}</small></div></div>${ax13LegacyPanel(s,r)}</section><section class="r23-card r2482-finance-link"><h2>${tr('Finanțe','Finances')}</h2>${dashLink('finance',tr('Vezi finanțele clubului','View club finances'))}</section>${clubDevelopment(s,development)}${s.basicEdition?academyPanel(s):''}`;
+ return `${s.identity?`<section class="r23-card r2411-club-identity"><h2>${tr('Identitatea clubului','Club identity')}</h2>${identityPreview(C.user(s).name,s.color,s.identity)}${clubIdentityEditor(s)}</section>`:''}<section class="r23-card r241-club" data-r24106-story ${s.basicEdition===1?'data-mfw-center-current=""':''}><h2>${brandLabel('Clubul meu','My club')}</h2><div class="r24131-club-preview">${crest(C.user(s).name,s.color,true,s.identity)}<div><strong>${esc(C.user(s).name)}</strong><small>${esc(s.manager)} · ${esc(countryLabel(countryOf(s)))} · ${tr('Divizia','Division')} ${s.tier}</small></div></div>${cx3ClubSummary(development)}${cpxProgressClub(s,growth,cpxProgressTracks(o,growth))}<div class="r24106-league-summary"><div><b data-stat="seasons">${completed.length}</b><small>${tr('Campionate încheiate','Completed leagues')}</small></div><div><b data-stat="wins">${o.wins}</b><small>${tr('Victorii în campionat','League wins')}</small></div><div><b data-stat="promotions">${completed.filter(x=>x.to<x.tier).length}</b><small>${tr('Promovări','Promotions')}</small></div><div><b data-stat="titles">${completed.filter(x=>x.rank===1).length}</b><small>${tr('Titluri','League titles')}</small></div><div><b data-stat="cups">${records.filter(x=>x.winner===C.USER).length}</b><small>${tr('Cupe','Cups')}</small></div></div>${ax13LegacyPanel(s,r)}</section><section class="r23-card r2482-finance-link"><h2>${tr('Finanțe','Finances')}</h2>${dashLink('finance',tr('Vezi finanțele clubului','View club finances'))}</section>${clubDevelopment(s,development)}${s.basicEdition?academyPanel(s):''}`;
 }
 function ax14CopyCheck(previous=false){
  const state=current?.state,has=!!vault?.hasBackup(slotId);

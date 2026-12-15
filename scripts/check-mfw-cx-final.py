@@ -119,6 +119,14 @@ def screen_metrics(p,key):
    assert radius>=10,('Market shortcut visual radius',radius)
    assert shortcut.bounding_box()['height']>=(24 if screen.get_attribute('data-mfw-trx') else 43.9)
    info['marketShortcutRadius']=radius
+ if key in ('club','finance'):
+  direct=screen.locator('[data-mfw-center-direct]:visible')
+  if direct.count():
+   assert direct.count()==1
+   fit=direct.evaluate("""e=>{const r=e.getBoundingClientRect(),nav=e.querySelector(':scope > .r251032-page-nav'),body=e.parentElement.querySelector(':scope > .r251032-pages-body'),b=body.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect(),items=[...nav.children].map(n=>n.matches('button')?n:n.querySelector(':scope > button')).filter(Boolean);return {count:items.length,fit:e.scrollHeight<=e.clientHeight+2&&items.every(n=>{const q=n.getBoundingClientRect();return q.height>=20&&q.left>=r.left-1&&q.right<=r.right+1&&q.top>=r.top-1&&q.bottom<=r.bottom+1;}),separate:r.right<=b.left+1,share:b.width*b.height/Math.max(1,p.width*p.height)};}""")
+   assert fit['count']>=2 and fit['fit'] and fit['separate'] and fit['share']>=.70,('Compact center rail',key,fit)
+   assert direct.locator('[data-mfw128-shortcut]:visible,[data-r251032-toggle]:visible').count()==0
+   info['compactCenter']=fit
  info['workspaceShare']=screen.evaluate("""e=>{const s=e.getBoundingClientRect(),r=e.closest('.r251032-shell').getBoundingClientRect();return Math.round(1000*s.width*s.height/Math.max(1,r.width*r.height))/1000}""")
  if key=='messages' and screen.locator('.mfw-cx2-inbox').count():
   assert screen.locator(':scope > .r24112-strip').count()==0,'Inbox has a redundant bottom command band'

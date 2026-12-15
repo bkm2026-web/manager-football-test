@@ -104,7 +104,7 @@
   }
   // Scroll only the owning rail; scrollIntoView can move the page behind a dialog.
   function showInRail(container,target) {
-    if(!container?.isConnected||!target?.isConnected)return;
+    if(!container?.isConnected||!target?.isConnected||container.hasAttribute('data-mfw-center-direct'))return;
     const a=container.getBoundingClientRect(),b=target.getBoundingClientRect();
     const shortcut=container.querySelector(':scope > .mfw128-shortcut'),inset=shortcut?.getClientRects().length?shortcut.getBoundingClientRect().height+4:0;
     if(b.top<a.top+4+inset)container.scrollTop-=a.top+4+inset-b.top;
@@ -154,7 +154,7 @@
     });
     const rosterToolbar=horizontal?pages.find(p=>p.dataset.r251032Page==='roster')?.querySelector(':scope > .mfw-rule3-roster-toolbar'):null;
     let selected=0,desktop=false;
-    function updatePages(){if(matchPrep)host.classList.toggle('mfw-prep-team-active',pages[selected].dataset.r251032Page==='match:section:r24-formation');if(horizontal&&!matchPrep){const roster=pages[selected].dataset.r251032Page==='roster';host.classList.toggle('mfw-rule3-roster-active',roster);if(rosterToolbar)rosterToolbar.hidden=!roster;}const academy=key==='club:workspace'&&!!pages[selected].querySelector('[data-r251032-pages="academy:workspace"]');if(key==='club:workspace')host.classList.toggle('mfw-rule3-academy-active',academy);const paired=desktop&&((key==='finance:main'&&pages.length===2)||(key==='manage'&&pages.some(p=>p.dataset.r251032Page==='storage')&&['overview','storage'].includes(pages[selected].dataset.r251032Page))||(key==='club:workspace'&&pages.length>1&&!pages[selected].querySelector('[data-r251032-pages="academy:workspace"]')));
+    function updatePages(){if(matchPrep)host.classList.toggle('mfw-prep-team-active',pages[selected].dataset.r251032Page==='match:section:r24-formation');if(horizontal&&!matchPrep){const roster=pages[selected].dataset.r251032Page==='roster';host.classList.toggle('mfw-rule3-roster-active',roster);if(rosterToolbar)rosterToolbar.hidden=!roster;}const academy=key==='club:workspace'&&!!pages[selected].querySelector('[data-r251032-pages="academy:workspace"]');if(key==='club:workspace')host.classList.toggle('mfw-rule3-academy-active',academy);const paired=desktop&&!host.hasAttribute('data-mfw-center-rail')&&((key==='finance:main'&&pages.length===2)||(key==='manage'&&pages.some(p=>p.dataset.r251032Page==='storage')&&['overview','storage'].includes(pages[selected].dataset.r251032Page))||(key==='club:workspace'&&pages.length>1&&!pages[selected].querySelector('[data-r251032-pages="academy:workspace"]')));
       const secondary=key==='finance:main'?1:key==='manage'?pages.findIndex(p=>p.dataset.r251032Page==='storage'):selected===0?1:selected;
       host.classList.toggle('mfw-adaptive-paired',!!paired);body.classList.toggle('mfw-adaptive-pair-body',!!paired);
       pages.forEach((p,j)=>{const visible=paired?(j===0||j===secondary):j===selected;p.hidden=!visible;p.setAttribute('role',paired?'region':'tabpanel');buttons[j].setAttribute('aria-selected',String(j===selected));buttons[j].setAttribute('aria-pressed',String(j===selected));buttons[j].tabIndex=j===selected?0:-1;});
@@ -485,10 +485,48 @@
     const activeFilters=[...screen.querySelectorAll('.r24114-list-toolbar [data-r23-market-filter],.r24114-list-toolbar [data-r24104-market-goal]')].some(s=>s.value!=='all');
     if(activeFilters){menu.dataset.mfwTrxFiltered='';menu.querySelector('span').textContent=tr('Detalii •','Details •');}
   }
+  // UCX-01: use the actual page/action controls in a single bounded rail.
+  // Never clone a club action, form, modal, or finance record.
+  function compactCenterRail(screen,rail,page){
+    if(!['club','finance'].includes(page)||!screen.querySelector('[data-mfw-center-current]'))return false;
+    const host=rail.parentElement,nav=rail.querySelector(':scope > .r251032-page-nav');
+    if(!nav||!nav.children.length)return false;
+    const detail=page==='finance'?screen.querySelector('[data-mfw-finance-detail]'):null;
+    // The current Club and Finance centers fit within eight useful entries.
+    // If a future version has more, retain the existing grouped menu until
+    // those destinations have been deliberately reorganized.
+    if(nav.children.length+(detail?1:0)>8)return false;
+    if(detail){
+      const wrap=document.createElement('div');wrap.className='r251041-rail-action';
+      detail.textContent=tr('Detalii','Details');decorate(detail,'finance',tr('Scadență, costuri și rezervă','Due date, costs & reserve'));
+      wrap.append(detail);nav.append(wrap);
+    }
+    for(const entry of nav.children){
+      const b=entry.matches('button')?entry:entry.querySelector(':scope > button');if(!b)continue;
+      const id=b.dataset.r251032PageButton||b.dataset.r23Tab||entry.querySelector(':scope > dialog')?.dataset.r24112Key||(b.hasAttribute('data-mfw-finance-detail')?'finance:detail':'action');
+      b.dataset.mfwCx1Option=id;
+      let label=null;
+      if(page==='finance')label=id==='0'?tr('Sold','Cash'):id==='1'?tr('Operațiuni','Transactions'):id==='finance:detail'?tr('Detalii','Details'):null;
+      else if(id==='overview')label=tr('Rezumat','Overview');
+      else if(id==='club:story')label=tr('Palmares','Honours');
+      else if(entry.matches('[data-r246-club]'))label='Campus';
+      else if(entry.matches('.r24112-identity-tile'))label=tr('Identitate','Identity');
+      else if(id.includes('academy')||id.includes('r252-academy'))label=tr('Academie','Academy');
+      else if(id.includes('sponsor'))label=tr('Sponsori','Sponsors');
+      else if(b.dataset.r23Tab==='finance')label=tr('Finanțe','Finance');
+      if(label){const span=b.querySelector('.r251032-nav-label,.r24112-nav-label');if(span)span.textContent=label;else b.textContent=label;}
+    }
+    host.dataset.mfwCenterRail=page;rail.dataset.mfwCenterDirect='';
+    delete host.dataset.r251032Collapsible;host.classList.remove('r251032-collapsed');
+    rail.removeAttribute('data-mfw-cx1-drawer');rail.querySelector(':scope > [data-r251032-toggle]')?.setAttribute('hidden','');
+    nav.style.setProperty('--mfw-center-count',String(nav.children.length));
+    return true;
+  }
   function compactShortcuts(panel){
     const screen=panel.querySelector('.r2482-screen');if(!screen)return;
     const page=screen.dataset.r2482Screen;
     const rail=page==='market'?screen.querySelector(':scope > .r251032-market-rail'):page==='club'?screen.querySelector(':scope > .r251032-section-rail'):page==='finance'?screen.querySelector('[data-r251032-pages="finance:main"] > .r251032-section-rail'):null;
+    if(rail&&compactCenterRail(screen,rail,page))return;
     if(rail&&!rail.querySelector(':scope > [data-mfw128-shortcut]')){
       const toggle=rail.querySelector(':scope > [data-r251032-toggle]');if(toggle){const title=tr('Secțiuni','Sections');const entries=()=>[...rail.querySelectorAll(':scope > .r251032-page-nav > button, :scope > .r251032-market-nav > button, :scope > .r251041-rail-action > button, :scope > .r251032-page-nav > .r251041-rail-action > button, :scope > .r251032-market-nav > .r251041-rail-action > button')].map((button,i)=>{const id=button.dataset.r24View||button.dataset.r251032PageButton||button.dataset.r23Tab||button.parentElement.querySelector(':scope > dialog')?.dataset.r24112Key||'action-'+i;button.dataset.mfwCx1Option=id;return {button,id,label:button.getAttribute('aria-label')||button.title||button.textContent.trim(),selected:button.getAttribute('aria-selected')==='true'||button.getAttribute('aria-pressed')==='true'};});entries();const grouped=()=>{const all=entries();if(page==='club'){return all.map(entry=>({...entry,group:entry.id==='overview'||entry.id.includes('identity')||entry.id.includes('story')?tr('Club și palmares','Club & honours'):entry.id.includes('finance')||entry.id.includes('sponsor')?tr('Finanțe și comercial','Finance & commercial'):tr('Infrastructură și personal','Facilities & staff')})).sort((a,b)=>{const order=[tr('Club și palmares','Club & honours'),tr('Infrastructură și personal','Facilities & staff'),tr('Finanțe și comercial','Finance & commercial')];return order.indexOf(a.group)-order.indexOf(b.group);});}if(page!=='market')return all;const order=[{ids:['all','club','free'],label:tr('Caută jucători','Find players')},{ids:['negotiations','sell','loans','history'],label:tr('Tranzacții','Deals')},{ids:['scouting','watch','reports'],label:tr('Scouting','Scouting')}];const used=new Set(),out=[];for(const g of order)for(const id of g.ids){const entry=all.find(e=>e.id===id);if(entry){used.add(entry);out.push({...entry,group:g.label});}}for(const entry of all)if(!used.has(entry))out.push({...entry,group:tr('Instrumente','Tools')});return out;};const trx=page==='market'&&!!rail.querySelector('[data-mfw-trx-navigation]');const contextual=()=>{const list=grouped();if(!trx)return list;
         const tools=list.filter(e=>!e.button.hasAttribute('data-r24-view'));

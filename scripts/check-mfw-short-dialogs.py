@@ -601,7 +601,12 @@ try:
      return host
     def exercise_ledger(host):
      ledger=host.locator('[data-ax06-ledger]')
-     if host.evaluate("e=>e.classList.contains('mfw-adaptive-paired')"):
+     if host.get_attribute('data-mfw-center-rail'):
+      rail=host.locator(':scope > [data-mfw-center-direct]');assert rail.is_visible()
+      assert rail.evaluate("""e=>{const r=e.getBoundingClientRect(),a=[...e.querySelector(':scope > nav').children].map(n=>n.matches('button')?n:n.querySelector(':scope > button')).filter(Boolean);return e.scrollHeight<=e.clientHeight+2&&a.every(n=>{const b=n.getBoundingClientRect();return b.height>=20&&b.top>=r.top-1&&b.bottom<=r.bottom+1&&b.right<=r.right+1;});}""")
+      getattr(host.locator('[data-r251032-page-button="1"]'),method)()
+      assert host.locator('[data-r251032-page-button="1"]').get_attribute('aria-selected')=='true'
+     elif host.evaluate("e=>e.classList.contains('mfw-adaptive-paired')"):
       # On split desktop both panes are visible and the redundant rail is
       # intentionally hidden. Exercise actual visible ledger controls instead.
       assert not host.locator(':scope > .r251032-section-rail').is_visible()
@@ -614,6 +619,15 @@ try:
       control=ledger.locator('[data-mfw-cx3-ledger-filter="'+kind+'"]')
       getattr(control,method)()
       assert control.get_attribute('aria-pressed')=='true'
+     if host.get_attribute('data-mfw-center-rail'):
+      for field,attr in [('date','data-day'),('amount','data-amount'),('balance','data-balance')]:
+       button=ledger.locator('[data-mfw-finance-sort="'+field+'"]')
+       for _ in range(2):
+        getattr(button,method)()
+        direction=button.get_attribute('data-mfw-trx-direction')
+        values=ledger.locator('[data-ax06-index]').evaluate_all('(es,a)=>es.map(e=>Number(e.getAttribute(a)))',attr)
+        assert values==sorted(values,reverse=direction=='desc'),(field,direction,values)
+      assert ledger.locator('[data-mfw-finance-sort="kind"]').is_visible()
      assert raw(p)==before,'Ledger controls changed the career'
     navigate(p,'finance',method)
     host=finance_overview()

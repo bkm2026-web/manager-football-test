@@ -1,3 +1,7 @@
+# UCX-01 — Global Center CX: Finance and Club
+
+Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-UCX-01-GLOBAL-CENTER-CX.md). Standardize compact direct center navigation and sortable data. First expansion implements current Club and Finance rails and Finance ledger sorting. TRX-08 integrated jobs succeeded; SQX-01 and this exact revision still require integrated validation. Remaining centers listed in handover. Test only.
+
 # SQX-01 — Squad Center CX
 
 Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-SQX-01-SQUAD-CX.md). List-first Squad, compact direct left navigation, all sortable columns, Age in contracts, existing management tools preserved, new focused tests. Test only; integrated CI/device acceptance pending.
