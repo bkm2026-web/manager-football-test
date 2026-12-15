@@ -1,3 +1,7 @@
+# TRX-03 — Transfer write journeys
+
+Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-TRX-03-TRANSFER-WRITE-JOURNEYS.md). TRX-02 CI #135 green. Three isolated engine tests PASS; actual visible Buy/Sell/Loan, cash/contract/roster and slot isolation browser coverage added to existing Market job. Browser CI pending; no runtime changes. Test only.
+
 # TRX-02 — Transfer stabilization
 
 Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-TRX-02-TRANSFER-STABILIZATION.md). Compact current desktop Transfer layout; align existing actual browser tests with All offers and three destinations, verify full own roster, keep geometry and write gates. PWA inventory synchronized. Full CI pending; Test only.
