@@ -747,7 +747,7 @@ function cc2GlobalEvents(s,x){
   const r=C.competitionRegion(x.code);
   for(const kind of r==='EU'?['elite','federation','horizon','super']:['regional'])push(kind,x.code,r);
  }
- const ordinary=official.filter(r=>r.kind!=='league'&&!(x.code!==s.country&&['national','national-super'].includes(r.kind))&&
+ const ordinary=official.filter(r=>r.kind!=='league'&&!(x.code!==s.country&&['national','national-super','youth'].includes(r.kind))&&
   (year!==1||s.inauguralWorldVersion===1||!['national','elite','federation','horizon','regional','super'].includes(r.kind))&&
   !projected.some(p=>p.kind===r.kind&&p.region===r.region));
  return [...ordinary,...projected,...leagueEvents].map(r=>{
