@@ -727,17 +727,18 @@ function cc2OwnEvents(s){
  }).sort((a,b)=>a.day-b.day);
 }
 function cc2GlobalEvents(s,x){
- const now=C.seasonNumber(s),year=x.year,clock=C.calendarClock(s),span=root.MFWCalendar?.SEASON_DAYS||365,offset=(year-1)*span;
+ const now=C.seasonNumber(s),year=x.year,clock=C.competitionWorldClock(s),span=root.MFWCalendar?.SEASON_DAYS||365,offset=(year-1)*span;
  const official=C.competitionTimeline(s,year);
  // Read only: one selected association and tier, never 174 rendered tables.
  // Every fixture and played result comes from the same world read model as
  // Table and Matches; absent historic scores remain absent.
  const league=C.competitionWorldLeague(s,x.code,year,x.tier),rounds=league?.rounds||[],step=rounds.length?Math.min(7,Math.max(1,Math.floor(300/rounds.length))):7;
  const leagueOffset=Number.isSafeInteger(s.domesticGovernanceFromSeason)&&year>s.domesticGovernanceFromSeason?5:0;
+ const archivedDates=!rounds.length&&year<now?C.competitionWorldLeagueDates(s,x.code,year,x.tier):[];
  const leagueEvents=rounds.length?rounds.map(r=>{
   const day=r.day??offset+1+leagueOffset+(r.round-1)*step;
   return {kind:'league',region:C.competitionRegion(x.code),round:r.round,day,seasonDay:day-offset,status:r.status,matches:r.fixtures.length,country:x.code,tier:x.tier,source:league.source};
- }):x.code===s.country&&x.tier===(year===now?s.tier:s.journey?.history[year-1]?.tier)?official.filter(r=>r.kind==='league').map(r=>({...r,country:x.code,tier:x.tier,source:'domesticArchive'})):[];
+ }):archivedDates.length?archivedDates.map(r=>({...r,kind:'league',region:C.competitionRegion(x.code),country:x.code,tier:x.tier,source:league?.source})):x.code===s.country&&x.tier===(year===now?s.tier:s.journey?.history[year-1]?.tier)?official.filter(r=>r.kind==='league').map(r=>({...r,country:x.code,tier:x.tier,source:'domesticArchive'})):[];
  // WLIVE-03: selected association's national cup and inaugural
  // regional cups — not 79 country cups rendered onto one screen.
  const projected=[];
@@ -772,13 +773,14 @@ function cc2GlobalEvents(s,x){
 }
 function cc2Window(s,x,events,globalView){
  const now=C.seasonNumber(s),year=globalView?x.year:now,span=root.MFWCalendar?.SEASON_DAYS||365,count=Math.ceil(span/30),offset=(year-1)*span;
- const today=year===now?Math.max(1,Math.min(span,C.calendarClock(s).day-offset)):null;
+ const clock=globalView?C.competitionWorldClock(s):C.calendarClock(s),today=year===now?Math.max(1,Math.min(span,clock.day-offset)):null;
+ const settled=globalView&&today!==null&&clock.settled===true;
  const initial=today===null?0:Math.floor((today-1)/30);
  const period=Number.isSafeInteger(x.calendarPeriod)?Math.max(0,Math.min(count-1,x.calendarPeriod)):initial;
  const full=x.calendarFull===null||x.calendarFull===undefined?year<now:!!x.calendarFull;
  const from=full?1:period*30+1,to=full?span:Math.min(span,(period+1)*30);
  const valid=events.filter(r=>Number.isSafeInteger(r.day)&&r.day>offset&&r.day<=offset+span).map(r=>({...r,seasonDay:r.day-offset}));
- return {year,span,count,offset,today,period,full,from,to,valid,shown:valid.filter(r=>r.seasonDay>=from&&r.seasonDay<=to)};
+ return {year,span,count,offset,today,settled,period,full,from,to,valid,shown:valid.filter(r=>r.seasonDay>=from&&r.seasonDay<=to)};
 }
 function cc2Status(status){
  return ({played:tr('Încheiat','Complete'),live:tr('În joc','In play'),scheduled:tr('Programat','Scheduled'),confirmed:tr('Tragere confirmată','Confirmed draw'),reserved:tr('Fereastră posibilă','Possible window'),rest:tr('Repaus','Rest'),archived:tr('Sezon istoric · fără arhivă de meciuri','Historical season · no match archive'),unavailable:tr('Date neînregistrate','Not recorded')})[status]||tr('Date indisponibile','Unavailable');
@@ -794,8 +796,8 @@ function cc2Track(w){
 }
 function cc2Toolbar(s,x,w,globalView){
  const year=globalView?`<div class="mfw-cc2-year">${competitionButton('timeline-year',w.year-1,'‹',false,(w.year<=x.first?'disabled ':'')+`aria-label="${tr('Sezonul anterior','Previous season')}"`)}<b>S${w.year}</b>${competitionButton('timeline-year',w.year+1,'›',false,(w.year>=x.now?'disabled ':'')+`aria-label="${tr('Sezonul următor','Next season')}"`)}</div>`:'';
- const period=`<div class="mfw-cc2-period">${competitionButton('calendar-period',w.period-1,'‹',false,(w.period===0?'disabled ':'')+`aria-label="${tr('Interval anterior','Previous period')}"`)}<span><b>${globalView?'':`S${w.year} · `}${tr('Zile','Days')} ${w.from}–${w.to}</b><small>${w.today===null?tr('Arhivă','Archive'):tr('Ziua curentă','Current day')+' '+w.today}</small></span>${competitionButton('calendar-period',w.period+1,'›',false,(w.period>=w.count-1?'disabled ':'')+`aria-label="${tr('Interval următor','Next period')}"`)}</div>`;
- return `<div class="mfw-cc2-toolbar">${year}${period}<div class="mfw-cc2-tools">${competitionButton('calendar-home','today',tr('Azi','Today'))}${competitionButton('calendar-full',w.full?'0':'1',w.full?tr('30 zile','30 days'):tr('Tot sezonul','Full season'),w.full)}</div></div>${cc2Track(w)}`;
+ const period=`<div class="mfw-cc2-period">${competitionButton('calendar-period',w.period-1,'‹',false,(w.period===0?'disabled ':'')+`aria-label="${tr('Interval anterior','Previous period')}"`)}<span><b>${globalView?'':`S${w.year} · `}${tr('Zile','Days')} ${w.from}–${w.to}</b><small>${w.today===null?tr('Arhivă','Archive'):w.settled?tr('Lume încheiată · ziua','World settled · day')+' '+w.today:tr('Ziua curentă','Current day')+' '+w.today}</small></span>${competitionButton('calendar-period',w.period+1,'›',false,(w.period>=w.count-1?'disabled ':'')+`aria-label="${tr('Interval următor','Next period')}"`)}</div>`;
+ return `<div class="mfw-cc2-toolbar">${year}${period}<div class="mfw-cc2-tools">${competitionButton('calendar-home','today',w.settled?tr('Final','Final'):tr('Azi','Today'))}${competitionButton('calendar-full',w.full?'0':'1',w.full?tr('30 zile','30 days'):tr('Tot sezonul','Full season'),w.full)}</div></div>${cc2Track(w)}`;
 }
 function cc2EventRow(r,globalView,w){
  const data=globalView?`data-mfw133-kind="${esc(r.rawKind)}" data-mfw133-day="${r.day}" data-mfw133-status="${r.status}" data-mfw133-region="${esc(r.region)}"${r.country?` data-mfw-cc2-country="${esc(r.country)}"`:''}${r.rawKind==='league'?` data-mfw-cc2-tier="${r.tier}"`:''}`:`data-r24106-fixture="${esc(r.id)}" data-status="${r.status==='reserved'?'possible':r.status}" data-mfw-cc2-has-fixture="${r.fixture}"`;

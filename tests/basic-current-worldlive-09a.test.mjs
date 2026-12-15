@@ -12,6 +12,8 @@ function finish(s){s=league(s);for(let i=0;C.worldNavigation(s).next.length;i++)
 const open=C.createCurrent(opts),foreign=Catalog.countries.filter(c=>c.code!==open.country);
 test('WLIVE-09A: new careers synchronize foreign league windows and national cup dates',()=>{
  const raw=C.pack(open);assert.equal(open.worldChronologyFromSeason,1);
+ const clock=C.competitionWorldClock(open);assert.equal(clock.day,C.calendarClock(open).day);assert.equal(clock.settled,false);assert.equal(clock.managerDay,clock.day);
+ assert.deepEqual(C.competitionWorldLeagueDates(open,open.country,1,open.tier),[]);
  for(const c of foreign){
   const v=C.competitionWorldLeague(open,c.code,1,1);
   assert.equal(v.rounds[0].day,B.leagueDay(open,0));
@@ -27,16 +29,26 @@ test('WLIVE-09A: new careers synchronize foreign league windows and national cup
 test('WLIVE-09A: matchday report exposes same-day AI rounds; national cup archive agrees',()=>{
  const report=go(open,C.fixture(open)?'kickoff':'bye',{mode:'full'});
  assert.equal(report.phase,'report');
+ const active=C.competitionTimeline(report,1).find(r=>r.kind==='league'&&r.round===1);assert.equal(active.status,'played');assert.equal(active.day,C.calendarClock(report).day);
+ assert.equal(C.competitionWorldLeague(report,report.country,1,report.tier,true).rounds[0].day,active.day);assert.equal(C.competitionWorldClock(report).settled,false);
  const c=foreign[0],v=C.competitionWorldLeague(report,c.code,1,1);
  assert.ok(v.rounds.some(q=>q.day===C.calendarClock(report).day&&q.status==='played'));
- const closed=finish(open);
+ const closed=finish(open),closedRaw=C.pack(closed),managerClock=C.calendarClock(closed),worldClock=C.competitionWorldClock(closed);
+ assert.equal(worldClock.settled,true);assert.equal(worldClock.managerDay,managerClock.day);assert.ok(worldClock.day>managerClock.day);assert.ok(worldClock.day<=365);
+ const timeline=C.competitionTimeline(closed,1),final=timeline.filter(r=>r.kind==='intercontinental'&&r.status==='played').at(-1);
+ assert.ok(final);assert.equal(worldClock.day,final.day);assert.ok(timeline.filter(r=>r.status==='played').every(r=>r.day<=worldClock.day));
+ assert.deepEqual(C.competitionWorldCups(closed,'national',1)[0].days,[0,1,2].map(i=>B.cupDate(closed,'national',i,0,1)));
+ assert.equal(C.pack(closed),closedRaw);assert.deepEqual(C.calendarClock(closed),managerClock);
  for(const c of foreign){const q=C.competitionWorldCups(closed,'national',1,C.competitionRegion(c.code),c.code)[0];assert.equal(q.status,'complete');assert.ok(q.winner);}
- const next=go(closed,'season');
+ const next=go(closed,'season');assert.equal(C.competitionWorldClock(next).settled,false);assert.equal(C.competitionWorldClock(next).day,C.calendarClock(next).day);
+ for(const c of [Catalog.countries.find(c=>c.code===next.country),foreign[0]])for(const d of c.divisions){const dates=C.competitionWorldLeagueDates(next,c.code,1,d.tier),league=C.competitionWorldLeague(next,c.code,1,d.tier),n=league.clubs.length;assert.equal(dates.length,2*(n+n%2-1));assert.equal(dates[0].day,B.leagueDay(open,0));assert.equal(dates.at(-1).day,B.leagueLastDay(next,1));assert.ok(dates.every(r=>r.status==='archived'&&r.matches===null&&!Object.hasOwn(r,'fixtures')));}
+ assert.deepEqual(C.competitionWorldCups(next,'national',1)[0].days,C.competitionWorldCups(closed,'national',1)[0].days);
  for(const c of foreign){const r=C.competitionRegion(c.code),a=C.competitionWorldCups(closed,'national',1,r,c.code)[0],b=C.competitionWorldCups(next,'national',1,r,c.code)[0];assert.deepEqual(a.days,b.days);assert.deepEqual(a.rounds,b.rounds);assert.equal(a.winner,b.winner);}
  const raw=C.pack(next);assert.equal(C.pack(C.unpack(raw)),raw);
 });
 test('WLIVE-09A: older inaugural saves retain prior dates and adopt only at rollover',()=>{
  const old=JSON.parse(JSON.stringify(open));delete old.worldChronologyFromSeason;
+ assert.equal(C.competitionWorldClock(old).settled,false);assert.equal(C.competitionWorldClock(old).day,C.calendarClock(old).day);
  const c=foreign.find(c=>c.divisions[0].clubs.length!==open.teams.length),r=C.competitionRegion(c.code),before=C.competitionWorldCups(old,'national',1,r,c.code)[0].days;
  const next=go(finish(old),'season');assert.equal(next.worldChronologyFromSeason,2);
  assert.deepEqual(C.competitionWorldCups(next,'national',1,r,c.code)[0].days,before);
