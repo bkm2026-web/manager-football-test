@@ -3222,3 +3222,56 @@ html:root[data-mfw-split=true] body.mf-manager-only #r23-panel .r251032-market-w
 html:root[data-mfw-split=true] body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx] .mfw-adaptive-player-pane{
  padding:6px!important;gap:5px!important;
 }
+
+/* TRX-05: real sortable column headers. Keep Age and gain together; the list
+   owns any narrow-width scrolling, never the outer workspace. */
+html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted].r24114-player-table[data-r24121-view=market-gain]{
+ --mfw-player-cols:minmax(105px,2fr) 44px 44px 44px 53px minmax(81px,.95fr) minmax(94px,1.25fr) 12px;
+ --mfw-player-min:525px;
+}
+html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted].r24114-player-table[data-r24121-view=market-general]{
+ --mfw-player-cols:minmax(105px,2fr) 44px 44px 44px minmax(81px,.95fr) minmax(94px,1.25fr) 12px;
+ --mfw-player-min:475px;
+}
+html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted].r24114-player-table .r24114-cell{
+ display:block!important;min-width:0!important;
+}
+html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted].r24114-player-table :is(.r24114-list-heading,.r24114-player-line) [data-field=club]{
+ text-align:left!important;border-inline-start:1px solid var(--line);padding-inline-start:5px!important;
+}
+html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted].r24114-player-table :is(.r24114-list-heading,.r24114-player-line) [data-field=gain]{text-align:center!important;}
+html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted].r24114-player-table > .r24114-list-heading{
+ --mfw-player-head:44px;padding-block:0!important;
+}
+html:root body.mf-manager-only #r23-panel .mfw-trx-sort{
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:2px!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;min-inline-size:0!important;min-height:44px!important;height:44px!important;padding:0 2px!important;margin:0!important;border:0!important;box-shadow:none!important;border-radius:4px!important;background:transparent!important;color:var(--muted)!important;font:inherit!important;font-size:clamp(.65rem,.85vw,.83rem)!important;line-height:1.1!important;white-space:nowrap;cursor:pointer;touch-action:manipulation;
+}
+html:root body.mf-manager-only #r23-panel .mfw-trx-sort > span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+html:root body.mf-manager-only #r23-panel .mfw-trx-sort > i{font-style:normal;font-size:.62em;flex:none}
+html:root body.mf-manager-only #r23-panel .mfw-trx-sort[aria-pressed=true]{color:var(--r2482-accent)!important;background:var(--chip,var(--surface))!important;font-weight:750!important}
+html:root body.mf-manager-only #r23-panel .mfw-trx-sort:focus-visible{outline:2px solid var(--r2482-accent);outline-offset:-2px}
+html:root body.mf-manager-only #r23-panel [data-field=name]>.mfw-trx-sort,html:root body.mf-manager-only #r23-panel [data-field=club]>.mfw-trx-sort{justify-content:flex-start!important}
+html:root body.mf-manager-only #r23-panel [data-field=fee]>.mfw-trx-sort,html:root body.mf-manager-only #r23-panel [data-field=amount]>.mfw-trx-sort{justify-content:flex-end!important}
+html:root body.mf-manager-only #r23-panel .mfw-trx-card-heading{
+ display:flex!important;flex-wrap:wrap!important;gap:2px!important;align-items:center!important;flex:0 0 auto!important;min-width:0!important;width:100%!important;box-sizing:border-box!important;border-bottom:1px solid var(--line);padding:0 4px!important;background:var(--surface);
+}
+html:root body.mf-manager-only #r23-panel .mfw-trx-card-heading>span{min-width:44px;flex:1 1 54px}
+html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted=discovery]>.mfw-trx-card-heading{
+ position:sticky;top:0;z-index:2;display:grid!important;grid-template-columns:minmax(65px,1.4fr) 39px 38px 55px minmax(62px,1fr) minmax(100px,1.5fr);gap:3px!important;padding:0 4px!important;
+}
+html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted=discovery]>.mfw-trx-card-heading>span{min-width:0}
+html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted=discovery]>[data-r257-discovered]{
+ display:grid!important;grid-template-columns:minmax(0,1fr) 39px 38px 55px minmax(62px,.72fr) minmax(100px,1.08fr);align-items:center!important;gap:3px!important;
+}
+html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted=discovery]>.mfw-trx-card-heading{grid-template-columns:minmax(0,1fr) 39px 38px 55px minmax(62px,.72fr) minmax(100px,1.08fr)}
+/* Keep original paragraph for accessibility and geometry; its five fields
+   share the same track sizing as the header, with actions in a separate track. */
+html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted=discovery]>[data-r257-discovered]>.mfw-trx-discovery-cells{
+ grid-column:1/6;display:grid!important;grid-template-columns:minmax(0,1fr) 39px 38px 55px minmax(62px,.72fr);gap:3px!important;width:100%;min-width:0;
+}
+html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted=discovery]>[data-r257-discovered]>.r257-discovery-actions{grid-column:6;display:flex!important;flex-wrap:wrap!important;justify-content:flex-end!important}
+html:root body.mf-manager-only #r23-panel .mfw-trx-discovery-cells>*{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(.65rem,.9vw,.85rem)}
+html:root body.mf-manager-only #r23-panel .mfw-trx-discovery-cells>:is([data-field=role],[data-field=age],[data-field=estimate]){text-align:center}
+html:root body.mf-manager-only #r23-panel .mfw-trx-quick{min-width:0;margin:4px 0;padding:4px 0;border-bottom:1px solid var(--line)}
+html:root body.mf-manager-only #r23-panel .mfw-trx-quick>p{margin:0 0 3px!important}
+html:root body.mf-manager-only #r23-panel .mfw-trx-quick>button{width:100%;min-height:44px!important}

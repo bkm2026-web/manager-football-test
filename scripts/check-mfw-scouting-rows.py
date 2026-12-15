@@ -10,6 +10,7 @@ from playwright.sync_api import sync_playwright
 from mfw_cx_navigation import navigate, section
 from mfw_trx_journeys import run_transfer_journeys
 from mfw_trx_listing import run_listing_journeys
+from mfw_trx_sort import run_sort_journeys
 
 root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve()
 out.parent.mkdir(parents=True,exist_ok=True)
@@ -158,6 +159,7 @@ try:
     assert listing.evaluate('e=>e.scrollTop')>0
     ok(lang+' watch, real offer, remove, last row reachable; finance and other slots unchanged')
    finally:ctx.close()
+  run_sort_journeys(b,root,h,report,ok)
   run_listing_journeys(b,root,h,report,ok)
   run_transfer_journeys(b,root,h,report,ok)
   b.close()

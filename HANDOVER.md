@@ -1,3 +1,7 @@
+# TRX-05 — Interactive transfer columns and direct offers
+
+Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-TRX-05-SORT-AND-QUICK-ACCEPT.md). TRX-03/04 CI green; sortable Age/OVR/gain/fee/club/name/position, other transfer records, direct agreed purchase/sale. 3/3 isolated engine/sort tests, browser pending. Test only.
+
 # TRX-04 — Persistent sale list
 
 Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-TRX-04-PERSISTENT-SALE-LIST.md). Own-player list toggle, real additional funded youth demand, no forced sales; versioned optional save, prune on departure, reversible. Isolated engine 6/6 PASS, browser/full CI pending. Test only.
