@@ -115,6 +115,25 @@ def uds_style_metrics(p,scope):
  }""")
  assert all(x['hasToken'] and x['actual']==x['expected'] for x in data),('UDS computed style mismatch',data)
  return {'checked':len(data),'items':data}
+def ucx_home_metrics(p,screen):
+ home=screen.locator('[data-mfw-ucx-home]')
+ home.wait_for(state='visible')
+ data=home.evaluate("""e=>{
+  const r=e.getBoundingClientRect(),cards=[...e.querySelectorAll(':scope > [data-mfw-home-tile],:scope > [data-mfw-home-priority-count]')];
+  const rect=n=>{const q=n.getBoundingClientRect();return {x:q.x,y:q.y,w:q.width,h:q.height,right:q.right,bottom:q.bottom};};
+  const items=cards.map(n=>({key:n.dataset.mfwHomeTile||'priorities',...rect(n)}));
+  const inside=q=>q.w>0&&q.h>0&&q.x>=r.left-1&&q.y>=r.top-1&&q.right<=r.right+1&&q.bottom<=r.bottom+1;
+  const overlap=items.some((a,i)=>items.slice(i+1).some(b=>a.x<b.right-1&&a.right>b.x+1&&a.y<b.bottom-1&&a.bottom>b.y+1));
+  const hero=items.find(a=>a.key==='match'),attention=items.find(a=>a.key==='priorities');
+  const controls=[...e.querySelectorAll(':scope > button,.mfw-home-active-priorities button')].map(n=>({label:n.textContent.trim().slice(0,50),...rect(n)}));
+  return {count:cards.length,fit:e.scrollHeight<=e.clientHeight+2&&e.scrollWidth<=e.clientWidth+2&&items.every(inside),overlap,items,controls,heroShare:hero.w/(hero.w+attention.w),topAligned:Math.abs(hero.y-attention.y)<2&&hero.right<=attention.x+1,visiblePriorities:Number(e.querySelector('[data-mfw-home-priority-count]').dataset.mfwHomePriorityCount),actualPriorities:e.querySelectorAll('.r24121-priority').length,controlsFit:controls.every(inside)};
+ }""")
+ assert data['count']==10 and data['visiblePriorities']==data['actualPriorities']<=3,data
+ if p.evaluate("()=>matchMedia('(orientation: landscape) and (min-width: 541px)').matches"):
+  assert data['fit'] and data['controlsFit'] and not data['overlap'] and data['topAligned'],('UCX-05 home geometry',data)
+  assert .64<=data['heroShare']<=.70,('UCX-05 hero priority share',data)
+  assert all(q['h']>=23 for q in data['controls']),('UCX-05 usable compact actions',data)
+ return data
 def screen_metrics(p,key):
  screen=p.locator(f'[data-r2482-screen="{key}"]')
  screen.wait_for(state='visible')
@@ -141,6 +160,7 @@ def screen_metrics(p,key):
   radius=tile.evaluate('e=>parseFloat(getComputedStyle(e).borderTopLeftRadius)')
   assert radius>=12,('Home visual radius',radius)
   info['homeCardRadius']=radius
+  info['ucxHome']=ucx_home_metrics(p,screen)
  if key=='market':
   shortcut=screen.locator(':scope > .r251032-market-rail > .mfw128-shortcut')
   if shortcut.is_visible():

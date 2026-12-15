@@ -263,3 +263,11 @@ html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-scree
     outline-offset: -2px !important;
   }
 }
+
+/* UDS-02 follow-up: the practical browser gate exposed legacy sticky-header
+   specificity overriding the new token. Keep the existing geometry; only
+   bring the actual managed player-table header onto the shared palette. */
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market]) .r24114-player-table.r23-player-list > .r24114-list-heading:not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  background: var(--mfw-uds-header) !important;
+  border-bottom-color: var(--mfw-uds-divider) !important;
+}

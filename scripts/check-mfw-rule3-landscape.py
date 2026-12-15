@@ -152,7 +152,7 @@ try:
     settings.locator('header button').tap()
     assert raw(p)==before
     # CX-HOME: nine live destinations, at most three distinct priority actions,
-    # no obsolete cards, and no empty priority panel.
+    # no obsolete cards, and a real quiet state when no urgent action exists.
     nav(p,'home');home=p.locator('[data-mfw-home-studio]');home.wait_for()
     assert home.locator('[data-mfw-home-tile="match"][data-r23-tab="match"]:visible').count()==1
     tiles=home.locator(':scope > button[data-mfw-home-tile]')
@@ -165,8 +165,10 @@ try:
     assert home.locator('[data-mfw-home-tile="staff"][data-ax12-home-mode]').count()==1
     total=int(home.locator('[data-mfw-home-tile="inbox"][data-ax12-priority-total]').get_attribute('data-ax12-priority-total'))
     assert total>=len(topics)
-    assert home.locator(':scope > .mfw-home-active-priorities').count()==int(total>0)
-    assert home.locator(':scope > .r23-card').count()==int(total>0)
+    assert home.locator(':scope > .mfw-home-active-priorities').count()==1
+    assert home.locator(':scope > .r23-card').count()==1
+    assert int(home.locator('[data-mfw-home-priority-count]').get_attribute('data-mfw-home-priority-count'))==len(topics)
+    assert home.locator('.mfw-home-priority-clear').count()==int(total==0)
     assert home.locator('.mfw-cx2-home-row, .r24112-home-card').count()==0
     assert all(t not in ('market','cup-result') for t in topics)
     expected=p.evaluate("""k=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),f=C.finance(s),ps=C.user(s).players,o=C.overview(s),own=C.table(s).find(x=>x.id===C.USER);return {rank:o.rank,points:own?.pts??0,available:ps.filter(x=>C.availability(s,x.id).eligible).length,squad:ps.length,after:Math.max(0,f.balance+f.periodIncome-f.reserve),shortfall:Math.max(0,f.reserve-f.balance-f.periodIncome)};}""",h.SLOT_KEYS[0])
