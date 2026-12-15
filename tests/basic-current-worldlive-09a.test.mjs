@@ -3,12 +3,16 @@ import assert from 'node:assert/strict';
 import C from '../js/r23-career.js';
 import Catalog from '../js/r23-catalog.js';
 import B from '../js/r24-calendar.js';
+import {readFileSync} from 'node:fs';
+const uiSource=readFileSync(new URL('../js/r23-manager-ui.js',import.meta.url),'utf8');
+const progressSource=uiSource.slice(uiSource.indexOf('function careerProgress(s)'),uiSource.indexOf('async function advanceCareer()'));
+const progress=new Function('C','root','tr','cupActive','cupName','button','esc',progressSource+';return {careerProgress,careerCupRequired,careerEndActions};')(C,{MFWCalendar:B},(ro,en)=>en,s=>s.world?.current,k=>k,(a,l,p)=>a+':'+l+'; ',String);
 
 const opts={country:'AND',manager:'QA',name:'Chronology QA',seed:42,color:'#15803d',globalCapitalVersion:1,globalEconomyVersion:1,inauguralWorldVersion:1};
 const go=(s,type,p={})=>C.commandCurrent(s,{type,...p});
 function cup(s){for(let i=0;s.world?.current&&s.world.current.status!=='complete';i++){assert.ok(i<40);const status=s.world.current.status;s=go(s,status==='ready'?'cup-kickoff':status==='live'?'cup-advance':'cup-next',{mode:'full'});}return s;}
-function league(s){s=cup(s);for(let i=0;s.phase!=='complete';i++){assert.ok(i<120);s=go(s,s.phase==='ready'?(C.fixture(s)?'kickoff':'bye'):'next',{mode:'full'});}return s;}
-function finish(s){s=league(s);for(let i=0;C.worldNavigation(s).next.length;i++){assert.ok(i<12);s=cup(go(s,'cup-open',{kind:C.worldNavigation(s).next[0]}));}return s;}
+function league(s){s=cup(s);for(let i=0;s.phase!=='complete';i++){assert.ok(i<120);const p=progress.careerProgress(s);if(s.phase==='ready'&&!C.fixture(s)){assert.equal(p.type,'bye');const old=s.round;s=go(s,'bye');assert.equal(s.round,old+1);assert.equal(progress.careerProgress(s).type,'next');s=go(s,'next');assert.equal(s.round,old+1);}else{s=go(s,s.phase==='ready'?'kickoff':'next',{mode:'full'});}}return s;}
+function finish(s){s=league(s);for(let i=0;C.worldNavigation(s).next.length;i++){assert.ok(i<12);const p=progress.careerProgress(s);assert.equal(p.type,'cup-open');assert.equal(p.kind,C.worldNavigation(s).next[0]);assert.ok(!progress.careerEndActions(s).includes('season:'));s=cup(go(s,p.type,{kind:p.kind}));}assert.equal(progress.careerProgress(s).type,'season');assert.equal(progress.careerProgress(s).label,'Start season '+(C.seasonNumber(s)+1));return s;}
 const open=C.createCurrent(opts),foreign=Catalog.countries.filter(c=>c.code!==open.country);
 test('WLIVE-09A: new careers synchronize foreign league windows and national cup dates',()=>{
  const raw=C.pack(open);assert.equal(open.worldChronologyFromSeason,1);
@@ -40,7 +44,7 @@ test('WLIVE-09A: matchday report exposes same-day AI rounds; national cup archiv
  assert.deepEqual(C.competitionWorldCups(closed,'national',1)[0].days,[0,1,2].map(i=>B.cupDate(closed,'national',i,0,1)));
  assert.equal(C.pack(closed),closedRaw);assert.deepEqual(C.calendarClock(closed),managerClock);
  for(const c of foreign){const q=C.competitionWorldCups(closed,'national',1,C.competitionRegion(c.code),c.code)[0];assert.equal(q.status,'complete');assert.ok(q.winner);}
- const next=go(closed,'season');assert.equal(C.competitionWorldClock(next).settled,false);assert.equal(C.competitionWorldClock(next).day,C.calendarClock(next).day);
+ const next=go(closed,progress.careerProgress(closed).type);assert.equal(C.seasonNumber(next),2);assert.equal(C.competitionWorldClock(next).settled,false);assert.equal(C.competitionWorldClock(next).day,C.calendarClock(next).day);
  for(const c of [Catalog.countries.find(c=>c.code===next.country),foreign[0]])for(const d of c.divisions){const dates=C.competitionWorldLeagueDates(next,c.code,1,d.tier),league=C.competitionWorldLeague(next,c.code,1,d.tier),n=league.clubs.length;assert.equal(dates.length,2*(n+n%2-1));assert.equal(dates[0].day,B.leagueDay(open,0));assert.equal(dates.at(-1).day,B.leagueLastDay(next,1));assert.ok(dates.every(r=>r.status==='archived'&&r.matches===null&&!Object.hasOwn(r,'fixtures')));}
  assert.deepEqual(C.competitionWorldCups(next,'national',1)[0].days,C.competitionWorldCups(closed,'national',1)[0].days);
  for(const c of foreign){const r=C.competitionRegion(c.code),a=C.competitionWorldCups(closed,'national',1,r,c.code)[0],b=C.competitionWorldCups(next,'national',1,r,c.code)[0];assert.deepEqual(a.days,b.days);assert.deepEqual(a.rounds,b.rounds);assert.equal(a.winner,b.winner);}
