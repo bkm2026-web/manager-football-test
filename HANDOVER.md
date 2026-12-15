@@ -1,3 +1,7 @@
+# UCX-03 — Inbox Center CX
+
+Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-UCX-03-INBOX-CX.md). Compact inbox rail with real counts, sortable Date/Message/Status, preserved explicit read actions. Three isolated checks passed; integrated and physical-device acceptance pending. Match unchanged. Test only.
+
 # UCX-02 — Competition Center CX
 
 Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-UCX-02-COMPETITION-CX.md). Compact competition navigation and raw sortable league/group standings; official rank/qualification preserved. User explicitly approved Match Preparation and Match Center 2D as-is, excluded from redesign. Three focused checks pass; integrated visual/browser validation pending. Test only.

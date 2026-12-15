@@ -189,6 +189,23 @@ try:
     inbox.locator('[data-mfw-cx2-inbox-filter="all"]').tap()
     assert inbox.locator('[data-r247d-message]:visible').count()==rows.count()
     assert inbox.locator('[data-mfw-cx2-inbox-filter]').count()==3
+    if inbox.get_attribute('data-mfw-inbox-cx') is not None:
+     rail=inbox.locator('[data-mfw-inbox-rail]')
+     assert rail.evaluate("""e=>{const r=e.getBoundingClientRect(),items=[...e.querySelectorAll('button')].filter(b=>b.getClientRects().length&&!b.closest('dialog'));return e.scrollHeight<=e.clientHeight+2&&items.every(b=>{const q=b.getBoundingClientRect();return q.height>=24&&q.left>=r.left-1&&q.right<=r.right+1&&q.top>=r.top-1&&q.bottom<=r.bottom+1;});}"""),'Inbox rail must fit without scroll'
+     assert int(rail.locator('[data-mfw-cx2-inbox-filter="all"] small').inner_text())==rows.count()
+     assert int(rail.locator('[data-mfw-cx2-inbox-filter="unread"] small').inner_text())==unread
+     assert int(rail.locator('[data-mfw-cx2-inbox-filter="read"] small').inner_text())==rows.count()-unread
+     assert inbox.locator('[data-mfw-inbox-sort]').evaluate_all('es=>es.map(e=>e.dataset.mfwInboxSort)')==['date','message','status']
+     official=rows.evaluate_all("""es=>Object.fromEntries(es.map(e=>[e.dataset.r247dMessage,[e.dataset.mfwInboxRecord,e.dataset.mfwCx2Read,e.querySelector('[data-r24121-date]')?.dataset.r24121Date]]))""")
+     assert rows.evaluate_all("""es=>es.every(e=>{const x=JSON.parse(e.dataset.mfwInboxRecord),day=Number(e.querySelector('[data-r24121-date]').dataset.r24121Date),cell=e.querySelector('.mfw-cx2-message-line [data-field=date]');return x.date===day&&cell.textContent===e.querySelector('[data-r24121-date]').textContent;})"""),'Visible date must match stored sporting date'
+     for field in ('date','message','status'):
+      b=inbox.locator('[data-mfw-inbox-sort="'+field+'"]')
+      for _ in range(2):
+       b.tap()
+       direction=b.get_attribute('data-mfw-trx-direction')
+       assert rows.evaluate_all("""(es,args)=>{const a=es.map(e=>JSON.parse(e.dataset.mfwInboxRecord)[args.field]??null),known=a.filter(v=>v!==null&&v!==''),sign=args.dir==='asc'?1:-1,c=new Intl.Collator(args.lang,{numeric:true,sensitivity:'base'});return a.slice(0,known.length).every((v,i)=>v===known[i])&&known.slice(1).every((v,i)=>sign*(typeof v==='number'?known[i]-v:c.compare(String(known[i]),String(v)))<=0);}""",{'field':field,'dir':direction,'lang':lang}),(field,direction)
+     assert rows.evaluate_all("""es=>Object.fromEntries(es.map(e=>[e.dataset.r247dMessage,[e.dataset.mfwInboxRecord,e.dataset.mfwCx2Read,e.querySelector('[data-r24121-date]')?.dataset.r24121Date]]))""")==official
+     assert raw(p)==before,'Sorting messages must not mark them read or advance the career'
     p.screenshot(path=str(out.parent/(lang+'-cx2-inbox.png')))
     assert raw(p)==before
     nav(p,'home')

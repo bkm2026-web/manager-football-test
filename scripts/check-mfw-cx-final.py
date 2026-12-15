@@ -138,8 +138,14 @@ def screen_metrics(p,key):
   tools=screen.locator('.mfw-cx2-inbox-tools')
   assert tools.count()==1
   assert tools.locator('[data-mfw-cx2-inbox-filter]').count()==3
+  rail=tools.get_attribute('data-mfw-inbox-rail') is not None
   for button in tools.locator('button:visible').all():
-   assert button.bounding_box()['height']>=43.9,'Inbox command below touch minimum'
+   assert button.bounding_box()['height']>=(24 if rail else 43.9),'Inbox command below touch minimum'
+  if rail:
+   fit=tools.evaluate("""e=>{const r=e.getBoundingClientRect(),l=e.parentElement.querySelector('.r24114-message-list').getBoundingClientRect(),a=[...e.querySelectorAll('button')].filter(n=>n.getClientRects().length&&!n.closest('dialog'));return {fit:e.scrollHeight<=e.clientHeight+2&&a.every(n=>{const q=n.getBoundingClientRect();return q.height>=24&&q.left>=r.left-1&&q.right<=r.right+1&&q.top>=r.top-1&&q.bottom<=r.bottom+1;}),separate:r.right<=l.left+1,count:a.length};}""")
+   assert fit['fit'] and fit['separate'] and fit['count']>=3,('Inbox navigation clips',fit)
+   assert screen.locator('[data-mfw-inbox-sort]').count()==3
+   info['compactInbox']=fit
  if key=='market':
   info['marketRailShared']=screen.evaluate("""e=>{const r=e.querySelector(':scope > .r251032-section-rail'),b=e.querySelector(':scope > .r251032-market-body');return !!(r&&b&&Math.abs(r.getBoundingClientRect().left-b.getBoundingClientRect().left)<=6)}""")
  if key in ('squad','market'):

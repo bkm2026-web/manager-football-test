@@ -1825,18 +1825,83 @@ function compactPrematch(main,controls){
  main.classList.add('mfw126-prematch');
 }
 const cx2InboxFilters=new Map();
+const ucxInboxOrders=new Map();
+// UCX-03: read-only list projection; no automatic mark-read or career command.
+function inboxSortRecord(day,message,read){
+ return {date:Number.isSafeInteger(day)&&day>0?day:null,message:typeof message==='string'?message:'',status:read===true?1:0};
+}
+function inboxCounts(records){
+ const read=records.filter(r=>r.status===1).length;
+ return {all:records.length,unread:records.length-read,read};
+}
+function mountInboxColumns(list,rows,empty){
+ const records=[];
+ for(const node of rows){
+  const button=node.querySelector(':scope > .mfw-cx2-message-line');
+  const message=button?.querySelector('.mfw-cx2-message-copy>b')?.textContent.trim();
+  if(!button||message===undefined)continue;
+  const day=Number(node.querySelector('[data-r24121-date]')?.dataset.r24121Date);
+  const read=node.dataset.mfwCx2Read==='true',data=inboxSortRecord(day,message,read);
+  node.dataset.mfwInboxRecord=JSON.stringify(data);records.push({node,data});
+  // Keep the original message dialog, action handlers, and accessible full preview.
+  const date=document.createElement('span'),copy=document.createElement('b'),status=document.createElement('span'),end=document.createElement('i');
+  date.dataset.field='date';date.textContent=data.date===null?'—':sportingDate(data.date);
+  copy.dataset.field='message';copy.textContent=message;copy.title=message;
+  status.dataset.field='status';status.textContent=read?tr('Citit','Read'):tr('Necitit','Unread');
+  end.textContent='›';end.setAttribute('aria-hidden','true');
+  button.replaceChildren(date,copy,status,end);
+ }
+ if(records.length!==rows.length)return;
+ const head=document.createElement('div');head.className='mfw-inbox-heading';head.setAttribute('role','group');head.setAttribute('aria-label',tr('Sortează mesajele','Sort messages'));
+ const controls=[];
+ let order=ucxInboxOrders.get(slotId)||{field:'date',direction:'desc'};
+ function applyOrder(){
+  for(const record of trxSortedRecords(records,order.field,order.direction,lang()))list.insertBefore(record.node,empty);
+  for(const [field,b,arrow,label] of controls){
+   const active=order.field===field,dir=active?order.direction:'none';
+   b.dataset.mfwTrxDirection=dir;b.setAttribute('aria-pressed',String(active));arrow.textContent=dir==='asc'?'▲':dir==='desc'?'▼':'';
+   b.title=label+' · '+(dir==='asc'?tr('sortează descrescător','sort descending'):tr('sortează crescător','sort ascending'));b.setAttribute('aria-label',b.title);
+  }
+ }
+ for(const [field,label] of [['date',tr('Dată','Date')],['message',tr('Mesaj','Message')],['status',tr('Stare','Status')]]){
+  const cell=document.createElement('span'),b=document.createElement('button'),caption=document.createElement('span'),arrow=document.createElement('i');
+  cell.dataset.field=field;b.type='button';b.className='mfw-trx-sort';b.dataset.mfwInboxSort=field;caption.textContent=label;arrow.setAttribute('aria-hidden','true');b.append(caption,arrow);cell.append(b);head.append(cell);controls.push([field,b,arrow,label]);
+  b.addEventListener('click',()=>{order={field,direction:order.field===field&&order.direction==='asc'?'desc':'asc'};ucxInboxOrders.set(slotId,order);applyOrder();list.scrollTop=0;ax15CaptureList();b.focus({preventScroll:true});});
+ }
+ head.append(document.createElement('span'));list.prepend(head);applyOrder();
+}
+function compactInboxRail(main){
+ const tools=main.querySelector(':scope > .mfw-cx2-inbox-tools');
+ if(!tools)return;
+ const filters=tools.querySelector('.mfw-cx2-inbox-filters'),actions=tools.querySelector('[data-mfw-responsive-inbox-actions]');
+ const entries=[...tools.querySelectorAll(':scope > button, :scope > .mfw-cx2-inbox-filters > button, :scope > [data-mfw-responsive-inbox-actions] > .r24112-launcher > button.r24112-open')];
+ if(!filters||entries.length<3||entries.length>7)return;
+ main.dataset.mfwInboxCx='';tools.dataset.mfwInboxRail='';tools.style.setProperty('--mfw-inbox-count',String(entries.length));tools.setAttribute('role','navigation');tools.setAttribute('aria-label',tr('Secțiunile mesajelor','Inbox sections'));
+ for(const b of entries){
+  const launcher=b.closest('.r24112-launcher');
+  if(launcher?.matches('[data-r247-briefing]')){b.title=b.textContent.trim();b.setAttribute('aria-label',b.title);b.textContent=tr('Informări','Briefing');}
+  else if(launcher?.id==='mfw-immersion-news'){b.title=b.textContent.trim();b.setAttribute('aria-label',b.title);b.textContent=tr('Știri','News');}
+ }
+ tools.addEventListener('keydown',e=>{
+  if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+  const visible=entries.filter(b=>!b.disabled&&b.getClientRects().length),i=visible.indexOf(document.activeElement);
+  if(i<0||!visible.length)return;e.preventDefault();
+  visible[e.key==='Home'?0:e.key==='End'?visible.length-1:(i+(e.key==='ArrowDown'?1:-1)+visible.length)%visible.length].focus({preventScroll:true});
+ });
+}
 function cx2Inbox(main){
  const details=main.querySelector(':scope > details');if(!details)return;
  const rows=[...details.querySelectorAll(':scope > [data-r247d-message]')],list=document.createElement('div'),tools=document.createElement('div'),heading=document.createElement('h2');
  main.classList.add('mfw-cx2-inbox');main.dataset.mfwCx2Inbox='';list.className='r24114-message-list';list.setAttribute('role','region');list.setAttribute('aria-label',tr('Lista informărilor','Message list'));list.tabIndex=0;
  tools.className='mfw-cx2-inbox-tools';heading.textContent=tr('Mesaje','Inbox');tools.append(heading);const filters=document.createElement('div');filters.className='mfw-cx2-inbox-filters';filters.setAttribute('role','group');filters.setAttribute('aria-label',tr('Filtrează mesajele','Filter messages'));
  const empty=document.createElement('p');empty.className='r23-note mfw-cx2-inbox-empty';const count=document.createElement('small');count.className='mfw-cx2-inbox-count';
+ const currentCX=current?.state?.basicEdition===1,counts=inboxCounts(rows.map(row=>({status:row.dataset.mfwCx2Read==='true'?1:0})));
  const all=document.createElement('button'),unread=document.createElement('button'),read=document.createElement('button'),filtersData=[[all,'all',tr('Toate','All')],[unread,'unread',tr('Necitite','Unread')],[read,'read',tr('Citite','Read')]];
- for(const [b,key,label] of filtersData){b.type='button';b.className='r23-btn';b.dataset.mfwCx2InboxFilter=key;b.textContent=label;b.addEventListener('click',()=>{ax15CaptureList();cx2InboxFilters.set(slotId,key);apply(key);ax15RestoreList();});filters.append(b);}
+ for(const [b,key,label] of filtersData){b.type='button';b.className='r23-btn';b.dataset.mfwCx2InboxFilter=key;b.textContent=label;if(currentCX){const total=document.createElement('small');total.className='mfw-inbox-filter-count';total.textContent=String(counts[key]);b.append(total);b.setAttribute('aria-label',label+' · '+counts[key]);}b.addEventListener('click',()=>{ax15CaptureList();cx2InboxFilters.set(slotId,key);apply(key);ax15RestoreList();});filters.append(b);}
  function apply(key){if(!filtersData.some(([,k])=>k===key))key='all';let n=0;for(const row of rows){row.hidden=!ax12InboxFilter(row.dataset.mfwCx2Read==='true',key);if(!row.hidden)n++;}for(const [b,k] of filtersData)b.setAttribute('aria-pressed',String(key===k));count.textContent=n+'/'+rows.length;empty.hidden=n!==0;empty.textContent=key==='unread'?tr('Nu ai mesaje necitite.','No unread messages.'):key==='read'?tr('Nu ai mesaje citite.','No read messages.'):tr('Nicio informare înregistrată.','No recorded messages.');list.scrollTop=0;}
  tools.append(filters,count);
  const note=details.querySelector(':scope > p');if(note){const b=compactButton(tr('Info','Info'));b.setAttribute('aria-label',tr('Despre mesaje','About messages'));tools.append(b);compactDialog('messages:info',tr('Despre mesaje','About messages'),[note],main,b);}
- list.append(...rows,empty);details.remove();main.prepend(tools);main.append(list);apply(cx2InboxFilters.get(slotId)||'all');
+ list.append(...rows,empty);details.remove();main.prepend(tools);main.append(list);if(currentCX)mountInboxColumns(list,rows,empty);apply(cx2InboxFilters.get(slotId)||'all');
 }
 function ax01CompactMatch(main,controls){
  const analysis=controls.querySelector(':scope > .r24102-analysis');if(!analysis)return;
@@ -1945,6 +2010,7 @@ function compactLayout(){
   // dialogs and handlers, into the Inbox toolbar. Never clone their actions.
   const strip=screen.querySelector(':scope > .r24112-strip'),tools=main.querySelector(':scope > .mfw-cx2-inbox-tools');
   if(strip&&tools){strip.dataset.mfwResponsiveInboxActions='';tools.append(strip);}
+  if(current?.state?.basicEdition===1)compactInboxRail(main);
  }
  if(page==='market'&&main){const tabs=main.querySelector('.r24104-market-tabs');if(tabs){const select=document.createElement('select');select.className='r24114-market-select';select.setAttribute('aria-label',tr('Secțiunea pieței','Market section'));for(const b of tabs.querySelectorAll('[data-r24-view]')){const option=document.createElement('option');option.value=b.dataset.r24View;option.textContent=b.textContent;option.selected=option.value===marketView;select.append(option);}select.addEventListener('change',()=>[...tabs.querySelectorAll('[data-r24-view]')].find(b=>b.dataset.r24View===select.value)?.click());main.append(select);}}
  // Landscape native: one toolbar, one list viewport, no card grid of players.
@@ -2762,7 +2828,7 @@ function download(){try{const stored=current?.raw;if(typeof stored!=='string')re
 // Read-only export of the confirmed open copy, including after a lost writer lock.
 root.MFWCareerBackup=Object.freeze({available:()=>typeof current?.raw==='string',export:download});
 async function deleteCareer(){if(storageBusy)return;if(typeof current?.raw!=='string')return;const who=current.state?C.user(current.state).name:tr('copia deteriorată','the damaged copy');if(!root.confirm(tr(`Ștergi ${who} din slotul ${slotId}? Exportă mai întâi o copie. Acțiunea nu poate fi anulată.`,`Delete ${who} from slot ${slotId}? Export a copy first. This cannot be undone.`)))return;try{assertWritable();await durable(()=>store.remove(current.raw));close();}catch(e){error=()=>errorLabel(e);render();}}
-async function restartCareer(){if(storageBusy)return;if(!current?.state||typeof current.raw!=='string')return;const who=C.user(current.state).name;if(!root.confirm(tr(`Reîncepi cariera ${who} din slotul ${slotId}, de la sezonul 1? Tot progresul se pierde. Exportă o copie înainte.`,`Restart ${who} in slot ${slotId}, from season 1? All progress will be lost. Export a backup first.`)))return;try{assertWritable();current=await durable(()=>store.restart(current.raw,true));session++;root.MFWWorkspace?.reset();ax15ListPositions.clear();cx2InboxFilters.delete(slotId);error='';tab='home';draftPlan=null;draftSubs={};draftDuties={};draftMarket={};draftYears={};marketFilter='all';marketSort='gain';ax05Goal='all';squadFilter='all';squadSort='position';render();root.scrollTo(0,0);}catch(e){error=()=>errorLabel(e);render();}}
+async function restartCareer(){if(storageBusy)return;if(!current?.state||typeof current.raw!=='string')return;const who=C.user(current.state).name;if(!root.confirm(tr(`Reîncepi cariera ${who} din slotul ${slotId}, de la sezonul 1? Tot progresul se pierde. Exportă o copie înainte.`,`Restart ${who} in slot ${slotId}, from season 1? All progress will be lost. Export a backup first.`)))return;try{assertWritable();current=await durable(()=>store.restart(current.raw,true));session++;root.MFWWorkspace?.reset();ax15ListPositions.clear();cx2InboxFilters.delete(slotId);ucxInboxOrders.delete(slotId);error='';tab='home';draftPlan=null;draftSubs={};draftDuties={};draftMarket={};draftYears={};marketFilter='all';marketSort='gain';ax05Goal='all';squadFilter='all';squadSort='position';render();root.scrollTo(0,0);}catch(e){error=()=>errorLabel(e);render();}}
 function fr02CloudBridge(){
  const opened=session,wasActive=active,id=slotId,allowed=wasActive?[id]:S.ids;let changed=false;
  function guard(slot){if(!storageReady||active!==wasActive||session!==opened||slot!==undefined&&!allowed.includes(slot))throw Error('cloudSlot');if(storageBusy||vault?.pending())throw Error('storageBusy');assertWritable();}
