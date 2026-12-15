@@ -3629,3 +3629,30 @@ html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=match]
   background-position: center,center 50%,center 56% !important;
   background-repeat: no-repeat !important;
 }
+
+/* MATCHART-02: same venue projection in the native pre-match title. */
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=match] .r24102-board:not(.mfw109-board) .mfw-match-heading-copy {
+  display:flex !important;
+  flex-direction:column !important;
+  min-width:0 !important;
+  gap:2px !important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=match] .r24102-board:not(.mfw109-board) .mfw-match-board-venue {
+  display:block !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+  font-size:.72rem !important;
+  line-height:1.12 !important;
+  font-weight:650 !important;
+  color:rgb(229,240,235) !important;
+  text-shadow:0 1px 3px rgba(0,0,0,.8) !important;
+}
+@media (orientation:landscape) and (max-height:350px) {
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=match] .r24102-board:not(.mfw109-board) .mfw-match-board-venue {
+  font-size:.62rem !important;
+  line-height:1.06 !important;
+}
+}

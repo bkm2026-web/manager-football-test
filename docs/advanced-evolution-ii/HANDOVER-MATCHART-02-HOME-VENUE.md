@@ -1,0 +1,8 @@
+# MATCHART-02 — Home artwork and shared stadium names
+Date: 2026-12-15. Test only. Base 4e72397659633b67ae8ec726a08023b67943fec2.
+
+Reuse the existing 56,890-byte 1440×810 cinematic tunnel asset on the confirmed upcoming fixture card only; no second image or bandwidth cost. Dark overlay and light labels, theme-consistent outer border and CTA. Other Home cards, header, navigation and Match 2D unchanged. Compact mobile omits optional OVR preview on the first card to make room for the venue. Match pre-game shows the same venue under competition heading. No geometry change elsewhere.
+
+Stadium names are display-only fictional game labels: strip standalone FC/F.C., collapse spaces, append Arena, preserve existing Arena/Stadion suffixes. Use actual host from fixture or recorded match, including away fixtures. Existing neutral cup rules remain neutral (no invented host stadium); no fixture means no venue. Main Arena is the fallback for a known host with an empty name. Full club names and saves unchanged.
+
+Before commit: parent asset hashes/signature checked, full JS syntax checked, ten naming and six fixture-context cases passed, Home flat-rule structure (149 rules), scoped additions and same image hash checked. PWA revision and inventory regenerated. Browser assertions now cover actual Home background isolation, venue visibility, and Home/Match venue equality. Previous HOMEFIX and Finance source test scopes end before subsequent appended rules to avoid misattributing later independent styles. Latest CI and installed-device readability are pending. No production promotion. Continue desktop and final CX QA.

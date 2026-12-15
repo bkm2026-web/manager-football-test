@@ -125,10 +125,15 @@ def uds_home_palette(p,screen):
   const style=n=>{const c=getComputedStyle(n);return {background:c.backgroundColor,foreground:c.color,image:c.backgroundImage,radius:c.borderTopLeftRadius,border:c.borderTopColor};};
   const first=h.querySelector('[data-mfw-home-tile=match]'),reference=h.querySelector('[data-mfw-home-tile=league]');
   const cta=first.querySelector('.mfw-home-match-cta'),action=h.querySelector('.mfw-home-active-priorities .mfw-cx2-home-heading>.r23-btn');
-  return {first:style(first),reference:style(reference),cta:style(cta),action:style(action)};
+  return {first:style(first),reference:style(reference),cta:style(cta),action:style(action),art:first.dataset.mfwHomeMatchArt==='true',peers:[...h.querySelectorAll(':scope > [data-mfw-home-tile]:not([data-mfw-home-tile=match])')].map(n=>style(n).image)};
  }""")
- for key in ('background','foreground','image','radius','border'):
+ for key in ('background','foreground','radius','border'):
   assert data['first'][key]==data['reference'][key],('Home first tile must match unchanged reference',key,data)
+ if data['art']:
+  assert 'mfw-match-tunnel-3d.webp' in data['first']['image'],data
+ else:
+  assert data['first']['image']==data['reference']['image'],data
+ assert all('mfw-match-tunnel-3d.webp' not in image for image in data['peers']),data
  for key in ('background','foreground','image','radius'):
   assert data['cta'][key]==data['action'][key],('Home action must match unchanged priority action',key,data)
  return data
@@ -223,6 +228,11 @@ def screen_metrics(p,key):
   info['homeCardRadius']=radius
   info['ucxHome']=ucx_home_metrics(p,screen)
   info['homePalette']=uds_home_palette(p,screen)
+  venue=screen.locator('[data-mfw-home-tile=match] [data-mfw-match-venue]')
+  if info['homePalette']['art']:
+   assert venue.count()==1 and venue.is_visible(),'Confirmed Home fixture must expose venue'
+   assert venue.evaluate("e=>{const r=e.getBoundingClientRect(),b=e.closest('[data-mfw-home-tile=match]').getBoundingClientRect();return r.height>0&&r.top>=b.top-1&&r.bottom<=b.bottom+1;}"),'Home venue clipped'
+  info['venue']=venue.get_attribute('data-mfw-match-venue') if venue.count() else None
  if key=='match':
   board=screen.locator(':is(.mfw126-prematch,.mfw-rule3-prematch) > .r24102-board:not(.mfw109-board):visible')
   assert board.count()==1,'Expected the native pre-match board'
@@ -233,6 +243,9 @@ def screen_metrics(p,key):
   }""")
   assert 'mfw-match-tunnel-3d.webp' in image['background'] and image['width']==1440 and image['height']==810,('MATCHART-01 pre-match image',image)
   info['matchArt']=image
+  venue=board.locator('[data-mfw-match-venue]')
+  assert venue.count()==1 and venue.is_visible(),'Match venue missing'
+  info['venue']=venue.get_attribute('data-mfw-match-venue')
   assert p.locator('.mfw109-field-wrap:visible').count()==0
  if key=='market':
   shortcut=screen.locator(':scope > .r251032-market-rail > .mfw128-shortcut')
@@ -458,6 +471,9 @@ try:
       capture_responsive(p,'main:'+key)
       metrics['listTarget70']=metrics.get('list',{}).get('areaRatio',0)>=.70 if kind=='mobile' and 'list' in metrics else None
       case['screens'].append(metrics)
+      if key=='match':
+       home_result=next(m for m in case['screens'] if m['screen']=='home')
+       assert home_result['venue']==metrics['venue'] and metrics['venue'],('Home and Match must show same actual fixture venue',home_result['venue'],metrics['venue'])
       if 'list' in metrics:
        print('RESPONSIVE',theme,kind,lang,f'{w}x{he}',key,'listAreaPct',round(100*metrics['list']['areaRatio'],1),'fullyVisible',metrics['list']['fullyVisible'],'workspacePct',round(100*metrics['workspaceShare'],1),flush=True)
       assert raw(p)==before,'Career bytes changed by navigation '+key

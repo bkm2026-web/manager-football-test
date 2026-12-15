@@ -38,7 +38,7 @@ test('UDS-03 retains full-size Home destinations and short landscape Campus faci
 
 test('UDS-03B-HOMEFIX targets only the first Home card, using the existing neutral palette',()=>{
  const css=read('css/mfw-home-cx.css');
- const block=css.split('/* UDS-03B-HOMEFIX:')[1];
+ const block=css.split('/* UDS-03B-HOMEFIX:')[1].split('/* MATCHART-02:')[0];
  assert.ok(block);
  const selectors=block.split('\n').filter(l=>l.startsWith('html:root '));
  assert.equal(selectors.length,4);
@@ -51,7 +51,7 @@ test('UDS-03B-HOMEFIX targets only the first Home card, using the existing neutr
 
 test('UDS-03C recurring finance facts are visible only inside their expanded native disclosure',()=>{
  const css=read('css/mfw-cx-live.css');
- const block=css.split('/* UDS-03C:')[1];
+ const block=css.split('/* UDS-03C:')[1].split('/* MATCHART-01:')[0];
  assert.ok(block);
  assert.match(block,/details\.mfw-uat12-breakdown:not\(\[open\]\) > dl\.r24131-due-breakdown \{\s*display:none !important;/);
  assert.match(block,/details\.mfw-uat12-breakdown\[open\] > dl\.r24131-due-breakdown \{\s*display:grid !important;/);
