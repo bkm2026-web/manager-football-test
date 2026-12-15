@@ -1,3 +1,7 @@
+# TRX-06 — Responsive transfer tables and unified sort controls
+
+Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-TRX-06-TRANSFER-RESPONSIVE.md). Compact tracks, synchronized direct header/picker sort, true buyer order, new actual geometry tests on short and extended landscape and desktop. Two isolated tests PASS; browser and full CI pending. Test only.
+
 # TRX-05 — Interactive transfer columns and direct offers
 
 Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-TRX-05-SORT-AND-QUICK-ACCEPT.md). TRX-03/04 CI green; sortable Age/OVR/gain/fee/club/name/position, other transfer records, direct agreed purchase/sale. 3/3 isolated engine/sort tests, browser pending. Test only.

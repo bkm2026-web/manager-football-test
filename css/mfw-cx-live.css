@@ -3275,3 +3275,29 @@ html:root body.mf-manager-only #r23-panel .mfw-trx-discovery-cells>:is([data-fie
 html:root body.mf-manager-only #r23-panel .mfw-trx-quick{min-width:0;margin:4px 0;padding:4px 0;border-bottom:1px solid var(--line)}
 html:root body.mf-manager-only #r23-panel .mfw-trx-quick>p{margin:0 0 3px!important}
 html:root body.mf-manager-only #r23-panel .mfw-trx-quick>button{width:100%;min-height:44px!important}
+
+/* TRX-06: explicit same grid for heading + row, keep all transfer columns in
+   the 732/812 landscape viewport where possible. No outer-page overflow. */
+html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted].r24114-player-table[data-r24121-view=market-gain]{
+ --mfw-player-cols:minmax(90px,2fr) 44px 44px 44px 48px minmax(70px,.92fr) minmax(80px,1.22fr) 12px;
+ --mfw-player-min:474px;
+}
+html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted].r24114-player-table[data-r24121-view=market-general]{
+ --mfw-player-cols:minmax(90px,2fr) 44px 44px 44px minmax(72px,.92fr) minmax(80px,1.22fr) 12px;
+ --mfw-player-min:422px;
+}
+html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted].r24114-player-table :is(.r24114-list-heading,.r24114-player-line) [data-field=fee]{text-align:right!important;}
+html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted].r24114-player-table :is(.r24114-list-heading,.r24114-player-line) [data-field=age]{text-align:center!important;}
+/* A compact label may ellipsize, but active arrows and the actual value remain
+   visible. The full label is also exposed through the button's accessible name. */
+html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted] .mfw-trx-sort>i{flex:0 0 auto!important;}
+@media (min-width:1000px) and (min-height:540px) and (orientation:landscape){
+ html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted].r24114-player-table[data-r24121-view=market-gain]{
+  --mfw-player-cols:minmax(110px,2fr) minmax(44px,.5fr) minmax(44px,.46fr) minmax(44px,.48fr) minmax(53px,.6fr) minmax(78px,.95fr) minmax(94px,1.22fr) 12px;
+  --mfw-player-min:520px;
+ }
+ html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted].r24114-player-table[data-r24121-view=market-general]{
+  --mfw-player-cols:minmax(110px,2fr) minmax(44px,.5fr) minmax(44px,.46fr) minmax(44px,.48fr) minmax(78px,.95fr) minmax(94px,1.22fr) 12px;
+  --mfw-player-min:470px;
+ }
+}

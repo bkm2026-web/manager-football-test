@@ -31,7 +31,8 @@ def run_sort_journeys(browser, root, h, report, ok):
             before=raw()
             def verify(direction):
                 assert target.get_attribute('data-mfw-trx-direction')==direction
-                values=parent.evaluate("""(e,key)=>[...e.children].filter(n=>n.dataset.r24121Row||n.dataset.mfwTrxSortRow).map(n=>JSON.parse(n.dataset.r24121Row||n.dataset.mfwTrxSortRow)[key]??null)""",field)
+                if kind=='offer':verify_picker(field,direction)
+                values=parent.evaluate("""(e,key)=>[...e.children].filter(n=>n.dataset.r24121Row||n.dataset.mfwTrxSortRow).map(n=>{const r=JSON.parse(n.dataset.r24121Row||n.dataset.mfwTrxSortRow);return (key==='club'&&Object.hasOwn(r,'sortClub')?r.sortClub:r[key])??null;})""",field)
                 assert len(values)>1
                 present=[v for v in values if v is not None and v!='']
                 assert values[:len(present)]==present,'Missing value not last'
@@ -42,6 +43,35 @@ def run_sort_journeys(browser, root, h, report, ok):
             click(target);verify(first)
             click(target);verify('asc' if first=='desc' else 'desc')
             assert raw()==before,'Sorting wrote career data'
+        def verify_geometry(kind):
+            header=p.locator(f'[data-mfw-trx-sort-heading="{kind}"]:visible')
+            header.wait_for()
+            metrics=header.evaluate("""h=>{
+             const list=h.parentElement,screen=list.closest('.r2482-screen'),a=list.getBoundingClientRect(),s=screen.getBoundingClientRect();
+             const fields=[...h.querySelectorAll('[data-mfw-trx-sort]')].map(b=>b.dataset.mfwTrxSort);
+             const rows=[...list.querySelectorAll(':scope > .r24114-list-row > .r24114-player-line')];
+             const rect=e=>e.getBoundingClientRect(),issues=[];
+             for(const f of fields){
+              const cell=h.querySelector('[data-field="'+f+'"]'),q=rect(cell),button=rect(cell.querySelector('button'));
+              if(q.width<=0||button.height<43.9)issues.push([f,'header',q.width,button.height]);
+              for(const row of [rows[0],rows.at(-1)].filter(Boolean)){
+               const el=row.querySelector('[data-field="'+f+'"]'),r=el&&rect(el);
+               if(!r||r.width<=0||Math.abs(r.left-q.left)>2||Math.abs(r.right-q.right)>2)issues.push([f,'alignment',q.left,r?.left,q.right,r?.right]);
+              }
+             }
+             const visibleWidth=Math.max(0,Math.min(a.right,s.right,innerWidth)-Math.max(a.left,s.left,0)),visibleHeight=Math.max(0,Math.min(a.bottom,s.bottom,innerHeight)-Math.max(a.top,s.top,0));
+             return {fields,issues,listArea:Math.round(1000*visibleWidth*visibleHeight/(s.width*s.height))/1000,width:list.clientWidth,scrollWidth:list.scrollWidth,outerOverflow:document.scrollingElement.scrollWidth-innerWidth,rows:rows.length};
+            }""")
+            assert not metrics['issues'],metrics
+            assert metrics['outerOverflow']<=2,metrics
+            assert metrics['scrollWidth']<=metrics['width']+2,metrics
+            assert metrics['listArea']>=.65,metrics
+            return metrics
+        def verify_picker(field,direction):
+            values={('gain','desc'):'gain',('ovr','desc'):'quality',('fee','asc'):'cost',('age','asc'):'age'}
+            expected=values.get((field,direction),field+':'+direction)
+            selector=p.locator('[data-r24104-market-sort]')
+            assert selector.input_value()==expected,(field,direction,selector.input_value())
         def profile(row):
             click(row.locator(':scope > .r24114-player-line'))
             d=p.locator('dialog.r24114-profile-dialog[open]')
@@ -66,7 +96,35 @@ def run_sort_journeys(browser, root, h, report, ok):
                 sort('offer',field,field in ('age','ovr','gain','fee'))
             # Fee and Club are separate non-overlapping tracks.
             assert p.locator('[data-mfw-trx-sort-heading="offer"]').evaluate("""e=>{const a=e.querySelector('[data-field=fee]').getBoundingClientRect(),b=e.querySelector('[data-field=club]').getBoundingClientRect();return a.right<=b.left+1&&a.width>0&&b.width>0;}""")
+            first_geometry=verify_geometry('offer')
+            assert first_geometry['fields']==['name','role','age','ovr','gain','fee','club']
+            # Header and filter picker are two controls over one order, not two sorts.
+            selector=p.locator('[data-r24104-market-sort]')
+            shortcut=p.locator('[data-mfw128-shortcut="filters"]:visible')
+            if shortcut.count():
+                click(shortcut)
+                menu=p.locator('dialog[data-mfw-cx1-menu="filters"][open]')
+                trigger=menu.get_by_role('button',name='Sort by' if lang=='en' else 'Ordine',exact=False)
+                click(trigger.first)
+            else:click(p.locator('[data-r24104-market-sort] + .r251031-picker-trigger:visible'))
+            picker=p.locator('dialog.r251031-picker[open]')
+            click(picker.get_by_role('button',name='OVR',exact=True))
+            assert selector.input_value()=='quality'
+            assert p.locator('[data-mfw-trx-sort-heading="offer"] [data-mfw-trx-sort="ovr"]').get_attribute('data-mfw-trx-direction')=='desc'
+            geometry=[first_geometry,verify_geometry('offer')]
+            if touch:
+                p.set_viewport_size({'width':812,'height':369})
+                p.wait_for_function("()=>MFWAdaptive.profile()==='mobile-extended'")
+                geometry.append(verify_geometry('offer'))
+                p.set_viewport_size({'width':w,'height':he})
+                p.wait_for_function("()=>MFWAdaptive.profile()==='mobile-compact'")
+            route('club');geometry.append(verify_geometry('offer'));sort('offer','age')
+            route('free');geometry.append(verify_geometry('offer'));sort('offer','age')
+            route('all')
+            assert p.locator('[data-mfw-trx-sort-heading="offer"] [data-mfw-trx-sort="ovr"]').get_attribute('data-mfw-trx-direction')=='desc'
             route('sell');sort('sale','age');sort('sale','fee')
+            geometry.append(verify_geometry('sale'))
+            ok(lang+' TRX-06 aligned columns, real filter-picker synchronization, responsive list share',viewport=[w,he],geometry=geometry)
             route('scouting');sort('discovery','age');sort('discovery','estimate')
             route('all')
             before=state()

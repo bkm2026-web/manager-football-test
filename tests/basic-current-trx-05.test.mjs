@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import C from '../js/r23-career.js';
 import K from '../js/r24-core.js';
 const ui=readFileSync(new URL('../js/r23-manager-ui.js',import.meta.url),'utf8');
-const compare=new Function(ui.slice(ui.indexOf('function trxSortedRecords('),ui.indexOf('function trxHeaderKey('))+';return trxSortedRecords;')();
+const compare=new Function(ui.slice(ui.indexOf('function trxSortedRecords('),ui.indexOf('const trxOfferColumns='))+';return trxSortedRecords;')();
 const make=()=>C.createCurrent({country:'ROU',manager:'QA',name:'TRX QA',seed:42,color:'#15803d'});
 const market=s=>C.market(s);
 const own=s=>C.user(s).players.map(p=>p.id).sort();
