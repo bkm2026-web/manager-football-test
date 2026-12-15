@@ -16,7 +16,7 @@ test('UDS-01 uses theme tokens and scopes management controls without match layo
  for(const token of ['bg','surface','text','muted','line','accent','on-accent','good','bad','warning','panel-radius','control-radius'])assert.ok(css.includes('--mfw-uds-'+token+':'));
  for(const marker of ['.r251032-market-rail','[data-mfw-sqx]','[data-mfw-center-direct]','[data-mfw-comp-cx]','[data-mfw-inbox-cx]','[data-mfw-academy-cx]','[data-mfw-campus-cx]','[data-mfw-staff-sorted]'])assert.ok(css.includes(marker));
  assert.ok(css.includes('[aria-selected=true]')&&css.includes('[aria-pressed=true]')&&css.includes(':focus-visible'));
- assert.doesNotMatch(css,/#[0-9a-f]{3,8}\\b/i);
- assert.doesNotMatch(css,/^\\s*(?:display|grid-template[^:]*|height|min-height|width|overflow|position|padding|margin):/m);
- assert.doesNotMatch(css,/mfw-match-prep|mfw109-room|r24120-tactics|match-centre/);
+ assert.doesNotMatch(css,/#[0-9a-f]{3,8}\b/i);
+ assert.doesNotMatch(css,/^\s*(?:display|grid-template[^:]*|height|min-height|width|overflow|position|padding|margin):/m);
+ assert.doesNotMatch(css.split('/* UDS-02')[0],/mfw-match-prep|mfw109-room|r24120-tactics|match-centre/);
 });

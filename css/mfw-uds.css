@@ -10,12 +10,18 @@ body.mf-manager-only #r23-panel {
   --mfw-uds-line: var(--line);
   --mfw-uds-accent: var(--r2482-accent);
   --mfw-uds-on-accent: var(--r2482-accent-ink);
+  --mfw-uds-link: var(--hq-link, var(--mfw-uds-accent));
+  --mfw-uds-edge: var(--mfw-modern-edge, var(--line));
+  --mfw-uds-divider: var(--mfw-modern-divider, var(--line));
+  --mfw-uds-soft: var(--mfw-modern-fill, var(--surface));
+  --mfw-uds-track: var(--mfw-metric-track, var(--line));
   --mfw-uds-good: var(--good);
   --mfw-uds-bad: var(--bad);
   --mfw-uds-warning: var(--hq-warn);
   --mfw-uds-focus: var(--hq-focus, var(--mfw-uds-accent));
-  --mfw-uds-panel-radius: var(--hq-radius, 8px);
-  --mfw-uds-control-radius: max(0px, calc(var(--mfw-uds-panel-radius) - 3px));
+  --mfw-uds-panel-radius: var(--mfw-modern-card, 14px);
+  --mfw-uds-control-radius: var(--mfw-modern-control, 11px);
+  --mfw-uds-dialog-radius: var(--mfw-modern-dialog, 18px);
   --mfw-uds-hover: color-mix(in srgb, var(--mfw-uds-accent) 12%, var(--mfw-uds-surface));
   --mfw-uds-header: var(--chip, var(--mfw-uds-surface));
   --mfw-uds-nav-weight: 650;
@@ -149,7 +155,7 @@ html:root body.mf-manager-only #r23-panel [data-mfw-inbox-cx] .mfw-trx-sort:is([
 html:root body.mf-manager-only #r23-panel [data-mfw-academy-table] .mfw-comp-sort:is([aria-selected=true],[aria-pressed=true],[aria-current=page]),
 html:root body.mf-manager-only #r23-panel [data-mfw-staff-sorted] .mfw-trx-sort:is([aria-selected=true],[aria-pressed=true],[aria-current=page]) {
   background: var(--mfw-uds-header) !important;
-  color: var(--mfw-uds-accent) !important;
+  color: var(--mfw-uds-link) !important;
   font-weight: var(--mfw-uds-active-weight) !important;
 }
 html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted] .mfw-trx-sort:focus-visible,
@@ -166,4 +172,94 @@ html:root body.mf-manager-only #r23-panel [data-mfw-inbox-cx] .mfw-inbox-heading
 html:root body.mf-manager-only #r23-panel [data-mfw-staff-sorted]>.mfw-staff-sort-heading {
   background: var(--mfw-uds-surface) !important;
   border-color: var(--mfw-uds-line) !important;
+}
+
+/* UDS-02 — management visual migration. Shape is independent of palette:
+ * reuse the existing Soft Studio 14/11/18px tokens. Only visual properties;
+ * no change to row sizes, scroll owners, layout, actions, or game data.
+ * Native match preparation, the live pitch, artwork, and result geometry
+ * stay under their original styles. Home and Settings layout follow in UCX. */
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages]) .r251032-career-rail {
+  background: var(--mfw-uds-surface) !important;
+  border-color: var(--mfw-uds-edge) !important;
+  border-radius: var(--mfw-uds-panel-radius) !important;
+  box-shadow: none !important;
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages]) .r251032-career-rail .r251032-rail-item {
+  border-radius: var(--mfw-uds-control-radius) !important;
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages]) .r251032-career-rail .r251032-rail-item:is([aria-selected=true],[aria-pressed=true],[aria-current=page]) {
+  background: var(--mfw-uds-accent) !important;
+  color: var(--mfw-uds-on-accent) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  font-weight: var(--mfw-uds-active-weight) !important;
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages]) .r251032-career-rail .r251032-rail-item:is([aria-selected=true],[aria-pressed=true],[aria-current=page]) :is(svg,.r251032-icon) {
+  color: inherit !important;
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) :is(.r23-card,.r24114-profile-identity,.r24120-finance-layout,.mfw-news-group):not(.r2411-heading,.r2411-preview):not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)),
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) :is(.r24114-player-table,.mfw129-table-wrap,.r24114-message-list,.mfw-rule3-player-scroll,.mfw-adaptive-pane,.mfw-market-history-section):not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  border-radius: var(--mfw-uds-panel-radius) !important;
+  border-color: var(--mfw-uds-edge) !important;
+  box-shadow: none !important;
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) :is(.r24114-player-table,.mfw129-table-wrap,.r24114-message-list,.mfw-rule3-player-scroll,.mfw-adaptive-pane,.mfw-market-history-section):not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  background-color: var(--mfw-uds-surface) !important;
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) :is(.r23-card,.r24114-profile-identity,.r24120-finance-layout,.mfw-news-group):not(.r2411-heading,.r2411-preview):not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  background-color: var(--mfw-uds-surface) !important;
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) :is(.r24114-list-heading,.mfw-trx-card-heading,.mfw-finance-sort-head,.mfw-inbox-heading,.mfw-staff-sort-heading,table[data-mfw-comp-sorted] th):not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  background-color: var(--mfw-uds-header) !important;
+  border-color: var(--mfw-uds-divider) !important;
+  color: var(--mfw-uds-muted) !important;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--mfw-uds-nav-weight) !important;
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) :is(.r24114-player-line,.r24114-list-row,.mfw-cx2-message-line,.mfw-staff-role-action,.r23-table td):not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  border-bottom-color: var(--mfw-uds-divider) !important;
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) :is(.mfw-trx-sort,.mfw-comp-sort):is([aria-selected=true],[aria-pressed=true],[aria-current=page]):not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  background: var(--mfw-uds-header) !important;
+  color: var(--mfw-uds-link) !important;
+  box-shadow: inset 0 -2px var(--mfw-uds-link) !important;
+  font-weight: var(--mfw-uds-active-weight) !important;
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) :is(.r24114-cell,.mfw-adaptive-facts dd,.r24120-balance,.r23-metrics strong,[data-field=amount],[data-field=balance],[data-field=wage],[data-field=fee]):not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  font-variant-numeric: tabular-nums lining-nums;
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) :is(.r23-note,.r23-kicker):not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  color: var(--mfw-uds-muted) !important;
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) button.r23-btn:not(:is(.r24114-player-line,.mfw-cc2-row,.mfw-cc1-entry,.mfw-cx2-message-line,.mfw-campus-marker,.mfw-cx3-campus-row,.r251031-picker-trigger,.r251032-filter-trigger,.mfw-trx-sort,.mfw-comp-sort,.r251032-rail-item)):not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  border-radius: var(--mfw-uds-control-radius) !important;
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"]):not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  background-color: var(--mfw-uds-surface) !important;
+  border-color: var(--mfw-uds-edge) !important;
+  border-radius: var(--mfw-uds-dialog-radius) !important;
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"]):not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) > .r24112-dialog-head {
+  border-color: var(--mfw-uds-divider) !important;
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) .r24104-player-kpis>div:not([data-mfw-player-kpi]):not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)),
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) .r23-metrics>div:not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  background-color: var(--mfw-uds-soft) !important;
+  border-color: var(--mfw-uds-divider) !important;
+  border-radius: var(--mfw-uds-control-radius) !important;
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) .r24130-energy-track:not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  background: var(--mfw-uds-track) !important;
+  border-radius: 999px !important;
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) [data-energy=high] .r24130-energy-track>i:not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  background: var(--mfw-uds-good) !important;
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) [data-energy=mid] .r24130-energy-track>i:not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  background: var(--mfw-uds-warning) !important;
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) [data-energy=low] .r24130-energy-track>i:not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  background: var(--mfw-uds-bad) !important;
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) :is([data-zone=up],tr[data-r24106-zone=up]):not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  --zone: var(--mfw-uds-good);
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) :is([data-zone=down],tr[data-r24106-zone=down]):not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  --zone: var(--mfw-uds-bad);
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) :is([data-zone=qualify],tr[data-r24106-zone=qualify]):not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  --zone: var(--mfw-uds-link);
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) [data-mfw-cx2-read=false]>.mfw-cx2-message-line>[data-field=status]:not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  color: var(--mfw-uds-link) !important;
+  font-weight: var(--mfw-uds-active-weight) !important;
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-mfw-sqx] .mfw-sqx-nav button[data-mfw-sqx-filtered]:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]):not(.r23-primary) {
+  color: var(--mfw-uds-link) !important;
+  box-shadow: inset 2px 0 var(--mfw-uds-link) !important;
+html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) .r24114-player-line[aria-pressed=true]:not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+  box-shadow: inset 2px 0 var(--mfw-uds-link) !important;
+@media (forced-colors:active) {
+  html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages]) .r251032-career-rail .r251032-rail-item:is([aria-selected=true],[aria-pressed=true],[aria-current=page]),
+  html:root body.mf-manager-only #r23-panel :is(.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]),dialog.r24112-dialog:is([data-r24112-key^="squad:"],[data-r24112-key^="market:"],[data-r24112-key^="finance:"],[data-r24112-key^="table:"],[data-r24112-key^="club:"],[data-r24112-key^="messages:"])) :is(.mfw-trx-sort,.mfw-comp-sort):is([aria-selected=true],[aria-pressed=true],[aria-current=page]):not(:is(dialog[data-r24112-key^="match:"] *,[data-mfw-match-prep] *, .mfw109-room *)) {
+    outline: 2px solid Highlight !important;
+    outline-offset: -2px !important;
+  }
 }

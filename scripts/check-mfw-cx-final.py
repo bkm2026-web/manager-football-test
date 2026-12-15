@@ -88,6 +88,33 @@ def control_geometry(p,screen):
   }
   return {checked:hits.length,occluded:issues,stickyClipped};
  }""")
+def uds_style_metrics(p,scope):
+ # Read-only computed styles on real rendered management elements.
+ # Existing geometry and route assertions remain the source of layout QA.
+ data=scope.evaluate("""root=>{
+  const ctx=document.createElement('canvas').getContext('2d');
+  const norm=v=>{ctx.fillStyle='#000000';ctx.fillStyle=v;return ctx.fillStyle;};
+  const matchExcluded=e=>!!e.closest('dialog[data-r24112-key^="match:"],[data-mfw-match-prep],.mfw109-room');
+  const visible=e=>e.getClientRects().length&&!e.closest('[hidden],dialog:not([open])')&&!matchExcluded(e);
+  const items=[];
+  for(const e of root.querySelectorAll('.r24114-list-heading,.mfw-trx-card-heading,.mfw-finance-sort-head,.mfw-inbox-heading,.mfw-staff-sort-heading,table[data-mfw-comp-sorted] th')){
+   if(!visible(e))continue;
+   const c=getComputedStyle(e),expected=c.getPropertyValue('--mfw-uds-header').trim();
+   items.push({kind:'header',name:e.className||e.tagName,actual:norm(c.backgroundColor),expected:norm(expected),hasToken:!!expected});
+  }
+  for(const e of root.querySelectorAll('.r24114-player-table,.mfw129-table-wrap,.r24114-message-list,.mfw-rule3-player-scroll,.mfw-adaptive-pane')){
+   if(!visible(e))continue;
+   const c=getComputedStyle(e);
+   items.push({kind:'surface',name:e.className,actual:c.borderTopLeftRadius,expected:'14px',hasToken:!!c.getPropertyValue('--mfw-uds-panel-radius').trim()});
+  }
+  if(root.matches('dialog.r24112-dialog[data-r24112-key]')&&!matchExcluded(root)){
+   const c=getComputedStyle(root);
+   items.push({kind:'dialog',name:root.dataset.r24112Key,actual:c.borderTopLeftRadius,expected:'18px',hasToken:!!c.getPropertyValue('--mfw-uds-dialog-radius').trim()});
+  }
+  return items;
+ }""")
+ assert all(x['hasToken'] and x['actual']==x['expected'] for x in data),('UDS computed style mismatch',data)
+ return {'checked':len(data),'items':data}
 def screen_metrics(p,key):
  screen=p.locator(f'[data-r2482-screen="{key}"]')
  screen.wait_for(state='visible')
@@ -100,6 +127,8 @@ def screen_metrics(p,key):
  assert shell.locator('header[data-mfw-game-identity="1"]').count()==1
  assert shell.locator('header[data-mfw-game-identity="1"] [data-mfw-brand]').count()==1
  info={'screen':key,'width':round(g['width'],1),'height':round(g['height'],1),'overflowX':g['overflowX'],'overflowY':g['overflowY']}
+ if key in ('squad','market','finance','table','club','messages'):
+  info['udsStyle']=uds_style_metrics(p,screen)
  if p.evaluate("()=>matchMedia('(orientation:landscape) and (min-width:1000px) and (min-height:540px)').matches"):
   fill=shell.evaluate("""e=>{const panel=e.closest('#r23-panel'),style=getComputedStyle(panel),available=panel.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),width=e.getBoundingClientRect().width;return {available,width,gap:available-width};}""")
   assert abs(fill['gap'])<=4,('Desktop shell does not fill the panel',key,fill)
@@ -219,6 +248,11 @@ def desktop_secondary(p,method):
  routes=[]
  def visit(label):
   capture_responsive(p,'desktop:'+label)
+  dialogs=p.locator('dialog.r24112-dialog[open]:not(:has(dialog[open]))')
+  if dialogs.count()==1:
+   key=dialogs.get_attribute('data-r24112-key') or ''
+   if key.split(':',1)[0] in ('squad','market','finance','table','club','messages'):
+    uds_style_metrics(p,dialogs)
   routes.append(label)
  def close_leaf():
   top=p.locator('dialog.r24112-dialog[open]:not(:has(dialog[open]))')
