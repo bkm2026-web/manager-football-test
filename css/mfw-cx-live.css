@@ -3209,3 +3209,16 @@ html:root body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx
 html:root body.mf-manager-only #r23-panel .mfw-trx-optional{min-width:0;max-width:100%;margin-block:4px}
 html:root body.mf-manager-only #r23-panel .mfw-trx-optional>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
 html:root body.mf-manager-only #r23-panel .mfw-trx-loan-action{min-width:0;margin-block:4px;border-top:1px solid var(--line);padding-top:4px}
+
+/* TRX-02: desktop list keeps priority over the two navigation/context columns.
+   Compact only current transfer workspaces; mobile and historical routes stay intact. */
+html:root[data-mfw-split=true] body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx]{
+ --mfw-trx-rail:clamp(76px,7vw,92px);
+}
+html:root[data-mfw-split=true] body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx] .mfw-adaptive-player-split{
+ grid-template-columns:minmax(0,1fr) clamp(152px,16%,200px)!important;
+ gap:6px!important;
+}
+html:root[data-mfw-split=true] body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx] .mfw-adaptive-player-pane{
+ padding:6px!important;gap:5px!important;
+}

@@ -20,12 +20,12 @@ def state(p):return p.evaluate('k=>MFR23Career.unpack(localStorage.getItem(k))',
 def ok(label,**kw):
  report['checks'].append({'label':label,**kw});print('PASS '+label,flush=True);save()
 def market(p,view):
- p.locator('.r251032-section-rail .mfw128-shortcut').tap()
- d=p.locator('dialog.mfw128-menu[open]')
- assert d.locator('.mfw-cx2-menu-group').count()>=3
- assert d.locator('[data-mfw128-option]').count()>=9
- d.locator(f'[data-mfw128-option="{view}"]').tap();d.wait_for(state='hidden')
- assert p.locator(f'.r251032-market-nav [data-r24-view="{view}"]').get_attribute('aria-pressed')=='true'
+ source=p.locator(f'.r251032-market-nav [data-r24-view="{view}"]')
+ section(p,source,'tap')
+ assert source.get_attribute('aria-pressed')=='true'
+ group='sell' if view in ('sell','loans') else 'activity' if view in ('negotiations','history','reports') else 'buy'
+ assert p.locator('[data-mfw-trx-primary]:visible').count()==3
+ assert p.locator(f'[data-mfw-trx-primary="{group}"][aria-pressed="true"]:visible').count()==1
 def measure(p):
  return p.locator('[data-r257-discovery] .r23-player-list').evaluate("""list=>{
  const rc=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};
@@ -54,11 +54,14 @@ try:
     p.locator('#r23-entry [data-r23-slot="1"]').tap()
     navigate(p,'market','tap')
     before=raw(p)
+    # TRX: Buy defaults to all published club and free-agent offers.
+    assert p.locator('[data-r24-view="all"][aria-pressed="true"]').count()==1
+    assert p.locator('[data-mfw-trx-primary="buy"][aria-pressed="true"]:visible').count()==1
     # AX05: recruitment goal uses quoted fee, OVR improvement or age only.
     goal=p.locator('[data-r24104-market-goal]')
     goal.wait_for(state='attached')
     assert goal.locator('option').count()==4
-    expected=p.evaluate("""k=>{const C=MFR23Career,M=MFR23Match,s=C.unpack(localStorage.getItem(k)),v=C.market(s);return v.offers.filter(o=>o.clubId&&o.player.age<=23).map(o=>o.player.id).sort();}""",h.SLOT_KEYS[0])
+    expected=p.evaluate("""k=>{const C=MFR23Career,M=MFR23Match,s=C.unpack(localStorage.getItem(k)),v=C.market(s);return v.offers.filter(o=>o.player.age<=23).map(o=>o.player.id).sort();}""",h.SLOT_KEYS[0])
     # Choose through the real filter menu if compact landscape hides the trigger.
     shortcut=p.locator('[data-mfw128-shortcut="filters"]:visible')
     if shortcut.count():
@@ -89,8 +92,11 @@ try:
     p.locator('dialog.r251031-picker[open]').get_by_role('button',name='All offers' if lang=='en' else 'Toate ofertele',exact=True).tap()
     assert raw(p)==before
     ok(lang+' AX05 U23 actual offers, no career write')
-    for view in ('club','negotiations','free','sell','loans','watch','history','reports','scouting'):
+    for view in ('all','club','negotiations','free','sell','loans','watch','history','reports','scouting'):
      market(p,view)
+     if view=='sell':
+      own=p.evaluate("k=>MFR23Career.user(MFR23Career.unpack(localStorage.getItem(k))).players.map(p=>p.id).sort()",h.SLOT_KEYS[0])
+      assert p.locator('[data-mfw-trx-own]').evaluate_all('es=>es.map(e=>e.dataset.mfwTrxOwn).sort()')==own
      if view=='negotiations':
       rows=p.locator('[data-mfw112-thread]:visible')
       assert rows.count()==8
@@ -106,19 +112,19 @@ try:
       empty.wait_for()
       assert p.locator('[data-ax05-watch]:visible').count()==0
       empty.locator('[data-r24121-context="market"]').tap()
-      assert p.locator('.r251032-market-nav [data-r24-view="club"]').get_attribute('aria-pressed')=='true'
+      assert p.locator('.r251032-market-nav [data-r24-view="all"]').get_attribute('aria-pressed')=='true'
      if view=='reports' and not p.locator('[data-r247d-report]').count():
       empty=p.locator('[data-mfw-market-empty="reports"]:visible')
       empty.wait_for()
       empty.locator('[data-r24121-context="market"]').tap()
-      assert p.locator('.r251032-market-nav [data-r24-view="club"]').get_attribute('aria-pressed')=='true'
+      assert p.locator('.r251032-market-nav [data-r24-view="all"]').get_attribute('aria-pressed')=='true'
      assert raw(p)==before
     ok(lang+' empty watchlist and available report routes, no career write')
     g=measure(p)
     assert g['count']>=10 and g['scrollHeight']>g['viewportHeight'],g
     assert g['overlap']==g['outside']==g['under44']==g['buttonsUnder44']==0 and g['overflowX']<=2,g
     p.screenshot(path=str(out.parent/f'scouting-{lang}.png'))
-    ok(lang+' all nine Market sections, populated negotiations, no clipped scouting rows',viewport=[w,he],menus=menus,**g)
+    ok(lang+' all ten Market views via three destinations, populated negotiations, no clipped scouting rows',viewport=[w,he],menus=menus,**g)
     row=p.locator('[data-r257-discovered]').first;ident=row.get_attribute('data-r257-discovered')
     old=state(p)
     row.locator('[data-r23-act="market-watch"]').tap()

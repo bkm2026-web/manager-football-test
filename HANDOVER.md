@@ -1,3 +1,7 @@
+# TRX-02 — Transfer stabilization
+
+Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-TRX-02-TRANSFER-STABILIZATION.md). Compact current desktop Transfer layout; align existing actual browser tests with All offers and three destinations, verify full own roster, keep geometry and write gates. PWA inventory synchronized. Full CI pending; Test only.
+
 # TRX-01 — Three transfer destinations
 
 Date: 2026-12-14. [Handover](docs/advanced-evolution-ii/HANDOVER-TRX-01-THREE-TRANSFER-DESTINATIONS.md). Buy / Sell / Activity, full own squad with real bids and loans, independent sale first where permitted, advanced terms optional. Two isolated helper tests and syntax PASS; integrated geometry and write journeys pending. Test only.

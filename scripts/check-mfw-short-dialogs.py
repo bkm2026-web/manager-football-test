@@ -92,7 +92,8 @@ try:
      home.locator('[data-mfw-home-tile="'+key+'"]').tap()
      p.locator('.r2482-screen[data-r2482-screen="'+target+'"]:visible').wait_for()
      if key=='market':
-      assert p.locator('[data-r24-view="club"][aria-pressed="true"]').count()==1
+      assert p.locator('[data-r24-view="all"][aria-pressed="true"]').count()==1
+      assert p.locator('[data-mfw-trx-primary="buy"][aria-pressed="true"]:visible').count()==1
      if key=='campus':
       campus=p.locator('dialog[open]:has(.r24120-campus-side > .mfw-campus-actions)')
       campus.wait_for()

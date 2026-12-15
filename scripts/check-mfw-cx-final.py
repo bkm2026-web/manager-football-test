@@ -434,7 +434,7 @@ try:
      if i in (0,1):
       # All real Market categories on short touch and desktop layouts.
       navigate(p,'market',method)
-      for view in ('club','free','negotiations','sell','loans','history','scouting','watch','reports','club'):
+      for view in ('all','club','free','negotiations','sell','loans','history','scouting','watch','reports','club'):
        source=p.locator('.r251032-market-nav [data-r24-view="'+view+'"]')
        section(p,source,method)
        assert source.get_attribute('aria-pressed')=='true',view
