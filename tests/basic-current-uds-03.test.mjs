@@ -48,3 +48,12 @@ test('UDS-03B-HOMEFIX targets only the first Home card, using the existing neutr
  assert.ok(block.includes('color:var(--mfw-uds-text) !important;'));
  assert.doesNotMatch(block,/r24120-continue|r251032-career-rail|\[data-r2482-screen=match\]|#[0-9a-f]{3,8}\b/i);
 });
+
+test('UDS-03C recurring finance facts are visible only inside their expanded native disclosure',()=>{
+ const css=read('css/mfw-cx-live.css');
+ const block=css.split('/* UDS-03C:')[1];
+ assert.ok(block);
+ assert.match(block,/details\.mfw-uat12-breakdown:not\(\[open\]\) > dl\.r24131-due-breakdown \{\s*display:none !important;/);
+ assert.match(block,/details\.mfw-uat12-breakdown\[open\] > dl\.r24131-due-breakdown \{\s*display:grid !important;/);
+ assert.ok(block.split('\n').filter(l=>l.startsWith('html:root ')).every(l=>l.includes('[data-r2482-screen=finance]')&&l.includes('[data-r24121-due] > details.mfw-uat12-breakdown')));
+});

@@ -3583,3 +3583,41 @@ html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[open] .mfw-cx3-ca
   line-height:1.1 !important;
 }
 }
+
+/* UDS-03C: recurring finance facts are native details, not desktop-only content. */
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=finance] .r24120-finance-summary [data-r24121-due] > details.mfw-uat12-breakdown:not([open]) > dl.r24131-due-breakdown {
+  display:none !important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=finance] .r24120-finance-summary [data-r24121-due] > details.mfw-uat12-breakdown[open] > dl.r24131-due-breakdown {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  gap:0 !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:visible !important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=finance] .r24120-finance-summary [data-r24121-due] > details.mfw-uat12-breakdown[open] > dl.r24131-due-breakdown > div {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) auto !important;
+  align-items:baseline !important;
+  gap:4px 8px !important;
+  padding:4px 0 !important;
+  border-bottom:1px solid var(--mfw-uds-divider) !important;
+  min-width:0 !important;
+  line-height:1.2 !important;
+  font-size:.75rem !important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=finance] .r24120-finance-summary [data-r24121-due] > details.mfw-uat12-breakdown[open] > dl.r24131-due-breakdown > div > dt {
+  min-width:0 !important;
+  overflow-wrap:anywhere !important;
+  color:var(--mfw-uds-muted) !important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=finance] .r24120-finance-summary [data-r24121-due] > details.mfw-uat12-breakdown[open] > dl.r24131-due-breakdown > div > dd {
+  margin:0 !important;
+  min-width:0 !important;
+  text-align:right !important;
+  font-weight:650 !important;
+  font-variant-numeric:tabular-nums !important;
+  color:var(--mfw-uds-text) !important;
+}

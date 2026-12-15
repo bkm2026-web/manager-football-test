@@ -258,10 +258,13 @@ try:
     scroll=sections.locator(':scope > .r251032-pages-body')
     assert scroll.evaluate('e=>e.scrollTop')<=1
     breakdown=finance.locator('.mfw-uat12-breakdown').first
+    facts=breakdown.locator('dl.r24131-due-breakdown > div')
+    assert facts.count()>=2
+    assert all(not f.is_visible() for f in facts.all()),'Collapsed finance facts must remain hidden'
     breakdown.locator('summary').tap()
     assert breakdown.get_attribute('open') is not None
-    facts=breakdown.locator('dl > div')
-    assert facts.count()>=2
+    assert all(f.is_visible() for f in facts.all()),'Expanded recurring costs and income must be visible on mobile'
+    assert all(f.locator('dt').inner_text().strip() and f.locator('dd').inner_text().strip() for f in facts.all()),'Empty finance fact'
     scroll.evaluate('e=>e.scrollTop=0')
     needs_scroll=scroll.evaluate('e=>e.scrollHeight>e.clientHeight+2')
     if needs_scroll:
@@ -273,6 +276,11 @@ try:
      distance=0
      assert breakdown.evaluate("""e=>{const b=e.closest('.r251032-pages-body').getBoundingClientRect();return [...e.querySelectorAll('dl > div')].every(n=>{const q=n.getBoundingClientRect();return q.height>0&&q.top>=b.top-1&&q.bottom<=b.bottom+1&&q.left>=b.left-1&&q.right<=b.right+1;});}"""),'Finance facts must be fully visible if no scroll is required'
     assert all(f.is_visible() for f in facts.all())
+    breakdown.locator('summary').scroll_into_view_if_needed()
+    breakdown.locator('summary').tap()
+    assert breakdown.get_attribute('open') is None
+    assert all(not f.is_visible() for f in facts.all()),'Closing recurring costs must restore compact summary'
+    assert raw(p)==before
     detail=finance.locator('[data-mfw-finance-detail]')
     detail.scroll_into_view_if_needed()
     assert detail.is_visible()
