@@ -86,6 +86,7 @@ function facts(before,after,worldId,i){
     results(after.results,before.results.length,'league:'+before.country+':'+before.tier);
     const a=before.world?.current,b=after.world?.current;
     if(b)results(b.rounds,a&&a.kind===b.kind&&a.season===b.season?a.rounds.length:0,'cup:'+(b.kind||'world'));
+    else if(a?.kind==='national'&&Number.isSafeInteger(after.nationalBlockFromSeason)&&now>=after.nationalBlockFromSeason&&after.world?.history?.at(-1)?.kind==='national')results(after.world.history.at(-1).rounds,a.rounds.length,'cup:national');
     const previous=before.market?.transfers?.length||0;
     const recruited=(playerInId,playerOutId,cost,roundIndex,source)=>out.push({type:'market.recruited',club:ref(worldId,'club',after.clubId),playerIn:ref(worldId,'player',playerInId),playerOut:ref(worldId,'player',playerOutId),cost,season,roundIndex,source});
     for(const t of (after.market?.transfers||[]).slice(previous))recruited(t.in.id,t.out.id,t.cost,t.round,'window');

@@ -8,7 +8,7 @@
 const FORMAT='mfw-local-lz1', DEFLATE_FORMAT='mfw-local-deflate1', MAX_BYTES=16*1024*1024, MAX_DEFLATE_BYTES=32*1024*1024;
 // Current production save formats share the already-supported portable limit.
 // Legacy codecs and save formats keep their previous 16 MiB boundary.
-const largeFormats=['mf-r25.10.41-gscm-capital1','mf-r25.10.42-gscm-eco1','mf-r25.10.43-trx04'];
+const largeFormats=['mf-r25.10.41-gscm-capital1','mf-r25.10.42-gscm-eco1','mf-r25.10.43-trx04','mf-r25.10.44-nationalblock1'];
 const deflateFormats=['mf-r25.10.33','mf-r25.10.37-staff1','mf-r25.10.38-campus1','mf-r25.10.39-rule3','mf-r25.10.40-commercial1',...largeFormats];
 const hasFormat=(raw,formats)=>typeof raw==='string'&&formats.some(format=>raw.startsWith('{"format":"'+format+'",'));
 const limitFor=raw=>hasFormat(raw,largeFormats)?MAX_DEFLATE_BYTES:MAX_BYTES;
