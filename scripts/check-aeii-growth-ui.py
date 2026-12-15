@@ -67,6 +67,21 @@ def flow_check(browser, lang, width, height, touch):
   press(p.locator('.r24120-continue[data-mfw-flow-open]:visible'));choose(n)
   assert raw(p)[0]==expected and raw(p)[1:]==before[1:]
   ok(lang+': FLOW-02 actual '+str(n)+'-round simulation and manual preparation at '+str(width)+'x'+str(height))
+  # WLIVE-13B: create a real career in the third slot; the two existing
+  # career policies and their packed bytes must survive founding unchanged.
+  protected=raw(p)
+  navigate(p,'close',method)
+  press(p.locator('#r23-entry [data-r23-slot="3"]'))
+  founder=p.locator('#r23-found')
+  founder.locator('input[name=manager]').fill('Calendar QA')
+  founder.locator('input[name=name]').fill('Calendar Founder QA')
+  press(founder.locator('button[type=submit]'))
+  p.locator('[data-mfw-home-studio]:visible').wait_for()
+  p.wait_for_function('k=>!!localStorage.getItem(k)&&!MFWCareerStorageStatus.pending()',arg=h.SLOT_KEYS[2])
+  founded=p.evaluate("""k=>{const raw=localStorage.getItem(k),C=MFR23Career,s=C.unpack(raw);return {format:JSON.parse(raw).format,day:C.calendarClock(s).day,season:C.seasonNumber(s),block:s.nationalBlockFromSeason,interleave:s.nationalInterleaveFromSeason,continental:s.continentalInterleaveFromSeason,ai:s.continentalAIFromSeason,follow:s.followOnFromSeason};}""",h.SLOT_KEYS[2])
+  assert founded=={'format':'mf-r25.10.48-followon1','day':1,'season':1,'block':1,'interleave':1,'continental':1,'ai':1,'follow':1},founded
+  assert raw(p)[:2]==protected[:2]
+  ok(lang+': WLIVE-13B actual New Career adopts synchronized calendar; existing slots unchanged')
   # Reopen the second fixture in a fresh page using the untouched packed slot.
   ctx.close()
   ctx=browser.new_context(viewport={'width':width,'height':height},has_touch=touch,is_mobile=touch,service_workers='block',reduced_motion='reduce')
