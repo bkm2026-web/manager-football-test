@@ -213,6 +213,51 @@ def desktop_nav_style(p,shell):
   const icon=n.querySelector('svg');
   return {face:{background:c.backgroundColor,image:c.backgroundImage,color:c.color,radius:c.borderTopLeftRadius,border:c.borderTopColor,shadow:c.boxShadow,weight:c.fontWeight},accent:{content:b.content,background:b.backgroundColor,shadow:b.boxShadow,radius:b.borderTopLeftRadius,top:b.top,right:b.right,bottom:b.bottom,left:b.left},iconColor:icon?getComputedStyle(icon).color:null};
  }""")
+def navigation_text_metrics(labels,context):
+ # Measure complete words against the real clickable face. Glyph ascenders
+ # may extend past a short line box when overflow is visible; that is not
+ # clipping if they remain inside the button and its visible menu.
+ data=labels.evaluate_all("""labels=>labels.map(label=>{
+  const button=label.closest('button'),box=button.getBoundingClientRect(),c=getComputedStyle(label),broken=[],rects=[];
+  const walker=document.createTreeWalker(label,NodeFilter.SHOW_TEXT);
+  for(let n=walker.nextNode();n;n=walker.nextNode())for(const match of n.textContent.matchAll(/\\S+/g)){
+   const range=document.createRange();range.setStart(n,match.index);range.setEnd(n,match.index+match[0].length);
+   const parts=[...range.getClientRects()].filter(r=>r.width&&r.height);rects.push(...parts);
+   if(parts.length>1)broken.push(match[0]);
+  }
+  return {text:label.textContent.trim(),brokenWords:broken,fit:rects.every(r=>r.left>=box.left-1&&r.right<=box.right+1&&r.top>=box.top-1&&r.bottom<=box.bottom+1)&&label.scrollWidth<=label.clientWidth+1&&(c.overflowY==='visible'||label.scrollHeight<=label.clientHeight+1)};
+ })""")
+ assert all(q['fit'] and not q['brokenWords'] for q in data),('Navigation text clipped or split inside a word',context,data)
+ return data
+def competition_nav_metrics(p):
+ # The rail rectangle can fit while its text is ellipsized or a legacy label
+ # paints a second selected face. Measure the actual labels and every group.
+ rail=p.locator('.mfw-cc1-navigation:visible')
+ assert rail.count()==1,'Expected one visible competition navigation'
+ h.in_view(h.geometry(rail),'Competition navigation')
+ data=rail.evaluate("""rail=>{
+  const visible=e=>e.getClientRects().length&&!e.closest('[hidden]');
+  const inside=(r,b)=>r.left>=b.left-1&&r.right<=b.right+1&&r.top>=b.top-1&&r.bottom<=b.bottom+1;
+  const controls=[...rail.querySelectorAll('button')].filter(visible).map(b=>{
+   const label=b.querySelector('.mfw129-button-label'),r=b.getBoundingClientRect();
+   if(!label)return {text:b.textContent.trim(),labelMissing:true};
+   const c=getComputedStyle(label),q=label.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(label);
+   const rects=[...range.getClientRects()].filter(t=>t.width&&t.height);
+   const broken=[],walker=document.createTreeWalker(label,NodeFilter.SHOW_TEXT);
+   for(let node=walker.nextNode();node;node=walker.nextNode())for(const word of node.textContent.matchAll(/\\S+/g)){
+    range.setStart(node,word.index);range.setEnd(node,word.index+word[0].length);
+    if([...range.getClientRects()].filter(t=>t.width&&t.height).length>1)broken.push(word[0]);
+   }
+   return {text:label.textContent.trim(),action:b.dataset.mfw129Action,value:b.dataset.mfw129Value,selected:b.getAttribute('aria-pressed')==='true',width:r.width,height:r.height,fit:label.scrollWidth<=label.clientWidth+1&&(c.overflowY==='visible'||label.scrollHeight<=label.clientHeight+1)&&rects.every(t=>t.left>=q.left-1&&t.right<=q.right+1&&inside(t,r)),brokenWords:broken,background:c.backgroundColor,image:c.backgroundImage,shadow:c.boxShadow};
+  });
+  const groups=[...rail.querySelectorAll('nav')].filter(n=>[...n.querySelectorAll('button')].some(visible)).map(n=>({name:n.className,selected:n.querySelectorAll('button[aria-pressed=true]').length}));
+  return {fit:rail.scrollWidth<=rail.clientWidth+2&&rail.scrollHeight<=rail.clientHeight+2,controls,groups};
+ }""")
+ assert data['fit'] and data['controls'],('Competition rail requires scrolling',data)
+ assert all(c.get('fit') and not c['brokenWords'] for c in data['controls']),('Competition navigation label clipped or split inside a word',data)
+ assert all(c['background']=='rgba(0, 0, 0, 0)' and c['image']=='none' and c['shadow']=='none' for c in data['controls']),('Competition label paints a nested button',data)
+ assert all(g['selected']==1 for g in data['groups']),('Ambiguous competition selection',data)
+ return data
 def desktop_visual_metrics(p,shell,key):
  # Desktop must actually use the same visual tokens as the management UX.
  # Match and Home content geometry are not altered by the desktop stylesheet.
@@ -240,6 +285,9 @@ def desktop_visual_metrics(p,shell,key):
   assert abs(q['w']-data['commandWidth'])<=3 and q['fit'],('Desktop command alignment',key,q,data)
  for q in data['panes']:
   assert q['background']==data['surface'] and q['radius']==data['radius'],('Desktop player context design',key,q,data)
+ labels=navigation_text_metrics(shell.locator(':scope > .r251032-career-rail .r251032-nav-label:visible'),'Desktop main menu '+key)
+ assert labels,('Desktop main menu labels missing',key)
+ data['labels']=labels
  return data
 def screen_metrics(p,key):
  screen=p.locator(f'[data-r2482-screen="{key}"]')
@@ -253,6 +301,7 @@ def screen_metrics(p,key):
  assert shell.locator('header[data-mfw-game-identity="1"]').count()==1
  assert shell.locator('header[data-mfw-game-identity="1"] [data-mfw-brand]').count()==1
  info={'screen':key,'width':round(g['width'],1),'height':round(g['height'],1),'overflowX':g['overflowX'],'overflowY':g['overflowY']}
+ if key=='table':info['competitionNav']=competition_nav_metrics(p)
  if key in ('squad','market','finance','table','club','messages'):
   info['udsStyle']=uds_style_metrics(p,screen)
  if p.evaluate("()=>matchMedia('(orientation:landscape) and (min-width:1000px) and (min-height:540px)').matches"):
@@ -499,7 +548,11 @@ def home_route_audit(p,method,case):
   capture_responsive(p,'home-route:'+label)
   image='home-route-'+case['kind']+'-'+re.sub(r'[^a-zA-Z0-9_-]+','-',label)+'.png'
   p.screenshot(path=str(out.parent/image),animations='disabled')
-  observed.append({'route':label,'screen':key,'detail':dialogs.get_attribute('data-r24112-key') if dialogs.count()==1 else None,'screenshot':image})
+  entry={'route':label,'screen':key,'detail':dialogs.get_attribute('data-r24112-key') if dialogs.count()==1 else None,'screenshot':image}
+  if key=='table' and not dialogs.count():entry['competitionNav']=competition_nav_metrics(p)
+  if key!='match' and dialogs.count()==1:
+   entry['detailNavLabels']=navigation_text_metrics(dialogs.locator('[data-mfw-route-detail-layout] > .r251032-section-rail :is(.r251032-nav-label,.r24112-nav-label):visible'),'Home detail '+label)
+  observed.append(entry)
   assert raw(p)==start,('Read-only Home journey wrote career',label)
  def click(locator,label):
   assert locator.count()==1,('Ambiguous or missing route',label,locator.count())
@@ -507,11 +560,13 @@ def home_route_audit(p,method,case):
   record(label)
  def detail_tabs(dialog,label):
   # Only the current dialog's own tablist. Never click mutation commands.
-  tabs=dialog.locator('[data-r251032-page-button]:visible')
-  keys=tabs.evaluate_all("es=>es.filter(e=>e.closest('dialog[open]')===e.closest('dialog.r24112-dialog')).map(e=>e.dataset.r251032PageButton)")
-  for key in dict.fromkeys(keys):
+  collapsed=dialog.locator('[data-mfw-route-detail-layout].r251032-collapsed > .r251032-section-rail > [data-r251032-toggle]:visible')
+  if collapsed.count():click(collapsed,label+':expand-menu')
+  keys=dialog.evaluate("d=>[...d.querySelectorAll('[data-r251032-page-button]')].filter(e=>e.closest('dialog')===d&&e.getClientRects().length&&!e.closest('[hidden]')).map(e=>e.dataset.r251032PageButton)")
+  assert len(keys)==len(set(keys)),('Duplicate detail navigation',label,keys)
+  for key in keys:
    button=dialog.locator('[data-r251032-page-button='+json.dumps(key)+']:visible')
-   if button.count()==1:click(button,label+':'+key)
+   click(button,label+':'+key)
  def close():close_cpx_details(p,method)
  for card,target in expected.items():
   close()
@@ -527,6 +582,15 @@ def home_route_audit(p,method,case):
     click(screen.locator('.mfw129-more [data-mfw129-value='+json.dumps(view)+']'),card+':more:'+view)
    click(screen.locator('.mfw129-views [data-mfw129-value="table"]'),card+':table')
    click(screen.locator('[data-mfw129-choose]'),card+':competition-chooser');close()
+   # Exercise the left menu from the reported screenshot, not only toolbar tabs.
+   for primary in ('season','calendar','competitions'):
+    click(screen.locator('.mfw-cc1-primary [data-mfw129-action="section"][data-mfw129-value='+json.dumps(primary)+']:visible'),card+':section:'+primary)
+    if primary=='calendar':
+     for view in ('calendar','timeline','deadlines'):
+      click(screen.locator('.mfw-cc1-navigation .mfw129-secondary [data-mfw129-value='+json.dumps(view)+']:visible'),card+':calendar:'+view)
+    elif primary=='competitions':
+     for level in ('national','continental','world'):
+      click(screen.locator('.mfw-cc1-navigation .mfw129-levels [data-mfw129-value='+json.dumps(level)+']:visible'),card+':level:'+level)
   elif card=='finance':
    for page in ('1','0'):
     click(screen.locator('[data-r251032-pages="finance:main"] [data-r251032-page-button='+json.dumps(page)+']:visible'),card+':'+page)
@@ -566,16 +630,16 @@ def home_route_audit(p,method,case):
    if child.get_attribute('data-r24112-key')!=campus.get_attribute('data-r24112-key'):
     getattr(child.locator(':scope > header > button'),method)()
    record(card+':overview')
-   for facility in ('stadium','academy','training','medical','services'):
+   facilities=('stadium','academy','training','medical')
+   assert set(campus.locator('.mfw-campus-marker:visible').evaluate_all('es=>es.map(e=>e.dataset.facility)'))==set(facilities),'Expected all four campus facilities'
+   for facility in facilities:
     marker=campus.locator('.mfw-campus-marker[data-facility='+json.dumps(facility)+']:visible')
-    if marker.count()!=1:continue
     click(marker,card+':'+facility)
     child=p.locator('dialog.r24112-dialog[open]:not(:has(dialog[open]))')
     detail_tabs(child,card+':'+facility)
     getattr(child.locator(':scope > header > button'),method)()
    for key in ('projects','staff'):
     button=campus.locator('[data-campus-action='+json.dumps(key)+']:visible')
-    if button.count()!=1:continue
     click(button,card+':'+key)
     child=p.locator('dialog.r24112-dialog[open]:not(:has(dialog[open]))')
     detail_tabs(child,card+':'+key)
@@ -797,8 +861,8 @@ try:
       ref=styles['match']
       assert ref is not None and len(styles)==8,styles
       assert ref['accent']['shadow']!='none' and ref['face']['shadow']!='none',('Match reference lost its ring or lower accent',ref)
-      for section,style in styles.items():
-       assert style==ref,('Desktop main nav must match unmodified Match reference',section,style,ref)
+      for section_key,style in styles.items():
+       assert style==ref,('Desktop main nav must match unmodified Match reference',section_key,style,ref)
       case['desktopMainNavMatchParity']=True
      if i in (0,1):
       navigate(p,'squad',method)

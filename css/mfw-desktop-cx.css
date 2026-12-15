@@ -39,14 +39,14 @@ html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-m
   color:inherit !important;
 }
 html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=home],[data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages])>.r251032-career-rail {
-  padding:5px !important;
+  padding:3px !important;
   gap:4px !important;
 }
 html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=home],[data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages])>.r251032-career-rail .r251032-rail-item {
   border-radius:var(--mfw-uds-control-radius) !important;
   font-weight:var(--mfw-uds-nav-weight) !important;
   text-shadow:none !important;
-  font-size:.86rem !important;
+  font-size:.8125rem !important;
   line-height:1.15 !important;
 }
 html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=home],[data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages])>.r251032-career-rail .r251032-rail-item:not([aria-selected=true]):not([aria-pressed=true]):not([aria-current=page]) {
@@ -76,6 +76,7 @@ html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-m
 html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=home],[data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages])>.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages])[data-mfw-sqx] {
   --mfw-sqx-rail:var(--mfw-dsk-command-width) !important;
 }
+html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=home],[data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages])>.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages])[data-mfw-center-rail]:not(.mfw-rule3-academy-active),
 html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=home],[data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages])>.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]) [data-mfw-center-rail]:not(.mfw-rule3-academy-active) {
   --r251032-rail:var(--mfw-dsk-command-width) !important;
 }
@@ -132,7 +133,6 @@ html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-m
 html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=home],[data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages])>.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]) .r251032-market-rail>.mfw-trx-context:is([aria-selected=true],[aria-pressed=true],[aria-current=page]):not(.mfw-trx-subroute):not(:is(dialog *,[data-mfw-match-prep] *, .mfw109-room *)),
 html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=home],[data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages])>.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]) .mfw-sqx-rail .mfw-sqx-nav button:is([aria-selected=true],[aria-pressed=true],[aria-current=page]):not(.mfw-trx-subroute):not(:is(dialog *,[data-mfw-match-prep] *, .mfw109-room *)),
 html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=home],[data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages])>.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]) [data-mfw-center-direct]>.r251032-page-nav :is(button.r251032-rail-item,button[data-mfw-finance-detail]):is([aria-selected=true],[aria-pressed=true],[aria-current=page]):not(.mfw-trx-subroute):not(:is(dialog *,[data-mfw-match-prep] *, .mfw109-room *)),
-html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=home],[data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages])>.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]) .mfw-cc1-center[data-mfw-comp-cx]>.mfw-cc1-navigation :is(.mfw-cc1-primary,.mfw129-levels,.mfw129-secondary)>button:is([aria-selected=true],[aria-pressed=true],[aria-current=page]):not(.mfw-trx-subroute):not(:is(dialog *,[data-mfw-match-prep] *, .mfw109-room *)),
 html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=home],[data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages])>.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]) [data-mfw-inbox-rail]>button:is([aria-selected=true],[aria-pressed=true],[aria-current=page]):not(.mfw-trx-subroute):not(:is(dialog *,[data-mfw-match-prep] *, .mfw109-room *)),
 html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=home],[data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages])>.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]) [data-mfw-inbox-rail] .mfw-cx2-inbox-filters>button:is([aria-selected=true],[aria-pressed=true],[aria-current=page]):not(.mfw-trx-subroute):not(:is(dialog *,[data-mfw-match-prep] *, .mfw109-room *)),
 html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=home],[data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages])>.r2482-screen:is([data-r2482-screen=squad],[data-r2482-screen=market],[data-r2482-screen=finance],[data-r2482-screen=table],[data-r2482-screen=club],[data-r2482-screen=messages]) [data-mfw-inbox-rail] [data-mfw-responsive-inbox-actions]>.r24112-launcher>button.r24112-open:is([aria-selected=true],[aria-pressed=true],[aria-current=page]):not(.mfw-trx-subroute):not(:is(dialog *,[data-mfw-match-prep] *, .mfw109-room *)),
@@ -234,5 +234,22 @@ html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-m
   background:var(--mfw-uds-hover) !important;
   color:var(--mfw-uds-text) !important;
   border-color:transparent !important;
+}
+/* Match already fits the native main labels at 13px. Preserve whole words
+ * and the same usable text width on management pages instead of splitting
+ * the longer Competitions label after the desktop skin adds its padding. */
+html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=home],[data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages])>.r251032-career-rail .r251032-rail-item>:is(.r24112-nav-label,.r251032-nav-label) {
+  min-width:0 !important;
+  white-space:normal !important;
+  overflow-wrap:normal !important;
+  word-break:normal !important;
+}
+html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=home],[data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages])>.r2482-screen[data-mfw-route-cx] [data-mfw-center-direct] .r251032-rail-item>:is(.r251032-nav-label,.r24112-nav-label) {
+  white-space:normal !important;
+  overflow:visible !important;
+  overflow-wrap:normal !important;
+  word-break:normal !important;
+  text-overflow:clip !important;
+  line-height:1.15 !important;
 }
 }

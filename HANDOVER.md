@@ -1,3 +1,7 @@
+# ROUTECX-02 — Left navigation audit
+
+Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-ROUTECX-02-LEFT-NAVIGATION.md). Desktop main-menu whole words and Club rail alignment; single competition-button face with clear section/category selection; expanded native detail rails fit Team, Finance and Player Profile labels. 485 current regressions and four static groups passed; 36 expanded-detail states and 152 labels checked, Match images identical before/after at three viewports. Final integration: 16/16 theme/device profiles, 134 Home route observations, 24/24 mobile content targets and 16/16 desktop content targets passed, with zero JavaScript errors. Test only.
+
 # UCX-04 — Campus, Staff & Academy CX
 
 Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-UCX-04-CAMPUS-STAFF-ACADEMY-CX.md). Compact Academy and Campus rails, sortable junior and staff views; fixed two earlier test integration errors. Three isolated checks passed; integrated and physical-device verification pending. Match unchanged. Test only.

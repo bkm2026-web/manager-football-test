@@ -265,12 +265,22 @@ html:root body.mf-manager-only #r23-panel dialog.mfw-cx1-menu[data-mfw-route-cx]
   background:var(--mfw-modern-selected,var(--mfw-uds-soft))!important;
   box-shadow:inset 0 0 0 1px var(--mfw-modern-ring,var(--mfw-uds-accent))!important;
 }
+/* Native detail rails include an icon beside the label. Reserve enough
+ * text width and wrap at spaces, including player profile and team tools.
+ * Collapsed menus keep their existing icon-only width. */
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout]>.r251032-section-rail :is(.r251032-nav-label,.r24112-nav-label){
+  min-width:0!important;
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  text-overflow:clip!important;
+}
 @media (orientation:landscape) and (min-width:1024px) and (min-height:600px){
 html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open]{
   gap:8px!important;
 }
 html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout]:not(.r251032-collapsed){
-  --r251032-rail:clamp(112px,8.5vw,144px)!important;
+  --r251032-rail:clamp(156px,11.5vw,180px)!important;
 }
 html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout]>.r251032-pages-body{
   padding:10px!important;
@@ -324,7 +334,7 @@ html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r
   font-size:.75rem!important;
 }
 html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout]:not(.r251032-collapsed){
-  --r251032-rail:clamp(90px,14vw,118px)!important;
+  --r251032-rail:clamp(128px,14vw,144px)!important;
 }
 html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout]>.r251032-section-rail{
   padding:2px!important;
@@ -355,5 +365,58 @@ html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-s
 html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center]>.mfw129-content{
   padding:2px!important;
   gap:3px!important;
+}
+}
+
+/* ROUTECX-02: each competition control has a single face. The label is text,
+ * never the second legacy tab face; compact rails keep complete route names.
+ * The category is subordinate to the selected primary section. */
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center][data-mfw-comp-cx]>.mfw-cc1-navigation :is(.mfw-cc1-primary,.mfw129-levels,.mfw129-secondary)>button{
+  white-space:normal!important;
+  text-overflow:clip!important;
+  padding:2px 6px!important;
+  border-radius:var(--mfw-uds-control-radius)!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center][data-mfw-comp-cx]>.mfw-cc1-navigation .mfw129-button-label{
+  display:block!important;
+  min-width:0!important;
+  min-inline-size:0!important;
+  min-height:0!important;
+  min-block-size:0!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  text-overflow:clip!important;
+  padding:0!important;
+  line-height:1.15!important;
+  background:transparent!important;
+  color:inherit!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center][data-mfw-comp-cx]>.mfw-cc1-navigation .mfw-cc1-primary>button[aria-pressed=true]{
+  background:var(--mfw-modern-selected,var(--mfw-uds-soft))!important;
+  color:var(--mfw-uds-text)!important;
+  border-color:transparent!important;
+  box-shadow:inset 0 0 0 1px var(--mfw-modern-ring,var(--mfw-uds-edge))!important;
+  font-weight:650!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center][data-mfw-comp-cx]>.mfw-cc1-navigation :is(.mfw129-levels,.mfw129-secondary)>button{
+  padding-inline-start:10px!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center][data-mfw-comp-cx]>.mfw-cc1-navigation :is(.mfw129-levels,.mfw129-secondary)>button[aria-pressed=true]{
+  background:var(--mfw-uds-soft)!important;
+  color:var(--mfw-uds-text)!important;
+  border-color:transparent!important;
+  box-shadow:inset 2px 0 var(--mfw-uds-accent)!important;
+  font-weight:650!important;
+}
+
+@media (orientation:landscape) and (max-height:500px){
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center][data-mfw-comp-cx]{
+  --mfw-comp-rail:clamp(98px,12.5vw,120px)!important;
 }
 }
