@@ -134,7 +134,13 @@ def run_sort_journeys(browser, root, h, report, ok):
             sold=accept(p.locator('[data-mfw-trx-own="'+sale['id']+'"]'),bought)
             assert sold['cash']==bought['cash']+sale['fee'] and sale['id'] not in sold['players']
             route('history');sort('history','amount');sort('history','date')
-            assert p.locator('[data-r24-deal]').evaluate_all("""es=>es.length>=2&&es.every(e=>{const d=JSON.parse(e.dataset.mfwTrxSortRow),cell=e.querySelector('.mfw-trx-history-line [data-field=date]');return cell&&cell.getClientRects().length&&Number.isSafeInteger(d.date)&&cell.textContent===d.dateLabel;})"""),'Missing visible exact sporting date'
+            assert p.locator('[data-r24-deal]').evaluate_all("""(es,args)=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(args.key)),deals=new Map(C.market(s).deals.map(d=>[String(d.id),d])),span=MFWCalendar.SEASON_DAYS;return es.length>=2&&es.every(e=>{const actual=deals.get(e.dataset.r24Deal),data=JSON.parse(e.dataset.mfwTrxSortRow),cell=e.querySelector('.mfw-trx-history-line [data-field=date]');if(!actual||!Number.isSafeInteger(actual.day)||actual.day<1)return false;const season=Math.floor((actual.day-1)/span)+1,day=(actual.day-1)%span+1,expected='S'+season+' · '+(args.lang==='ro'?'Ziua':'Day')+' '+day;return cell&&cell.getClientRects().length&&data.date===actual.day&&cell.textContent===expected;});}""",{'key':h.SLOT_KEYS[0],'lang':lang}),'Visible date must match stored sporting day, not just row metadata'
+            summary=p.locator('[data-r24-deal] .mfw-trx-history-line').first
+            saved=raw()
+            click(summary)
+            assert p.locator('[data-r24-deal] .mfw-trx-history-details[open] .mfw-trx-history-extra:visible').count()==1
+            click(summary)
+            assert p.locator('[data-r24-deal] .mfw-trx-history-details[open]').count()==0 and raw()==saved
             assert p.locator('[data-mfw-trx-sort-heading="history"]').evaluate("""h=>{const r=h.parentElement.querySelector('.mfw-trx-history-line');return [...h.children].every(c=>{const q=r.querySelector('[data-field='+c.dataset.field+']');if(!q)return false;const a=c.getBoundingClientRect(),b=q.getBoundingClientRect();return Math.abs(a.left-b.left)<=3&&Math.abs(a.right-b.right)<=3;});}"""),'History columns not aligned'
             ok(lang+' TRX-05 actual column toggles, separate Age/Fee/Club, quick buy/sell, cancel, exact writes',viewport=[w,he])
         finally:

@@ -29,6 +29,9 @@ def market(p,view):
  group='sell' if view in ('sell','loans') else 'activity' if view in ('negotiations','history','reports') else 'buy'
  assert p.locator('[data-mfw-trx-primary]:visible').count()==3
  assert p.locator(f'[data-mfw-trx-primary="{group}"][aria-pressed="true"]:visible').count()==1
+ rail=p.locator('.r251032-market-rail')
+ assert rail.evaluate("""e=>{const r=e.getBoundingClientRect(),items=[...e.querySelectorAll('.mfw-trx-primary>button,.mfw-trx-context')].filter(b=>b.getClientRects().length);return e.scrollHeight<=e.clientHeight+2&&items.every(b=>{const q=b.getBoundingClientRect();return q.height>=20&&q.top>=r.top-1&&q.bottom<=r.bottom+1&&q.left>=r.left-1&&q.right<=r.right+1;});}"""),'Rail must fit every actual transfer route: '+view
+ assert p.locator('.r251032-market-body>.r24112-market-head:visible').count()==0
 def measure(p):
  return p.locator('[data-r257-discovery] .r23-player-list').evaluate("""list=>{
  const rc=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};
