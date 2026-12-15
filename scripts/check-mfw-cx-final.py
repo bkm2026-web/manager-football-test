@@ -41,6 +41,8 @@ def entry_metrics(p,mode):
  title=hero.locator('#mfw-entry-title')
  assert title.inner_text().replace('\n',' ').lower()=='manager football world'
  assert hero.get_attribute('data-mfw-game-identity')=='1'
+ art=hero.evaluate("""e=>{const c=getComputedStyle(e),copy=e.querySelector('.r249-hero-copy'),r=e.getBoundingClientRect(),q=copy.getBoundingClientRect(),before=getComputedStyle(e,'::before');return {image:c.backgroundImage,size:c.backgroundSize,align:c.alignItems,overlay:before.backgroundImage,inside:q.top>=r.top-1&&q.bottom<=r.bottom+1&&q.left>=r.left-1&&q.right<=r.right+1};}""")
+ assert 'mfw-match-tunnel-3d.webp' in art['image'] and art['size']=='cover' and art['align']=='flex-end' and 'linear-gradient' in art['overlay'] and art['inside'],('ENTRYART-01 welcome art',art)
  # The career container also owns a hidden backups dialog with its own h2.
  # Measure the actual entry heading, rather than both unrelated descendants.
  google=careers.locator('[data-fr02-google-entry]');assert google.count()==1
