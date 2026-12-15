@@ -1,0 +1,6 @@
+# ENTRYART-01-HOVERFIX — stable 3D artwork on desktop
+Date: 2026-12-15. Test only. Base 919416c51a1e5ba6d200aa9a0622e946544627fb.
+
+Reported: legacy artwork appears on desktop mouse-over. Source inspection found a higher-specificity Home hover background shorthand resetting the image layers and a legacy SVG fallback on the welcome hero. Removed that welcome fallback, pinned the 3D image on welcome hover/focus/active states and disabled decorative welcome transitions. Home hover now changes background color instead of resetting image layers; confirmed upcoming match artwork explicitly retains its image layers on interactive states. Founding, live pitch, other Home cards, career actions, and save data unchanged.
+
+Verification: parent changed-file SHA-256 hashes and inventory signature verified; regenerated release and hashes verified; CSS flat-rule structure and scoped selectors checked. New Node source regression and real mouse enter/leave computed-style assertions for welcome (first/returning) and Home included in existing browser matrix. Full application browser tests not run locally (network unavailable); CI and physical desktop verification remain pending. No production promotion.

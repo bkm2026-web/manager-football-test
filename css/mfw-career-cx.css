@@ -309,6 +309,7 @@ html:root body.mf-manager-only dialog.r251032-global-picker[open].mfw-cx4-settin
    Reuses the verified MATCHART asset; no new download or career behaviour. */
 html:root body.mf-manager-only #r23-entry.r251032-entry[data-mfw-entry-mode]>.mfw-entry-brand[data-mfw-game-identity]{
   background-color:#101d20!important;
+  transition:none!important;
   background-image:url('../assets/mfw-match-tunnel-3d.webp')!important;
   background-size:cover!important;
   background-repeat:no-repeat!important;
@@ -386,4 +387,11 @@ html:root body.mf-manager-only #r23-entry.r251032-entry[data-mfw-entry-mode]>.mf
   }
   html:root body.mf-manager-only #r23-entry.r251032-entry[data-mfw-entry-mode]>.mfw-entry-brand[data-mfw-game-identity] .r249-hero-copy{gap:3px!important;}
   html:root body.mf-manager-only #r23-entry.r251032-entry[data-mfw-entry-mode]>.mfw-entry-brand[data-mfw-game-identity] .mfw-entry-tagline{font-size:.68rem!important;}
+}
+
+/* ENTRYART-01-HOVERFIX: the welcome image is decorative and must never switch artwork. */
+html:root body.mf-manager-only #r23-entry.r251032-entry[data-mfw-entry-mode]>.mfw-entry-brand[data-mfw-game-identity]:is(:hover,:focus-visible,:focus-within,:active){
+  background-image:url('../assets/mfw-match-tunnel-3d.webp')!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
 }

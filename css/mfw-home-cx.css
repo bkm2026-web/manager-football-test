@@ -670,13 +670,14 @@ html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>
 }
 @media (hover:hover) and (pointer:fine) {
 html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>.mfw-cx2-home.mfw-home-studio[data-mfw-home-hierarchy][data-mfw-ucx-home]>.mfw-home-tile[data-mfw-home-tile=match]:not(:disabled):hover {
-  background:color-mix(in srgb,var(--home-accent) 10%,var(--surface)) !important;
+  background-color:color-mix(in srgb,var(--home-accent) 10%,var(--surface)) !important;
   border-color:var(--home-accent) !important;
 }
 }
 
 /* MATCHART-02: cinematic artwork only for a confirmed upcoming match. */
-html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>.mfw-cx2-home.mfw-home-studio[data-mfw-home-hierarchy][data-mfw-ucx-home]>.mfw-home-tile[data-mfw-home-tile=match][data-mfw-home-match-art=true] {
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>.mfw-cx2-home.mfw-home-studio[data-mfw-home-hierarchy][data-mfw-ucx-home]>.mfw-home-tile[data-mfw-home-tile=match][data-mfw-home-match-art=true],
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=home]>.mfw-cx2-home.mfw-home-studio[data-mfw-home-hierarchy][data-mfw-ucx-home]>.mfw-home-tile[data-mfw-home-tile=match][data-mfw-home-match-art=true]:is(:hover,:focus-visible,:focus-within,:active) {
   background-image:linear-gradient(180deg,rgba(7,21,27,.73),rgba(7,21,27,.58) 52%,rgba(7,21,27,.76)),url('../assets/mfw-match-tunnel-3d.webp') !important;
   background-size:cover,cover !important;
   background-position:center,center 56% !important;

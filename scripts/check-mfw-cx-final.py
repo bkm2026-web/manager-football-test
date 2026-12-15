@@ -34,6 +34,26 @@ def close_cpx_details(p,method):
   getattr(current.locator(':scope > .r24112-dialog-head > button'),method)()
   current.wait_for(state='hidden')
  assert p.locator('dialog[open]').count()==0,'Context route did not return to workspace'
+def assert_art_hover(p,item,label):
+ # Exercise real pointer movement, not a synthetic :hover class.
+ if not p.evaluate("()=>matchMedia('(hover:hover) and (pointer:fine)').matches"):
+  return
+ p.mouse.move(0,0)
+ def snapshot():
+  return item.evaluate("""e=>{const c=getComputedStyle(e),b=getComputedStyle(e,'::before'),a=getComputedStyle(e,'::after');return {image:c.backgroundImage,size:c.backgroundSize,position:c.backgroundPosition,before:b.backgroundImage,after:a.backgroundImage,hovered:e.matches(':hover')};}""")
+ before=snapshot()
+ assert 'mfw-match-tunnel-3d.webp' in before['image'],(label,before)
+ try:
+  item.hover()
+  hovered=snapshot()
+  assert hovered.pop('hovered'),(label,'pointer did not reach artwork')
+  before.pop('hovered')
+  assert hovered==before,(label,'artwork changed on hover',before,hovered)
+ finally:
+  p.mouse.move(0,0)
+ after=snapshot()
+ after.pop('hovered')
+ assert after==before,(label,'artwork changed on mouse leave',before,after)
 def entry_metrics(p,mode):
  entry=p.locator('#r23-entry[data-mfw-entry-mode="'+mode+'"]')
  entry.wait_for(state='visible')
@@ -43,6 +63,7 @@ def entry_metrics(p,mode):
  assert hero.get_attribute('data-mfw-game-identity')=='1'
  art=hero.evaluate("""e=>{const c=getComputedStyle(e),copy=e.querySelector('.r249-hero-copy'),r=e.getBoundingClientRect(),q=copy.getBoundingClientRect(),before=getComputedStyle(e,'::before');return {image:c.backgroundImage,size:c.backgroundSize,align:c.alignItems,overlay:before.backgroundImage,inside:q.top>=r.top-1&&q.bottom<=r.bottom+1&&q.left>=r.left-1&&q.right<=r.right+1};}""")
  assert 'mfw-match-tunnel-3d.webp' in art['image'] and art['size']=='cover' and art['align']=='flex-end' and 'linear-gradient' in art['overlay'] and art['inside'],('ENTRYART-01 welcome art',art)
+ assert_art_hover(p,hero,'ENTRYART-01 welcome '+mode)
  # The career container also owns a hidden backups dialog with its own h2.
  # Measure the actual entry heading, rather than both unrelated descendants.
  google=careers.locator('[data-fr02-google-entry]');assert google.count()==1
@@ -133,6 +154,7 @@ def uds_home_palette(p,screen):
   assert data['first'][key]==data['reference'][key],('Home first tile must match unchanged reference',key,data)
  if data['art']:
   assert 'mfw-match-tunnel-3d.webp' in data['first']['image'],data
+  assert_art_hover(p,screen.locator('[data-mfw-home-tile=match][data-mfw-home-match-art=true]'),'MATCHART-02 Home')
  else:
   assert data['first']['image']==data['reference']['image'],data
  assert all('mfw-match-tunnel-3d.webp' not in image for image in data['peers']),data

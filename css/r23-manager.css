@@ -131,7 +131,7 @@ body.mf-manager-only #r23-panel .r23-top{padding:3px 0 6px;border-bottom:1px sol
 body.mf-manager-only #r23-entry .r249-hero {
  position:relative; isolation:isolate; display:flex; align-items:center; overflow:hidden;
  padding:clamp(18px,4vw,48px); min-height:clamp(240px,30vw,360px);
- background:#0a1411 url('../assets/mfw-tunnel.svg') center right/cover no-repeat;
+ background:#0a1411 url('../assets/mfw-match-tunnel-3d.webp') center right/cover no-repeat;
  color:#f2f7ef; border:1px solid #395249; border-radius:12px;
 }
 #r23-entry .r249-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#081310f5 0%,#081310c9 32%,#08131035 70%,#08131008 100%)}
