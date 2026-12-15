@@ -192,6 +192,10 @@ def geometry_check(page, campus, decode_image=True):
         assert control.get_attribute('data-r259-open') == action
         h.in_view(h.geometry(control), action+' campus action')
         assert h.geometry(control)['height'] >= 43.9
+    rail=campus.locator('[data-mfw-campus-rail]')
+    if rail.count():
+        assert rail.locator('[data-mfw-campus-info]').count()==1
+        assert rail.evaluate("""e=>{const r=e.getBoundingClientRect(),map=e.parentElement.querySelector('.r24120-campus').getBoundingClientRect(),items=[...e.querySelectorAll('.mfw-campus-action,.mfw-cx3-campus-row')].filter(n=>n.getClientRects().length&&!n.closest('dialog:not([open])'));return e.scrollHeight<=e.clientHeight+2&&r.right<=map.left+1&&items.length===7&&items.every(n=>{const q=n.getBoundingClientRect();return q.height>=20&&q.left>=r.left-1&&q.right<=r.right+1&&q.top>=r.top-1&&q.bottom<=r.bottom+1;});}"""),'Campus rail scrolls or clips'
     assert page.evaluate('()=>document.scrollingElement.scrollWidth<=innerWidth+2 && document.scrollingElement.scrollTop===0')
     return {'image': dimensions, 'scene': h.geometry(scene), 'markers': rectangles}
 

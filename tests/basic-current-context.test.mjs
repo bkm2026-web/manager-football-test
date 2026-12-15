@@ -101,7 +101,7 @@ test('training recommendation uses the existing briefing and does not change the
 
 function competitionUI(){
  const context=vm.createContext({C,root:{MFWCalendar:B}});
- vm.runInContext("const tr=(ro,en)=>en;"+['esc','notice','stageName'].map(constantSource).join('\n')+'\n'+['competitionButton','competitionUnavailable','cc3Stages','cc3Bracket','globalGroupTables','cc3CupVisual','cc3Legend','cc3Zone','cc2Window','cc4CupFixtureKey','cc4CupRoundMap','cc4CalendarDestination'].map(functionSource).join('\n')+'\n'+
+ vm.runInContext("const tr=(ro,en)=>en;"+['esc','notice','stageName'].map(constantSource).join('\n')+'\n'+['competitionButton','competitionUnavailable','competitionSortRecord','cc3Stages','cc3Bracket','globalGroupTables','cc3CupVisual','cc3Legend','cc3Zone','cc2Window','cc4CupFixtureKey','cc4CupRoundMap','cc4CalendarDestination'].map(functionSource).join('\n')+'\n'+
  'globalThis.visual={cc3Stages,cc3Bracket,globalGroupTables,cc3CupVisual,cc3Legend,cc3Zone,cc2Window,cc4CupFixtureKey,cc4CupRoundMap,cc4CalendarDestination,stageName}',context);
  return context.visual;
 }

@@ -43,6 +43,8 @@ def staff_geometry(d):
   assert all(b['height']>=43.9 for b in r['buttons']),r
   if i:assert data['rows'][i-1]['box']['bottom']<=a['top']+1,data
  assert len(set(r['role'] for r in data['rows']))==3,data
+ if body.locator('[data-mfw-staff-sorted]').count():
+  assert body.locator('[data-mfw-staff-sort]').evaluate_all('es=>es.map(e=>e.dataset.mfwStaffSort)')==['name','level','cost']
  for role in roles.all():
   target=role.locator('[data-r23-act="club-invest"]:enabled')
   if target.count():

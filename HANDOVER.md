@@ -1,3 +1,7 @@
+# UCX-04 — Campus, Staff & Academy CX
+
+Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-UCX-04-CAMPUS-STAFF-ACADEMY-CX.md). Compact Academy and Campus rails, sortable junior and staff views; fixed two earlier test integration errors. Three isolated checks passed; integrated and physical-device verification pending. Match unchanged. Test only.
+
 # UCX-03 — Inbox Center CX
 
 Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-UCX-03-INBOX-CX.md). Compact inbox rail with real counts, sortable Date/Message/Status, preserved explicit read actions. Three isolated checks passed; integrated and physical-device acceptance pending. Match unchanged. Test only.

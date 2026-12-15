@@ -431,24 +431,36 @@ try:
     report['checks'].append({'screen':lang+'-cc1','primary':3,'readOnly':True})
     nav(p,'club');host=p.locator('[data-r251032-pages="club:workspace"]')
     rail=host.locator(':scope > .r251032-section-rail')
-    assert rail.locator('.r251032-page-nav:visible').count()==0
-    rail.locator(':scope > .mfw128-shortcut').tap()
-    menu=p.locator('dialog[data-mfw-cx1-menu="sections"][open]');menu.wait_for()
-    assert menu.locator('[data-mfw128-option="club:section:r252-academy"]').count()==1
+    if host.get_attribute('data-mfw-center-rail'):
+     assert rail.locator('.r251032-page-nav:visible').count()==1
+     assert rail.locator(':scope > .mfw128-shortcut:visible').count()==0
+     source=rail.locator('[data-r251032-page-button="club:section:r252-academy"]')
+     assert source.is_visible()
+     p.screenshot(path=str(out.parent/(lang+'-cx1-club-menu.png')))
+     source.tap()
+    else:
+     assert rail.locator('.r251032-page-nav:visible').count()==0
+     rail.locator(':scope > .mfw128-shortcut').tap()
+     menu=p.locator('dialog[data-mfw-cx1-menu="sections"][open]');menu.wait_for()
+     assert menu.locator('[data-mfw128-option="club:section:r252-academy"]').count()==1
+     p.screenshot(path=str(out.parent/(lang+'-cx1-club-menu.png')))
+     menu.locator('[data-mfw128-option="club:section:r252-academy"]').tap()
+     menu.wait_for(state='hidden')
     assert host.locator('[data-r251032-page-button="club:section:r2482-finance-link"]').count()==0
-    p.screenshot(path=str(out.parent/(lang+'-cx1-club-menu.png')))
-    menu.locator('[data-mfw128-option="club:section:r252-academy"]').tap()
-    menu.wait_for(state='hidden')
     academy=visible(p,'#r252-academy');academy.wait_for()
     assert host.evaluate('e=>e.classList.contains("mfw-rule3-academy-active")')
     assert p.locator('.r251032-career-rail:visible').count()==0
     assert host.locator('.r251032-section-rail:visible').count()==0
     tabs=academy.locator('[data-r251032-pages="academy:workspace"] > nav')
-    assert tabs.get_attribute('aria-orientation')=='horizontal'
+    compact=academy.locator('[data-mfw-academy-cx]').count()>0
+    assert tabs.get_attribute('aria-orientation')==('vertical' if compact else 'horizontal')
     assert tabs.locator('button').count()==3
     rects=[h.geometry(b) for b in tabs.locator('button').all()]
-    for g in rects:h.in_view(g,'academy tab');assert g['height']>=43.9
-    assert max(g['top'] for g in rects)-min(g['top'] for g in rects)<=2
+    for g in rects:h.in_view(g,'academy tab');assert g['height']>=(24 if compact else 43.9)
+    if compact:
+     assert max(g['left'] for g in rects)-min(g['left'] for g in rects)<=2
+     assert tabs.evaluate("""e=>e.scrollHeight<=e.clientHeight+2&&[...e.children].every(b=>{const r=e.getBoundingClientRect(),q=b.getBoundingClientRect();return q.top>=r.top-1&&q.bottom<=r.bottom+1&&q.right<=r.right+1;})"""),'Academy rail clips'
+    else:assert max(g['top'] for g in rects)-min(g['top'] for g in rects)<=2
     assert academy.locator('.mfw111-youth-list [data-r252-player]').count()==18
     tabs.locator('[data-r251032-page-button="league"]').tap()
     league=academy.locator('.mfw111-youth-standings:visible');league.wait_for()
@@ -463,9 +475,24 @@ try:
     assert initial['top']==0 and initial['max']>0 and initial['outer']==0,initial
     assert initial['ratio']>=.70,initial
     assert initial['fullyVisible']>=(3 if he<=292 else 4),initial
+    if compact:
+     assert scroll.locator('[data-mfw-comp-sort]').evaluate_all('es=>es.map(e=>e.dataset.mfwCompSort)')==['name','role','age','ovr','pot','apps','gains','focus']
+     original=scroll.locator('[data-r252-player]').evaluate_all('es=>Object.fromEntries(es.map(e=>[e.dataset.r252Player,e.dataset.mfwCompRecord]))')
+     for field in ('age','ovr','pot','apps','gains'):
+      b=scroll.locator('[data-mfw-comp-sort="'+field+'"]')
+      for _ in range(2):
+       b.tap()
+       direction=b.get_attribute('data-mfw-trx-direction')
+       values=scroll.locator('[data-r252-player]').evaluate_all('(es,k)=>es.map(e=>JSON.parse(e.dataset.mfwCompRecord)[k])',field)
+       assert values==sorted(values,reverse=direction=='desc'),(field,direction,values)
+     assert scroll.locator('[data-r252-player]').evaluate_all('es=>Object.fromEntries(es.map(e=>[e.dataset.r252Player,e.dataset.mfwCompRecord]))')==original
+     assert raw(p)==before
+     initial=scroll_metrics(scroll)
     assert academy.locator('.mfw-rule3-player-details[open]').count()==0
     assert academy.locator('[data-r23-act="academy-promote"]:visible').count()==0
-    assert academy.locator('.mfw-rule3-academy-head').bounding_box()['y']==rects[0]['top'] or abs(academy.locator('.mfw-rule3-academy-head').bounding_box()['y']-rects[0]['top'])<=2
+    if compact:
+     assert academy.locator('.mfw-rule3-academy-head').bounding_box()['y']<rects[0]['top']
+    else:assert abs(academy.locator('.mfw-rule3-academy-head').bounding_box()['y']-rects[0]['top'])<=2
     p.screenshot(path=str(out.parent/(lang+'-academy.png')))
     touch_swipe(ctx,p,scroll,'down')
     p.wait_for_function('document.querySelector(".mfw-rule3-player-scroll").scrollTop>0')
