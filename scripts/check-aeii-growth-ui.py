@@ -15,6 +15,81 @@ def ok(label):report['checks'].append(label);print('PASS '+label,flush=True);sav
 def raw(p):return p.evaluate('keys=>keys.map(k=>localStorage.getItem(k))',h.SLOT_KEYS)
 def snapshot(p):return p.evaluate('k=>MFR23Career.unpack(localStorage.getItem(k))',h.SLOT_KEYS[0])
 def nav(p,tab):navigate(p,tab,'click')
+
+# FLOW-02B: use the actual top-bar control, dialog and saved actions at two
+# landscape sizes. The synthetic save is isolated; no physical-device claim.
+def flow_check(browser, lang, width, height, touch):
+ ctx=browser.new_context(viewport={'width':width,'height':height},has_touch=touch,is_mobile=touch,service_workers='block',reduced_motion='reduce')
+ ctx.route('**/*',lambda route:route.abort())
+ p=h.boot(ctx,root,report['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':'compact'})
+ p.set_default_timeout(30000)
+ method='tap' if touch else 'click'
+ def press(control):getattr(control,method)()
+ def choose(n):
+  d=p.locator('dialog[data-mfw-flow-dialog][open]')
+  d.wait_for()
+  g=h.geometry(d);h.in_view(g,'FLOW-02 dialog')
+  assert g['overflowX']<=2 and g['overflowY']<=2,g
+  for x in d.locator('.mfw-flow-choice > button, .mfw-flow-count select').all():
+   bounds=h.geometry(x);h.in_view(bounds,'FLOW-02 choice')
+   assert bounds['height']>=28 and bounds['width']>=44,bounds
+  if n==1:press(d.locator('[data-mfw-flow-count="1"]'))
+  else:
+   d.locator('[data-mfw-flow-count-select]').select_option(str(n))
+   press(d.locator('[data-mfw-flow-count="many"]'))
+  d.wait_for(state='hidden',timeout=120000)
+  p.locator('[data-mfw-flow-receipt]:visible').wait_for(timeout=120000)
+  assert p.locator('#r23-panel .r23-error:visible').count()==0
+ try:
+  p.evaluate("""keys=>{const C=MFR23Career,make=version=>C.createCurrent({country:'AND',manager:'QA',name:'Flow QA',seed:42,color:'#15803d',inauguralWorldVersion:1,...(version?{nationalBlockVersion:version,globalCapitalVersion:1,globalEconomyVersion:1}:{})});let a=make(0),b=make(5);
+   while(!C.fixture(a))a=C.commandCurrent(C.commandCurrent(a,{type:'bye'}),{type:'next'});
+   for(let i=0;i<120&&C.progression(b).action.type!=='world-next';i++){const step=C.simulationStep(b);if(!step.action)throw Error('missing AI event');b=C.commandCurrent(b,step.action);}
+   if(C.progression(b).action.type!=='world-next')throw Error('missing AI event');
+   localStorage.setItem(keys[0],C.pack(a));localStorage.setItem(keys[1],C.pack(b));window.dispatchEvent(new StorageEvent('storage',{key:null}));}""",h.SLOT_KEYS)
+  # Normal careers also get the selector; no automatic calendar migration.
+  press(p.locator('#r23-entry [data-r23-slot="1"]'))
+  p.locator('[data-mfw-home-studio]:visible').wait_for()
+  before=raw(p)
+  top=p.locator('.r24120-continue[data-mfw-flow-open]:visible')
+  press(top)
+  d=p.locator('dialog[data-mfw-flow-dialog][open]');d.wait_for()
+  assert d.locator('.mfw-flow-choice').count()==3
+  p.screenshot(path=str(out.parent/f'flow02-{lang}-{width}x{height}.png'))
+  press(d.locator('[data-r23-act="career-flow-close"]'));d.wait_for(state='hidden')
+  assert raw(p)==before
+  press(top);d.wait_for()
+  press(d.locator('[data-r23-act="career-flow-play"]'))
+  p.locator('[data-r2482-screen="match"]:visible').wait_for()
+  assert raw(p)==before
+  # The same controls work from Match, without altering the approved pitch.
+  n=3 if touch else 10
+  expected=p.evaluate("""([key,n])=>{const C=MFR23Career;let s=C.unpack(localStorage.getItem(key)),done=0;for(let i=0;i<64&&done<n;i++){const step=C.simulationStep(s);if(!step.action)break;s=C.commandCurrent(s,step.action);done+=step.count;}if(done!==n)throw Error('fixture too short');return C.pack(s);}""",[h.SLOT_KEYS[0],n])
+  press(p.locator('.r24120-continue[data-mfw-flow-open]:visible'));choose(n)
+  assert raw(p)[0]==expected and raw(p)[1:]==before[1:]
+  ok(lang+': FLOW-02 actual '+str(n)+'-round simulation and manual preparation at '+str(width)+'x'+str(height))
+  # Reopen the second fixture in a fresh page using the untouched packed slot.
+  ctx.close()
+  ctx=browser.new_context(viewport={'width':width,'height':height},has_touch=touch,is_mobile=touch,service_workers='block',reduced_motion='reduce')
+  ctx.route('**/*',lambda route:route.abort())
+  p=h.boot(ctx,root,report['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':'compact',h.SLOT_KEYS[0]:before[1]})
+  p.set_default_timeout(30000)
+  press(p.locator('#r23-entry [data-r23-slot="1"]'))
+  p.locator('[data-mfw-home-studio]:visible').wait_for()
+  press(p.locator('.r24120-continue[data-mfw-flow-open]:visible'))
+  d=p.locator('dialog[data-mfw-flow-dialog][open]');d.wait_for()
+  assert d.locator('.mfw-flow-choice').count()==2
+  assert d.locator('[data-r23-act="career-flow-play"]').count()==0
+  choose(10)
+  s=snapshot(p);assert s['journey']['season']==1
+  end=p.locator('[data-mfw-flow-next-kind="season"]:visible');end.wait_for()
+  assert end.locator('[data-mfw-career-progression] button').count()==1
+  assert end.locator('[data-r23-act="season"]').count()==1
+  p.screenshot(path=str(out.parent/f'flow02-season-{lang}-{width}x{height}.png'))
+  press(end.locator('[data-r23-act="season"]'))
+  p.wait_for_function('k=>MFR23Career.seasonNumber(MFR23Career.unpack(localStorage.getItem(k)))===2',arg=h.SLOT_KEYS[0],timeout=120000)
+  ok(lang+': FLOW-02 AI-only progression stops before rollover and explicit Start season works')
+ finally:ctx.close()
+
 try:
  with sync_playwright() as pw:
   b=pw.chromium.launch(executable_path=os.environ.get('MF_CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
@@ -133,6 +208,8 @@ try:
     ok(lang+': applied actual training recommendation and returned to match without mandatory tasks')
     p.screenshot(path=str(out.parent/('stage1-'+lang+'.png')))
    finally:ctx.close()
+  flow_check(b,'ro',800,360,True)
+  flow_check(b,'en',1366,768,False)
   b.close()
  assert not report['errors'],report['errors']
  report['status']='PASS'

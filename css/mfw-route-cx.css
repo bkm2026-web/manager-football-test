@@ -460,3 +460,58 @@ html:root body.mf-manager-only #r23-panel .mfw-cc2-panel[data-mfw-world-chronolo
   min-height:27px;font-size:.71rem;padding:1px 5px;
  }
 }
+
+/* FLOW-02: isolated career-pace chooser; the Home grid and Match 2D stay intact. */
+#r23-panel dialog.mfw-flow-dialog{
+ position:fixed;inset:0;height:max-content;box-sizing:border-box;width:min(760px,calc(100vw - 28px));max-width:calc(100vw - 28px);
+ max-height:calc(100dvh - 24px);overflow:auto;padding:16px;margin:auto;
+ color:var(--mfw-uds-text,#e6eef7);background:var(--mfw-uds-surface,#172333);
+ border:1px solid var(--mfw-uds-edge,#3d536c);border-radius:16px;box-shadow:0 12px 48px #0008;
+}
+#r23-panel dialog.mfw-flow-dialog:not([open]){display:none!important}
+#r23-panel dialog.mfw-flow-dialog::backdrop{background:rgba(5,12,22,.72)}
+#r23-panel .mfw-flow-dialog header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 0 12px}
+#r23-panel .mfw-flow-dialog h2{margin:0 0 4px;font-size:1.15rem;line-height:1.2}
+#r23-panel .mfw-flow-dialog header p{margin:0 0 4px;font-size:.8rem;color:var(--mfw-uds-muted,#b4c4d6)}
+#r23-panel .mfw-flow-dialog header b{display:block;font-size:.9rem;overflow-wrap:anywhere}
+#r23-panel .mfw-flow-dialog header>.r23-btn{min-width:40px;min-height:40px;font-size:1.3rem;flex:0 0 auto}
+#r23-panel .mfw-flow-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#r23-panel .mfw-flow-choice{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:10px;border:1px solid var(--mfw-uds-divider,#35465c);border-radius:12px;background:var(--mfw-uds-soft,#23354a)}
+#r23-panel .mfw-flow-choice>.r23-btn{width:100%;min-height:44px;white-space:normal;line-height:1.15;padding:6px;box-sizing:border-box}
+#r23-panel .mfw-flow-choice small,#r23-panel .mfw-flow-note,#r23-panel .mfw-flow-status{font-size:.77rem;line-height:1.25;color:var(--mfw-uds-muted,#b4c4d6)}
+#r23-panel .mfw-flow-count{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:.77rem}
+#r23-panel .mfw-flow-count select{min-width:48px;min-height:30px;padding:3px;color:inherit;background:var(--mfw-uds-surface,#172333);border:1px solid var(--mfw-uds-divider,#35465c);border-radius:6px}
+#r23-panel .mfw-flow-note{margin:10px 0 0}
+#r23-panel .mfw-flow-status{margin:4px 0 0;min-height:1.25em}
+@media (orientation:landscape) and (max-height:500px){
+ #r23-panel dialog.mfw-flow-dialog{padding:10px;max-height:calc(100dvh - 12px)}
+ #r23-panel .mfw-flow-dialog header{margin-bottom:6px}
+ #r23-panel .mfw-flow-options{gap:6px}
+ #r23-panel .mfw-flow-choice{padding:6px;gap:5px}
+ #r23-panel .mfw-flow-dialog h2{font-size:1rem}
+ #r23-panel .mfw-flow-note{margin-top:6px}
+}
+@media (max-width:460px) and (orientation:portrait){#r23-panel .mfw-flow-options{grid-template-columns:minmax(0,1fr)}}
+
+/* FLOW-02B: only two choices for AI-only events; a compact rollover summary. */
+#r23-panel dialog.mfw-flow-dialog[open]{display:block}
+#r23-panel .mfw-flow-options[data-mfw-flow-choices="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#r23-panel .mfw-flow-end{min-width:0;margin-top:8px;padding:8px;border:1px solid var(--mfw-uds-divider,var(--line));border-radius:var(--mfw-uds-panel-radius,12px);background:var(--mfw-uds-soft,var(--surface))}
+#r23-panel .mfw-flow-end-caption{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;margin-bottom:6px;font-size:.82rem;line-height:1.2}
+#r23-panel .mfw-flow-end-caption b{overflow-wrap:anywhere}
+#r23-panel .mfw-flow-end-caption small{flex:0 0 auto;color:var(--mfw-uds-muted,var(--muted))}
+#r23-panel .mfw-flow-end [data-mfw-career-progression]{margin:0;gap:6px;flex-wrap:wrap}
+#r23-panel .mfw-flow-season-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:6px 0}
+#r23-panel .mfw-flow-season-kpis>div{min-width:0;padding:7px 8px;display:grid;gap:3px;background:var(--mfw-uds-soft,var(--surface));border:1px solid var(--mfw-uds-divider,var(--line));border-radius:var(--mfw-uds-control-radius,9px)}
+#r23-panel .mfw-flow-season-kpis small{color:var(--mfw-uds-muted,var(--muted));font-size:.74rem;line-height:1.15}
+#r23-panel .mfw-flow-season-kpis b{font-size:1.2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+#r23-panel .mfw-flow-season-detail{margin:6px 0;font-size:.8rem;line-height:1.3}
+@media (orientation:landscape) and (max-height:500px){
+ #r23-panel .mfw-flow-end{padding:5px;margin-top:5px}
+ #r23-panel .mfw-flow-end-caption{margin-bottom:4px;font-size:.72rem}
+ #r23-panel .mfw-flow-season-kpis{gap:4px;margin:4px 0}
+ #r23-panel .mfw-flow-season-kpis>div{padding:4px 6px}
+ #r23-panel .mfw-flow-season-kpis b{font-size:1rem}
+ #r23-panel .mfw-flow-season-detail{margin:4px 0;font-size:.72rem}
+}
+@media (max-width:460px) and (orientation:portrait){#r23-panel .mfw-flow-options[data-mfw-flow-choices="2"]{grid-template-columns:minmax(0,1fr)}}
