@@ -114,7 +114,12 @@ try:
     manage=p.locator('.r251032-manage')
     manage.wait_for()
     assert manage.locator('[data-mfw-cx4-manage-list] > article').count()==4
-    assert manage.locator('[data-mfw-cx4-manage-list]').evaluate('e=>getComputedStyle(e).flexDirection')=='column'
+    assert manage.get_attribute('data-mfw-ucx-career') is not None
+    assert manage.locator('[data-mfw-ucx-action]').evaluate_all('es=>es.map(e=>e.dataset.mfwUcxAction)')==['export','cloud','restart','delete']
+    assert manage.locator('[data-mfw-ucx-google]').is_visible()
+    assert manage.locator('[data-mfw-cx4-manage-list]').evaluate("""e=>{const r=e.closest('.r251032-pages-body').getBoundingClientRect();return [...e.querySelectorAll('article > button')].every(b=>{const q=b.getBoundingClientRect();return q.height>=43.9&&q.top>=r.top-1&&q.bottom<=r.bottom+1&&q.left>=r.left-1&&q.right<=r.right+1;});}"""),'Career actions must fit without scrolling'
+    assert manage.locator('.r251032-section-rail').evaluate('e=>e.scrollHeight<=e.clientHeight+2'),'Career rail must fit'
+    assert manage.locator('[data-r251032-page-button]').count()<=3
     p.screenshot(path=str(out.parent/(lang+'-cx4-manage.png')))
     p.locator('#r23-panel > .r23-top [data-r23-act="close"]').tap()
     assert raw(p)==before

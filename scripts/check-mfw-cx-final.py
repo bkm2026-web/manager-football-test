@@ -614,6 +614,17 @@ try:
       getattr(p.locator('#r23-entry [data-r23-manage-slot="1"]'),method)()
       manage=p.locator('[data-r251032-pages="manage"]')
       manage.wait_for()
+      assert manage.locator('[data-r251032-page-button]').count()<=3
+      section(p,manage.locator('[data-r251032-page-button="overview"]'),method)
+      google=manage.locator('[data-mfw-ucx-google]')
+      assert google.is_visible()
+      assert manage.locator('[data-r251032-page="storage"]').is_hidden()
+      getattr(google,method)()
+      cloud=p.locator('dialog[data-fr02-google][open]')
+      cloud.wait_for()
+      getattr(cloud.locator('[data-fr02-google-back]'),method)()
+      cloud.wait_for(state='hidden')
+      assert raw(p)==before
       section(p,manage.locator('[data-r251032-page-button="storage"]'),method)
       check=manage.locator('[data-ax14-copy-check]:visible')
       check.wait_for()
