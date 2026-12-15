@@ -223,6 +223,17 @@ def screen_metrics(p,key):
   info['homeCardRadius']=radius
   info['ucxHome']=ucx_home_metrics(p,screen)
   info['homePalette']=uds_home_palette(p,screen)
+ if key=='match':
+  board=screen.locator(':is(.mfw126-prematch,.mfw-rule3-prematch) > .r24102-board:not(.mfw109-board):visible')
+  assert board.count()==1,'Expected the native pre-match board'
+  image=board.evaluate("""async e=>{
+   const style=getComputedStyle(e),url=new URL('assets/mfw-match-tunnel-3d.webp',document.baseURI);
+   const img=new Image();img.src=url.href;await img.decode();
+   return {background:style.backgroundImage,position:style.backgroundPosition,width:img.naturalWidth,height:img.naturalHeight};
+  }""")
+  assert 'mfw-match-tunnel-3d.webp' in image['background'] and image['width']==1440 and image['height']==810,('MATCHART-01 pre-match image',image)
+  info['matchArt']=image
+  assert p.locator('.mfw109-field-wrap:visible').count()==0
  if key=='market':
   shortcut=screen.locator(':scope > .r251032-market-rail > .mfw128-shortcut')
   if shortcut.is_visible():
@@ -573,7 +584,7 @@ try:
        case['cpx05ClubTracks']=tracks.evaluate_all("es=>es.map(e=>[e.dataset.cpxProgressTrack,Number(e.dataset.count),Number(e.dataset.next)])")
       if 'desktopUsefulShare' in metrics:
        print('DESKTOP CONTENT',theme,lang,f'{w}x{he}',key,'listPct',round(100*metrics['list']['areaRatio'],1),'listAndProfilePct',round(100*metrics['desktopUsefulShare'],1),flush=True)
-      if (kind=='desktop' and key!='match') or (kind=='mobile' and key in ['home','squad','market'] and theme in ['classic','compact']):
+      if kind=='desktop' or (kind=='mobile' and key in ['home','match','squad','market'] and theme in ['classic','compact']):
        p.screenshot(path=str(out.parent/f'{theme}-{kind}-{lang}-{w}x{he}-{key}.png'))
      if kind=='desktop':
       styles={m['screen']:m['desktopNavStyle'] for m in case['screens']}

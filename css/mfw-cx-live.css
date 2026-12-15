@@ -3621,3 +3621,11 @@ html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=financ
   font-variant-numeric:tabular-nums !important;
   color:var(--mfw-uds-text) !important;
 }
+
+/* MATCHART-01: dedicated 3D pre-match backdrop. Founder, live pitch, routes and geometry unchanged. */
+html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=match] :is(.mfw126-prematch,.mfw-rule3-prematch) > .r24102-board:not(.mfw109-board) {
+  background-image: linear-gradient(180deg,rgba(7,21,27,.56),rgba(7,21,27,.36) 52%,rgba(7,21,27,.60)),url('../assets/mfw-stadium-signage.svg'),url('../assets/mfw-match-tunnel-3d.webp') !important;
+  background-size: cover,cover,cover !important;
+  background-position: center,center 50%,center 56% !important;
+  background-repeat: no-repeat !important;
+}
