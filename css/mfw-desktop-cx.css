@@ -56,11 +56,12 @@ html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-m
   box-shadow:none !important;
 }
 html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=home],[data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages])>.r251032-career-rail .r251032-rail-item:is([aria-selected=true],[aria-pressed=true],[aria-current=page]) {
-  background:var(--mfw-uds-accent) !important;
-  color:var(--mfw-uds-on-accent) !important;
+  /* Match is the approved reference; keep its existing bottom-accent ::before. */
+  background:var(--mfw-modern-selected) !important;
+  color:var(--ink) !important;
   border-color:transparent !important;
-  box-shadow:none !important;
-  font-weight:var(--mfw-uds-active-weight) !important;
+  box-shadow:inset 0 0 0 1px var(--mfw-modern-ring) !important;
+  font-weight:650 !important;
 }
 html:root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual]:is([data-mfw-visual-section=home],[data-mfw-visual-section=squad],[data-mfw-visual-section=market],[data-mfw-visual-section=finance],[data-mfw-visual-section=table],[data-mfw-visual-section=club],[data-mfw-visual-section=messages])>.r251032-career-rail .r251032-rail-item:is([aria-selected=true],[aria-pressed=true],[aria-current=page]) :is(svg,.r251032-icon) {
   color:inherit !important;

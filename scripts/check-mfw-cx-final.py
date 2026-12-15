@@ -152,6 +152,19 @@ def ucx_home_metrics(p,screen):
   assert all(q['h']>=43.9 and q['w']>=43.9 for q in data['items'] if q['key']!='priorities'),('UDS-03 Home native destination targets',data)
   assert all(q['h']>=23 for q in data['controls']),('UCX-05 usable compact priority actions',data)
  return data
+def desktop_nav_style(p,shell):
+ # Measure the actual active main-nav face and its existing inset bottom accent.
+ # Match is the reference, not a second style that is normalized to the others.
+ if p.evaluate("()=>!['desktop','desktop-wide'].includes(document.documentElement.dataset.mfwLayout)"):
+  return None
+ p.mouse.move(0,0)
+ nav=shell.locator(':scope > .r251032-career-rail .r251032-main-nav [aria-current="page"]')
+ assert nav.count()==1,'Expected one active native main navigation item'
+ return nav.evaluate("""n=>{
+  const c=getComputedStyle(n),b=getComputedStyle(n,'::before');
+  const icon=n.querySelector('svg');
+  return {face:{background:c.backgroundColor,image:c.backgroundImage,color:c.color,radius:c.borderTopLeftRadius,border:c.borderTopColor,shadow:c.boxShadow,weight:c.fontWeight},accent:{content:b.content,background:b.backgroundColor,shadow:b.boxShadow,radius:b.borderTopLeftRadius,top:b.top,right:b.right,bottom:b.bottom,left:b.left},iconColor:icon?getComputedStyle(icon).color:null};
+ }""")
 def desktop_visual_metrics(p,shell,key):
  # Desktop must actually use the same visual tokens as the management UX.
  # Match and Home content geometry are not altered by the desktop stylesheet.
@@ -170,9 +183,9 @@ def desktop_visual_metrics(p,shell,key):
  for name in ('header','rail'):
   q=data[name]
   assert q['background']==data['surface'] and q['image']=='none' and q['radius']==data['radius'],('Desktop shared shell design',key,name,data)
- for name in ('continue','active'):
-  q=data[name]
-  assert q is not None and q['background']==data['accent'] and q['color']==data['onAccent'] and q['image']=='none' and q['radius']==data['controlRadius'],('Desktop primary/active design',key,name,data)
+ q=data['continue']
+ assert q is not None and q['background']==data['accent'] and q['color']==data['onAccent'] and q['image']=='none' and q['radius']==data['controlRadius'],('Desktop primary action design',key,data)
+ assert data['active'] is not None,('Desktop active section missing',key)
  assert data['railFit'],('Desktop navigation clipping',key,data)
  for q in data['secondary']:
   assert q['background']==data['surface'] and q['image']=='none' and q['radius']==data['radius'],('Desktop secondary design',key,q,data)
@@ -198,6 +211,7 @@ def screen_metrics(p,key):
   fill=shell.evaluate("""e=>{const panel=e.closest('#r23-panel'),style=getComputedStyle(panel),available=panel.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),width=e.getBoundingClientRect().width;return {available,width,gap:available-width};}""")
   assert abs(fill['gap'])<=4,('Desktop shell does not fill the panel',key,fill)
   info['desktopShellFit']=fill
+  info['desktopNavStyle']=desktop_nav_style(p,shell)
   info['desktopVisual']=desktop_visual_metrics(p,shell,key)
  info['controlGeometry']=control_geometry(p,screen)
  assert not info['controlGeometry']['occluded'],('Overlapping active controls',key,info['controlGeometry'])
@@ -561,6 +575,14 @@ try:
        print('DESKTOP CONTENT',theme,lang,f'{w}x{he}',key,'listPct',round(100*metrics['list']['areaRatio'],1),'listAndProfilePct',round(100*metrics['desktopUsefulShare'],1),flush=True)
       if (kind=='desktop' and key!='match') or (kind=='mobile' and key in ['home','squad','market'] and theme in ['classic','compact']):
        p.screenshot(path=str(out.parent/f'{theme}-{kind}-{lang}-{w}x{he}-{key}.png'))
+     if kind=='desktop':
+      styles={m['screen']:m['desktopNavStyle'] for m in case['screens']}
+      ref=styles['match']
+      assert ref is not None and len(styles)==8,styles
+      assert ref['accent']['shadow']!='none' and ref['face']['shadow']!='none',('Match reference lost its ring or lower accent',ref)
+      for section,style in styles.items():
+       assert style==ref,('Desktop main nav must match unmodified Match reference',section,style,ref)
+      case['desktopMainNavMatchParity']=True
      if i in (0,1):
       navigate(p,'squad',method)
       if p.locator('[data-mfw-sqx]').count():
