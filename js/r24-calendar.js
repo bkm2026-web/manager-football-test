@@ -13,6 +13,45 @@ const globalCalendar=(s,y=season(s))=>Number.isSafeInteger(s.globalGovernanceFro
 const worldEdition=(s,y=season(s))=>globalCalendar(s,y)&&(y-s.continentalGovernanceFromSeason+1)%4===0;
 const seededCalendar=(s,y=season(s))=>Number.isSafeInteger(s.calendarGovernanceFromSeason)&&y>=s.calendarGovernanceFromSeason;
 function leagueLastDay(s,y=season(s)){const length=y===season(s)?s.schedule.length:2*((s.journey?.history[y-1]?.clubs||0)+(s.journey?.history[y-1]?.clubs||0)%2-1);if(length<=0)return null;return (y-1)*SEASON_DAYS+1+leagueOffset(s,y)+(length-1)*leagueStep({schedule:{length}});}
+// WLIVE-12B.1: versioned interleaved sporting windows. Pure planning contract;
+// existing clock/cupDate and saves retain exact semantics until activation.
+const INTERLEAVED_VERSION=2,INTERLEAVED_LEAGUE_CAPACITY=74,INTERLEAVED_MIN_GAP=3;
+function interleavedSeasonPlan(year,leagueRounds,world=false){
+ if(!Number.isSafeInteger(year)||year<1||year>Math.floor(Number.MAX_SAFE_INTEGER/SEASON_DAYS)||!Number.isSafeInteger(leagueRounds)||leagueRounds<2||leagueRounds>INTERLEAVED_LEAGUE_CAPACITY||typeof world!=='boolean')throw Error('interleavedCalendar');
+ const offset=(year-1)*SEASON_DAYS,start=year===1?1:6,end=309;
+ const after=new Map([[12,'national'],[18,'continental'],[24,'continental'],[30,'continental'],[36,'national'],[42,'continental'],[48,'continental'],[54,'continental'],[60,'continental'],[66,'national']]);
+ const slots=[],national=[],continental=[],leagueSlots=[];
+ for(let i=1;i<=INTERLEAVED_LEAGUE_CAPACITY;i++){slots.push('league');if(after.has(i))slots.push(after.get(i));}
+ for(const [i,kind] of slots.entries()){
+  const day=offset+start+Math.floor(i*(end-start)/(slots.length-1));
+  (kind==='league'?leagueSlots:kind==='national'?national:continental).push(day);
+ }
+ // All divisions start/end together; smaller divisions use shared slots.
+ const league=Array.from({length:leagueRounds},(_,i)=>leagueSlots[Math.floor(i*(leagueSlots.length-1)/(leagueRounds-1))]);
+ const absolute=days=>days.map(d=>offset+d);
+ return {version:INTERLEAVED_VERSION,season:year,minGap:INTERLEAVED_MIN_GAP,league,
+  'national-super':year===1?[]:absolute([1]),national,
+  elite:continental.slice(),federation:continental.slice(),horizon:continental.slice(),regional:continental.slice(),
+  super:absolute([313]),intercontinental:absolute([317,321,325]),
+  'club-world':world?absolute([330,335,340,345,350,355,360]):[]};
+}
+// Merge explicitly admitted competitions. Cursors count settled rounds,
+// including a league bye. Eligibility, draws and transactions belong to caller.
+function nextInterleavedRound(plan,cursors){
+ if(plan?.version!==INTERLEAVED_VERSION||!Array.isArray(cursors)||cursors.filter(c=>c?.kind==='league').length!==1)throw Error('interleavedCursor');
+ const used=new Set(),days=new Set(),kinds=['league','national-super','national','elite','federation','horizon','regional','super','intercontinental','club-world'];
+ let next=null;
+ for(const c of cursors){
+  if(!c||!kinds.includes(c.kind)||used.has(c.kind)||!Array.isArray(plan[c.kind])||!Number.isSafeInteger(c.total)||c.total<1||c.total>plan[c.kind].length||c.kind==='league'&&c.total!==plan.league.length||!Number.isSafeInteger(c.played)||c.played<0||c.played>c.total)throw Error('interleavedCursor');
+  used.add(c.kind);
+  for(const day of plan[c.kind].slice(0,c.total)){if(days.has(day))throw Error('interleavedCollision');days.add(day);}
+  if(c.played===c.total)continue;
+  const event={kind:c.kind,round:c.played+1,day:plan[c.kind][c.played]};
+  if(!next||event.day<next.day)next=event;
+ }
+ return next;
+}
+
 // Calendar slot offset from the last league round. Historic editions retain
 // their exact dates. In new world editions use three-day minimum gaps and
 // allocate available extra days to the end of the sequence (final stages).
@@ -84,5 +123,5 @@ function competitionDeferred(s,day,comp){const a=s.basic.availability,q=s.regist
 function serviceDeferred(s,day=clock(s).day,comp=clock(s).competition){const r=s.registrationBasic;if(!r)return;if(s.basicEdition){competitionDeferred(s,day,comp);return;}const a=s.basic.availability,q=r.deferred;const known=new Set();for(const t of [...s.teams,...(s.journey?.inactive||[])]){if(!t.players)continue;for(const p of t.players)known.add(p.id);for(const role of Object.keys(minimum)){const ps=t.players.filter(p=>p.role===role).sort((x,y)=>x.id.localeCompare(y.id));const active=ps.filter(p=>a[p.id]&&(a[p.id].until>day||categories.some(c=>a[p.id][c])));if(active.length>1){const injured=active.filter(p=>a[p.id].until>day);if(injured.length>1)throw Error('registrationInjuryConflict');const keep=injured[0]||active[0];for(const p of active.filter(p=>p!==keep)){const v=a[p.id],pending=q[p.id]??={league:0,national:0,international:0};for(const c of categories)if(v[c])pending[c]++;delete a[p.id];}}if(!ps.some(p=>a[p.id]&&(a[p.id].until>day||categories.some(c=>a[p.id][c])))){const p=ps.find(p=>categories.some(c=>q[p.id]?.[c]));if(p){const v=a[p.id]={until:0,league:0,international:0,national:0};for(const c of categories)if(q[p.id][c]){v[c]=1;q[p.id][c]--;}if(!categories.some(c=>q[p.id][c]))delete q[p.id];}}}}for(const id of Object.keys(q))if(!known.has(id))delete q[id];}
 function newSeason(s){if(!s.basic)return;if(s.marketBasic&&!s.marketTerms){s.basic.availability={};return;} /* Basic market season editions reset eligibility after returning loans. */ const known=new Set([...s.teams,...(s.journey?.inactive||[])].flatMap(t=>(t.players||[]).map(p=>p.id)));for(const id of Object.keys(s.basic.availability))if(!known.has(id))delete s.basic.availability[id];const day=offset(s)+1;prune(s,day);serviceDeferred(s,day);}
 function validate(s){if(s.registrationBasic!==undefined){const r=s.registrationBasic;if(!s.marketTerms||!r||r.version!==1||!Number.isSafeInteger(r.openingSeason)||r.openingSeason<1||r.openingSeason>season(s)||r.season!==season(s)||!r.lists||Object.keys(r.lists).length!==3||!r.deferred||Object.getPrototypeOf(r.deferred)!==Object.prototype||!r.loanReserves||Object.getPrototypeOf(r.loanReserves)!==Object.prototype)throw Error('registration');for(const c of categories)validRegistration(s,c,r.lists[c]);const known=new Set([...s.teams,...(s.journey?.inactive||[])].flatMap(t=>(t.players||[]).map(p=>p.id)));for(const [id,v] of Object.entries(r.deferred)){if(!known.has(id)||!v||Object.keys(v).length!==3||categories.some(c=>!Number.isSafeInteger(v[c])||v[c]<0||v[c]>1000)||!categories.some(c=>v[c]))throw Error('registration');}}if(s.basic===undefined)return;const b=s.basic;if(!b||b.version!==VERSION||!b.availability||Object.getPrototypeOf(b.availability)!==Object.prototype||Object.keys(b.availability).length>20000)throw Error('state');const max=clock(s).day+28;for(const [id,a] of Object.entries(b.availability)){if(!id.includes(':')||id.length>256||!a||!Number.isSafeInteger(a.until)||a.until<0||a.until>max||![0,1].includes(a.league)||![0,1].includes(a.international)||a.national!==undefined&&(!s.competitionBasic||![0,1].includes(a.national)))throw Error('state');}for(const t of [...s.teams,...(s.journey?.inactive||[]),...(s.world?.current?.teams||[])]){if(!t.players)continue;const roles=new Set();for(const p of t.players){const a=b.availability[p.id];if(a&&(a.until>clock(s).day||a.league||a.international||a.national)){if(roles.has(p.role))throw Error('state');roles.add(p.role);}}}}
-return Object.freeze({VERSION,SEASON_DAYS,STEP,globalCalendar,worldEdition,seededCalendar,leagueLastDay,cupOffset,cupDate,groupTables,cupRounds,cupIds,cupFixtures,knockoutRounds,knockoutIds,knockoutFixtures,cupStep,cupSlot,cupCompetition,leagueStep,leagueOffset,leagueDay,cupDay,clock,calendar,status,restriction,eligible,enable,medicalContract,medicalEdition,medicalSpecialist,injuryDuration,settle,prune,newSeason,validate,registrationBoundary,registrationWindow,enableRegistration,registrationCommand,syncRegistration,registered,matchStatus,matchRoster,registrationView,serviceDeferred});
+return Object.freeze({VERSION,SEASON_DAYS,STEP,INTERLEAVED_VERSION,INTERLEAVED_LEAGUE_CAPACITY,INTERLEAVED_MIN_GAP,interleavedSeasonPlan,nextInterleavedRound,globalCalendar,worldEdition,seededCalendar,leagueLastDay,cupOffset,cupDate,groupTables,cupRounds,cupIds,cupFixtures,knockoutRounds,knockoutIds,knockoutFixtures,cupStep,cupSlot,cupCompetition,leagueStep,leagueOffset,leagueDay,cupDay,clock,calendar,status,restriction,eligible,enable,medicalContract,medicalEdition,medicalSpecialist,injuryDuration,settle,prune,newSeason,validate,registrationBoundary,registrationWindow,enableRegistration,registrationCommand,syncRegistration,registered,matchStatus,matchRoster,registrationView,serviceDeferred});
 });
