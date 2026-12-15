@@ -3301,3 +3301,43 @@ html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted] .mfw-trx-sort>i{
   --mfw-player-min:470px;
  }
 }
+
+/* TRX-07: contextual list, no toolbar duplication, real dated history columns. */
+html:root body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx]>.r251032-market-rail{
+ overflow:hidden!important;gap:2px!important;padding:2px!important;
+}
+html:root body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx] .mfw-trx-primary{
+ display:grid!important;grid-template-rows:repeat(var(--mfw-trx-count,3),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:2px!important;flex:0 1 auto!important;height:100%!important;min-height:0!important;max-height:calc(var(--mfw-trx-count,3)*42px + (var(--mfw-trx-count,3) - 1)*2px)!important;
+}
+html:root body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx] .mfw-trx-primary>button{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:0!important;height:100%!important;max-height:42px!important;margin:0!important;padding:2px 6px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis;line-height:1!important;font-size:clamp(.65rem,1.05vw,.85rem)!important;border-radius:7px!important;text-align:left!important;
+}
+html:root body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx] .mfw-trx-primary>.mfw-trx-subroute{
+ padding-inline-start:11px!important;font-size:clamp(.63rem,.95vw,.78rem)!important;background:transparent!important;border-color:transparent!important;font-weight:550!important;
+}
+html:root body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx] .mfw-trx-primary>.mfw-trx-subroute[aria-pressed=true]{
+ color:var(--r2482-accent)!important;background:var(--chip,var(--surface))!important;box-shadow:inset 2px 0 var(--r2482-accent)!important;font-weight:750!important;
+}
+html:root body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx]>.r251032-market-rail>.mfw-trx-context{
+ flex:0 0 auto!important;flex-direction:row!important;justify-content:flex-start!important;height:clamp(25px,8vh,40px)!important;min-height:0!important;max-height:40px!important;padding:2px 6px!important;white-space:nowrap!important;border-radius:10px!important;
+}
+html:root body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx] .mfw-trx-context>svg{display:none!important}
+html:root body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx] [data-mfw-trx-redundant-toolbar]{display:none!important}
+html:root body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx]>.r251032-market-rail>.r24112-market-head>:not(dialog){display:none!important}
+html:root body.mf-manager-only #r23-panel .r251032-market-workspace[data-mfw-trx] :is([data-mfw-trx-sorted=history],[data-mfw-trx-sorted=ai-history]){
+ --mfw-trx-history-columns:minmax(0,1.65fr) minmax(28px,.43fr) minmax(26px,.38fr) minmax(30px,.45fr) minmax(52px,.82fr) minmax(0,1.28fr) minmax(65px,.96fr);
+}
+html:root body.mf-manager-only #r23-panel :is([data-mfw-trx-sorted=history],[data-mfw-trx-sorted=ai-history])>.mfw-trx-card-heading,
+html:root body.mf-manager-only #r23-panel .mfw-trx-history-line{
+ display:grid!important;grid-template-columns:var(--mfw-trx-history-columns)!important;align-items:center!important;gap:3px!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;padding:0 4px!important;
+}
+html:root body.mf-manager-only #r23-panel :is([data-mfw-trx-sorted=history],[data-mfw-trx-sorted=ai-history])>.mfw-trx-card-heading>span{min-width:0!important}
+html:root body.mf-manager-only #r23-panel :is([data-r24-deal],[data-mfw-ai-deal]):has(>.mfw-trx-history-details){display:block!important;min-width:0!important;padding:0!important;margin:0!important;gap:0!important;overflow:visible!important;}
+html:root body.mf-manager-only #r23-panel .mfw-trx-history-details{margin:0!important;padding:0!important;border:0!important;background:transparent!important;min-width:0!important;}
+html:root body.mf-manager-only #r23-panel .mfw-trx-history-line{cursor:pointer;min-height:36px!important;list-style:none!important;font-size:clamp(.65rem,1vw,.88rem)!important;}
+html:root body.mf-manager-only #r23-panel .mfw-trx-history-line::before,html:root body.mf-manager-only #r23-panel .mfw-trx-history-line::-webkit-details-marker{display:none!important;content:none!important;}
+html:root body.mf-manager-only #r23-panel .mfw-trx-history-line>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+html:root body.mf-manager-only #r23-panel .mfw-trx-history-line>:is([data-field=role],[data-field=age],[data-field=ovr],[data-field=date]){text-align:center;}
+html:root body.mf-manager-only #r23-panel .mfw-trx-history-line>[data-field=amount]{text-align:right;font-weight:750;}
+html:root body.mf-manager-only #r23-panel .mfw-trx-history-line>[data-field=name]{font-weight:750;}
+html:root body.mf-manager-only #r23-panel .mfw-trx-history-extra{padding:4px 7px!important;border-top:1px solid var(--line);}

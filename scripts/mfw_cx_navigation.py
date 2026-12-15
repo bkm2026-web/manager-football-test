@@ -25,6 +25,10 @@ def section(p, source, method='tap'):
             getattr(primary,method)()
         if source.get_attribute('aria-pressed')=='true':
             return
+        direct=p.locator(f'[data-mfw-trx-route="{route}"]:visible')
+        if direct.count():
+            getattr(direct.first,method)()
+            return
     key=source.get_attribute('data-mfw-cx1-option')
     assert key, 'Hidden section has no labelled menu route'
     rail=source.locator('xpath=ancestor::aside[contains(@class,"r251032-section-rail")][1]')

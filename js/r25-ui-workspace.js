@@ -209,8 +209,27 @@
       // Filters stay above the table; navigation uses the side, not a second toolbar.
       for(const f of body.querySelectorAll('.r24114-list-toolbar > .r24104-filters,.r24114-list-toolbar > .r23-market-filter')){filterControls(f);f.classList.add('r251041-inline-filters');}
       for(const b of body.querySelectorAll('.r24114-market-select,.r251031-market-trigger'))b.hidden=true;
-      const tools=body.querySelector('.r24130-market-inline');if(tools)railAction(side,tools,tr('Buget și reguli','Budget & rules'),'finance');
-      const toolbar=body.querySelector('.r24114-list-toolbar');const analysis=toolbar?.querySelector(':scope > .r24112-open');if(analysis){const d=body.querySelector('dialog[data-r24112-key^="market:listinfo:"]');if(d){const wrap=document.createElement('div');wrap.append(analysis,d);railAction(side,wrap,tr('Analiză','Analysis'),'attributes');}}
+      const trx=marketTabs.hasAttribute('data-mfw-trx-navigation');
+      const tools=body.querySelector('.r24130-market-inline')||(trx?body.querySelector('.r24112-market-head'):null);
+      if(tools){
+        if(trx){
+          const content=tools.querySelector(':scope > dialog .r24112-dialog-content');
+          if(content){
+            // Preserve the actual window status and available budget, not the large repeated banner.
+            for(const item of [...tools.querySelectorAll(':scope > p,:scope > .r23-budget')]){
+              if(![...content.children].some(n=>n.textContent.trim()===item.textContent.trim()))content.prepend(item);
+              else item.remove();
+            }
+          }
+        }
+        railAction(side,tools,tr('Buget și reguli','Budget & rules'),'finance');
+      }
+      const toolbar=body.querySelector('.r24114-list-toolbar');const analysis=toolbar?.querySelector(':scope > .r24112-open');if(analysis){const d=body.querySelector('dialog[data-r24112-key^="market:listinfo:"]');if(d){
+        const wrap=document.createElement('div'),content=d.querySelector('.r24112-dialog-content'),gain=toolbar.querySelector('.mfw-cx-gain-help');
+        if(trx&&gain&&content)content.prepend(gain);
+        wrap.append(analysis,d);railAction(side,wrap,tr('Analiză','Analysis'),'attributes');
+      }}
+      if(trx&&toolbar&&toolbar.closest('.r24114-list-view')?.querySelector('.r24114-player-table'))toolbar.dataset.mfwTrxRedundantToolbar='';
       const strip=body.querySelector(':scope > .r24112-strip');if(strip){for(const wrap of [...strip.children]){const title=wrap.querySelector(':scope > dialog')?.getAttribute('aria-label');if(title)railAction(side,wrap,title,'contract');}if(!strip.children.length)strip.remove();}
       screen.classList.add('r251032-market-workspace','r251041-market');screen.dataset.r251032Collapsible='';screen.append(side,body);keyboard(side);keepSelected(side,marketTabs.querySelector('[aria-pressed="true"]'));
     }else{
@@ -410,25 +429,42 @@
     const active=routes.find(e=>e.selected),group=trxGroup(active?.id);
     const nav=document.createElement('nav');nav.className='mfw-trx-primary';nav.setAttribute('aria-label',tr('Transferuri','Transfers'));
     const has=id=>routes.some(e=>e.id===id);
-    for(const [id,route,label] of [['buy',has('all')?'all':'club',tr('Cumpără','Buy')],['sell','sell',tr('Vinde','Sell')],['activity',has('negotiations')?'negotiations':'history',tr('Activitate','Activity')]]){
+    const labels={club:tr('Cluburi','Clubs'),free:tr('Liberi','Free agents'),watch:tr('Urmăriți','Watchlist'),scouting:'Scouting',loans:tr('Împrumuturi','Loans'),history:tr('Istoric','History'),negotiations:tr('Negocieri','Negotiations'),reports:tr('Rapoarte','Reports')};
+    const primary=[['buy',has('all')?'all':'club',tr('Cumpără','Buy')],['sell','sell',tr('Vinde','Sell')],['activity',has('negotiations')?'negotiations':'history',tr('Activitate','Activity')]];
+    for(const [id,route,label] of primary){
       const b=document.createElement('button');b.type='button';b.className='r23-btn';b.dataset.r23Act='market-view';b.dataset.mfwTrxPrimary=id;b.dataset.mfwTrxRoute=route;b.setAttribute('aria-pressed',String(group===id));b.textContent=label;nav.append(b);
+      if(group!==id)continue;
+      for(const entry of routes.filter(e=>trxGroup(e.id)===id&&e.id!==route)){
+        const sub=document.createElement('button');sub.type='button';sub.className='r23-btn mfw-trx-subroute';sub.dataset.r23Act='market-view';sub.dataset.mfwTrxRoute=entry.id;sub.dataset.mfwTrxSubroute=entry.id;sub.setAttribute('aria-pressed',String(entry.selected));sub.disabled=entry.button.disabled;sub.textContent=labels[entry.id]||entry.label;sub.title=entry.label;nav.append(sub);
+      }
     }
+    nav.style.setProperty('--mfw-trx-count',String(nav.children.length));
     screen.dataset.mfwTrx=group;rail.removeAttribute('data-mfw-cx1-drawer');rail.querySelector(':scope > [data-r251032-toggle]')?.setAttribute('hidden','');
     rail.prepend(nav);menu.classList.add('mfw-trx-context');
+    const activeFilters=[...screen.querySelectorAll('.r24114-list-toolbar [data-r23-market-filter],.r24114-list-toolbar [data-r24104-market-goal]')].some(s=>s.value!=='all');
+    if(activeFilters){menu.dataset.mfwTrxFiltered='';menu.querySelector('span').textContent=tr('Detalii •','Details •');}
   }
   function compactShortcuts(panel){
     const screen=panel.querySelector('.r2482-screen');if(!screen)return;
     const page=screen.dataset.r2482Screen;
     const rail=page==='market'?screen.querySelector(':scope > .r251032-market-rail'):page==='club'?screen.querySelector(':scope > .r251032-section-rail'):page==='finance'?screen.querySelector('[data-r251032-pages="finance:main"] > .r251032-section-rail'):null;
     if(rail&&!rail.querySelector(':scope > [data-mfw128-shortcut]')){
-      const toggle=rail.querySelector(':scope > [data-r251032-toggle]');if(toggle){const title=tr('Secțiuni','Sections');const entries=()=>[...rail.querySelectorAll(':scope > .r251032-page-nav > button, :scope > .r251032-market-nav > button, :scope > .r251041-rail-action > button, :scope > .r251032-page-nav > .r251041-rail-action > button, :scope > .r251032-market-nav > .r251041-rail-action > button')].map((button,i)=>{const id=button.dataset.r24View||button.dataset.r251032PageButton||button.dataset.r23Tab||button.parentElement.querySelector(':scope > dialog')?.dataset.r24112Key||'action-'+i;button.dataset.mfwCx1Option=id;return {button,id,label:button.getAttribute('aria-label')||button.title||button.textContent.trim(),selected:button.getAttribute('aria-selected')==='true'||button.getAttribute('aria-pressed')==='true'};});entries();const grouped=()=>{const all=entries();if(page==='club'){return all.map(entry=>({...entry,group:entry.id==='overview'||entry.id.includes('identity')||entry.id.includes('story')?tr('Club și palmares','Club & honours'):entry.id.includes('finance')||entry.id.includes('sponsor')?tr('Finanțe și comercial','Finance & commercial'):tr('Infrastructură și personal','Facilities & staff')})).sort((a,b)=>{const order=[tr('Club și palmares','Club & honours'),tr('Infrastructură și personal','Facilities & staff'),tr('Finanțe și comercial','Finance & commercial')];return order.indexOf(a.group)-order.indexOf(b.group);});}if(page!=='market')return all;const order=[{ids:['all','club','free'],label:tr('Caută jucători','Find players')},{ids:['negotiations','sell','loans','history'],label:tr('Tranzacții','Deals')},{ids:['scouting','watch','reports'],label:tr('Scouting','Scouting')}];const used=new Set(),out=[];for(const g of order)for(const id of g.ids){const entry=all.find(e=>e.id===id);if(entry){used.add(entry);out.push({...entry,group:g.label});}}for(const entry of all)if(!used.has(entry))out.push({...entry,group:tr('Instrumente','Tools')});return out;};const trx=page==='market'&&!!rail.querySelector('[data-mfw-trx-navigation]');const contextual=()=>{const list=grouped();if(!trx)return list;const active=entries().find(e=>e.selected&&e.button.hasAttribute('data-r24-view'));return list.filter(e=>!e.button.hasAttribute('data-r24-view')||trxGroup(e.id)===trxGroup(active?.id));};const menu=quickMenu(panel,'sections',trx?tr('Filtre și opțiuni','View & options'):title,contextual);
-      if(page==='market'){
+      const toggle=rail.querySelector(':scope > [data-r251032-toggle]');if(toggle){const title=tr('Secțiuni','Sections');const entries=()=>[...rail.querySelectorAll(':scope > .r251032-page-nav > button, :scope > .r251032-market-nav > button, :scope > .r251041-rail-action > button, :scope > .r251032-page-nav > .r251041-rail-action > button, :scope > .r251032-market-nav > .r251041-rail-action > button')].map((button,i)=>{const id=button.dataset.r24View||button.dataset.r251032PageButton||button.dataset.r23Tab||button.parentElement.querySelector(':scope > dialog')?.dataset.r24112Key||'action-'+i;button.dataset.mfwCx1Option=id;return {button,id,label:button.getAttribute('aria-label')||button.title||button.textContent.trim(),selected:button.getAttribute('aria-selected')==='true'||button.getAttribute('aria-pressed')==='true'};});entries();const grouped=()=>{const all=entries();if(page==='club'){return all.map(entry=>({...entry,group:entry.id==='overview'||entry.id.includes('identity')||entry.id.includes('story')?tr('Club și palmares','Club & honours'):entry.id.includes('finance')||entry.id.includes('sponsor')?tr('Finanțe și comercial','Finance & commercial'):tr('Infrastructură și personal','Facilities & staff')})).sort((a,b)=>{const order=[tr('Club și palmares','Club & honours'),tr('Infrastructură și personal','Facilities & staff'),tr('Finanțe și comercial','Finance & commercial')];return order.indexOf(a.group)-order.indexOf(b.group);});}if(page!=='market')return all;const order=[{ids:['all','club','free'],label:tr('Caută jucători','Find players')},{ids:['negotiations','sell','loans','history'],label:tr('Tranzacții','Deals')},{ids:['scouting','watch','reports'],label:tr('Scouting','Scouting')}];const used=new Set(),out=[];for(const g of order)for(const id of g.ids){const entry=all.find(e=>e.id===id);if(entry){used.add(entry);out.push({...entry,group:g.label});}}for(const entry of all)if(!used.has(entry))out.push({...entry,group:tr('Instrumente','Tools')});return out;};const trx=page==='market'&&!!rail.querySelector('[data-mfw-trx-navigation]');const contextual=()=>{const list=grouped();if(!trx)return list;
+        const tools=list.filter(e=>!e.button.hasAttribute('data-r24-view'));
+        // Only genuine filtering remains optional. Column headings own all sort commands.
+        for(const [id,selector] of [['position','[data-r23-market-filter]'],['goal','[data-r24104-market-goal]']]){
+          const select=screen.querySelector('.r24114-list-toolbar '+selector),button=select?.nextElementSibling;
+          if(button?.classList.contains('r251031-picker-trigger'))tools.push({button,id,label:button.getAttribute('aria-label')||button.textContent.trim(),group:tr('Selecție opțională','Optional selection')});
+        }
+        return tools;
+      };const menu=quickMenu(panel,'sections',trx?tr('Detalii','Details'):title,contextual);
+      if(page==='market'&&!trx){
         const active=entries().find(e=>e.selected);
         if(active){const label=document.createElement('span');label.className='mfw-desktop-market-current';label.textContent=active.label;label.setAttribute('aria-hidden','true');menu.append(label);menu.dataset.mfwDesktopMarketCurrent=active.id;menu.title=title+' · '+active.label;menu.setAttribute('aria-label',menu.title);}
       }
       rail.classList.add('mfw128-section-shortcuts');rail.dataset.mfwCx1Drawer='';toggle.before(menu);if(trx)trxPrimaryNavigation(screen,rail,menu,entries());}
     }
-    if(!['squad','market'].includes(page))return;
+    if(!['squad','market'].includes(page)||screen.hasAttribute('data-mfw-trx'))return;
     const toolbar=screen.querySelector('.r24114-list-toolbar'),group=toolbar?.querySelector(':scope > .r251041-inline-filters');if(!group||group.querySelectorAll('.r251031-picker-trigger').length<2||toolbar.querySelector('[data-mfw128-shortcut="filters"]'))return;
     const menu=quickMenu(panel,'filters',tr('Filtre și ordine','Filters & sort'),()=>[...group.querySelectorAll('.r251031-picker-trigger')].map((button,i)=>({button,id:'filter-'+i,label:button.getAttribute('aria-label')||button.textContent.trim()})));
     const fields=[...group.querySelectorAll('select')],summary=fields.map(s=>s.selectedOptions[0]?.textContent).filter(Boolean).join(' · ');

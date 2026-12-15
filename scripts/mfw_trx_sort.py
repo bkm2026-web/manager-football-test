@@ -23,6 +23,9 @@ def run_sort_journeys(browser, root, h, report, ok):
             return p.evaluate("""k=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),v=C.market(s);return {rev:s.rev,cash:C.finance(s).balance,players:C.user(s).players.map(p=>p.id),deals:v.deals,threads:v.evolution.threads};}""",h.SLOT_KEYS[0])
         def route(key):
             section(p,p.locator(f'.r251032-market-nav [data-r24-view="{key}"]'),method)
+            rail=p.locator('.r251032-market-rail')
+            assert rail.evaluate("""e=>{const r=e.getBoundingClientRect(),bs=[...e.querySelectorAll('.mfw-trx-primary>button,.mfw-trx-context')].filter(x=>x.getClientRects().length);return e.scrollHeight<=e.clientHeight+2&&bs.every(b=>{const q=b.getBoundingClientRect();return q.height>=20&&q.top>=r.top-1&&q.bottom<=r.bottom+1&&q.right<=r.right+1;});}"""),key
+            assert p.locator('.r251032-market-body>.r24112-market-head:visible').count()==0
         def sort(kind,field,numeric=True):
             head=p.locator(f'[data-mfw-trx-sort-heading="{kind}"]:visible')
             head.wait_for()
@@ -98,19 +101,14 @@ def run_sort_journeys(browser, root, h, report, ok):
             assert p.locator('[data-mfw-trx-sort-heading="offer"]').evaluate("""e=>{const a=e.querySelector('[data-field=fee]').getBoundingClientRect(),b=e.querySelector('[data-field=club]').getBoundingClientRect();return a.right<=b.left+1&&a.width>0&&b.width>0;}""")
             first_geometry=verify_geometry('offer')
             assert first_geometry['fields']==['name','role','age','ovr','gain','fee','club']
-            # Header and filter picker are two controls over one order, not two sorts.
-            selector=p.locator('[data-r24104-market-sort]')
-            shortcut=p.locator('[data-mfw128-shortcut="filters"]:visible')
-            if shortcut.count():
-                click(shortcut)
-                menu=p.locator('dialog[data-mfw-cx1-menu="filters"][open]')
-                trigger=menu.get_by_role('button',name='Sort by' if lang=='en' else 'Ordine',exact=False)
-                click(trigger.first)
-            else:click(p.locator('[data-r24104-market-sort] + .r251031-picker-trigger:visible'))
-            picker=p.locator('dialog.r251031-picker[open]')
-            click(picker.get_by_role('button',name='OVR',exact=True))
-            assert selector.input_value()=='quality'
-            assert p.locator('[data-mfw-trx-sort-heading="offer"] [data-mfw-trx-sort="ovr"]').get_attribute('data-mfw-trx-direction')=='desc'
+            # Only the visible table header owns sorting; hidden legacy select tracks it.
+            assert p.locator('[data-mfw128-shortcut="filters"]:visible,.r251032-filter-trigger:visible').count()==0
+            target=p.locator('[data-mfw-trx-sort-heading="offer"] [data-mfw-trx-sort="ovr"]')
+            if target.get_attribute('data-mfw-trx-direction')=='desc':click(target)
+            if target.get_attribute('data-mfw-trx-direction')!='asc':click(target)
+            click(target)
+            assert p.locator('[data-r24104-market-sort]').input_value()=='quality'
+            assert target.get_attribute('data-mfw-trx-direction')=='desc'
             geometry=[first_geometry,verify_geometry('offer')]
             if touch:
                 p.set_viewport_size({'width':812,'height':369})
@@ -135,7 +133,9 @@ def run_sort_journeys(browser, root, h, report, ok):
             sale=p.evaluate("""k=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),o=C.market(s).sales.find(x=>x.canReduce);return {id:o.player.id,fee:o.price};}""",h.SLOT_KEYS[0])
             sold=accept(p.locator('[data-mfw-trx-own="'+sale['id']+'"]'),bought)
             assert sold['cash']==bought['cash']+sale['fee'] and sale['id'] not in sold['players']
-            route('history');sort('history','amount')
+            route('history');sort('history','amount');sort('history','date')
+            assert p.locator('[data-r24-deal]').evaluate_all("""es=>es.length>=2&&es.every(e=>{const d=JSON.parse(e.dataset.mfwTrxSortRow),cell=e.querySelector('.mfw-trx-history-line [data-field=date]');return cell&&cell.getClientRects().length&&Number.isSafeInteger(d.date)&&cell.textContent===d.dateLabel;})"""),'Missing visible exact sporting date'
+            assert p.locator('[data-mfw-trx-sort-heading="history"]').evaluate("""h=>{const r=h.parentElement.querySelector('.mfw-trx-history-line');return [...h.children].every(c=>{const q=r.querySelector('[data-field='+c.dataset.field+']');if(!q)return false;const a=c.getBoundingClientRect(),b=q.getBoundingClientRect();return Math.abs(a.left-b.left)<=3&&Math.abs(a.right-b.right)<=3;});}"""),'History columns not aligned'
             ok(lang+' TRX-05 actual column toggles, separate Age/Fee/Club, quick buy/sell, cancel, exact writes',viewport=[w,he])
         finally:
             ctx.close()

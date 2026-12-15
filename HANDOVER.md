@@ -1,3 +1,7 @@
+# TRX-07 — Transfer Center CX
+
+Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-TRX-07-TRANSFER-CX.md). Direct contextual rail, no redundant list filter toolbar or large budget strip, actual aligned history dates, updated geometry and journey tests. Test only; integrated CI/device validation pending.
+
 # TRX-06 — Responsive transfer tables and unified sort controls
 
 Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-TRX-06-TRANSFER-RESPONSIVE.md). Compact tracks, synchronized direct header/picker sort, true buyer order, new actual geometry tests on short and extended landscape and desktop. Two isolated tests PASS; browser and full CI pending. Test only.

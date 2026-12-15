@@ -116,7 +116,7 @@ def screen_metrics(p,key):
   if shortcut.is_visible():
    radius=shortcut.evaluate('e=>parseFloat(getComputedStyle(e).borderTopLeftRadius)')
    assert radius>=10,('Market shortcut visual radius',radius)
-   assert shortcut.bounding_box()['height']>=43.9
+   assert shortcut.bounding_box()['height']>=(24 if screen.get_attribute('data-mfw-trx') else 43.9)
    info['marketShortcutRadius']=radius
  info['workspaceShare']=screen.evaluate("""e=>{const s=e.getBoundingClientRect(),r=e.closest('.r251032-shell').getBoundingClientRect();return Math.round(1000*s.width*s.height/Math.max(1,r.width*r.height))/1000}""")
  if key=='messages' and screen.locator('.mfw-cx2-inbox').count():
@@ -171,11 +171,14 @@ def screen_metrics(p,key):
       primary=rail.locator('[data-mfw-trx-primary]:visible')
       assert primary.count()==3
       assert primary.locator('xpath=self::button[@aria-pressed="true"]').count()==1
-      assert all(b.bounding_box()['height']>=43.9 for b in primary.all())
+      assert all(b.bounding_box()['height']>=20 for b in primary.all())
+      assert rail.evaluate("""e=>{const r=e.getBoundingClientRect();return e.scrollHeight<=e.clientHeight+2&&[...e.querySelectorAll('.mfw-trx-primary>button,.mfw-trx-context')].filter(b=>b.getClientRects().length).every(b=>{const q=b.getBoundingClientRect();return q.height>=20&&q.top>=r.top-1&&q.bottom<=r.bottom+1&&q.right<=r.right+1;});}"""),'Transfer rail scrolls or clips'
+      assert screen.locator('[data-mfw128-shortcut="filters"]:visible,.r251032-filter-trigger:visible').count()==0
+      assert screen.locator('.r251032-market-body>.r24112-market-head:visible').count()==0
       assert rail.locator('.r251032-market-nav [data-r24-view]').count()==10
       assert rail.locator('.r251032-market-nav [data-r24-view]:visible').count()==0
       assert screen.evaluate("""e=>{const r=e.querySelector(':scope > .r251032-market-rail').getBoundingClientRect(),t=e.querySelector('.r24114-player-table').getBoundingClientRect();return r.right<=t.left+1;}"""),'Transfer destinations overlap list'
-      assert launch.is_visible() and launch.bounding_box()['height']>=43.9
+      assert launch.is_visible() and launch.bounding_box()['height']>=24
      else:
       assert info['marketRailShared'] and launch.is_visible(),info
       assert launch.bounding_box()['height']>=43.9
