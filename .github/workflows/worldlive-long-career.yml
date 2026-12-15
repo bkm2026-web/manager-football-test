@@ -1,0 +1,43 @@
+name: WLIVE long career
+on:
+  push:
+    branches: [Test]
+    paths:
+      - '.github/workflows/worldlive-long-career.yml'
+      - 'scripts/check-worldlive-long-career.mjs'
+  workflow_dispatch:
+    inputs:
+      seasons:
+        description: 'Cumulative seasons from a fresh production-profile career'
+        type: choice
+        required: true
+        default: '10'
+        options: ['5', '10', '25', '50', '100']
+permissions:
+  contents: read
+jobs:
+  cumulative:
+    if: github.ref == 'refs/heads/Test'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      MFW_YEARS: ${{ github.event.inputs.seasons || '5' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run actual cumulative career
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p worldlive-evidence
+          node scripts/check-worldlive-long-career.mjs AND 42 "$MFW_YEARS" worldlive-evidence | tee worldlive-evidence/measurements.jsonl
+      - name: Preserve checkpoints and results (including partial evidence on failure)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: worldlive-${{ github.run_id }}-${{ github.run_attempt }}
+          path: worldlive-evidence/
+          retention-days: 7
+          if-no-files-found: warn
