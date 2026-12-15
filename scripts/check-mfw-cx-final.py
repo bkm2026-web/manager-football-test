@@ -115,6 +115,27 @@ def uds_style_metrics(p,scope):
  }""")
  assert all(x['hasToken'] and x['actual']==x['expected'] for x in data),('UDS computed style mismatch',data)
  return {'checked':len(data),'items':data}
+def uds_home_palette(p,screen):
+ # Read the actual browser cascade, not just stylesheet text. Compare Home's
+ # first destination with the remaining native destinations, and its CTA
+ # with the same primary accent in the header.
+ data=screen.evaluate("""e=>{
+  const h=e.querySelector('[data-mfw-ucx-home]'),shell=e.closest('[data-mfw-visual-section=home]');
+  const ctx=document.createElement('canvas').getContext('2d');
+  const norm=v=>{ctx.fillStyle='#000000';ctx.fillStyle=v;return ctx.fillStyle;};
+  const tokens=getComputedStyle(h),token=k=>norm(tokens.getPropertyValue(k).trim());
+  const style=n=>{const c=getComputedStyle(n);return {background:norm(c.backgroundColor),foreground:norm(c.color),image:c.backgroundImage,radius:c.borderTopLeftRadius};};
+  const hover=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const cards=[...h.querySelectorAll(':scope > [data-mfw-home-tile]')].map(n=>({key:n.dataset.mfwHomeTile,...style(n),expected:token(hover&&n.matches(':hover')&&!n.disabled?'--mfw-uds-hover':'--mfw-uds-surface')}));
+  const cta=h.querySelector('.mfw-home-match-cta'),header=shell.querySelector('.r24120-continue');
+  return {cards,cta:style(cta),header:style(header),accent:token('--mfw-uds-accent'),onAccent:token('--mfw-uds-on-accent'),radius:tokens.getPropertyValue('--mfw-uds-panel-radius').trim(),controlRadius:tokens.getPropertyValue('--mfw-uds-control-radius').trim()};
+ }""")
+ assert len(data['cards'])==9,data
+ assert all(q['background']==q['expected'] and q['image']=='none' and q['radius']==data['radius'] for q in data['cards']),('Home shared palette',data)
+ for name in ('cta','header'):
+  q=data[name]
+  assert q['background']==data['accent'] and q['foreground']==data['onAccent'] and q['image']=='none' and q['radius']==data['controlRadius'],('Home primary action palette',name,data)
+ return data
 def ucx_home_metrics(p,screen):
  home=screen.locator('[data-mfw-ucx-home]')
  home.wait_for(state='visible')
@@ -162,6 +183,7 @@ def screen_metrics(p,key):
   assert radius>=12,('Home visual radius',radius)
   info['homeCardRadius']=radius
   info['ucxHome']=ucx_home_metrics(p,screen)
+  info['homePalette']=uds_home_palette(p,screen)
  if key=='market':
   shortcut=screen.locator(':scope > .r251032-market-rail > .mfw128-shortcut')
   if shortcut.is_visible():
