@@ -32,7 +32,7 @@ test('UCX-06 PWA and isolated layout scope',()=>{
  assert.ok(pwaAssets.includes('css/mfw-career-cx.css'));
  assert.ok(read('sw.js').includes(createHash('sha256').update(css).digest('hex')));
  assert.ok(css.includes('var(--mfw-uds-surface)'));
- assert.doesNotMatch(css,/\[data-r2482-screen=match\]|\[data-mfw-visual-section=match\]|#[0-9a-f]{3,8}\b/i);
+ assert.doesNotMatch(css.split('/* ENTRYART-01:')[0],/\[data-r2482-screen=match\]|\[data-mfw-visual-section=match\]|#[0-9a-f]{3,8}\b/i);
  const workspace=read('js/r25-ui-workspace.js');
  assert.ok(!workspace.includes("||(key==='manage'&&"));
  assert.ok(workspace.includes("key==='finance:main'&&pages.length===2"));

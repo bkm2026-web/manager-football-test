@@ -383,7 +383,18 @@
       if(singleIdentity(d,content)||singleSquadAnalysis(d,content))continue;
       let target=content;
       const elements=[...content.children];if(elements.length===1&&elements[0].matches('section,div,details')&&!elements[0].matches('.r24112-strip'))target=elements[0];
-      const groups=semanticGroups(target);if(groups.length>1){d.classList.add('r251032-detail-dialog');makePages(target,groups,'detail:'+d.dataset.r24112Key);target.classList.add('r251032-detail-pages');}
+      const groups=semanticGroups(target);
+      // ROUTECX-01: label the actual financial sections, not their long sentences.
+      // Keep every original amount, explanatory paragraph and native action.
+      if(d.dataset.r24112Key==='finance:detail'&&target.matches('.r24121-finance-details')){
+        for(const g of groups){
+          const owns=selector=>g.nodes.some(n=>n.nodeType===1&&n.matches(selector));
+          if(owns('dl.r24121-money-breakdown[data-r25104-economy]'))Object.assign(g,{id:'recurring',label:tr('Venituri și costuri','Income & costs'),icon:'attributes'});
+          else if(owns('dl.r24121-money-breakdown'))Object.assign(g,{id:'due',label:tr('Scadență','Due date'),icon:'finance'});
+          else Object.assign(g,{id:'reserve',label:tr('Rezervă','Reserve'),icon:'overview'});
+        }
+      }
+      if(groups.length>1){d.classList.add('r251032-detail-dialog');makePages(target,groups,'detail:'+d.dataset.r24112Key);target.classList.add('r251032-detail-pages');}
     }
     const finance=panel.querySelector('.r24120-finance-layout');if(finance){const summary=finance.querySelector(':scope > .r24120-finance-summary'),ledger=finance.querySelector(':scope > .r24120-finance-ledger');if(summary&&ledger)makePages(finance,[{label:tr('Sold și scadență','Cash & due date'),icon:'finance',nodes:[summary]},{label:tr('Operațiuni','Transactions'),icon:'contract',nodes:[ledger]}],'finance:main');}
     for(const tools of panel.querySelectorAll('.r24120-tactics-tools')){const nav=tools.querySelector(':scope > .r24120-tactics-tabs'),body=tools.querySelector(':scope > .r24120-tactics-body');if(!nav||!body)continue;const host=document.createElement('div'),side=rail(tr('Pregătire','Preparation'));host.className='r251032-section-layout r251032-tactics-sections';host.dataset.r251032Collapsible='';nav.before(host);nav.classList.add('r251032-page-nav');for(const [i,b]of [...nav.children].entries())decorate(b,['profile','club','attributes'][i]);side.append(nav);host.append(side,body);keyboard(nav);}
@@ -441,6 +452,7 @@
       const entries=key==='main'?mainGroups.flatMap((g,i)=>[...g.ids.map(id=>available.find(e=>e.id===id)).filter(Boolean),...(i===2?available.filter(e=>!known.has(e.id)):[])].map((e,j)=>({...e,group:g.label,navColumn:i+1,navRow:j+2}))):available;
       if(!entries.length)return;
       const d=document.createElement('dialog');d.className='mfw128-menu mfw-cx1-menu';d.dataset.mfwCx1Menu=key;d.setAttribute('aria-label',title);
+      const route=panel.querySelector('.r2482-screen[data-mfw-route-cx]')?.dataset.mfwRouteCx;if(key!=='main'&&route)d.dataset.mfwRouteCx=route;
       const head=document.createElement('header'),h=document.createElement('h2'),back=document.createElement('button');h.textContent=title;back.type='button';back.className='r23-btn';back.textContent=tr('Închide','Close');const cue=document.createElement('small');cue.className='mfw-cx5-menu-cue';cue.textContent=String(entries.length);cue.setAttribute('aria-hidden','true');head.append(h,cue,back);d.append(head);
       const grid=document.createElement('div');grid.className='mfw128-menu-grid mfw-cx1-menu-list';grid.dataset.mfwDensityMenu='vertical';if(key==='main')grid.dataset.mfwNavGrouped='';grid.setAttribute('role','group');grid.setAttribute('aria-label',title+' · '+entries.length);d.append(grid);let chosen=null,lastGroup=null;
       function updateCue(){const above=grid.scrollTop>2,below=grid.scrollTop+grid.clientHeight<grid.scrollHeight-2;cue.textContent=String(entries.length)+(above?' ↑':'')+(below?' ↓':'');cue.title=tr('Destinații; derulează lista pentru toate opțiunile','Destinations; scroll the list for all options');}
@@ -551,7 +563,23 @@
     if(fields.some(s=>s.selectedIndex>0)){menu.querySelector('span').textContent=tr('Filtre active','Active filters');menu.dataset.mfw128Active='true';}
     group.dataset.mfw128FilterSource='';group.before(menu);
   }
-  function enhance(panel) {markedPages(panel);profileTabs(panel);filters(panel);navigationWorkspaces(panel);detailPages(panel);sync();compactShortcuts(panel);}
+  // ROUTECX-01: follow the actual rendered management route into its native
+  // descendants (including competition:choose and nested staff/facility cards).
+  // Do not infer the section from a dialog key prefix, or touch Match / founding.
+  function markRouteCX(panel){
+    const screen=panel.querySelector('.r2482-screen[data-r2482-screen]'),key=screen?.dataset.r2482Screen;
+    if(!['squad','market','finance','table','club','messages'].includes(key))return;
+    screen.dataset.mfwRouteCx=key;
+    for(const d of screen.querySelectorAll('dialog.r24112-dialog:not(.r251041-inline-stub)')){
+      if(d.closest('[data-mfw-match-prep],.mfw109-room,dialog[data-r24112-key^="match:"]'))continue;
+      d.dataset.mfwRouteCx=key;
+      for(const layout of d.querySelectorAll('.r251032-section-layout')){
+        if(layout.closest('dialog')!==d||!layout.querySelector(':scope > .r251032-section-rail'))continue;
+        layout.dataset.mfwRouteDetailLayout='';
+      }
+    }
+  }
+  function enhance(panel) {markedPages(panel);profileTabs(panel);filters(panel);navigationWorkspaces(panel);detailPages(panel);sync();compactShortcuts(panel);markRouteCX(panel);}
   root.addEventListener('storage',e=>{if(e.key===preferenceKey||e.key===sectionPreferenceKey){preference=null;sectionPreference=null;sync();}});
   root.addEventListener('resize',scheduleSync,{passive:true});
   root.MFWWorkspace=Object.freeze({career,enhance,reveal,sync,rememberScroll,resetDetailScroll,reset:()=>{selections.clear();scrollPositions.clear();root.MFWAdaptive?.reset();},preferenceKey});

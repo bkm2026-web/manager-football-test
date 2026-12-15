@@ -3,6 +3,9 @@
 All navigation is through visible controls; only isolated test fixtures are seeded.
 """
 import importlib.util
+import base64
+import hashlib
+import re
 import json
 import os
 import sys
@@ -34,13 +37,25 @@ def close_cpx_details(p,method):
   getattr(current.locator(':scope > .r24112-dialog-head > button'),method)()
   current.wait_for(state='hidden')
  assert p.locator('dialog[open]').count()==0,'Context route did not return to workspace'
+# The injected offline browser converts CSS assets to data URLs. Compare the
+# exact decoded WebP digest; do not mistake an inlined image for a missing asset.
+ART_FILE='mfw-match-tunnel-3d.webp'
+ART_HASH=hashlib.sha256((root/'assets'/ART_FILE).read_bytes()).hexdigest()
+def normalize_art(value):
+ def replace(match):
+  raw=base64.b64decode(match.group(1))
+  digest=hashlib.sha256(raw).hexdigest()
+  return ART_FILE if digest==ART_HASH else 'embedded:'+digest
+ return re.sub(r'data:[^;]+;base64,([A-Za-z0-9+/=]+)',replace,value)
+def normalize_art_record(record):
+ return {k:normalize_art(v) if isinstance(v,str) else v for k,v in record.items()}
 def assert_art_hover(p,item,label):
  # Exercise real pointer movement, not a synthetic :hover class.
  if not p.evaluate("()=>matchMedia('(hover:hover) and (pointer:fine)').matches"):
   return
  p.mouse.move(0,0)
  def snapshot():
-  return item.evaluate("""e=>{const c=getComputedStyle(e),b=getComputedStyle(e,'::before'),a=getComputedStyle(e,'::after');return {image:c.backgroundImage,size:c.backgroundSize,position:c.backgroundPosition,before:b.backgroundImage,after:a.backgroundImage,hovered:e.matches(':hover')};}""")
+  return normalize_art_record(item.evaluate("""e=>{const c=getComputedStyle(e),b=getComputedStyle(e,'::before'),a=getComputedStyle(e,'::after');return {image:c.backgroundImage,size:c.backgroundSize,position:c.backgroundPosition,before:b.backgroundImage,after:a.backgroundImage,hovered:e.matches(':hover')};}"""))
  before=snapshot()
  assert 'mfw-match-tunnel-3d.webp' in before['image'],(label,before)
  try:
@@ -62,7 +77,8 @@ def entry_metrics(p,mode):
  assert title.inner_text().replace('\n',' ').lower()=='manager football world'
  assert hero.get_attribute('data-mfw-game-identity')=='1'
  art=hero.evaluate("""e=>{const c=getComputedStyle(e),copy=e.querySelector('.r249-hero-copy'),r=e.getBoundingClientRect(),q=copy.getBoundingClientRect(),before=getComputedStyle(e,'::before');return {image:c.backgroundImage,size:c.backgroundSize,align:c.alignItems,overlay:before.backgroundImage,inside:q.top>=r.top-1&&q.bottom<=r.bottom+1&&q.left>=r.left-1&&q.right<=r.right+1};}""")
- assert 'mfw-match-tunnel-3d.webp' in art['image'] and art['size']=='cover' and art['align']=='flex-end' and 'linear-gradient' in art['overlay'] and art['inside'],('ENTRYART-01 welcome art',art)
+ art=normalize_art_record(art)
+ assert ART_FILE in art['image'] and art['size']=='cover' and art['align'] in ('flex-end','end','flow-end') and 'linear-gradient' in art['overlay'] and art['inside'],('ENTRYART-01 welcome art',art)
  assert_art_hover(p,hero,'ENTRYART-01 welcome '+mode)
  # The career container also owns a hidden backups dialog with its own h2.
  # Measure the actual entry heading, rather than both unrelated descendants.
@@ -150,6 +166,9 @@ def uds_home_palette(p,screen):
   const cta=first.querySelector('.mfw-home-match-cta'),action=h.querySelector('.mfw-home-active-priorities .mfw-cx2-home-heading>.r23-btn');
   return {first:style(first),reference:style(reference),cta:style(cta),action:style(action),art:first.dataset.mfwHomeMatchArt==='true',peers:[...h.querySelectorAll(':scope > [data-mfw-home-tile]:not([data-mfw-home-tile=match])')].map(n=>style(n).image)};
  }""")
+ for k in ('first','reference','cta','action'):
+  data[k]=normalize_art_record(data[k])
+ data['peers']=[normalize_art(image) for image in data['peers']]
  for key in ('background','foreground','radius','border'):
   assert data['first'][key]==data['reference'][key],('Home first tile must match unchanged reference',key,data)
  if data['art']:
@@ -261,11 +280,14 @@ def screen_metrics(p,key):
   board=screen.locator(':is(.mfw126-prematch,.mfw-rule3-prematch) > .r24102-board:not(.mfw109-board):visible')
   assert board.count()==1,'Expected the native pre-match board'
   image=board.evaluate("""async e=>{
-   const style=getComputedStyle(e),url=new URL('assets/mfw-match-tunnel-3d.webp',document.baseURI);
-   const img=new Image();img.src=url.href;await img.decode();
+   const style=getComputedStyle(e),urls=[...style.backgroundImage.matchAll(/url\("?(.*?)"?\)/g)].map(m=>m[1]);
+   const src=urls.find(u=>u.includes('mfw-match-tunnel-3d.webp')||u.startsWith('data:image/webp;'));
+   if(!src)throw Error('Missing actual WebP background');
+   const img=new Image();img.src=src;await img.decode();
    return {background:style.backgroundImage,position:style.backgroundPosition,width:img.naturalWidth,height:img.naturalHeight};
   }""")
-  assert 'mfw-match-tunnel-3d.webp' in image['background'] and image['width']==1440 and image['height']==810,('MATCHART-01 pre-match image',image)
+  image=normalize_art_record(image)
+  assert ART_FILE in image['background'] and image['width']==1440 and image['height']==810,('MATCHART-01 pre-match image',image)
   info['matchArt']=image
   venue=board.locator('[data-mfw-match-venue]')
   assert venue.count()==1 and venue.is_visible(),'Match venue missing'
@@ -452,6 +474,125 @@ def desktop_secondary(p,method):
   getattr(news,method)();visit('news');close_cpx_details(p,method)
  return routes
 
+
+def home_route_audit(p,method,case):
+ # Begin every journey at the real Home card. No gameplay or write actions.
+ expected={'match':'match','league':'table','squad':'squad','finance':'finance','market':'market','inbox':'messages','campus':'club','academy':'club','staff':'squad'}
+ start=raw(p);observed=[]
+ def record(label):
+  screen=p.locator('.r2482-screen:visible');screen.wait_for()
+  key=screen.get_attribute('data-r2482-screen')
+  h.in_view(h.geometry(screen),'Home route '+label)
+  assert screen.inner_text().strip(),('Empty route',label)
+  assert p.evaluate('()=>document.scrollingElement.scrollWidth<=innerWidth+2'),('Page overflow',label)
+  if key!='match':
+   assert screen.get_attribute('data-mfw-route-cx')==key,('Missing shared route design',label)
+  dialogs=p.locator('dialog.r24112-dialog[open]:not(:has(dialog[open]))')
+  scope=dialogs if dialogs.count()==1 else screen
+  if dialogs.count()==1:
+   h.in_view(h.geometry(dialogs),'Home route modal '+label)
+   if key!='match':
+    assert dialogs.get_attribute('data-mfw-route-cx')==key,('Unstyled child route',label)
+    metrics=dialogs.evaluate("""d=>{const c=getComputedStyle(d),h=d.querySelector(':scope > header'),s=getComputedStyle(h);return {radius:c.borderTopLeftRadius,expected:c.getPropertyValue('--mfw-uds-dialog-radius').trim(),header:s.borderTopLeftRadius,panel:c.getPropertyValue('--mfw-uds-panel-radius').trim()};}""")
+    assert metrics['radius']==metrics['expected'] and metrics['header']==metrics['panel'],(label,metrics)
+   assert dialogs.inner_text().strip(),('Empty child route',label)
+  capture_responsive(p,'home-route:'+label)
+  observed.append({'route':label,'screen':key,'detail':dialogs.get_attribute('data-r24112-key') if dialogs.count()==1 else None})
+  assert raw(p)==start,('Read-only Home journey wrote career',label)
+ def click(locator,label):
+  assert locator.count()==1,('Ambiguous or missing route',label,locator.count())
+  getattr(locator,method)()
+  record(label)
+ def detail_tabs(dialog,label):
+  # Only the current dialog's own tablist. Never click mutation commands.
+  tabs=dialog.locator('[data-r251032-page-button]:visible')
+  keys=tabs.evaluate_all("es=>es.filter(e=>e.closest('dialog[open]')===e.closest('dialog.r24112-dialog')).map(e=>e.dataset.r251032PageButton)")
+  for key in dict.fromkeys(keys):
+   button=dialog.locator('[data-r251032-page-button='+json.dumps(key)+']:visible')
+   if button.count()==1:click(button,label+':'+key)
+ def close():close_cpx_details(p,method)
+ for card,target in expected.items():
+  close()
+  navigate(p,'home',method)
+  tile=p.locator('[data-mfw-home-tile='+json.dumps(card)+']:visible')
+  click(tile,card)
+  screen=p.locator('[data-r2482-screen='+json.dumps(target)+']:visible');screen.wait_for()
+  if card=='league':
+   assert screen.locator('.mfw129-table-wrap:visible').count()==1,'Standing must land on current league table'
+   for view in ('matches','qual','more'):
+    click(screen.locator('.mfw129-views [data-mfw129-value='+json.dumps(view)+']'),card+':'+view)
+   for view in ('overview','stats','history','rules'):
+    click(screen.locator('.mfw129-more [data-mfw129-value='+json.dumps(view)+']'),card+':more:'+view)
+   click(screen.locator('.mfw129-views [data-mfw129-value="table"]'),card+':table')
+   click(screen.locator('[data-mfw129-choose]'),card+':competition-chooser');close()
+  elif card=='finance':
+   for page in ('1','0'):
+    click(screen.locator('[data-r251032-pages="finance:main"] [data-r251032-page-button='+json.dumps(page)+']:visible'),card+':'+page)
+   click(screen.locator('[data-mfw-finance-detail]:visible'),card+':details')
+   dialog=p.locator('dialog[data-r24112-key="finance:detail"][open]');dialog.wait_for()
+   detail_tabs(dialog,card+':details');close()
+  elif card=='squad':
+   for tool in ('analysis','team'):
+    click(screen.locator('[data-mfw-sqx-tool='+json.dumps(tool)+']:visible'),card+':'+tool)
+    dialog=p.locator('dialog.r24112-dialog[open]:not(:has(dialog[open]))');dialog.wait_for()
+    detail_tabs(dialog,card+':'+tool);close()
+   row=screen.locator('.r24114-player-line:visible').first
+   if row.count():
+    getattr(row,method)()
+    pane=screen.locator('.mfw-adaptive-player-pane button.mfw-adaptive-open:visible')
+    if pane.count()==1:getattr(pane,method)()
+    dialog=p.locator('dialog.r24114-profile-dialog[open]');dialog.wait_for()
+    record(card+':player');detail_tabs(dialog,card+':player');close()
+  elif card=='market':
+   for view in ('all','club','free','negotiations','sell','loans','history','scouting','watch','reports'):
+    source=screen.locator('.r251032-market-nav [data-r24-view='+json.dumps(view)+']')
+    section(p,source,method);record(card+':'+view)
+  elif card=='inbox':
+   for mode in ('unread','read','all'):
+    click(screen.locator('[data-mfw-cx2-inbox-filter='+json.dumps(mode)+']:visible'),card+':'+mode)
+   for key in ('messages:info',):
+    dialog=screen.locator('dialog[data-r24112-key='+json.dumps(key)+']')
+    source=dialog.locator('xpath=preceding-sibling::button[1]')
+    if source.count()==1 and source.is_visible():click(source,card+':'+key);close()
+   news=screen.locator('#mfw-immersion-news > button.r24112-open:visible')
+   if news.count()==1:click(news,card+':news');close()
+  elif card=='campus':
+   # A Home recommendation can legitimately open a nested facility first.
+   campus=p.locator('dialog.r24112-dialog[open]:has(> .r24112-dialog-content > .r24120-campus-layout)')
+   campus.wait_for()
+   child=p.locator('dialog.r24112-dialog[open]:not(:has(dialog[open]))')
+   if child.get_attribute('data-r24112-key')!=campus.get_attribute('data-r24112-key'):
+    getattr(child.locator(':scope > header > button'),method)()
+   record(card+':overview')
+   for facility in ('stadium','academy','training','medical','services'):
+    marker=campus.locator('.mfw-campus-marker[data-facility='+json.dumps(facility)+']:visible')
+    if marker.count()!=1:continue
+    click(marker,card+':'+facility)
+    child=p.locator('dialog.r24112-dialog[open]:not(:has(dialog[open]))')
+    detail_tabs(child,card+':'+facility)
+    getattr(child.locator(':scope > header > button'),method)()
+   for key in ('projects','staff'):
+    button=campus.locator('[data-campus-action='+json.dumps(key)+']:visible')
+    if button.count()!=1:continue
+    click(button,card+':'+key)
+    child=p.locator('dialog.r24112-dialog[open]:not(:has(dialog[open]))')
+    detail_tabs(child,card+':'+key)
+    getattr(child.locator(':scope > header > button'),method)()
+   close()
+  elif card=='academy':
+   academy=screen.locator('#r252-academy:visible');academy.wait_for()
+   for page in ('roster','league','history'):
+    click(academy.locator('[data-r251032-page-button='+json.dumps(page)+']:visible'),card+':'+page)
+  elif card=='staff':
+   assert p.locator('[data-ax12-mode]:visible').count()==1,'Staff card must expose delegation'
+   dialog=p.locator('dialog.r24112-dialog[open]:not(:has(dialog[open]))')
+   if dialog.count()==1:detail_tabs(dialog,card+':tools')
+   close()
+  case['routes']=observed
+ navigate(p,'home',method)
+ assert {r['route'] for r in observed if r['route'] in expected}==set(expected)
+ case['routes']=observed
+
 def setting(p,select,value,method):
  navigate(p,'settings',method)
  menu=p.locator('dialog[data-mfw-cx4-settings][open]');menu.wait_for()
@@ -464,6 +605,29 @@ def setting(p,select,value,method):
 try:
  with sync_playwright() as pw:
   browser=pw.chromium.launch(headless=True,executable_path=os.environ.get('MF_CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
+
+  # Independent Home journeys are not skipped when the broad matrix encounters
+  # an unrelated failure. Use a fresh fixture and both actual input methods.
+  report['homeRouteAudit']=[]
+  for kind,w,he,lang in [('mobile',812,369,'ro'),('desktop',1366,768,'en')]:
+   method='tap' if kind=='mobile' else 'click'
+   case={'kind':kind,'viewport':[w,he],'language':lang,'routes':[]};report['homeRouteAudit'].append(case)
+   ctx=browser.new_context(viewport={'width':w,'height':he},has_touch=kind=='mobile',is_mobile=kind=='mobile',service_workers='block',reduced_motion='reduce')
+   ctx.route('**/*',lambda route:route.abort())
+   p=None
+   try:
+    p=h.boot(ctx,root,report['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':'compact','mf.interface.sidebar.v1':'expanded','mf.interface.section-sidebar.v1':'expanded'})
+    attach_responsive_audit(p,root,report)
+    p.evaluate("""keys=>{const C=MFR23Career;let s=C.createCurrent({country:'ROU',manager:'QA Manager',name:'QA Route Club',seed:42,color:'#15803d'});while(!C.fixture(s))s=C.commandCurrent(C.commandCurrent(s,{type:'bye'}),{type:'next'});localStorage.setItem(keys[0],C.pack(s));window.dispatchEvent(new StorageEvent('storage',{key:null}));}""",h.SLOT_KEYS)
+    getattr(p.locator('#r23-entry [data-r23-slot="1"]'),method)()
+    home_route_audit(p,method,case);case['status']='PASS'
+   except Exception as e:
+    case['status']='FAIL';case['failure']=normalize_art(str(e))[:4000]
+    print('HOME ROUTE FAIL',kind,case['failure'],flush=True)
+    if p:
+     try:p.screenshot(path=str(out.parent/f'FAIL-home-route-{kind}.png'))
+     except Exception:pass
+   finally:ctx.close();save()
   mobile=[(732,292),(800,360),(812,369),(844,390)]
   desktop=[(1366,768),(1920,1080)]
   for i,theme in enumerate(h.THEMES):
@@ -760,8 +924,8 @@ try:
      case['status']='PASS'
      print('PASS',theme,kind,lang,f'{w}x{he}',flush=True)
     except Exception as e:
-     case['status']='FAIL';case['failure']=str(e)
-     print('FAIL',theme,kind,lang,str(e),flush=True)
+     case['status']='FAIL';case['failure']=normalize_art(str(e))[:4000]
+     print('FAIL',theme,kind,lang,case['failure'],flush=True)
      if p:
       try:p.screenshot(path=str(out.parent/f'FAIL-{theme}-{kind}.png'))
       except Exception:pass

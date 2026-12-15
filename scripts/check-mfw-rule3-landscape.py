@@ -37,7 +37,7 @@ def scroll_metrics(scroll):
  return scroll.evaluate("""e=>{const b=e.getBoundingClientRect(),h=e.querySelector('thead th').getBoundingClientRect(),rows=[...e.querySelectorAll('tbody tr')];const academy=e.closest('#r252-academy').getBoundingClientRect();return {top:e.scrollTop,max:e.scrollHeight-e.clientHeight,height:e.clientHeight,academyHeight:academy.height,ratio:e.clientHeight/academy.height,fullyVisible:rows.filter(r=>{const t=r.getBoundingClientRect();return t.top>=b.top+h.height-1&&t.bottom<=b.bottom+1}).length,lastVisible:rows.at(-1).getBoundingClientRect().bottom<=b.bottom+1&&rows.at(-1).getBoundingClientRect().top>=b.top+h.height-1,headerTop:h.top,outer:e.closest('.mfw-rule3-academy-tabs').querySelector(':scope > .r251032-pages-body').scrollTop};}""")
 def check_match(p,tag):
  room=visible(p,'.mfw-rule3-prematch');room.wait_for()
- title=room.locator('.mfw-rule3-match-title > span')
+ title=room.locator('.mfw-rule3-match-title > .mfw-match-heading-copy > span:first-child')
  assert title.inner_text().strip(),tag
  broken=title.evaluate("""e=>{const t=e.firstChild;if(!t||t.nodeType!==3)return ['missing title text'];const re=/\\S+/g,out=[];for(const m of t.textContent.matchAll(re)){const r=document.createRange();r.setStart(t,m.index);r.setEnd(t,m.index+m[0].length);if(r.getClientRects().length>1)out.push(m[0]);}return out;}""")
  assert not broken,(tag,broken,title.inner_text())

@@ -1,0 +1,359 @@
+/* ROUTECX-01 — extend the existing UDS design to every management destination
+ * reached from Home, including native detail dialogs and competition subviews.
+ * Only marked management routes. Match, entry art, game commands and saves are untouched. */
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open]{
+  background:var(--mfw-uds-bg)!important;
+  color:var(--mfw-uds-text)!important;
+  border:1px solid var(--mfw-uds-edge)!important;
+  border-radius:var(--mfw-uds-dialog-radius)!important;
+  box-shadow:none!important;
+  min-width:0!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open]>.r24112-dialog-head{
+  background:var(--mfw-uds-surface)!important;
+  color:var(--mfw-uds-text)!important;
+  border:1px solid var(--mfw-uds-edge)!important;
+  border-radius:var(--mfw-uds-panel-radius)!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  gap:8px!important;
+  padding:6px 10px!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open]>.r24112-dialog-head>h2{
+  flex:1 1 auto;
+  min-width:0;
+  font-size:clamp(.94rem,1.35vw,1.28rem)!important;
+  font-weight:750!important;
+  line-height:1.15!important;
+  color:var(--mfw-uds-text)!important;
+  margin:0!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open]>.r24112-dialog-head>.r23-btn{
+  flex:0 0 auto!important;
+  background:var(--mfw-uds-soft)!important;
+  color:var(--mfw-uds-text)!important;
+  border:1px solid var(--mfw-uds-divider)!important;
+  border-radius:var(--mfw-uds-control-radius)!important;
+  box-shadow:none!important;
+  min-height:44px!important;
+  min-width:44px!important;
+  margin:0!important;
+  font-weight:650!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open]>.r24112-dialog-head>.r23-btn:hover{
+  background:var(--mfw-uds-hover)!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open]>.r24112-dialog-head>.r251042-dialog-brand{
+  color:var(--mfw-uds-muted)!important;
+  flex:0 0 auto;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open]>.r24112-dialog-content{
+  min-width:0!important;
+  min-height:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  overscroll-behavior:contain;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout]>.r251032-section-rail{
+  background:var(--mfw-uds-surface)!important;
+  border:1px solid var(--mfw-uds-edge)!important;
+  border-radius:var(--mfw-uds-panel-radius)!important;
+  box-shadow:none!important;
+  min-width:0!important;
+  padding:4px!important;
+  gap:3px!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout]>.r251032-pages-body{
+  background:var(--mfw-uds-surface)!important;
+  border:1px solid var(--mfw-uds-edge)!important;
+  border-radius:var(--mfw-uds-panel-radius)!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout] :is(.r251032-section-rail .r251032-page-nav .r251032-rail-item,.r251032-section-rail .r251032-rail-toggle){
+  min-width:0!important;
+  width:100%!important;
+  border-radius:var(--mfw-uds-control-radius)!important;
+  border-color:transparent!important;
+  font-weight:var(--mfw-uds-nav-weight)!important;
+  text-shadow:none!important;
+  line-height:1.12!important;
+  margin:0!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout] :is(.r251032-section-rail .r251032-page-nav .r251032-rail-item,.r251032-section-rail .r251032-rail-toggle):not(:is([aria-selected=true],[aria-pressed=true],[aria-current=page])){
+  background:transparent!important;
+  color:var(--mfw-uds-text)!important;
+  box-shadow:none!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout] :is(.r251032-section-rail .r251032-page-nav .r251032-rail-item,.r251032-section-rail .r251032-rail-toggle):not(:is([aria-selected=true],[aria-pressed=true],[aria-current=page],:disabled)):hover{
+  background:var(--mfw-uds-hover)!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout] :is(.r251032-section-rail .r251032-page-nav .r251032-rail-item,.r251032-section-rail .r251032-rail-toggle):is([aria-selected=true],[aria-pressed=true],[aria-current=page]){
+  background:var(--mfw-modern-selected,var(--mfw-uds-soft))!important;
+  color:var(--mfw-uds-text)!important;
+  box-shadow:inset 0 0 0 1px var(--mfw-modern-ring,var(--mfw-uds-accent))!important;
+  font-weight:var(--mfw-uds-active-weight)!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout] :is(.r251032-section-rail .r251032-page-nav .r251032-rail-item,.r251032-section-rail .r251032-rail-toggle):focus-visible{
+  outline:2px solid var(--mfw-uds-focus)!important;
+  outline-offset:-2px!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout]>.r251032-pages-body>.r251032-page{
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout]>.r251032-pages-body>.r251032-page>:is(h2,h3){
+  color:var(--mfw-uds-text)!important;
+  font-size:clamp(.91rem,1.2vw,1.12rem)!important;
+  line-height:1.18!important;
+  font-weight:750!important;
+  margin:0 0 6px!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] :is(.r24112-card-page,.r251032-page)>.r23-note{
+  color:var(--mfw-uds-muted)!important;
+  line-height:1.35!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] .r24112-dialog-content>.mfw-129-content,
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] .r24112-dialog-content>.mfw-cx3-campus{
+  min-width:0;
+  max-width:100%;
+}
+/* The main Standings card and every competition subview share the same face. */
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center]{
+  background:var(--mfw-uds-bg)!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  min-width:0!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center]>.mfw129-content{
+  background:var(--mfw-uds-surface)!important;
+  border:1px solid var(--mfw-uds-edge)!important;
+  border-radius:var(--mfw-uds-panel-radius)!important;
+  box-sizing:border-box!important;
+  min-width:0!important;
+  min-height:0!important;
+  padding:4px!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center] :is(.mfw129-toolbar,.mfw129-more){
+  min-width:0!important;
+  background:var(--mfw-uds-surface)!important;
+  border:1px solid var(--mfw-uds-edge)!important;
+  border-radius:var(--mfw-uds-panel-radius)!important;
+  padding:4px!important;
+  box-sizing:border-box!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center] .mfw129-choose,
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center] :is(.mfw129-views,.mfw129-more,.mfw129-secondary,.mfw129-chooser-kinds)>button.r23-btn,
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][data-r24112-key="competition:choose"] .mfw129-chooser-kinds>button.r23-btn{
+  background:var(--mfw-uds-soft)!important;
+  border-color:var(--mfw-uds-divider)!important;
+  color:var(--mfw-uds-text)!important;
+  border-radius:var(--mfw-uds-control-radius)!important;
+  box-shadow:none!important;
+  min-width:0!important;
+  font-weight:650!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center] :is(.mfw129-views,.mfw129-more,.mfw129-secondary,.mfw129-chooser-kinds)>button.r23-btn[aria-pressed=true],
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][data-r24112-key="competition:choose"] .mfw129-chooser-kinds>button[aria-pressed=true]{
+  background:var(--mfw-modern-selected,var(--mfw-uds-soft))!important;
+  color:var(--mfw-uds-text)!important;
+  border-color:transparent!important;
+  box-shadow:inset 0 0 0 1px var(--mfw-modern-ring,var(--mfw-uds-accent))!important;
+  font-weight:800!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center] .mfw129-choose:hover,
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center] :is(.mfw129-views,.mfw129-more,.mfw129-secondary,.mfw129-chooser-kinds)>button.r23-btn:not(:is([aria-pressed=true],:disabled)):hover{
+  background:var(--mfw-uds-hover)!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center] .mfw129-table-wrap{
+  background:var(--mfw-uds-surface)!important;
+  border:1px solid var(--mfw-uds-edge)!important;
+  border-radius:var(--mfw-uds-panel-radius)!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center] .mfw129-table-wrap table[data-mfw-comp-sorted] th{
+  background:var(--mfw-uds-header)!important;
+  color:var(--mfw-uds-muted)!important;
+  border-bottom-color:var(--mfw-uds-divider)!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center] .mfw129-table-wrap table[data-mfw-comp-sorted] td{
+  border-bottom-color:var(--mfw-uds-divider)!important;
+  font-variant-numeric:tabular-nums;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center] .mfw129-table-wrap table[data-mfw-comp-sorted] tr.r23-own td{
+  background:var(--mfw-uds-soft)!important;
+  color:var(--mfw-uds-text)!important;
+  font-weight:750!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center] .mfw129-table-wrap table[data-mfw-comp-sorted] tr.r23-own td:first-child{
+  box-shadow:inset 2px 0 var(--mfw-uds-accent)!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center] :is(.mfw129-fixture,.mfw129-berth){
+  background:var(--mfw-uds-soft)!important;
+  border-color:var(--mfw-uds-divider)!important;
+  border-radius:var(--mfw-uds-control-radius)!important;
+  min-width:0;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center] .mfw129-meta{
+  font-size:.75rem!important;
+  color:var(--mfw-uds-muted)!important;
+  line-height:1.2!important;
+}
+/* Real financial facts, with one compact value column and meaningful pages. */
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][data-r24112-key="finance:detail"] .r24121-money-breakdown{
+  width:100%!important;
+  max-width:none!important;
+  margin:6px 0!important;
+  padding:4px 8px!important;
+  box-sizing:border-box!important;
+  background:var(--mfw-uds-surface)!important;
+  border:1px solid var(--mfw-uds-edge)!important;
+  border-radius:var(--mfw-uds-panel-radius)!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][data-r24112-key="finance:detail"] .r24121-money-breakdown>div{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;
+  gap:4px 12px!important;
+  padding:7px 4px!important;
+  border-bottom:1px solid var(--mfw-uds-divider)!important;
+  min-width:0;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][data-r24112-key="finance:detail"] .r24121-money-breakdown>div:last-child{
+  border-bottom:0!important;
+  font-weight:750!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][data-r24112-key="finance:detail"] .r24121-money-breakdown dt{
+  color:var(--mfw-uds-muted)!important;
+  overflow-wrap:anywhere;
+  min-width:0;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][data-r24112-key="finance:detail"] .r24121-money-breakdown dd{
+  color:var(--mfw-uds-text)!important;
+  text-align:right;
+  font-weight:700!important;
+  font-variant-numeric:tabular-nums;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][data-r24112-key="finance:detail"] [data-r251032-page=reserve]>.r23-note{
+  max-width:78ch;
+  margin:5px 0!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][data-r24112-key="squad:overview"] .r24104-player-kpis>div,
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][data-r24112-key^="squad:"] .mfw-ax12-delegation-row{
+  background:var(--mfw-uds-soft)!important;
+  border-color:var(--mfw-uds-divider)!important;
+  border-radius:var(--mfw-uds-control-radius)!important;
+}
+html:root body.mf-manager-only #r23-panel dialog.mfw-cx1-menu[data-mfw-route-cx][open]{
+  background:var(--mfw-uds-surface)!important;
+  border-color:var(--mfw-uds-edge)!important;
+  border-radius:var(--mfw-uds-dialog-radius)!important;
+}
+html:root body.mf-manager-only #r23-panel dialog.mfw-cx1-menu[data-mfw-route-cx][open] .mfw128-option{
+  border-radius:var(--mfw-uds-control-radius)!important;
+  color:var(--mfw-uds-text)!important;
+}
+html:root body.mf-manager-only #r23-panel dialog.mfw-cx1-menu[data-mfw-route-cx][open] .mfw128-option[data-selected=true]{
+  background:var(--mfw-modern-selected,var(--mfw-uds-soft))!important;
+  box-shadow:inset 0 0 0 1px var(--mfw-modern-ring,var(--mfw-uds-accent))!important;
+}
+@media (orientation:landscape) and (min-width:1024px) and (min-height:600px){
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open]{
+  gap:8px!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout]:not(.r251032-collapsed){
+  --r251032-rail:clamp(112px,8.5vw,144px)!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout]>.r251032-pages-body{
+  padding:10px!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout] :is(.r251032-section-rail .r251032-page-nav .r251032-rail-item,.r251032-section-rail .r251032-rail-toggle){
+  min-height:40px!important;
+  font-size:.83rem!important;
+  padding:5px 7px!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center]>.mfw129-content{
+  padding:8px!important;
+  gap:6px!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center] .mfw129-table-wrap table[data-mfw-comp-sorted][data-mfw-comp-fields="rank,name,p,w,d,l,gf,ga,gd,pts"]{
+  width:100%!important;
+  min-width:0!important;
+  table-layout:fixed!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center] .mfw129-table-wrap table[data-mfw-comp-fields="rank,name,p,w,d,l,gf,ga,gd,pts"] :is(th,td){
+  width:7.75%!important;
+  font-size:clamp(.78rem,1.03vw,.93rem)!important;
+  padding:6px 4px!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center] .mfw129-table-wrap table[data-mfw-comp-fields="rank,name,p,w,d,l,gf,ga,gd,pts"] :is(th,td):first-child{
+  width:6%!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center] .mfw129-table-wrap table[data-mfw-comp-fields="rank,name,p,w,d,l,gf,ga,gd,pts"] :is(th,td):nth-child(2){
+  width:32%!important;
+  text-align:left!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center] .mfw129-table-wrap table[data-mfw-comp-fields="rank,name,p,w,d,l,gf,ga,gd,pts"] td{
+  height:36px!important;
+  box-sizing:border-box!important;
+}
+}
+@media (orientation:landscape) and (max-height:500px){
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open]{
+  gap:4px!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open]>.r24112-dialog-head{
+  padding:2px 5px!important;
+  gap:5px!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open]>.r24112-dialog-head>h2{
+  font-size:.88rem!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open]>.r24112-dialog-head>.r23-btn{
+  padding:3px 6px!important;
+  font-size:.75rem!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout]:not(.r251032-collapsed){
+  --r251032-rail:clamp(90px,14vw,118px)!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout]>.r251032-section-rail{
+  padding:2px!important;
+  gap:2px!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout]>.r251032-pages-body{
+  padding:4px!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout] :is(.r251032-section-rail .r251032-page-nav .r251032-rail-item,.r251032-section-rail .r251032-rail-toggle){
+  min-height:30px!important;
+  font-size:.72rem!important;
+  padding:3px 4px!important;
+  gap:4px!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][open] [data-mfw-route-detail-layout] :is(.r251032-section-rail .r251032-page-nav .r251032-rail-item,.r251032-section-rail .r251032-rail-toggle) svg{
+  width:15px!important;
+  height:15px!important;
+  flex-basis:15px!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] dialog.r24112-dialog[data-mfw-route-cx][data-r24112-key="finance:detail"] .r24121-money-breakdown>div{
+  padding:4px 2px!important;
+  font-size:.76rem!important;
+  gap:4px 8px!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center] :is(.mfw129-toolbar,.mfw129-more){
+  padding:2px!important;
+}
+html:root body.mf-manager-only #r23-panel .r2482-shell[data-mfw-visual] .r2482-screen[data-mfw-route-cx][data-r2482-screen=table] .mfw-cc1-center[data-mfw129-center]>.mfw129-content{
+  padding:2px!important;
+  gap:3px!important;
+}
+}
