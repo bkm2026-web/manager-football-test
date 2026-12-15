@@ -53,3 +53,28 @@ test('WLIVE-03: canonical previous-season qualifying and saved career format unc
  assert.ok(C.competitionWorldCups(s,'elite',1,'EU','ROU').length);
  assert.equal(C.pack(s),raw);
 });
+
+test('WLIVE-03: S2 foreign national cups still have draws and a new yearly seed',()=>{
+ let s=make();
+ while(s.phase!=='complete'){
+  if(C.fixture(s))s=C.commandCurrent(s,{type:'kickoff',mode:'full'});else s=C.commandCurrent(s,{type:'bye'});
+  s=C.commandCurrent(s,{type:'next'});
+ }
+ while(C.worldNavigation(s).next.length){
+  s=C.commandCurrent(s,{type:'cup-open',kind:C.worldNavigation(s).next[0]});
+  let guard=0;
+  while(s.world.current.status!=='complete'&&guard++<20){
+   const status=s.world.current.status;
+   s=C.commandCurrent(s,{type:status==='ready'?'cup-kickoff':status==='live'?'cup-advance':'cup-next',mode:'full'});
+  }
+ }
+ s=C.commandCurrent(s,{type:'season'});
+ assert.equal(C.seasonNumber(s),2);
+ const current=C.competitionWorldCups(s,'national',2,'EU','ENG')[0];
+ const previous=C.competitionWorldCups(s,'national',1,'EU','ENG')[0];
+ assert.equal(current.clubs.length,8);
+ assert.equal(current.draw.length,4);
+ assert.equal(current.rounds.length,0);
+ assert.equal(previous.rounds.length,3);
+ assert.notDeepEqual(current.days,previous.days);
+});

@@ -392,8 +392,8 @@ function inauguralEntrants(s,r,kind){
  if(entries.length<2)return entries;
  return seededKnockout(internationalRng(s,'world-live-03',r,kind,1,'inaugural-draw'),entries,(a,b)=>a.rank-b.rank||b.rating-a.rating||a.id.localeCompare(b.id));
 }
-function backgroundNationalEntrants(s,c){
- const rng=internationalRng(s,'world-live-03',c.code,1,'national-draw'),ids=new Set(),selected=[];
+function backgroundNationalEntrants(s,c,year=seasonNumber(s)){
+ const rng=internationalRng(s,'world-live-03',c.code,year,'national-draw'),ids=new Set(),selected=[];
  const add=t=>{if(t&&!ids.has(t.id)&&selected.length<8){selected.push(t);ids.add(t.id);}};
  for(const d of c.divisions)add(shuffled(rng,d.clubs)[0]);
  for(const t of shuffled(rng,c.divisions.flatMap(d=>d.clubs).filter(t=>!ids.has(t.id))))add(t);
@@ -440,16 +440,16 @@ function projectedCupView(s,kind,year,r,code,clubs,own=false){
 }
 function competitionWorldCups(s,kind,year=seasonNumber(s),r=region(s.country),code=s.country){
  const original=competitionCups(s,kind,year,r),c=Catalog.countries.find(c=>c.code===code);
- if(!s.competitionBasic||year!==1||year>seasonNumber(s)||!c||!regions.includes(r))return original;
+ if(!s.competitionBasic||year<1||year>seasonNumber(s)||!c||!regions.includes(r))return original;
  if(kind==='national'){
   if(code===s.country){
    if(original.length||year<seasonNumber(s))return original;
    const draw=nationalDraw(s).ids.map(id=>({...entryMeta(nationalBase(s,id)),country:code}));
    return [projectedCupView(s,kind,year,region(code),code,draw,true)].filter(Boolean);
   }
-  return [projectedCupView(s,kind,year,region(code),code,backgroundNationalEntrants(s,c))].filter(Boolean);
+  return [projectedCupView(s,kind,year,region(code),code,backgroundNationalEntrants(s,c,year))].filter(Boolean);
  }
- if(!['elite','federation','horizon','regional','super'].includes(kind))return original;
+ if(year!==1||!['elite','federation','horizon','regional','super'].includes(kind))return original;
  if(original.some(v=>['careerCurrent','careerArchive','continentalArchive'].includes(v.source)))return original;
  if(kind!=='super'&&(r==='EU'&&kind==='regional'||r!=='EU'&&kind!=='regional'))return original;
  if(kind==='super'){

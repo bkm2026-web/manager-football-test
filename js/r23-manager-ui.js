@@ -730,7 +730,7 @@ function cc2GlobalEvents(s,x){
  // WLIVE-03: selected association's national cup and inaugural
  // regional cups — not 79 country cups rendered onto one screen.
  const projected=[];
- if(year===1){
+ if(year===1||x.code!==s.country){
   const push=(kind,code,region)=>{
    const rec=C.competitionWorldCups(s,kind,year,region,code).find(v=>['worldNationalLive','scheduledNational','inauguralContinental'].includes(v.source));
    if(!rec)return;
@@ -741,7 +741,8 @@ function cc2GlobalEvents(s,x){
    });
   };
   push('national',x.code,C.competitionRegion(x.code));
-  for(const kind of x.r==='EU'?['elite','federation','horizon','super']:['regional'])push(kind,x.code,x.r);
+  const r=C.competitionRegion(x.code);
+  for(const kind of r==='EU'?['elite','federation','horizon','super']:['regional'])push(kind,x.code,r);
  }
  const ordinary=official.filter(r=>r.kind!=='league'&&(year!==1||!['national','elite','federation','horizon','regional','super'].includes(r.kind)));
  return [...ordinary,...projected,...leagueEvents].map(r=>{
