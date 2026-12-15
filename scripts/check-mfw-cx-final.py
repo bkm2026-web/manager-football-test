@@ -119,6 +119,11 @@ def screen_metrics(p,key):
    assert radius>=10,('Market shortcut visual radius',radius)
    assert shortcut.bounding_box()['height']>=(24 if screen.get_attribute('data-mfw-trx') else 43.9)
    info['marketShortcutRadius']=radius
+ if key=='table' and screen.locator('[data-mfw-comp-cx]').count():
+  rail=screen.locator('.mfw-cc1-navigation')
+  fit=rail.evaluate("""e=>{const r=e.getBoundingClientRect(),b=e.parentElement.querySelector('[data-mfw129-content]').getBoundingClientRect(),a=[...e.querySelectorAll('button')];return {count:a.length,fit:e.scrollHeight<=e.clientHeight+2&&a.every(n=>{const q=n.getBoundingClientRect();return q.height>=24&&q.left>=r.left-1&&q.right<=r.right+1&&q.top>=r.top-1&&q.bottom<=r.bottom+1;}),separate:r.right<=b.left+1};}""")
+  assert fit['count']>=3 and fit['fit'] and fit['separate'],('Competition rail',fit)
+  info['compactCompetition']=fit
  if key in ('club','finance'):
   direct=screen.locator('[data-mfw-center-direct]:visible')
   if direct.count():

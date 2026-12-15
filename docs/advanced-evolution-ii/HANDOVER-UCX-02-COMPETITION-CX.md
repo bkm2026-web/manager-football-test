@@ -1,0 +1,8 @@
+# UCX-02 — Competition Center CX
+Date: 2026-12-15. Test only. Base 5dc90fcce6d21c4af6ac090410a662d604226cd1.
+
+- Current-career Competition Center now has a compact direct vertical list: My season, Competitions, Calendar, with existing contextual domestic/continental/world or schedule/global/deadline routes. All buttons keep their existing actions. The real competition chooser and Table/Matches/Qualification/More controls stay together on the right, one compact band. Calendar, fixture chronology, knockout brackets, and competition rules unchanged. Legacy layout unchanged.
+- Domestic and foreign senior/youth standings and Club World group tables expose direct ascending/descending header sorting over raw sporting values. Official rank and promotion, relegation, qualification marks remain attached to the original team. Before a league starts no rank is invented; ties use official original order. Each table sorts independently. No save mutation and no sporting/economic engine changes.
+- Three focused source-extracted tests executed in isolated JS harness, all passed. Expanded actual landscape browser checks for every league-table header, immutable row identity/zone, no save changes, bounded rail and cross-theme geometry. Full browser/CI and physical-device validation of this exact revision pending. Cache PWA regenerated.
+- User instruction: **Match Preparation and Match Center 2D are approved; do not redesign or modify either.** All match logic and match-specific UI remain unchanged.
+- Remaining: Inbox, Campus/Staff/Academy, Home, Settings & Career Management; validate transfers, squad, finance, club and competition revisions on exact Test builds, Android landscape and desktop. No production promotion.

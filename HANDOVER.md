@@ -1,3 +1,7 @@
+# UCX-02 — Competition Center CX
+
+Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-UCX-02-COMPETITION-CX.md). Compact competition navigation and raw sortable league/group standings; official rank/qualification preserved. User explicitly approved Match Preparation and Match Center 2D as-is, excluded from redesign. Three focused checks pass; integrated visual/browser validation pending. Test only.
+
 # UCX-01 — Global Center CX: Finance and Club
 
 Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-UCX-01-GLOBAL-CENTER-CX.md). Standardize compact direct center navigation and sortable data. First expansion implements current Club and Finance rails and Finance ledger sorting. TRX-08 integrated jobs succeeded; SQX-01 and this exact revision still require integrated validation. Remaining centers listed in handover. Test only.

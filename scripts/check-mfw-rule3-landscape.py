@@ -271,12 +271,26 @@ try:
     assert center.locator('[data-mfw129-action="my-competition"][data-mfw129-value="youth"]').count()==1
     assert center.locator('[data-mfw129-action="my-competition"][data-mfw129-value="club-world"]').count()==0
     assert center.locator('[data-mfw-cc1-next][data-fixture-id]').count()==1
-    for b in primary.all():h.in_view(h.geometry(b),'CC1 primary');assert b.bounding_box()['height']>=43.5
+    for b in primary.all():h.in_view(h.geometry(b),'CC1 primary');assert b.bounding_box()['height']>=(24 if center.get_attribute('data-mfw-comp-cx') is not None else 43.5)
     p.screenshot(path=str(out.parent/(lang+'-cc1-season.png')))
     center.locator('[data-mfw129-action="my-competition"][data-mfw129-value="senior"]').tap()
     center.locator('.mfw129-table-wrap').wait_for()
     assert center.locator('.mfw129-levels > button').count()==3
     assert center.locator('[data-mfw129-row]').count()>0
+    if center.get_attribute('data-mfw-comp-cx') is not None:
+     navrail=center.locator('.mfw-cc1-navigation')
+     assert navrail.evaluate("""e=>{const r=e.getBoundingClientRect(),a=[...e.querySelectorAll('button')];return a.length===6&&e.scrollHeight<=e.clientHeight+2&&a.every(n=>{const b=n.getBoundingClientRect();return b.height>=24&&b.top>=r.top-1&&b.bottom<=r.bottom+1&&b.left>=r.left-1&&b.right<=r.right+1;});}"""),'Competition rail scrolls or clips'
+     table=center.locator('table[data-mfw-comp-sorted]')
+     assert table.locator('[data-mfw-comp-sort]').evaluate_all('es=>es.map(e=>e.dataset.mfwCompSort)')==['rank','name','p','w','d','l','gf','ga','gd','pts']
+     official=table.locator('tbody tr').evaluate_all("""es=>Object.fromEntries(es.map(e=>[e.dataset.mfw129Row,[e.cells[0].textContent,e.dataset.r24106Zone,e.dataset.mfwCompRecord]]))""")
+     for field in ('name','p','w','d','l','gf','ga','gd','pts','rank'):
+      button=table.locator('[data-mfw-comp-sort="'+field+'"]')
+      for _ in range(2):
+       button.tap()
+       direction=button.get_attribute('data-mfw-trx-direction')
+       assert table.locator('tbody tr').evaluate_all("""(es,args)=>{const a=es.map(e=>JSON.parse(e.dataset.mfwCompRecord)[args.field]??null),known=a.filter(v=>v!==null),sign=args.dir==='asc'?1:-1,c=new Intl.Collator(args.lang,{numeric:true,sensitivity:'base'});return a.slice(0,known.length).every((v,i)=>v===known[i])&&known.slice(1).every((v,i)=>sign*(typeof v==='number'?known[i]-v:c.compare(String(known[i]),String(v)))<=0);}""",{'field':field,'dir':direction,'lang':lang}),(field,direction)
+     assert table.locator('tbody tr').evaluate_all("""es=>Object.fromEntries(es.map(e=>[e.dataset.mfw129Row,[e.cells[0].textContent,e.dataset.r24106Zone,e.dataset.mfwCompRecord]]))""")==official
+     assert raw(p)==before,'Sorting changed the career'
     standings=center.locator('.mfw129-table-wrap')
     density=center.evaluate("""e=>{const full=e.getBoundingClientRect().height,area=e.querySelector('.mfw129-content').getBoundingClientRect().height,table=e.querySelector('.mfw129-table-wrap').getBoundingClientRect().height;return {content:area/full,table:table/full,full,area,tableHeight:table};}""")
     assert density['content']>=.70 and density['table']>=.65,density
