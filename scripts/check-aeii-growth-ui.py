@@ -114,18 +114,24 @@ def flow_check(browser, lang, width, height, touch):
   press(p.locator('#r23-entry [data-r23-slot="1"]'))
   p.locator('[data-mfw-home-studio]:visible').wait_for()
   saved=raw(p)
-  end=p.locator('[data-mfw-flow-next-kind="season"]:visible');end.wait_for()
-  advance=end.locator('[data-r23-act="season"]')
+  # A reopened career starts on Home. Exercise its visible season shortcut,
+  # then use the full review in Match after cancelling the same migration.
+  advance=p.locator('.r24120-continue[data-r23-act="career-continue"]:visible')
+  assert advance.get_attribute('aria-label')==('Începe sezonul 2' if lang=='ro' else 'Start season 2')
   warnings=[]
   def decide(dialog,accept):
    warnings.append(dialog.message)
    dialog.accept() if accept else dialog.dismiss()
   p.once('dialog',lambda dialog:decide(dialog,False));press(advance)
   assert len(warnings)==1 and raw(p)==saved
+  navigate(p,'match',method)
+  end=p.locator('[data-mfw-flow-next-kind="season"]:visible');end.wait_for()
+  advance=end.locator('[data-r23-act="season"]')
+  assert advance.count()==1 and raw(p)==saved
   expected=p.evaluate('k=>MFR23Career.pack(MFR23Career.commandCurrent(MFR23Career.unpack(localStorage.getItem(k)),{type:"season",calendarUpgrade:5}))',h.SLOT_KEYS[0])
   p.once('dialog',lambda dialog:decide(dialog,True));press(advance)
   p.wait_for_function('k=>MFR23Career.seasonNumber(MFR23Career.unpack(localStorage.getItem(k)))===2&&!MFWCareerStorageStatus.pending()',arg=h.SLOT_KEYS[0],timeout=120000)
-  assert len(warnings)==2 and raw(p)[0]==expected and raw(p)[1:]==saved[1:]
+  assert len(warnings)==2 and warnings[0]==warnings[1] and raw(p)[0]==expected and raw(p)[1:]==saved[1:]
   assert snapshot(p)['followOnFromSeason']==2
   ok(lang+': WLIVE-14A actual season rollover warning cancels safely and confirmed migration is atomic')
  finally:ctx.close()
