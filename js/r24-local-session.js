@@ -6,12 +6,12 @@
 })(globalThis,function(C,S,K){
 'use strict';
 function forSlot(adapter,id,{autoAdvanced=false,currentRules=false}={}){
-  const store=S.forSlot(adapter,id), worldId='local:slot:'+id;
+  const {prepareSimulation,...store}=S.forSlot(adapter,id), worldId='local:slot:'+id;
   const authority=K.legacyAuthority(worldId), context=authority.context(K.FOUNDER);
   // Receipts only for the life of this session; durable online deduplication is future work.
   const receipts=new Map();let serial=0,last=null;
   const reset=fn=>(...args)=>{const r=fn(...args);receipts.clear();last=null;return r;};
-  function commitIntent(expectedRaw,i,parsed){
+  function commitIntent(expectedRaw,i,parsed,step){
     if(typeof expectedRaw!=='string')throw Error('conflict');
     if(i?.worldId!==worldId)throw Error('scope');
     const fingerprint=K.fingerprint(i),old=receipts.get(i.commandId);
@@ -21,10 +21,11 @@ function forSlot(adapter,id,{autoAdvanced=false,currentRules=false}={}){
       return {raw:last.raw,state:S.decode(last.raw),revision:last.revision,facts:JSON.parse(last.facts),replayed:true};
     }
     if(store.raw()!==expectedRaw)throw Error('conflict');
-    const state=parsed||S.decode(expectedRaw),result=(currentRules?K.executeCurrent:K.execute)(state,i,context);
+    const result=step?K.executeSimulation(step,i,context)
+      :(currentRules?K.executeCurrent:K.execute)(parsed||S.decode(expectedRaw),i,context);
     const next=autoAdvanced&&!currentRules?C.prepareAdvanced(result.nextState,false):result.nextState;
     if(next!==result.nextState){if(next.worldEvolution?.balanceFromDay!==undefined&&result.nextState.worldEvolution?.balanceFromDay===undefined)result.facts.push({type:'world.balance.enabled',day:next.worldEvolution.balanceFromDay});const prior=C.advancedIntegration(result.nextState),modules=C.advancedIntegration(next).filter(x=>x.active&&!prior.find(y=>y.id===x.id)?.active).map(x=>x.id);if(modules.length)result.facts.push({type:'advanced.enabled',modules});if(next.finance?.economyStartDay!==undefined&&result.nextState.finance?.economyStartDay===undefined)result.facts.push({type:'finance.policyUpdated',day:next.finance.economyStartDay,version:3});if(next.marketBasic?.aiAccounts?.unifiedFromDay!==undefined&&result.nextState.marketBasic?.aiAccounts?.unifiedFromDay===undefined)result.facts.push({type:'finance.domesticUnified',day:next.marketBasic.aiAccounts.unifiedFromDay});}
-    const confirmed=store.commit(expectedRaw,next);
+    const confirmed=step?step.commit():store.commit(expectedRaw,next);
     receipts.set(i.commandId,fingerprint);last={id:i.commandId,expected:expectedRaw,raw:confirmed.raw,revision:confirmed.state.rev,facts:JSON.stringify(result.facts)};
     // Only the latest receipt retains save bytes. Older IDs remain reserved until the session closes.
     return {...confirmed,revision:confirmed.state.rev,facts:result.facts,replayed:false};
@@ -32,15 +33,16 @@ function forSlot(adapter,id,{autoAdvanced=false,currentRules=false}={}){
   function submit(expectedRaw,i){return commitIntent(expectedRaw,i);}
   function apply(expectedRaw,action){
     if(typeof expectedRaw!=='string'||store.raw()!==expectedRaw)throw Error('conflict');
-    const state=S.decode(expectedRaw);
+    const step=currentRules&&C.simulationAction(action?.type)?prepareSimulation(expectedRaw):null;
+    const state=step||S.decode(expectedRaw);
     const i=K.intent(worldId,state.rev,'local:'+id+':'+state.rev+':'+(++serial),action);
     // UI convenience path only. Explicit submit() still commits and records its receipt.
     if(currentRules)C.assertCurrentAction(action);
-    if(C.unchangedSelection(state,{...i.payload,type:i.type})){
+    if(!step&&C.unchangedSelection(state,{...i.payload,type:i.type})){
       if(store.raw()!==expectedRaw)throw Error('conflict');
       return {raw:expectedRaw,state,revision:state.rev,facts:[],replayed:false,unchanged:true};
     }
-    return commitIntent(expectedRaw,i,state);
+    return commitIntent(expectedRaw,i,state,step);
   }
   function view(state,name,params={}){return K.query(state,{...params,worldId,view:name},context);}
   function snapshotView(state){const reader=K.snapshotReader(state,context);return (name,params={})=>reader({...params,worldId,view:name});}

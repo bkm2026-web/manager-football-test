@@ -133,9 +133,20 @@ function execute(s,i,context){
   return {nextState:next,facts:facts(s,next,i.worldId,i)};
 }
 // The app uses this authoritative entry; historical execute() remains for legacy fixtures.
-function executeCurrent(s,i,context){
+function checkCurrent(s,i,context){
  checkIntent(i);if(!s)fail('state');owner(s,i.worldId,context);if(i.expectedRevision!==s.rev)fail('conflict');
- const next=C.commandCurrent(s,{...clone(i.payload),type:i.type});if(next.rev!==s.rev+1)fail('state');
+}
+function executeCurrent(s,i,context){
+ checkCurrent(s,i,context);
+ return currentResult(s,C.commandCurrent(s,{...clone(i.payload),type:i.type}),i);
+}
+function executeSimulation(step,i,context){
+ checkCurrent(step,i,context);
+ const {before,next}=step.run({...clone(i.payload),type:i.type});
+ return currentResult(before,next,i);
+}
+function currentResult(s,next,i){
+ if(next.rev!==s.rev+1)fail('state');
  const out=facts(s,next,i.worldId,i);
  const modules=(C.advancedIntegration(next)||[]).filter(x=>x.active&&!(C.advancedIntegration(s)||[]).find(y=>y.id===x.id)?.active).map(x=>x.id);
  if(modules.length&&i.type!=='advanced-enable')out.push({type:'advanced.enabled',modules});
@@ -202,5 +213,5 @@ function queryValidated(s,request,context){
   }
   return clone({worldId,revision:s.rev,rulesetVersion:s.registrationBasic?'r24.7d4-registration':s.managementBasic?'r24.7d-management':s.clubBasic?'r24.6-basic':s.competitionBasic?'r24.5-basic':s.marketBasic?'r24.4-basic':s.squad?'r24.3b-basic':s.finance?'r24.3a-basic':s.basic?'r24.2b-basic':'r24.1-legacy',...value});
 }
-return Object.freeze({RULES,PROTOCOL,FOUNDER,domains,commandDomain,ref,authority,legacyAuthority,clock,intent,fingerprint,execute,executeCurrent,query,snapshotReader});
+return Object.freeze({RULES,PROTOCOL,FOUNDER,domains,commandDomain,ref,authority,legacyAuthority,clock,intent,fingerprint,execute,executeCurrent,executeSimulation,query,snapshotReader});
 });
