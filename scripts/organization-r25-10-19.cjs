@@ -9,14 +9,20 @@ function sourceFor(source,variant){
   // Ball-side compactness, with the line retained behind the pressing pair.
   s=replaceOnce(s,"const y=r==='GK'?300+(ball[1]-300)*.12:300+lateral*240*wide+(ball[1]-300)*(possessing?.16:.26);",`const defensiveScale=!possessing?(r==='DEF'?.86:r==='MID'?.90:1):1;
   const y=r==='GK'?300+(ball[1]-300)*.12:300+lateral*240*wide*defensiveScale+(ball[1]-300)*(possessing?.16:r==='DEF'?.38:.30);`);
-  s=replaceOnce(s,"if(!possessing){const candidates=positions.filter(x=>x.role!=='GK').sort((a,b)=>distance(a.at,ball)-distance(b.at,ball)||a.slot-b.slot);for(let i=0;i<Math.min(2,candidates.length);i++){const q=candidates[i],d=distance(q.at,ball),step=Math.min(i?42:95,d*(i?.19:p.press==='high'?.44:p.press==='low'?.19:.31));",`if(!possessing){const candidates=positions.filter(x=>x.role!=='GK').sort((a,b)=>distance(a.at,ball)-distance(b.at,ball)||a.slot-b.slot);
+  // The experimental cover choice needs the full ranking. The runtime
+  // only keeps the closest pair, so this variant ranks the same positions.
+  s=replaceOnce(s,' for(let i=0;i<2;i++){\n  const q=i?second:first;',` if(!possessing){const candidates=positions.filter(x=>x.role!=='GK').sort((a,b)=>distance(a.at,ball)-distance(b.at,ball)||a.slot-b.slot);
   // If the closest presser is a defender, prefer a nearby midfield/forward cover player to pulling out two defenders.
   if(candidates[0]?.role==='DEF'&&candidates[1]?.role==='DEF'){const j=candidates.findIndex((q,i)=>i>1&&q.role!=='DEF'&&distance(q.at,ball)<=distance(candidates[1].at,ball)+105);if(j>1)[candidates[1],candidates[j]]=[candidates[j],candidates[1]];}
-  for(let i=0;i<Math.min(2,candidates.length);i++){const q=candidates[i],d=distance(q.at,ball),step=Math.min(i?35:q.role==='DEF'?65:95,d*(i?.15:p.press==='high'?.44:p.press==='low'?.19:.31));`);
+  for(let i=0;i<Math.min(2,candidates.length);i++){const q=candidates[i],d=distance(q.at,ball),step=Math.min(i?35:q.role==='DEF'?65:95,d*(i?.15:p.press==='high'?.44:p.press==='low'?.19:.31));if(d>0)q.at=point(q.at[0]+(ball[0]-q.at[0])*step/d,q.at[1]+(ball[1]-q.at[1])*step/d);}
+  return positions;
+ }
+ for(let i=0;i<2;i++){
+  const q=i?second:first;`);
  }
  if(m){
   // Build two depths of midfield support; use actual lane obstruction, not just receiver space.
-  s=replaceOnce(s,"const x=r==='GK'?base+shift*.16:base+shift+depth+ment+(possessing?22:-20)+dutyShift+stagger;",`const link=possessing&&r==='MID'?clamp((progress(k,ball[0])-500)*.20,-65,65)+(j%2?24:-24):0;
+  s=replaceOnce(s,"const x=r==='GK'?base+shift*.16:base+shift+depth+ment+(possessing?22:-20)+dutyShift+stagger;",`const link=possessing&&r==='MID'?clamp((progress(k,ball[0])-500)*.20,-65,65)+(slots[i].j%2?24:-24):0;
   const x=r==='GK'?base+shift*.16:base+shift+depth+ment+(possessing?22:-20)+dutyShift+stagger+link;`);
   s=replaceOnce(s,"const candidates=own.filter(x=>x.id!==carrier.id&&x.role!=='GK');",`const candidates=own.filter(x=>x.id!==carrier.id&&x.role!=='GK');
   const laneClearance=target=>{const dx=target[0]-ball[0],dy=target[1]-ball[1],len2=dx*dx+dy*dy;if(len2<1)return 100;let clear=100;for(const rival of opposition){if(rival.role==='GK')continue;const u=((rival.at[0]-ball[0])*dx+(rival.at[1]-ball[1])*dy)/len2;if(u<=.12||u>=.88)continue;clear=Math.min(clear,Math.hypot(rival.at[0]-ball[0]-u*dx,rival.at[1]-ball[1]-u*dy));}return clear;};`);
@@ -27,7 +33,7 @@ function sourceFor(source,variant){
  if(a){
   // A staggered front line, one linking runner and other runners attacking space.
   const anchor=m?"const x=r==='GK'?base+shift*.16:base+shift+depth+ment+(possessing?22:-20)+dutyShift+stagger+link;":"const x=r==='GK'?base+shift*.16:base+shift+depth+ment+(possessing?22:-20)+dutyShift+stagger;";
-  s=replaceOnce(s,anchor,`const run=possessing&&r==='FWD'?(j===Math.floor((n[r]-1)/2)?(progress(k,ball[0])<570?-62:progress(k,ball[0])<760?24:5):clamp((progress(k,ball[0])-420)*.15,0,55)):0;
+  s=replaceOnce(s,anchor,`const run=possessing&&r==='FWD'?(slots[i].j===Math.floor((slots[i].count-1)/2)?(progress(k,ball[0])<570?-62:progress(k,ball[0])<760?24:5):clamp((progress(k,ball[0])-420)*.15,0,55)):0;
   ${anchor.slice(0,-1)}+run;`);
   s=replaceOnce(s,"+(q.duty==='support'?18:0)+(q.duty==='attack'?12:0)","+(q.duty==='support'?18:0)+(q.duty==='attack'?12:0)+(q.role==='FWD'&&p>=500&&forward>0?clamp((space-45)*.15,0,22):0)");
  }

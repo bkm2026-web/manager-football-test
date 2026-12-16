@@ -26,8 +26,9 @@ function spatialPositions(s,k,ball,owner,possessing,transition=false){`);
   ${anchor.slice(0,-1)}+burst;`);
   s=replaceOnce(s,'const limit=s.plan.tempo',`const previous=m.events.findLast(e=>e.pitch||e.pitchSet),transition=turnoverTransition(previous,k,t);
  const limit=s.plan.tempo`);
-  if(s.includes('own=teamPositions(m,s,k,ball,carrier.id,true);const opposition=teamPositions(m,opp,op,ball,null,false);'))s=replaceOnce(s,'own=teamPositions(m,s,k,ball,carrier.id,true);const opposition=teamPositions(m,opp,op,ball,null,false);', 'own=teamPositions(m,s,k,ball,carrier.id,true,transition&&i<2);const opposition=teamPositions(m,opp,op,ball,null,false,transition&&i<2);');
-  else s=replaceOnce(s,'own=spatialPositions(s,k,ball,carrier.id,true);const opposition=spatialPositions(opp,op,ball,null,false);', 'own=spatialPositions(s,k,ball,carrier.id,true,transition&&i<2);const opposition=spatialPositions(opp,op,ball,null,false,transition&&i<2);');
+  // Experimental transitions can also change the first frame.
+  s=replaceOnce(s,'if(i||carrier.id!==m.flow.player)own=teamPositions(m,s,k,ball,carrier.id,true);','own=teamPositions(m,s,k,ball,carrier.id,true,transition&&i<2);');
+  s=replaceOnce(s,'const opposition=teamPositions(m,opp,op,ball,null,false);','const opposition=teamPositions(m,opp,op,ball,null,false,transition&&i<2);');
   s=replaceOnce(s,'+(q.role===\'FWD\'&&p>=500&&forward>0?clamp((space-45)*.07,0,10):0)',`+(q.role==='FWD'&&p>=500&&forward>0?clamp((space-45)*.07,0,10):0)+(transition&&i<2&&forward>0&&q.role!=='DEF'?Math.min(16,forward*.09):0)+(passer&&q.id!==passer&&q.role==='MID'&&forward>0?7:0)`);
   if(press&&variant.endsWith('-refined'))s=replaceOnce(s,"d*(p.press==='high'?.46:p.press==='low'?.18:.30)","d*(transition&&p.press==='high'&&d<=155?.57:p.press==='high'?.46:p.press==='low'?.18:.30)");
   // Reconstruct the very same transition geometry even when filtering highlights.

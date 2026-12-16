@@ -95,12 +95,14 @@ function sourceFor(source,variant){
     v=expected*160+forward*(direct||urgent?.16:.085)+clear*.20+preference-(urgent&&short&&space<95?36:0)+(q.role==='DEF'&&!direct?8:0);
    }
    if(v>rank){rank=v;best=q;}}
+  // A keeper outside the original candidate list also needs his marker.
+  if(outlet){outlet.marker=spatialNearest(opposition,outlet.at);outlet.space=distance(outlet.marker.at,outlet.at);}
   if(outlet)best=outlet;`);
  }
  if(variant==='selective-fast'){
   // Preserve central rest defense during attack; avoid pulling the last
   // central defender away. Moderate the deepest squeeze near own goal.
-  s=patch(s,"const squeeze=!possessing?(r==='DEF'?30+clamp((progress(k,ball[0])-350)*.07,-20,35):r==='FWD'?-42:0):0;",`const squeeze=!possessing?(r==='DEF'?clamp((progress(k,ball[0])-230)*.16,-20,48):r==='FWD'?-36:0):(r==='DEF'&&edge<.55&&progress(k,ball[0])>500?-27:0);`);
+  s=patch(s,"const squeeze=!possessing?(r==='DEF'?30+clamp((progress(k,ball[0])-350)*.07,-20,35):r==='FWD'?-42:0):0;",`const squeeze=!possessing?(r==='DEF'?clamp((progress(k,ball[0])-230)*.16,-20,48):r==='FWD'?-36:0):(r==='DEF'&&Math.abs(lateral)<.55&&progress(k,ball[0])>500?-27:0);`);
   s=patch(s,"Math.min(16,forward*.09)","Math.min(32,forward*.16)");
   s=patch(s,"(r==='FWD'?18:r==='MID'?22:0)","(r==='FWD'?34:r==='MID'?29:0)");
   s=patch(s,"const cover=candidates.slice(1).filter(q=>q.role!=='DEF'||progress(k,q.at[0])>=progress(k,ball[0])-145);","const cover=candidates.slice(1).filter(q=>q.role!=='DEF'||progress(k,q.at[0])>=progress(k,ball[0])-100);");

@@ -298,7 +298,7 @@ test('DESIGN-05: formation miniature and draft refresh use actual selection with
 });
 
 test('GSCM-04: financial status is plain, conservative and advisory; no duplicate warning or lost confirmation',()=>{
- const source=section('function financialHealth(','async function commit(action,confirmation)');
+ const source=section('function financialHealth(','function askDecision(');
  for(const lang of ['ro','en']){
   const tr=(ro,en)=>lang==='ro'?ro:en,euro=n=>String(n)+' EUR';
   const {financialHealth,financialDecisionQuestion}=new Function('tr','euro',source+';return {financialHealth,financialDecisionQuestion};')(tr,euro);
