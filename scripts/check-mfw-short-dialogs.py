@@ -322,6 +322,16 @@ try:
     assert state['match']['assistantMode']=='auto'
     assert raw(p)[1:]==before[1:]
     p.locator('[data-r24102-state="final"]:visible').wait_for()
+    # MATCHART-03: replay is optional and cannot change the saved result.
+    saved=raw(p)
+    scene=p.locator('[data-final-scene] .mfw-final-scene')
+    scene.wait_for()
+    assert scene.evaluate("e=>getComputedStyle(e).backgroundImage.includes('mfw-match-tunnel-3d.webp')")
+    scene.locator('[data-final-replay]').tap()
+    p.locator('[data-mfw109-pitch]').wait_for(state='visible')
+    p.locator('[data-final-return]').tap()
+    scene.wait_for()
+    assert raw(p)==saved
     ok(lang+' full simulation and other slots untouched',bodyHeight=g['height'])
     # CX-IMMERSION-01: inspect actual completed fixture and current player records,
     # then use the real Home / Inbox / News UI without writing either career.

@@ -161,6 +161,13 @@ test('AX12: distinct priority topics, scoped delegation and inbox filters are re
  assert.equal(JSON.stringify(groups.map(g=>[g.kind,g.messages.length])),JSON.stringify([['finance',2],['contracts',1],['availability',2],['sponsor',1],['training',0],['market',1]]));
  assert.equal(JSON.stringify(messages),before);
  assert.equal(mode({autoLineup:false,autoTraining:false}).mode,'manual');assert.equal(mode({autoLineup:true,autoTraining:false}).mode,'mixed');assert.equal(mode({autoLineup:false,autoTraining:true}).mode,'mixed');assert.equal(mode({autoLineup:true,autoTraining:true}).mode,'auto');assert.equal(mode(null),null);
+ for(const autoLineup of [false,true])for(const autoTraining of [false,true])for(const contractMode of ['manual','review','auto']){
+  const q={autoLineup,autoTraining,contractMode},d=mode(q,true);
+  const n=Number(autoLineup)+Number(autoTraining)+Number(contractMode==='auto');
+  assert.equal(d.count,n);assert.equal(d.total,3);
+  assert.equal(d.mode,n===3?'auto':n===0&&contractMode==='manual'?'manual':'mixed');
+  assert.equal(mode(q,false).total,2);
+ }
  assert.equal(filter(false,'unread'),true);assert.equal(filter(true,'unread'),false);assert.equal(filter(false,'read'),false);assert.equal(filter(true,'read'),true);assert.equal(filter(true,'all'),true);assert.equal(filter(false,'all'),true);
  const s=C.createCurrent({country:'ROU',manager:'QA',name:'AX12',seed:42,color:'#15803d'}),raw=C.pack(s),q=C.management(s);assert.ok(mode(q));assert.equal(C.pack(s),raw);
 });
