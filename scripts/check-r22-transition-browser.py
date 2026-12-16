@@ -12,7 +12,7 @@ import sys
 import threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from mfw_cx_navigation import navigate
+from mfw_cx_navigation import navigate, decide
 
 old, candidate, out = map(lambda x: Path(x).resolve(), sys.argv[1:4])
 out.parent.mkdir(parents=True, exist_ok=True)
@@ -286,7 +286,16 @@ try:
         ctx.set_offline(False)
         offer_update(p,old)
         p.wait_for_function('()=>MFWRelease.status().waiting')
-        assert p.evaluate('()=>MFWRelease.apply()') is True
+        # A blocking evaluate() would wait for the user decision forever.
+        # Exercise the actual update button and both choices on the current UI.
+        before_update=legacy_db(p)
+        for accept in (False, True):
+            p.locator('#r23-entry .r24112-entry-help').click()
+            p.locator('dialog.r24112-menu-dialog[open] [data-r25105-update]').click()
+            decide(p,accept,method='click')
+            if not accept:
+                assert p.evaluate('()=>MFWRelease.status().waiting && !MFWRelease.status().updating')
+                assert current_db(p)==saved_current and legacy_db(p)==before_update
         ready_old(p,r22)
         assert fingerprint(p)==imported_expected and current_db(p)==saved_current
         ok('Exact R22 source rollback restores historical game and retains separate Advanced records')
