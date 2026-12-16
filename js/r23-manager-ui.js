@@ -528,7 +528,7 @@ function openCareerFlow(){
 }
 async function runCareerFlow(target,dialog){
  if(flowBusy||storageBusy||!current?.state||!flowChoiceAvailable(current.state)||![1,3,5,10].includes(target))return;
- const year=C.seasonNumber(current.state),activeSession=session,was=panel.inert;
+ const batch={},year=C.seasonNumber(current.state),activeSession=session,was=panel.inert;
  let count=0,steps=0,stop=null,failed=null;
  const status=dialog?.querySelector('[data-mfw-flow-status]'),cancel=e=>{if(flowBusy)e.preventDefault();};
  let releaseFlow;flowIdle=new Promise(resolve=>{releaseFlow=resolve;});
@@ -545,7 +545,7 @@ async function runCareerFlow(target,dialog){
    // Yield for the status paint; the panel and all choices remain locked.
    await new Promise(resolve=>root.setTimeout(resolve,0));
    assertWritable();if(activeSession!==session||current.raw!==expectedRaw)throw Error('conflict');
-   current=await durable(()=>store.apply(expectedRaw,p.action));
+   current=await durable(()=>store.apply(expectedRaw,p.action,batch));
    count+=p.count;steps++;
    if(status)status.textContent=tr('Salvat: ','Saved: ')+count+'/'+target;
   }

@@ -31,9 +31,9 @@ function forSlot(adapter,id,{autoAdvanced=false,currentRules=false}={}){
     return {...confirmed,revision:confirmed.state.rev,facts:result.facts,replayed:false};
   }
   function submit(expectedRaw,i){return commitIntent(expectedRaw,i);}
-  function apply(expectedRaw,action){
+  function apply(expectedRaw,action,batch){
     if(typeof expectedRaw!=='string'||store.raw()!==expectedRaw)throw Error('conflict');
-    const step=currentRules&&C.simulationAction(action?.type)?prepareSimulation(expectedRaw):null;
+    const step=currentRules&&C.simulationAction(action?.type)?prepareSimulation(expectedRaw,batch):null;
     const state=step||S.decode(expectedRaw);
     const i=K.intent(worldId,state.rev,'local:'+id+':'+state.rev+':'+(++serial),action);
     // UI convenience path only. Explicit submit() still commits and records its receipt.
