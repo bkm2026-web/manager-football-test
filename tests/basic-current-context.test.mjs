@@ -165,7 +165,7 @@ test('AX12: distinct priority topics, scoped delegation and inbox filters are re
   const q={autoLineup,autoTraining,contractMode},d=mode(q,true);
   const n=Number(autoLineup)+Number(autoTraining)+Number(contractMode==='auto');
   assert.equal(d.count,n);assert.equal(d.total,3);
-  assert.equal(d.mode,n===3?'auto':n===0&&contractMode==='manual'?'manual':'mixed');
+  assert.equal(d.mode,n===3?'auto':n===0?'manual':'mixed');
   assert.equal(mode(q,false).total,2);
  }
  assert.equal(filter(false,'unread'),true);assert.equal(filter(true,'unread'),false);assert.equal(filter(false,'read'),false);assert.equal(filter(true,'read'),true);assert.equal(filter(true,'all'),true);assert.equal(filter(false,'all'),true);

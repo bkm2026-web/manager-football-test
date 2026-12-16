@@ -541,23 +541,6 @@ dialog[data-mfw-decision] :focus-visible{outline:2px solid var(--r2482-accent);o
  #mfw-decision-copy{font-size:.875rem}
 }
 
-/* DEL-01 */
-body.mf-manager-only dialog[data-del-desk]{
- width:min(600px,96vw);max-height:93dvh;padding:12px;border:1px solid var(--line);border-radius:16px;
- background:var(--surface,#192736);color:var(--text);font:inherit
-}
-dialog[data-del-desk][open]{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:8px}
-dialog[data-del-desk]::backdrop{background:#030b18bf}
-dialog[data-del-desk] :is(header,article,[data-del-modes]){display:flex;align-items:center;justify-content:space-between;gap:8px}
-dialog[data-del-desk] h2{margin:0;font-weight:700;font-size:1.15rem}
-dialog[data-del-desk] button{min-height:44px;padding:5px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);font:inherit;color:inherit;font-weight:700}
-dialog[data-del-desk] [data-del-modes] button{flex:1}
-dialog[data-del-desk] button[aria-pressed=true]{background:var(--r2482-accent);color:var(--r2482-accent-ink);opacity:1}
-dialog[data-del-desk] [data-del-scroll]{overflow:auto;overscroll-behavior:contain}
-dialog[data-del-desk] article{border-top:1px solid var(--line);padding:5px 0;min-height:44px}
-dialog[data-del-desk] small{display:block;color:var(--muted);font-size:.85em}
-dialog[data-del-desk] p{margin:3px 0 7px}
-
 /* MATCHART-03: show the venue until a replay is requested. */
 #r23-panel .mfw109-board{position:relative}
 #r23-panel .mfw-final-scene{display:none}

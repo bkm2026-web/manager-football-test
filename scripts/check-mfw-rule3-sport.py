@@ -46,12 +46,28 @@ try:
     tp=tools.locator('xpath=ancestor::*[@data-r251032-page][1]').get_attribute('data-r251032-page')
     host.locator(f'[data-r251032-page-button="{tp}"]').tap()
     tasks=tools.locator('[data-ax12-task]')
-    assert [r.get_attribute('data-ax12-task') for r in tasks.all()]==['lineup','training']
+    assert [r.get_attribute('data-ax12-task') for r in tasks.all()]==['lineup','training','contracts']
     assert tools.locator('[data-r247d-captain]').count()==1
-    expected=p.evaluate("k=>{const q=MFR23Career.management(MFR23Career.unpack(localStorage.getItem(k)));return [String(q.autoLineup),String(q.autoTraining)];}",h.SLOT_KEYS[0])
+    expected=p.evaluate("k=>{const q=MFR23Career.management(MFR23Career.unpack(localStorage.getItem(k)));return [String(q.autoLineup),String(q.autoTraining),String(q.contractMode==='auto')];}",h.SLOT_KEYS[0])
     assert [r.get_attribute('data-delegated') for r in tasks.all()]==expected
     assert raw(p)==before
     p.screenshot(path=str(out.parent/('uat08-delegation-'+lang+'.png')))
+    toggle=tools.locator('[data-r247d-task="contracts"]')
+    initial=state(p)
+    for enabled in (True,False):
+     label=('Deleagă' if lang=='ro' else 'Delegate') if enabled else ('Preia manual' if lang=='ro' else 'Take back control')
+     assert toggle.inner_text()==label
+     toggle.tap()
+     tools.locator('[data-ax12-task="contracts"][data-delegated="'+str(enabled).lower()+'"]').wait_for()
+     assert not p.locator('dialog[open] dialog[open],dialog[data-del-desk][open],dialog[data-mfw-decision][open]').count()
+     saved=state(p)
+     assert saved['managementBasic'].get('contractMode','manual')==('auto' if enabled else 'manual')
+     assert saved['rev']==initial['rev']+(1 if enabled else 2)
+     for key in ('autoLineup','autoTraining'):
+      assert saved['managementBasic'][key]==initial['managementBasic'][key]
+     assert saved['marketAdvanced']['renewals']==initial['marketAdvanced']['renewals']
+     assert raw(p)[1:]==before[1:]
+    before=raw(p)
     host.locator(f'[data-r251032-page-button="{pg}"]').tap()
     training.wait_for(state='visible')
     p.screenshot(path=str(out.parent/('uat08-preparation-'+lang+'.png')))
@@ -93,6 +109,7 @@ try:
     assert training.locator('[data-mfw110-day]').count()==7
     # CPX-07D: the original seven controls reflow by actual available width.
     geometry=training.locator('.mfw110-days').evaluate("""e=>{const s=getComputedStyle(e),w=e.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight),columns=s.gridTemplateColumns.split(' ').filter(x=>parseFloat(x)>0).length;return {width:w,columns,overflow:e.scrollWidth-e.clientWidth,fields:e.children.length,expected:Math.min(3,Math.max(1,Math.floor((w+6+.5)/216)))};}""")
+    assert geometry['width']>w/2,geometry
     assert geometry['fields']==7 and geometry['overflow']<=2 and geometry['columns']==geometry['expected'],geometry
     capture_responsive(p,'training:custom-grid')
     p.screenshot(path=str(out.parent/('rule3-sport-'+lang+'.png')))
