@@ -203,21 +203,22 @@ html:root body.mf-manager-only #r23-panel > .r251032-manage[data-mfw-ucx-career]
   gap:4px !important;
 }
 html:root body.mf-manager-only #r23-panel > .r251032-manage[data-mfw-ucx-career]>.r251032-manage-pages[data-r251032-pages=manage].r251032-collapsed{
-  --r251032-rail:44px !important;
+  /* CX-01: 44px touch target plus padding and borders. */
+  --r251032-rail:54px !important;
 }
 html:root body.mf-manager-only #r23-panel > .r251032-manage[data-mfw-ucx-career]>.r251032-manage-pages[data-r251032-pages=manage]>.r251032-section-rail{
   gap:3px !important;
   padding:4px !important;
 }
 html:root body.mf-manager-only #r23-panel > .r251032-manage[data-mfw-ucx-career]>.r251032-manage-pages[data-r251032-pages=manage]>.r251032-section-rail .r251032-page-nav>.r23-btn{
-  min-height:34px !important;
-  min-block-size:34px !important;
+  min-height:44px !important;
+  min-block-size:44px !important;
   padding:3px 5px !important;
   font-size:.73rem !important;
 }
 html:root body.mf-manager-only #r23-panel > .r251032-manage[data-mfw-ucx-career]>.r251032-manage-pages[data-r251032-pages=manage]>.r251032-section-rail>.r251032-rail-toggle{
-  min-height:28px !important;
-  min-block-size:28px !important;
+  min-height:44px !important;
+  min-block-size:44px !important;
   padding:2px 4px !important;
 }
 html:root body.mf-manager-only #r23-panel > .r251032-manage[data-mfw-ucx-career]>.r251032-manage-pages[data-r251032-pages=manage]>.r251032-pages-body{

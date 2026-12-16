@@ -7,7 +7,9 @@
  if(window.__mfwResponsiveAudit)return;
  const seen=new Set(),clipModes=new Set(['hidden','clip','auto','scroll']),scrollModes=new Set(['auto','scroll']);
  let pending=false;
- const visible=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+ // Closed details can retain descendant rectangles in Chromium. Check actual
+ // visibility and sample the route again when a disclosure is opened.
+ const visible=e=>!!e&&e.checkVisibility?.()!==false&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
  const num=n=>Math.round(n*10)/10;
  const box=e=>{if(!e)return null;const r=e.getBoundingClientRect();return {left:num(r.left),top:num(r.top),right:num(r.right),bottom:num(r.bottom),width:num(r.width),height:num(r.height),overflowX:Math.max(0,e.scrollWidth-e.clientWidth),overflowY:Math.max(0,e.scrollHeight-e.clientHeight)};};
  const name=e=>e?.dataset?.r24112Key||e?.dataset?.r251032Page||e?.id||String(e?.className||e?.tagName||'').slice(0,100);
@@ -29,7 +31,8 @@
    const state=surfaceState();if(!state)return null;
    const {scope,dialog,screen,route,selected,editing,hiddenDialogs}=state;
    const viewport=[innerWidth,innerHeight],theme=window.MFInterface?.get?.()||document.documentElement.dataset.mfInterface||'',language=window.MFI18n?.getLanguage?.()||'',profile=document.documentElement.dataset.mfwLayout||'';
-   const key=JSON.stringify([viewport,theme,language,profile,route,selected,editing,hiddenDialogs,label]);
+   const disclosures=[...scope.querySelectorAll('details[open]')].filter(visible).map(e=>e.querySelector(':scope > summary')?.textContent.trim().slice(0,80));
+   const key=JSON.stringify([disclosures,viewport,theme,language,profile,route,selected,editing,hiddenDialogs,label]);
    if(seen.has(key)||seen.size>=450)return null;seen.add(key);
    const body=dialog?.querySelector(':scope > .r24112-dialog-content, :scope > .r24114-profile-layout')||scope;
    const head=dialog?.querySelector(':scope > header');
