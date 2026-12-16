@@ -1567,7 +1567,9 @@ function openSimulation(raw,batch){
  const last=grouped?batchSnapshots.get(batch):null;
  if(grouped)batchSnapshots.delete(batch);
  const same=last&&last.text===raw;
- const before=same?validate(JSON.parse(last.payload)):unpack(raw);
+ // Only an exact match for the preceding validated engine output can skip
+ // input validation. Every result still passes validate before caching.
+ const before=same?JSON.parse(last.payload):unpack(raw);
  const decoded={state:before,payload:same?last.payload:null};
  let consumed=false;
  return Object.freeze({rev:before.rev,clubId:before.clubId,run(action){
