@@ -1367,10 +1367,56 @@ const managementIdle=s=>!['live','half'].includes(s.phase)&&s.world?.current?.st
 function enableManagement(s){if(s.managementBasic!==undefined||!managementBoundary(s))throw Error('managementBoundary');s.managementBasic={version:1,captain:null,autoLineup:false,autoTraining:false,inbox:[],reports:[]};}
 function trainingRecommendation(s){if(!Q.canManage(s))return null;const eligible=user(s).players.filter(p=>B.status(s,p.id).eligible);if(!eligible.length)return null;const averageEnergy=Math.round(eligible.reduce((n,p)=>n+p.energy,0)/eligible.length),tired=eligible.filter(p=>p.energy<=70).length;const focus=averageEnergy<=80||tired>=3?'recovery':s.squad.teamFocus==='recovery'&&averageEnergy>=95?'balanced':null;return focus&&focus!==s.squad.teamFocus?{focus,averageEnergy,tired,eligible:eligible.length,action:{type:'squad-training',focus}}:null;}
 function managementWindow(s){if(s.phase!=='ready'||s.world?.current)return null;const mid=Math.floor(s.schedule.length/2),w=s.round<Math.min(3,mid)?0:s.round>=mid&&s.round<Math.min(mid+3,s.schedule.length)?1:null;if(w===null)return null;return {window:w,lastDay:B.leagueDay(s,Math.min(w===0?3:mid+3,w===0?mid:s.schedule.length)-1)};}
+// DEL-01. The assistant uses the normal renewal quote and payroll journal.
+// The shortlist is advisory until an explicit opt-in or individual approval.
+function contractPlan(s){
+ const q=s.managementBasic;
+ if(!q||!s.marketAdvanced||!s.finance)return null;
+ const mode=q.contractMode??'manual',year=seasonNumber(s),players=user(s).players;
+ const eligible=players.filter(p=>!T.activeLoan(s,p.id)&&!T.saleListed(s,p.id)&&p.age<36);
+ const minutes=eligible.reduce((total,p)=>total+p.minutes,0);
+ const usual=new Set(eligible.slice().sort((a,b)=>b.minutes-a.minutes||M.quality(b)-M.quality(a)).slice(0,11).map(p=>p.id));
+ const f=F.view(s),day=B.clock(s).day,rows=[];
+ for(const p of players){
+  const v=s.squad.players[p.id];
+  if(v.expires!==year||T.activeLoan(s,p.id))continue;
+  const quality=M.quality(p),potential=v.potential,peers=eligible.filter(t=>t.role===p.role);
+  const regular=usual.has(p.id)&&minutes>0&&p.minutes>0;
+  const cover=peers.length>0&&quality===Math.max(...peers.map(M.quality));
+  const prospect=p.age<=22&&potential>=quality+7&&potential>=Math.max(...peers.map(M.quality))&&potential===Math.max(...peers.map(t=>s.squad.players[t.id].potential));
+  const reason=p.age>=36?'age':T.saleListed(s,p.id)?'listed':regular?'regular':cover?'role':prospect?'potential':'depth';
+  const years=p.age>=31?2:3,wage=Q.negotiatedWage(p,s,years,100);
+  rows.push({id:p.id,name:p.name,role:p.role,quality,potential,reason,years,wage,old:v.wage,
+   priority:regular?3:cover?2:prospect?1:0,quote:Q.renewalQuote(day,p,v)});
+ }
+ rows.sort((a,b)=>b.priority-a.priority||b.quality-a.quality||b.potential-a.potential);
+ let cost=f.periodExpense;
+ for(const r of rows){
+  r.approve=false;
+  if(!['regular','role','potential'].includes(r.reason))continue;
+  const delta=r.wage-r.old;
+  if(s.squad.arrears||f.operationsArrears||f.available<3*(cost+delta)){r.reason='budget';continue;}
+  cost+=delta;r.approve=true;
+ }
+ return {mode,rows,delta:cost-f.periodExpense,available:f.available,canManage:managementBoundary(s),
+  due:s.phase==='ready'&&s.round===s.schedule.length-1&&!s.world?.current};
+}
+function renewDelegated(s,a){
+ if(s.managementBasic?.contractMode!=='auto'||s.phase!=='ready'||s.round!==s.schedule.length-1||s.world?.current)return;
+ if(a.type!=='next'&&!(a.type==='management-delegate'&&a.task==='contracts'))return;
+ for(const r of contractPlan(s).rows)if(r.approve){
+  Q.command(s,{type:'renew-contract',id:r.id,years:r.years,wagePercent:100,quote:r.quote});
+ }
+}
 function managementCommand(s,a){const q=s.managementBasic;if(a.type==='enable-management'){enableManagement(s);return;}if(!q)throw Error('managementBoundary');
  if(a.type==='management-read'){if(!managementIdle(s)||typeof a.read!=='boolean')throw Error('managementBoundary');const m=q.inbox.find(x=>x.id===a.id);if(!m||m.read===a.read)throw Error('managementMessage');m.read=a.read;return;}
  if(!managementBoundary(s))throw Error('managementBoundary');
  if(a.type==='management-captain'){if(a.id!==null&&!user(s).players.some(p=>p.id===a.id))throw Error('managementCaptain');q.captain=a.id;return;}
+ if(a.type==='management-delegate'&&a.task==='contracts'){
+  if(!s.marketAdvanced||!s.finance||!['manual','review','auto'].includes(a.mode))throw Error('managementBoundary');
+  if(a.mode==='manual')delete q.contractMode;else q.contractMode=a.mode;
+  return;
+ }
  if(a.type==='management-delegate'){if(!['lineup','training'].includes(a.task)||typeof a.enabled!=='boolean')throw Error('managementBoundary');q[a.task==='lineup'?'autoLineup':'autoTraining']=a.enabled;return;}
  if(a.type==='management-scout'){if(s.scoutingAdvanced)throw Error('scoutBoundary');const o=market(s).offers.find(x=>x.player.id===a.id);if(!o)throw Error('marketOffer');const day=B.clock(s).day;if(q.reports.some(x=>x.playerId===a.id&&x.day===day))throw Error('managementReport');const p=o.player;const window=managementWindow(s);q.reports.push({playerId:p.id,name:p.name,role:p.role,clubId:o.clubId,clubName:o.clubName,day,season:seasonNumber(s),ability:M.quality(p),potential:o.potentialEstimate.slice(),value:o.marketValue,fee:o.cost,source:'local-market-estimate',windowLastDay:window?.lastDay??null});if(q.reports.length>MANAGEMENT_REPORT_LIMIT)q.reports.shift();return;}
  throw Error('command');
@@ -1387,6 +1433,7 @@ function managementAdvance(before,s,a){const q=s.managementBasic;if(!q)return;co
   else if(s.phase==='ready'&&fixture(s))s.lineup=recommended(s,user(s),s.tactics,[], B.leagueDay(s),'league');
  }
  if(q.autoTraining&&s.phase==='ready'&&!c&&(prepare||a.type==='management-delegate'&&a.task==='training'&&a.enabled)){const advice=trainingRecommendation(s);if(advice)Q.command(s,advice.action);}
+ renewDelegated(s,a);
  // Only new facts. The live briefing remains a projection of unresolved matters; this is a bounded history.
  const oldWindow=prior&&managementWindow(prior),window=managementWindow(s);
  if(window&&(!oldWindow||oldWindow.window!==window.window||seasonChanged)&&market(s).open){
@@ -1401,6 +1448,7 @@ function managementAdvance(before,s,a){const q=s.managementBasic;if(!q)return;co
  if(q.inbox.length>MANAGEMENT_INBOX_LIMIT)q.inbox.splice(0,q.inbox.length-MANAGEMENT_INBOX_LIMIT);
 }
 function validateManagement(s){if(s.managementBasic===undefined)return;const q=s.managementBasic,day=B.clock(s).day,season=seasonNumber(s),ok=(n,a,b)=>Number.isSafeInteger(n)&&n>=a&&n<=b,str=(x,len=256)=>typeof x==='string'&&x.length<=len,kind=['market','contracts','contracts-expired','injury','suspension','cup-result','captain-left','objective'];
+ if(q?.contractMode!==undefined&&(!s.marketAdvanced||!s.finance||!['review','auto'].includes(q.contractMode)))throw Error('managementState');
  if(!s.clubBasic||!q||q.version!==1||q.captain!==null&&!user(s).players.some(p=>p.id===q.captain)||typeof q.autoLineup!=='boolean'||typeof q.autoTraining!=='boolean'||!Array.isArray(q.inbox)||q.inbox.length>MANAGEMENT_INBOX_LIMIT||!Array.isArray(q.reports)||q.reports.length>MANAGEMENT_REPORT_LIMIT)throw Error('managementState');
  const ids=new Set(),reports=new Set();let lastDay=0;for(const m of q.inbox){if(!m||!kind.includes(m.kind)||!str(m.id,512)||m.id!==JSON.stringify([m.day,m.kind,m.ref,m.dueDay,m.detail])||ids.has(m.id)||!ok(m.day,Math.max(1,lastDay),day)||!ok(m.season,1,season)||m.season!==Math.floor((m.day-1)/365)+1||!str(m.ref)||!m.ref||!str(m.label)||!ok(m.amount,0,1000)||m.dueDay!==null&&!ok(m.dueDay,m.day,m.kind==='injury'?m.day+28:m.season*365)||!str(m.detail,32)||m.kind==='suspension'&&!['league','national','international'].includes(m.detail)||m.kind!=='suspension'&&m.detail!==''||typeof m.read!=='boolean')throw Error('managementState');ids.add(m.id);lastDay=m.day;}
  lastDay=0;for(const p of q.reports){if(!p||!str(p.playerId)||!p.playerId||!str(p.name)||!p.name||!M.roles.includes(p.role)||p.clubId!==null&&(!str(p.clubId)||!p.clubId)||p.clubName!==null&&!str(p.clubName)||!ok(p.day,Math.max(1,lastDay),day)||!ok(p.season,1,season)||p.season!==Math.floor((p.day-1)/365)+1||!ok(p.ability,15,95)||!Array.isArray(p.potential)||p.potential.length!==2||!ok(p.potential[0],p.ability,95)||!ok(p.potential[1],p.potential[0],95)||!ok(p.value,0,1e9)||!ok(p.fee,0,1e9)||p.source!=='local-market-estimate'||p.windowLastDay!==null&&!ok(p.windowLastDay,p.day,p.season*365)||reports.has(`${p.day}:${p.playerId}`))throw Error('managementState');reports.add(`${p.day}:${p.playerId}`);lastDay=p.day;}
@@ -1633,5 +1681,5 @@ function pack(s){validate(s);return encodeValidated(s);}
 function encodeValidated(s,payload=JSON.stringify(s)){return JSON.stringify({format:formatOf(s),checksum:checksum(payload),payload});}
 function unpack(raw){const e=JSON.parse(raw);if(!e||!['mf-r23.1','mf-r23.2','mf-r23.3','mf-r23.4','mf-r23.5','mf-r23.5.1','mf-r23.6.1','mf-r24.1','mf-r24.2b','mf-r24.3a','mf-r24.3b','mf-r24.4','mf-r24.5','mf-r24.6','mf-r24.7c','mf-r24.7d','mf-r24.7d2','mf-r24.7d3','mf-r24.7d4','mf-r24.8.3','mf-r25.1','mf-r25.2','mf-r25.3','mf-r25.4','mf-r25.5','mf-r25.6','mf-r25.7','mf-r25.8','mf-r25.9','mf-r25.10.2','mf-r25.10.4','mf-r25.10.4.1','mf-r25.10.9','mf-r25.10.10','mf-r25.10.11','mf-r25.10.12','mf-r25.10.13','mf-r25.10.14','mf-r25.10.15','mf-r25.10.16','mf-r25.10.18','mf-r25.10.22','mf-r25.10.23','mf-r25.10.24','mf-r25.10.25','mf-r25.10.30','mf-r25.10.31','mf-r25.10.32','mf-r25.10.33','mf-r25.10.37-staff1','mf-r25.10.38-campus1','mf-r25.10.39-rule3','mf-r25.10.40-commercial1','mf-r25.10.41-gscm-capital1','mf-r25.10.42-gscm-eco1','mf-r25.10.43-trx04','mf-r25.10.44-nationalblock1','mf-r25.10.45-nationalinterleave2','mf-r25.10.46-continentalinterleave1','mf-r25.10.47-continentalai1','mf-r25.10.48-followon1'].includes(e.format)||typeof e.payload!=='string'||checksum(e.payload)!==e.checksum)throw Error('save');const s=validate(JSON.parse(e.payload));if(e.format!==formatOf(s))throw Error('save');return s;}
 function storage(adapter){return {read(){const raw=adapter.getItem(KEY);return {raw,state:raw===null?null:unpack(raw)};},commit(expected,s){const raw=pack(s);if(adapter.getItem(KEY)!==expected)throw Error('conflict');adapter.setItem(KEY,raw);return {raw,state:s};},restore(raw){if(typeof raw!=='string'||raw.length>8*1024*1024)throw Error('save');const s=unpack(raw);if(adapter.getItem(KEY)!==null)throw Error('conflict');adapter.setItem(KEY,raw);return {raw,state:s};}};}
-return Object.freeze({USER,KEY,create,command,prepareAdvanced,createCurrent,commandCurrent,simulationAction,openSimulation,prepareCurrent,assertCurrentAction,advancedIntegration,unchangedSelection,validate,worldBoundary:D.worldBoundary,worldAdvanced:D.worldSummary,scoutBoundary:T.scoutBoundary,negotiationBoundary:T.negotiationBoundary,matchEngineBoundary,academy:academyView,management:managementView,managementBoundary,trainingRecommendation,user,team,fixture,userSide,opponent,aiPlan,opponentPlan,schedule,table,form,summary,overview,clubJourney,seasonNumber,seasonPlayers,market,marketStatus,worldView,worldNavigation,progression,simulationStep,calendarUpgradeAvailable,cupFixture,qualificationSlots,clubHistory,pack,unpack,storage,calendar:competitionCalendar,calendarClock:B.clock,availability:B.matchStatus,registration:B.registrationView,registrationBoundary:B.registrationBoundary,finance:F.view,financeOutlook:(s,withPending=false)=>advancedIntegration(s)?.some(x=>x.active)?F.outlook(s,withPending):null,financeBoundary:F.boundary,squad:Q.view,squadBoundary:Q.boundary,squadFocuses:Q.focuses,clubBasic:H.view,clubBasicBoundary:H.boundary,competitionBasicBoundary:D.boundary,competitionBasic:s=>D.view(s,divisions(s)),leagueView,competitionLeague,competitionWorldLeague,competitionWorldLeagueDates,competitionWorldClock,nationalBlockDue,openContinentalCheckpoint,advanceContinentalCheckpoint,competitionCups,competitionWorldCups,competitionTimeline,domesticBerths,continentalBerths,continentalPool,editionCount,globalQualification,competitionWorldQualification,globalQuotas,worldEdition:B.worldEdition,globalActive,superParticipants,competitionRegion:region,clubTrophies,clubView,marketBasicBoundary:T.boundary,rosterBoundary:T.rosterBoundary,termsBoundary:T.termsBoundary,marketLoan:(s,id)=>T.activeLoan(s,id)});
+return Object.freeze({USER,KEY,create,command,prepareAdvanced,createCurrent,commandCurrent,simulationAction,openSimulation,prepareCurrent,assertCurrentAction,advancedIntegration,unchangedSelection,validate,worldBoundary:D.worldBoundary,worldAdvanced:D.worldSummary,scoutBoundary:T.scoutBoundary,negotiationBoundary:T.negotiationBoundary,matchEngineBoundary,academy:academyView,management:managementView,contractPlan,managementBoundary,trainingRecommendation,user,team,fixture,userSide,opponent,aiPlan,opponentPlan,schedule,table,form,summary,overview,clubJourney,seasonNumber,seasonPlayers,market,marketStatus,worldView,worldNavigation,progression,simulationStep,calendarUpgradeAvailable,cupFixture,qualificationSlots,clubHistory,pack,unpack,storage,calendar:competitionCalendar,calendarClock:B.clock,availability:B.matchStatus,registration:B.registrationView,registrationBoundary:B.registrationBoundary,finance:F.view,financeOutlook:(s,withPending=false)=>advancedIntegration(s)?.some(x=>x.active)?F.outlook(s,withPending):null,financeBoundary:F.boundary,squad:Q.view,squadBoundary:Q.boundary,squadFocuses:Q.focuses,clubBasic:H.view,clubBasicBoundary:H.boundary,competitionBasicBoundary:D.boundary,competitionBasic:s=>D.view(s,divisions(s)),leagueView,competitionLeague,competitionWorldLeague,competitionWorldLeagueDates,competitionWorldClock,nationalBlockDue,openContinentalCheckpoint,advanceContinentalCheckpoint,competitionCups,competitionWorldCups,competitionTimeline,domesticBerths,continentalBerths,continentalPool,editionCount,globalQualification,competitionWorldQualification,globalQuotas,worldEdition:B.worldEdition,globalActive,superParticipants,competitionRegion:region,clubTrophies,clubView,marketBasicBoundary:T.boundary,rosterBoundary:T.rosterBoundary,termsBoundary:T.termsBoundary,marketLoan:(s,id)=>T.activeLoan(s,id)});
 });
