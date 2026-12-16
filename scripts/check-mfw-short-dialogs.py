@@ -9,7 +9,7 @@ import subprocess
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from mfw_cx_navigation import navigate, section
+from mfw_cx_navigation import decide, navigate, section
 from mfw_responsive_audit import attach_responsive_audit, capture_responsive
 
 root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.parent.mkdir(parents=True,exist_ok=True)
@@ -268,8 +268,7 @@ try:
      assert row.get_attribute('data-mfw-tactic-diff')==expected_diff,(key,pair,expected_diff)
     proposal=scout.locator('[data-r23-act="ax02-apply"]')
     if proposal.count():
-     p.once('dialog',lambda msg:msg.dismiss())
-     proposal.tap()
+     proposal.tap();decide(p,False)
      assert raw(p)==before
     p.screenshot(path=str(out.parent/f'ax02-opponent-{lang}.png'))
     assert raw(p)==before
@@ -373,8 +372,7 @@ try:
     if proposal.count():
      value=proposal.get_attribute('data-ax02-value')
      prior=raw(p)
-     p.once('dialog',lambda msg:msg.accept())
-     proposal.tap()
+     proposal.tap();decide(p,True)
      p.wait_for_function("([k,v])=>MFR23Career.unpack(localStorage.getItem(k)).tactics.build===v",arg=[h.SLOT_KEYS[1],value])
      assert raw(p)[0]==prior[0] and raw(p)[2:]==prior[2:]
      ok(lang+' AX02 native plan acceptance and slot isolation')

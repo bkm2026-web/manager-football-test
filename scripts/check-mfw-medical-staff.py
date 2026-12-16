@@ -5,7 +5,7 @@ import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from mfw_cx_navigation import navigate, section
+from mfw_cx_navigation import decide, navigate, section
 root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.parent.mkdir(parents=True,exist_ok=True)
 spec=importlib.util.spec_from_file_location('helpers',root/'scripts/check-r25-10-3-2-ui-browser.py')
 h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
@@ -69,7 +69,7 @@ try:
     layout=staff_geometry(d);ok(lang+' fresh staff rows do not overlap',viewport=[w,he],layout=layout)
     recruit=d.locator('[data-mfw-cx3-staff-role="coach"] [data-r23-act="club-invest"]')
     recruit.scroll_into_view_if_needed()
-    p.once('dialog',lambda q:q.dismiss());getattr(recruit,method)()
+    getattr(recruit,method)();decide(p,False,method)
     assert raw(p)==before
     p.screenshot(path=str(out.parent/f'staff-fresh-{lang}-{w}.png'))
     assert d.locator('[data-mfw-medical-candidate]').count()==0 and raw(p)==before
@@ -96,12 +96,10 @@ try:
      assert row.locator('.mfw-cx3-facts > div').count()==6
     target=candidates.nth(1).locator('button');target.scroll_into_view_if_needed()
     p.screenshot(path=str(out.parent/f'medical-options-{lang}-{w}.png'))
-    old=state(p);questions=[]
-    def dismiss(q):questions.append(q.message);q.dismiss()
-    p.once('dialog',dismiss);getattr(target,method)()
+    old=state(p);getattr(target,method)();questions=[decide(p,False,method,out.parent/f'decision-{lang}.png')]
     assert raw(p)==before and questions
     assert ('formatul' if lang=='ro' else 'save format') in questions[0]
-    p.once('dialog',lambda q:q.accept());getattr(target,method)()
+    getattr(target,method)();assert decide(p,True,method)==questions[0]
     p.wait_for_function('k=>MFR23Career.unpack(localStorage.getItem(k)).rev>'+str(old['rev']),arg=h.SLOT_KEYS[0])
     new=state(p);assert new['rev']==old['rev']+1
     assert new['finance']['balance']==old['finance']['balance']-750

@@ -7,7 +7,7 @@ import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from mfw_cx_navigation import navigate, section
+from mfw_cx_navigation import decide, navigate, section
 from mfw_responsive_audit import attach_responsive_audit, capture_responsive
 root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.parent.mkdir(parents=True,exist_ok=True)
 spec=importlib.util.spec_from_file_location('helpers',root/'scripts/check-r25-10-3-2-ui-browser.py')
@@ -576,7 +576,7 @@ try:
     target=first.locator('[data-r23-act="academy-promote"]:enabled')
     target.scroll_into_view_if_needed()
     assert target.bounding_box()['height']>=43.9
-    p.once('dialog',lambda q:q.dismiss());target.tap()
+    target.tap();decide(p,False)
     assert raw(p)==before
     first.locator('summary').scroll_into_view_if_needed();first.locator('summary').tap()
     assert first.locator('details').evaluate('e=>!e.open')
@@ -635,8 +635,7 @@ try:
     row=academy.locator(f'[data-r252-player="{ident}"]')
     if not row.locator('details').evaluate('e=>e.open'):row.locator('summary').tap()
     model=p.evaluate("""([k,id])=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),a=C.academy(s),v=a.players.find(x=>x.player.id===id);return {rev:s.rev,youth:a.players.length,senior:a.seniorSize,wage:v.wage,expires:v.expires,finance:s.finance};}""",[h.SLOT_KEYS[0],ident])
-    p.once('dialog',lambda q:q.accept())
-    row.locator('[data-r23-act="academy-promote"]').tap()
+    row.locator('[data-r23-act="academy-promote"]').tap();decide(p,True)
     p.wait_for_function("([k,id])=>MFR23Career.user(MFR23Career.unpack(localStorage.getItem(k))).players.some(x=>x.id===id)",arg=[h.SLOT_KEYS[0],ident])
     promoted=p.evaluate("""([k,id])=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),a=C.academy(s);return {rev:s.rev,youth:a.players.length,senior:a.seniorSize,wage:s.squad.players[id].wage,expires:s.squad.players[id].expires,finance:s.finance,history:a.promotions.some(v=>v.player.id===id)};}""",[h.SLOT_KEYS[0],ident])
     assert promoted['rev']==model['rev']+1 and promoted['youth']==model['youth']-1 and promoted['senior']==model['senior']+1

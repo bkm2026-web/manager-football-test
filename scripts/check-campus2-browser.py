@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright, expect
-from mfw_cx_navigation import navigate, section
+from mfw_cx_navigation import decide, navigate, section
 
 
 parser = argparse.ArgumentParser()
@@ -360,8 +360,8 @@ def project_states(page, method, language, fixture, name):
         checkpoint('Native completion '+project['target'])
         action = detail.locator(f'[data-r23-act="club-complete"][data-r259-id="{project["id"]}"]')
         assert action.is_enabled()
-        page.once('dialog', lambda q:q.accept())
         getattr(action, method)()
+        if page.locator('dialog[data-mfw-decision][open]').count():decide(page,True,method)
         page.wait_for_function('''({key,id})=>MFR23Career.unpack(localStorage.getItem(key)).clubBasic.events.some(e=>e.kind==='completion'&&e.project===id)''', arg={'key':h.SLOT_KEYS[2],'id':project['id']})
     assert raw(page)[:2] == before[:2], 'Completion changed another career slot'
     result = page.evaluate('key=>{const s=MFR23Career.unpack(localStorage.getItem(key)),v=MFR23Career.clubBasic(s);return {cash:s.finance.balance,entries:s.finance.entries.length,capacity:v.capacity,coach:v.advanced.staff.find(x=>x.target==="coach"),projects:v.advanced.projects}}', h.SLOT_KEYS[2])

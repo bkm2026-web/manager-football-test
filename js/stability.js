@@ -115,7 +115,11 @@ async function applyUpdate(){
   setReleaseStatus('busy');return false;
  }
  const en=window.MFI18n?.getLanguage()==='en';
- if(!confirm(en?'Close other MFW tabs before updating. Confirmed local progress is preserved. Continue?':'Închide celelalte file MFW înainte de actualizare. Progresul local confirmat este păstrat. Continui?'))return false;
+ const candidate=reg.waiting;
+ const message=en?'Close other MFW tabs before updating. Confirmed local progress is preserved. Continue?':'Închide celelalte file MFW înainte de actualizare. Progresul local confirmat este păstrat. Continui?';
+ // The archived recovery page does not load the current manager UI.
+ if(!(recoveryMode?confirm(message):await window.MFWConfirmUpdate?.(message)))return false;
+ if(updating||!writer||reg.waiting!==candidate||updateBusy())return false;
  const waiting=reg.waiting;
  if(!waiting)return false;
  pauseAuto23(false);stopReplay();updating=true;setReleaseStatus('applying');

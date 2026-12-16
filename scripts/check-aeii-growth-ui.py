@@ -5,7 +5,7 @@ import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from mfw_cx_navigation import navigate, section
+from mfw_cx_navigation import decide, navigate, section
 root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.parent.mkdir(parents=True,exist_ok=True)
 spec=importlib.util.spec_from_file_location('helpers',root/'scripts/check-r25-10-3-2-ui-browser.py')
 h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
@@ -118,18 +118,15 @@ def flow_check(browser, lang, width, height, touch):
   # then use the full review in Match after cancelling the same migration.
   advance=p.locator('.r24120-continue[data-r23-act="career-continue"]:visible')
   assert advance.get_attribute('aria-label')==('Începe sezonul 2' if lang=='ro' else 'Start season 2')
-  warnings=[]
-  def decide(dialog,accept):
-   warnings.append(dialog.message)
-   dialog.accept() if accept else dialog.dismiss()
-  p.once('dialog',lambda dialog:decide(dialog,False));press(advance)
+  press(advance)
+  warnings=[decide(p,False,method)]
   assert len(warnings)==1 and raw(p)==saved
   navigate(p,'match',method)
   end=p.locator('[data-mfw-flow-next-kind="season"]:visible');end.wait_for()
   advance=end.locator('[data-r23-act="season"]')
   assert advance.count()==1 and raw(p)==saved
   expected=p.evaluate('k=>MFR23Career.pack(MFR23Career.commandCurrent(MFR23Career.unpack(localStorage.getItem(k)),{type:"season",calendarUpgrade:5}))',h.SLOT_KEYS[0])
-  p.once('dialog',lambda dialog:decide(dialog,True));press(advance)
+  press(advance);warnings.append(decide(p,True,method))
   p.wait_for_function('k=>MFR23Career.seasonNumber(MFR23Career.unpack(localStorage.getItem(k)))===2&&!MFWCareerStorageStatus.pending()',arg=h.SLOT_KEYS[0],timeout=120000)
   assert len(warnings)==2 and warnings[0]==warnings[1] and raw(p)[0]==expected and raw(p)[1:]==saved[1:]
   assert snapshot(p)['followOnFromSeason']==2
@@ -209,9 +206,10 @@ try:
     assert raw(p)==before
     assert p.locator('[data-cpx-receipt]').count()==0
     contract.scroll_into_view_if_needed()
-    p.once('dialog',lambda d:d.dismiss());contract.click();assert raw(p)==before
+    contract.click();terms=decide(p,False,'escape',out.parent/f'contract-{lang}.png');assert raw(p)==before
+    assert ('Taxă de semnare' if lang=='ro' else 'Signing fee') in terms
     old=snapshot(p)
-    p.once('dialog',lambda d:d.accept());contract.click()
+    contract.click();assert decide(p,True,'click')==terms
     p.wait_for_function('k=>MFR23Career.unpack(localStorage.getItem(k)).rev>'+str(old['rev']),arg=h.SLOT_KEYS[0])
     new=snapshot(p);event=new['clubBasic']['events'][-1]
     assert event['kind']=='staff-contract'

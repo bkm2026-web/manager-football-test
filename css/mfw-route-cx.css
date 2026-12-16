@@ -515,3 +515,28 @@ html:root body.mf-manager-only #r23-panel .mfw-cc2-panel[data-mfw-world-chronolo
  #r23-panel .mfw-flow-season-detail{margin:4px 0;font-size:.72rem}
 }
 @media (max-width:460px) and (orientation:portrait){#r23-panel .mfw-flow-options[data-mfw-flow-choices="2"]{grid-template-columns:minmax(0,1fr)}}
+
+/* CX-D01 – keep both actions visible even on short landscape screens. */
+body.mf-manager-only dialog[data-mfw-decision]{
+ position:fixed;inset:0;margin:auto;padding:16px;box-sizing:border-box;
+ width:min(520px,calc(100vw - 24px));height:max-content;max-height:calc(100dvh - 20px);
+ border:1px solid var(--line,#425367);border-radius:16px;background:var(--surface,#152537);
+ color:var(--ink,#eff6fc);box-shadow:0 12px 44px #0007;overflow:hidden;
+ font:inherit;text-align:left;
+}
+body.mf-manager-only dialog[data-mfw-decision][open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+dialog[data-mfw-decision]::backdrop{background:rgba(3,10,19,.72)}
+dialog[data-mfw-decision] h2{margin:0;font-weight:700;font-family:inherit;font-size:1.12rem;line-height:1.2}
+dialog[data-mfw-decision] h2::before{content:"";display:inline-block;width:4px;height:.95em;vertical-align:-.08em;border-radius:4px;background:var(--r2482-accent);margin-right:9px}
+#mfw-decision-copy{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;overflow-wrap:anywhere;line-height:1.35;font-size:.95rem}
+#mfw-decision-copy p{margin:0;color:inherit;font:inherit}
+#mfw-decision-copy p+p{margin-top:7px}
+#mfw-decision-copy [data-mfw-forecast]{background:var(--chip,#223549);padding:9px;border-radius:9px;font-size:.9em}
+dialog[data-mfw-decision] > div:last-child{display:flex;justify-content:flex-end;gap:10px}
+body.mf-manager-only dialog[data-mfw-decision] button{min-width:110px;min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--chip,var(--surface));color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:7px 14px;touch-action:manipulation}
+body.mf-manager-only dialog[data-mfw-decision] button[data-decision-accept]{background:var(--r2482-accent);color:var(--r2482-accent-ink);border-color:transparent}
+dialog[data-mfw-decision] :focus-visible{outline:2px solid var(--r2482-accent);outline-offset:2px}
+@media(max-height:380px){
+ body.mf-manager-only dialog[data-mfw-decision][open]{padding:12px;gap:9px;width:min(590px,calc(100vw - 24px))}
+ #mfw-decision-copy{font-size:.875rem}
+}

@@ -1,5 +1,5 @@
 """TRX-05 visible sorting and one-step standard acceptance on touch and desktop."""
-from mfw_cx_navigation import navigate, section
+from mfw_cx_navigation import decide, navigate, section
 
 def run_sort_journeys(browser, root, h, report, ok):
     for lang,w,he,touch in [('en',732,292,True),('ro',1366,768,False)]:
@@ -9,14 +9,12 @@ def run_sort_journeys(browser, root, h, report, ok):
         p=h.boot(ctx,root,report['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':'compact'})
         p.set_default_timeout(12000)
         decision={'accept':False,'count':0}
-        def confirm(d):
-            decision['count']+=1
-            if decision['accept']:d.accept()
-            else:d.dismiss()
-        p.on('dialog',confirm)
         def click(loc):
             loc.wait_for(state='visible')
             getattr(loc,method)()
+            if p.locator('dialog[data-mfw-decision][open]').count():
+                decide(p,decision['accept'],method)
+                decision['count']+=1
         def raw():
             return p.evaluate('keys=>keys.map(k=>localStorage.getItem(k))',h.SLOT_KEYS)
         def state():

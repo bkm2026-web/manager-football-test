@@ -5,7 +5,7 @@ import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from mfw_cx_navigation import navigate, section
+from mfw_cx_navigation import decide, navigate, section
 root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.parent.mkdir(parents=True,exist_ok=True)
 spec=importlib.util.spec_from_file_location('helpers',root/'scripts/check-r25-10-3-2-ui-browser.py')
 h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
@@ -41,12 +41,10 @@ try:
     target=panel.locator('[data-r23-act="club-invest"]');target.scroll_into_view_if_needed()
     assert target.bounding_box()['height']>=43.9
     p.screenshot(path=str(out.parent/f'stadium-options-{lang}.png'))
-    questions=[]
-    def dismiss(q):questions.append(q.message);q.dismiss()
-    p.once('dialog',dismiss);target.tap()
+    target.tap();questions=[decide(p,False,'tap',out.parent/f'decision-{lang}.png')]
     assert raw(p)==before and questions
     assert ('formatul' if lang=='ro' else 'save format') in questions[0]
-    old=state(p);p.once('dialog',lambda q:q.accept());target.tap()
+    old=state(p);target.tap();assert decide(p,True,'tap')==questions[0]
     p.wait_for_function('k=>MFR23Career.unpack(localStorage.getItem(k)).rev>'+str(old['rev']),arg=h.SLOT_KEYS[0])
     new=state(p);assert new['rev']==old['rev']+1 and new['finance']['balance']==old['finance']['balance']-900
     assert json.loads(raw(p)[0])['format']=='mf-r25.10.38-campus1' and raw(p)[1:]==before[1:]
@@ -59,14 +57,15 @@ try:
     target=panel.locator('[data-r23-act="club-complete"]');target.scroll_into_view_if_needed()
     assert target.is_enabled() and target.bounding_box()['height']>=43.9
     before_complete=raw(p)
-    p.on('dialog',lambda q:q.accept());target.tap()
+    target.tap()
+    if p.locator('dialog[data-mfw-decision][open]').count():decide(p,True)
     panel=d.locator('[data-mfw-stadium-services="active"]');panel.wait_for()
     after_complete=raw(p);assert after_complete[0]==before_complete[0] and after_complete[2]==before_complete[2]
     completed=p.evaluate('k=>MFR23Career.unpack(localStorage.getItem(k))',h.SLOT_KEYS[1])
     prior=p.evaluate('raw=>MFR23Career.unpack(raw)',before_complete[1]);assert completed['finance']['balance']==prior['finance']['balance']
     target=panel.locator('[data-r23-act="club-downsize"]');target.scroll_into_view_if_needed()
     p.screenshot(path=str(out.parent/f'stadium-active-{lang}.png'))
-    target.tap();d.locator('[data-mfw-stadium-services="available"]').wait_for()
+    target.tap();decide(p,True);d.locator('[data-mfw-stadium-services="available"]').wait_for()
     closed=p.evaluate('k=>MFR23Career.unpack(localStorage.getItem(k))',h.SLOT_KEYS[1]);assert closed['clubBasic']['levels']['services']==0 and closed['finance']['balance']==completed['finance']['balance']
     assert raw(p)[0]==before_complete[0] and raw(p)[2]==before_complete[2]
     close_all(p)

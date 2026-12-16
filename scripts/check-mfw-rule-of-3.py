@@ -5,7 +5,7 @@ import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from mfw_cx_navigation import navigate, section
+from mfw_cx_navigation import decide, navigate, section
 root=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.parent.mkdir(parents=True,exist_ok=True)
 spec=importlib.util.spec_from_file_location('helpers',root/'scripts/check-r25-10-3-2-ui-browser.py')
 h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
@@ -41,13 +41,11 @@ try:
     order=row.locator('[data-r23-act="club-invest"]');order.scroll_into_view_if_needed()
     assert order.is_enabled()
     assert row.evaluate('e=>{const s=e.parentElement.querySelector("[data-mfw-stadium-services]");return !s||e.getBoundingClientRect().bottom<=s.getBoundingClientRect().top+1}')
-    questions=[]
-    def dismiss(q):questions.append(q.message);q.dismiss()
-    p.once('dialog',dismiss);order.tap()
+    order.tap();questions=[decide(p,False,'tap',out.parent/f'decision-{lang}.png')]
     assert raw(p)==before and questions and 'Rule of 3' in questions[0]
     assert ('Întreținere suplimentară' if lang=='ro' else 'Extra upkeep for pending projects') in questions[0]
     assert ('Risc financiar:' if lang=='ro' else 'Financial risk:') in questions[0]
-    p.once('dialog',lambda q:q.accept());order.tap()
+    order.tap();assert decide(p,True,'tap')==questions[0]
     p.wait_for_function('k=>MFR23Career.unpack(localStorage.getItem(k)).clubBasic.events.some(e=>e.ruleOf3===1)',arg=h.SLOT_KEYS[0])
     after=raw(p);assert after[1:]==before[1:]
     s=p.evaluate('k=>MFR23Career.unpack(localStorage.getItem(k))',h.SLOT_KEYS[0])

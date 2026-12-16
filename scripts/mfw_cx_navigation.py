@@ -37,3 +37,27 @@ def section(p, source, method='tap'):
     menu.wait_for()
     getattr(menu.locator(f'[data-mfw128-option="{key}"]'),method)()
     menu.wait_for(state='hidden')
+
+
+def decide(p, accept, method='tap', screenshot=None):
+    """Use the actual MFW modal above the active screen, including nested forms."""
+    d=p.locator('dialog[data-mfw-decision][open]')
+    d.wait_for()
+    assert d.count()==1
+    assert d.locator('h2').inner_text().strip()
+    copy=d.locator('#mfw-decision-copy').inner_text()
+    assert copy.strip()
+    assert d.evaluate("""el=>el.matches(':modal') && el.scrollWidth<=el.clientWidth+1 &&
+      [...el.querySelectorAll('button')].every(b=>{
+        const r=b.getBoundingClientRect();
+        return r.height>=44 && r.left>=0 && r.right<=innerWidth+1 &&
+          r.top>=0 && r.bottom<=innerHeight+1 && document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===b;
+      })""")
+    if screenshot:p.screenshot(path=str(screenshot))
+    if method=='escape':
+        assert not accept
+        p.keyboard.press('Escape')
+    else:
+        getattr(d.locator('[data-decision-accept]' if accept else '[data-decision-cancel]'),method)()
+    d.wait_for(state='detached')
+    return copy

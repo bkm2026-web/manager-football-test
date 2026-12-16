@@ -66,7 +66,6 @@ try:
   ctx.add_init_script(init.replace('INITIAL',json.dumps(fixture,ensure_ascii=False)))
   ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin+'/') else r.abort())
   p=ctx.new_page();p.set_default_timeout(20000);p.on('pageerror',lambda e:report['errors'].append(str(e)))
-  p.on('dialog',lambda d:d.accept())
   p.goto(origin+'/index.html',wait_until='domcontentloaded');ready(p,release['r'])
   p.wait_for_function("()=>MFWRelease.status().state==='ready'",timeout=60000)
   before=records(p);assert [x['raw'] for x in before]==list(fixture.values())
@@ -74,7 +73,7 @@ try:
   assert records(p)==before
   p.locator('#r23-entry [data-r23-slot="1"]').tap();p.locator('.r2482-screen').wait_for()
   assert records(p)==before
-  from mfw_cx_navigation import navigate
+  from mfw_cx_navigation import decide, navigate
   navigate(p,'close','tap');assert records(p)==before
   ok('Offline reload and open/close of actual career preserve all three confirmed records')
   ctx.set_offline(False);mode.update(version='next',broken=True)
@@ -94,6 +93,11 @@ try:
   navigate(p,'close','tap')
   p.locator('#r23-entry .r24112-entry-help').tap()
   p.locator('dialog.r24112-menu-dialog[open] [data-r25105-update]').tap()
+  decide(p,False)
+  assert records(p)==before and p.evaluate("()=>MFWRelease.status().waiting")
+  p.locator('#r23-entry .r24112-entry-help').tap()
+  p.locator('dialog.r24112-menu-dialog[open] [data-r25105-update]').tap()
+  decide(p,True)
   ready(p,release['next'])
   assert records(p)==before
   ctx.set_offline(True);p.reload(wait_until='domcontentloaded');ready(p,release['next'],True);assert records(p)==before

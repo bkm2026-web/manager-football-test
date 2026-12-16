@@ -1,5 +1,5 @@
 """TRX-04: listing persistence and real AI demand through actual visible controls."""
-from mfw_cx_navigation import navigate
+from mfw_cx_navigation import decide, navigate
 
 def run_listing_journeys(browser, root, h, report, ok):
     for lang,w,he,touch in [('en',732,292,True),('ro',1366,768,False)]:
@@ -9,11 +9,13 @@ def run_listing_journeys(browser, root, h, report, ok):
         p=h.boot(ctx,root,report['errors'],{'mf.global.language.v1':lang,'mf.interface.theme.v1':'compact'})
         p.set_default_timeout(12000)
         decisions=[]
-        p.on('dialog',lambda d:(decisions.append(d.type),d.accept()))
         def click(loc):
             loc.wait_for(state='visible')
             assert loc.is_enabled()
             getattr(loc,method)()
+            if p.locator('dialog[data-mfw-decision][open]').count():
+                decide(p,True,method)
+                decisions.append('confirm')
         def raw():
             return p.evaluate('keys=>keys.map(k=>localStorage.getItem(k))',h.SLOT_KEYS)
         def snap():
