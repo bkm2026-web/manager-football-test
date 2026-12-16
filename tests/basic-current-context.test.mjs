@@ -187,3 +187,21 @@ test('UAT13: actionable topics, delegated training, season-end order and estimat
  assert.equal(JSON.stringify(groups),prior);assert.equal(JSON.stringify(messages),before);
  for(const [f,v] of [[{balance:100,periodIncome:20,reserve:70},{cash:50,shortfall:0}],[{balance:100,periodIncome:20,reserve:150},{cash:0,shortfall:30}],[{balance:100,periodIncome:20,reserve:120},{cash:0,shortfall:0}],[null,null]])assert.equal(JSON.stringify(cash(f)),JSON.stringify(v));
 });
+
+test('Player display removes generated suffixes only from player names',()=>{
+ const name=C.playerDisplayName;
+ for(const suffix of ['1','265','10000','m12-0-MID-0','m1-1-GK-1']){
+  assert.equal(name('Ștefan Ionescu ('+suffix+')'),'Ștefan Ionescu');
+ }
+ for(const value of [undefined,null,'','Mihai Pop','Ion (Jr.)','Alex (72 OVR)','Alex (2) · 18 ani','Ion (m2-0-GK-3)']){
+  assert.equal(name(value),value);
+ }
+ const sandbox=vm.createContext({C});
+ vm.runInContext(['shortPlayerName','nameIn'].map(functionSource).join('\n'),sandbox);
+ const players=[{id:'a',name:'Ion Stan (254)'},{id:'b',name:'Ilie Stan (264)'},{id:'c',name:'Andrei Pop (279)'}];
+ const before=JSON.stringify(players);
+ assert.equal(sandbox.shortPlayerName(players[0],players),'Ion Stan');
+ assert.equal(sandbox.shortPlayerName(players[2],players),'A. Pop');
+ assert.equal(sandbox.nameIn({home:{players}},'home','b'),'Ilie Stan');
+ assert.equal(JSON.stringify(players),before);
+});

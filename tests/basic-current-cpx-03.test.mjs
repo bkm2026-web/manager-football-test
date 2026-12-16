@@ -5,7 +5,7 @@ import C from '../js/r23-career.js';
 import M from '../js/r23-match.js';
 const ui=readFileSync(new URL('../js/r23-manager-ui.js',import.meta.url),'utf8');
 const src=ui.slice(ui.indexOf('function cpxSquadAnalysis('),ui.indexOf('// CPX-01: one read-only next step,'));
-const {cpxSquadAnalysis,cpxRecruitmentChoices}=new Function('M',src+';return {cpxSquadAnalysis,cpxRecruitmentChoices};')(M);
+const {cpxSquadAnalysis,cpxRecruitmentChoices}=new Function('C','M',src+';return {cpxSquadAnalysis,cpxRecruitmentChoices};')(C,M);
 test('CPX-03: actual founder offers and academy eligibility, exact OVR and no career write',()=>{
  for(const country of ['AND','ROU','CAN','NGA','ENG']){
   const s=C.createCurrent({country,manager:'QA',name:'CPX QA',seed:42,color:'#15803d',globalCapitalVersion:1,globalEconomyVersion:1});

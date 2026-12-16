@@ -237,11 +237,14 @@ test('DESIGN-03: canvas preserves actual frame positions, number, ball, score an
 });
 
 test('DESIGN-04: saved scoreboard and replay are distinguished, home/away identity and controls preserved',()=>{
- const source=section('function spatialBoard(','function mountSpatial(');
- const board=new Function('C','BRAND','brandMark','tr','esc','spatialSpeed','spatialFocus','spatialWatch',source+';return spatialBoard;')({USER:'user'},'MFW',()=>'<i>MFW</i>',(ro,en)=>en,s=>String(s).replaceAll('<','&lt;').replaceAll('"','&quot;'),2,false,'all');
+ const source=section('function replayIcon(','function mountSpatial(');
+ const board=new Function('crest','matchVenue','cupActive','C','BRAND','brandMark','tr','esc','spatialSpeed','spatialFocus','spatialWatch',source+';return spatialBoard;')(()=>'<i></i>',()=> 'Test Arena',()=>null,{USER:'user'},'MFW',()=>'<i>MFW</i>',(ro,en)=>en,s=>String(s).replaceAll('<','&lt;').replaceAll('"','&quot;'),2,false,'all');
  const m={home:{id:'rival',name:'Rival <FC>'},away:{id:'user',name:'My FC'}};
  for(const [t,phase,key,progress] of [[0,'LIVE','live',0],[45,'HALF-TIME','half',50],[90,'FULL-TIME','final',100]]){
   const html=board({},m,[2,1],phase,t);
+  assert.equal(html.includes('data-final-replay'),t===90);
+  assert.equal(html.includes('data-final-return'),t===90);
+  assert.equal(html.includes('Test Arena'),t===90);
   assert.ok(html.includes('data-mfw-saved-minute="'+t+'" data-mfw-score-phase="'+key+'" style="--mfw-saved-progress:'+progress+'%"'));
   assert.ok(html.includes('data-mfw-score-team="away" data-mfw-score-own="true"'));
   assert.ok(html.includes('data-mfw-score-team="home" data-mfw-score-own="false"'));

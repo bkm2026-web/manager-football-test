@@ -5,7 +5,7 @@ import C from '../js/r23-career.js';
 import M from '../js/r23-match.js';
 const ui=readFileSync(new URL('../js/r23-manager-ui.js',import.meta.url),'utf8');
 const src=ui.slice(ui.indexOf('function cpxSquadAnalysis('),ui.indexOf('// CPX-01: one read-only next step,'));
-const get=lang=>new Function('M','tr','role','esc',src+';return {cpxSquadAnalysis,cpxSquadCopy,cpxSquadNote};')(M,(a,b)=>lang==='ro'?a:b,r=>r,String);
+const get=lang=>new Function('C','M','tr','role','esc',src+';return {cpxSquadAnalysis,cpxSquadCopy,cpxSquadNote};')(C,M,(a,b)=>lang==='ro'?a:b,r=>r,String);
 const A=get('en'),make=country=>C.createCurrent({country,manager:'QA',name:'CPX Squad QA',seed:42,color:'#15803d',globalCapitalVersion:1,globalEconomyVersion:1});
 const analyze=s=>A.cpxSquadAnalysis(s,C.user(s).players,id=>C.availability(s,id));
 test('CPX-02: actual five formations in five markets, exact positional quality and no save mutation',()=>{
