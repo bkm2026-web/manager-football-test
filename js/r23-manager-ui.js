@@ -2986,12 +2986,13 @@ function ax08ProjectDetail(s,v,p){
   if(v.ticketUnit===undefined)return '';
   const p=v.stadiumProjection;
   const price=v.ticketUnit.toLocaleString(lang()==='ro'?'ro-RO':'en-GB',{style:'currency',currency:'EUR'});
-  const terms=tr('Bilet estimat','Estimated ticket')+' ≈ '+price;
-  if(!p)return '<small>'+esc(terms)+'</small>';
+  const terms=tr('Bilet mediu','Average ticket')+' ≈ '+price;
+  const pricing=tr('Primele 500 de bilete au tarif întreg. Abonamentele și reducerile scad treptat prețul mediu peste acest prag.','The first 500 tickets are full price. Season passes and discounts gradually lower the average price above that threshold.');
+  if(!p)return '<small>'+esc(terms)+' · '+esc(pricing)+'</small>';
   const net=tr('Bilete suplimentare minus întreținere','Extra tickets less upkeep');
   const payback=p.paybackSeasons===null?tr('Nu se amortizează la cererea actuală.','No payback at current demand.'):
    tr('Recuperare în circa ','Payback in about ')+p.paybackSeasons.toLocaleString(lang()==='ro'?'ro-RO':'en-GB')+tr(' sezoane.',' seasons.');
-  return '<div class="r23-note" data-stadium-net="'+p.annualNet+'">'+esc(terms)+' · '+esc(net)+' <b>'+esc(euro(p.annualNet))+' / '+tr('sezon','season')+'</b><br>'+esc(payback)+'</div>';
+  return '<div class="r23-note" data-stadium-net="'+p.annualNet+'">'+esc(terms)+' · '+esc(net)+' <b>'+esc(euro(p.annualNet))+' / '+tr('sezon','season')+'</b><br>'+esc(payback)+'<br><small>'+esc(pricing)+'</small></div>';
  }
  function ax09StadiumAttendance(v){
   const expected=Math.min(v.capacity,v.supporters),pct=Math.round(expected/v.capacity*100),last=v.lastAttendance;

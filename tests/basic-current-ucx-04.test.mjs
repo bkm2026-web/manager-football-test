@@ -1,9 +1,10 @@
 import test from 'node:test';
+import C from '../js/r23-career.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const ui=readFileSync(new URL('../js/r23-manager-ui.js',import.meta.url),'utf8');
 const between=(a,b)=>{const start=ui.indexOf(a),end=ui.indexOf(b,start+1);assert.ok(start>=0&&end>start);return ui.slice(start,end);};
-const qa=new Function(between('function trxSortedRecords(','const trxOfferColumns=')+between('function academySortRecord(','function mountStaffSort(')+';return {trxSortedRecords,academySortRecord,staffSortRecord};')();
+const qa=new Function('C',between('function trxSortedRecords(','const trxOfferColumns=')+between('function academySortRecord(','function mountStaffSort(')+';return {trxSortedRecords,academySortRecord,staffSortRecord};')(C);
 test('UCX-04 academy age, OVR and potential use separate raw values',()=>{
  const labels={balanced:'Balanced',fitness:'Fitness'};
  const make=(name,age,ovr,pot,apps,gains,focus)=>({player:{name,role:'MID',age},ovr,potential:pot,youth:{apps,gains,focus}});

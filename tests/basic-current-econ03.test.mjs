@@ -49,7 +49,7 @@ test('ECON-03 invalid quantities, price, deadline or balance cannot create seats
  }
 });
 test('ECON-03 demand caps incremental gate receipts, including sellouts and cup-only gains',()=>{
- const s=make(),revenue=n=>H.globalEconomy.commercial(n*3.5,s);
+ const s=make(),revenue=n=>H.ticketRevenue(s,n,3.5);
  for(const demand of [1810,7500,8000,10000,12000,50000]){
   const p=H.stadiumProjection(8000,demand,3.5,60000,12000,s);
   const gain=n=>revenue(Math.min(n,12000))-revenue(Math.min(n,8000));

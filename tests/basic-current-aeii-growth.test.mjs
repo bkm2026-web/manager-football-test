@@ -46,7 +46,7 @@ test('Growth: finished league target and actual archived achievement survive rol
 test('AX13: actual achievements, normalized completed records, no false dates or double count',()=>{
  const source=readFileSync(new URL('../js/r23-manager-ui.js',import.meta.url),'utf8'),start=source.indexOf('function ax13LegacyData('),end=source.indexOf('function ax13LegacyModel(',start);
  assert.ok(start>=0&&end>start);
- const {ax13LegacyData:build,ax13Compare:compare}=new Function(source.slice(start,end)+'return {ax13LegacyData,ax13Compare};')();
+ const {ax13LegacyData:build,ax13Compare:compare}=new Function('C',source.slice(start,end)+'return {ax13LegacyData,ax13Compare};')(C);
  const s=make(),raw=C.pack(s),fresh=build([],C.summary(s),false,[],null,s.clubId,[],[]);
  assert.deepEqual(fresh.trophies,[]);assert.deepEqual(fresh.records,{finish:null,points:null,goals:null});assert.deepEqual(fresh.timeline,[{season:1,kind:'founding'}]);assert.equal(compare(fresh,1).values,null);
  const history=[{season:1,tier:3,rank:1,clubs:11,played:20,points:40,gf:40,wins:12,to:2},{season:2,tier:2,rank:2,clubs:6,played:10,points:25,gf:30,wins:8,to:1}],current={season:3,tier:1,rank:1,clubs:6,played:1,points:3,gf:8,wins:1,to:1},cup={season:2,kind:'national',winner:s.clubId,entrants:[{id:s.clubId}]};

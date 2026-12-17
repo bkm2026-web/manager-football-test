@@ -5,7 +5,19 @@ import {createHash} from 'node:crypto';
 import {pwaAssets} from '../scripts/pwa-release.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('ROUTECX-01 uses real management route ownership, never Match or save mutations',()=>{
- const js=read('js/r25-ui-workspace.js'),css=read('css/mfw-route-cx.css');
+ const js=read('js/r25-ui-workspace.js'),sheet=read('css/mfw-route-cx.css');
+ // MATCHART-03 and delegation share a stylesheet with the management routes.
+ // Keep the route isolation checks and verify the separate scopes explicitly.
+ const [css,scene]=sheet.split('/* MATCHART-03:');
+ assert.ok(scene);
+ assert.doesNotMatch(scene,/\[data-mfw-route-cx|\[data-mfw-visual-section=match\]/);
+ const selectors=scene.split('\n').map(l=>l.trim()).filter(l=>l.startsWith('html:root'));
+ for(const line of selectors){
+  assert.ok(line.startsWith('html:root body.mf-manager-only #r23-panel '));
+  assert.match(line,/\[data-final-scene\]|\[data-r24102-state=final\]|\.mfw-final-scene \[data-final-replay\]|#r24101-tools \.mfw-(?:uat08-delegation-tasks|ax12-delegation-row)/);
+ }
+ assert.equal(scene.match(/\[data-r2482-screen=match\]/g)?.length,1);
+ assert.ok(scene.includes('[data-r2482-screen=match] [data-r24102-state=final]>.r24102-board:not(.mfw109-board)'));
  new Function(js);
  assert.ok(js.includes("if(!['squad','market','finance','table','club','messages'].includes(key))return;"));
  assert.ok(js.includes('d.dataset.mfwRouteCx=key'));
