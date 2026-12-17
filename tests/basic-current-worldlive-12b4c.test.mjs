@@ -46,7 +46,7 @@ function run(country,strength,name){
    const raw=C.pack(s);s=C.unpack(raw);assert.equal(C.pack(s),raw);restores++;
   }
  }
- assert.equal(C.seasonNumber(s),5);assert.equal(JSON.parse(C.pack(s)).format,'mf-r25.10.48-followon1');
+ assert.equal(C.seasonNumber(s),5);assert.equal(JSON.parse(C.pack(s)).format,'mf-r25.10.49-fans1');
  assert.equal(s.world.followOnDay,undefined);assert.equal(s.world.pendingFollowOn,undefined);assert.ok(compactBytes>0);
  const all=[...(s.world.continentalRecords||[]).filter(q=>q.kind==='super'),...(s.world.globalRecords||[])];
  assert.equal(receipts,all.reduce((n,q)=>n+q.rounds.flat().length,0));

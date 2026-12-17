@@ -350,9 +350,47 @@ const academyCost=(level,s)=>price('academy',{academy:level},s),academyUpkeep=(l
 const boundary=s=>!!s.competitionBasic&&!s.clubBasic&&mutable(s)&&s.round===0;
 function enable(s){if(!boundary(s))throw Error('clubBoundary');s.clubBasic={version:VERSION,openingSeason:B.clock(s).season,openingDay:B.clock(s).day,openingTier:s.tier,levels:initialLevels(),events:[]};}
 // All event-derived money is reconciled against the shared finance ledger. No separate club account.
+// ECON-01. Use the archived division when replaying a completed year.
+// A benchmark slows growth above local demand, it never limits seating.
+function fanBenchmark(country,tier){
+ const market=GSCM_NATIONS[country][0];
+ return Math.round(([0,20000,7000,2500,1000,600][tier]||400)*(market < .95 ? .75 : market > 1.10 ? 1.25 : 1));
+}
+function fanProfile(country,tier,fans,reputation){
+ const benchmark=fanBenchmark(country,tier);
+ // Stable across promotion. Reach is relative to the national top flight.
+ const reach=Math.min(1,Math.sqrt(fans/fanBenchmark(country,1)));
+ return {fanBenchmark:benchmark,popularity:Math.round(60*reach+.4*reputation)};
+}
+function fanResult(fans,reputation,opening,benchmark,e,title=false,international=0){
+ const reach=Math.min(1,benchmark/fans);
+ let rate,rep;
+ if(e.kind==='match'){
+  const abroad=e.competition==='international',cup=e.competition!=='league';
+  const win=e.gf>e.ga,loss=e.gf<e.ga;
+  rate=win ? (abroad ? .02 : cup ? .01 : .008) : loss ? -.004 : 0;
+  rep=win?(abroad?3:cup?2:1):loss?-1:0;
+ }else{
+  const domestic=e.trophies-international-Number(title);
+  rate=(e.promotion>0 ? .30 : e.promotion<0 ? -.15 : 0)+(title ? .15 : 0)+domestic*.10+international*.30;
+  rep=e.promotion*5+e.trophies*4+international*4;
+ }
+ const delta=Math.round(fans*rate*(rate>0?reach:1));
+ return {fans:clamp(fans+delta,Math.max(50,Math.ceil(opening*.75)),Math.min(100000,Math.floor(opening*1.65))),reputation:clamp(reputation+rep,0,100)};
+}
 function model(s,observe=false){const c=s.clubBasic;if(!c)return null;const ticket=ticketPrice(s),throughDay=B.clock(s).day,levels=initialLevels(),money=new Map(),contracts=new Map(),matches=new Map(),seasons=new Map(),projects=new Map(),pending=new Map(),appointments=new Map(),coachContracts=new Set(),medicalContracts=new Set();let coachPriority='balanced',fans=initialSupporters(c.openingTier),reputation=initialReputation(c.openingTier),lastAttendance=null,last=c.openingDay,idx=0,rule3Seen=false;
  // AX10 observation only: the existing replay is authoritative. Capture a bounded
  // home-match history and the opening-of-season (or first available) reference.
+ let fanYear=0,opening,benchmark;
+ function evolve(e,year){
+  const archive=s.journey?.history[year-1];
+  if(year!==fanYear){
+   fanYear=year;opening=fans;benchmark=fanBenchmark(s.country,archive?.tier??s.tier);
+  }
+  const closing=e.kind==='season';
+  const international=closing?(s.world?.history||[]).filter(h=>h.season===year&&h.winner===s.clubId&&!['national','national-super'].includes(h.kind)).length:0;
+  ({fans,reputation}=fanResult(fans,reputation,opening,benchmark,e,closing&&archive?.rank===1,international));
+ }
  const referenceDay=Math.max(c.openingDay,(yr(throughDay)-1)*B.SEASON_DAYS+1);
  const observation=observe?{reference:{day:referenceDay,supporters:fans,reputation},recentHome:[]}:null;
  const add=(id,day,kind,amount)=>{if(money.has(id)||!Number.isSafeInteger(amount)||!amount)fail();money.set(id,{id,day,kind,amount});};
@@ -372,8 +410,8 @@ function model(s,observe=false){const c=s.clubBasic;if(!c)return null;const tick
   else if(e.kind==='match'){if(typeof e.id!=='string'||matches.has(e.id)||!e.id.startsWith(year+':')||!['league','national','international'].includes(e.competition)||typeof e.home!=='boolean'||!int(e.gf,0,100)||!int(e.ga,0,100))fail();matches.set(e.id,e);const cup=e.competition!=='league';
    if(e.home){const attendance=gateReceipt(fans,capacity(levels),ticket,cup)/ticket;lastAttendance={id:e.id,day:e.day,attendance,capacity:capacity(levels),income:ECON.commercial(attendance*ticket,s)};add('gate:'+e.id,e.day,'gate',lastAttendance.income);if(levels.services){const amount=serviceReceipt(attendance,s);lastAttendance.servicesIncome=amount;if(amount)add('services:'+e.id,e.day,'matchdayIncome',amount);}if(contracts.get(year)?.plan==='attendance'){const amount=attendanceReceipt(attendance,s);lastAttendance.sponsorBonus=amount;if(amount)add('club-attendance:'+e.id,e.day,'sponsorAttendance',amount);}if(observation){observation.recentHome.push({...lastAttendance,competition:e.competition});if(observation.recentHome.length>6)observation.recentHome.shift();}}
    const contract=contracts.get(year),win=e.gf>e.ga;if(win&&contract&&contract.win)add('club-win:'+e.id,e.day,'sponsorWin',contract.win);
-   fans=clamp(fans+(win?(cup?24:12):e.gf===e.ga?2:-8),50,100000);reputation=clamp(reputation+(win?(cup?2:1):e.gf===e.ga?0:-1),0,100);
-  }else if(e.kind==='season'){if(seasons.has(year)||!int(e.promotion,-1,1)||!int(e.trophies,0,5))fail();seasons.set(year,e);fans=clamp(fans+e.promotion*100+e.trophies*80,50,100000);reputation=clamp(reputation+e.promotion*5+e.trophies*4,0,100);}
+   if(idx>=c.fanStart)evolve(e,year);else {fans=clamp(fans+(win?(cup?24:12):e.gf===e.ga?2:-8),50,100000);reputation=clamp(reputation+(win?(cup?2:1):e.gf===e.ga?0:-1),0,100);}
+  }else if(e.kind==='season'){if(seasons.has(year)||!int(e.promotion,-1,1)||!int(e.trophies,0,5))fail();seasons.set(year,e);if(idx>=c.fanStart)evolve(e,year);else {fans=clamp(fans+e.promotion*100+e.trophies*80,50,100000);reputation=clamp(reputation+e.promotion*5+e.trophies*4,0,100);}}
   else fail();
   if(observation&&e.day<referenceDay){observation.reference.supporters=fans;observation.reference.reputation=reputation;}
  }
@@ -393,12 +431,17 @@ function command(s,a){if(a.type==='club-advanced-enable'){enableAdvanced(s);retu
 }
 function matchEvent(s,x){const r=x.result,home=r.home===s.clubId;return {kind:'match',id:x.id,day:x.day,competition:x.competition,home,gf:home?r.h:r.a,ga:home?r.a:r.h};}
 function seasonEvent(s,year,day){const r=s.journey.history[year-1],cups=(s.world?.history||[]).filter(h=>h.season===year&&h.winner===s.clubId).length;return {kind:'season',day,promotion:Math.sign(r.tier-r.to),trophies:cups+(r.rank===1?1:0)};}
-function advance(before,after){if(!before.clubBasic)return;const from=B.clock(before),to=B.clock(after),events=after.clubBasic.events;
- if(to.season!==from.season){events.push(seasonEvent(after,from.season,from.day));return;}
+function advance(before,after,currentPolicy){if(!before.clubBasic)return;const from=B.clock(before),to=B.clock(after),events=after.clubBasic.events;
+ const record=e=>{
+  if(currentPolicy&&ECON.active(after)&&ruleOf3Boundary(after)&&after.clubBasic.fanStart===undefined)after.clubBasic.fanStart=events.length+1;
+  events.push(e);
+ };
+ if(to.season!==from.season){record(seasonEvent(after,from.season,from.day));return;}
  if(before.round===after.round&&(before.world?.current?.rounds.length||0)===(after.world?.current?.rounds.length||0))return;
- const played=new Set(B.calendar(before).filter(x=>x.result).map(x=>x.id));for(const x of B.calendar(after))if(x.result&&!played.has(x.id)&&[x.result.home,x.result.away].includes(after.clubId))events.push(matchEvent(after,x));
+ const played=new Set(B.calendar(before).filter(x=>x.result).map(x=>x.id));for(const x of B.calendar(after))if(x.result&&!played.has(x.id)&&[x.result.home,x.result.away].includes(after.clubId))record(matchEvent(after,x));
 }
 function validate(s){if(s.clubBasic===undefined){if(s.clubAdvanced!==undefined)fail();return;}const c=s.clubBasic,clock=B.clock(s);if(!s.competitionBasic||!c||c.version!==VERSION||!int(c.openingSeason,s.competitionBasic.openingSeason,clock.season)||c.openingDay!==(c.openingSeason-1)*B.SEASON_DAYS+1||c.openingTier!==(s.journey?.history[c.openingSeason-1]?.tier??s.tier)||!Array.isArray(c.events)||!c.levels)fail();
+ if(c.fanStart!==undefined&&(!ECON.active(s)||!ruleOf3Boundary(s)||!int(c.fanStart,1,c.events.length)||!['match','season'].includes(c.events[c.fanStart-1]?.kind)))fail();
  const a=s.clubAdvanced;if(a!==undefined){if(!a||a.version!==1||!s.basicEdition||!s.finance||Object.keys(a).length!==3||!int(a.openingDay,c.openingDay,clock.day)||!int(a.firstEvent,0,c.events.length)||(c.events[a.firstEvent-1]?.day??0)>a.openingDay||(c.events[a.firstEvent]?.day??Infinity)<a.openingDay)fail();}
  const m=model(s);if(Object.keys(c.levels).length!==Object.keys(m.levels).length||Object.keys(m.levels).some(k=>c.levels[k]!==m.levels[k]))fail();
  const current=B.calendar(s).filter(x=>x.result&&[x.result.home,x.result.away].includes(s.clubId));for(const x of current)if(JSON.stringify(m.matches.get(x.id))!==JSON.stringify(matchEvent(s,x)))fail();const matchesByYear=new Map(),cupsByYear=new Map();for(const e of m.matches.values()){const year=yr(e.day);if(!matchesByYear.has(year))matchesByYear.set(year,[]);matchesByYear.get(year).push(e);}for(const h of s.world?.history||[]){if(!cupsByYear.has(h.season))cupsByYear.set(h.season,[]);cupsByYear.get(h.season).push(h);}if((matchesByYear.get(clock.season)||[]).length!==current.length)fail();
@@ -445,6 +488,6 @@ function commercialView(s,m,day,contract,nextCapacity){
  const expansion=nextCapacity===null?null:{attendance:next,bonusGain:attendanceReceipt(next,s)-attendanceReceipt(attendance,s),serviceGain:serviceReceipt(next,s)-serviceReceipt(attendance,s)};
  return {dues,home,games,attendance,expansion,received,revenue,reference:m.observation.reference,recentHome:m.observation.recentHome.slice().reverse(),offers:plans.map(x=>({...x,...compare(x)})),active:contract?compare(contract):null};
 }
-function view(s){if(!s.clubBasic)return null;const m=model(s,attendanceBoundary(s)),c=s.clubBasic,day=B.clock(s).day,contract=m.contracts.get(yr(day)),stadium=investmentView(s,m,'stadium'),nextCapacity=stadium.cost===null?null:capacity({stadium:m.levels.stadium+stadium.delta});const commercial=attendanceBoundary(s)?commercialView(s,m,day,contract,nextCapacity):null;return {nextCapacity,ruleOf3:ruleOf3Boundary(s),...(commercial?{commercial}:{}),advanced:advancedView(s,m,day),levels:{...m.levels},capacity:capacity(m.levels),supporters:m.fans,stadiumProjection:stadium.cost!==null?stadiumProjection(capacity(m.levels),m.fans,ticketPrice(s),stadium.cost,nextCapacity,s):null,reputation:m.reputation,lastAttendance:m.lastAttendance,...(servicesBoundary(s)?{services:servicesView(s,m,day)}:{}),canManage:mutable(s),canSignSponsor:sponsorMutable(s),investments:Object.keys(specs).filter(k=>k!=='services').map(k=>investmentView(s,m,k)),sponsor:contract?{...contract,expiresSeason:yr(day)}:null,sponsors:commercial?commercial.offers:sponsorPlans(s).map(plan=>offer(plan,m.reputation,s)),recentInvestments:c.events.filter(e=>e.kind==='investment').slice(-5).reverse(),trainingBonus:(m.levels.training-1)*10+m.levels.coach*10,injuryReduction:(m.levels.medical-1)+m.levels.physio*2,academyBonus:(m.levels.academy-1)*2,scoutingLevel:m.levels.scout};}
-return Object.freeze({VERSION,globalEconomy:ECON,academyCost,academyUpkeep,commercialBaseline,spendable,upkeepSchedule,pendingUpkeep,stadiumProjection,visibleLevel,ruleOf3Boundary,ruleOf3Edition,servicesEdition,serviceReceipt,attendanceEdition,attendanceBoundary,attendanceReceipt,ensureSponsor,advancedBoundary,coachRate,boundary,enable,command,advance,validate,finance,view});
+function view(s){if(!s.clubBasic)return null;const m=model(s,attendanceBoundary(s)),c=s.clubBasic,day=B.clock(s).day,contract=m.contracts.get(yr(day)),stadium=investmentView(s,m,'stadium'),nextCapacity=stadium.cost===null?null:capacity({stadium:m.levels.stadium+stadium.delta});const commercial=attendanceBoundary(s)?commercialView(s,m,day,contract,nextCapacity):null;return {nextCapacity,ruleOf3:ruleOf3Boundary(s),...(commercial?{commercial}:{}),advanced:advancedView(s,m,day),levels:{...m.levels},capacity:capacity(m.levels),supporters:m.fans,...(ECON.active(s)&&ruleOf3Boundary(s)?fanProfile(s.country,s.tier,m.fans,m.reputation):{}),stadiumProjection:stadium.cost!==null?stadiumProjection(capacity(m.levels),m.fans,ticketPrice(s),stadium.cost,nextCapacity,s):null,reputation:m.reputation,lastAttendance:m.lastAttendance,...(servicesBoundary(s)?{services:servicesView(s,m,day)}:{}),canManage:mutable(s),canSignSponsor:sponsorMutable(s),investments:Object.keys(specs).filter(k=>k!=='services').map(k=>investmentView(s,m,k)),sponsor:contract?{...contract,expiresSeason:yr(day)}:null,sponsors:commercial?commercial.offers:sponsorPlans(s).map(plan=>offer(plan,m.reputation,s)),recentInvestments:c.events.filter(e=>e.kind==='investment').slice(-5).reverse(),trainingBonus:(m.levels.training-1)*10+m.levels.coach*10,injuryReduction:(m.levels.medical-1)+m.levels.physio*2,academyBonus:(m.levels.academy-1)*2,scoutingLevel:m.levels.scout};}
+return Object.freeze({VERSION,fanProfile,fanResult,globalEconomy:ECON,academyCost,academyUpkeep,commercialBaseline,spendable,upkeepSchedule,pendingUpkeep,stadiumProjection,visibleLevel,ruleOf3Boundary,ruleOf3Edition,servicesEdition,serviceReceipt,attendanceEdition,attendanceBoundary,attendanceReceipt,ensureSponsor,advancedBoundary,coachRate,boundary,enable,command,advance,validate,finance,view});
 });

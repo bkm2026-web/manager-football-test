@@ -59,7 +59,7 @@ test('WLIVE-13A: normal unboosted founders across regions, small and long league
   assert.equal(next.finance.throughDay,B.clock(next).day,country);
   assert.equal(B.clock(next).day,1,country);
   const raw=C.pack(next);
-  assert.equal(JSON.parse(raw).format,'mf-r25.10.48-followon1',country);
+  assert.equal(JSON.parse(raw).format,'mf-r25.10.49-fans1',country);
   assert.equal(C.pack(C.unpack(raw)),raw,country);
  }
  assert.equal(C.pack(C.unpack(oldRaw)),oldRaw);

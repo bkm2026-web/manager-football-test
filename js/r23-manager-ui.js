@@ -2896,7 +2896,7 @@ function sponsorName(k){return k==='local'?tr('Basic · Stabilitate','Basic · S
  function ax10CommercialContext(v){
   const q=v.commercial,ref=q.reference,delta=n=>n>0?'+'+n:String(n);
   return '<p class="mfw-cx3-commercial-context" data-mfw-commercial-context data-ax10-reference="'+ref.day+'" data-supporters-delta="'+(v.supporters-ref.supporters)+'" data-reputation-delta="'+(v.reputation-ref.reputation)+'">'+
-   tr('Suporteri','Supporters')+': <b>'+v.supporters+'</b> ('+delta(v.supporters-ref.supporters)+') · '+tr('Reputație','Reputation')+': <b>'+v.reputation+'/100</b> ('+delta(v.reputation-ref.reputation)+') · '+tr('Față de','Since')+' '+esc(sportingDate(ref.day))+'</p>';
+   tr('Suporteri','Supporters')+': <b>'+v.supporters+'</b> ('+delta(v.supporters-ref.supporters)+') · '+tr('Reputație','Reputation')+': <b>'+v.reputation+'/100</b> ('+delta(v.reputation-ref.reputation)+') · '+tr('Față de','Since')+' '+esc(sportingDate(ref.day))+(v.popularity===undefined?'':' · '+tr('Popularitate','Popularity')+' <b>'+v.popularity+'/100</b> · '+tr('Reper suporteri în divizie','Division fan benchmark')+' <b>'+v.fanBenchmark+'</b>')+'</p>';
  }
  function ax10CommercialResults(v){
   const q=v.commercial,r=q.revenue,sponsor=q.received.fixed+q.received.bonus,last=q.recentHome[0],competition=k=>({league:tr('Campionat','League'),national:tr('Cupă națională','National cup'),international:tr('Cupă internațională','International cup')})[k];
@@ -3076,6 +3076,7 @@ function cx3Info(label,html){return `<details class="mfw-cx3-info"><summary>${es
 function cx3ClubSummary(v){
  if(!v)return '';
  const a=v.advanced,items=[[tr('Stadion','Stadium'),v.capacity+' '+tr('locuri','seats')],[tr('Suporteri','Supporters'),String(v.supporters)],[tr('Reputație','Reputation'),v.reputation+'/100']];
+ if(v.popularity!==undefined)items.push([tr('Popularitate','Popularity'),v.popularity+'/100']);
  if(a?.active)items.push([tr('Personal de bază','Core staff'),a.staff.filter(p=>p.level).length+'/'+a.staff.length],[tr('Proiecte active','Active projects'),String(a.projects.length)+(a.projects.some(p=>p.ready)?' · '+a.projects.filter(p=>p.ready).length+' '+tr('gata','ready'):'')]);
  items.push([tr('Sponsor','Sponsor'),v.sponsor?sponsorName(v.sponsor.plan):tr('Nesemnat','Not signed')]);
  return cx3Facts(items,'mfw-cx3-club-status');
