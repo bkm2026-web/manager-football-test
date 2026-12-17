@@ -109,7 +109,7 @@ function advanceTrainingEvolution(before,after,newSeason,fresh){const e=after.sq
  // prevents duplicate sessions. No off-season catch-up, no training in live/report.
  const c=after.world?.current,ready=c?c.status==='ready':after.phase==='ready';if(!ready||now<=e.throughDay)return;
  for(const p of own(after)){const v=after.squad.players[p.id],until=Math.max(before.basic.availability[p.id]?.until||0,after.basic.availability[p.id]?.until||0),cp=c?.teams.find(t=>t.id===after.clubId)?.players.find(q=>q.id===p.id);if(cp){const prior=before.world?.current;if(prior&&prior.kind===c.kind)p.energy=cp.energy;else if(prior)p.energy=prior.teams.find(t=>t.id===after.clubId)?.players.find(q=>q.id===p.id)?.energy??p.energy;}for(let day=e.throughDay+1;day<=now;day++)trainDay(after,p,v,day,day>=until,!c);if(cp)cp.energy=p.energy;}
- e.throughDay=now;if(after.squad.teamFocus==='balanced'&&e.throughDay-before.squad.trainingEvolution.throughDay>=5)after.squad.cohesion=Math.min(100,after.squad.cohesion+1);
+ e.throughDay=now;if(after.squad.teamFocus==='balanced'&&after.marketDay===undefined&&e.throughDay-(before.marketDay!==undefined?B.leagueDay(before,before.round-1):before.squad.trainingEvolution.throughDay)>=5)after.squad.cohesion=Math.min(100,after.squad.cohesion+1);
 }
 function command(s,a){const cupReady=s.phase==='complete'&&s.world?.current?.status==='ready'&&['training-week','training-preset','player-talk'].includes(a.type);if(!s.squad||!mutable(s)&&!cupReady)throw Error('squadBoundary');const q=s.squad;
  if(a.type==='training-preset'){if(!q.trainingEvolution||!Object.hasOwn(trainingPresets,a.preset))throw Error('training');q.trainingEvolution.week=trainingPresets[a.preset].slice();return;}
