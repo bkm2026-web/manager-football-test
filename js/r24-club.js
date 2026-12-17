@@ -352,9 +352,16 @@ function stadiumProjection(seats,fans,ticket,cost,nextSeats=seats*2,s){const rec
  const gain=demand=>receipt(Math.min(nextSeats,demand))-receipt(Math.min(seats,demand));const leagueGain=gain(fans),cupGain=gain(Math.floor(fans*1.25));return {leagueGain,cupGain,leagueMatches:leagueGain?Math.ceil(cost/leagueGain):null};}
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const price=(k,l,s)=>ECON.cost(specs[k].cost*2**(l[k]-specs[k].initial),s);
-const mutable=s=>s.phase==='ready'&&!s.world?.current;
-// Sponsor choice is also possible before an opening national Super Cup; other club mutations stay locked.
-const sponsorMutable=s=>mutable(s)||s.phase==='ready'&&s.round===0&&s.world?.current?.kind==='national-super'&&s.world.current.status==='ready';
+const leagueReady=s=>s.phase==='ready'&&!s.world?.current;
+// Post-match decisions are dated after settlement. Never alter a live fixture.
+function mutable(s){
+ if(leagueReady(s))return true;
+ if(s.globalEconomyVersion!==1)return false;
+ const c=s.world?.current;
+ if(c?!['ready','report','complete'].includes(c.status):!['report','complete'].includes(s.phase))return false;
+ return B.clock(s).day>=(s.clubBasic?.events.at(-1)?.day??0);
+}
+const sponsorMutable=s=>leagueReady(s)||s.phase==='ready'&&s.round===0&&s.world?.current?.kind==='national-super'&&s.world.current.status==='ready';
 // R25.9: one prepaid infrastructure project and one staff assignment at a time.
 // Completion is explicit on a safe management day; no backdating of sporting effects.
 const staffTargets=['coach','physio','scout'], priorities=['balanced','youth','senior'];
@@ -367,7 +374,7 @@ function upgradeCost(k,n,to,s,current=true){
  return current&&advancedMedical(k,to,s)?Math.round(cost*5/8):cost;
 }
 const upgradeDays=(k,n,to)=>rangeSum(n,to,i=>projectDays(k,{[k]:i}));
-const advancedBoundary=s=>!!(s.basicEdition&&s.clubBasic&&s.finance&&!s.clubAdvanced&&mutable(s));
+const advancedBoundary=s=>!!(s.basicEdition&&s.clubBasic&&s.finance&&!s.clubAdvanced&&leagueReady(s));
 function enableAdvanced(s){if(!advancedBoundary(s))throw Error('clubBoundary');s.clubAdvanced={version:1,openingDay:B.clock(s).day,firstEvent:s.clubBasic.events.length};}
 const priority=s=>s.clubAdvanced?(s.clubBasic.events.findLast(e=>e.kind==='staff-focus'||e.kind==='downsizing'&&e.target==='coach'&&e.level===0)?.priority??'balanced'):'balanced';
 const specialist=(s,day=B.clock(s).day)=>s.worldEvolution?s.clubBasic.events.findLast(e=>e.kind==='staff-contract'&&!B.medicalContract(e)&&e.day<=day&&day<=e.endDay):undefined;
@@ -378,7 +385,7 @@ const medicalBoundary=s=>!!(s.basicEdition===1&&s.unifiedMatchVersion===1&&s.wor
 function medicalCandidates(s,day=B.clock(s).day){return [1,2].map((skill,i)=>{const id=`physio:${yr(day)}:${i+1}`;return {id,name:staffName(s,id,{id:yr(day)*10+i}),focus:i?'rehab':'recovery',skill,fee:ECON.cost([450,750][i],s),wage:ECON.cost([15,30][i],s),endDay:yr(day)*B.SEASON_DAYS};});}
 const coachRate=(s,p,day=B.clock(s).day)=>{const level=s.clubBasic?.levels.coach||0,focus=priority(s),base=!level||focus==='balanced'?level:level+((focus==='youth')===(p.age<=23)?1:-1),c=specialist(s,day);return base+(level&&c&&(c.focus==='balanced'||(c.focus==='youth')===(p.age<=23))?c.skill:0);};
 const academyCost=(level,s)=>price('academy',{academy:level},s),academyUpkeep=(level,s)=>(level-1)*upkeepRate('academy',s);
-const boundary=s=>!!s.competitionBasic&&!s.clubBasic&&mutable(s)&&s.round===0;
+const boundary=s=>!!s.competitionBasic&&!s.clubBasic&&leagueReady(s)&&s.round===0;
 function enable(s){if(!boundary(s))throw Error('clubBoundary');s.clubBasic={version:VERSION,openingSeason:B.clock(s).season,openingDay:B.clock(s).day,openingTier:s.tier,levels:initialLevels(),events:[]};}
 // All event-derived money is reconciled against the shared finance ledger. No separate club account.
 // ECON-01. Use the archived division when replaying a completed year.

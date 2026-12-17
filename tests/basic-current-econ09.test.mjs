@@ -54,7 +54,7 @@ test('ECON-09 the optional rotation can give a close prospect a start, without r
 test('ECON-09 closed window, lack of depth, full roster and the payroll reserve all block recommendations',()=>{
  const s=make(),p=C.academyPlan(s).candidate;
  const clone=()=>structuredClone(s);
- const later=clone();later.round=4;
+ const later=clone();later.round=6;
  assert.equal(C.academyPlan(later).reason,'window');
  const thin=clone();thin.academy.players=thin.academy.players.slice(0,11);
  assert.equal(C.academyPlan(thin).reason,'quality');
