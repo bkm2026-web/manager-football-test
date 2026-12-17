@@ -564,6 +564,26 @@ function servicesView(s,m,day){
  let income=0,seasonIncome=0;for(const e of m.money.values())if(e.kind==='matchdayIncome'){income+=e.amount;if(yr(e.day)===yr(day))seasonIncome+=e.amount;}
  return {level,pending,cost,upkeep,days:projectDays('services',{services:0}),affordable:spendable(s)>=cost,busy:!!project,canOrder:mutable(s)&&!project&&!level&&spendable(s)>=cost,canClose:mutable(s)&&!project&&!!level,perHome,perCup,homeMatches,annualNet,paybackSeasons:annualNet>0?Math.ceil(cost/annualNet):null,income,seasonIncome};
 }
+// ECON-05. A quote is read-only. Pending works retain their actual target
+// and paid price, including intermediate levels in historical careers.
+function facilityPreview(s,x,pending){
+ const k=x.target;
+ if(!x.ruleOf3||!['academy','training','medical'].includes(k))return null;
+ const benefit=level=>{
+  const n=level-1;
+  if(k==='academy')return {attributes:n*2,intakePotential:n*2,youthXP:s.academyEvolution?Math.floor(n/2):null};
+  if(k==='training')return {points:n};
+  // Keep the same staff in both examples, including today's specialist.
+  const clubBasic={...s.clubBasic,levels:{...s.clubBasic.levels,medical:level}};
+  return {days:B.injuryDuration({...s,clubBasic},s.clubId,14)};
+ };
+ const current=benefit(x.level),unit=upkeepRate(k,s),upkeep=(x.level-1)*unit;
+ if(!pending&&x.cost===null)return {current,upkeep,next:null};
+ const level=pending?pending.level:x.level+x.delta;
+ const cost=pending?pending.cost:x.cost,extra=(level-x.level)*unit;
+ return {current,upkeep,next:benefit(level),extra,paid:!!pending,
+  balanceAfter:pending?null:spendable(s)-cost,investmentAndDues:cost+12*extra};
+}
 function investmentView(s,m,k){
  if(k==='stadium'&&m.levels.stadium===5&&stadiumPolicy(s)){
   const busy=m.pending.has('facility'),canExpand=capacity(m.levels,m.extraSeats)<MAX_SEATS;
@@ -603,5 +623,5 @@ function view(s){if(!s.clubBasic)return null;const m=model(s,attendanceBoundary(
  const ticket=leagueTicket(s,s.tier),expected=Math.min(capacity(m.levels,m.extraSeats),m.fans);
  const projection=stadium.cost!==null?stadiumProjection(capacity(m.levels,m.extraSeats),m.fans,ticket,stadium.cost,nextCapacity,s):null;
  const commercial=attendanceBoundary(s)?commercialView(s,m,day,contract,nextCapacity):null;return {nextCapacity,ruleOf3:ruleOf3Boundary(s),...(commercial?{commercial}:{}),advanced:advancedView(s,m,day),levels:{...m.levels},capacity:capacity(m.levels,m.extraSeats),supporters:m.fans,...(ECON.active(s)&&ruleOf3Boundary(s)?fanProfile(s.country,s.tier,m.fans,m.reputation):{}),...(stadiumPolicy(s)?{ticketBase:ticket,ticketUnit:ticketRevenue(s,expected,ticket)/expected}:{}),stadiumProjection:projection&&stadiumPolicy(s)?returnEstimate(s,projection,stadium,day):projection,reputation:m.reputation,lastAttendance:m.lastAttendance,...(servicesBoundary(s)?{services:servicesView(s,m,day)}:{}),canManage:mutable(s),canSignSponsor:sponsorMutable(s),investments:Object.keys(specs).filter(k=>k!=='services').map(k=>investmentView(s,m,k)),sponsor:contract?{...contract,expiresSeason:yr(day)}:null,sponsors:commercial?commercial.offers:sponsorPlans(s).map(plan=>offer(plan,m.reputation,s)),recentInvestments:c.events.filter(e=>e.kind==='investment').slice(-5).reverse(),trainingBonus:(m.levels.training-1)*10+m.levels.coach*10,injuryReduction:(m.levels.medical-1)+m.levels.physio*2,academyBonus:(m.levels.academy-1)*2,scoutingLevel:m.levels.scout};}
-return Object.freeze({VERSION,fanProfile,fanResult,sportingReputation,globalEconomy:ECON,academyCost,academyUpkeep,commercialBaseline,spendable,upkeepSchedule,pendingUpkeep,ticketRevenue,stadiumProjection,visibleLevel,ruleOf3Boundary,ruleOf3Edition,servicesEdition,serviceReceipt,attendanceEdition,attendanceBoundary,attendanceReceipt,ensureSponsor,advancedBoundary,coachRate,boundary,enable,command,advance,validate,finance,view});
+return Object.freeze({VERSION,fanProfile,fanResult,sportingReputation,globalEconomy:ECON,academyCost,academyUpkeep,commercialBaseline,spendable,upkeepSchedule,pendingUpkeep,facilityPreview,ticketRevenue,stadiumProjection,visibleLevel,ruleOf3Boundary,ruleOf3Edition,servicesEdition,serviceReceipt,attendanceEdition,attendanceBoundary,attendanceReceipt,ensureSponsor,advancedBoundary,coachRate,boundary,enable,command,advance,validate,finance,view});
 });
