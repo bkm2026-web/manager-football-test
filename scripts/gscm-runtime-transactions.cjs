@@ -28,7 +28,12 @@ function audit({C,Q,T,H,F},country='AND',seed=42,{rollover=false}={}){
  function deal(s,a,expected,path){
   const n=go(s,a.type,a),d=n.marketBasic.deals.at(-1);eq(d.amount,expected,path+' fee');
   eq(n.finance.balance,s.finance.balance+expected,path+' user cash');
-  if(d.clubId)eq(n.marketBasic.aiFunds[d.clubId].balance,s.marketBasic.aiFunds[d.clubId].balance-expected,path+' counterparty cash');
+  if(d.clubId){
+   const cash=state=>state.marketBasic.aiFunds[d.clubId]?.balance??(T.globalOpeningCapital(d.clubId.split(':')[0],d.clubId)
+    -state.marketBasic.deals.reduce((sum,row)=>row.clubId===d.clubId?sum+row.amount:sum,0));
+   eq(cash(n),cash(s)-expected,path+' counterparty cash');
+   ok(cash(n)>=0,path+' overdrawn counterparty');
+  }
   eq(n.finance.entries.filter(e=>e.id==='trade:'+d.id).length,expected===0?0:1,path+' ledger count');
   return n;
  }
