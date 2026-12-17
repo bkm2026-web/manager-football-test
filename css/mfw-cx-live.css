@@ -3680,3 +3680,7 @@ body.mf-manager-only #r23-panel .mfw-academy-outcomes b{font-size:.94rem}
 body.mf-manager-only #r23-panel .mfw-academy-delegate{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 10px;padding:6px 0 9px;border-bottom:1px solid var(--line);margin-bottom:8px}
 body.mf-manager-only #r23-panel .mfw-academy-delegate span{display:block;font-size:.84rem;margin-top:3px;overflow-wrap:anywhere}
 body.mf-manager-only #r23-panel .mfw-academy-delegate small{grid-column:1/-1;color:var(--muted);font-size:.77rem;line-height:1.25}
+
+/* ECON-10 • U20 contracts and sales */
+body.mf-manager-only #r23-panel .mfw-academy-balance{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:.86rem}
+body.mf-manager-only #r23-panel #r252-academy :is([data-econ10-due],[data-econ10-contract="due"]){font-weight:700;color:var(--text)}

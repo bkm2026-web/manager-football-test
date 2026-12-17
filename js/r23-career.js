@@ -135,15 +135,41 @@ function academyReport(s){
  const owned=new Map(user(s).players.map(p=>[p.id,p]));
  const graduates=new Map(s.academy.promotions.map(v=>[v.id,{id:v.id,season:v.season,owned:owned.has(v.id),sale:null}]));
  let receipts=0,sold=0,inSquad=0;
+ const year=seasonNumber(s);
+ const renewals=new Map();
+ for(const r of s.marketAdvanced?.renewals||[]){
+  if(graduates.has(r.id))renewals.set(r.id,(renewals.get(r.id)||0)+1);
+ }
  for(const d of s.marketBasic.deals){
   const g=graduates.get(d.out?.id);
-  if(!g||d.kind!=='sale'||g.sale||d.season<g.season)continue;
+  if(!g||g.sale||d.season<g.season)continue;
+  if(d.kind==='loan'&&d.mode==='outbound'&&d.season===year)g.away=true;
+  if(d.kind!=='sale')continue;
   // Attribute only the first sale. A later buyback and resale are separate operations.
   g.sale={season:d.season,amount:d.amount};
   receipts+=d.amount;sold++;
  }
- for(const g of graduates.values()){
+ // ECON-10. Both snapshots use today's public tariff. A reference price
+ // never contributes to cash. End the comparison at the first sale.
+ let expiring=0,advice;
+ const mode=s.managementBasic?.contractMode??'manual';
+ for(const v of s.academy.promotions){
+  const g=graduates.get(v.id);
   if(!g.owned)continue;
+  const p=owned.get(g.id),profile=s.squad.players[g.id];
+  if(!g.sale&&profile&&!T.activeLoan(s,g.id)){
+   g.valuation={initial:T.value(v.player,s),current:T.value(p,s),base:T.salePrice(p,s)};
+   const due=profile.expires===year;
+   g.contract={expires:profile.expires,due,renewals:renewals.get(g.id)||0};
+   if(due){
+    expiring++;
+    if(mode==='auto'&&s.phase==='ready'&&s.round<s.schedule.length-1){
+     advice??=new Map((contractPlan(s)?.rows||[]).map(r=>[r.id,r]));
+     const row=advice.get(g.id);
+     if(row)g.contract.forecast={approve:row.approve,reason:row.reason};
+    }
+   }
+  }
   inSquad++;
   if(!g.sale&&s.marketTerms){
    const rule=T.resale(s,g.id);
@@ -162,7 +188,7 @@ function academyReport(s){
   }
   upkeep+=H.academyUpkeep(level,s);
  }
- return {works,upkeep,inSquad,sold,receipts,graduates:Object.fromEntries(graduates),required:s.marketTerms?T.MIN_RESALE_MINUTES:null};
+ return {works,upkeep,inSquad,sold,receipts,coverage:receipts-works-upkeep,expiring,mode,graduates:Object.fromEntries(graduates),required:s.marketTerms?T.MIN_RESALE_MINUTES:null};
 }
 function academyView(s){if(!s.basicEdition)return null;const a=s.academy,blocked=academyPromoteBlock(s);return {active:!!a,canStart:!a&&academyBoundary(s),blocked,level:s.clubBasic.levels.academy,capacity:s.academyEvolution?YOUTH_SIZE:ACADEMY_SIZE,maxAge:ACADEMY_MAX_AGE,seniorSize:user(s).players.length,seniorMax:24,players:(a?.players||[]).map(v=>({...copy(v),ovr:M.quality(v.player),wage:Q.wage(v.player,s),expires:seasonNumber(s)+1,...(s.academyEvolution?{canPromote:!blocked&&youthEligible(a.players.filter(x=>x!==v))}:{})})),promotions:copy(a?.promotions||[]),...(s.academyEvolution?{competition:youthView(s)}:{})};}
 function validateAcademy(s,pids){const a=s.academy;if(a===undefined)return;const now=seasonNumber(s),day=B.clock(s).day,ok=(n,l,h)=>Number.isSafeInteger(n)&&n>=l&&n<=h,fail=()=>{throw Error('academyState');};if(!s.basicEdition||!a||a.version!==1||!ok(a.openingDay,1,day)||!ok(a.serial,ACADEMY_SIZE,(s.academyEvolution?YOUTH_SIZE*(now-Math.floor((a.openingDay-1)/365)+1):ACADEMY_SIZE*(now-Math.floor((a.openingDay-1)/365))))||!Array.isArray(a.players)||a.players.length>(s.academyEvolution?YOUTH_SIZE:ACADEMY_SIZE)||!Array.isArray(a.promotions)||a.promotions.length>a.serial)fail();const start=Math.floor((a.openingDay-1)/365)+1,used=new Set();function check(v,year){const p=v?.player;if(!p||typeof p.id!=='string'||!p.id.startsWith(USER+':a')||!ok(Number(p.id.slice((USER+':a').length)),1,a.serial)||p.id!==USER+':a'+Number(p.id.slice((USER+':a').length))||used.has(p.id)||typeof p.name!=='string'||!p.name||!M.roles.includes(p.role)||!ok(v.joinedSeason,start,year)||p.age!==17+year-v.joinedSeason||!ok(p.age,17,ACADEMY_MAX_AGE)||!ok(v.intakeLevel,1,5)||attributes.some(k=>!ok(p[k],15,95))||!ok(v.potential,M.quality(p),95)||p.energy!==100||p.minutes!==0||p.apps!==0||p.goals!==0)fail();used.add(p.id);}
