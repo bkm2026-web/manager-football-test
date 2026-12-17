@@ -44,7 +44,7 @@ test('WLIVE-12B.4B1: old policy stays runnable, all eight canonical archives and
   if(a.type==='season'){closed=true;break;}
  }
  assert.ok(closed);assert.equal(C.seasonNumber(s),2);
- assert.equal(JSON.parse(C.pack(s)).format,'mf-r25.10.50-commercial2');
+ assert.equal(JSON.parse(C.pack(s)).format,'mf-r25.10.51-stadium1');
  assert.equal(s.world.continentalRecords.filter(q=>q.season===1&&q.kind!=='super').length,8);
  assert.equal(C.pack(C.unpack(C.pack(s))),C.pack(s));
 });

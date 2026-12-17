@@ -114,7 +114,7 @@ function outlook(s,withPending=false){
  if(!s.finance||s.basicEdition!==1||!s.clubBasic)return null;
  const f=view(s),c=H.view(s),clock=B.clock(s),end=clock.season*B.SEASON_DAYS,terms=periodTerms(s);
  const days=[];let receipts=0,costs=0,home=0,dues=0,pendingCosts=0;
- const ticket=ECON.commercial(2*Math.min(c.capacity,c.supporters),s)+(c.services?.level?c.services.perHome:0); // Unified Basic/Advanced ticket price in r24-club.
+ const ticket=ECON.commercial((c.ticketBase??2)*Math.min(c.capacity,c.supporters),s)+(c.services?.level?c.services.perHome:0); // Unified Basic/Advanced ticket price in r24-club.
  for(const x of B.calendar(s))if(x.competition==='league'&&x.fixture?.home===s.clubId&&!x.result&&x.day>=clock.day&&x.day<=end){home++;receipts+=ticket;days.push({day:x.day,order:1,amount:ticket});}
  let arrears=f.operationsArrears+(f.wageArrears||0);
  for(let d=f.nextDueDay;d<=end;d+=PERIOD){const t=terms(d),extra=withPending&&policyActive(s,d)?H.pendingUpkeep(c,d,s):0,income=t.income+(c.sponsor&&c.sponsor.day<d?c.sponsor.period:0),cost=t.operating+extra+(f.periodWages??f.periodExpense-OPERATIONS)+arrears;pendingCosts+=extra;arrears=0;dues++;receipts+=income;costs+=cost;days.push({day:d,order:0,amount:income-cost});}
