@@ -2,6 +2,7 @@
 Two representative landscape viewports. Isolated injected application, synthetic
 careers; no network, installed PWA or physical-device claim.
 """
+import base64
 import importlib.util
 import json
 import os
@@ -326,7 +327,11 @@ try:
     saved=raw(p)
     scene=p.locator('[data-final-scene] .mfw-final-scene')
     scene.wait_for()
-    assert scene.evaluate("e=>getComputedStyle(e).backgroundImage.includes('mfw-match-tunnel-3d.webp')")
+    # The isolated browser embeds local CSS images as data URLs. Check the actual
+    # asset bytes in the visible scene instead of a filename erased by inlining.
+    tunnel = base64.b64encode((root / 'assets/mfw-match-tunnel-3d.webp').read_bytes()).decode('ascii')
+    background = scene.evaluate("e => getComputedStyle(e).backgroundImage")
+    assert tunnel and (';base64,' + tunnel + '"') in background
     scene.locator('[data-final-replay]').tap()
     p.locator('[data-mfw109-pitch]').wait_for(state='visible')
     p.locator('[data-final-return]').tap()

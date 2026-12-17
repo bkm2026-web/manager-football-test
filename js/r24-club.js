@@ -360,7 +360,12 @@ const sponsorMutable=s=>mutable(s)||s.phase==='ready'&&s.round===0&&s.world?.cur
 const staffTargets=['coach','physio','scout'], priorities=['balanced','youth','senior'];
 const group=k=>staffTargets.includes(k)?'staff':'facility';
 const projectDays=(k,l)=>group(k)==='staff'?14+7*l[k]:21+7*l[k];
-const upgradeCost=(k,n,to,s)=>rangeSum(n,to,i=>price(k,{[k]:i},s));
+const advancedMedical=(k,to,s)=>k==='medical'&&to===5&&B.medicalPolicy(s);
+function upgradeCost(k,n,to,s,current=true){
+ const cost=rangeSum(n,to,i=>price(k,{[k]:i},s));
+ // Previous purchases keep the exact local price, even while work is pending.
+ return current&&advancedMedical(k,to,s)?Math.round(cost*5/8):cost;
+}
 const upgradeDays=(k,n,to)=>rangeSum(n,to,i=>projectDays(k,{[k]:i}));
 const advancedBoundary=s=>!!(s.basicEdition&&s.clubBasic&&s.finance&&!s.clubAdvanced&&mutable(s));
 function enableAdvanced(s){if(!advancedBoundary(s))throw Error('clubBoundary');s.clubAdvanced={version:1,openingDay:B.clock(s).day,firstEvent:s.clubBasic.events.length};}
@@ -470,7 +475,7 @@ function model(s,observe=false){const c=s.clubBasic;if(!c)return null;const tick
     if(!three||Object.keys(e).length!==6||pending.has('facility')||e.seats!==-BLOCK||extraSeats<BLOCK)fail();
     extraSeats-=BLOCK;
    }else fail();
-  }else if(e.kind==='project'){const k=e.target;if(k==='services'){if(!servicesBoundary(s)||e.day<s.finance.economyStartDay)fail();levels.services??=0;}if(!advanced||!Object.hasOwn(specs,k)||levels[k]>=specs[k].max||pending.has(group(k))||e.level!==nextLevel(k,levels[k],three)||e.cost!==upgradeCost(k,levels[k],e.level,s)||e.dueDay!==e.day+upgradeDays(k,levels[k],e.level)||three&&Object.keys(e).length!==7)fail();const p={...e,id:idx,completedDay:null};projects.set(idx,p);pending.set(group(k),p);add('club-invest:'+idx,e.day,'clubInvestment',-e.cost);}
+  }else if(e.kind==='project'){const k=e.target;if(k==='services'){if(!servicesBoundary(s)||e.day<s.finance.economyStartDay)fail();levels.services??=0;}if(!advanced||!Object.hasOwn(specs,k)||levels[k]>=specs[k].max||pending.has(group(k))||e.level!==nextLevel(k,levels[k],three)||e.cost!==upgradeCost(k,levels[k],e.level,s,idx>=c.medicalStart)||e.dueDay!==e.day+upgradeDays(k,levels[k],e.level)||three&&Object.keys(e).length!==7)fail();const p={...e,id:idx,completedDay:null};projects.set(idx,p);pending.set(group(k),p);add('club-invest:'+idx,e.day,'clubInvestment',-e.cost);}
   else if(e.kind==='completion'){const p=projects.get(e.project);if(!advanced||!p||p.completedDay!==null||pending.get(group(p.target))!==p||e.day<p.dueDay||e.target!==p.target||e.level!==p.level||e.level!==nextLevel(e.target,levels[e.target],p.ruleOf3===1))fail();p.completedDay=e.day;pending.delete(group(p.target));levels[e.target]=p.level;if(group(e.target)==='staff'&&!appointments.has(e.target))appointments.set(e.target,{day:e.day,id:e.project});}
   else if(e.kind==='downsizing'){const k=e.target;if(k==='stadium'&&extraSeats)fail();if(!advanced||s.finance?.economyStartDay===undefined||e.day<s.finance.economyStartDay||!Object.hasOwn(specs,k)||pending.has(group(k))||levels[k]<=specs[k].initial||e.level!==lowerLevel(k,levels[k],three)||Object.keys(e).length!==(three?5:4))fail();levels[k]=e.level;if(group(k)==='staff'&&!levels[k]){if(k==='coach'&&coachContracts.has(year)||k==='physio'&&medicalContracts.has(year))fail();appointments.delete(k);if(k==='coach')coachPriority='balanced';}}
   else if(e.kind==='staff-contract'){const medical=B.medicalContract(e),role=medical?'physio':'coach',signed=medical?medicalContracts:coachContracts,candidate=(medical?medicalCandidates(s,e.day):staffCandidates(s,e.day)).find(c=>c.id===e.id);if(!advanced||!s.worldEvolution||e.day<s.worldEvolution.openingDay||medical&&(!medicalBoundary(s)||e.day<s.finance.economyStartDay)||!levels[role]||!candidate||signed.has(year)||Object.keys(e).length!==Object.keys(candidate).length+2||Object.keys(candidate).some(k=>candidate[k]!==e[k]))fail();signed.add(year);add('club-invest:'+idx,e.day,'clubInvestment',-e.fee);}
@@ -507,7 +512,9 @@ function command(s,a){if(a.type==='club-advanced-enable'){enableAdvanced(s);retu
    c.events.push({kind:'downsizing',day,target:'stadium',level:5,ruleOf3:1,seats:-BLOCK});return;
   }
  }
- if(a.type==='club-invest'){const k=a.target;if(k==='services'){if(!servicesBoundary(s))throw Error('clubBoundary');c.levels.services??=0;}if(!Object.hasOwn(specs,k)||c.levels[k]>=specs[k].max)throw Error('clubInvestment');const three=tierDecision(s,k),to=nextLevel(k,c.levels[k],three),cost=upgradeCost(k,c.levels[k],to,s);if(cost>spendable(s))throw Error('budget');if(s.clubAdvanced){const m=model(s);if(m.pending.has(group(k)))throw Error('clubProjectBusy');c.events.push({kind:'project',day,target:k,level:to,cost,dueDay:day+upgradeDays(k,c.levels[k],to),...(three?{ruleOf3:1}:{})});}else{c.levels[k]++;c.events.push({kind:'investment',day,target:k,level:c.levels[k],cost});}}
+ if(a.type==='club-invest'){const k=a.target;if(k==='services'){if(!servicesBoundary(s))throw Error('clubBoundary');c.levels.services??=0;}if(!Object.hasOwn(specs,k)||c.levels[k]>=specs[k].max)throw Error('clubInvestment');const three=tierDecision(s,k),to=nextLevel(k,c.levels[k],three),cost=upgradeCost(k,c.levels[k],to,s);if(cost>spendable(s))throw Error('budget');if(s.clubAdvanced){const m=model(s);if(m.pending.has(group(k)))throw Error('clubProjectBusy');
+ if(advancedMedical(k,to,s)&&c.medicalStart===undefined)c.medicalStart=c.events.length+1;
+ c.events.push({kind:'project',day,target:k,level:to,cost,dueDay:day+upgradeDays(k,c.levels[k],to),...(three?{ruleOf3:1}:{})});}else{c.levels[k]++;c.events.push({kind:'investment',day,target:k,level:c.levels[k],cost});}}
  else if(a.type==='club-complete'){if(!s.clubAdvanced)throw Error('clubBoundary');const p=model(s).projects.get(a.project);if(!p||p.completedDay!==null||day<p.dueDay)throw Error('clubProjectDue');c.levels[p.target]=p.level;c.events.push({kind:'completion',day,project:p.id,target:p.target,level:p.level,...(p.seats?{seats:p.seats}:{})});}
  else if(a.type==='club-downsize'){const k=a.target;if(k==='coach'&&c.levels.coach===1&&specialist(s)||k==='physio'&&c.levels.physio===1&&B.medicalSpecialist(s))throw Error('staffContractActive');if(!s.clubAdvanced||s.finance?.economyStartDay===undefined||!Object.hasOwn(specs,k)||!Number.isInteger(c.levels[k])||c.levels[k]<=specs[k].initial)throw Error('clubDownsize');const m=model(s);if(m.pending.has(group(k)))throw Error('clubProjectBusy');const three=tierDecision(s,k);c.levels[k]=lowerLevel(k,c.levels[k],three);c.events.push({kind:'downsizing',day,target:k,level:c.levels[k],...(three?{ruleOf3:1}:{})});}
  else if(a.type==='staff-contract'){const medical=typeof a.id==='string'&&a.id.startsWith('physio:');if(!s.worldEvolution||!s.clubAdvanced||(medical?!medicalBoundary(s)||!c.levels.physio||B.medicalSpecialist(s):!c.levels.coach||specialist(s)))throw Error('staffContractActive');const v=(medical?medicalCandidates(s,day):staffCandidates(s,day)).find(v=>v.id===a.id);if(!v)throw Error('staffCandidate');if(v.fee>spendable(s))throw Error('budget');c.events.push({kind:'staff-contract',day,...v});}
@@ -532,6 +539,11 @@ function advance(before,after,currentPolicy){if(!before.clubBasic)return;const f
  const played=new Set(B.calendar(before).filter(x=>x.result).map(x=>x.id));for(const x of B.calendar(after))if(x.result&&!played.has(x.id)&&[x.result.home,x.result.away].includes(after.clubId))record(matchEvent(after,x));
 }
 function validate(s){if(s.clubBasic===undefined){if(s.clubAdvanced!==undefined)fail();return;}const c=s.clubBasic,clock=B.clock(s);if(!s.competitionBasic||!c||c.version!==VERSION||!int(c.openingSeason,s.competitionBasic.openingSeason,clock.season)||c.openingDay!==(c.openingSeason-1)*B.SEASON_DAYS+1||c.openingTier!==(s.journey?.history[c.openingSeason-1]?.tier??s.tier)||!Array.isArray(c.events)||!c.levels)fail();
+ if(c.medicalStart!==undefined){
+  if(!B.medicalPolicy(s)||!int(c.medicalStart,1,c.events.length))fail();
+  const first=c.events[c.medicalStart-1];
+  if(first?.kind!=='project'||first.target!=='medical'||first.level!==5||first.ruleOf3!==1)fail();
+ }
  if(c.pricingStart!==undefined){
   if(!stadiumPolicy(s)||!int(c.pricingStart,1,c.events.length))fail();
   const first=c.events[c.pricingStart-1];
@@ -572,6 +584,25 @@ function trainingLimit(s,age,level=s.clubBasic?.levels.training??1){
  const tier=trainingPolicy(s)?Math.floor((level-1)/2):0;
  return age<=23?6+tier:age<=28?4+(tier===2?1:0):age<=35?2:0;
 }
+function medicalPreview(s,level){
+ // Same staff and fixture list on both sides, as if each centre were ready today.
+ const clubBasic={...s.clubBasic,levels:{...s.clubBasic.levels,medical:level}};
+ const day=B.clock(s).day,daysFor=n=>B.injuryDuration({...s,clubBasic},s.clubId,n,day);
+ const days=daysFor(14);
+ if(!B.medicalPolicy(s))return {days};
+ const long=daysFor(28),result={days,medium:daysFor(21),long};
+ const matches=s.schedule.flatMap((fs,i)=>{
+  if(i<s.round||!fs.some(f=>f.home===s.clubId||f.away===s.clubId))return [];
+  const date=B.leagueDay(s,i);
+  return date<day?[]:[{round:i+1,date}];
+ });
+ if(matches.length>1){
+  const first=matches[0];
+  result.round=first.round;
+  result.missed=matches.filter(m=>m.date>first.date&&m.date<first.date+long).length;
+ }
+ return result;
+}
 function facilityPreview(s,x,pending){
  const k=x.target;
  if(!x.ruleOf3||!['academy','training','medical'].includes(k))return null;
@@ -579,9 +610,7 @@ function facilityPreview(s,x,pending){
   const n=level-1;
   if(k==='academy')return {attributes:n*2,intakePotential:n*2,youthXP:s.academyEvolution?Math.floor(n/2):null};
   if(k==='training')return {points:trainingPoints(s,level)};
-  // Keep the same staff in both examples, including today's specialist.
-  const clubBasic={...s.clubBasic,levels:{...s.clubBasic.levels,medical:level}};
-  return {days:B.injuryDuration({...s,clubBasic},s.clubId,14)};
+  return medicalPreview(s,level);
  };
  const current=benefit(x.level),unit=upkeepRate(k,s),upkeep=(x.level-1)*unit;
  if(!pending&&x.cost===null)return {current,upkeep,next:null};

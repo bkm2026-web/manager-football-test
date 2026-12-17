@@ -3661,3 +3661,12 @@ html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=match]
 html body.mf-manager-only #r23-panel .mfw-cc3-team .mfw-ax11-club-link{min-height:0;padding:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
 html body.mf-manager-only #r23-panel .mfw-cc3-champion> b{min-width:0}
 html body.mf-manager-only #r23-panel .mfw-cc3-champion .mfw-ax11-club-link{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ECON-07: keep the complete staff action in reach on short landscape screens. */
+@media (orientation:landscape) and (max-height:320px) {
+ html body.mf-manager-only #r23-panel .mfw-uat04-facility[data-r24121-facility="medical"]>div:first-child>b:first-child {display:none!important}
+ html body.mf-manager-only #r23-panel .mfw-uat04-facility[data-r24121-facility="medical"] .r24121-level {margin:0!important}
+ html body.mf-manager-only #r23-panel .mfw-uat04-facility[data-r24121-facility="medical"] .mfw-ax09-comparison {margin:0!important;gap:1px!important}
+ html body.mf-manager-only #r23-panel .mfw-uat04-facility[data-r24121-facility="medical"] .mfw-ax10-scenario {padding:0!important;row-gap:1px!important}
+ html body.mf-manager-only #r23-panel .mfw-uat04-facility[data-r24121-facility="medical"] .mfw-uat04-invest-facts {margin:1px 0!important}
+}
