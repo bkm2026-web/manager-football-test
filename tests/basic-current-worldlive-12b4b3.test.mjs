@@ -48,7 +48,7 @@ test('WLIVE-12B.4B3: real AI rounds persisted and visible only when due, two sea
    }});
   }
  }
- assert.equal(C.seasonNumber(s),3);assert.equal(JSON.parse(saved.raw).format,'mf-r25.10.49-fans1');
+ assert.equal(C.seasonNumber(s),3);assert.equal(JSON.parse(saved.raw).format,'mf-r25.10.50-commercial2');
  assert.ok(managed>=1);assert.ok(restores>=2);assert.ok(partialDays>=2);assert.ok(compactBytes>0);
  assert.equal(s.world.pendingContinentalAI,undefined);
  const completed=s.world.continentalRecords.filter(q=>kinds.includes(q.kind));

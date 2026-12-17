@@ -45,7 +45,7 @@ test('ECON-01 begins on a new result only and rejects an invalid replay boundary
  const next=C.commandCurrent(s,C.progression(s).action);
  const c=next.clubBasic;
  assert.equal(c.events[c.fanStart-1].kind,'match');
- assert.equal(JSON.parse(C.pack(next)).format,'mf-r25.10.49-fans1');
+ assert.equal(JSON.parse(C.pack(next)).format,'mf-r25.10.50-commercial2');
  assert.deepEqual(C.clubBasic(C.unpack(C.pack(next))),C.clubBasic(next));
  assert.equal(C.pack(s),raw);
  c.fanStart=0;

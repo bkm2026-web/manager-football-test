@@ -6,7 +6,7 @@ import M from '../js/r23-match.js';
 import L from '../js/r24-local-session.js';
 
 const make=()=>C.createCurrent({country:'ROU',manager:'QA',name:'Perf QA',seed:42,color:'#15803d',inauguralWorldVersion:1,nationalBlockVersion:5,globalCapitalVersion:1,globalEconomyVersion:1});
-test('PERF-01 keeps pre-optimization results and deterministic ECON-01 saves over 10 Romanian rounds',()=>{
+test('PERF-01 keeps pre-optimization results and deterministic ECON-02 saves over 10 Romanian rounds',()=>{
  let raw=null,writes=0;
  const slot=L.forCurrentSlot({getItem:()=>raw,setItem:(k,v)=>{writes++;raw=v;}},1);
  let current=slot.commit(null,make()),count=0;
@@ -21,7 +21,7 @@ test('PERF-01 keeps pre-optimization results and deterministic ECON-01 saves ove
  assert.equal(current.raw,raw);
  // Sporting digest from the pre-ECON career. Gate income and the envelope now differ.
  assert.equal(createHash('sha256').update(JSON.stringify([current.state.results,current.state.match])).digest('hex'),'79b399fd57056b683c0ee0ad1172ab33018fa5a3bfb39dfd3d598f8d8f68a9f5');
- assert.equal(createHash('sha256').update(raw).digest('hex'),'d5c7ae971ad7ec556f648b2c545c00f014ddc757e312b950a6a4df2ebb8fda4b');
+ assert.equal(createHash('sha256').update(raw).digest('hex'),'fbd082b8c374f70bbea259d1649f7708d01d5c01b6e4a5cb9f31bee24e0e2615');
 });
 test('PERF-01 completed replay checks changed events even after a successful validation',()=>{
  const s=make(),m=C.commandCurrent(s,C.simulationStep(s).action).match;

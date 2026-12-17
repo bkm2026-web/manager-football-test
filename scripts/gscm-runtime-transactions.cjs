@@ -78,14 +78,15 @@ function audit({C,Q,T,H,F},country='AND',seed=42,{rollover=false}={}){
  // Commercial receipts and projections: only actual home matches earn bonus.
  s=make();const view=C.clubBasic(s),contract=view.sponsors.find(x=>x.plan==='attendance');
  const exp=view.commercial.expansion,attendance=view.commercial.attendance;ok(exp,'stadium impact');
- eq(exp.bonusGain,H.attendanceReceipt(exp.attendance,s)-H.attendanceReceipt(attendance,s),'stadium bonus projection');
+ const bonus=n=>Math.round(contract.attendanceCap*Math.min(1,n/contract.attendanceTarget));
+ eq(exp.bonusGain,bonus(exp.attendance)-bonus(attendance),'stadium bonus projection');
  eq(exp.serviceGain,H.serviceReceipt(exp.attendance,s)-H.serviceReceipt(attendance,s),'stadium services projection');
- s=go(s,'club-sponsor',{plan:'attendance'});eq(C.clubBasic(s).sponsor.period,contract.period,'signed terms');eq(C.clubBasic(s).sponsor.attendanceCap,H.attendanceReceipt(500,s),'signed cap');
+ s=go(s,'club-sponsor',{plan:'attendance'});eq(C.clubBasic(s).sponsor.period,contract.period,'signed terms');eq(C.clubBasic(s).sponsor.attendanceCap,Math.round(view.sponsors[0].period*12*.38/(s.teams.length-1)),'signed cap');
  const service=C.clubBasic(s).services;before=s.finance.balance;s=go(s,'club-invest',{target:'services'});eq(s.finance.balance,before-service.cost,'services cost');
  project=C.clubBasic(s).services.pending;s=through(s,project.dueDay);s=go(s,'club-complete',{project:project.id});
  let home=0,away=0,guard=0;while((!home||!away)&&s.phase==='ready'){ok(++guard<=30,'commercial fixture guard');const f=C.fixture(s),count=s.finance.entries.length;s=round(s);
   if(!f)continue;const entries=s.finance.entries.slice(count);
-  if(f.home===s.clubId){home++;const last=C.clubBasic(s).lastAttendance;eq(entries.find(e=>e.kind==='gate')?.amount,last.income,'gate amount');eq(entries.find(e=>e.kind==='sponsorAttendance')?.amount,H.attendanceReceipt(last.attendance,s),'attendance bonus');eq(entries.find(e=>e.kind==='matchdayIncome')?.amount,H.serviceReceipt(last.attendance,s),'services receipt');}
+  if(f.home===s.clubId){home++;const last=C.clubBasic(s).lastAttendance;eq(entries.find(e=>e.kind==='gate')?.amount,last.income,'gate amount');eq(entries.find(e=>e.kind==='sponsorAttendance')?.amount,bonus(last.attendance),'attendance bonus');eq(entries.find(e=>e.kind==='matchdayIncome')?.amount,H.serviceReceipt(last.attendance,s),'services receipt');}
   else{away++;ok(!entries.some(e=>['gate','sponsorAttendance','matchdayIncome'].includes(e.kind)),'away match commercial receipt');}
  }
  ok(home&&away,'home and away coverage');eq(C.clubBasic(s).sponsor.period,contract.period,'locked sponsor');record('commercial-services',s,{home,away,bonusCap:contract.attendanceCap});
