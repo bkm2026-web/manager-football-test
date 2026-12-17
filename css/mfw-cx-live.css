@@ -3670,3 +3670,8 @@ html body.mf-manager-only #r23-panel .mfw-cc3-champion .mfw-ax11-club-link{white
  html body.mf-manager-only #r23-panel .mfw-uat04-facility[data-r24121-facility="medical"] .mfw-ax10-scenario {padding:0!important;row-gap:1px!important}
  html body.mf-manager-only #r23-panel .mfw-uat04-facility[data-r24121-facility="medical"] .mfw-uat04-invest-facts {margin:1px 0!important}
 }
+/* ECON-08: compact lifetime totals, independent of the scrollable U20 roster. */
+body.mf-manager-only #r23-panel .mfw-academy-outcomes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:4px 10px;margin:4px 0 6px}
+body.mf-manager-only #r23-panel .mfw-academy-outcomes>span{display:grid;gap:3px;min-width:0;padding:5px 0;border-block:1px solid var(--line);overflow-wrap:anywhere}
+body.mf-manager-only #r23-panel .mfw-academy-outcomes small{color:var(--muted);font-size:.75rem;line-height:1.15}
+body.mf-manager-only #r23-panel .mfw-academy-outcomes b{font-size:.94rem}
