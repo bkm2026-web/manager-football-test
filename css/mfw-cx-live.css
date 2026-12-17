@@ -3675,3 +3675,8 @@ body.mf-manager-only #r23-panel .mfw-academy-outcomes{display:grid;grid-template
 body.mf-manager-only #r23-panel .mfw-academy-outcomes>span{display:grid;gap:3px;min-width:0;padding:5px 0;border-block:1px solid var(--line);overflow-wrap:anywhere}
 body.mf-manager-only #r23-panel .mfw-academy-outcomes small{color:var(--muted);font-size:.75rem;line-height:1.15}
 body.mf-manager-only #r23-panel .mfw-academy-outcomes b{font-size:.94rem}
+
+/* ECON-09 • U20 promotions */
+body.mf-manager-only #r23-panel .mfw-academy-delegate{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 10px;padding:6px 0 9px;border-bottom:1px solid var(--line);margin-bottom:8px}
+body.mf-manager-only #r23-panel .mfw-academy-delegate span{display:block;font-size:.84rem;margin-top:3px;overflow-wrap:anywhere}
+body.mf-manager-only #r23-panel .mfw-academy-delegate small{grid-column:1/-1;color:var(--muted);font-size:.77rem;line-height:1.25}
