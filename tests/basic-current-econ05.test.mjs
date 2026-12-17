@@ -58,9 +58,9 @@ test('ECON-05 medical example uses actual physio and active specialist, without 
 });
 test('ECON-05 training bonus is expressed in points, with exact partial work and maximum level',()=>{
  const s=make(),v=C.clubBasic(s),x=v.investments.find(x=>x.target==='training');
- assert.deepEqual(quote(s,'training').next,{points:2});
+ assert.deepEqual(quote(s,'training').next,{points:4});
  const legacy=H.facilityPreview(s,x,{target:'training',level:2,cost:2498});
- assert.deepEqual(legacy.next,{points:1});assert.equal(legacy.extra,20);assert.equal(legacy.investmentAndDues,2738);
+ assert.deepEqual(legacy.next,{points:2});assert.equal(legacy.extra,20);assert.equal(legacy.investmentAndDues,2738);
  const max=H.facilityPreview(s,{...x,level:5,cost:null,delta:0});
- assert.deepEqual(max,{current:{points:4},upkeep:80,next:null});
+ assert.deepEqual(max,{current:{points:8},upkeep:80,next:null});
 });

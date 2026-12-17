@@ -566,13 +566,19 @@ function servicesView(s,m,day){
 }
 // ECON-05. A quote is read-only. Pending works retain their actual target
 // and paid price, including intermediate levels in historical careers.
+const trainingPolicy=s=>ECON.active(s)&&ruleOf3Boundary(s)&&!!s.squad?.trainingEvolution;
+const trainingPoints=(s,level=s.clubBasic?.levels.training??1)=>(level-1)*(trainingPolicy(s)?2:1);
+function trainingLimit(s,age,level=s.clubBasic?.levels.training??1){
+ const tier=trainingPolicy(s)?Math.floor((level-1)/2):0;
+ return age<=23?6+tier:age<=28?4+(tier===2?1:0):age<=35?2:0;
+}
 function facilityPreview(s,x,pending){
  const k=x.target;
  if(!x.ruleOf3||!['academy','training','medical'].includes(k))return null;
  const benefit=level=>{
   const n=level-1;
   if(k==='academy')return {attributes:n*2,intakePotential:n*2,youthXP:s.academyEvolution?Math.floor(n/2):null};
-  if(k==='training')return {points:n};
+  if(k==='training')return {points:trainingPoints(s,level)};
   // Keep the same staff in both examples, including today's specialist.
   const clubBasic={...s.clubBasic,levels:{...s.clubBasic.levels,medical:level}};
   return {days:B.injuryDuration({...s,clubBasic},s.clubId,14)};
@@ -622,6 +628,6 @@ function commercialView(s,m,day,contract,nextCapacity){
 function view(s){if(!s.clubBasic)return null;const m=model(s,attendanceBoundary(s)),c=s.clubBasic,day=B.clock(s).day,contract=m.contracts.get(yr(day)),stadium=investmentView(s,m,'stadium'),nextCapacity=stadium.cost===null?null:capacity({stadium:m.levels.stadium+stadium.delta},m.extraSeats+(stadium.seatGain||0));
  const ticket=leagueTicket(s,s.tier),expected=Math.min(capacity(m.levels,m.extraSeats),m.fans);
  const projection=stadium.cost!==null?stadiumProjection(capacity(m.levels,m.extraSeats),m.fans,ticket,stadium.cost,nextCapacity,s):null;
- const commercial=attendanceBoundary(s)?commercialView(s,m,day,contract,nextCapacity):null;return {nextCapacity,ruleOf3:ruleOf3Boundary(s),...(commercial?{commercial}:{}),advanced:advancedView(s,m,day),levels:{...m.levels},capacity:capacity(m.levels,m.extraSeats),supporters:m.fans,...(ECON.active(s)&&ruleOf3Boundary(s)?fanProfile(s.country,s.tier,m.fans,m.reputation):{}),...(stadiumPolicy(s)?{ticketBase:ticket,ticketUnit:ticketRevenue(s,expected,ticket)/expected}:{}),stadiumProjection:projection&&stadiumPolicy(s)?returnEstimate(s,projection,stadium,day):projection,reputation:m.reputation,lastAttendance:m.lastAttendance,...(servicesBoundary(s)?{services:servicesView(s,m,day)}:{}),canManage:mutable(s),canSignSponsor:sponsorMutable(s),investments:Object.keys(specs).filter(k=>k!=='services').map(k=>investmentView(s,m,k)),sponsor:contract?{...contract,expiresSeason:yr(day)}:null,sponsors:commercial?commercial.offers:sponsorPlans(s).map(plan=>offer(plan,m.reputation,s)),recentInvestments:c.events.filter(e=>e.kind==='investment').slice(-5).reverse(),trainingBonus:(m.levels.training-1)*10+m.levels.coach*10,injuryReduction:(m.levels.medical-1)+m.levels.physio*2,academyBonus:(m.levels.academy-1)*2,scoutingLevel:m.levels.scout};}
-return Object.freeze({VERSION,fanProfile,fanResult,sportingReputation,globalEconomy:ECON,academyCost,academyUpkeep,commercialBaseline,spendable,upkeepSchedule,pendingUpkeep,facilityPreview,ticketRevenue,stadiumProjection,visibleLevel,ruleOf3Boundary,ruleOf3Edition,servicesEdition,serviceReceipt,attendanceEdition,attendanceBoundary,attendanceReceipt,ensureSponsor,advancedBoundary,coachRate,boundary,enable,command,advance,validate,finance,view});
+ const commercial=attendanceBoundary(s)?commercialView(s,m,day,contract,nextCapacity):null;return {nextCapacity,ruleOf3:ruleOf3Boundary(s),...(commercial?{commercial}:{}),advanced:advancedView(s,m,day),levels:{...m.levels},capacity:capacity(m.levels,m.extraSeats),supporters:m.fans,...(ECON.active(s)&&ruleOf3Boundary(s)?fanProfile(s.country,s.tier,m.fans,m.reputation):{}),...(stadiumPolicy(s)?{ticketBase:ticket,ticketUnit:ticketRevenue(s,expected,ticket)/expected}:{}),stadiumProjection:projection&&stadiumPolicy(s)?returnEstimate(s,projection,stadium,day):projection,reputation:m.reputation,lastAttendance:m.lastAttendance,...(servicesBoundary(s)?{services:servicesView(s,m,day)}:{}),canManage:mutable(s),canSignSponsor:sponsorMutable(s),investments:Object.keys(specs).filter(k=>k!=='services').map(k=>investmentView(s,m,k)),sponsor:contract?{...contract,expiresSeason:yr(day)}:null,sponsors:commercial?commercial.offers:sponsorPlans(s).map(plan=>offer(plan,m.reputation,s)),recentInvestments:c.events.filter(e=>e.kind==='investment').slice(-5).reverse(),trainingBonus:trainingPoints(s,m.levels.training)*10+m.levels.coach*10,injuryReduction:(m.levels.medical-1)+m.levels.physio*2,academyBonus:(m.levels.academy-1)*2,scoutingLevel:m.levels.scout};}
+return Object.freeze({VERSION,fanProfile,fanResult,sportingReputation,globalEconomy:ECON,academyCost,academyUpkeep,commercialBaseline,spendable,upkeepSchedule,pendingUpkeep,trainingPolicy,trainingLimit,trainingPoints,facilityPreview,ticketRevenue,stadiumProjection,visibleLevel,ruleOf3Boundary,ruleOf3Edition,servicesEdition,serviceReceipt,attendanceEdition,attendanceBoundary,attendanceReceipt,ensureSponsor,advancedBoundary,coachRate,boundary,enable,command,advance,validate,finance,view});
 });

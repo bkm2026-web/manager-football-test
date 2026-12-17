@@ -40,9 +40,23 @@ function dynamicsView(s,p){const v=s.squad.players[p.id],kind=personality(s,p),f
 function moraleReaction(kind,outcome,minutes){return kind==='competitive'?(minutes===0?-2:minutes>=45?1:0):kind==='collective'?(outcome===1?1:outcome===-1?-1:0):kind==='resilient'&&outcome===-1?1:0;}
 function sportProfile(p){const list=skills[p.role]||[];const strengths=list.slice().sort((a,b)=>p[b]-p[a]||list.indexOf(a)-list.indexOf(b)).slice(0,2).map(attribute=>({attribute,value:p[attribute]}));const alternatives=p.role==='GK'?[]:['DEF','MID','FWD'].filter(role=>role!==p.role).map(role=>({role,ovr:M.quality({...p,role})})).sort((a,b)=>b.ovr-a.ovr||a.role.localeCompare(b.role));return {primaryRole:p.role,strengths,alternatives};}
 function trainingAttribute(p,focus){return skillFocus(focus)||(focus==='fitness'?'stamina':focus==='attack'?(p.role==='GK'?'pass':'finish'):focus==='defence'?(p.role==='GK'?'save':'defend'):focus==='recovery'?null:({GK:'save',DEF:'defend',MID:'pass',FWD:'finish'}[p.role]));}
-function gainLimit(p,v){return v.training?(p.age<=23?6:p.age<=28?4:p.age<=35?2:0):MAX_GAINS;}
-function gainBlock(p,v,attr){if(p.age>=(v.training?36:30))return 'age';if(v.gains>=gainLimit(p,v))return 'season-limit';if(p[attr]>=95)return 'attribute-limit';if(M.quality({...p,[attr]:p[attr]+1})>v.potential)return 'potential';return null;}
-function development(s,p){const v=s.squad?.players[p.id];if(!s.basicEdition||!v)return null;const focus=v.focus==='team'?s.squad.teamFocus:v.focus,attr=trainingAttribute(p,focus),special=skillFocus(focus),talent=aptitude(s,p);return {...sportProfile(p),aptitude:talent,individualFocuses:individualFocuses(s,p),targets:skills[p.role].map(attribute=>({attribute,value:p[attribute],nextOvr:p[attribute]<95?M.quality({...p,[attribute]:p[attribute]+1}):M.quality(p),bonus:attribute===talent?25:0,blocked:gainBlock(p,v,attribute)})),focus,attribute:attr,attributeValue:attr===null?null:p[attr],potential:v.potential,ovr:M.quality(p),progress:v.progress,target:INTERVAL,gains:v.gains,gainLimit:gainLimit(p,v),...(v.training?{evolution:true}:{}),bonus:special===talent?25:0,blocked:attr===null?null:gainBlock(p,v,attr),injuryDays:B.status(s,p.id).injuryDays};}
+function gainLimit(p,v,s){return v.training?H.trainingLimit(s,p.age):MAX_GAINS;}
+// A downgrade stops further gains without erasing attributes already earned this season.
+function validGains(s,p,v){
+ if(inRange(v.gains,0,v.training?6:MAX_GAINS))return true;
+ if(v.training?.facilityCredit===undefined||s.squad.trainingBonusVersion!==1||!inRange(v.gains,7,8)||p.age>23)return false;
+ if(v.gains<=gainLimit(p,v,s))return true;
+ const {day,seasonDay}=B.clock(s),start=day-seasonDay+1;
+ let level=1;
+ for(const e of s.clubBasic.events){
+  if(e.target!=='training'||!['completion','investment','downsizing'].includes(e.kind))continue;
+  if(e.day>=start&&v.gains<=H.trainingLimit(s,p.age,level))return true;
+  level=e.level;
+ }
+ return false;
+}
+function gainBlock(p,v,attr,s){if(p.age>=(v.training?36:30))return 'age';if(v.gains>=gainLimit(p,v,s))return 'season-limit';if(p[attr]>=95)return 'attribute-limit';if(M.quality({...p,[attr]:p[attr]+1})>v.potential)return 'potential';return null;}
+function development(s,p){const v=s.squad?.players[p.id];if(!s.basicEdition||!v)return null;const focus=v.focus==='team'?s.squad.teamFocus:v.focus,attr=trainingAttribute(p,focus),special=skillFocus(focus),talent=aptitude(s,p);return {...sportProfile(p),aptitude:talent,individualFocuses:individualFocuses(s,p),targets:skills[p.role].map(attribute=>({attribute,value:p[attribute],nextOvr:p[attribute]<95?M.quality({...p,[attribute]:p[attribute]+1}):M.quality(p),bonus:attribute===talent?25:0,blocked:gainBlock(p,v,attribute,s)})),focus,attribute:attr,attributeValue:attr===null?null:p[attr],potential:v.potential,ovr:M.quality(p),progress:v.progress,target:INTERVAL,gains:v.gains,gainLimit:Math.max(v.gains,gainLimit(p,v,s)),...(v.training?{evolution:true}:{}),bonus:special===talent?25:0,blocked:attr===null?null:gainBlock(p,v,attr,s),injuryDays:B.status(s,p.id).injuryDays};}
 function enable(s){if(!boundary(s))throw Error('squadBoundary');s.squad={version:VERSION,openingDay:B.clock(s).day,teamFocus:'balanced',cohesion:50,players:Object.fromEntries(own(s).map(p=>[p.id,profile(s,p)])),payroll:[],arrears:0};}
 // R25.10.10: bounded weekly programme and individual preparation, versioned
 // separately from the legacy training and wage history. No wall clock or RNG.
@@ -61,7 +75,7 @@ const talks=Object.freeze(['praise','support','challenge']);
 const mentalKeys=Object.freeze(['technique','decisions','composure']);
 function attributesOf(p){return {technique:Math.round((p.pass+p.pace+p.finish)/3),decisions:Math.round((p.pass+p.defend+p.stamina)/3),composure:Math.round((p.finish+p.save+p.pass)/3)};}
 function trainingProfile(p){return {...attributesOf(p),sharpness:70,load:Math.round((100-p.energy)/2),recentMinutes:45,xp:{technique:0,decisions:0,composure:0},gains:0,talkDay:0,lastTalk:null};}
-function validTrainingProfile(s,v,optional=false){const x=v?.training;if(x===undefined)return optional||!s.squad?.trainingEvolution;return !!s.squad?.trainingEvolution&&!!x&&Object.keys(x).length===10&&mentalKeys.every(k=>inRange(x[k],15,95))&&inRange(x.sharpness,0,100)&&inRange(x.load,0,100)&&inRange(x.recentMinutes,0,90)&&inRange(x.gains,0,4)&&!!x.xp&&Object.keys(x.xp).length===3&&mentalKeys.every(k=>inRange(x.xp[k],0,27))&&inRange(x.talkDay,0,s.squad.trainingEvolution.throughDay)&&((x.talkDay===0&&x.lastTalk===null)||(x.talkDay>0&&talks.includes(x.lastTalk)));}
+function validTrainingProfile(s,v,optional=false){const x=v?.training;if(x===undefined)return optional||!s.squad?.trainingEvolution;return !!s.squad?.trainingEvolution&&!!x&&Object.keys(x).length===(x.facilityCredit===undefined?10:11)&&(x.facilityCredit===undefined||s.squad.trainingBonusVersion===1&&inRange(x.facilityCredit,0,9))&&mentalKeys.every(k=>inRange(x[k],15,95))&&inRange(x.sharpness,0,100)&&inRange(x.load,0,100)&&inRange(x.recentMinutes,0,90)&&inRange(x.gains,0,4)&&!!x.xp&&Object.keys(x.xp).length===3&&mentalKeys.every(k=>inRange(x.xp[k],0,27))&&inRange(x.talkDay,0,s.squad.trainingEvolution.throughDay)&&((x.talkDay===0&&x.lastTalk===null)||(x.talkDay>0&&talks.includes(x.lastTalk)));}
 function enableTrainingEvolution(s){if(!s.basicEdition||s.matchEvolution!==1||!s.squad||s.squad.trainingEvolution)throw Error('training');const day=B.clock(s).day;s.squad.trainingEvolution={version:1,openingDay:day,throughDay:day,week:defaultWeek.slice()};for(const p of own(s))s.squad.players[p.id].training=trainingProfile(p);}
 function nextSession(s,day){return s.squad.trainingEvolution.week[(day-1)%7];}
 function prepareSnapshot(p,v){return v?.training?Object.fromEntries(['technique','decisions','composure','sharpness','load'].map(k=>[k,v.training[k]])):{...attributesOf(p),sharpness:70,load:Math.round((100-p.energy)/2)};}
@@ -71,13 +85,25 @@ function trainDay(s,p,v,day,healthy,allowBase){const x=v.training,selected=v.foc
  if(focus==='recovery'||focus==='rest'){x.load=Math.max(0,x.load-(focus==='recovery'?9:6));x.sharpness=Math.max(0,x.sharpness-(focus==='rest'?2:1));p.energy=Math.min(100,p.energy+(focus==='recovery'?4:2));return;}
  const intensive=mode==='intense',light=mode==='light',overload=x.load>=70||p.energy<55;const units=overload?1:light?1:intensive?3:2;
  x.load=M.clamp(x.load+(session==='fitness'?3:1)+(intensive?5:light?-4:1),0,100);x.sharpness=M.clamp(x.sharpness+(overload?0:session==='tactical'?3:2),0,100);p.energy=M.clamp(Number((p.energy+(overload||light?1:intensive?-2:-1)).toFixed(2)),0,100);
- const attr=trainingAttribute(p,focus);const rate=s.clubBasic?s.clubBasic.levels.training-1+H.coachRate(s,p,day):0,points=units+Math.floor(day*rate/10)-Math.floor((day-1)*rate/10)+(skillFocus(focus)===aptitude(s,p)&&day%4===0?1:0);
- if(allowBase&&attr&&!gainBlock(p,v,attr)&&(session!=='fitness'||attr==='stamina')){v.progress+=points;if(v.progress>=INTERVAL){v.progress-=INTERVAL;p[attr]++;v.gains++;}}
+ const attr=trainingAttribute(p,focus);
+ if(allowBase&&attr&&!gainBlock(p,v,attr,s)&&(session!=='fitness'||attr==='stamina')){
+  const bonus=H.trainingPoints(s),carry=bonus>0&&H.trainingPolicy(s);
+  const rate=s.clubBasic?H.coachRate(s,p,day)+(carry?0:bonus):0;
+  v.progress+=units+Math.floor(day*rate/10)-Math.floor((day-1)*rate/10)+(skillFocus(focus)===aptitude(s,p)&&day%4===0?1:0);
+  // Keep the coach calendar. Accumulate facility tenths only on eligible days.
+  if(carry){
+   s.squad.trainingBonusVersion=1;
+   const credit=(x.facilityCredit??0)+bonus;
+   v.progress+=Math.floor(credit/10);
+   x.facilityCredit=credit%10;
+  }
+  if(v.progress>=INTERVAL){v.progress-=INTERVAL;p[attr]++;v.gains++;}
+ }
  const mental=session==='technical'?'technique':session==='tactical'?'decisions':session==='team'?'composure':null;
  if(mental&&!overload&&p.age<36&&x.gains<4&&x[mental]<Math.min(95,Math.max(v.potential+5,attributesOf(p)[mental]+(p.age<=23?12:6)))){x.xp[mental]+=units;if(x.xp[mental]>=INTERVAL){x.xp[mental]-=INTERVAL;x[mental]++;x.gains++;}}
 }
 function advanceTrainingEvolution(before,after,newSeason,fresh){const e=after.squad.trainingEvolution;if(!e)return;const now=B.clock(after).day;
- if(newSeason){e.throughDay=now;for(const p of own(after)){const v=after.squad.players[p.id],x=v.training??(v.training=trainingProfile(p));x.gains=0;x.xp={technique:0,decisions:0,composure:0};x.load=0;x.sharpness=65;x.recentMinutes=45;x.talkDay=0;x.lastTalk=null;}return;}
+ if(newSeason){e.throughDay=now;for(const p of own(after)){const v=after.squad.players[p.id],x=v.training??(v.training=trainingProfile(p));x.gains=0;delete x.facilityCredit;x.xp={technique:0,decisions:0,composure:0};x.load=0;x.sharpness=65;x.recentMinutes=45;x.talkDay=0;x.lastTalk=null;}return;}
  for(const p of own(after)){const v=after.squad.players[p.id],x=v.training??(v.training=trainingProfile(p));for(const f of fresh){const m=f.competition==='league'?after.match:after.world?.current?.match;if(!m)continue;const side=m.home.id===after.clubId?'home':'away',index=m[side].players.findIndex(q=>q.id===p.id);const mp=m[side].players[index];const minutes=mp?Math.max(0,mp.minutes-(m.origin?.sides[side]?.minutes[index]??mp.minutes)):0;x.recentMinutes=Math.round((x.recentMinutes*2+minutes)/3);x.sharpness=M.clamp(x.sharpness+(minutes>=45?5:minutes>0?2:-2),0,100);x.load=M.clamp(x.load+Math.round(minutes/6),0,100);if(minutes===0&&x.recentMinutes<25&&personality(after,p)==='competitive'&&!B.status(after,p.id).injuryDays)v.morale=Math.max(0,v.morale-1);}}
  // Cup clock can return to league day when the bracket closes. The watermark
  // prevents duplicate sessions. No off-season catch-up, no training in live/report.
@@ -105,8 +131,8 @@ function training(s,p,v,days){const focus=v.focus==='team'?s.squad.teamFocus:v.f
  // even for older/capped players. Recovery focus supersedes intensity.
  if(s.squad.dynamics){const mode=safeIntensity(intensity(s,v),p.energy),day=B.clock(s).day,delta=Math.floor(day/3)-Math.floor((day-healthyDays)/3);if(mode==='light'){days-=delta;p.energy=Math.min(100,Number((p.energy+healthyDays).toFixed(2)));}else if(mode==='intense'){days+=delta;p.energy=Math.max(0,Number((p.energy-2*healthyDays).toFixed(2)));}}
  if(v.gains>=MAX_GAINS||p.age>=30)return;
- const attr=trainingAttribute(p,focus),special=skillFocus(focus);if(special){if(gainBlock(p,v,attr))return;if(special===aptitude(s,p)){const day=B.clock(s).day;days+=Math.floor(day/4)-Math.floor((day-healthyDays)/4);}}v.progress+=days;
- while(v.progress>=INTERVAL&&v.gains<MAX_GAINS){if(special&&gainBlock(p,v,attr))break;v.progress-=INTERVAL;const old=p[attr];p[attr]=Math.min(95,old+1);if(M.quality(p)>v.potential)p[attr]=old;if(p[attr]>old)v.gains++;}
+ const attr=trainingAttribute(p,focus),special=skillFocus(focus);if(special){if(gainBlock(p,v,attr,s))return;if(special===aptitude(s,p)){const day=B.clock(s).day;days+=Math.floor(day/4)-Math.floor((day-healthyDays)/4);}}v.progress+=days;
+ while(v.progress>=INTERVAL&&v.gains<MAX_GAINS){if(special&&gainBlock(p,v,attr,s))break;v.progress-=INTERVAL;const old=p[attr];p[attr]=Math.min(95,old+1);if(M.quality(p)>v.potential)p[attr]=old;if(p[attr]>old)v.gains++;}
  v.progress%=INTERVAL;
 }
 function advance(before,after,a){if(!before.squad)return;const q=after.squad,oldPlayers=new Map(own(before).map(p=>[p.id,p])),newSeason=season(after)!==season(before),from=B.clock(before).day,to=B.clock(after).day;
@@ -125,10 +151,11 @@ function advance(before,after,a){if(!before.squad)return;const q=after.squad,old
 }
 function bill(before,after,day,cash,payObligation){const q=after.squad,billed=Object.values(before.squad.players).reduce((n,p)=>n+p.wage,0),settlement=payObligation?payObligation(cash,billed,q.arrears):{paid:Math.min(cash,billed+q.arrears)},paid=settlement.paid;q.arrears+=billed-paid;q.payroll.push({day,billed,paid,arrears:q.arrears});if(q.arrears)for(const p of Object.values(q.players))p.morale=Math.max(0,p.morale-2);return paid;}
 function validate(s){if(s.squad===undefined)return;const q=s.squad,day=B.clock(s).day,now=season(s);if(q?.dynamics!==undefined&&(!s.basicEdition||!q.dynamics||Object.getPrototypeOf(q.dynamics)!==Object.prototype||q.dynamics.version!==1||!intensities.includes(q.dynamics.intensity)||Object.keys(q.dynamics).length!==2))fail();if(q?.developmentVersion!==undefined&&(!s.basicEdition||q.developmentVersion!==DEVELOPMENT_VERSION))fail();if(!s.finance||!q||q.version!==VERSION||!inRange(q.openingDay,s.finance.openingDay,day)||!focuses.includes(q.teamFocus)||!inRange(q.cohesion,0,100)||!q.players||Object.getPrototypeOf(q.players)!==Object.prototype||!Array.isArray(q.payroll)||!integer(q.arrears)||q.arrears<0)fail();
+ if(q.trainingBonusVersion!==undefined&&(q.trainingBonusVersion!==1||!H.trainingPolicy(s)))fail();
  const e=q.trainingEvolution;if(e!==undefined&&(!s.basicEdition||s.matchEvolution!==1||!e||e.version!==1||Object.keys(e).length!==4||!inRange(e.openingDay,q.openingDay,e.throughDay)||!inRange(e.throughDay,1,day)||!Array.isArray(e.week)||e.week.length!==7||e.week.some(v=>!sessions.includes(v))))fail();
- const ps=own(s);if(Object.keys(q.players).length!==ps.length)fail();for(const p of ps){const v=q.players[p.id];if(!validSelection(s,p,v)||!inRange(v.potential,M.quality(p),95)||!inRange(v.form,0,100)||!inRange(v.morale,0,100)||!inRange(v.progress,0,INTERVAL-1)||!inRange(v.gains,0,v.training?6:MAX_GAINS)||!validTrainingProfile(s,v)||!inRange(v.wage,10,48)||!inRange(v.expires,now,now+2))fail();}
+ const ps=own(s);if(Object.keys(q.players).length!==ps.length)fail();for(const p of ps){const v=q.players[p.id];if(!validSelection(s,p,v)||!inRange(v.potential,M.quality(p),95)||!inRange(v.form,0,100)||!inRange(v.morale,0,100)||!inRange(v.progress,0,INTERVAL-1)||!validGains(s,p,v)||!validTrainingProfile(s,v)||!inRange(v.wage,10,48)||!inRange(v.expires,now,now+2))fail();}
  let arrears=0,d=(Math.floor(q.openingDay/PERIOD)+1)*PERIOD;for(const r of q.payroll){if(!r||r.day!==d||!inRange(r.billed,180,s.rosterBasic&&r.day>s.rosterBasic.openingDay?1152:864)||!inRange(r.paid,0,r.billed+arrears)||r.arrears!==arrears+r.billed-r.paid)fail();arrears=r.arrears;d+=PERIOD;}if(d<=day||d-PERIOD>day||arrears!==q.arrears)fail();
 }
 function view(s){if(!s.squad)return null;const q=s.squad;return {teamFocus:q.teamFocus,cohesion:q.cohesion,...(q.trainingEvolution?{trainingEvolution:trainingEvolutionView(s)}:{}),players:M.clone(q.players),renewalWages:Object.fromEntries(own(s).map(p=>[p.id,wage(p,s)])),periodWages:Object.values(q.players).reduce((n,p)=>n+p.wage,0),arrears:q.arrears,canManage:mutable(s),recentPayroll:q.payroll.slice(-1),...(s.basicEdition?{development:Object.fromEntries(own(s).map(p=>[p.id,development(s,p)])),dynamics:{active:!!q.dynamics,intensity:q.dynamics?.intensity??'normal',players:Object.fromEntries(own(s).map(p=>[p.id,dynamicsView(s,p)]))}}:{})};}
-return Object.freeze({VERSION,DEVELOPMENT_VERSION,sessions,trainingPresets,trainingPresetOf,trainingPresetCanManage,talks,enableTrainingEvolution,validTrainingProfile,wageFloor,wageAt,negotiatedWage,renewalQuote,validateNegotiation,intensities,personality,moraleReaction,focuses,individualFocuses,validSelection,sportProfile,development,canManage:s=>!!s.squad&&mutable(s),wage,boundary,enable,profile,command,expired,potential,matchTeam,advance,bill,validate,view});
+return Object.freeze({VERSION,DEVELOPMENT_VERSION,sessions,trainingPresets,trainingPresetOf,trainingPresetCanManage,talks,enableTrainingEvolution,validTrainingProfile,validGains,wageFloor,wageAt,negotiatedWage,renewalQuote,validateNegotiation,intensities,personality,moraleReaction,focuses,individualFocuses,validSelection,sportProfile,development,canManage:s=>!!s.squad&&mutable(s),wage,boundary,enable,profile,command,expired,potential,matchTeam,advance,bill,validate,view});
 });
