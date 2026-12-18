@@ -1468,33 +1468,61 @@ function managementWindow(s){
 function academyDelegationAvailable(s){
  return !!(s.managementBasic&&s.academyEvolution&&s.registrationBasic&&s.marketTerms&&H.trainingPolicy(s));
 }
+// A paused bracket stores counters against the exact roster at the last
+// cup match. Don't resize that roster from a delegated calendar action.
+const pausedCupRoster=s=>!!(s.world?.pendingNational||s.world?.pendingContinental);
 function academyPlan(s){
  if(!academyDelegationAvailable(s))return null;
  const plan={enabled:!!s.managementBasic.autoAcademy,canManage:managementBoundary(s)};
  const graduate=s.academy.promotions.find(v=>v.season===seasonNumber(s));
- if(graduate)return {...plan,reason:'done',name:graduate.player.name};
+ if(graduate)return {...plan,reason:'done',name:graduate.player.name,minutes:user(s).players.find(p=>p.id===graduate.id)?.minutes};
+ if(pausedCupRoster(s))return {...plan,reason:'window'};
  const block=academyPromoteBlock(s);
  if(block)return {...plan,reason:block};
  // Compare with a natural starter at full fitness, independent of temporary injuries.
  const slots=M.shapeRoles(M.shapeOf(s.tactics)),players=user(s).players;
- const cutoffs={};
+ const cutoffs={},reserves={};
  for(const role of M.roles){
   const n=slots.filter(r=>r===role).length;
   const peers=players.filter(p=>p.role===role).map(M.quality).sort((a,b)=>b-a);
   cutoffs[role]=peers[n-1]??peers.at(-1)??0;
+  reserves[role]=peers[n]??0;
  }
  const candidates=[];
  for(const v of s.academy.players){
   const p=v.player,quality=M.quality(p),gap=quality-cutoffs[p.role];
-  if(gap< -2||gap<0&&v.potential<cutoffs[p.role]+5)continue;
+  const starter=gap>=0||gap>=-2&&v.potential>=cutoffs[p.role]+5;
+  // A reserve needs a real path to minutes and enough upside to start.
+  const rotation=!starter&&gap>=-8&&quality>=reserves[p.role]&&v.potential>=cutoffs[p.role]&&
+   (p.age===19||gap>=-5&&v.potential>=cutoffs[p.role]+3);
+  if(!starter&&!rotation)continue;
   if(!youthEligible(s.academy.players.filter(other=>other!==v)))continue;
-  candidates.push({id:p.id,name:p.name,role:p.role,quality,gap,potential:v.potential,wage:Q.profile(s,p).wage});
+  candidates.push({id:p.id,name:p.name,role:p.role,quality,gap,rotation,potential:v.potential,wage:Q.profile(s,p).wage});
  }
  if(!candidates.length)return {...plan,reason:'quality'};
  const f=F.view(s);
- const candidate=candidates.sort((a,b)=>b.gap-a.gap||b.potential-a.potential||a.id.localeCompare(b.id))
+ const candidate=candidates.sort((a,b)=>Number(a.rotation)-Number(b.rotation)||b.gap-a.gap||b.potential-a.potential||a.id.localeCompare(b.id))
   .find(x=>!s.squad.arrears&&!f.operationsArrears&&f.available>=3*(f.periodExpense+x.wage));
- return candidate?{...plan,reason:'ready',candidate}:{...plan,reason:'budget'};
+ if(!candidate)return {...plan,reason:'budget'};
+ // Compare against a signable offer, including its wages and fee. No fee
+ // or roster place is committed until an ordinary command actually succeeds.
+ if(s.managementBasic.autoTransfers&&transferDelegationAvailable(s)&&s.marketDay===undefined&&
+    !s.marketEvolution.threads.length&&marketStatus(s).open){
+  const window=B.transferWindow(s);
+  const bought=s.marketBasic.deals.some(d=>d.season===seasonNumber(s)&&d.window===window&&d.in);
+  if(!bought){
+   const v=market(s),{bar}=transferProtection(s);
+   const rival=recruitmentOptions(s,v,bar)[0];
+   if(rival){
+    const last=v.rosterSize+(v.outboundCount??0)+1>=v.rosterMax;
+    const competing=last||rival.o.cost+3*(f.periodExpense+candidate.wage+rival.wage)>f.available;
+    const gain=M.quality(rival.o.player)-bar.get(rival.o.player.role);
+    if(competing&&gain>=Math.max(6,candidate.gap+5)&&rival.score>Math.max(0,candidate.gap))
+     return {...plan,reason:'market',alternative:{role:rival.o.player.role,gain,cost:rival.o.cost}};
+   }
+  }
+ }
+ return {...plan,reason:'ready',candidate};
 }
 function graduateTraining(s){
  const v=s.academy.promotions.at(-1),profile=s.squad.players[v.id];
@@ -1513,7 +1541,10 @@ function delegatedLeagueXI(s){
  const slots=M.shapeRoles(M.shapeOf(s.tactics));
  const score=v=>M.positionQuality(v,p.role)*(.65+.35*v.energy/100);
  const starter=eligible.filter(v=>v.role===p.role&&slots[xi.indexOf(v.id)]===p.role).sort((a,b)=>score(a)-score(b))[0];
- if(starter&&score(p)>=score(starter)-2)xi[xi.indexOf(starter.id)]=p.id;
+ // Allow a slightly wider gap once every four rounds for an outfield
+ // graduate, without changing ratings or displacing the captain.
+ const margin=p.role!=='GK'&&(s.round-grad.round)%4===0&&p.minutes<450?5:2;
+ if(starter&&starter.id!==s.managementBasic.captain&&score(p)>=score(starter)-margin)xi[xi.indexOf(starter.id)]=p.id;
  return M.checkXI(eligible,xi,s.tactics);
 }
 // Transfers are a separate opt-in. Use published offers and ordinary
@@ -1537,21 +1568,37 @@ function transferProtection(s){
  return {keep,bar};
 }
 function refreshReserveListing(s){
- if(!s.managementBasic?.autoListing||s.phase!=='ready'||s.world?.current||
+ if(pausedCupRoster(s)||!s.managementBasic?.autoListing||s.phase!=='ready'||s.world?.current||
     s.marketEvolution.threads.length||!marketStatus(s).open)return;
  const {keep}=transferProtection(s);
  if(s.marketBasic.assistantListing&&!T.reserveCandidates(s,keep).some(p=>p.id===s.marketBasic.assistantListing))T.clearAssistantListing(s);
  T.listReserve(s,keep);
 }
+function recruitmentOptions(s,v,bar){
+ const quality=M.quality;
+ const grad=s.managementBasic.autoAcademy&&s.academy.promotions.find(g=>g.season===seasonNumber(s));
+ const junior=grad&&user(s).players.find(p=>p.id===grad.id);
+ const options=[];
+ for(const o of v.offers){
+  const p=o.player,gain=quality(p)-bar.get(p.role);
+  if(!o.canBuy||!o.quote||p.age>30||!(gain>=3))continue;
+  if(s.journey.history.at(-1)?.vacancies?.includes(p.id))continue;
+  if(junior?.role===p.role&&!T.saleListed(s,junior.id)&&gain<6)continue;
+  const wage=Q.negotiatedWage(p,s,2,100);
+  if(o.cost+3*(v.finance.periodExpense+wage)>v.budget)continue;
+  options.push({o,wage,score:gain-Math.max(0,p.age-25)*0.6-10*(o.cost+12*wage)/Math.max(1,v.budget)});
+ }
+ return options.sort((a,b)=>b.score-a.score||a.o.cost-b.o.cost||a.o.player.id.localeCompare(b.o.player.id));
+}
 function transferPlan(s){
- if(!transferDelegationAvailable(s)||s.phase!=='ready'||s.world?.current||s.marketDay!==undefined||
+ if(pausedCupRoster(s)||!transferDelegationAvailable(s)||s.phase!=='ready'||s.world?.current||s.marketDay!==undefined||
     s.marketEvolution.threads.length||!marketStatus(s).open)return null;
  const w=B.transferWindow(s),year=seasonNumber(s);
  const deals=s.marketBasic.deals.filter(d=>d.season===year&&d.window===w);
  const sell=s.marketBasic.saleList?.length&&!deals.some(d=>d.out);
  const buy=!deals.some(d=>d.in)&&!s.squad.arrears;
  if(!buy&&!sell)return null;
- const {keep,bar}=transferProtection(s),quality=M.quality;
+ const {keep,bar}=transferProtection(s);
  const automatic=s.marketBasic.assistantListing;
  if(automatic&&!T.reserveCandidates(s,keep).some(p=>p.id===automatic))keep.add(automatic);
  const v=market(s);
@@ -1563,16 +1610,7 @@ function transferPlan(s){
    negotiation:{version:1,feePercent:sale.bidPercent,wagePercent:null}};
  }
  if(!buy||!v.canExpand||v.finance.operationsArrears)return null;
- const options=[];
- for(const o of v.offers){
-  const p=o.player,gain=quality(p)-bar.get(p.role);
-  if(!o.canBuy||!o.quote||p.age>30||!(gain>=3))continue;
-  if(s.journey.history.at(-1)?.vacancies?.includes(p.id))continue;
-  const wage=Q.negotiatedWage(p,s,2,100);
-  if(o.cost+3*(v.finance.periodExpense+wage)>v.budget)continue;
-  options.push({o,score:gain-Math.max(0,p.age-25)*0.6-10*(o.cost+12*wage)/Math.max(1,v.budget)});
- }
- const best=options.sort((a,b)=>b.score-a.score||a.o.cost-b.o.cost||a.o.player.id.localeCompare(b.o.player.id))[0]?.o;
+ const best=recruitmentOptions(s,v,bar)[0]?.o;
  return best?{type:best.clubId?'market-buy':'market-free',mode:'expand',id:best.player.id,out:null,quote:best.quote,years:2,
   negotiation:{version:1,feePercent:100,wagePercent:100}}:null;
 }

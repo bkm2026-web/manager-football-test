@@ -3148,12 +3148,14 @@ function academyDelegation(s){
  const {candidate:v,enabled:on,reason}=plan;
  const message=v?[
   (on?tr('Candidat','Candidate'):tr('La activare','On activation'))+' · '+C.playerDisplayName(v.name),
-  role(v.role),'OVR '+v.quality,'POT '+v.potential,euro(v.wage)+tr(' / 30 zile',' / 30 days')
+  role(v.role),v.rotation?tr('Rotație','Rotation'):tr('Primul 11','Starting XI'),'OVR '+v.quality,'POT '+v.potential,euro(v.wage)+tr(' / 30 zile',' / 30 days')
  ].join(' · '):({
-  done:tr('Promovat în acest sezon','Promoted this season')+' · '+(plan.name?C.playerDisplayName(plan.name):''),
+  done:tr('Promovat în acest sezon','Promoted this season')+' · '+(plan.name?C.playerDisplayName(plan.name):'')+
+   (plan.minutes==null?'':' · '+plan.minutes+tr(' min în campionat',' league min')),
+  market:plan.alternative?tr('Prioritate pe piață','Market priority')+' · '+role(plan.alternative.role)+' +'+plan.alternative.gain+' OVR · '+euro(plan.alternative.cost):'',
   window:tr('Așteptăm fereastra de înscriere.','Waiting for the registration window.'),
   capacity:tr('Niciun loc liber la seniori.','No senior squad space.'),
-  quality:tr('Niciun junior disponibil la nivelul primului 11.','No available junior is close enough to the starting XI.'),
+  quality:tr('Niciun junior pregătit pentru primul 11 sau rotație.','No junior ready to start or rotate.'),
   budget:tr('Restanțe sau rezervă sub 90 de zile.','Overdue bills or less than 90 days in reserve.')
  })[reason];
  const label=on?tr('Preia manual','Take control'):tr('Deleagă','Delegate');
