@@ -5,7 +5,7 @@ import C from '../js/r23-career.js';
 import T from '../js/r24-market.js';
 import Z from '../js/r24-save-codec.js';
 
-const make=()=>C.createCurrent({country:'ROU',manager:'QA',name:'Campus QA',seed:42,color:'#15803d',globalCapitalVersion:1,globalEconomyVersion:1,inauguralWorldVersion:1,nationalBlockVersion:5});
+const make=(nationalBlockVersion=5)=>C.createCurrent({country:'ROU',manager:'QA',name:'Campus QA',seed:42,color:'#15803d',globalCapitalVersion:1,globalEconomyVersion:1,inauguralWorldVersion:1,nationalBlockVersion});
 const delegate=(s,task)=>C.commandCurrent(s,{type:'management-delegate',task,...(task==='contracts'?{mode:'auto'}:{enabled:true})});
 const advance=s=>C.commandCurrent(s,C.simulationStep(s).action||C.progression(s).action);
 const ui=readFileSync(new URL('../js/r23-manager-ui.js',import.meta.url),'utf8');
@@ -28,8 +28,9 @@ test('MGMT10 skips only actual departures above role floors and never takes a co
  s.managementBasic.autoTransfers=false;
  assert.deepEqual(T.rolloverVacancies(s,players),[]);
 });
-test('MGMT10 natural full squad, archive replay, U20 and market can fill new slots, manual settings preserved',()=>{
- let s=make();
+// Preserve the original calendar and also exercise the current AI recruitment policy.
+for(const version of [4,5])test('MGMT10 natural full squad, archive replay and vacancies on calendar '+version,()=>{
+ let s=make(version);
  for(const task of ['lineup','training','contracts','transfers','academy'])s=delegate(s,task);
  for(let i=0;i<450&&!(C.seasonNumber(s)===3&&C.progression(s).action.type==='season');i++)s=advance(s);
  assert.equal(C.user(s).players.length,24);
@@ -40,10 +41,21 @@ test('MGMT10 natural full squad, archive replay, U20 and market can fill new slo
  assert.equal(v.length,2);
  assert.equal(T.sizeAt(n,3),24);
  assert.equal(T.sizeAt(n,4,true),22);
- assert.equal(T.sizeAt(n,4),23);
- assert.equal(C.user(n).players.length,23);
+ // Same seed, different transfer histories. Both have two vacancies before
+ // selection. Only the legacy squad now has a qualifying automatic graduate.
+ const expected=version===4?23:22;
+ assert.equal(T.sizeAt(n,4),expected);
+ assert.equal(C.user(n).players.length,expected);
  assert.ok(T.rosterOk(C.user(n).players)&&T.canExpand(n));
- assert.ok(n.academy.promotions.some(p=>p.season===4));
+ assert.equal(n.academy.promotions.filter(p=>p.season===4).length,expected-22);
+ if(version===5){
+  assert.equal(C.academyPlan(n).reason,'quality');
+  const id=C.academy(n).players.find(p=>p.canPromote).player.id;
+  const promoted=C.commandCurrent(n,{type:'academy-promote',id});
+  assert.equal(T.sizeAt(promoted,4),23);
+  assert.ok(T.canExpand(promoted));
+  assert.ok(promoted.academy.promotions.some(p=>p.season===4&&p.id===id));
+ }
  assert.ok(v.every(id=>s.squad.players[id].expires===3&&!n.squad.players[id]));
  assert.ok(C.user(s).players.filter(p=>s.squad.players[p.id].expires>3&&p.age<36).every(p=>n.squad.players[p.id]));
  const packed=C.pack(n);

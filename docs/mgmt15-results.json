@@ -1,0 +1,1336 @@
+{
+  "all": {
+    "before": {
+      "seasons": 60,
+      "trades": 120,
+      "clubs": 205,
+      "teams": 830,
+      "topSeasons": 48,
+      "titles": 37,
+      "topGames": 1364,
+      "topPoints": 3288,
+      "maxManagerDebt": 0
+    },
+    "after": {
+      "seasons": 60,
+      "trades": 358,
+      "clubs": 517,
+      "teams": 830,
+      "topSeasons": 49,
+      "titles": 31,
+      "topGames": 1402,
+      "topPoints": 3271,
+      "maxManagerDebt": 0
+    }
+  },
+  "sameDivision": {
+    "before": {
+      "seasons": 57,
+      "trades": 114,
+      "clubs": 194,
+      "teams": 789,
+      "topSeasons": 48,
+      "titles": 37,
+      "topGames": 1364,
+      "topPoints": 3288,
+      "maxManagerDebt": 0
+    },
+    "after": {
+      "seasons": 57,
+      "trades": 338,
+      "clubs": 487,
+      "teams": 789,
+      "topSeasons": 48,
+      "titles": 31,
+      "topGames": 1364,
+      "topPoints": 3209,
+      "maxManagerDebt": 0
+    }
+  },
+  "pairs": [
+    {
+      "key": "ROU42",
+      "before": [
+        {
+          "tier": 1,
+          "rank": 5,
+          "teams": 15,
+          "clubs": 4,
+          "trades": 2,
+          "games": 30,
+          "points": 56,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 15,
+          "clubs": 4,
+          "trades": 2,
+          "games": 30,
+          "points": 71,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 15,
+          "clubs": 3,
+          "trades": 2,
+          "games": 30,
+          "points": 68,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 15,
+          "clubs": 2,
+          "trades": 2,
+          "games": 30,
+          "points": 71,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 15,
+          "clubs": 4,
+          "trades": 2,
+          "games": 30,
+          "points": 71,
+          "debt": 0
+        }
+      ],
+      "after": [
+        {
+          "tier": 1,
+          "rank": 2,
+          "teams": 15,
+          "clubs": 11,
+          "trades": 7,
+          "games": 30,
+          "points": 55,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 9,
+          "teams": 15,
+          "clubs": 9,
+          "trades": 5,
+          "games": 30,
+          "points": 44,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 2,
+          "teams": 15,
+          "clubs": 11,
+          "trades": 7,
+          "games": 30,
+          "points": 60,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 15,
+          "clubs": 12,
+          "trades": 8,
+          "games": 30,
+          "points": 63,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 15,
+          "clubs": 7,
+          "trades": 5,
+          "games": 30,
+          "points": 66,
+          "debt": 0
+        }
+      ]
+    },
+    {
+      "key": "ROU123",
+      "before": [
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 15,
+          "clubs": 3,
+          "trades": 2,
+          "games": 30,
+          "points": 55,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 15,
+          "clubs": 3,
+          "trades": 2,
+          "games": 30,
+          "points": 68,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 15,
+          "clubs": 3,
+          "trades": 2,
+          "games": 30,
+          "points": 68,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 15,
+          "clubs": 4,
+          "trades": 2,
+          "games": 30,
+          "points": 69,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 15,
+          "clubs": 4,
+          "trades": 2,
+          "games": 30,
+          "points": 63,
+          "debt": 0
+        }
+      ],
+      "after": [
+        {
+          "tier": 1,
+          "rank": 5,
+          "teams": 15,
+          "clubs": 11,
+          "trades": 8,
+          "games": 30,
+          "points": 53,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 8,
+          "teams": 15,
+          "clubs": 11,
+          "trades": 8,
+          "games": 30,
+          "points": 46,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 10,
+          "teams": 15,
+          "clubs": 9,
+          "trades": 6,
+          "games": 30,
+          "points": 41,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 10,
+          "teams": 15,
+          "clubs": 5,
+          "trades": 3,
+          "games": 30,
+          "points": 37,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 3,
+          "teams": 15,
+          "clubs": 10,
+          "trades": 6,
+          "games": 30,
+          "points": 58,
+          "debt": 0
+        }
+      ]
+    },
+    {
+      "key": "ENG42",
+      "before": [
+        {
+          "tier": 4,
+          "rank": 2,
+          "teams": 11,
+          "clubs": 4,
+          "trades": 2,
+          "games": 22,
+          "points": 38,
+          "debt": 0
+        },
+        {
+          "tier": 3,
+          "rank": 12,
+          "teams": 11,
+          "clubs": 4,
+          "trades": 2,
+          "games": 22,
+          "points": 17,
+          "debt": 0
+        },
+        {
+          "tier": 4,
+          "rank": 8,
+          "teams": 11,
+          "clubs": 4,
+          "trades": 2,
+          "games": 22,
+          "points": 24,
+          "debt": 0
+        },
+        {
+          "tier": 4,
+          "rank": 3,
+          "teams": 11,
+          "clubs": 3,
+          "trades": 2,
+          "games": 22,
+          "points": 39,
+          "debt": 0
+        },
+        {
+          "tier": 4,
+          "rank": 6,
+          "teams": 11,
+          "clubs": 2,
+          "trades": 2,
+          "games": 22,
+          "points": 28,
+          "debt": 0
+        }
+      ],
+      "after": [
+        {
+          "tier": 4,
+          "rank": 8,
+          "teams": 11,
+          "clubs": 6,
+          "trades": 5,
+          "games": 22,
+          "points": 26,
+          "debt": 0
+        },
+        {
+          "tier": 4,
+          "rank": 10,
+          "teams": 11,
+          "clubs": 6,
+          "trades": 4,
+          "games": 22,
+          "points": 21,
+          "debt": 0
+        },
+        {
+          "tier": 4,
+          "rank": 10,
+          "teams": 11,
+          "clubs": 10,
+          "trades": 7,
+          "games": 22,
+          "points": 27,
+          "debt": 0
+        },
+        {
+          "tier": 4,
+          "rank": 8,
+          "teams": 11,
+          "clubs": 8,
+          "trades": 6,
+          "games": 22,
+          "points": 31,
+          "debt": 0
+        },
+        {
+          "tier": 4,
+          "rank": 9,
+          "teams": 11,
+          "clubs": 9,
+          "trades": 7,
+          "games": 22,
+          "points": 23,
+          "debt": 0
+        }
+      ]
+    },
+    {
+      "key": "ENG123",
+      "before": [
+        {
+          "tier": 5,
+          "rank": 6,
+          "teams": 11,
+          "clubs": 4,
+          "trades": 2,
+          "games": 22,
+          "points": 30,
+          "debt": 0
+        },
+        {
+          "tier": 5,
+          "rank": 6,
+          "teams": 11,
+          "clubs": 4,
+          "trades": 2,
+          "games": 22,
+          "points": 31,
+          "debt": 0
+        },
+        {
+          "tier": 5,
+          "rank": 4,
+          "teams": 11,
+          "clubs": 4,
+          "trades": 2,
+          "games": 22,
+          "points": 38,
+          "debt": 0
+        },
+        {
+          "tier": 5,
+          "rank": 6,
+          "teams": 11,
+          "clubs": 3,
+          "trades": 2,
+          "games": 22,
+          "points": 33,
+          "debt": 0
+        },
+        {
+          "tier": 5,
+          "rank": 1,
+          "teams": 11,
+          "clubs": 3,
+          "trades": 2,
+          "games": 22,
+          "points": 46,
+          "debt": 0
+        }
+      ],
+      "after": [
+        {
+          "tier": 5,
+          "rank": 8,
+          "teams": 11,
+          "clubs": 7,
+          "trades": 5,
+          "games": 22,
+          "points": 30,
+          "debt": 0
+        },
+        {
+          "tier": 5,
+          "rank": 1,
+          "teams": 11,
+          "clubs": 6,
+          "trades": 4,
+          "games": 22,
+          "points": 49,
+          "debt": 0
+        },
+        {
+          "tier": 4,
+          "rank": 12,
+          "teams": 11,
+          "clubs": 7,
+          "trades": 6,
+          "games": 22,
+          "points": 17,
+          "debt": 0
+        },
+        {
+          "tier": 5,
+          "rank": 3,
+          "teams": 11,
+          "clubs": 9,
+          "trades": 7,
+          "games": 22,
+          "points": 43,
+          "debt": 0
+        },
+        {
+          "tier": 5,
+          "rank": 1,
+          "teams": 11,
+          "clubs": 6,
+          "trades": 5,
+          "games": 22,
+          "points": 51,
+          "debt": 0
+        }
+      ]
+    },
+    {
+      "key": "BRA42",
+      "before": [
+        {
+          "tier": 1,
+          "rank": 5,
+          "teams": 19,
+          "clubs": 3,
+          "trades": 2,
+          "games": 38,
+          "points": 78,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 6,
+          "teams": 19,
+          "clubs": 4,
+          "trades": 2,
+          "games": 38,
+          "points": 66,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 5,
+          "teams": 19,
+          "clubs": 4,
+          "trades": 2,
+          "games": 38,
+          "points": 79,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 7,
+          "teams": 19,
+          "clubs": 4,
+          "trades": 2,
+          "games": 38,
+          "points": 68,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 4,
+          "teams": 19,
+          "clubs": 3,
+          "trades": 2,
+          "games": 38,
+          "points": 75,
+          "debt": 0
+        }
+      ],
+      "after": [
+        {
+          "tier": 1,
+          "rank": 5,
+          "teams": 19,
+          "clubs": 13,
+          "trades": 10,
+          "games": 38,
+          "points": 68,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 3,
+          "teams": 19,
+          "clubs": 12,
+          "trades": 10,
+          "games": 38,
+          "points": 76,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 2,
+          "teams": 19,
+          "clubs": 12,
+          "trades": 9,
+          "games": 38,
+          "points": 80,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 5,
+          "teams": 19,
+          "clubs": 10,
+          "trades": 7,
+          "games": 38,
+          "points": 77,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 3,
+          "teams": 19,
+          "clubs": 12,
+          "trades": 8,
+          "games": 38,
+          "points": 82,
+          "debt": 0
+        }
+      ]
+    },
+    {
+      "key": "BRA123",
+      "before": [
+        {
+          "tier": 2,
+          "rank": 4,
+          "teams": 19,
+          "clubs": 4,
+          "trades": 2,
+          "games": 38,
+          "points": 70,
+          "debt": 0
+        },
+        {
+          "tier": 2,
+          "rank": 2,
+          "teams": 19,
+          "clubs": 3,
+          "trades": 2,
+          "games": 38,
+          "points": 69,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 12,
+          "teams": 19,
+          "clubs": 4,
+          "trades": 2,
+          "games": 38,
+          "points": 50,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 5,
+          "teams": 19,
+          "clubs": 3,
+          "trades": 2,
+          "games": 38,
+          "points": 70,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 5,
+          "teams": 19,
+          "clubs": 4,
+          "trades": 2,
+          "games": 38,
+          "points": 70,
+          "debt": 0
+        }
+      ],
+      "after": [
+        {
+          "tier": 2,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 14,
+          "trades": 10,
+          "games": 38,
+          "points": 76,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 6,
+          "teams": 19,
+          "clubs": 17,
+          "trades": 10,
+          "games": 38,
+          "points": 62,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 5,
+          "teams": 19,
+          "clubs": 14,
+          "trades": 10,
+          "games": 38,
+          "points": 76,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 8,
+          "teams": 19,
+          "clubs": 12,
+          "trades": 9,
+          "games": 38,
+          "points": 61,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 2,
+          "teams": 19,
+          "clubs": 10,
+          "trades": 7,
+          "games": 38,
+          "points": 86,
+          "debt": 0
+        }
+      ]
+    },
+    {
+      "key": "JPN42",
+      "before": [
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 4,
+          "trades": 2,
+          "games": 38,
+          "points": 101,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 4,
+          "trades": 2,
+          "games": 38,
+          "points": 105,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 4,
+          "trades": 2,
+          "games": 38,
+          "points": 107,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 3,
+          "trades": 2,
+          "games": 38,
+          "points": 105,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 4,
+          "trades": 2,
+          "games": 38,
+          "points": 112,
+          "debt": 0
+        }
+      ],
+      "after": [
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 14,
+          "trades": 10,
+          "games": 38,
+          "points": 110,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 14,
+          "trades": 9,
+          "games": 38,
+          "points": 103,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 12,
+          "trades": 9,
+          "games": 38,
+          "points": 111,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 10,
+          "trades": 6,
+          "games": 38,
+          "points": 109,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 9,
+          "trades": 7,
+          "games": 38,
+          "points": 104,
+          "debt": 0
+        }
+      ]
+    },
+    {
+      "key": "JPN123",
+      "before": [
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 4,
+          "trades": 2,
+          "games": 38,
+          "points": 103,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 4,
+          "trades": 2,
+          "games": 38,
+          "points": 108,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 3,
+          "trades": 2,
+          "games": 38,
+          "points": 110,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 3,
+          "trades": 2,
+          "games": 38,
+          "points": 103,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 4,
+          "trades": 2,
+          "games": 38,
+          "points": 104,
+          "debt": 0
+        }
+      ],
+      "after": [
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 14,
+          "trades": 10,
+          "games": 38,
+          "points": 102,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 10,
+          "trades": 6,
+          "games": 38,
+          "points": 102,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 11,
+          "trades": 7,
+          "games": 38,
+          "points": 102,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 9,
+          "trades": 6,
+          "games": 38,
+          "points": 106,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 19,
+          "clubs": 13,
+          "trades": 8,
+          "games": 38,
+          "points": 107,
+          "debt": 0
+        }
+      ]
+    },
+    {
+      "key": "DEN42",
+      "before": [
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 11,
+          "clubs": 3,
+          "trades": 2,
+          "games": 22,
+          "points": 60,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 11,
+          "clubs": 3,
+          "trades": 2,
+          "games": 22,
+          "points": 51,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 11,
+          "clubs": 3,
+          "trades": 2,
+          "games": 22,
+          "points": 62,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 11,
+          "clubs": 3,
+          "trades": 2,
+          "games": 22,
+          "points": 61,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 11,
+          "clubs": 3,
+          "trades": 2,
+          "games": 22,
+          "points": 64,
+          "debt": 0
+        }
+      ],
+      "after": [
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 11,
+          "clubs": 8,
+          "trades": 6,
+          "games": 22,
+          "points": 64,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 11,
+          "clubs": 6,
+          "trades": 5,
+          "games": 22,
+          "points": 61,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 11,
+          "clubs": 6,
+          "trades": 4,
+          "games": 22,
+          "points": 64,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 11,
+          "clubs": 5,
+          "trades": 4,
+          "games": 22,
+          "points": 64,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 11,
+          "clubs": 5,
+          "trades": 4,
+          "games": 22,
+          "points": 64,
+          "debt": 0
+        }
+      ]
+    },
+    {
+      "key": "DEN123",
+      "before": [
+        {
+          "tier": 1,
+          "rank": 3,
+          "teams": 11,
+          "clubs": 3,
+          "trades": 2,
+          "games": 22,
+          "points": 42,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 11,
+          "clubs": 3,
+          "trades": 2,
+          "games": 22,
+          "points": 55,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 2,
+          "teams": 11,
+          "clubs": 3,
+          "trades": 2,
+          "games": 22,
+          "points": 49,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 11,
+          "clubs": 3,
+          "trades": 2,
+          "games": 22,
+          "points": 57,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 11,
+          "clubs": 2,
+          "trades": 2,
+          "games": 22,
+          "points": 66,
+          "debt": 0
+        }
+      ],
+      "after": [
+        {
+          "tier": 1,
+          "rank": 3,
+          "teams": 11,
+          "clubs": 6,
+          "trades": 4,
+          "games": 22,
+          "points": 44,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 11,
+          "clubs": 4,
+          "trades": 3,
+          "games": 22,
+          "points": 55,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 11,
+          "clubs": 6,
+          "trades": 4,
+          "games": 22,
+          "points": 55,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 11,
+          "clubs": 7,
+          "trades": 4,
+          "games": 22,
+          "points": 60,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 11,
+          "clubs": 8,
+          "trades": 6,
+          "games": 22,
+          "points": 59,
+          "debt": 0
+        }
+      ]
+    },
+    {
+      "key": "CAN42",
+      "before": [
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 8,
+          "clubs": 3,
+          "trades": 2,
+          "games": 16,
+          "points": 43,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 8,
+          "clubs": 3,
+          "trades": 2,
+          "games": 16,
+          "points": 40,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 8,
+          "clubs": 3,
+          "trades": 2,
+          "games": 16,
+          "points": 46,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 8,
+          "clubs": 3,
+          "trades": 2,
+          "games": 16,
+          "points": 46,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 8,
+          "clubs": 3,
+          "trades": 2,
+          "games": 16,
+          "points": 43,
+          "debt": 0
+        }
+      ],
+      "after": [
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 8,
+          "clubs": 4,
+          "trades": 3,
+          "games": 16,
+          "points": 37,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 8,
+          "clubs": 6,
+          "trades": 4,
+          "games": 16,
+          "points": 42,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 8,
+          "clubs": 6,
+          "trades": 4,
+          "games": 16,
+          "points": 44,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 8,
+          "clubs": 5,
+          "trades": 3,
+          "games": 16,
+          "points": 43,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 8,
+          "clubs": 4,
+          "trades": 3,
+          "games": 16,
+          "points": 44,
+          "debt": 0
+        }
+      ]
+    },
+    {
+      "key": "CAN123",
+      "before": [
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 8,
+          "clubs": 4,
+          "trades": 2,
+          "games": 16,
+          "points": 48,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 8,
+          "clubs": 4,
+          "trades": 2,
+          "games": 16,
+          "points": 46,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 8,
+          "clubs": 4,
+          "trades": 2,
+          "games": 16,
+          "points": 43,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 8,
+          "clubs": 4,
+          "trades": 2,
+          "games": 16,
+          "points": 46,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 8,
+          "clubs": 3,
+          "trades": 2,
+          "games": 16,
+          "points": 46,
+          "debt": 0
+        }
+      ],
+      "after": [
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 8,
+          "clubs": 4,
+          "trades": 2,
+          "games": 16,
+          "points": 43,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 8,
+          "clubs": 2,
+          "trades": 1,
+          "games": 16,
+          "points": 48,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 8,
+          "clubs": 4,
+          "trades": 2,
+          "games": 16,
+          "points": 42,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 8,
+          "clubs": 4,
+          "trades": 2,
+          "games": 16,
+          "points": 46,
+          "debt": 0
+        },
+        {
+          "tier": 1,
+          "rank": 1,
+          "teams": 8,
+          "clubs": 5,
+          "trades": 3,
+          "games": 16,
+          "points": 45,
+          "debt": 0
+        }
+      ]
+    }
+  ]
+}
