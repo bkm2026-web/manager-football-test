@@ -125,7 +125,60 @@ if(a.type==='team-intensity'){if(!s.basicEdition||!intensities.includes(a.intens
 }
 function expired(s,p){return !!s.squad&&s.squad.players[p.id]?.expires<season(s);}
 const potential=(s,p)=>s.squad?.players[p.id]?.potential??95;
-function matchTeam(s,t,xi,evolution=false){if(!s.squad||t.id!==s.clubId)return evolution?{...t,players:t.players.map(p=>({...p,preparation:prepareSnapshot(p,null)}))}:t;return {...t,players:t.players.map(p=>{const v=s.squad.players[p.id];const current=own(s).find(x=>x.id===p.id);return {...p,...(evolution?{preparation:prepareSnapshot(current,v)}:{}),...Object.fromEntries(['pace','pass','defend','finish','save','stamina'].map(k=>[k,current[k]])),conditionFactor:Number(M.clamp(1+(v.form-50)/1600+(v.morale-65)/2000+(s.squad.cohesion-50)/2000+(s.managementBasic?.captain&&xi?.includes(s.managementBasic.captain) ? .005 : 0),.94,1.06).toFixed(4))};})};}
+// MGMT-19. Project sessions on demand from the last settled senior fixture.
+// Reading a lineup or resuming a live match never consumes a training day.
+function aiTrainingActive(s){
+ return s.globalEconomyVersion===1&&!!s.squad?.trainingEvolution&&
+  integer(s.followOnFromSeason)&&s.followOnFromSeason<=(s.journey?.season??1);
+}
+function aiSnapshot(s,p,day){
+ const x=s.squad?.aiPreparation?.[p.id];
+ if(!x||!integer(day))return prepareSnapshot(p,null);
+ let {sharpness,load}=x;
+ const week=x.minutes?trainingPresets.medium:trainingPresets.basic;
+ for(let d=x.day+1;d<=day;d++){
+  if(d<x.until){load=Math.max(0,load-5);sharpness=Math.max(0,sharpness-1);continue;}
+  const session=load>=70||p.energy<55?'recovery':week[(d-1)%7];
+  const rest=session==='rest',recover=session==='recovery';
+  load=M.clamp(load+(rest?-6:recover?-9:session==='fitness'?4:2),0,100);
+  sharpness=M.clamp(sharpness+(rest?-2:recover?-1:session==='tactical'?3:2),0,100);
+ }
+ return {...attributesOf(p),sharpness,load};
+}
+function settleAI(s,t,side,day){
+ if(t.id===s.clubId||!aiTrainingActive(s)||!s.teams.some(team=>team.id===t.id)&&
+  !s.journey?.inactive?.some(team=>team.id===t.id))return;
+ const records=s.squad.aiPreparation??={};
+ for(const p of t.players){
+  const mp=side.players.find(q=>q.id===p.id);
+  if(!mp?.preparation)continue;
+  const minutes=mp.minutes-p.minutes,{sharpness,load}=mp.preparation;
+  records[p.id]={day:Math.max(day,records[p.id]?.day??0),minutes,
+   until:s.basic.availability[p.id]?.until||0,
+   sharpness:M.clamp(sharpness+(minutes>=45?5:minutes>0?2:-2),0,100),
+   load:M.clamp(load+Math.round(minutes/6),0,100)};
+ }
+}
+// Domestic transfers retain the player's record. Discard departures, including
+// signings by the manager, who uses the richer individual training profile.
+function syncAIPreparation(s,check=false){
+ const records=s.squad?.aiPreparation;
+ if(records===undefined)return;
+ if(!records||Object.getPrototypeOf(records)!==Object.prototype||!aiTrainingActive(s))fail();
+ const ids=new Set();
+ for(const t of [...s.teams,...(s.journey?.inactive??[])])if(t.id!==s.clubId)
+  for(const p of t.players)ids.add(p.id);
+ const end=season(s)*B.SEASON_DAYS;
+ for(const id of Object.keys(records)){
+  if(!ids.has(id)){if(check)fail();delete records[id];continue;}
+  if(!check)continue;
+  const x=records[id];
+  if(!x||Object.keys(x).length!==5||!inRange(x.day,end-B.SEASON_DAYS+1,end)||
+   !inRange(x.minutes,0,90)||!inRange(x.sharpness,0,100)||!inRange(x.load,0,100)||
+   !(x.until===0||inRange(x.until,x.day+1,x.day+28)))fail();
+ }
+}
+function matchTeam(s,t,xi,evolution=false,day){if(!s.squad||t.id!==s.clubId)return evolution?{...t,players:t.players.map(p=>({...p,preparation:aiSnapshot(s,p,day)}))}:t;return {...t,players:t.players.map(p=>{const v=s.squad.players[p.id];const current=own(s).find(x=>x.id===p.id);return {...p,...(evolution?{preparation:prepareSnapshot(current,v)}:{}),...Object.fromEntries(['pace','pass','defend','finish','save','stamina'].map(k=>[k,current[k]])),conditionFactor:Number(M.clamp(1+(v.form-50)/1600+(v.morale-65)/2000+(s.squad.cohesion-50)/2000+(s.managementBasic?.captain&&xi?.includes(s.managementBasic.captain) ? .005 : 0),.94,1.06).toFixed(4))};})};}
 function training(s,p,v,days){const focus=v.focus==='team'?s.squad.teamFocus:v.focus;if(!days)return;const healthyDays=days;if(s.clubBasic){const rate=s.clubBasic.levels.training-1+H.coachRate(s,p),day=B.clock(s).day;days+=Math.floor(day*rate/10)-Math.floor((day-days)*rate/10);}if(focus==='recovery'){p.energy=Math.min(100,p.energy+days);v.progress=0;return;}
  // Intensity is independent of skill, facilities and aptitude. It changes real energy
  // even for older/capped players. Recovery focus supersedes intensity.
@@ -150,12 +203,12 @@ function advance(before,after,a){if(!before.squad)return;const q=after.squad,old
  if(Math.floor(to/INTERVAL)>Math.floor(from/INTERVAL)&&q.teamFocus==='balanced')q.cohesion=Math.min(100,q.cohesion+1);}
 }
 function bill(before,after,day,cash,payObligation){const q=after.squad,billed=Object.values(before.squad.players).reduce((n,p)=>n+p.wage,0),settlement=payObligation?payObligation(cash,billed,q.arrears):{paid:Math.min(cash,billed+q.arrears)},paid=settlement.paid;q.arrears+=billed-paid;q.payroll.push({day,billed,paid,arrears:q.arrears});if(q.arrears)for(const p of Object.values(q.players))p.morale=Math.max(0,p.morale-2);return paid;}
-function validate(s){if(s.squad===undefined)return;const q=s.squad,day=B.clock(s).day,now=season(s);if(q?.dynamics!==undefined&&(!s.basicEdition||!q.dynamics||Object.getPrototypeOf(q.dynamics)!==Object.prototype||q.dynamics.version!==1||!intensities.includes(q.dynamics.intensity)||Object.keys(q.dynamics).length!==2))fail();if(q?.developmentVersion!==undefined&&(!s.basicEdition||q.developmentVersion!==DEVELOPMENT_VERSION))fail();if(!s.finance||!q||q.version!==VERSION||!inRange(q.openingDay,s.finance.openingDay,day)||!focuses.includes(q.teamFocus)||!inRange(q.cohesion,0,100)||!q.players||Object.getPrototypeOf(q.players)!==Object.prototype||!Array.isArray(q.payroll)||!integer(q.arrears)||q.arrears<0)fail();
+function validate(s){if(s.squad===undefined)return;syncAIPreparation(s,true);const q=s.squad,day=B.clock(s).day,now=season(s);if(q?.dynamics!==undefined&&(!s.basicEdition||!q.dynamics||Object.getPrototypeOf(q.dynamics)!==Object.prototype||q.dynamics.version!==1||!intensities.includes(q.dynamics.intensity)||Object.keys(q.dynamics).length!==2))fail();if(q?.developmentVersion!==undefined&&(!s.basicEdition||q.developmentVersion!==DEVELOPMENT_VERSION))fail();if(!s.finance||!q||q.version!==VERSION||!inRange(q.openingDay,s.finance.openingDay,day)||!focuses.includes(q.teamFocus)||!inRange(q.cohesion,0,100)||!q.players||Object.getPrototypeOf(q.players)!==Object.prototype||!Array.isArray(q.payroll)||!integer(q.arrears)||q.arrears<0)fail();
  if(q.trainingBonusVersion!==undefined&&(q.trainingBonusVersion!==1||!H.trainingPolicy(s)))fail();
  const e=q.trainingEvolution;if(e!==undefined&&(!s.basicEdition||s.matchEvolution!==1||!e||e.version!==1||Object.keys(e).length!==4||!inRange(e.openingDay,q.openingDay,e.throughDay)||!inRange(e.throughDay,1,day)||!Array.isArray(e.week)||e.week.length!==7||e.week.some(v=>!sessions.includes(v))))fail();
  const ps=own(s);if(Object.keys(q.players).length!==ps.length)fail();for(const p of ps){const v=q.players[p.id];if(!validSelection(s,p,v)||!inRange(v.potential,M.quality(p),95)||!inRange(v.form,0,100)||!inRange(v.morale,0,100)||!inRange(v.progress,0,INTERVAL-1)||!validGains(s,p,v)||!validTrainingProfile(s,v)||!inRange(v.wage,10,48)||!inRange(v.expires,now,now+2))fail();}
  let arrears=0,d=(Math.floor(q.openingDay/PERIOD)+1)*PERIOD;for(const r of q.payroll){if(!r||r.day!==d||!inRange(r.billed,180,s.rosterBasic&&r.day>s.rosterBasic.openingDay?1152:864)||!inRange(r.paid,0,r.billed+arrears)||r.arrears!==arrears+r.billed-r.paid)fail();arrears=r.arrears;d+=PERIOD;}if(d<=day||d-PERIOD>day||arrears!==q.arrears)fail();
 }
 function view(s){if(!s.squad)return null;const q=s.squad;return {teamFocus:q.teamFocus,cohesion:q.cohesion,...(q.trainingEvolution?{trainingEvolution:trainingEvolutionView(s)}:{}),players:M.clone(q.players),renewalWages:Object.fromEntries(own(s).map(p=>[p.id,wage(p,s)])),periodWages:Object.values(q.players).reduce((n,p)=>n+p.wage,0),arrears:q.arrears,canManage:mutable(s),recentPayroll:q.payroll.slice(-1),...(s.basicEdition?{development:Object.fromEntries(own(s).map(p=>[p.id,development(s,p)])),dynamics:{active:!!q.dynamics,intensity:q.dynamics?.intensity??'normal',players:Object.fromEntries(own(s).map(p=>[p.id,dynamicsView(s,p)]))}}:{})};}
-return Object.freeze({VERSION,trainingProfile,DEVELOPMENT_VERSION,sessions,trainingPresets,trainingPresetOf,trainingPresetCanManage,talks,enableTrainingEvolution,validTrainingProfile,validGains,wageFloor,wageAt,negotiatedWage,renewalQuote,validateNegotiation,intensities,personality,moraleReaction,focuses,individualFocuses,validSelection,sportProfile,development,canManage:s=>!!s.squad&&mutable(s),wage,boundary,enable,profile,command,expired,potential,matchTeam,advance,bill,validate,view});
+return Object.freeze({VERSION,trainingProfile,DEVELOPMENT_VERSION,sessions,trainingPresets,trainingPresetOf,trainingPresetCanManage,talks,enableTrainingEvolution,validTrainingProfile,validGains,wageFloor,wageAt,negotiatedWage,renewalQuote,validateNegotiation,intensities,personality,moraleReaction,focuses,individualFocuses,validSelection,sportProfile,development,canManage:s=>!!s.squad&&mutable(s),wage,boundary,enable,profile,command,expired,potential,matchTeam,settleAI,syncAIPreparation,advance,bill,validate,view});
 });

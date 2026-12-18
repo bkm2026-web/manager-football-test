@@ -29,10 +29,31 @@ test('MGMT10 skips only actual departures above role floors and never takes a co
  assert.deepEqual(T.rolloverVacancies(s,players),[]);
 });
 // Preserve the original calendar and also exercise the current AI recruitment policy.
-for(const version of [4,5])test('MGMT10 natural full squad, archive replay and vacancies on calendar '+version,()=>{
+for(const version of [4,5])test('MGMT10 full squad, archive replay and vacancies on calendar '+version,()=>{
  let s=make(version);
  for(const task of ['lineup','training','contracts','transfers','academy'])s=delegate(s,task);
- for(let i=0;i<450&&!(C.seasonNumber(s)===3&&C.progression(s).action.type==='season');i++)s=advance(s);
+ const endOfThird=input=>{
+  let cur=input;
+  for(let i=0;i<450&&!(C.seasonNumber(cur)===3&&C.progression(cur).action.type==='season');i++)cur=advance(cur);
+  return cur;
+ };
+ if(version===5){
+  // MGMT-19 changes results and subsequent recruitment. Seed 42 now
+  // naturally reaches 23. Verify it and branch from the same S3 opening
+  // to exercise the full 24-player case through a real academy command.
+  for(let i=0;i<400&&C.seasonNumber(s)<3;i++)s=advance(s);
+  assert.equal(C.seasonNumber(s),3);
+  const natural=endOfThird(s);
+  assert.equal(C.user(natural).players.length,23);
+  const rolled=advance(natural);
+  assert.deepEqual(rolled.journey.history.at(-1).vacancies,['r23:club:p13']);
+  assert.equal(T.sizeAt(rolled,4,true),22);
+  assert.equal(C.pack(C.unpack(C.pack(rolled))),C.pack(rolled));
+  const mid=C.academy(s).players.find(p=>p.canPromote&&p.player.role==='MID');
+  assert.ok(mid);
+  s=C.commandCurrent(s,{type:'academy-promote',id:mid.player.id});
+ }
+ s=endOfThird(s);
  assert.equal(C.user(s).players.length,24);
  const raw=C.pack(s);
  assert.match(raw,/58-delegated1/);

@@ -496,7 +496,9 @@ function model(s,observe=false){const c=s.clubBasic;if(!c)return null;const tick
     lastAttendance={id:e.id,day:e.day,attendance,capacity:seats,income:idx>=c.pricingStart?ticketRevenue(s,attendance,rate):ECON.commercial(attendance*rate,s)};add('gate:'+e.id,e.day,'gate',lastAttendance.income);if(levels.services){const amount=serviceReceipt(attendance,s);lastAttendance.servicesIncome=amount;if(amount)add('services:'+e.id,e.day,'matchdayIncome',amount);}if(contracts.get(year)?.plan==='attendance'){const amount=homeBonus(contracts.get(year),attendance,s);lastAttendance.sponsorBonus=amount;if(amount)add('club-attendance:'+e.id,e.day,'sponsorAttendance',amount);}if(observation){observation.recentHome.push({...lastAttendance,competition:e.competition});if(observation.recentHome.length>6)observation.recentHome.shift();}}
    const contract=contracts.get(year),win=e.gf>e.ga;if(win&&contract&&contract.win)add('club-win:'+e.id,e.day,'sponsorWin',contract.win);
    if(idx>=c.fanStart)evolve(e,year);else {fans=clamp(fans+(win?(cup?24:12):e.gf===e.ga?2:-8),50,100000);reputation=clamp(reputation+(win?(cup?2:1):e.gf===e.ga?0:-1),0,100);}
-  }else if(e.kind==='season'){if(seasons.has(year)||!int(e.promotion,-1,1)||!int(e.trophies,0,5))fail();seasons.set(year,e);if(idx>=c.fanStart)evolve(e,year);else {fans=clamp(fans+e.promotion*100+e.trophies*80,50,100000);reputation=clamp(reputation+e.promotion*5+e.trophies*4,0,100);}}
+  // League, two domestic cups, continental competition, European Super Cup
+  // and two global trophies. validate() also reconciles each win with history.
+  }else if(e.kind==='season'){if(seasons.has(year)||!int(e.promotion,-1,1)||!int(e.trophies,0,7))fail();seasons.set(year,e);if(idx>=c.fanStart)evolve(e,year);else {fans=clamp(fans+e.promotion*100+e.trophies*80,50,100000);reputation=clamp(reputation+e.promotion*5+e.trophies*4,0,100);}}
   else fail();
   if(observation&&e.day<referenceDay){observation.reference.supporters=fans;observation.reference.reputation=reputation;}
  }

@@ -1,3 +1,9 @@
+# MGMT-19 — Pregătirea seniorilor AI · 18 decembrie 2026
+
+Seniorii AI din competițiile interne simulate individual păstrează ritmul și încărcarea între meciuri. Validarea sezonului permite și anii cu șase sau șapte trofee confirmate. Motorul de meci și OVR rămân neschimbate.
+
+---
+
 # ROUTECX-02 — 15 decembrie 2026
 
 Meniuri laterale desktop cu etichete întregi și aliniere comună în Club. Competițiile nu mai au un fundal suplimentar în interiorul butonului selectat; secțiunea și categoria au marcaje distincte. Meniurile extinse din pregătire, profilul jucătorului și Finanțe au spațiu pentru cuvinte complete. Auditul verifică textul efectiv, meniurile principale și interioare și navigarea din Home. PWA actualizat; Match și regulile carierei păstrate. Test only. [Dovezi și handover](docs/advanced-evolution-ii/HANDOVER-ROUTECX-02-LEFT-NAVIGATION.md).

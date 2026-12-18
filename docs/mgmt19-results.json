@@ -1,0 +1,1830 @@
+{
+  "before": {
+    "all": {
+      "seasons": 60,
+      "games": 1660,
+      "points": 3717,
+      "ppg": 2.239,
+      "titles": 35,
+      "promotions": 2,
+      "relegations": 1,
+      "fixtures": 13360,
+      "ai": {
+        "starts": 275660,
+        "sharpness": 70,
+        "bench": 70,
+        "energy": 94.692,
+        "load": 2.658,
+        "heavy": 0,
+        "ovr": 79.378,
+        "injuries": 5264,
+        "injuriesPer100TeamGames": 21.006,
+        "growth": {
+          "Young": {
+            "count": 4094,
+            "mean": 0
+          },
+          "Prime": {
+            "count": 5060,
+            "mean": 0
+          },
+          "Veteran": {
+            "count": 5053,
+            "mean": 0
+          }
+        }
+      },
+      "manager": {
+        "starts": 18260,
+        "sharpness": 96.016,
+        "bench": 94.247,
+        "energy": 98.6,
+        "load": 8.663,
+        "heavy": 103,
+        "ovr": 80.79,
+        "injuries": 368,
+        "injuriesPer100TeamGames": 22.169,
+        "growth": {
+          "Young": {
+            "count": 693,
+            "mean": 3.481
+          },
+          "Prime": {
+            "count": 209,
+            "mean": 0.1
+          },
+          "Veteran": {
+            "count": 419,
+            "mean": 0.995
+          }
+        }
+      },
+      "peakBytes": 0
+    },
+    "d1": {
+      "seasons": 48,
+      "games": 1364,
+      "points": 3247,
+      "ppg": 2.38,
+      "titles": 35,
+      "promotions": 0,
+      "relegations": 0,
+      "fixtures": 11280,
+      "ai": {
+        "starts": 233156,
+        "sharpness": 70,
+        "bench": 70,
+        "energy": 95.157,
+        "load": 2.425,
+        "heavy": 0,
+        "ovr": 81.785,
+        "injuries": 4463,
+        "injuriesPer100TeamGames": 21.056,
+        "growth": {
+          "Young": {
+            "count": 3396,
+            "mean": 0
+          },
+          "Prime": {
+            "count": 4199,
+            "mean": 0
+          },
+          "Veteran": {
+            "count": 4095,
+            "mean": 0
+          }
+        }
+      },
+      "manager": {
+        "starts": 15004,
+        "sharpness": 96.072,
+        "bench": 94.164,
+        "energy": 98.636,
+        "load": 9.187,
+        "heavy": 103,
+        "ovr": 84.569,
+        "injuries": 310,
+        "injuriesPer100TeamGames": 22.727,
+        "growth": {
+          "Young": {
+            "count": 546,
+            "mean": 3.526
+          },
+          "Prime": {
+            "count": 183,
+            "mean": 0.115
+          },
+          "Veteran": {
+            "count": 337,
+            "mean": 0.976
+          }
+        }
+      },
+      "peakBytes": 0
+    },
+    "bothD1": {
+      "seasons": 46,
+      "games": 1288,
+      "points": 3124,
+      "ppg": 2.425,
+      "titles": 35,
+      "promotions": 0,
+      "relegations": 0,
+      "fixtures": 10520,
+      "ai": {
+        "starts": 217272,
+        "sharpness": 70,
+        "bench": 70,
+        "energy": 95.181,
+        "load": 2.413,
+        "heavy": 0,
+        "ovr": 81.737,
+        "injuries": 4159,
+        "injuriesPer100TeamGames": 21.056,
+        "growth": {
+          "Young": {
+            "count": 3206,
+            "mean": 0
+          },
+          "Prime": {
+            "count": 3978,
+            "mean": 0
+          },
+          "Veteran": {
+            "count": 3850,
+            "mean": 0
+          }
+        }
+      },
+      "manager": {
+        "starts": 14168,
+        "sharpness": 96.139,
+        "bench": 94.235,
+        "energy": 98.622,
+        "load": 9.229,
+        "heavy": 103,
+        "ovr": 84.994,
+        "injuries": 292,
+        "injuriesPer100TeamGames": 22.671,
+        "growth": {
+          "Young": {
+            "count": 523,
+            "mean": 3.52
+          },
+          "Prime": {
+            "count": 181,
+            "mean": 0.116
+          },
+          "Veteran": {
+            "count": 318,
+            "mean": 0.975
+          }
+        }
+      },
+      "peakBytes": 0
+    },
+    "countries": {
+      "BRA": {
+        "all": {
+          "seasons": 10,
+          "games": 380,
+          "points": 753,
+          "ppg": 1.982,
+          "titles": 2,
+          "promotions": 1,
+          "relegations": 0
+        },
+        "d1": {
+          "seasons": 8,
+          "games": 304,
+          "points": 600,
+          "ppg": 1.974,
+          "titles": 2,
+          "promotions": 0,
+          "relegations": 0
+        }
+      },
+      "CAN": {
+        "all": {
+          "seasons": 10,
+          "games": 160,
+          "points": 433,
+          "ppg": 2.706,
+          "titles": 9,
+          "promotions": 0,
+          "relegations": 0
+        },
+        "d1": {
+          "seasons": 10,
+          "games": 160,
+          "points": 433,
+          "ppg": 2.706,
+          "titles": 9,
+          "promotions": 0,
+          "relegations": 0
+        }
+      },
+      "DEN": {
+        "all": {
+          "seasons": 10,
+          "games": 220,
+          "points": 577,
+          "ppg": 2.623,
+          "titles": 9,
+          "promotions": 0,
+          "relegations": 0
+        },
+        "d1": {
+          "seasons": 10,
+          "games": 220,
+          "points": 577,
+          "ppg": 2.623,
+          "titles": 9,
+          "promotions": 0,
+          "relegations": 0
+        }
+      },
+      "ENG": {
+        "all": {
+          "seasons": 10,
+          "games": 220,
+          "points": 317,
+          "ppg": 1.441,
+          "titles": 0,
+          "promotions": 1,
+          "relegations": 1
+        },
+        "d1": {
+          "seasons": 0,
+          "games": 0,
+          "points": 0,
+          "ppg": null,
+          "titles": 0,
+          "promotions": 0,
+          "relegations": 0
+        }
+      },
+      "JPN": {
+        "all": {
+          "seasons": 10,
+          "games": 380,
+          "points": 1023,
+          "ppg": 2.692,
+          "titles": 10,
+          "promotions": 0,
+          "relegations": 0
+        },
+        "d1": {
+          "seasons": 10,
+          "games": 380,
+          "points": 1023,
+          "ppg": 2.692,
+          "titles": 10,
+          "promotions": 0,
+          "relegations": 0
+        }
+      },
+      "ROU": {
+        "all": {
+          "seasons": 10,
+          "games": 300,
+          "points": 614,
+          "ppg": 2.047,
+          "titles": 5,
+          "promotions": 0,
+          "relegations": 0
+        },
+        "d1": {
+          "seasons": 10,
+          "games": 300,
+          "points": 614,
+          "ppg": 2.047,
+          "titles": 5,
+          "promotions": 0,
+          "relegations": 0
+        }
+      }
+    }
+  },
+  "after": {
+    "all": {
+      "seasons": 60,
+      "games": 1660,
+      "points": 3203,
+      "ppg": 1.93,
+      "titles": 25,
+      "promotions": 3,
+      "relegations": 3,
+      "fixtures": 13360,
+      "ai": {
+        "starts": 275660,
+        "sharpness": 95.697,
+        "bench": 79.219,
+        "energy": 94.634,
+        "load": 4.631,
+        "heavy": 1,
+        "ovr": 78.967,
+        "injuries": 5076,
+        "injuriesPer100TeamGames": 20.255,
+        "growth": {
+          "Young": {
+            "count": 4142,
+            "mean": 0
+          },
+          "Prime": {
+            "count": 5030,
+            "mean": 0
+          },
+          "Veteran": {
+            "count": 5044,
+            "mean": 0
+          }
+        }
+      },
+      "manager": {
+        "starts": 18260,
+        "sharpness": 96.101,
+        "bench": 94.274,
+        "energy": 98.596,
+        "load": 8.701,
+        "heavy": 87,
+        "ovr": 80.637,
+        "injuries": 351,
+        "injuriesPer100TeamGames": 21.145,
+        "growth": {
+          "Young": {
+            "count": 693,
+            "mean": 3.506
+          },
+          "Prime": {
+            "count": 210,
+            "mean": 0.105
+          },
+          "Veteran": {
+            "count": 422,
+            "mean": 0.988
+          }
+        }
+      },
+      "peakBytes": 38612
+    },
+    "d1": {
+      "seasons": 46,
+      "games": 1288,
+      "points": 2685,
+      "ppg": 2.085,
+      "titles": 25,
+      "promotions": 0,
+      "relegations": 1,
+      "fixtures": 10520,
+      "ai": {
+        "starts": 217272,
+        "sharpness": 95.708,
+        "bench": 78.812,
+        "energy": 95.193,
+        "load": 4.687,
+        "heavy": 1,
+        "ovr": 81.653,
+        "injuries": 3999,
+        "injuriesPer100TeamGames": 20.246,
+        "growth": {
+          "Young": {
+            "count": 3208,
+            "mean": 0
+          },
+          "Prime": {
+            "count": 3966,
+            "mean": 0
+          },
+          "Veteran": {
+            "count": 3856,
+            "mean": 0
+          }
+        }
+      },
+      "manager": {
+        "starts": 14168,
+        "sharpness": 96.17,
+        "bench": 94.242,
+        "energy": 98.621,
+        "load": 9.158,
+        "heavy": 78,
+        "ovr": 84.808,
+        "injuries": 284,
+        "injuriesPer100TeamGames": 22.05,
+        "growth": {
+          "Young": {
+            "count": 520,
+            "mean": 3.554
+          },
+          "Prime": {
+            "count": 178,
+            "mean": 0.124
+          },
+          "Veteran": {
+            "count": 319,
+            "mean": 0.981
+          }
+        }
+      },
+      "peakBytes": 34820
+    },
+    "bothD1": {
+      "seasons": 46,
+      "games": 1288,
+      "points": 2685,
+      "ppg": 2.085,
+      "titles": 25,
+      "promotions": 0,
+      "relegations": 1,
+      "fixtures": 10520,
+      "ai": {
+        "starts": 217272,
+        "sharpness": 95.708,
+        "bench": 78.812,
+        "energy": 95.193,
+        "load": 4.687,
+        "heavy": 1,
+        "ovr": 81.653,
+        "injuries": 3999,
+        "injuriesPer100TeamGames": 20.246,
+        "growth": {
+          "Young": {
+            "count": 3208,
+            "mean": 0
+          },
+          "Prime": {
+            "count": 3966,
+            "mean": 0
+          },
+          "Veteran": {
+            "count": 3856,
+            "mean": 0
+          }
+        }
+      },
+      "manager": {
+        "starts": 14168,
+        "sharpness": 96.17,
+        "bench": 94.242,
+        "energy": 98.621,
+        "load": 9.158,
+        "heavy": 78,
+        "ovr": 84.808,
+        "injuries": 284,
+        "injuriesPer100TeamGames": 22.05,
+        "growth": {
+          "Young": {
+            "count": 520,
+            "mean": 3.554
+          },
+          "Prime": {
+            "count": 178,
+            "mean": 0.124
+          },
+          "Veteran": {
+            "count": 319,
+            "mean": 0.981
+          }
+        }
+      },
+      "peakBytes": 34820
+    },
+    "countries": {
+      "BRA": {
+        "all": {
+          "seasons": 10,
+          "games": 380,
+          "points": 519,
+          "ppg": 1.366,
+          "titles": 0,
+          "promotions": 1,
+          "relegations": 1
+        },
+        "d1": {
+          "seasons": 6,
+          "games": 228,
+          "points": 267,
+          "ppg": 1.171,
+          "titles": 0,
+          "promotions": 0,
+          "relegations": 1
+        }
+      },
+      "CAN": {
+        "all": {
+          "seasons": 10,
+          "games": 160,
+          "points": 422,
+          "ppg": 2.638,
+          "titles": 9,
+          "promotions": 0,
+          "relegations": 0
+        },
+        "d1": {
+          "seasons": 10,
+          "games": 160,
+          "points": 422,
+          "ppg": 2.638,
+          "titles": 9,
+          "promotions": 0,
+          "relegations": 0
+        }
+      },
+      "DEN": {
+        "all": {
+          "seasons": 10,
+          "games": 220,
+          "points": 557,
+          "ppg": 2.532,
+          "titles": 8,
+          "promotions": 0,
+          "relegations": 0
+        },
+        "d1": {
+          "seasons": 10,
+          "games": 220,
+          "points": 557,
+          "ppg": 2.532,
+          "titles": 8,
+          "promotions": 0,
+          "relegations": 0
+        }
+      },
+      "ENG": {
+        "all": {
+          "seasons": 10,
+          "games": 220,
+          "points": 266,
+          "ppg": 1.209,
+          "titles": 0,
+          "promotions": 2,
+          "relegations": 2
+        },
+        "d1": {
+          "seasons": 0,
+          "games": 0,
+          "points": 0,
+          "ppg": null,
+          "titles": 0,
+          "promotions": 0,
+          "relegations": 0
+        }
+      },
+      "JPN": {
+        "all": {
+          "seasons": 10,
+          "games": 380,
+          "points": 983,
+          "ppg": 2.587,
+          "titles": 8,
+          "promotions": 0,
+          "relegations": 0
+        },
+        "d1": {
+          "seasons": 10,
+          "games": 380,
+          "points": 983,
+          "ppg": 2.587,
+          "titles": 8,
+          "promotions": 0,
+          "relegations": 0
+        }
+      },
+      "ROU": {
+        "all": {
+          "seasons": 10,
+          "games": 300,
+          "points": 456,
+          "ppg": 1.52,
+          "titles": 0,
+          "promotions": 0,
+          "relegations": 0
+        },
+        "d1": {
+          "seasons": 10,
+          "games": 300,
+          "points": 456,
+          "ppg": 1.52,
+          "titles": 0,
+          "promotions": 0,
+          "relegations": 0
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "key": "BRA123",
+      "y": 11,
+      "opening": "bf144ab5aff6dc6169adc8d338137a2fd2606eb8c204dafba9598b4f1c75ff88",
+      "before": {
+        "tier": 2,
+        "rank": 5,
+        "points": 67,
+        "games": 38,
+        "to": 2,
+        "closing": "e6aa3d25c240bfd14edf98e2b5366fe55f2cd46b5d2d724e11fd0605ecd7dd10"
+      },
+      "after": {
+        "tier": 2,
+        "rank": 10,
+        "points": 55,
+        "games": 38,
+        "to": 2,
+        "closing": "7a10a140ed76c837b0c0269dcda592a00f563a358bb2e16d0384f4d99719d1b5"
+      }
+    },
+    {
+      "key": "BRA123",
+      "y": 12,
+      "before": {
+        "tier": 2,
+        "rank": 1,
+        "points": 86,
+        "games": 38,
+        "to": 1,
+        "closing": "a7efaabb8ae6e32f33c864165d24fb66e1af89c99edb5cdb87d2a626a2cbc194"
+      },
+      "after": {
+        "tier": 2,
+        "rank": 10,
+        "points": 55,
+        "games": 38,
+        "to": 2,
+        "closing": "f9325cf8951a21e0e6bb8ed4144e9fe3dade01102233daa51457f97a67862c94"
+      }
+    },
+    {
+      "key": "BRA123",
+      "y": 13,
+      "before": {
+        "tier": 1,
+        "rank": 6,
+        "points": 63,
+        "games": 38,
+        "to": 1,
+        "closing": "d88f1f1df5941466b22d06082544e4e5ada713262cfeb7eb6d5e3169595de4c1"
+      },
+      "after": {
+        "tier": 2,
+        "rank": 4,
+        "points": 69,
+        "games": 38,
+        "to": 2,
+        "closing": "efb22d16c0730f583608e882dc9c36aea25eb5a3455f087439b04ebc6215ce2c"
+      }
+    },
+    {
+      "key": "BRA123",
+      "y": 14,
+      "before": {
+        "tier": 1,
+        "rank": 6,
+        "points": 60,
+        "games": 38,
+        "to": 1,
+        "closing": "9d19460616adda24790280052bb3494f5876b6c4ae50d28a9a5b0e331daed007"
+      },
+      "after": {
+        "tier": 2,
+        "rank": 2,
+        "points": 73,
+        "games": 38,
+        "to": 1,
+        "closing": "67c0c4279b267bc4e96f2f15b3e4d8f9d3d0dc89c3b09f097261b346db391348"
+      }
+    },
+    {
+      "key": "BRA123",
+      "y": 15,
+      "before": {
+        "tier": 1,
+        "rank": 9,
+        "points": 52,
+        "games": 38,
+        "to": 1,
+        "closing": "803c43d117c715083ac56ed79468366b899e0373f1ce7dc217500ebf23bd349a"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 19,
+        "points": 34,
+        "games": 38,
+        "to": 2,
+        "closing": "556e56c4bc98ca2860fc254d2145e5d74c3a26387de4d7ac270aef210b46395d"
+      }
+    },
+    {
+      "key": "BRA42",
+      "y": 11,
+      "opening": "0e61e76caab51c7a5aa07b750c8046b283b2e7b8d59a998c37d5505e645a24a2",
+      "before": {
+        "tier": 1,
+        "rank": 4,
+        "points": 72,
+        "games": 38,
+        "to": 1,
+        "closing": "1e3cf81aa9c2f720e23c5267f85d3cb76ce20ff0fe324a7d37b627386ef1b910"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 6,
+        "points": 71,
+        "games": 38,
+        "to": 1,
+        "closing": "03b0ee6cdb865ef3bde10ebaf766c2c1b3c1e87c599209f666d37f1de812b054"
+      }
+    },
+    {
+      "key": "BRA42",
+      "y": 12,
+      "before": {
+        "tier": 1,
+        "rank": 2,
+        "points": 86,
+        "games": 38,
+        "to": 1,
+        "closing": "4b11af1052360e8ea3580051e249c4ec3abb714efcab3ce6348dcb03f128ca72"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 15,
+        "points": 40,
+        "games": 38,
+        "to": 1,
+        "closing": "82860e7f8f8eca086ce40b913069e6a71fde6bd989eaa977593c6bea030f87d1"
+      }
+    },
+    {
+      "key": "BRA42",
+      "y": 13,
+      "before": {
+        "tier": 1,
+        "rank": 2,
+        "points": 86,
+        "games": 38,
+        "to": 1,
+        "closing": "38c303e8d78b1c45a1bc5b03dcd2da6a387866fdf2dd5c2d6c1517c977cd66ed"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 17,
+        "points": 32,
+        "games": 38,
+        "to": 1,
+        "closing": "20500d7cdd9bf726da43af09920be3bd59c61601ef91a733b0aa65a364b6887c"
+      }
+    },
+    {
+      "key": "BRA42",
+      "y": 14,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 85,
+        "games": 38,
+        "to": 1,
+        "closing": "6ceab480cf6899438d38fd79855e472944a7b1e64a8b89f393bca28ea5461152"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 14,
+        "points": 44,
+        "games": 38,
+        "to": 1,
+        "closing": "e6f88d965e991957a919a16e3b271cd40b5473efec3b58d9d25e4b21b1d1b3a6"
+      }
+    },
+    {
+      "key": "BRA42",
+      "y": 15,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 96,
+        "games": 38,
+        "to": 1,
+        "closing": "a78d866de165b9d2bb6c2d7a5e6fb69f598ba2111ead30ba50b4c5471472c83c"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 12,
+        "points": 46,
+        "games": 38,
+        "to": 1,
+        "closing": "70972b019ec0a472e1c5e3c1f96a294c3230dabc5fd597370bb1ee48b74f72a8"
+      }
+    },
+    {
+      "key": "CAN123",
+      "y": 11,
+      "opening": "ecfbbbc2e5f1b868f0af7aa5fe7fb7bc869f9d0d5bbdff6f3543bc908d8426c1",
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 48,
+        "games": 16,
+        "to": 1,
+        "closing": "c0f2dcaf7265334e0a35ee9fdf78d1ef1dc80067680614c879999cdf8e1fff36"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 42,
+        "games": 16,
+        "to": 1,
+        "closing": "f2f8d05abd5311f83e589490d5607ca8bd1e51a51575267881501e9c48d7df2d"
+      }
+    },
+    {
+      "key": "CAN123",
+      "y": 12,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 41,
+        "games": 16,
+        "to": 1,
+        "closing": "d09714804686dfaaa5c5b2d779061447b808bc1c74988d6602baf2e8fca7360b"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 45,
+        "games": 16,
+        "to": 1,
+        "closing": "58a62af58ad5f758c232fef2f5083577a2d54dd60930aec7a2b2bf1b807ee20c"
+      }
+    },
+    {
+      "key": "CAN123",
+      "y": 13,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 48,
+        "games": 16,
+        "to": 1,
+        "closing": "0d38a65a23c0e42781ae78312070cdbef55f57bee98648617e01cc78bd01e80f"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 2,
+        "points": 33,
+        "games": 16,
+        "to": 1,
+        "closing": "24af8fc6cb5d329f958862da3ba104d575f211217507aaa96c0e7ae9520dc24d"
+      }
+    },
+    {
+      "key": "CAN123",
+      "y": 14,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 46,
+        "games": 16,
+        "to": 1,
+        "closing": "44123654b6a45a8eea91f133f5797afb1bbe3585a6d07c55b755baf85df164f0"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 43,
+        "games": 16,
+        "to": 1,
+        "closing": "9f823b75776bfe46830c98f7769a5bd8caae26fe5cec6777c9a2109c69ad3094"
+      }
+    },
+    {
+      "key": "CAN123",
+      "y": 15,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 39,
+        "games": 16,
+        "to": 1,
+        "closing": "d9374b4e22d48a504269db13bcfa7c5a37b9d22b47a3e327eefa2b4ea5af61aa"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 43,
+        "games": 16,
+        "to": 1,
+        "closing": "e2a071dc0755f165bfc68e3d09ecfdbfbb0e3041f0759692e85086dbf55e742e"
+      }
+    },
+    {
+      "key": "CAN42",
+      "y": 11,
+      "opening": "c55f51f1a4408a373c2888f340742662ed0f603323efb7c6a8702f5c1784fff8",
+      "before": {
+        "tier": 1,
+        "rank": 2,
+        "points": 34,
+        "games": 16,
+        "to": 1,
+        "closing": "1ae2f6fac550e6d214a2fea4a671333576d9e25beb05c8ce166f939e7ab34749"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 38,
+        "games": 16,
+        "to": 1,
+        "closing": "c750a7d4a63e1b31160501c3c26c7ff97e77496d658c2259853051f4dad8b79b"
+      }
+    },
+    {
+      "key": "CAN42",
+      "y": 12,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 44,
+        "games": 16,
+        "to": 1,
+        "closing": "4e5e5645155b68aaa60afbc07523144fb69f046a0e4bb06f7628d1292a56fde0"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 43,
+        "games": 16,
+        "to": 1,
+        "closing": "1cd2430d4947b180463523b9113b6085544d312d2b04c29249542e0490da296f"
+      }
+    },
+    {
+      "key": "CAN42",
+      "y": 13,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 40,
+        "games": 16,
+        "to": 1,
+        "closing": "fffee136719d418dc4a2a59f065641c7c3682a4a7d0d5edfc400c19b671d2f0c"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 45,
+        "games": 16,
+        "to": 1,
+        "closing": "998b400d91bc2c388e3964b6c95f269ec06d8321933b41461117ecd3cc85d7c5"
+      }
+    },
+    {
+      "key": "CAN42",
+      "y": 14,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 48,
+        "games": 16,
+        "to": 1,
+        "closing": "b939c9e3ca16898e23562207c88f6b3fd24a0cdb8a6618e444f63d5fdaa237af"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 46,
+        "games": 16,
+        "to": 1,
+        "closing": "08675cb3d230ccd0e10c044a1953af45d71d24c921ac6d5911df6a1a3949122d"
+      }
+    },
+    {
+      "key": "CAN42",
+      "y": 15,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 45,
+        "games": 16,
+        "to": 1,
+        "closing": "57ade6cf99581f1358cf3999fcbae092f5e25aaf8e510094f3fe09c4d07fa496"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 44,
+        "games": 16,
+        "to": 1,
+        "closing": "2e0022a0d967421cee7b526346194f21b76bed4fb364484078240f4cdd801100"
+      }
+    },
+    {
+      "key": "DEN123",
+      "y": 11,
+      "opening": "ddc7f0dbdf019896bc7e5429e6d6484c4ee159ae7b4196fbd1d6c35de847dee6",
+      "before": {
+        "tier": 1,
+        "rank": 3,
+        "points": 42,
+        "games": 22,
+        "to": 1,
+        "closing": "d047ce6205e466db62cbc7b29acfb9840a33503d4d2ba413b039ac1d1258322f"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 2,
+        "points": 47,
+        "games": 22,
+        "to": 1,
+        "closing": "e2b25d3dea22f8c6fc7334c48a46aa47060273117dbbbaee7e52fe76262464a6"
+      }
+    },
+    {
+      "key": "DEN123",
+      "y": 12,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 56,
+        "games": 22,
+        "to": 1,
+        "closing": "b0aaf3a550afadf25eef207c8866d57cd44b6b8b72b356d7cdd0e6b0eaae32e5"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 3,
+        "points": 47,
+        "games": 22,
+        "to": 1,
+        "closing": "2d5e897a9ad65b1db081fe93c0531e6043d4dd218b73e9da47bc4dcf1b20f4ee"
+      }
+    },
+    {
+      "key": "DEN123",
+      "y": 13,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 53,
+        "games": 22,
+        "to": 1,
+        "closing": "c33fc26a686dcdb17330e5bf4d2354a4e70bc95fe073dd857f52eab82aa82d98"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 56,
+        "games": 22,
+        "to": 1,
+        "closing": "96526cf772c22d5a013066e97a84501fb212a11f972321c97152e013cbac7f6f"
+      }
+    },
+    {
+      "key": "DEN123",
+      "y": 14,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 64,
+        "games": 22,
+        "to": 1,
+        "closing": "a29d1033b5975d92b9b316b8efe0a000ae80670197b9f8cf6db9ee2f629ef51f"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 55,
+        "games": 22,
+        "to": 1,
+        "closing": "e8596c91efb4b9bc2700c0df4f758fa0c016b636d38217a5ffef3011d0c93204"
+      }
+    },
+    {
+      "key": "DEN123",
+      "y": 15,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 62,
+        "games": 22,
+        "to": 1,
+        "closing": "1743eef75eeedf89c5c85742da9156711cf1fa50fc52e73cfaeda56f040e86cb"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 55,
+        "games": 22,
+        "to": 1,
+        "closing": "55e1fab55772db3ba04ee786c6b9179615d81b2675c7c61a764a44c5bcf11c0c"
+      }
+    },
+    {
+      "key": "DEN42",
+      "y": 11,
+      "opening": "ca9b31e17229b4e1c17513eeed234ca6764f0a2df59d3310c5c5433bd83594df",
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 62,
+        "games": 22,
+        "to": 1,
+        "closing": "2a7ac46c24328f6ca6344ae62595ef88cde7f0a6cd88de1de553ba0d21338817"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 61,
+        "games": 22,
+        "to": 1,
+        "closing": "ef6c41e7919dbfc46311988de7de62c95e93b8d6766892b36b4048f26d06b780"
+      }
+    },
+    {
+      "key": "DEN42",
+      "y": 12,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 60,
+        "games": 22,
+        "to": 1,
+        "closing": "7bdb4975221473a353fae35dbdf52db06d8f099093ad3ee1a28318265c77da1d"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 58,
+        "games": 22,
+        "to": 1,
+        "closing": "b990dbc4749d02a667079378a2c910908d3694aba82919a1840200954b9ecdbe"
+      }
+    },
+    {
+      "key": "DEN42",
+      "y": 13,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 59,
+        "games": 22,
+        "to": 1,
+        "closing": "7f2d21254ce6a23235ff69bd6e78371f529929ea861589b7d747020e7392e2b0"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 59,
+        "games": 22,
+        "to": 1,
+        "closing": "1b6cefbe936d93b5d20e0c162107128c98bd1d50d56654aeb2329c8b0c2af4d4"
+      }
+    },
+    {
+      "key": "DEN42",
+      "y": 14,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 60,
+        "games": 22,
+        "to": 1,
+        "closing": "52387b45e09b7adf11e612a0a63f3f724f33e38be5d1e6b8feb68321dc74d404"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 61,
+        "games": 22,
+        "to": 1,
+        "closing": "8f227f2a28e47ddcae6884e3d1b733d2a07203b063022be7c9f9b3867be9536b"
+      }
+    },
+    {
+      "key": "DEN42",
+      "y": 15,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 59,
+        "games": 22,
+        "to": 1,
+        "closing": "7fe4fd0f2d0e18a95b9ef5655c87698c4d03bd585fdc021c5dd5d574c7c9a7d5"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 58,
+        "games": 22,
+        "to": 1,
+        "closing": "8f7320187fd87aa4ce6eac62d87954bd4768d68d7163ceaf04f297ff81e45324"
+      }
+    },
+    {
+      "key": "ENG123",
+      "y": 11,
+      "opening": "e1010b0cbdb82427a03e47427871b023bf28772a200155a9fe72ac2e17e90118",
+      "before": {
+        "tier": 5,
+        "rank": 7,
+        "points": 33,
+        "games": 22,
+        "to": 5,
+        "closing": "3c75525a84adecf1fba7121f4c2429f2235c2299683d5d6712aadec19e8eacde"
+      },
+      "after": {
+        "tier": 5,
+        "rank": 9,
+        "points": 28,
+        "games": 22,
+        "to": 5,
+        "closing": "603d956671660a70fdb8c34ac06f49896e5ac0a6022a4269fe9008d1608f91bc"
+      }
+    },
+    {
+      "key": "ENG123",
+      "y": 12,
+      "before": {
+        "tier": 5,
+        "rank": 6,
+        "points": 33,
+        "games": 22,
+        "to": 5,
+        "closing": "0b023130e6db16770ffc019c7a0fdcc10ddc7df9aae443373856237da1ef378e"
+      },
+      "after": {
+        "tier": 5,
+        "rank": 2,
+        "points": 42,
+        "games": 22,
+        "to": 4,
+        "closing": "3d6aaa64b84cefca2c91010b5352348892d062fdfbeccd9a91cc167d2726401c"
+      }
+    },
+    {
+      "key": "ENG123",
+      "y": 13,
+      "before": {
+        "tier": 5,
+        "rank": 7,
+        "points": 31,
+        "games": 22,
+        "to": 5,
+        "closing": "d04682cc21fe245369a9360f3dda5b6eaa5313f714f670618bef4b02f36e24a4"
+      },
+      "after": {
+        "tier": 4,
+        "rank": 6,
+        "points": 32,
+        "games": 22,
+        "to": 4,
+        "closing": "57c3eca17655048197d4e4d811ebdb12b16bc94b73636e1c9c2b2311cc203824"
+      }
+    },
+    {
+      "key": "ENG123",
+      "y": 14,
+      "before": {
+        "tier": 5,
+        "rank": 3,
+        "points": 41,
+        "games": 22,
+        "to": 5,
+        "closing": "a930b027efb91275d8fd3697e696e6a651b5216e0597ec4f1b6afad05d4ac107"
+      },
+      "after": {
+        "tier": 4,
+        "rank": 12,
+        "points": 11,
+        "games": 22,
+        "to": 5,
+        "closing": "8ab6a7fa4e8ff23796f98688ffa0217e25dc807bd41a26a1246b108f9c4c771a"
+      }
+    },
+    {
+      "key": "ENG123",
+      "y": 15,
+      "before": {
+        "tier": 5,
+        "rank": 9,
+        "points": 26,
+        "games": 22,
+        "to": 5,
+        "closing": "1f75e8570beae1f0e4943c9823e5e77e5d99f175e670320607a548f5a1078b4b"
+      },
+      "after": {
+        "tier": 5,
+        "rank": 9,
+        "points": 21,
+        "games": 22,
+        "to": 5,
+        "closing": "459e8b7c69f9eda49167d1ef4fba884d64956610409d6ff95cf66028df990a62"
+      }
+    },
+    {
+      "key": "ENG42",
+      "y": 11,
+      "opening": "bcb435655649b2775c6a4cd99a0765e0f02214835eecfc07d5c2493b7b9fcf49",
+      "before": {
+        "tier": 4,
+        "rank": 7,
+        "points": 29,
+        "games": 22,
+        "to": 4,
+        "closing": "d4af95ca605e9f3438009872d3e2e8c624ccfe9a8c9a45b384a99460b523ed20"
+      },
+      "after": {
+        "tier": 4,
+        "rank": 8,
+        "points": 29,
+        "games": 22,
+        "to": 4,
+        "closing": "ff00e7c986de438e30aac5b3e375ecdb8c0329cdcb9e5560549bed9dcc0126ae"
+      }
+    },
+    {
+      "key": "ENG42",
+      "y": 12,
+      "before": {
+        "tier": 4,
+        "rank": 12,
+        "points": 13,
+        "games": 22,
+        "to": 5,
+        "closing": "8ec098f4e697454ace736076ca79b8940b9857785264bc1b51036a1d39f1fbfb"
+      },
+      "after": {
+        "tier": 4,
+        "rank": 11,
+        "points": 14,
+        "games": 22,
+        "to": 5,
+        "closing": "4224536ac861a5b69c82932b7cf16784b64ac896dc3b373bc3f4011a247eecdf"
+      }
+    },
+    {
+      "key": "ENG42",
+      "y": 13,
+      "before": {
+        "tier": 5,
+        "rank": 1,
+        "points": 59,
+        "games": 22,
+        "to": 4,
+        "closing": "d6cad58808340eecafb781aebc7e7d511e84b8d0073d4f169ff42f6cc44b6555"
+      },
+      "after": {
+        "tier": 5,
+        "rank": 1,
+        "points": 48,
+        "games": 22,
+        "to": 4,
+        "closing": "05bbadc160385400667d122443ac9e5a48504c1c73e0cd02632956783963654d"
+      }
+    },
+    {
+      "key": "ENG42",
+      "y": 14,
+      "before": {
+        "tier": 4,
+        "rank": 8,
+        "points": 26,
+        "games": 22,
+        "to": 4,
+        "closing": "a402464f29a3448041b33cd9e64bb3e9d9f3ac3505317dc3a3df0cc48823dec9"
+      },
+      "after": {
+        "tier": 4,
+        "rank": 9,
+        "points": 20,
+        "games": 22,
+        "to": 4,
+        "closing": "7f38bd62bc991ca6a1aabdbf5de02150f37030c4f840c88c6be0eba95edc70e1"
+      }
+    },
+    {
+      "key": "ENG42",
+      "y": 15,
+      "before": {
+        "tier": 4,
+        "rank": 9,
+        "points": 26,
+        "games": 22,
+        "to": 4,
+        "closing": "b135ea67e630bcfee117385f07697305c89645f8f2166aedf913280e5a9b461a"
+      },
+      "after": {
+        "tier": 4,
+        "rank": 9,
+        "points": 21,
+        "games": 22,
+        "to": 4,
+        "closing": "5aaf8f068f8233dc0467c47a0b5cdd469a88725953b1433cd3c535b18306bce9"
+      }
+    },
+    {
+      "key": "JPN123",
+      "y": 11,
+      "opening": "e88698c244d7bfa745601d7fa4fc65772b93a5e65b671636c8129f7950674eaa",
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 103,
+        "games": 38,
+        "to": 1,
+        "closing": "79243ec989dcd7c98571158e4cc44c72cc6c2c97d30d46c7a1c5b82421404815"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 3,
+        "points": 81,
+        "games": 38,
+        "to": 1,
+        "closing": "13e50be4201aa2d70775c817065aa389157da9dd99e6598eff442930f54ae4c3"
+      }
+    },
+    {
+      "key": "JPN123",
+      "y": 12,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 105,
+        "games": 38,
+        "to": 1,
+        "closing": "23aab11c91ebbde789654beddc4b47417a29ed7536724ce95207a2747ffe02cc"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 108,
+        "games": 38,
+        "to": 1,
+        "closing": "82318eae8be87913f53d1f467f95295b9a9bf78caf1cd2c2a6532739f992f9de"
+      }
+    },
+    {
+      "key": "JPN123",
+      "y": 13,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 96,
+        "games": 38,
+        "to": 1,
+        "closing": "ea97602935ddb9be0955c3648d5aa729be70031e270c86df5495002b68b18e91"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 102,
+        "games": 38,
+        "to": 1,
+        "closing": "fadd70fc159b7a5682c2d3ef60451e81280d0ba2a8a73a76a7d865fe1e58d74d"
+      }
+    },
+    {
+      "key": "JPN123",
+      "y": 14,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 96,
+        "games": 38,
+        "to": 1,
+        "closing": "05f52d1622e01057108301c88e4c34e332c27abdfc4fbeb259a2eb36d2c23022"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 97,
+        "games": 38,
+        "to": 1,
+        "closing": "0902c65d9511ee926c684573687d2906663f65a3130206a6a51110586039ac79"
+      }
+    },
+    {
+      "key": "JPN123",
+      "y": 15,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 100,
+        "games": 38,
+        "to": 1,
+        "closing": "11add66b227f62252fad6679576838ad9fef9e50d81337fc67054560755d69f9"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 96,
+        "games": 38,
+        "to": 1,
+        "closing": "5686f3939ac08852cb4ad9fe4e132cc8c393b6f9c34bee61a781cec8c69c9836"
+      }
+    },
+    {
+      "key": "JPN42",
+      "y": 11,
+      "opening": "01cdbef5650e0cbc483cd3217c58c9a8b57b4ec8895b18e471b258b3bfc58403",
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 109,
+        "games": 38,
+        "to": 1,
+        "closing": "5ad15d5ac7c22d34bd666b15e76eaafedf0cbd7924f5d8660e43b6b13371b273"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 110,
+        "games": 38,
+        "to": 1,
+        "closing": "a3e8a5106d7e439d3646c7ccc198056a044c5a0a7ff3ae8dea95611e1fa33af0"
+      }
+    },
+    {
+      "key": "JPN42",
+      "y": 12,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 104,
+        "games": 38,
+        "to": 1,
+        "closing": "4f6037028b3705efa5ef5957fe2c3e7c70ff7760689f7d76f980bb11e6f187b8"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 100,
+        "games": 38,
+        "to": 1,
+        "closing": "c16d9d1323f24809d42575abb45dbee44bd58a0994180fa84d6dc892d217056b"
+      }
+    },
+    {
+      "key": "JPN42",
+      "y": 13,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 102,
+        "games": 38,
+        "to": 1,
+        "closing": "daab0eac0680d5dfdab437cd5fbc1acbfc35b8239ef165c58ab98fc59c12b0d5"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 103,
+        "games": 38,
+        "to": 1,
+        "closing": "caa8bb5fdd4b55a5d66660156294ec05335e2f997da22e77212e5c6bdf3a8e38"
+      }
+    },
+    {
+      "key": "JPN42",
+      "y": 14,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 98,
+        "games": 38,
+        "to": 1,
+        "closing": "7fc29a2334b645e41ace45f431fde24652cd136ff8a85bdd5f840b14a4f34aa3"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 1,
+        "points": 107,
+        "games": 38,
+        "to": 1,
+        "closing": "e3bee68aa22837e35e18c1260b130817245b0e144f41a5e99c4cb3d53eb60d23"
+      }
+    },
+    {
+      "key": "JPN42",
+      "y": 15,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 110,
+        "games": 38,
+        "to": 1,
+        "closing": "eec7a24b02172a5a641cd42e625f1023ed0514c3ebc26d164b5ef2da63b2c743"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 3,
+        "points": 79,
+        "games": 38,
+        "to": 1,
+        "closing": "989d6e5f197cb328554cb3798eb4ddd39c46b943021561d6dab947ef33311b36"
+      }
+    },
+    {
+      "key": "ROU123",
+      "y": 11,
+      "opening": "425b235625ea2154f4c4a39efb7c2b08f9e22fb45a5971d4703dfc187cecbdbe",
+      "before": {
+        "tier": 1,
+        "rank": 2,
+        "points": 61,
+        "games": 30,
+        "to": 1,
+        "closing": "2196336df5037d5f32b395996c589cda36f962be5d0148a59630b84391d00f94"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 6,
+        "points": 54,
+        "games": 30,
+        "to": 1,
+        "closing": "f995a17085ee9c9d234ae20fdd05293a319c66610c204484466b3da68961bbe0"
+      }
+    },
+    {
+      "key": "ROU123",
+      "y": 12,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 68,
+        "games": 30,
+        "to": 1,
+        "closing": "1919fc311e2c6f1971f561622e3901611ffcadc9f7cee0ab6f9648ca233007af"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 3,
+        "points": 58,
+        "games": 30,
+        "to": 1,
+        "closing": "9504858ca98b17f0fd6e6fe087d5a20fc6a52d0c0aaf0adba3277871c1cd5a58"
+      }
+    },
+    {
+      "key": "ROU123",
+      "y": 13,
+      "before": {
+        "tier": 1,
+        "rank": 7,
+        "points": 49,
+        "games": 30,
+        "to": 1,
+        "closing": "f56d86dfe3696e60a250ef1863dd8cf87e27103754fd3c7dd93174bad9f0b21e"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 8,
+        "points": 45,
+        "games": 30,
+        "to": 1,
+        "closing": "a7fe8a88d945ff081824aeacc47eedb3005bd7bded0a698383dd4c14e31e4fcd"
+      }
+    },
+    {
+      "key": "ROU123",
+      "y": 14,
+      "before": {
+        "tier": 1,
+        "rank": 2,
+        "points": 62,
+        "games": 30,
+        "to": 1,
+        "closing": "70be3f0295678de002c13e8106bae365871dc425c61128880cbb80a18b511f27"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 14,
+        "points": 31,
+        "games": 30,
+        "to": 1,
+        "closing": "84020b8b135b3feff1767cdb9aae189a884d3b02cba88fbc180ec442df5b643b"
+      }
+    },
+    {
+      "key": "ROU123",
+      "y": 15,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 71,
+        "games": 30,
+        "to": 1,
+        "closing": "0817d7b99064c8bee08a6648e314fa0361edc0b39f9e0130c7eb52b0d1547615"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 8,
+        "points": 42,
+        "games": 30,
+        "to": 1,
+        "closing": "341d14b57c900b7f01ac78925a4b40100614bb957bdba7db367145ec5d0b3aeb"
+      }
+    },
+    {
+      "key": "ROU42",
+      "y": 11,
+      "opening": "a051e9551852b899ebf87f6a2a922ea1552347828e721c0cabb2c7c461960e5f",
+      "before": {
+        "tier": 1,
+        "rank": 2,
+        "points": 58,
+        "games": 30,
+        "to": 1,
+        "closing": "6ef783a73e6e2a7e75bb2b3546f1b5d4e273ec5efc8983773414696ea5bf171f"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 9,
+        "points": 45,
+        "games": 30,
+        "to": 1,
+        "closing": "bea6459c1f3b149b53b8c7c5c14c5938203051c43b2a502183e9c19e03ae831e"
+      }
+    },
+    {
+      "key": "ROU42",
+      "y": 12,
+      "before": {
+        "tier": 1,
+        "rank": 4,
+        "points": 55,
+        "games": 30,
+        "to": 1,
+        "closing": "0e1e17e1a86ee1387cbd27b4d2d530a6362351a9b78e434d5e8bd2203c9cc971"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 5,
+        "points": 52,
+        "games": 30,
+        "to": 1,
+        "closing": "fd90851fadb4e1c4de2153e29017188fd2b9fbb93fc7ab678e5987ef0b98665b"
+      }
+    },
+    {
+      "key": "ROU42",
+      "y": 13,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 66,
+        "games": 30,
+        "to": 1,
+        "closing": "9231f2cd3a91a5c4541207f7df7877e8e42e4b3c50e8c1bc782db6c1fe95f4fa"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 10,
+        "points": 40,
+        "games": 30,
+        "to": 1,
+        "closing": "90b5d000a372b0f3935d7c28a95c8cd2ce5cdea2f67536b2b2235ce20054b418"
+      }
+    },
+    {
+      "key": "ROU42",
+      "y": 14,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 58,
+        "games": 30,
+        "to": 1,
+        "closing": "5f0d6167a4ae58bd033854d42f726af98a7a138f1249f6af4d62ad50941fd0f0"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 7,
+        "points": 49,
+        "games": 30,
+        "to": 1,
+        "closing": "1722685ae20978ffb9735d0bab9938ba5c0b8d541573be3e27ef2fad38db6898"
+      }
+    },
+    {
+      "key": "ROU42",
+      "y": 15,
+      "before": {
+        "tier": 1,
+        "rank": 1,
+        "points": 66,
+        "games": 30,
+        "to": 1,
+        "closing": "449999b57bc6d4942d8208487ca45a57f13b8531e98b0b21f6eb39178b14ec48"
+      },
+      "after": {
+        "tier": 1,
+        "rank": 11,
+        "points": 40,
+        "games": 30,
+        "to": 1,
+        "closing": "c2fab8a68d7c3c0b89c6af00ed5022f0af77263871b8ed36bbcfd16ff395e195"
+      }
+    }
+  ]
+}
