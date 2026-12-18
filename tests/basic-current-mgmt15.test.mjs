@@ -21,6 +21,7 @@ test('MGMT15 staggered same-role deals improve natural starters and protect the 
   const deals=s.rosterBasic.aiDeals;
   if(deals.length===report.rosterBasic.aiDeals.length)continue;
   const d=deals.at(-1),role=d.in.role,n=M.roles.filter(r=>r===role).length;
+  if(d.recruitment===2)continue; // Cross-border and free deals have separate MGMT-17 coverage.
   assert.equal(d.recruitment,1);
   assert.equal(d.window,0);
   assert.equal(d.out.role,role);

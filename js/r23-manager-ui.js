@@ -395,6 +395,21 @@ function trxOptionalTerms(s,o,sell=false,extra=''){
  if(!terms||s.basicEdition!==1)return terms;
  return `<details class="mfw-trx-optional"><summary>${tr('Negociază / opțiuni avansate','Negotiate / advanced options')}</summary>${terms}</details>`;
 }
+function aiClubName(s,id){
+ const code=id.split(':')[0];
+ const local=[...s.teams,...(s.journey?.inactive||[])].find(t=>t.id===id);
+ const team=local||cat.countries.find(c=>c.code===code)?.divisions.flatMap(d=>d.clubs).find(t=>t.id===id);
+ return team?code+' · '+team.name:id;
+}
+function aiDealRow(s,d){
+ const buyer=aiClubName(s,d.buyer),free=d.source==='free';
+ const title=buyer+(free?' · '+tr('Liber de contract','Free agent'):' ↔ '+aiClubName(s,d.seller));
+ const incoming=C.playerDisplayName(d.in.name)+' · '+d.in.role+' · '+d.in.age+' · OVR '+d.in.ability;
+ const outgoing=(free?tr('Pleacă liber','Released')+' ':'')+C.playerDisplayName(d.out.name)+' ('+d.out.ability+')';
+ const rivals=d.bidders>1?' · '+d.bidders+' '+tr('ofertanți','bidders'):'';
+ const details=tr('Etapa','Round')+' '+(d.round+1)+(free?'':' · '+tr('Plătit de primul club','Paid by first club')+' '+euro(d.amount))+rivals;
+ return `<article class="r23-player" data-mfw-ai-deal="${esc(d.id)}" ${trxSortData({name:C.playerDisplayName(d.in.name),role:d.in.role,age:d.in.age,ovr:d.in.ability,amount:d.amount,club:buyer,date:trxDealDate(d),dateLabel:trxDealDateLabel(d)})}><b>${esc(title)}</b><p>${esc(incoming)} ${free?'·':'↔'} ${esc(outgoing)}</p><small>S${d.season} · ${esc(details)}</small></article>`;
+}
 function basicMarketPanel(s,v){
  const refs=referencePlayers(s),ranges=C.transferWindows(s);
  const last=v.window===null?null:ranges[v.window][1]+1;
@@ -410,7 +425,7 @@ function basicMarketPanel(s,v){
  const filter=`<label class="r23-field r23-market-filter">${tr('Post','Position')}<select data-r23-market-filter>${['all','GK','DEF','MID','FWD'].map(k=>`<option value="${k}"${marketFilter===k?' selected':''}>${k==='all'?tr('Toate posturile','All positions'):role(k)}</option>`).join('')}</select></label>`;
  const roleMatch=p=>marketFilter==='all'||p.role===marketFilter;
  const history=v.deals.map(d=>`<article class="r23-player" data-r24-deal="${esc(d.id)}" ${trxSortData({name:C.playerDisplayName((d.kind==='sale'?d.out:d.in||d.out)?.name),role:(d.kind==='sale'?d.out:d.in||d.out)?.role,age:(d.kind==='sale'?d.out:d.in||d.out)?.age,ovr:(d.kind==='sale'?d.out:d.in||d.out)?.ability,amount:d.amount,club:d.clubName||tr('Liberi','Free agents'),date:trxDealDate(d),dateLabel:trxDealDateLabel(d)})}><div class="r23-player-top"><div><b>${dealLabel[d.kind]}${d.delegated?' · '+tr('Asistent','Assistant'):''}${d.negotiation?` · ${tr('Negociat','Negotiated')} ${d.negotiation.feePercent}%`:''}${d.evolution?' · '+d.evolution.rounds+' '+tr('runde','rounds'):''}</b><small>${Number.isInteger(d.day)?sportingDate(d.day):tr('Sezon','Season')+' '+d.season+' · '+tr('Etapa','Round')+' '+(d.round+1)}</small></div><b>${d.amount<0?'−':d.amount>0?'+':''}${euro(Math.abs(d.amount))}</b></div><p>${d.in?esc(C.playerDisplayName(d.in.name))+' · '+esc(d.in.role)+' · '+d.in.age+' · OVR '+d.in.ability:tr("Fără intrare","No arrival")} <b>←</b> ${d.out?esc(C.playerDisplayName(d.out.name))+' · '+esc(d.out.role)+' · '+d.out.age+' · OVR '+d.out.ability:tr("Fără plecare","No departure")}</p><small>${d.clubName?esc(d.clubName):tr('Jucători liberi','Free agents')}${d.mode==='outbound'?` · ${tr('Împrumut de ieșire, contractul proprietarului păstrat','Outgoing loan, owner contract preserved')}`:d.terms?.contractEnd?` · ${tr('Contract până la final S','Contract through S')}${d.terms.contractEnd} · ${euro(d.terms.wage)}/30 ${tr('zile','days')}`:''}${d.kind==='loan'?` · ${d.season===C.seasonNumber(s)?tr('Activ până la finalul sezonului','Active until season end'):tr('Încheiat','Returned')}`:''}</small></article>`).join('');
- const aiHistory=s.rosterBasic?`<section class="r23-card" data-r247d2-ai-history><h2>${tr('Schimburi autonome AI','Autonomous AI exchanges')} (${v.aiDealCount})</h2>${v.aiDeals.map(d=>{const name=id=>[...s.teams,...(s.journey?.inactive||[])].find(t=>t.id===id)?.name||id;return `<article class="r23-player" data-mfw-ai-deal="${esc(d.id)}" ${trxSortData({name:C.playerDisplayName(d.in.name),role:d.in.role,age:d.in.age,ovr:d.in.ability,amount:d.amount,club:name(d.buyer),date:trxDealDate(d),dateLabel:trxDealDateLabel(d)})}><b>${esc(name(d.buyer))} ↔ ${esc(name(d.seller))}</b><p>${esc(C.playerDisplayName(d.in.name))} · ${esc(d.in.role)} · ${d.in.age} · OVR ${d.in.ability} ↔ ${esc(C.playerDisplayName(d.out.name))} (${d.out.ability})</p><small>S${d.season} · ${tr('Etapa','Round')} ${d.round+1} · ${tr('Plătit de primul club','Paid by first club')}: ${euro(d.amount)}</small></article>`;}).join('')||notice(tr('Niciun schimb confirmat.','No confirmed exchange.'))}</section>`:'';
+ const aiHistory=s.rosterBasic?`<section class="r23-card" data-r247d2-ai-history><h2>${tr('Transferuri AI','AI transfers')} (${v.aiDealCount})</h2>${v.aiDeals.map(d=>aiDealRow(s,d)).join('')||notice(tr('Niciun transfer confirmat.','No confirmed transfer.'))}</section>`:'';
  if(marketView==='loans'&&s.registrationBasic)return header+outboundPanel;
  if(marketView==='scouting'&&s.scoutingAdvanced)return header+scoutingNetwork(s,v)+scoutingDiscovery(s,v);
  if(marketView==='reports'&&s.managementBasic)return header+scoutingReports(s);

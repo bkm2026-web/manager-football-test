@@ -24,10 +24,10 @@ for(const version of [4,5])test('PERF-01 deterministic results and saves over 10
  assert.equal(C.pack(saved),raw);
  assert.deepEqual(saved.rosterBasic.aiDeals.map(d=>d.round),version===5?[1,2,3,4,5]:[1]);
  if(version===5){
-  // MGMT-15 changes the opponents on rounds 2–5. Keep an independent
-  // sporting fingerprint and the complete unmodified MGMT-15 save.
-  assert.equal(sport,'efb4c51e64f254b9aa039aa083d7a2d5b3552ea955487cf7d250547fb1047865');
-  assert.equal(createHash('sha256').update(raw).digest('hex'),'273630794cd1b6a55b7a1c18beb026bf266fa15e9c37c237c54d9d2bbcea06d8');
+  // MGMT-17 adds transfers across borders and free agents. Keep an independent
+  // sporting fingerprint and the complete unmodified MGMT-17 save.
+  assert.equal(sport,'f203f3c1a65d642800d93e1979e3d8b8849153abd37bbb8658def46642f13603');
+  assert.equal(createHash('sha256').update(raw).digest('hex'),'62e21339f7ff399b4f469bbb49c2e5f63747979c90eedb040228ca72c402cd6b');
  }else{
   // Calendar 4 still plays the original single-exchange market. Restore
   // only the calendar marker in its original field order for the historic
@@ -46,7 +46,7 @@ for(const version of [4,5])test('PERF-01 deterministic results and saves over 10
  assert.equal(message.dueDay,36);
  message.dueDay=15;
  message.id='[1,"market","1:0",15,""]';
- assert.equal(createHash('sha256').update(C.pack(prior)).digest('hex'),version===5?'27e6ce8abea82b5073571c57d2aefce13945566b93152f0ef7f8c695c1f6436e':'fbd082b8c374f70bbea259d1649f7708d01d5c01b6e4a5cb9f31bee24e0e2615');
+ assert.equal(createHash('sha256').update(C.pack(prior)).digest('hex'),version===5?'5c122cc36a66fa9db1bb5992f41493f5be2705885521548e4538ea4fd827767c':'fbd082b8c374f70bbea259d1649f7708d01d5c01b6e4a5cb9f31bee24e0e2615');
 });
 test('PERF-01 completed replay checks changed events even after a successful validation',()=>{
  const s=make(),m=C.commandCurrent(s,C.simulationStep(s).action).match;

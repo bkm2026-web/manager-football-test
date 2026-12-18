@@ -41,17 +41,25 @@ for(const version of [4,5])test('MGMT10 natural full squad, archive replay and v
  assert.equal(v.length,2);
  assert.equal(T.sizeAt(n,3),24);
  assert.equal(T.sizeAt(n,4,true),22);
- // The seed now produces an eligible graduate on both calendars.
- assert.equal(T.sizeAt(n,4),23);
- assert.equal(C.user(n).players.length,23);
+ // Compare with a separate run paused before automatic selection. Two
+ // vacancies are guaranteed, a promotion depends on the available intake.
+ const paused=C.commandCurrent(s,{type:'management-delegate',task:'academy',enabled:false});
+ const waiting=advance(paused);
+ assert.equal(T.sizeAt(waiting,4),22);
+ const plan=C.academyPlan(waiting);
+ const graduates=n.academy.promotions.filter(p=>p.season===4);
+ if(plan.candidate)assert.deepEqual(graduates.map(p=>p.id),[plan.candidate.id]);
+ else{
+  assert.equal(plan.reason,'quality');
+  assert.equal(graduates.length,0);
+ }
+ const expected=plan.candidate?23:22;
+ assert.equal(T.sizeAt(n,4),expected);
+ assert.equal(C.user(n).players.length,expected);
  assert.ok(T.rosterOk(C.user(n).players)&&T.canExpand(n));
- assert.equal(n.academy.promotions.filter(p=>p.season===4).length,1);
  if(version===5){
   // Separate the two freed slots from the assistant's assessment of this
   // particular intake. Make the quality shortfall explicit and repeatable.
-  const paused=C.commandCurrent(s,{type:'management-delegate',task:'academy',enabled:false});
-  const waiting=advance(paused);
-  assert.equal(T.sizeAt(waiting,4),22);
   for(const {player} of waiting.academy.players)
    for(const k of ['pass','pace','defend','save','finish','stamina'])player[k]=15;
   const held=delegate(C.unpack(C.pack(waiting)),'academy');
@@ -84,9 +92,26 @@ for(const version of [4,5])test('MGMT10 natural full squad, archive replay and v
  assert.equal(C.user(manual).players.length,24);
  assert.equal(manual.journey.history.at(-1).vacancies,undefined);
  assert.ok(!C.pack(manual).includes('59-vacancies1'));
+ // The AI market can exhaust useful offers. A vacant position must
+ // allow a real signing, without obliging the assistant to buy.
  let next=n;
- for(let i=0;i<100&&C.seasonNumber(next)===4;i++)next=advance(next);
+ for(let i=0;i<100&&C.seasonNumber(next)===4;i++){
+  const action=C.simulationStep(next).action||C.progression(next).action;
+  next=advance(next);
+  if(C.seasonNumber(next)===4&&action.type==='next'&&!next.marketBasic.deals.some(d=>d.season===4&&d.delegated))
+   assert.equal(C.transferPlan(next),null);
+ }
  assert.equal(C.seasonNumber(next),5);
- assert.ok(next.marketBasic.deals.some(d=>d.season===4&&d.delegated));
+ if(version===4)assert.ok(next.marketBasic.deals.some(d=>d.season===4&&d.delegated));
+ else{
+  // Exercise an affordable improvement in an independent S4 copy.
+  let offer=C.unpack(packed);
+  const target=offer.marketBasic.free.find(p=>p.role==='GK'&&!v.includes(p.id));
+  target.age=23;target.save=94;
+  for(let i=0;i<10&&!offer.marketBasic.deals.some(d=>d.season===4&&d.delegated);i++)offer=advance(offer);
+  assert.ok(offer.marketBasic.deals.some(d=>d.season===4&&d.delegated&&d.in?.id===target.id));
+  assert.ok(T.rosterOk(C.user(offer).players));
+  assert.equal(C.pack(C.unpack(C.pack(offer))),C.pack(offer));
+ }
  assert.equal(C.pack(s),raw);
 });
