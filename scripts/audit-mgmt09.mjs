@@ -13,7 +13,7 @@ const snap=()=>({tier:s.tier,cash:s.finance.balance,expense:C.finance(s).periodE
 write('initial',snap());
 for(const task of ['lineup','training','contracts','transfers','academy']){
  if(variant==='control'&&task==='transfers')continue;
- s=C.commandCurrent(s,{type:'management-delegate',task,...(task==='contracts'?{mode:'auto'}:{enabled:true})});
+ s=C.commandCurrent(s,{type:'management-delegate',task,...(task==='contracts'?{mode:'auto'}:task==='transfers'&&variant==='listing'?{enabled:true,listReserves:true}:{enabled:true})});
 }
 const audit=[];
 for(let y=1;y<=10;y++){
@@ -22,6 +22,7 @@ for(let y=1;y<=10;y++){
   assert.ok(i<200);
   const q=s.managementBasic;
   assert.ok(q.autoLineup&&q.autoTraining&&q.autoAcademy&&q.contractMode==='auto'&&!!q.autoTransfers===(variant!=='control'));
+  if(variant==='listing')assert.equal(q.autoListing,true);
   const step=C.simulationStep(s);
   assert.ok(step.action||step.stop==='season',JSON.stringify(step));
   const a=step.action||C.progression(s).action;

@@ -303,12 +303,53 @@ const saleListed=(s,id)=>!!state(s)?.saleList?.includes(id);
 // A loaned-in player is not owned by the manager. A blocked or injured owned
 // player may be advertised for later; the normal transaction gates still apply.
 const saleListable=(s,id)=>s.basicEdition===1&&!!state(s)&&own(s).players.some(p=>p.id===id)&&!records(s).some(d=>d.kind==='loan'&&d.in?.id===id);
+// Assistant listings share the normal bid engine and manual withdrawal button.
+function clearAssistantListing(s){
+ const x=state(s);
+ if(!x?.assistantListing)return;
+ x.saleList=x.saleList.filter(id=>id!==x.assistantListing);
+ delete x.assistantListing;
+}
+function reserveCandidates(s,keep){
+ const x=state(s),players=own(s).players,used=locked(s);
+ const owned=players.filter(p=>!records(s).some(d=>d.kind==='loan'&&d.in?.id===p.id));
+ if(owned.length<=20)return [];
+ const roles=M.shapeRoles(M.shapeOf(s.tactics));
+ const previous=s.journey.history.at(-1)?.players||[];
+ const candidates=owned.filter(p=>{
+  if(keep.has(p.id)||x.saleVeto?.includes(p.id)||p.age<=22||!available(s,p,used)||
+     !canReduce(s,p)||!resale(s,p.id).eligible)return false;
+  const peers=owned.filter(t=>t.id!==p.id&&t.role===p.role&&unrestricted(s,t));
+  const n=roles.filter(r=>r===p.role).length;
+  if(peers.length<n+1||peers.filter(t=>M.quality(t)>M.quality(p)).length<n)return false;
+  // Do not mistake a new season or a short spell out for lack of playing time.
+  const prior=previous.find(t=>t.id===p.id);
+  if(s.round<5&&prior&&prior.minutes>=s.journey.history.at(-1).played*45)return false;
+  return p.minutes<=s.round*30;
+ });
+ return candidates.sort((a,b)=>s.squad.players[a.id].expires-s.squad.players[b.id].expires||
+  a.minutes-b.minutes||M.quality(a)-M.quality(b)||b.age-a.age||a.id.localeCompare(b.id));
+}
+function listReserve(s,keep){
+ const x=state(s);
+ if(!open(s)||x.saleList?.length||state(s).deals.some(d=>d.season===season(s)&&d.window===windowAt(s)&&d.out))return;
+ const candidates=reserveCandidates(s,keep);
+ if(!candidates.length)return;
+ const preview={...s,marketBasic:{...x,saleList:candidates.map(p=>p.id)}};
+ const eligible=new Set(sales(preview,locked(preview)).filter(o=>o.canReduce&&o.price>=o.basePrice).map(o=>o.player.id));
+ const chosen=candidates.find(p=>eligible.has(p.id));
+ if(!chosen)return;
+ setSaleListing(s,{type:'market-list-sale',id:chosen.id,listed:true});
+ x.assistantListing=chosen.id;
+}
 function setSaleListing(s,a){
  if(!saleListable(s,a.id)||typeof a.listed!=='boolean'||Object.keys(a).length!==3)throw Error('marketOffer');
  const x=state(s),was=saleListed(s,a.id);
  if(was===a.listed)return;
  if(a.listed){(x.saleList??=[]).push(a.id);x.saleList.sort();}
  else{
+  if(s.managementBasic?.autoListing&&windowAt(s)!==null&&!x.saleVeto?.includes(a.id))(x.saleVeto??=[]).push(a.id);
+  if(x.assistantListing===a.id)delete x.assistantListing;
   x.saleList=x.saleList.filter(id=>id!==a.id);
   // Withdrawal cancels this player's sale proposals; unrelated threads survive.
   if(s.marketEvolution)s.marketEvolution.threads=s.marketEvolution.threads.filter(t=>!(t.proposal.type==='market-sell'&&t.proposal.out===a.id));
@@ -589,7 +630,19 @@ function retainTalks(s){
  }
  e.threads=retained;
 }
-function advanceEvolution(before,s){pruneSaleList(s);const e=s.marketEvolution;if(!e)return;
+function advanceEvolution(before,s){
+ pruneSaleList(s);
+ const x=state(s);
+ if(x?.assistantListing||x?.saleVeto){
+  const closed=season(before)!==season(s)||windowAt(before)!==windowAt(s);
+  if(closed||!s.managementBasic?.autoListing||!saleListed(s,x.assistantListing)||records(s).some(d=>d.window===windowAt(s)&&d.out))clearAssistantListing(s);
+  if(closed)delete x.saleVeto;
+  else if(x.saleVeto){
+   x.saleVeto=x.saleVeto.filter(id=>saleListable(s,id));
+   if(!x.saleVeto.length)delete x.saleVeto;
+  }
+ }
+ const e=s.marketEvolution;if(!e)return;
  if(e.declined){
   if(season(before)!==season(s)||windowAt(before)!==windowAt(s))delete e.declined;
   else{
@@ -628,6 +681,9 @@ function validate(s,pids){if(!state(s))return;const x=state(s),now=season(s),day
  if(s.marketTerms!==undefined&&(!s.rosterBasic||s.marketTerms?.version!==1||!inRange(s.marketTerms.openingDay,s.rosterBasic.openingDay,day)||!inRange(s.marketTerms.firstDeal,0,x.deals?.length)||x.deals.slice(0,s.marketTerms.firstDeal).some(d=>d.day>s.marketTerms.openingDay)))fail();
  if(s.rosterBasic!==undefined&&(!s.clubBasic||s.rosterBasic?.version!==1||!inRange(s.rosterBasic.openingDay,x.openingDay,day)||!rosterOk(own(s).players)||!Array.isArray(s.rosterBasic.aiDeals)))fail();
  if(!s.squad||s.market||s.journey?.offers.length||x.version!==VERSION||!inRange(x.openingSeason,1,now)||!inRange(x.openingDay,1,day)||!inRange(x.serial,0,10000000)||!Array.isArray(x.free)||!Array.isArray(x.deals)||!Array.isArray(x.watch)||x.watch.length>WATCH||new Set(x.watch).size!==x.watch.length||!x.potential||!x.loanProfiles||!x.aiFunds||typeof x.aiFunds!=='object')fail();
+ if(x.assistantListing!==undefined&&(!s.managementBasic?.autoListing||windowAt(s)===null||!saleListed(s,x.assistantListing)||x.saleVeto?.includes(x.assistantListing)))fail();
+ if(x.saleVeto!==undefined&&(!wide(s)||windowAt(s)===null||!Array.isArray(x.saleVeto)||!x.saleVeto.length||x.saleVeto.length>MAX||
+   new Set(x.saleVeto).size!==x.saleVeto.length||x.saleVeto.some(id=>!saleListable(s,id))))fail();
  if(x.saleList!==undefined&&(!Array.isArray(x.saleList)||s.basicEdition!==1||x.saleList.length>MAX||new Set(x.saleList).size!==x.saleList.length||x.saleList.some(id=>typeof id!=='string'||!saleListable(s,id))||x.saleList.some((id,i)=>i>0&&x.saleList[i-1]>id)))fail();
  const free=new Set();for(const p of x.free){if(!p||typeof p.id!=='string'||!p.id.includes(':')||pids.has(p.id)||free.has(p.id)||typeof p.name!=='string'||!p.name||!ROLES.includes(p.role)||!inRange(p.age,17,36)||ATTR.some(k=>!inRange(p[k],15,95))||!Number.isFinite(p.energy)||p.energy<0||p.energy>100||p.apps!==0||p.goals!==0||p.minutes!==0)fail();free.add(p.id);}
  const recordOk=p=>p&&typeof p.id==='string'&&p.id.includes(':')&&typeof p.name==='string'&&!!p.name&&ROLES.includes(p.role)&&inRange(p.age,17,36)&&inRange(p.ability,15,95)&&[p.apps,p.minutes,p.goals].every(v=>integer(v)&&v>=0);
@@ -697,5 +753,5 @@ function validate(s,pids){if(!state(s))return;const x=state(s),now=season(s),day
  for(const [year,list] of bySeason)if(year<now){const ps=s.journey.history[year-1]?.players;if(!Array.isArray(ps)||ps.length!==sizeAt(s,year)+list.filter(d=>d.out).length||new Set(ps.map(p=>p.id)).size!==ps.length||list.filter(d=>d.out).some(d=>!ps.some(p=>JSON.stringify(p)===JSON.stringify(d.out))&&!ps.some(p=>p.id===d.out.id&&p.minutes===d.out.minutes&&p.goals===d.out.goals&&p.apps===d.out.apps)))fail();}
 }
 const windowStatus=s=>({window:windowAt(s),open:open(s)});
-return Object.freeze({VERSION,roster,resetPlayer,internationalRng,projectedRoster,globalOpeningCapital,enableWorldEvolution,validateWorldEvolution,evolutionBoundary,enableEvolution,evolutionCommand,acceptStandardOffer,confirmEvolution,advanceEvolution,validateEvolution,unifiedBoundary,enableUnifiedAccounts,scoutBoundary,scoutCommand,validateScouting,scouting,negotiationBoundary,enableNegotiation,feeChoices,wageChoices,feeAt,windowStatus,canExpand,enableAccounts,advanceAccounts,aiPayroll,aiBudgets,accountView,syncContracts,boundary,enable,rosterBoundary,enableRoster,termsBoundary,enableTerms,sizeAt,rolloverVacancies,rosterOk,aiWindow,command,view,validate,returnLoans,ageFree,newSeason,releaseExpired,departures,registeredFor,registrationLookup,activeLoan:(s,id)=>!!state(s)&&records(s).some(d=>d.kind==='loan'&&d.in?.id===id),value,salePrice,loanFee,saleListed,saleListable,MIN_RESALE_MINUTES,resale});
+return Object.freeze({VERSION,roster,resetPlayer,internationalRng,projectedRoster,globalOpeningCapital,enableWorldEvolution,validateWorldEvolution,evolutionBoundary,enableEvolution,evolutionCommand,acceptStandardOffer,confirmEvolution,advanceEvolution,validateEvolution,unifiedBoundary,enableUnifiedAccounts,scoutBoundary,scoutCommand,validateScouting,scouting,negotiationBoundary,enableNegotiation,feeChoices,wageChoices,feeAt,windowStatus,canExpand,enableAccounts,advanceAccounts,aiPayroll,aiBudgets,accountView,syncContracts,boundary,enable,rosterBoundary,enableRoster,termsBoundary,enableTerms,sizeAt,rolloverVacancies,rosterOk,aiWindow,command,view,validate,returnLoans,ageFree,newSeason,releaseExpired,departures,registeredFor,registrationLookup,activeLoan:(s,id)=>!!state(s)&&records(s).some(d=>d.kind==='loan'&&d.in?.id===id),value,salePrice,loanFee,saleListed,saleListable,listReserve,reserveCandidates,clearAssistantListing,MIN_RESALE_MINUTES,resale});
 });
