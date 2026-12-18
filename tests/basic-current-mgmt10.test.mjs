@@ -41,17 +41,25 @@ for(const version of [4,5])test('MGMT10 natural full squad, archive replay and v
  assert.equal(v.length,2);
  assert.equal(T.sizeAt(n,3),24);
  assert.equal(T.sizeAt(n,4,true),22);
- // Same seed, different transfer histories. Both have two vacancies before
- // selection. Only the legacy squad now has a qualifying automatic graduate.
- const expected=version===4?23:22;
- assert.equal(T.sizeAt(n,4),expected);
- assert.equal(C.user(n).players.length,expected);
+ // The seed now produces an eligible graduate on both calendars.
+ assert.equal(T.sizeAt(n,4),23);
+ assert.equal(C.user(n).players.length,23);
  assert.ok(T.rosterOk(C.user(n).players)&&T.canExpand(n));
- assert.equal(n.academy.promotions.filter(p=>p.season===4).length,expected-22);
+ assert.equal(n.academy.promotions.filter(p=>p.season===4).length,1);
  if(version===5){
-  assert.equal(C.academyPlan(n).reason,'quality');
-  const id=C.academy(n).players.find(p=>p.canPromote).player.id;
-  const promoted=C.commandCurrent(n,{type:'academy-promote',id});
+  // Separate the two freed slots from the assistant's assessment of this
+  // particular intake. Make the quality shortfall explicit and repeatable.
+  const paused=C.commandCurrent(s,{type:'management-delegate',task:'academy',enabled:false});
+  const waiting=advance(paused);
+  assert.equal(T.sizeAt(waiting,4),22);
+  for(const {player} of waiting.academy.players)
+   for(const k of ['pass','pace','defend','save','finish','stamina'])player[k]=15;
+  const held=delegate(C.unpack(C.pack(waiting)),'academy');
+  assert.equal(C.academyPlan(held).reason,'quality');
+  assert.equal(T.sizeAt(held,4),22);
+  assert.equal(C.user(held).players.length,22);
+  const id=C.academy(held).players.find(p=>p.canPromote).player.id;
+  const promoted=C.commandCurrent(held,{type:'academy-promote',id});
   assert.equal(T.sizeAt(promoted,4),23);
   assert.ok(T.canExpand(promoted));
   assert.ok(promoted.academy.promotions.some(p=>p.season===4&&p.id===id));
