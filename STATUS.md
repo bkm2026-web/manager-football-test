@@ -1,0 +1,33 @@
+# STATUS — Manager Fotbal / MF – Football World (branch Test)
+
+Document de stare, redactat din citirea repo-ului (fără rulare de teste).
+Dată: 2026-12-18.
+
+## Stare de livrare
+- Branch Test: candidat cu schimbări „Test only” (ultima intrare CHANGELOG: ROUTECX-02, 15.12.2026).
+- Producție (Prod): HOLD. Nu se publică și nu se face merge fără aprobarea proprietarului.
+- Regula de 3 (Basic / Medium / Advanced): normativ obligatoriu; etapele A–C implementate în Test, auditul D rămâne deschis.
+
+## Gate-uri deschise (din handover-uri)
+- Validare integrată și verificare fizică pe dispozitive pentru mai multe UCX / UAT / CX.
+- Calibrare externă pentru rata egalurilor, favoriți și avantajul de teren (vezi R25.10.16).
+- Audit de campionate persistente și acceptare pe staging, înainte de orice publicare.
+
+## Verificări
+- Comanda principală: `npm test` (check static + teste de bază).
+- Workflow-uri CI declanșate pe branch-ul Test: aeii-development, gscm-*, rule3-validation, worldlive-long-career.
+- mf-checks.yml a fost configurat pe `main`, branch inexistent în acest repo; a fost mutat pe `Test`.
+
+## Fișiere de intrare (păstrate intenționat)
+- `index.html` — intrarea principală.
+- `start.html` — alias identic pentru offline (inventar PWA în sw.js).
+- `start2917p1.html` — redirect pentru linkuri vechi; referit în sw.js și în testele de upgrade offline.
+- `index1.0.html` — prototipul original, arhivă cu chei localStorage separate.
+
+## Sursa motorului (engine.js) — împărțită în părți
+- `js/engine.js` este generat din `src/engine/parts/part-01.js … part-19.js` (ordinea din `MANIFEST.json`), prin concatenare exactă.
+- Fluxul de lucru: editezi o parte → `npm run engine:parts` (rescrie `js/engine.js`) → `npm test`. `npm test` rulează și `engine:parts:check`, care eșuează dacă părțile și `engine.js` diverg.
+- `src/engine/parts/INDEX.md` listează secțiunile și funcțiile fiecărei părți. Regenerare: `node scripts/engine-parts.mjs --index`.
+- Părțile sunt felii ale unui script clasic cu scope comun (nu module ES); `engine.js` livrat la runtime rămâne identic octet cu octet (SHA-256 53cd9d63…), deci `sw.js`, scripturile de audit și testele care citesc `js/engine.js` nu sunt afectate.
+- Blocul codec MF177 este în continuare generat din `src/engine/save-codec.js`; `engine-parts` îl re-aplică la build, deci există o singură sursă pentru el.
+- Pas următor posibil: extragerea treptată de module reale (economie, meci, calendar) — separat, cu teste de regresie pe fiecare.
