@@ -1,0 +1,3368 @@
+{
+  "all": {
+    "seasons": 60,
+    "fixtures": 13360,
+    "games": 1660,
+    "points": 3717,
+    "titles": 35,
+    "trades": 543,
+    "scenarios": [
+      {
+        "points": 3443,
+        "titles": 29
+      },
+      {
+        "points": 3377,
+        "titles": 26
+      },
+      {
+        "points": 2924,
+        "titles": 12
+      }
+    ],
+    "manager": {
+      "ovr": 80.79,
+      "energy": 98.6,
+      "condition": 1.045,
+      "sharpness": 96.016,
+      "homegrownPct": 2.229,
+      "u23Pct": 8.478,
+      "retained": 1321,
+      "improved": 967,
+      "meanGain": 2.157
+    },
+    "ai": {
+      "ovr": 79.378,
+      "energy": 94.692,
+      "condition": 1,
+      "sharpness": 70,
+      "homegrownPct": 61.874,
+      "u23Pct": 33.497,
+      "retained": 14207,
+      "improved": 0,
+      "meanGain": 0
+    },
+    "gap": 2.738,
+    "gapVsBest": -3.333,
+    "firstGap": 2.064,
+    "lastGap": 2.76,
+    "strongest": 25,
+    "topWithBest": 24,
+    "academy": {
+      "clubs": 830,
+      "upgrades": 18,
+      "atCap": 717
+    },
+    "targets": {
+      "n": 393,
+      "observed": 393,
+      "first": 374,
+      "ever": 387,
+      "regular": 372,
+      "games": 7972,
+      "starts": 7255,
+      "minutes": 627625,
+      "blocked": 242,
+      "missing": 0,
+      "startPct": 91.006,
+      "eligiblePct": 93.855,
+      "minutePct": 87.476
+    },
+    "categories": {
+      "domestic": {
+        "n": 237,
+        "observed": 237,
+        "first": 229,
+        "ever": 234,
+        "regular": 228,
+        "games": 5121,
+        "starts": 4698,
+        "minutes": 403065,
+        "blocked": 148,
+        "missing": 0,
+        "startPct": 91.74,
+        "eligiblePct": 94.47,
+        "minutePct": 87.454
+      },
+      "import": {
+        "n": 120,
+        "observed": 120,
+        "first": 112,
+        "ever": 118,
+        "regular": 111,
+        "games": 2196,
+        "starts": 1966,
+        "minutes": 173370,
+        "blocked": 76,
+        "missing": 0,
+        "startPct": 89.526,
+        "eligiblePct": 92.736,
+        "minutePct": 87.72
+      },
+      "free": {
+        "n": 36,
+        "observed": 36,
+        "first": 33,
+        "ever": 35,
+        "regular": 33,
+        "games": 655,
+        "starts": 591,
+        "minutes": 51190,
+        "blocked": 18,
+        "missing": 0,
+        "startPct": 90.229,
+        "eligiblePct": 92.779,
+        "minutePct": 86.836
+      },
+      "return": {
+        "n": 327,
+        "observed": 327,
+        "first": 2,
+        "ever": 69,
+        "regular": 1,
+        "games": 6901,
+        "starts": 199,
+        "minutes": 31575,
+        "blocked": 4,
+        "missing": 0,
+        "startPct": 2.884,
+        "eligiblePct": 2.885,
+        "minutePct": 5.084
+      },
+      "cover": {
+        "n": 37,
+        "observed": 37,
+        "first": 4,
+        "ever": 16,
+        "regular": 5,
+        "games": 869,
+        "starts": 137,
+        "minutes": 14310,
+        "blocked": 5,
+        "missing": 0,
+        "startPct": 15.765,
+        "eligiblePct": 15.856,
+        "minutePct": 18.297
+      },
+      "sale": {
+        "n": 2,
+        "observed": 2,
+        "first": 1,
+        "ever": 1,
+        "regular": 1,
+        "games": 18,
+        "starts": 8,
+        "minutes": 720,
+        "blocked": 0,
+        "missing": 0,
+        "startPct": 44.444,
+        "eligiblePct": 44.444,
+        "minutePct": 44.444
+      },
+      "manager": {
+        "n": 80,
+        "observed": 80,
+        "first": 80,
+        "ever": 80,
+        "regular": 80,
+        "games": 1874,
+        "starts": 1808,
+        "minutes": 158590,
+        "blocked": 63,
+        "missing": 0,
+        "startPct": 96.478,
+        "eligiblePct": 99.834,
+        "minutePct": 94.029
+      }
+    },
+    "roles": {
+      "GK": {
+        "n": 52,
+        "observed": 52,
+        "first": 52,
+        "ever": 52,
+        "regular": 52,
+        "games": 1111,
+        "starts": 1027,
+        "minutes": 90940,
+        "blocked": 43,
+        "missing": 0,
+        "startPct": 92.439,
+        "eligiblePct": 96.161,
+        "minutePct": 90.949
+      },
+      "DEF": {
+        "n": 114,
+        "observed": 114,
+        "first": 110,
+        "ever": 114,
+        "regular": 110,
+        "games": 2215,
+        "starts": 2095,
+        "minutes": 180130,
+        "blocked": 60,
+        "missing": 0,
+        "startPct": 94.582,
+        "eligiblePct": 97.216,
+        "minutePct": 90.359
+      },
+      "MID": {
+        "n": 142,
+        "observed": 142,
+        "first": 142,
+        "ever": 142,
+        "regular": 142,
+        "games": 3010,
+        "starts": 2894,
+        "minutes": 247595,
+        "blocked": 94,
+        "missing": 0,
+        "startPct": 96.146,
+        "eligiblePct": 99.246,
+        "minutePct": 91.397
+      },
+      "FWD": {
+        "n": 85,
+        "observed": 85,
+        "first": 70,
+        "ever": 79,
+        "regular": 68,
+        "games": 1636,
+        "starts": 1239,
+        "minutes": 108960,
+        "blocked": 45,
+        "missing": 0,
+        "startPct": 75.733,
+        "eligiblePct": 77.876,
+        "minutePct": 74.002
+      }
+    }
+  },
+  "d1": {
+    "seasons": 48,
+    "fixtures": 11280,
+    "games": 1364,
+    "points": 3247,
+    "titles": 35,
+    "trades": 435,
+    "scenarios": [
+      {
+        "points": 2994,
+        "titles": 29
+      },
+      {
+        "points": 2932,
+        "titles": 26
+      },
+      {
+        "points": 2533,
+        "titles": 12
+      }
+    ],
+    "manager": {
+      "ovr": 84.569,
+      "energy": 98.636,
+      "condition": 1.048,
+      "sharpness": 96.072,
+      "homegrownPct": 1.193,
+      "u23Pct": 6.558,
+      "retained": 1066,
+      "improved": 769,
+      "meanGain": 2.134
+    },
+    "ai": {
+      "ovr": 81.785,
+      "energy": 95.157,
+      "condition": 1,
+      "sharpness": 70,
+      "homegrownPct": 62.763,
+      "u23Pct": 33.918,
+      "retained": 11690,
+      "improved": 0,
+      "meanGain": 0
+    },
+    "gap": 3.953,
+    "gapVsBest": -2.135,
+    "firstGap": 3.301,
+    "lastGap": 3.928,
+    "strongest": 25,
+    "topWithBest": 24,
+    "academy": {
+      "clubs": 682,
+      "upgrades": 9,
+      "atCap": 638
+    },
+    "targets": {
+      "n": 311,
+      "observed": 311,
+      "first": 298,
+      "ever": 307,
+      "regular": 297,
+      "games": 6560,
+      "starts": 6004,
+      "minutes": 518730,
+      "blocked": 209,
+      "missing": 0,
+      "startPct": 91.524,
+      "eligiblePct": 94.536,
+      "minutePct": 87.861
+    },
+    "categories": {
+      "domestic": {
+        "n": 189,
+        "observed": 189,
+        "first": 185,
+        "ever": 187,
+        "regular": 184,
+        "games": 4249,
+        "starts": 3920,
+        "minutes": 335815,
+        "blocked": 131,
+        "missing": 0,
+        "startPct": 92.257,
+        "eligiblePct": 95.192,
+        "minutePct": 87.815
+      },
+      "import": {
+        "n": 96,
+        "observed": 96,
+        "first": 89,
+        "ever": 95,
+        "regular": 89,
+        "games": 1812,
+        "starts": 1626,
+        "minutes": 143305,
+        "blocked": 65,
+        "missing": 0,
+        "startPct": 89.735,
+        "eligiblePct": 93.074,
+        "minutePct": 87.874
+      },
+      "free": {
+        "n": 26,
+        "observed": 26,
+        "first": 24,
+        "ever": 25,
+        "regular": 24,
+        "games": 499,
+        "starts": 458,
+        "minutes": 39610,
+        "blocked": 13,
+        "missing": 0,
+        "startPct": 91.784,
+        "eligiblePct": 94.239,
+        "minutePct": 88.199
+      },
+      "return": {
+        "n": 265,
+        "observed": 265,
+        "first": 2,
+        "ever": 62,
+        "regular": 1,
+        "games": 5763,
+        "starts": 186,
+        "minutes": 28930,
+        "blocked": 4,
+        "missing": 0,
+        "startPct": 3.227,
+        "eligiblePct": 3.23,
+        "minutePct": 5.578
+      },
+      "cover": {
+        "n": 36,
+        "observed": 36,
+        "first": 3,
+        "ever": 15,
+        "regular": 4,
+        "games": 848,
+        "starts": 116,
+        "minutes": 12495,
+        "blocked": 5,
+        "missing": 0,
+        "startPct": 13.679,
+        "eligiblePct": 13.76,
+        "minutePct": 16.372
+      },
+      "sale": {
+        "n": 0,
+        "observed": 0,
+        "first": 0,
+        "ever": 0,
+        "regular": 0,
+        "games": 0,
+        "starts": 0,
+        "minutes": 0,
+        "blocked": 0,
+        "missing": 0,
+        "startPct": null,
+        "eligiblePct": null,
+        "minutePct": null
+      },
+      "manager": {
+        "n": 66,
+        "observed": 66,
+        "first": 66,
+        "ever": 66,
+        "regular": 66,
+        "games": 1570,
+        "starts": 1516,
+        "minutes": 132650,
+        "blocked": 54,
+        "missing": 0,
+        "startPct": 96.561,
+        "eligiblePct": 100,
+        "minutePct": 93.878
+      }
+    },
+    "roles": {
+      "GK": {
+        "n": 45,
+        "observed": 45,
+        "first": 45,
+        "ever": 45,
+        "regular": 45,
+        "games": 969,
+        "starts": 896,
+        "minutes": 79550,
+        "blocked": 38,
+        "missing": 0,
+        "startPct": 92.466,
+        "eligiblePct": 96.241,
+        "minutePct": 91.217
+      },
+      "DEF": {
+        "n": 91,
+        "observed": 91,
+        "first": 89,
+        "ever": 91,
+        "regular": 89,
+        "games": 1851,
+        "starts": 1761,
+        "minutes": 151130,
+        "blocked": 52,
+        "missing": 0,
+        "startPct": 95.138,
+        "eligiblePct": 97.888,
+        "minutePct": 90.72
+      },
+      "MID": {
+        "n": 112,
+        "observed": 112,
+        "first": 112,
+        "ever": 112,
+        "regular": 112,
+        "games": 2467,
+        "starts": 2369,
+        "minutes": 202315,
+        "blocked": 78,
+        "missing": 0,
+        "startPct": 96.028,
+        "eligiblePct": 99.163,
+        "minutePct": 91.121
+      },
+      "FWD": {
+        "n": 63,
+        "observed": 63,
+        "first": 52,
+        "ever": 59,
+        "regular": 51,
+        "games": 1273,
+        "starts": 978,
+        "minutes": 85735,
+        "blocked": 41,
+        "missing": 0,
+        "startPct": 76.826,
+        "eligiblePct": 79.383,
+        "minutePct": 74.832
+      }
+    }
+  },
+  "byCountry": {
+    "ROU": {
+      "all": {
+        "seasons": 10,
+        "games": 300,
+        "titles": 5,
+        "gap": -2.271,
+        "gapVsBest": -7.707,
+        "targets": {
+          "n": 68,
+          "observed": 68,
+          "first": 65,
+          "ever": 67,
+          "regular": 64,
+          "games": 1462,
+          "starts": 1277,
+          "minutes": 110880,
+          "blocked": 40,
+          "missing": 0,
+          "startPct": 87.346,
+          "eligiblePct": 89.803,
+          "minutePct": 84.268
+        },
+        "scenarios": [
+          4,
+          1,
+          0
+        ]
+      },
+      "d1": {
+        "seasons": 10,
+        "games": 300,
+        "titles": 5,
+        "gap": -2.271,
+        "gapVsBest": -7.707,
+        "targets": {
+          "n": 68,
+          "observed": 68,
+          "first": 65,
+          "ever": 67,
+          "regular": 64,
+          "games": 1462,
+          "starts": 1277,
+          "minutes": 110880,
+          "blocked": 40,
+          "missing": 0,
+          "startPct": 87.346,
+          "eligiblePct": 89.803,
+          "minutePct": 84.268
+        },
+        "scenarios": [
+          4,
+          1,
+          0
+        ]
+      }
+    },
+    "ENG": {
+      "all": {
+        "seasons": 10,
+        "games": 220,
+        "titles": 0,
+        "gap": -3.106,
+        "gapVsBest": -9.283,
+        "targets": {
+          "n": 68,
+          "observed": 68,
+          "first": 64,
+          "ever": 66,
+          "regular": 63,
+          "games": 1024,
+          "starts": 925,
+          "minutes": 79150,
+          "blocked": 23,
+          "missing": 0,
+          "startPct": 90.332,
+          "eligiblePct": 92.408,
+          "minutePct": 85.883
+        },
+        "scenarios": [
+          0,
+          0,
+          0
+        ]
+      },
+      "d1": {
+        "seasons": 0,
+        "games": 0,
+        "titles": 0,
+        "gap": null,
+        "gapVsBest": null,
+        "targets": {
+          "n": 0,
+          "observed": 0,
+          "first": 0,
+          "ever": 0,
+          "regular": 0,
+          "games": 0,
+          "starts": 0,
+          "minutes": 0,
+          "blocked": 0,
+          "missing": 0,
+          "startPct": null,
+          "eligiblePct": null,
+          "minutePct": null
+        },
+        "scenarios": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "BRA": {
+      "all": {
+        "seasons": 10,
+        "games": 380,
+        "titles": 2,
+        "gap": -2.058,
+        "gapVsBest": -8.371,
+        "targets": {
+          "n": 70,
+          "observed": 70,
+          "first": 66,
+          "ever": 70,
+          "regular": 66,
+          "games": 1940,
+          "starts": 1739,
+          "minutes": 151580,
+          "blocked": 72,
+          "missing": 0,
+          "startPct": 89.639,
+          "eligiblePct": 93.094,
+          "minutePct": 86.816
+        },
+        "scenarios": [
+          0,
+          0,
+          0
+        ]
+      },
+      "d1": {
+        "seasons": 8,
+        "games": 304,
+        "titles": 2,
+        "gap": -3.277,
+        "gapVsBest": -9.876,
+        "targets": {
+          "n": 56,
+          "observed": 56,
+          "first": 54,
+          "ever": 56,
+          "regular": 54,
+          "games": 1552,
+          "starts": 1413,
+          "minutes": 121835,
+          "blocked": 62,
+          "missing": 0,
+          "startPct": 91.044,
+          "eligiblePct": 94.832,
+          "minutePct": 87.224
+        },
+        "scenarios": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "JPN": {
+      "all": {
+        "seasons": 10,
+        "games": 380,
+        "titles": 10,
+        "gap": 8.031,
+        "gapVsBest": 1.948,
+        "targets": {
+          "n": 70,
+          "observed": 70,
+          "first": 70,
+          "ever": 70,
+          "regular": 70,
+          "games": 1940,
+          "starts": 1849,
+          "minutes": 159380,
+          "blocked": 67,
+          "missing": 0,
+          "startPct": 95.309,
+          "eligiblePct": 98.719,
+          "minutePct": 91.283
+        },
+        "scenarios": [
+          10,
+          10,
+          5
+        ]
+      },
+      "d1": {
+        "seasons": 10,
+        "games": 380,
+        "titles": 10,
+        "gap": 8.031,
+        "gapVsBest": 1.948,
+        "targets": {
+          "n": 70,
+          "observed": 70,
+          "first": 70,
+          "ever": 70,
+          "regular": 70,
+          "games": 1940,
+          "starts": 1849,
+          "minutes": 159380,
+          "blocked": 67,
+          "missing": 0,
+          "startPct": 95.309,
+          "eligiblePct": 98.719,
+          "minutePct": 91.283
+        },
+        "scenarios": [
+          10,
+          10,
+          5
+        ]
+      }
+    },
+    "DEN": {
+      "all": {
+        "seasons": 10,
+        "games": 220,
+        "titles": 9,
+        "gap": 7.067,
+        "gapVsBest": 0.055,
+        "targets": {
+          "n": 64,
+          "observed": 64,
+          "first": 60,
+          "ever": 63,
+          "regular": 60,
+          "games": 992,
+          "starts": 911,
+          "minutes": 79840,
+          "blocked": 24,
+          "missing": 0,
+          "startPct": 91.835,
+          "eligiblePct": 94.112,
+          "minutePct": 89.427
+        },
+        "scenarios": [
+          8,
+          7,
+          2
+        ]
+      },
+      "d1": {
+        "seasons": 10,
+        "games": 220,
+        "titles": 9,
+        "gap": 7.067,
+        "gapVsBest": 0.055,
+        "targets": {
+          "n": 64,
+          "observed": 64,
+          "first": 60,
+          "ever": 63,
+          "regular": 60,
+          "games": 992,
+          "starts": 911,
+          "minutes": 79840,
+          "blocked": 24,
+          "missing": 0,
+          "startPct": 91.835,
+          "eligiblePct": 94.112,
+          "minutePct": 89.427
+        },
+        "scenarios": [
+          8,
+          7,
+          2
+        ]
+      }
+    },
+    "CAN": {
+      "all": {
+        "seasons": 10,
+        "games": 160,
+        "titles": 9,
+        "gap": 8.768,
+        "gapVsBest": 3.358,
+        "targets": {
+          "n": 53,
+          "observed": 53,
+          "first": 49,
+          "ever": 51,
+          "regular": 49,
+          "games": 614,
+          "starts": 554,
+          "minutes": 46795,
+          "blocked": 16,
+          "missing": 0,
+          "startPct": 90.228,
+          "eligiblePct": 92.642,
+          "minutePct": 84.682
+        },
+        "scenarios": [
+          7,
+          8,
+          5
+        ]
+      },
+      "d1": {
+        "seasons": 10,
+        "games": 160,
+        "titles": 9,
+        "gap": 8.768,
+        "gapVsBest": 3.358,
+        "targets": {
+          "n": 53,
+          "observed": 53,
+          "first": 49,
+          "ever": 51,
+          "regular": 49,
+          "games": 614,
+          "starts": 554,
+          "minutes": 46795,
+          "blocked": 16,
+          "missing": 0,
+          "startPct": 90.228,
+          "eligiblePct": 92.642,
+          "minutePct": 84.682
+        },
+        "scenarios": [
+          7,
+          8,
+          5
+        ]
+      }
+    }
+  },
+  "byYear": {
+    "11": {
+      "seasons": 9,
+      "games": 250,
+      "titles": 4,
+      "gap": 4.143,
+      "gapVsBest": -2.14,
+      "targets": {
+        "n": 59,
+        "observed": 59,
+        "first": 55,
+        "ever": 59,
+        "regular": 54,
+        "games": 1216,
+        "starts": 1061,
+        "minutes": 92735,
+        "blocked": 39,
+        "missing": 0,
+        "startPct": 87.253,
+        "eligiblePct": 90.144,
+        "minutePct": 84.736
+      },
+      "scenarios": [
+        5,
+        5,
+        2
+      ]
+    },
+    "12": {
+      "seasons": 9,
+      "games": 250,
+      "titles": 7,
+      "gap": 4.583,
+      "gapVsBest": -1.517,
+      "targets": {
+        "n": 56,
+        "observed": 56,
+        "first": 55,
+        "ever": 55,
+        "regular": 55,
+        "games": 1160,
+        "starts": 1074,
+        "minutes": 93685,
+        "blocked": 40,
+        "missing": 0,
+        "startPct": 92.586,
+        "eligiblePct": 95.893,
+        "minutePct": 89.737
+      },
+      "scenarios": [
+        6,
+        4,
+        2
+      ]
+    },
+    "13": {
+      "seasons": 10,
+      "games": 288,
+      "titles": 7,
+      "gap": 3.325,
+      "gapVsBest": -2.965,
+      "targets": {
+        "n": 67,
+        "observed": 67,
+        "first": 65,
+        "ever": 66,
+        "regular": 65,
+        "games": 1419,
+        "starts": 1325,
+        "minutes": 113495,
+        "blocked": 49,
+        "missing": 0,
+        "startPct": 93.376,
+        "eligiblePct": 96.715,
+        "minutePct": 88.869
+      },
+      "scenarios": [
+        5,
+        6,
+        2
+      ]
+    },
+    "14": {
+      "seasons": 10,
+      "games": 288,
+      "titles": 8,
+      "gap": 3.878,
+      "gapVsBest": -2.324,
+      "targets": {
+        "n": 66,
+        "observed": 66,
+        "first": 63,
+        "ever": 65,
+        "regular": 63,
+        "games": 1405,
+        "starts": 1285,
+        "minutes": 109800,
+        "blocked": 36,
+        "missing": 0,
+        "startPct": 91.459,
+        "eligiblePct": 93.864,
+        "minutePct": 86.833
+      },
+      "scenarios": [
+        8,
+        7,
+        3
+      ]
+    },
+    "15": {
+      "seasons": 10,
+      "games": 288,
+      "titles": 9,
+      "gap": 3.916,
+      "gapVsBest": -1.667,
+      "targets": {
+        "n": 63,
+        "observed": 63,
+        "first": 60,
+        "ever": 62,
+        "regular": 60,
+        "games": 1360,
+        "starts": 1259,
+        "minutes": 109015,
+        "blocked": 45,
+        "missing": 0,
+        "startPct": 92.574,
+        "eligiblePct": 95.741,
+        "minutePct": 89.065
+      },
+      "scenarios": [
+        5,
+        4,
+        3
+      ]
+    }
+  },
+  "managerLevels": [
+    {
+      "stadium": 1,
+      "academy": 1,
+      "training": 1,
+      "medical": 1,
+      "coach": 0,
+      "physio": 0,
+      "scout": 0
+    }
+  ],
+  "seasons": [
+    {
+      "key": "ROU42",
+      "year": 11,
+      "tier": 1,
+      "rank": 2,
+      "points": 58,
+      "gap": -2.59,
+      "firstGap": -3.8,
+      "lastGap": -0.72,
+      "gapVsBest": -9.31,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 150,
+        "starts": 131,
+        "minutes": 11230,
+        "blocked": 11,
+        "missing": 0,
+        "startPct": 87.333,
+        "eligiblePct": 94.245,
+        "minutePct": 83.185
+      },
+      "scenarios": [
+        {
+          "rank": 2,
+          "points": 58
+        },
+        {
+          "rank": 4,
+          "points": 54
+        },
+        {
+          "rank": 10,
+          "points": 40
+        }
+      ]
+    },
+    {
+      "key": "ROU42",
+      "year": 12,
+      "tier": 1,
+      "rank": 4,
+      "points": 55,
+      "gap": -0.48,
+      "firstGap": -2.17,
+      "lastGap": -0.34,
+      "gapVsBest": -6.82,
+      "targets": {
+        "n": 6,
+        "observed": 6,
+        "first": 6,
+        "ever": 6,
+        "regular": 6,
+        "games": 124,
+        "starts": 107,
+        "minutes": 9640,
+        "blocked": 3,
+        "missing": 0,
+        "startPct": 86.29,
+        "eligiblePct": 88.43,
+        "minutePct": 86.38
+      },
+      "scenarios": [
+        {
+          "rank": 4,
+          "points": 51
+        },
+        {
+          "rank": 8,
+          "points": 47
+        },
+        {
+          "rank": 9,
+          "points": 47
+        }
+      ]
+    },
+    {
+      "key": "ROU42",
+      "year": 13,
+      "tier": 1,
+      "rank": 1,
+      "points": 66,
+      "gap": -0.4,
+      "firstGap": -0.49,
+      "lastGap": -0.09,
+      "gapVsBest": -6.81,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 6,
+        "ever": 6,
+        "regular": 6,
+        "games": 150,
+        "starts": 136,
+        "minutes": 12350,
+        "blocked": 1,
+        "missing": 0,
+        "startPct": 90.667,
+        "eligiblePct": 91.275,
+        "minutePct": 91.481
+      },
+      "scenarios": [
+        {
+          "rank": 3,
+          "points": 58
+        },
+        {
+          "rank": 5,
+          "points": 47
+        },
+        {
+          "rank": 12,
+          "points": 35
+        }
+      ]
+    },
+    {
+      "key": "ROU42",
+      "year": 14,
+      "tier": 1,
+      "rank": 1,
+      "points": 58,
+      "gap": -1.18,
+      "firstGap": -0.71,
+      "lastGap": -0.7,
+      "gapVsBest": -6.34,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 6,
+        "ever": 7,
+        "regular": 6,
+        "games": 150,
+        "starts": 121,
+        "minutes": 9940,
+        "blocked": 4,
+        "missing": 0,
+        "startPct": 80.667,
+        "eligiblePct": 82.877,
+        "minutePct": 73.63
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 60
+        },
+        {
+          "rank": 4,
+          "points": 53
+        },
+        {
+          "rank": 7,
+          "points": 45
+        }
+      ]
+    },
+    {
+      "key": "ROU42",
+      "year": 15,
+      "tier": 1,
+      "rank": 1,
+      "points": 66,
+      "gap": -0.93,
+      "firstGap": -3.91,
+      "lastGap": -0.86,
+      "gapVsBest": -5.86,
+      "targets": {
+        "n": 6,
+        "observed": 6,
+        "first": 5,
+        "ever": 6,
+        "regular": 5,
+        "games": 138,
+        "starts": 119,
+        "minutes": 10265,
+        "blocked": 0,
+        "missing": 0,
+        "startPct": 86.232,
+        "eligiblePct": 86.232,
+        "minutePct": 82.649
+      },
+      "scenarios": [
+        {
+          "rank": 8,
+          "points": 44
+        },
+        {
+          "rank": 3,
+          "points": 53
+        },
+        {
+          "rank": 4,
+          "points": 50
+        }
+      ]
+    },
+    {
+      "key": "ROU123",
+      "year": 11,
+      "tier": 1,
+      "rank": 2,
+      "points": 61,
+      "gap": -3.52,
+      "firstGap": -5.92,
+      "lastGap": -4.36,
+      "gapVsBest": -8.6,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 6,
+        "games": 150,
+        "starts": 117,
+        "minutes": 10515,
+        "blocked": 7,
+        "missing": 0,
+        "startPct": 78,
+        "eligiblePct": 81.818,
+        "minutePct": 77.889
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 64
+        },
+        {
+          "rank": 2,
+          "points": 57
+        },
+        {
+          "rank": 9,
+          "points": 43
+        }
+      ]
+    },
+    {
+      "key": "ROU123",
+      "year": 12,
+      "tier": 1,
+      "rank": 1,
+      "points": 68,
+      "gap": -2.16,
+      "firstGap": -5.29,
+      "lastGap": -0.69,
+      "gapVsBest": -7.69,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 150,
+        "starts": 138,
+        "minutes": 12045,
+        "blocked": 4,
+        "missing": 0,
+        "startPct": 92,
+        "eligiblePct": 94.521,
+        "minutePct": 89.222
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 63
+        },
+        {
+          "rank": 5,
+          "points": 53
+        },
+        {
+          "rank": 4,
+          "points": 53
+        }
+      ]
+    },
+    {
+      "key": "ROU123",
+      "year": 13,
+      "tier": 1,
+      "rank": 7,
+      "points": 49,
+      "gap": -5.09,
+      "firstGap": -4.5,
+      "lastGap": -4.41,
+      "gapVsBest": -9.74,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 150,
+        "starts": 129,
+        "minutes": 10915,
+        "blocked": 4,
+        "missing": 0,
+        "startPct": 86,
+        "eligiblePct": 88.356,
+        "minutePct": 80.852
+      },
+      "scenarios": [
+        {
+          "rank": 3,
+          "points": 57
+        },
+        {
+          "rank": 8,
+          "points": 47
+        },
+        {
+          "rank": 13,
+          "points": 30
+        }
+      ]
+    },
+    {
+      "key": "ROU123",
+      "year": 14,
+      "tier": 1,
+      "rank": 2,
+      "points": 62,
+      "gap": -3.63,
+      "firstGap": -4.72,
+      "lastGap": -4.52,
+      "gapVsBest": -8.75,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 150,
+        "starts": 146,
+        "minutes": 12505,
+        "blocked": 4,
+        "missing": 0,
+        "startPct": 97.333,
+        "eligiblePct": 100,
+        "minutePct": 92.63
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 68
+        },
+        {
+          "rank": 1,
+          "points": 63
+        },
+        {
+          "rank": 8,
+          "points": 47
+        }
+      ]
+    },
+    {
+      "key": "ROU123",
+      "year": 15,
+      "tier": 1,
+      "rank": 1,
+      "points": 71,
+      "gap": -2.72,
+      "firstGap": -3.72,
+      "lastGap": -2.38,
+      "gapVsBest": -7.14,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 150,
+        "starts": 133,
+        "minutes": 11475,
+        "blocked": 2,
+        "missing": 0,
+        "startPct": 88.667,
+        "eligiblePct": 89.865,
+        "minutePct": 85
+      },
+      "scenarios": [
+        {
+          "rank": 2,
+          "points": 59
+        },
+        {
+          "rank": 2,
+          "points": 64
+        },
+        {
+          "rank": 3,
+          "points": 54
+        }
+      ]
+    },
+    {
+      "key": "ENG42",
+      "year": 11,
+      "tier": 4,
+      "rank": 7,
+      "points": 29,
+      "gap": -4.56,
+      "firstGap": -5.49,
+      "lastGap": -4.6,
+      "gapVsBest": -9.17,
+      "targets": {
+        "n": 6,
+        "observed": 6,
+        "first": 5,
+        "ever": 6,
+        "regular": 5,
+        "games": 88,
+        "starts": 73,
+        "minutes": 6650,
+        "blocked": 3,
+        "missing": 0,
+        "startPct": 82.955,
+        "eligiblePct": 85.882,
+        "minutePct": 83.965
+      },
+      "scenarios": [
+        {
+          "rank": 9,
+          "points": 21
+        },
+        {
+          "rank": 3,
+          "points": 34
+        },
+        {
+          "rank": 3,
+          "points": 34
+        }
+      ]
+    },
+    {
+      "key": "ENG42",
+      "year": 12,
+      "tier": 4,
+      "rank": 12,
+      "points": 13,
+      "gap": -6.27,
+      "firstGap": -7.02,
+      "lastGap": -6.28,
+      "gapVsBest": -12.08,
+      "targets": {
+        "n": 6,
+        "observed": 6,
+        "first": 6,
+        "ever": 6,
+        "regular": 6,
+        "games": 88,
+        "starts": 85,
+        "minutes": 7370,
+        "blocked": 3,
+        "missing": 0,
+        "startPct": 96.591,
+        "eligiblePct": 100,
+        "minutePct": 93.056
+      },
+      "scenarios": [
+        {
+          "rank": 9,
+          "points": 24
+        },
+        {
+          "rank": 11,
+          "points": 17
+        },
+        {
+          "rank": 9,
+          "points": 21
+        }
+      ]
+    },
+    {
+      "key": "ENG42",
+      "year": 13,
+      "tier": 5,
+      "rank": 1,
+      "points": 59,
+      "gap": 2.42,
+      "firstGap": 1.58,
+      "lastGap": 2.65,
+      "gapVsBest": -3.33,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 6,
+        "ever": 6,
+        "regular": 6,
+        "games": 106,
+        "starts": 85,
+        "minutes": 7120,
+        "blocked": 2,
+        "missing": 0,
+        "startPct": 80.189,
+        "eligiblePct": 81.731,
+        "minutePct": 74.633
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 44
+        },
+        {
+          "rank": 1,
+          "points": 46
+        },
+        {
+          "rank": 3,
+          "points": 38
+        }
+      ]
+    },
+    {
+      "key": "ENG42",
+      "year": 14,
+      "tier": 4,
+      "rank": 8,
+      "points": 26,
+      "gap": -5.94,
+      "firstGap": -6.96,
+      "lastGap": -6.61,
+      "gapVsBest": -10.43,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 106,
+        "starts": 105,
+        "minutes": 8865,
+        "blocked": 1,
+        "missing": 0,
+        "startPct": 99.057,
+        "eligiblePct": 100,
+        "minutePct": 92.925
+      },
+      "scenarios": [
+        {
+          "rank": 10,
+          "points": 21
+        },
+        {
+          "rank": 7,
+          "points": 29
+        },
+        {
+          "rank": 10,
+          "points": 19
+        }
+      ]
+    },
+    {
+      "key": "ENG42",
+      "year": 15,
+      "tier": 4,
+      "rank": 9,
+      "points": 26,
+      "gap": -4.71,
+      "firstGap": -4.94,
+      "lastGap": -4.26,
+      "gapVsBest": -10.76,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 106,
+        "starts": 101,
+        "minutes": 8295,
+        "blocked": 1,
+        "missing": 0,
+        "startPct": 95.283,
+        "eligiblePct": 96.19,
+        "minutePct": 86.95
+      },
+      "scenarios": [
+        {
+          "rank": 9,
+          "points": 25
+        },
+        {
+          "rank": 10,
+          "points": 20
+        },
+        {
+          "rank": 10,
+          "points": 21
+        }
+      ]
+    },
+    {
+      "key": "ENG123",
+      "year": 11,
+      "tier": 5,
+      "rank": 7,
+      "points": 33,
+      "gap": -3.02,
+      "firstGap": -3.28,
+      "lastGap": -2.67,
+      "gapVsBest": -8.44,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 5,
+        "ever": 6,
+        "regular": 5,
+        "games": 106,
+        "starts": 80,
+        "minutes": 6895,
+        "blocked": 2,
+        "missing": 0,
+        "startPct": 75.472,
+        "eligiblePct": 76.923,
+        "minutePct": 72.275
+      },
+      "scenarios": [
+        {
+          "rank": 8,
+          "points": 29
+        },
+        {
+          "rank": 10,
+          "points": 22
+        },
+        {
+          "rank": 11,
+          "points": 18
+        }
+      ]
+    },
+    {
+      "key": "ENG123",
+      "year": 12,
+      "tier": 5,
+      "rank": 6,
+      "points": 33,
+      "gap": -2.42,
+      "firstGap": -3.22,
+      "lastGap": -2.1,
+      "gapVsBest": -8.82,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 106,
+        "starts": 103,
+        "minutes": 8630,
+        "blocked": 1,
+        "missing": 0,
+        "startPct": 97.17,
+        "eligiblePct": 98.095,
+        "minutePct": 90.461
+      },
+      "scenarios": [
+        {
+          "rank": 4,
+          "points": 33
+        },
+        {
+          "rank": 4,
+          "points": 38
+        },
+        {
+          "rank": 9,
+          "points": 28
+        }
+      ]
+    },
+    {
+      "key": "ENG123",
+      "year": 13,
+      "tier": 5,
+      "rank": 7,
+      "points": 31,
+      "gap": -3.55,
+      "firstGap": -4.28,
+      "lastGap": -3.37,
+      "gapVsBest": -11,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 106,
+        "starts": 102,
+        "minutes": 8380,
+        "blocked": 4,
+        "missing": 0,
+        "startPct": 96.226,
+        "eligiblePct": 100,
+        "minutePct": 87.841
+      },
+      "scenarios": [
+        {
+          "rank": 7,
+          "points": 33
+        },
+        {
+          "rank": 9,
+          "points": 22
+        },
+        {
+          "rank": 9,
+          "points": 22
+        }
+      ]
+    },
+    {
+      "key": "ENG123",
+      "year": 14,
+      "tier": 5,
+      "rank": 3,
+      "points": 41,
+      "gap": -2.04,
+      "firstGap": -2.96,
+      "lastGap": -1.71,
+      "gapVsBest": -11.95,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 6,
+        "games": 106,
+        "starts": 89,
+        "minutes": 8000,
+        "blocked": 2,
+        "missing": 0,
+        "startPct": 83.962,
+        "eligiblePct": 85.577,
+        "minutePct": 83.857
+      },
+      "scenarios": [
+        {
+          "rank": 2,
+          "points": 42
+        },
+        {
+          "rank": 2,
+          "points": 45
+        },
+        {
+          "rank": 3,
+          "points": 39
+        }
+      ]
+    },
+    {
+      "key": "ENG123",
+      "year": 15,
+      "tier": 5,
+      "rank": 9,
+      "points": 26,
+      "gap": -0.97,
+      "firstGap": -1.76,
+      "lastGap": -0.6,
+      "gapVsBest": -6.86,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 106,
+        "starts": 102,
+        "minutes": 8945,
+        "blocked": 4,
+        "missing": 0,
+        "startPct": 96.226,
+        "eligiblePct": 100,
+        "minutePct": 93.763
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 39
+        },
+        {
+          "rank": 9,
+          "points": 27
+        },
+        {
+          "rank": 10,
+          "points": 23
+        }
+      ]
+    },
+    {
+      "key": "BRA42",
+      "year": 11,
+      "tier": 1,
+      "rank": 4,
+      "points": 72,
+      "gap": -2.94,
+      "firstGap": -3.92,
+      "lastGap": -1.88,
+      "gapVsBest": -10.01,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 6,
+        "ever": 7,
+        "regular": 6,
+        "games": 194,
+        "starts": 152,
+        "minutes": 13360,
+        "blocked": 7,
+        "missing": 0,
+        "startPct": 78.351,
+        "eligiblePct": 81.283,
+        "minutePct": 76.518
+      },
+      "scenarios": [
+        {
+          "rank": 5,
+          "points": 71
+        },
+        {
+          "rank": 8,
+          "points": 58
+        },
+        {
+          "rank": 10,
+          "points": 49
+        }
+      ]
+    },
+    {
+      "key": "BRA42",
+      "year": 12,
+      "tier": 1,
+      "rank": 2,
+      "points": 86,
+      "gap": -2.56,
+      "firstGap": -3.77,
+      "lastGap": -2.01,
+      "gapVsBest": -8.7,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 194,
+        "starts": 181,
+        "minutes": 15575,
+        "blocked": 10,
+        "missing": 0,
+        "startPct": 93.299,
+        "eligiblePct": 98.37,
+        "minutePct": 89.204
+      },
+      "scenarios": [
+        {
+          "rank": 5,
+          "points": 63
+        },
+        {
+          "rank": 5,
+          "points": 66
+        },
+        {
+          "rank": 5,
+          "points": 64
+        }
+      ]
+    },
+    {
+      "key": "BRA42",
+      "year": 13,
+      "tier": 1,
+      "rank": 2,
+      "points": 86,
+      "gap": -2.11,
+      "firstGap": -2.3,
+      "lastGap": -4.48,
+      "gapVsBest": -8.27,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 194,
+        "starts": 188,
+        "minutes": 16225,
+        "blocked": 3,
+        "missing": 0,
+        "startPct": 96.907,
+        "eligiblePct": 98.429,
+        "minutePct": 92.927
+      },
+      "scenarios": [
+        {
+          "rank": 3,
+          "points": 82
+        },
+        {
+          "rank": 4,
+          "points": 73
+        },
+        {
+          "rank": 7,
+          "points": 59
+        }
+      ]
+    },
+    {
+      "key": "BRA42",
+      "year": 14,
+      "tier": 1,
+      "rank": 1,
+      "points": 85,
+      "gap": -0.89,
+      "firstGap": -1.44,
+      "lastGap": 1.35,
+      "gapVsBest": -7.59,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 194,
+        "starts": 187,
+        "minutes": 16755,
+        "blocked": 7,
+        "missing": 0,
+        "startPct": 96.392,
+        "eligiblePct": 100,
+        "minutePct": 95.962
+      },
+      "scenarios": [
+        {
+          "rank": 3,
+          "points": 79
+        },
+        {
+          "rank": 6,
+          "points": 69
+        },
+        {
+          "rank": 8,
+          "points": 58
+        }
+      ]
+    },
+    {
+      "key": "BRA42",
+      "year": 15,
+      "tier": 1,
+      "rank": 1,
+      "points": 96,
+      "gap": -2.01,
+      "firstGap": -2.85,
+      "lastGap": -4.22,
+      "gapVsBest": -6.9,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 194,
+        "starts": 184,
+        "minutes": 15640,
+        "blocked": 9,
+        "missing": 0,
+        "startPct": 94.845,
+        "eligiblePct": 99.459,
+        "minutePct": 89.576
+      },
+      "scenarios": [
+        {
+          "rank": 4,
+          "points": 66
+        },
+        {
+          "rank": 6,
+          "points": 62
+        },
+        {
+          "rank": 11,
+          "points": 47
+        }
+      ]
+    },
+    {
+      "key": "BRA123",
+      "year": 11,
+      "tier": 2,
+      "rank": 5,
+      "points": 67,
+      "gap": 3.51,
+      "firstGap": 2.29,
+      "lastGap": 4.1,
+      "gapVsBest": -1.83,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 5,
+        "ever": 7,
+        "regular": 5,
+        "games": 194,
+        "starts": 134,
+        "minutes": 12535,
+        "blocked": 8,
+        "missing": 0,
+        "startPct": 69.072,
+        "eligiblePct": 72.043,
+        "minutePct": 71.793
+      },
+      "scenarios": [
+        {
+          "rank": 8,
+          "points": 62
+        },
+        {
+          "rank": 2,
+          "points": 74
+        },
+        {
+          "rank": 5,
+          "points": 68
+        }
+      ]
+    },
+    {
+      "key": "BRA123",
+      "year": 12,
+      "tier": 2,
+      "rank": 1,
+      "points": 86,
+      "gap": 2.13,
+      "firstGap": 1.45,
+      "lastGap": 2.5,
+      "gapVsBest": -2.87,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 194,
+        "starts": 192,
+        "minutes": 17210,
+        "blocked": 2,
+        "missing": 0,
+        "startPct": 98.969,
+        "eligiblePct": 100,
+        "minutePct": 98.568
+      },
+      "scenarios": [
+        {
+          "rank": 4,
+          "points": 76
+        },
+        {
+          "rank": 4,
+          "points": 71
+        },
+        {
+          "rank": 7,
+          "points": 60
+        }
+      ]
+    },
+    {
+      "key": "BRA123",
+      "year": 13,
+      "tier": 1,
+      "rank": 6,
+      "points": 63,
+      "gap": -4.78,
+      "firstGap": -5.42,
+      "lastGap": -2.97,
+      "gapVsBest": -12.29,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 194,
+        "starts": 181,
+        "minutes": 15120,
+        "blocked": 13,
+        "missing": 0,
+        "startPct": 93.299,
+        "eligiblePct": 100,
+        "minutePct": 86.598
+      },
+      "scenarios": [
+        {
+          "rank": 8,
+          "points": 56
+        },
+        {
+          "rank": 11,
+          "points": 46
+        },
+        {
+          "rank": 16,
+          "points": 38
+        }
+      ]
+    },
+    {
+      "key": "BRA123",
+      "year": 14,
+      "tier": 1,
+      "rank": 6,
+      "points": 60,
+      "gap": -5.39,
+      "firstGap": -6.35,
+      "lastGap": -3.02,
+      "gapVsBest": -12.27,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 6,
+        "ever": 7,
+        "regular": 6,
+        "games": 194,
+        "starts": 156,
+        "minutes": 13215,
+        "blocked": 3,
+        "missing": 0,
+        "startPct": 80.412,
+        "eligiblePct": 81.675,
+        "minutePct": 75.687
+      },
+      "scenarios": [
+        {
+          "rank": 8,
+          "points": 52
+        },
+        {
+          "rank": 9,
+          "points": 51
+        },
+        {
+          "rank": 19,
+          "points": 28
+        }
+      ]
+    },
+    {
+      "key": "BRA123",
+      "year": 15,
+      "tier": 1,
+      "rank": 9,
+      "points": 52,
+      "gap": -5.54,
+      "firstGap": -7.13,
+      "lastGap": -5.56,
+      "gapVsBest": -12.98,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 194,
+        "starts": 184,
+        "minutes": 15945,
+        "blocked": 10,
+        "missing": 0,
+        "startPct": 94.845,
+        "eligiblePct": 100,
+        "minutePct": 91.323
+      },
+      "scenarios": [
+        {
+          "rank": 13,
+          "points": 42
+        },
+        {
+          "rank": 18,
+          "points": 37
+        },
+        {
+          "rank": 18,
+          "points": 37
+        }
+      ]
+    },
+    {
+      "key": "JPN42",
+      "year": 11,
+      "tier": 1,
+      "rank": 1,
+      "points": 109,
+      "gap": 10.29,
+      "firstGap": 12,
+      "lastGap": 8.75,
+      "gapVsBest": 3.5,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 194,
+        "starts": 183,
+        "minutes": 15565,
+        "blocked": 1,
+        "missing": 0,
+        "startPct": 94.33,
+        "eligiblePct": 94.819,
+        "minutePct": 89.147
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 105
+        },
+        {
+          "rank": 1,
+          "points": 106
+        },
+        {
+          "rank": 2,
+          "points": 84
+        }
+      ]
+    },
+    {
+      "key": "JPN42",
+      "year": 12,
+      "tier": 1,
+      "rank": 1,
+      "points": 104,
+      "gap": 8.44,
+      "firstGap": 10.51,
+      "lastGap": 6.1,
+      "gapVsBest": 2.25,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 194,
+        "starts": 189,
+        "minutes": 16780,
+        "blocked": 5,
+        "missing": 0,
+        "startPct": 97.423,
+        "eligiblePct": 100,
+        "minutePct": 96.105
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 96
+        },
+        {
+          "rank": 1,
+          "points": 105
+        },
+        {
+          "rank": 1,
+          "points": 91
+        }
+      ]
+    },
+    {
+      "key": "JPN42",
+      "year": 13,
+      "tier": 1,
+      "rank": 1,
+      "points": 102,
+      "gap": 7.87,
+      "firstGap": 4.49,
+      "lastGap": 5.7,
+      "gapVsBest": 1.77,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 194,
+        "starts": 182,
+        "minutes": 15580,
+        "blocked": 12,
+        "missing": 0,
+        "startPct": 93.814,
+        "eligiblePct": 100,
+        "minutePct": 89.233
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 98
+        },
+        {
+          "rank": 1,
+          "points": 104
+        },
+        {
+          "rank": 1,
+          "points": 89
+        }
+      ]
+    },
+    {
+      "key": "JPN42",
+      "year": 14,
+      "tier": 1,
+      "rank": 1,
+      "points": 98,
+      "gap": 7.69,
+      "firstGap": 6.97,
+      "lastGap": 7.04,
+      "gapVsBest": 2.08,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 194,
+        "starts": 181,
+        "minutes": 15405,
+        "blocked": 8,
+        "missing": 0,
+        "startPct": 93.299,
+        "eligiblePct": 97.312,
+        "minutePct": 88.23
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 95
+        },
+        {
+          "rank": 1,
+          "points": 100
+        },
+        {
+          "rank": 2,
+          "points": 83
+        }
+      ]
+    },
+    {
+      "key": "JPN42",
+      "year": 15,
+      "tier": 1,
+      "rank": 1,
+      "points": 110,
+      "gap": 8.65,
+      "firstGap": 9.02,
+      "lastGap": 9.4,
+      "gapVsBest": 3.09,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 194,
+        "starts": 185,
+        "minutes": 16510,
+        "blocked": 9,
+        "missing": 0,
+        "startPct": 95.361,
+        "eligiblePct": 100,
+        "minutePct": 94.559
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 96
+        },
+        {
+          "rank": 1,
+          "points": 105
+        },
+        {
+          "rank": 1,
+          "points": 92
+        }
+      ]
+    },
+    {
+      "key": "JPN123",
+      "year": 11,
+      "tier": 1,
+      "rank": 1,
+      "points": 103,
+      "gap": 6.48,
+      "firstGap": 7.39,
+      "lastGap": 6.15,
+      "gapVsBest": -0.24,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 194,
+        "starts": 187,
+        "minutes": 16110,
+        "blocked": 7,
+        "missing": 0,
+        "startPct": 96.392,
+        "eligiblePct": 100,
+        "minutePct": 92.268
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 93
+        },
+        {
+          "rank": 1,
+          "points": 89
+        },
+        {
+          "rank": 4,
+          "points": 74
+        }
+      ]
+    },
+    {
+      "key": "JPN123",
+      "year": 12,
+      "tier": 1,
+      "rank": 1,
+      "points": 105,
+      "gap": 7.61,
+      "firstGap": 5.86,
+      "lastGap": 7.55,
+      "gapVsBest": 1.36,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 194,
+        "starts": 175,
+        "minutes": 15190,
+        "blocked": 11,
+        "missing": 0,
+        "startPct": 90.206,
+        "eligiblePct": 95.628,
+        "minutePct": 86.999
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 101
+        },
+        {
+          "rank": 1,
+          "points": 101
+        },
+        {
+          "rank": 3,
+          "points": 81
+        }
+      ]
+    },
+    {
+      "key": "JPN123",
+      "year": 13,
+      "tier": 1,
+      "rank": 1,
+      "points": 96,
+      "gap": 7.39,
+      "firstGap": 6.71,
+      "lastGap": 7.71,
+      "gapVsBest": 0.43,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 194,
+        "starts": 192,
+        "minutes": 16360,
+        "blocked": 2,
+        "missing": 0,
+        "startPct": 98.969,
+        "eligiblePct": 100,
+        "minutePct": 93.7
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 89
+        },
+        {
+          "rank": 1,
+          "points": 100
+        },
+        {
+          "rank": 2,
+          "points": 78
+        }
+      ]
+    },
+    {
+      "key": "JPN123",
+      "year": 14,
+      "tier": 1,
+      "rank": 1,
+      "points": 96,
+      "gap": 8.01,
+      "firstGap": 8.6,
+      "lastGap": 7.08,
+      "gapVsBest": 2.48,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 194,
+        "starts": 187,
+        "minutes": 15775,
+        "blocked": 6,
+        "missing": 0,
+        "startPct": 96.392,
+        "eligiblePct": 99.468,
+        "minutePct": 90.349
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 87
+        },
+        {
+          "rank": 1,
+          "points": 91
+        },
+        {
+          "rank": 1,
+          "points": 89
+        }
+      ]
+    },
+    {
+      "key": "JPN123",
+      "year": 15,
+      "tier": 1,
+      "rank": 1,
+      "points": 100,
+      "gap": 7.87,
+      "firstGap": 6.23,
+      "lastGap": 4.71,
+      "gapVsBest": 2.77,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 194,
+        "starts": 188,
+        "minutes": 16105,
+        "blocked": 6,
+        "missing": 0,
+        "startPct": 96.907,
+        "eligiblePct": 100,
+        "minutePct": 92.239
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 94
+        },
+        {
+          "rank": 1,
+          "points": 97
+        },
+        {
+          "rank": 1,
+          "points": 90
+        }
+      ]
+    },
+    {
+      "key": "DEN42",
+      "year": 11,
+      "tier": 1,
+      "rank": 1,
+      "points": 62,
+      "gap": 7.63,
+      "firstGap": 7.15,
+      "lastGap": 9.13,
+      "gapVsBest": 0.93,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 106,
+        "starts": 105,
+        "minutes": 9310,
+        "blocked": 1,
+        "missing": 0,
+        "startPct": 99.057,
+        "eligiblePct": 100,
+        "minutePct": 97.589
+      },
+      "scenarios": [
+        {
+          "rank": 2,
+          "points": 52
+        },
+        {
+          "rank": 2,
+          "points": 53
+        },
+        {
+          "rank": 1,
+          "points": 58
+        }
+      ]
+    },
+    {
+      "key": "DEN42",
+      "year": 12,
+      "tier": 1,
+      "rank": 1,
+      "points": 60,
+      "gap": 7,
+      "firstGap": 5.29,
+      "lastGap": 7.7,
+      "gapVsBest": 0.75,
+      "targets": {
+        "n": 6,
+        "observed": 6,
+        "first": 6,
+        "ever": 6,
+        "regular": 6,
+        "games": 88,
+        "starts": 88,
+        "minutes": 7830,
+        "blocked": 0,
+        "missing": 0,
+        "startPct": 100,
+        "eligiblePct": 100,
+        "minutePct": 98.864
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 56
+        },
+        {
+          "rank": 1,
+          "points": 52
+        },
+        {
+          "rank": 2,
+          "points": 43
+        }
+      ]
+    },
+    {
+      "key": "DEN42",
+      "year": 13,
+      "tier": 1,
+      "rank": 1,
+      "points": 59,
+      "gap": 8.44,
+      "firstGap": 8.2,
+      "lastGap": 8.04,
+      "gapVsBest": 1.45,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 6,
+        "ever": 7,
+        "regular": 6,
+        "games": 106,
+        "starts": 91,
+        "minutes": 7775,
+        "blocked": 4,
+        "missing": 0,
+        "startPct": 85.849,
+        "eligiblePct": 89.216,
+        "minutePct": 81.499
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 60
+        },
+        {
+          "rank": 1,
+          "points": 53
+        },
+        {
+          "rank": 2,
+          "points": 49
+        }
+      ]
+    },
+    {
+      "key": "DEN42",
+      "year": 14,
+      "tier": 1,
+      "rank": 1,
+      "points": 60,
+      "gap": 9.84,
+      "firstGap": 7.07,
+      "lastGap": 10.2,
+      "gapVsBest": 1.26,
+      "targets": {
+        "n": 6,
+        "observed": 6,
+        "first": 5,
+        "ever": 5,
+        "regular": 5,
+        "games": 98,
+        "starts": 78,
+        "minutes": 6720,
+        "blocked": 2,
+        "missing": 0,
+        "startPct": 79.592,
+        "eligiblePct": 81.25,
+        "minutePct": 76.19
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 60
+        },
+        {
+          "rank": 1,
+          "points": 63
+        },
+        {
+          "rank": 2,
+          "points": 50
+        }
+      ]
+    },
+    {
+      "key": "DEN42",
+      "year": 15,
+      "tier": 1,
+      "rank": 1,
+      "points": 59,
+      "gap": 7.76,
+      "firstGap": 7.59,
+      "lastGap": 6.81,
+      "gapVsBest": 0.81,
+      "targets": {
+        "n": 6,
+        "observed": 6,
+        "first": 6,
+        "ever": 6,
+        "regular": 6,
+        "games": 88,
+        "starts": 85,
+        "minutes": 7565,
+        "blocked": 2,
+        "missing": 0,
+        "startPct": 96.591,
+        "eligiblePct": 98.837,
+        "minutePct": 95.518
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 59
+        },
+        {
+          "rank": 1,
+          "points": 55
+        },
+        {
+          "rank": 1,
+          "points": 57
+        }
+      ]
+    },
+    {
+      "key": "DEN123",
+      "year": 11,
+      "tier": 1,
+      "rank": 3,
+      "points": 42,
+      "gap": 5.74,
+      "firstGap": 5.73,
+      "lastGap": 5.71,
+      "gapVsBest": -0.91,
+      "targets": {
+        "n": 6,
+        "observed": 6,
+        "first": 5,
+        "ever": 6,
+        "regular": 5,
+        "games": 98,
+        "starts": 74,
+        "minutes": 6920,
+        "blocked": 3,
+        "missing": 0,
+        "startPct": 75.51,
+        "eligiblePct": 77.895,
+        "minutePct": 78.458
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 50
+        },
+        {
+          "rank": 1,
+          "points": 49
+        },
+        {
+          "rank": 3,
+          "points": 38
+        }
+      ]
+    },
+    {
+      "key": "DEN123",
+      "year": 12,
+      "tier": 1,
+      "rank": 1,
+      "points": 56,
+      "gap": 6.05,
+      "firstGap": 6.15,
+      "lastGap": 6.98,
+      "gapVsBest": -1.07,
+      "targets": {
+        "n": 6,
+        "observed": 6,
+        "first": 6,
+        "ever": 6,
+        "regular": 6,
+        "games": 98,
+        "starts": 95,
+        "minutes": 8375,
+        "blocked": 3,
+        "missing": 0,
+        "startPct": 96.939,
+        "eligiblePct": 100,
+        "minutePct": 94.955
+      },
+      "scenarios": [
+        {
+          "rank": 3,
+          "points": 48
+        },
+        {
+          "rank": 3,
+          "points": 44
+        },
+        {
+          "rank": 3,
+          "points": 42
+        }
+      ]
+    },
+    {
+      "key": "DEN123",
+      "year": 13,
+      "tier": 1,
+      "rank": 1,
+      "points": 53,
+      "gap": 5.36,
+      "firstGap": 4.72,
+      "lastGap": 5.9,
+      "gapVsBest": -2.37,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 106,
+        "starts": 102,
+        "minutes": 8700,
+        "blocked": 4,
+        "missing": 0,
+        "startPct": 96.226,
+        "eligiblePct": 100,
+        "minutePct": 91.195
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 53
+        },
+        {
+          "rank": 1,
+          "points": 55
+        },
+        {
+          "rank": 2,
+          "points": 49
+        }
+      ]
+    },
+    {
+      "key": "DEN123",
+      "year": 14,
+      "tier": 1,
+      "rank": 1,
+      "points": 64,
+      "gap": 6.05,
+      "firstGap": 6.11,
+      "lastGap": 6.04,
+      "gapVsBest": -1.44,
+      "targets": {
+        "n": 7,
+        "observed": 7,
+        "first": 7,
+        "ever": 7,
+        "regular": 7,
+        "games": 106,
+        "starts": 105,
+        "minutes": 9215,
+        "blocked": 1,
+        "missing": 0,
+        "startPct": 99.057,
+        "eligiblePct": 100,
+        "minutePct": 96.593
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 61
+        },
+        {
+          "rank": 1,
+          "points": 56
+        },
+        {
+          "rank": 2,
+          "points": 49
+        }
+      ]
+    },
+    {
+      "key": "DEN123",
+      "year": 15,
+      "tier": 1,
+      "rank": 1,
+      "points": 62,
+      "gap": 6.79,
+      "firstGap": 5.87,
+      "lastGap": 7.69,
+      "gapVsBest": 1.14,
+      "targets": {
+        "n": 6,
+        "observed": 6,
+        "first": 5,
+        "ever": 6,
+        "regular": 5,
+        "games": 98,
+        "starts": 88,
+        "minutes": 7430,
+        "blocked": 4,
+        "missing": 0,
+        "startPct": 89.796,
+        "eligiblePct": 93.617,
+        "minutePct": 84.24
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 59
+        },
+        {
+          "rank": 2,
+          "points": 53
+        },
+        {
+          "rank": 2,
+          "points": 54
+        }
+      ]
+    },
+    {
+      "key": "CAN42",
+      "year": 11,
+      "tier": 1,
+      "rank": 2,
+      "points": 34,
+      "gap": 8.64,
+      "firstGap": 8.7,
+      "lastGap": 8.41,
+      "gapVsBest": 4.06,
+      "targets": {
+        "n": 6,
+        "observed": 6,
+        "first": 4,
+        "ever": 6,
+        "regular": 4,
+        "games": 70,
+        "starts": 53,
+        "minutes": 4680,
+        "blocked": 2,
+        "missing": 0,
+        "startPct": 75.714,
+        "eligiblePct": 77.941,
+        "minutePct": 74.286
+      },
+      "scenarios": [
+        {
+          "rank": 2,
+          "points": 35
+        },
+        {
+          "rank": 1,
+          "points": 38
+        },
+        {
+          "rank": 1,
+          "points": 37
+        }
+      ]
+    },
+    {
+      "key": "CAN42",
+      "year": 12,
+      "tier": 1,
+      "rank": 1,
+      "points": 44,
+      "gap": 8.42,
+      "firstGap": 8.66,
+      "lastGap": 8.58,
+      "gapVsBest": 3.08,
+      "targets": {
+        "n": 6,
+        "observed": 6,
+        "first": 5,
+        "ever": 5,
+        "regular": 5,
+        "games": 71,
+        "starts": 57,
+        "minutes": 4680,
+        "blocked": 1,
+        "missing": 0,
+        "startPct": 80.282,
+        "eligiblePct": 81.429,
+        "minutePct": 73.239
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 42
+        },
+        {
+          "rank": 1,
+          "points": 38
+        },
+        {
+          "rank": 1,
+          "points": 36
+        }
+      ]
+    },
+    {
+      "key": "CAN42",
+      "year": 13,
+      "tier": 1,
+      "rank": 1,
+      "points": 40,
+      "gap": 7.92,
+      "firstGap": 7.31,
+      "lastGap": 8.07,
+      "gapVsBest": 2.1,
+      "targets": {
+        "n": 6,
+        "observed": 6,
+        "first": 6,
+        "ever": 6,
+        "regular": 6,
+        "games": 69,
+        "starts": 66,
+        "minutes": 5735,
+        "blocked": 2,
+        "missing": 0,
+        "startPct": 95.652,
+        "eligiblePct": 98.507,
+        "minutePct": 92.351
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 39
+        },
+        {
+          "rank": 1,
+          "points": 42
+        },
+        {
+          "rank": 1,
+          "points": 39
+        }
+      ]
+    },
+    {
+      "key": "CAN42",
+      "year": 14,
+      "tier": 1,
+      "rank": 1,
+      "points": 48,
+      "gap": 8.45,
+      "firstGap": 7.87,
+      "lastGap": 8.09,
+      "gapVsBest": 2.11,
+      "targets": {
+        "n": 6,
+        "observed": 6,
+        "first": 6,
+        "ever": 6,
+        "regular": 6,
+        "games": 69,
+        "starts": 69,
+        "minutes": 5565,
+        "blocked": 0,
+        "missing": 0,
+        "startPct": 100,
+        "eligiblePct": 100,
+        "minutePct": 89.614
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 44
+        },
+        {
+          "rank": 1,
+          "points": 44
+        },
+        {
+          "rank": 1,
+          "points": 45
+        }
+      ]
+    },
+    {
+      "key": "CAN42",
+      "year": 15,
+      "tier": 1,
+      "rank": 1,
+      "points": 45,
+      "gap": 8.64,
+      "firstGap": 9.11,
+      "lastGap": 7.87,
+      "gapVsBest": 1.78,
+      "targets": {
+        "n": 6,
+        "observed": 6,
+        "first": 5,
+        "ever": 5,
+        "regular": 5,
+        "games": 68,
+        "starts": 55,
+        "minutes": 4730,
+        "blocked": 2,
+        "missing": 0,
+        "startPct": 80.882,
+        "eligiblePct": 83.333,
+        "minutePct": 77.288
+      },
+      "scenarios": [
+        {
+          "rank": 2,
+          "points": 34
+        },
+        {
+          "rank": 2,
+          "points": 39
+        },
+        {
+          "rank": 2,
+          "points": 38
+        }
+      ]
+    },
+    {
+      "key": "CAN123",
+      "year": 11,
+      "tier": 1,
+      "rank": 1,
+      "points": 48,
+      "gap": 7.55,
+      "firstGap": 6.93,
+      "lastGap": 7.33,
+      "gapVsBest": 1.32,
+      "targets": {
+        "n": 5,
+        "observed": 5,
+        "first": 5,
+        "ever": 5,
+        "regular": 5,
+        "games": 60,
+        "starts": 59,
+        "minutes": 5045,
+        "blocked": 0,
+        "missing": 0,
+        "startPct": 98.333,
+        "eligiblePct": 98.333,
+        "minutePct": 93.426
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 40
+        },
+        {
+          "rank": 1,
+          "points": 41
+        },
+        {
+          "rank": 2,
+          "points": 33
+        }
+      ]
+    },
+    {
+      "key": "CAN123",
+      "year": 12,
+      "tier": 1,
+      "rank": 1,
+      "points": 41,
+      "gap": 8.92,
+      "firstGap": 8.89,
+      "lastGap": 9.12,
+      "gapVsBest": 3.19,
+      "targets": {
+        "n": 4,
+        "observed": 4,
+        "first": 4,
+        "ever": 4,
+        "regular": 4,
+        "games": 47,
+        "starts": 44,
+        "minutes": 3570,
+        "blocked": 3,
+        "missing": 0,
+        "startPct": 93.617,
+        "eligiblePct": 100,
+        "minutePct": 84.397
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 36
+        },
+        {
+          "rank": 3,
+          "points": 34
+        },
+        {
+          "rank": 2,
+          "points": 33
+        }
+      ]
+    },
+    {
+      "key": "CAN123",
+      "year": 13,
+      "tier": 1,
+      "rank": 1,
+      "points": 48,
+      "gap": 8.65,
+      "firstGap": 8.64,
+      "lastGap": 8.77,
+      "gapVsBest": 4.09,
+      "targets": {
+        "n": 5,
+        "observed": 5,
+        "first": 5,
+        "ever": 5,
+        "regular": 5,
+        "games": 62,
+        "starts": 58,
+        "minutes": 4735,
+        "blocked": 4,
+        "missing": 0,
+        "startPct": 93.548,
+        "eligiblePct": 100,
+        "minutePct": 84.857
+      },
+      "scenarios": [
+        {
+          "rank": 2,
+          "points": 38
+        },
+        {
+          "rank": 1,
+          "points": 40
+        },
+        {
+          "rank": 3,
+          "points": 33
+        }
+      ]
+    },
+    {
+      "key": "CAN123",
+      "year": 14,
+      "tier": 1,
+      "rank": 1,
+      "points": 46,
+      "gap": 9.84,
+      "firstGap": 10.01,
+      "lastGap": 8.95,
+      "gapVsBest": 5.23,
+      "targets": {
+        "n": 5,
+        "observed": 5,
+        "first": 5,
+        "ever": 5,
+        "regular": 5,
+        "games": 56,
+        "starts": 55,
+        "minutes": 4705,
+        "blocked": 1,
+        "missing": 0,
+        "startPct": 98.214,
+        "eligiblePct": 100,
+        "minutePct": 93.353
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 41
+        },
+        {
+          "rank": 1,
+          "points": 42
+        },
+        {
+          "rank": 1,
+          "points": 37
+        }
+      ]
+    },
+    {
+      "key": "CAN123",
+      "year": 15,
+      "tier": 1,
+      "rank": 1,
+      "points": 39,
+      "gap": 10.65,
+      "firstGap": 9.02,
+      "lastGap": 10.82,
+      "gapVsBest": 6.62,
+      "targets": {
+        "n": 4,
+        "observed": 4,
+        "first": 4,
+        "ever": 4,
+        "regular": 4,
+        "games": 42,
+        "starts": 38,
+        "minutes": 3350,
+        "blocked": 1,
+        "missing": 0,
+        "startPct": 90.476,
+        "eligiblePct": 92.683,
+        "minutePct": 88.624
+      },
+      "scenarios": [
+        {
+          "rank": 1,
+          "points": 40
+        },
+        {
+          "rank": 1,
+          "points": 43
+        },
+        {
+          "rank": 2,
+          "points": 38
+        }
+      ]
+    }
+  ]
+}
