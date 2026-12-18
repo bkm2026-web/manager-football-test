@@ -1558,7 +1558,7 @@ function transferProtection(s){
  const quality=M.quality,bar=new Map();
  const regulars=players.filter(p=>p.minutes>0).sort((a,b)=>b.minutes-a.minutes||quality(b)-quality(a)).slice(0,11);
  for(const p of regulars)keep.add(p.id);
- for(const role of M.roles){
+ for(const role of new Set(slots)){
   const n=slots.filter(r=>r===role).length;
   const ranked=players.filter(p=>p.role===role).sort((a,b)=>quality(b)-quality(a)||b.minutes-a.minutes||a.id.localeCompare(b.id));
   for(const p of ranked.slice(0,n))keep.add(p.id);
@@ -1574,11 +1574,34 @@ function refreshReserveListing(s){
  if(s.marketBasic.assistantListing&&!T.reserveCandidates(s,keep).some(p=>p.id===s.marketBasic.assistantListing))T.clearAssistantListing(s);
  T.listReserve(s,keep);
 }
+// Compare the last natural starter for each line against the same slot
+// in the other clubs of this division. Use the manager's actual formation.
+// This is a recruitment signal only: no form, future results or match RNG.
+function recruitmentDeficits(s,bar){
+ const slots=M.shapeRoles(M.shapeOf(s.tactics)),deficits=new Map();
+ for(const [role,own] of bar){
+  const n=slots.filter(r=>r===role).length;
+  const peers=[];
+  for(const t of s.teams){
+   if(t.id===s.clubId)continue;
+   const ranked=t.players.filter(p=>p.role===role).map(M.quality).sort((a,b)=>b-a);
+   if(ranked.length>=n)peers.push(ranked[n-1]);
+  }
+  if(!peers.length)continue;
+  peers.sort((a,b)=>a-b);
+  const mid=Math.floor(peers.length/2);
+  const median=peers.length%2?peers[mid]:(peers[mid-1]+peers[mid])/2;
+  deficits.set(role,Math.max(0,median-own-10));
+ }
+ return deficits;
+}
 function recruitmentOptions(s,v,bar){
  const quality=M.quality;
  const grad=s.managementBasic.autoAcademy&&s.academy.promotions.find(g=>g.season===seasonNumber(s));
  const junior=grad&&user(s).players.find(p=>p.id===grad.id);
- const options=[];
+ // Only Automatic can rebalance both arrivals and reserve sales.
+ // Assisted keeps its value-based ranking and the manager's listing strategy.
+ const options=[],deficits=s.managementBasic.autoListing?recruitmentDeficits(s,bar):null;
  for(const o of v.offers){
   const p=o.player,gain=quality(p)-bar.get(p.role);
   if(!o.canBuy||!o.quote||p.age>30||!(gain>=3))continue;
@@ -1586,9 +1609,13 @@ function recruitmentOptions(s,v,bar){
   if(junior?.role===p.role&&!T.saleListed(s,junior.id)&&gain<6)continue;
   const wage=Q.negotiatedWage(p,s,2,100);
   if(o.cost+3*(v.finance.periodExpense+wage)>v.budget)continue;
-  options.push({o,wage,score:gain-Math.max(0,p.age-25)*0.6-10*(o.cost+12*wage)/Math.max(1,v.budget)});
+  const score=gain-Math.max(0,p.age-25)*0.6-10*(o.cost+12*wage)/Math.max(1,v.budget);
+  // Only credit points that actually close a severe gap. Keep the unadjusted
+  // value for the U20 comparison, so urgency cannot inflate a transfer's return.
+  const recovery=Math.min(gain,deficits?.get(p.role)??0);
+  options.push({o,wage,score,priority:score+1.5*recovery});
  }
- return options.sort((a,b)=>b.score-a.score||a.o.cost-b.o.cost||a.o.player.id.localeCompare(b.o.player.id));
+ return options.sort((a,b)=>b.priority-a.priority||a.o.cost-b.o.cost||a.o.player.id.localeCompare(b.o.player.id));
 }
 function transferPlan(s){
  if(pausedCupRoster(s)||!transferDelegationAvailable(s)||s.phase!=='ready'||s.world?.current||s.marketDay!==undefined||
