@@ -75,6 +75,26 @@ def flow_check(browser, lang, width, height, touch):
   founder=p.locator('#r23-found')
   founder.locator('input[name=manager]').fill('Calendar QA')
   founder.locator('input[name=name]').fill('Calendar Founder QA')
+  # MGMT-23: exercise the short landscape layout with actual form input.
+  if touch:p.set_viewport_size({'width':768,'height':310})
+  press(founder.locator('[data-r2411-step=badge]'))
+  initials=founder.locator('input[name=text]')
+  press(initials)
+  initials.fill('BKM')
+  assert initials.input_value()=='BKM'
+  assert initials.evaluate("""e=>{
+   const f=e.closest('.r2411-fields'),b=e.closest('[data-r2411-section=badge]'),
+    c=f.querySelector('[data-r2411-section=colors]'),r=e.getBoundingClientRect(),
+    box=f.getBoundingClientRect();
+   return r.height>=40 && r.top>=box.top-1 && r.bottom<=box.bottom+1 &&
+    c.getBoundingClientRect().top>=b.getBoundingClientRect().bottom-1 &&
+    document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===e;
+  }""")
+  assert 'BKM' in founder.locator('.r2411-big-crest').text_content()
+  p.screenshot(path=str(out.parent/f'mgmt23-badge-{lang}.png'))
+  if touch:p.set_viewport_size({'width':width,'height':height})
+  press(founder.locator('[data-r2411-step=identity]'))
+  ok(lang+': MGMT-23 badge input reachable and live preview updated')
   press(founder.locator('button[type=submit]'))
   p.locator('[data-mfw-home-studio]:visible').wait_for()
   p.wait_for_function('k=>!!localStorage.getItem(k)&&!MFWCareerStorageStatus.pending()',arg=h.SLOT_KEYS[2])

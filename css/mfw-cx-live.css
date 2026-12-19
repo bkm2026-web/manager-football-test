@@ -3684,3 +3684,36 @@ body.mf-manager-only #r23-panel .mfw-academy-delegate small{grid-column:1/-1;col
 /* ECON-10 • U20 contracts and sales */
 body.mf-manager-only #r23-panel .mfw-academy-balance{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:.86rem}
 body.mf-manager-only #r23-panel #r252-academy :is([data-econ10-due],[data-econ10-contract="due"]){font-weight:700;color:var(--text)}
+
+/* The badge and colours live in one scrolling column. Neither card may
+   shrink below its contents when the landscape keyboard reduces the height. */
+html:root body.mf-manager-only #r23-panel #r23-found[data-mfw-cx4-founder][data-step=badge] .r2411-fields{
+ display:block!important;overflow-y:auto!important;overflow-x:hidden!important;min-height:0!important;
+ scroll-padding-block:5px!important;overscroll-behavior:contain;
+}
+html:root body.mf-manager-only #r23-panel #r23-found[data-mfw-cx4-founder][data-step=badge] [data-r2411-section]:is([data-r2411-section=badge],[data-r2411-section=colors]){
+ position:relative!important;inset:auto!important;box-sizing:border-box!important;
+ height:max-content!important;min-height:max-content!important;max-height:none!important;
+ overflow:visible!important;margin:0 0 6px!important;
+}
+html:root body.mf-manager-only #r23-panel #r23-found[data-step=badge] [data-r2411-section=badge]{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-auto-rows:max-content!important;
+}
+html:root body.mf-manager-only #r23-panel #r23-found[data-step=badge] [data-r2411-section=badge] :is(input[name=text],select[name=symbol]){
+ display:block!important;box-sizing:border-box!important;min-width:0!important;width:100%!important;
+ height:44px!important;min-height:44px!important;scroll-margin-block:5px;font-size:1rem!important;
+}
+@media(orientation:landscape) and (max-height:650px){
+ html:root body.mf-manager-only #r23-panel #r23-found[data-step=badge] [data-r2411-section=badge]{
+  grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)!important;gap:5px!important;
+ }
+ html:root body.mf-manager-only #r23-panel #r23-found[data-step=badge] [data-r2411-section=badge]>:is(h2,.r2411-caption){display:none!important}
+ html:root body.mf-manager-only #r23-panel #r23-found[data-step=badge] [data-r2411-section=badge]>.r23-field{
+  grid-row:1!important;grid-template-columns:minmax(0,1fr)!important;align-content:end!important;
+  grid-template-rows:auto 44px!important;gap:3px!important;
+ }
+ html:root body.mf-manager-only #r23-panel #r23-found[data-step=badge] [data-r2411-section=badge]>.r2411-choices{
+  grid-column:1/-1!important;grid-row:2!important;grid-template-columns:repeat(auto-fit,minmax(min(55px,100%),1fr))!important;
+ }
+ html:root body.mf-manager-only #r23-panel #r23-found[data-step=badge] .r2411-choice>span{min-height:44px!important}
+}

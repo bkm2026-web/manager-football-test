@@ -62,7 +62,39 @@ function selectedPlan(s,previous,input){const p=M.checkPlan(input);if(M.shapeOf(
 
 function restrictions(s,h,a,day,comp){return s.basic?{home:B.restriction(s,h,day,comp),away:B.restriction(s,a,day,comp)}:undefined;}
 function syncLineup(s){if(!s.basic)return;const c=s.world?.current;if(s.phase==='ready'){const day=B.leagueDay(s);if(s.lineup.some(id=>!user(s).players.some(p=>p.id===id)||!B.matchStatus(s,id,day,'league').eligible))s.lineup=recommended(s,user(s),s.tactics,s.lineup,day,'league',true);}if(c?.status==='ready'){if(c.lineup.some(id=>!B.matchStatus(s,id,B.cupDay(s,c),B.cupCompetition(c)).eligible))c.lineup=recommended(s,cupTeam(c,USER),c.plan,c.lineup,B.cupDay(s,c),B.cupCompetition(c),true);}}
-function setupMatch(s,f,version=matchBalance(s),calibration=1,spatial=s.matchEvolution===1,assistantMode){const h=B.matchRoster(s,team(s,f.home),'league'),a=B.matchRoster(s,team(s,f.away),'league'),day=B.leagueDay(s);const selection=t=>t.id===USER?{xi:validXI(s,t,s.lineup,s.tactics,day,'league'),plan:s.tactics}:aiSelection(s,t,day,'league',version);M.rand(s);let seed=s.rng;seed=Math.imul(seed^(seed>>>16),0x7feb352d);seed=Math.imul(seed^(seed>>>15),0x846ca68b);seed=(seed^(seed>>>16))>>>0;const hs=selection(h),as=selection(a),hx=hs.xi,ax=as.xi;return M.create(Q.matchTeam(s,h,hx,spatial&&!!s.squad?.trainingEvolution,day),Q.matchTeam(s,a,ax,spatial&&!!s.squad?.trainingEvolution,day),hx,ax,hs.plan,as.plan,seed||1,restrictions(s,h,a,day,'league'),version,matchEngine(s,calibration,spatial,assistantMode));}
+// MGMT-23. Only a neutral delegated plan in automatic play is adaptable.
+// Use the opposing roster, never its hidden XI, current RNG or future events.
+function delegatedPlan(s,mode,t,other,xi,plan){
+ const q=s.managementBasic;
+ if(mode!=='auto'||s.unifiedMatchVersion!==1||!q?.autoLineup||!q.autoTraining||M.shapeOf(plan)!=='4-3-3')return plan;
+ const defaults={...M.defaults,...M.advancedDefaults};
+ if(Object.keys(defaults).some(k=>plan[k]!==defaults[k]))return plan;
+ const starters=t.players.filter(p=>xi.includes(p.id)&&p.role!=='GK');
+ const rivals=other.players.filter(p=>p.role!=='GK');
+ if(!starters.length||!rivals.length)return plan;
+ const avg=(ps,attr)=>ps.reduce((n,p)=>n+p[attr],0)/ps.length;
+ const energy=avg(starters,'energy'),stamina=avg(starters,'stamina');
+ const backs=starters.filter(p=>p.role==='DEF'),mids=starters.filter(p=>p.role==='MID');
+ const attack=rivals.filter(p=>p.role==='FWD'),middle=rivals.filter(p=>p.role==='MID');
+ const defenders=rivals.filter(p=>p.role==='DEF');
+ if(!backs.length||!mids.length||!attack.length||!middle.length||!defenders.length)return plan;
+ // Compare counterparts. Do not compare the best passers with the entire opposition.
+ const tired=energy<86||starters.filter(p=>p.energy<76).length>=2;
+ if(tired)return M.checkPlan({...plan,press:'low'});
+ const strongest=(pool,key,n)=>pool.map(p=>p[key]).sort((a,b)=>b-a).slice(0,n)
+  .reduce((sum,v)=>sum+v,0)/Math.min(n,pool.length);
+ const paceGap=avg(attack,'pace')-avg(backs,'pace');
+ if(paceGap>=16&&energy<94)return M.checkPlan({...plan,line:'low'});
+ if(energy>=95&&stamina>=58&&paceGap<9&&avg(mids,'stamina')>=avg(middle,'stamina'))
+  return M.checkPlan({...plan,press:'high'});
+ if(avg(mids,'pass')>=strongest(middle,'pass',3)+8&&avg(mids,'pass')>=strongest(defenders,'defend',4)+5)
+  return M.checkPlan({...plan,build:'short'});
+ return plan;
+}
+function setupMatch(s,f,version=matchBalance(s),calibration=1,spatial=s.matchEvolution===1,assistantMode){const h=B.matchRoster(s,team(s,f.home),'league'),a=B.matchRoster(s,team(s,f.away),'league'),day=B.leagueDay(s);const selection=t=>t.id===USER?{xi:validXI(s,t,s.lineup,s.tactics,day,'league'),plan:s.tactics}:aiSelection(s,t,day,'league',version);M.rand(s);let seed=s.rng;seed=Math.imul(seed^(seed>>>16),0x7feb352d);seed=Math.imul(seed^(seed>>>15),0x846ca68b);seed=(seed^(seed>>>16))>>>0;const hs=selection(h),as=selection(a),hx=hs.xi,ax=as.xi;
+ if(h.id===USER)hs.plan=delegatedPlan(s,assistantMode,h,a,hx,hs.plan);
+ if(a.id===USER)as.plan=delegatedPlan(s,assistantMode,a,h,ax,as.plan);
+ return M.create(Q.matchTeam(s,h,hx,spatial&&!!s.squad?.trainingEvolution,day),Q.matchTeam(s,a,ax,spatial&&!!s.squad?.trainingEvolution,day),hx,ax,hs.plan,as.plan,seed||1,restrictions(s,h,a,day,'league'),version,matchEngine(s,calibration,spatial,assistantMode));}
 function settle(s,m){const minutes=['home','away'].map(k=>m[k].players.reduce((n,p)=>n+p.minutes-team(s,m[k].id).players.find(q=>q.id===p.id).minutes,0));B.settle(s,m,B.leagueDay(s),'league');for(const k of ['home','away']){const side=m[k],t=team(s,side.id);Q.settleAI(s,t,side,B.leagueDay(s));const goals=new Map();for(const e of m.events)if(e.type==='shot'&&e.outcome==='goal'&&e.side===k)goals.set(e.player,(goals.get(e.player)||0)+1);for(const p of t.players){const mp=side.players.find(v=>v.id===p.id);if(s.registrationBasic&&!mp)continue;const mins=mp.minutes-p.minutes;if(mins>0){p.minutes=mp.minutes;p.apps++;p.goals+=goals.get(p.id)||0;}p.energy=mp.energy;}}
  const [h,a]=M.score(m);return {home:m.home.id,away:m.away.id,h,a,...(m.basic?{minutes}: {})};}
 function finalizeRound(s,m){const fixtures=s.schedule[s.round],rows=[];for(const f of fixtures){if(m&&f.home===m.home.id&&f.away===m.away.id){rows.push(settle(s,m));continue;}let ai=setupMatch(s,f,m?m.balanceVersion:matchBalance(s),m?m.calibration??0:1,m?m.spatialVersion===1:s.matchEvolution===1);ai=M.playHalf(M.playHalf(ai));rows.push(settle(s,ai));}s.results.push(rows);s.round++;Q.advanceAISeniors(s);for(const t of s.teams)for(const p of t.players)p.energy=Math.min(100,Number((p.energy+17).toFixed(2)));s.phase='report';s.match=m;return s;}
@@ -1411,7 +1443,10 @@ function openDomesticSuper(s){
  if(ids.includes(USER)){c.lineup=recommended(s,cupTeam(c,USER),c.plan,s.lineup,B.cupDay(s,c),'national',true);}else{cupRound(s,c,null);closeDomesticSuper(s);}
 }
 function closeDomesticSuper(s){const c=s.world.current;for(const t of c.teams){const base=nationalBase(s,t.id);for(const p of base.players){const q=t.players.find(x=>x.id===p.id);if(q)p.energy=q.energy;}}finishWorld(s);}
-function cupSetup(s,c,f,version=matchBalance(s),calibration=1,spatial=s.matchEvolution===1,assistantMode,scheduledDay){const h=B.matchRoster(s,cupTeam(c,f.home),B.cupCompetition(c)),a=B.matchRoster(s,cupTeam(c,f.away),B.cupCompetition(c)),day=scheduledDay??B.cupDay(s,c);const selection=t=>t.id===USER?{xi:validXI(s,t,c.lineup,c.plan,day,B.cupCompetition(c)),plan:c.plan}:aiSelection(s,t,day,B.cupCompetition(c),version);M.rand(c);let seed=c.rng;seed=Math.imul(seed^(seed>>>16),0x7feb352d);seed=Math.imul(seed^(seed>>>15),0x846ca68b);seed=(seed^(seed>>>16))>>>0;const hs=selection(h),as=selection(a),hx=hs.xi,ax=as.xi;return M.create(Q.matchTeam(s,h,hx,spatial&&!!s.squad?.trainingEvolution,day),Q.matchTeam(s,a,ax,spatial&&!!s.squad?.trainingEvolution,day),hx,ax,hs.plan,as.plan,seed||1,restrictions(s,h,a,day,B.cupCompetition(c)),version,matchEngine(s,calibration,spatial,assistantMode,'neutral')); }
+function cupSetup(s,c,f,version=matchBalance(s),calibration=1,spatial=s.matchEvolution===1,assistantMode,scheduledDay){const h=B.matchRoster(s,cupTeam(c,f.home),B.cupCompetition(c)),a=B.matchRoster(s,cupTeam(c,f.away),B.cupCompetition(c)),day=scheduledDay??B.cupDay(s,c);const selection=t=>t.id===USER?{xi:validXI(s,t,c.lineup,c.plan,day,B.cupCompetition(c)),plan:c.plan}:aiSelection(s,t,day,B.cupCompetition(c),version);M.rand(c);let seed=c.rng;seed=Math.imul(seed^(seed>>>16),0x7feb352d);seed=Math.imul(seed^(seed>>>15),0x846ca68b);seed=(seed^(seed>>>16))>>>0;const hs=selection(h),as=selection(a),hx=hs.xi,ax=as.xi;
+ if(h.id===USER)hs.plan=delegatedPlan(s,assistantMode,h,a,hx,hs.plan);
+ if(a.id===USER)as.plan=delegatedPlan(s,assistantMode,a,h,ax,as.plan);
+ return M.create(Q.matchTeam(s,h,hx,spatial&&!!s.squad?.trainingEvolution,day),Q.matchTeam(s,a,ax,spatial&&!!s.squad?.trainingEvolution,day),hx,ax,hs.plan,as.plan,seed||1,restrictions(s,h,a,day,B.cupCompetition(c)),version,matchEngine(s,calibration,spatial,assistantMode,'neutral')); }
 // Five penalties each, then paired sudden death. Kept separate from 90-minute score.
 function penalties(rng,m){let h=0,a=0,kicks=0;const spatial=m?.spatialVersion===1,lists=spatial?Object.fromEntries(['home','away'].map(k=>[k,M.on(m[k]).slice().sort((x,y)=>y.finish-x.finish||x.id.localeCompare(y.id))])):null;const chance=(k,i)=>{if(!spatial)return .75;const p=lists[k][i%lists[k].length],opp=lists[k==='home'?'away':'home'],gk=opp.find(x=>x.role==='GK')||opp[0];return M.clamp(.74+(p.finish-gk.save)/250+(p.energy-70)/700,.48,.91);};do{h+=M.rand(rng)<chance('home',kicks)?1:0;a+=M.rand(rng)<chance('away',kicks)?1:0;kicks++;if(kicks>100)throw Error('shootout');}while(kicks<5||h===a);return {h,a,kicks};}
 function cupResult(s,c,m,scheduledDay){const minutes=['home','away'].map(k=>m[k].players.reduce((n,p)=>n+p.minutes-cupTeam(c,m[k].id).players.find(q=>q.id===p.id).minutes,0));B.settle(s,m,scheduledDay??B.cupDay(s,c),B.cupCompetition(c));const [h,a]=M.score(m);const group=c.kind==='club-world'&&c.rounds.length<3,pen=h===a&&!group?penalties(c,m):null;const winner=group&&h===a?null:(pen?pen.h>pen.a:h>a)?m.home.id:m.away.id;const row={home:m.home.id,away:m.away.id,h,a,pen,winner,...(m.basic?{minutes}: {})};
@@ -1497,6 +1532,23 @@ const MANAGEMENT_INBOX_LIMIT=80, MANAGEMENT_REPORT_LIMIT=32;
 const managementBoundary=s=>!!s.clubBasic&&['ready','complete'].includes(s.phase)&&(!s.world?.current||s.world.current.status==='complete');
 const managementIdle=s=>!['live','half'].includes(s.phase)&&s.world?.current?.status!=='live';
 function enableManagement(s){if(s.managementBasic!==undefined||!managementBoundary(s))throw Error('managementBoundary');s.managementBasic={version:1,captain:null,autoLineup:false,autoTraining:false,inbox:[],reports:[]};}
+// MGMT-23. Keep the existing weekly plans, recovery rules and player limits.
+// A custom week belongs to the manager, even when upgrading an existing save.
+function delegatedWeek(s){
+ const e=s.squad?.trainingEvolution;
+ if(!e||!s.managementBasic?.autoTraining||s.unifiedMatchVersion!==1||!Q.trainingPresetCanManage(s))return;
+ const prev=Q.trainingPresetOf(e.week);
+ if(!prev)return;
+ const ps=user(s).players.filter(p=>s.lineup.includes(p.id)&&B.status(s,p.id).eligible);
+ if(ps.length<8)return;
+ const mean=f=>ps.reduce((n,p)=>n+f(p),0)/ps.length;
+ const profile=p=>s.squad.players[p.id].training;
+ const energy=mean(p=>p.energy),load=mean(p=>profile(p).load),sharp=mean(p=>profile(p).sharpness);
+ const tired=energy<86||load>=44||ps.filter(p=>p.energy<75||profile(p).load>=65).length>=2;
+ const fresh=energy>=94&&load<22&&s.squad.teamFocus==='balanced'&&s.squad.dynamics?.intensity!=='intense';
+ const preset=tired||s.squad.teamFocus==='recovery'?'basic':fresh&&sharp<85?'advanced':'medium';
+ if(prev!==preset)Q.command(s,{type:'training-preset',preset});
+}
 function trainingRecommendation(s){if(!Q.canManage(s))return null;const eligible=user(s).players.filter(p=>B.status(s,p.id).eligible);if(!eligible.length)return null;const averageEnergy=Math.round(eligible.reduce((n,p)=>n+p.energy,0)/eligible.length),tired=eligible.filter(p=>p.energy<=70).length;const focus=averageEnergy<=80||tired>=3?'recovery':s.squad.teamFocus==='recovery'&&averageEnergy>=95?'balanced':null;return focus&&focus!==s.squad.teamFocus?{focus,averageEnergy,tired,eligible:eligible.length,action:{type:'squad-training',focus}}:null;}
 function managementWindow(s){
  if(s.phase!=='ready'||s.world?.current)return null;
@@ -1777,7 +1829,7 @@ function managementAdvance(before,s,a){const q=s.managementBasic;if(!q)return;co
  const add=(kind,ref,label='',amount=0,dueDay=null,detail='')=>{const id=JSON.stringify([now.day,kind,ref,dueDay,detail]);if(!q.inbox.some(m=>m.id===id))q.inbox.push({id,day:now.day,season:now.season,kind,ref,label,amount,dueDay,detail,read:false});};
  if(q.captain&&!user(s).players.some(p=>p.id===q.captain)){add('captain-left',q.captain,prior?user(prior).players.find(p=>p.id===q.captain)?.name||'':'');q.captain=null;}
  if(['lineup','recommend','formation','cup-lineup','cup-recommend','cup-formation'].includes(a.type))q.autoLineup=false;
- if(a.type==='squad-training')q.autoTraining=false;
+ if(['squad-training','training-week','training-preset'].includes(a.type))q.autoTraining=false;
  // Only at a newly prepared fixture, or upon explicit opt-in. Never replace a manually confirmed XI at kickoff.
  const prepare=s.marketDay===undefined&&['next','season','cup-open','cup-next','enable-management'].includes(a.type),c=s.world?.current;
  const academyToggle=a.type==='management-delegate'&&a.task==='academy';
@@ -1793,7 +1845,7 @@ function managementAdvance(before,s,a){const q=s.managementBasic;if(!q)return;co
   if(c?.status==='ready')c.lineup=recommended(s,cupTeam(c,USER),c.plan,[], B.cupDay(s,c),B.cupCompetition(c));
   else if(s.phase==='ready'&&fixture(s))s.lineup=delegatedLeagueXI(s);
  }
- if(q.autoTraining&&s.phase==='ready'&&!c&&(prepare||a.type==='management-delegate'&&a.task==='training'&&a.enabled)){const advice=trainingRecommendation(s);if(advice)Q.command(s,advice.action);}
+ if(q.autoTraining&&s.phase==='ready'&&!c&&(prepare||a.type==='management-delegate'&&a.task==='training'&&a.enabled)){const advice=trainingRecommendation(s);if(advice)Q.command(s,advice.action);delegatedWeek(s);}
  renewDelegated(s,a);
  // Only new facts. The live briefing remains a projection of unresolved matters; this is a bounded history.
  const oldWindow=prior&&managementWindow(prior),window=managementWindow(s);
@@ -1821,12 +1873,12 @@ function managementView(s){return s.managementBasic?{...copy(s.managementBasic),
 
 function unchangedSelection(s,a){
  if(a.type==='market-list-sale')return Object.keys(a).length===3&&typeof a.listed==='boolean'&&T.saleListable(s,a.id)&&T.saleListed(s,a.id)===a.listed;
- if(a.type==='training-preset')return Q.trainingPresetCanManage(s)&&Object.hasOwn(Q.trainingPresets,a.preset)&&Q.trainingPresetOf(s.squad.trainingEvolution.week)===a.preset;
+ if(a.type==='training-preset')return !s.managementBasic?.autoTraining&&Q.trainingPresetCanManage(s)&&Object.hasOwn(Q.trainingPresets,a.preset)&&Q.trainingPresetOf(s.squad.trainingEvolution.week)===a.preset;
  if(s.academyEvolution&&academyBoundary(s)&&a.type==='academy-training'&&YOUTH_FOCUSES.includes(a.focus))return s.academy.players.find(v=>v.player.id===a.id)?.youth.focus===a.focus;
  if(s.academyEvolution&&academyBoundary(s)&&a.type==='academy-lineup'&&a.id===undefined)return a.mode===s.academyEvolution.selection;
  if(s.basicEdition&&((a.type==='plan'&&s.phase==='ready')||(a.type==='cup-plan'&&s.phase==='complete'&&s.world?.current?.status==='ready'))){const plan=a.type==='plan'?s.tactics:s.world.current.plan;if(plan.advancedVersion===1)return JSON.stringify(M.checkPlan(a.plan))===JSON.stringify(plan);}
 
- if(s.basicEdition&&Q.canManage(s)){if(a.type==='training-week')return Number.isInteger(a.day)&&a.day>=0&&a.day<7&&Q.sessions.includes(a.session)&&s.squad.trainingEvolution?.week[a.day]===a.session;if(a.type==='team-intensity')return s.squad.dynamics?.intensity===a.intensity&&Q.intensities.includes(a.intensity);if(a.type==='player-intensity')return Object.hasOwn(s.squad.players,a.id)&&['team',...Q.intensities].includes(a.intensity)&&(s.squad.players[a.id].intensity??'team')===a.intensity;}
+ if(s.basicEdition&&Q.canManage(s)){if(a.type==='training-week')return !s.managementBasic?.autoTraining&&Number.isInteger(a.day)&&a.day>=0&&a.day<7&&Q.sessions.includes(a.session)&&s.squad.trainingEvolution?.week[a.day]===a.session;if(a.type==='team-intensity')return s.squad.dynamics?.intensity===a.intensity&&Q.intensities.includes(a.intensity);if(a.type==='player-intensity')return Object.hasOwn(s.squad.players,a.id)&&['team',...Q.intensities].includes(a.intensity)&&(s.squad.players[a.id].intensity??'team')===a.intensity;}
  if(!s.basicEdition||!managementBoundary(s))return false;
  const q=s.managementBasic;
  if(a.type==='management-captain')return a.id===q.captain;
