@@ -24,10 +24,12 @@ for(const version of [4,5])test('PERF-01 deterministic results and saves over 10
  assert.equal(C.pack(saved),raw);
  assert.deepEqual(saved.rosterBasic.aiDeals.map(d=>d.round),version===5?[1,2,3,4,5]:[1]);
  if(version===5){
-  // MGMT-19 applies persistent AI preparation to current matches. Keep an independent
-  // sporting fingerprint and the complete unmodified MGMT-19 save.
+  // MGMT-27 changes the round-five AI export. Keep the independent
+  // sporting fingerprint unchanged and pin the new transfer and save.
+  const fifth=saved.rosterBasic.aiDeals[4];
+  assert.deepEqual([fifth.buyer,fifth.seller,fifth.in.id],['NIR:2:11','ROU:4:2','ROU:4:2:p6']);
   assert.equal(sport,'090a08f0f2cddd15d7b077c740490a94f8f45576747e5360c76166bf5b1f7648');
-  assert.equal(createHash('sha256').update(raw).digest('hex'),'c8fd22964f96e5300cdaecb29acb33cc97676903ee11646d5efe04c9c6e83dc3');
+  assert.equal(createHash('sha256').update(raw).digest('hex'),'a1676c2e6c202c3d1f13ccf7d4a89efc048c79150d4430a20a7c2cd52cf3f93f');
  }else{
   // Calendar 4 still plays the original single-exchange market. Restore
   // only the calendar marker in its original field order for the historic
@@ -46,7 +48,7 @@ for(const version of [4,5])test('PERF-01 deterministic results and saves over 10
  assert.equal(message.dueDay,36);
  message.dueDay=15;
  message.id='[1,"market","1:0",15,""]';
- assert.equal(createHash('sha256').update(C.pack(prior)).digest('hex'),version===5?'e54beb2ce2f8eea7c2ed90984d667529c5723ead1d6a1a296688c4ffec82211e':'fbd082b8c374f70bbea259d1649f7708d01d5c01b6e4a5cb9f31bee24e0e2615');
+ assert.equal(createHash('sha256').update(C.pack(prior)).digest('hex'),version===5?'0daf4072dea19a70d4d3886525f557e9234a2866ba22500fa7225c32febad5cd':'fbd082b8c374f70bbea259d1649f7708d01d5c01b6e4a5cb9f31bee24e0e2615');
 });
 test('PERF-01 completed replay checks changed events even after a successful validation',()=>{
  const s=make(),m=C.commandCurrent(s,C.simulationStep(s).action).match;

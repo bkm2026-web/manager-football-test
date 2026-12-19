@@ -57,6 +57,22 @@ function run(country,strength,name){
   assert.equal(combined.filter(q=>q.season===y&&q.kind==='club-world').length,y===4?1:0);
  }
  const world=combined.find(q=>q.season===4&&q.kind==='club-world');assert.equal(world.rounds.length,7);assert.equal(world.rounds.flat().length,63);
+ // Confirm the sporting qualification separately from the seeded path.
+ if(country==='CAN'){
+  for(let season=1;season<=4;season++){
+   const domestic=s.world.history.find(q=>q.season===season&&q.kind==='regional');
+   const regional=domestic||s.world.continentalRecords.find(q=>q.season===season&&q.region==='NA'&&q.kind==='regional');
+   const global=combined.find(q=>q.season===season&&q.kind==='intercontinental');
+   assert.ok(regional?.winner);
+   assert.ok(global.entrants.some(t=>t.id===regional.winner));
+   assert.equal(global.entrants.some(t=>t.id===s.clubId),regional.winner===s.clubId);
+   if(season===3){
+    assert.equal(s.journey.history[1].rank,2);
+    assert.equal(regional.winner,'USA:1:6');
+    assert.equal(global.rounds.flat().length,5);
+   }
+  }
+ }
  // Reconcile every managed kickoff with the archived fixture, including
  // the exact elimination round. Background fixtures are counted above.
  const played=s.world.history.filter(q=>kinds.includes(q.kind)).flatMap(q=>
@@ -69,14 +85,13 @@ test('WLIVE-12B.4C: four-season AI chronology, no early rollover, actual World C
 });
 test('WLIVE-12B.4C: qualified managed Intercontinental and Club World, elimination and rollover',()=>{
  const r=run('CAN',95,'Follow-on Managed QA');
- // MGMT-20 qualifies this club again in S3, leaving two AI-only
+ // MGMT-27: this seed finishes second in Canada in S2. Three AI-only
  // Intercontinentals (five matches each) and four European Super Cups.
  assert.deepEqual(r.managed,[
   [2,'intercontinental',1],[2,'intercontinental',2],[2,'intercontinental',3],
-  [3,'intercontinental',1],
   [4,'club-world',1],[4,'club-world',2],[4,'club-world',3]
  ]);
- assert.equal(r.receipts,14);
- assert.equal(r.aiSteps,10);
+ assert.equal(r.receipts,19);
+ assert.equal(r.aiSteps,13);
  console.log('WLIVE-12B.4C managed',JSON.stringify(r));
 });

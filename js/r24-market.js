@@ -521,6 +521,26 @@ function globalClubs(s,used,budgets){
  }
  return clubs;
 }
+// MGMT-27. Project the normal match shape at full fitness, not the
+// injury list on market day. Keep the 4-3-3 safety floor independently.
+function recruitmentSlots(team){
+ const ranked=Object.fromEntries(ROLES.map(role=>[role,rankRole(team,role)]));
+ let hash=2166136261;
+ for(const c of team.id)hash=Math.imul(hash^c.charCodeAt(0),16777619)>>>0;
+ const shapes=Object.keys(M.formations),preferred=shapes[hash%shapes.length];
+ let best=-Infinity,slots=null;
+ for(const shape of shapes){
+  const count={GK:0,DEF:0,MID:0,FWD:0};
+  let score=shape===preferred?1.1*11:0;
+  for(const role of M.formations[shape]){
+   const p=ranked[role][count[role]++];
+   if(!p){score=-Infinity;break;}
+   score+=M.quality(p);
+  }
+  if(score>best){best=score;slots=count;}
+ }
+ return slots;
+}
 function recruitmentPlan(s,clubs,used,budgets,prior,market='domestic'){
  const global=market!=='domestic',free=market==='free';
  const bids=new Map();
@@ -528,17 +548,20 @@ function recruitmentPlan(s,clubs,used,budgets,prior,market='domestic'){
  const gaps=saleGaps(s);
  const busy=new Set(prior.flatMap(d=>[d.buyer,d.seller]));
  const lines=new Map();
+ const shapes=new Map(clubs.map(t=>[t.id,recruitmentSlots(t)]));
  const countries=new Map(clubs.map(t=>[t.id,worldIndex.get(t.id).country.code]));
  for(const role of ROLES){
   const n=roleSlots(role);
   const pool=clubs.map(team=>{
    const ranked=rankRole(team,role);
-   const bar=M.quality(ranked[n-1]);
+   const expected=shapes.get(team.id)?.[role]??n;
+   const bar=M.quality(ranked[Math.min(n,expected)-1]);
+   const protect=Math.max(n,expected);
    // Keep the strongest natural XI even while unavailable. Also protect
    // regulars and leave cover for absent starters before releasing anyone.
    const fit=ranked.filter(p=>unrestricted(s,p));
-   const reserves=busy.has(team.id)||fit.length<=n?[]:ranked.slice(n).filter(p=>
-    !used.has(p.id)&&fit.includes(p)&&!fit.slice(0,n).includes(p)&&p.age<35&&p.minutes<=s.round*45);
+   const reserves=busy.has(team.id)||fit.length<=protect?[]:ranked.slice(protect).filter(p=>
+    !used.has(p.id)&&fit.includes(p)&&!fit.slice(0,protect).includes(p)&&p.age<35&&p.minutes<=s.round*45);
    return {team,bar,reserves,gap:Math.max(0,(gaps.get(team.id+':'+role)||0)-bar)};
   });
   const bars=pool.map(t=>t.bar).sort((a,b)=>a-b),mid=(bars.length-1)/2;
