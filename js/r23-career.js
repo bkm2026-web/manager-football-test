@@ -1800,10 +1800,95 @@ function renewDelegated(s,a){
   Q.command(s,{type:'renew-contract',id:r.id,years:r.years,wagePercent:100,quote:r.quote});
  }
 }
+// MGMT-29–31. Separate opt-ins. The existing journal is the source of truth
+// for limits so manual orders and toggling a policy cannot reset the budget.
+const investmentControl=s=>!!(s.managementBasic&&s.globalEconomyVersion===1&&H.ruleOf3Boundary(s)&&s.marketAdvanced&&s.squad&&s.worldEvolution);
+const investmentKey=task=>task==='campus'?'autoCampus':task==='staff'?'autoStaff':null;
+const staffProject=k=>['coach','physio','scout'].includes(k);
+function investmentPlan(s){
+ if(!investmentControl(s))return null;
+ const q=s.managementBasic;
+ const enabled=k=>staffProject(k)?q.autoStaff:q.autoCampus;
+ const wait=reason=>({reason,budget:0,reserve:null,action:null});
+ if(!q.autoCampus&&!q.autoStaff)return wait('manual');
+ if(s.phase!=='ready'||s.world?.current||pausedCupRoster(s)||s.marketDay!==undefined)return wait('calendar');
+ const c=H.view(s),a=c.advanced,day=a.day;
+ if(!c.canManage)return wait('calendar');
+ const f=F.view(s);
+ if(f.wageArrears||f.operationsArrears||f.available<=0)return wait('debt');
+ const outlook=F.outlook(s,true);
+ const renewals=contractPlan(s).rows.reduce((n,r)=>n+Math.max(0,r.wage-r.old),0);
+ // Three payroll/operations periods plus one for recruitment. Do not
+ // spend projected revenue. Include the season low and all projects in progress.
+ const pending=H.pendingUpkeep(c,Infinity,s);
+ const reserve=4*(f.periodExpense+renewals+pending)+Math.max(0,f.balance-outlook.low);
+ const budget=Math.floor(.4*Math.max(0,f.available-reserve));
+ const result={reserve,budget,action:null,reason:'reserve'};
+ if(!budget)return result;
+ const due=a.projects.find(p=>p.ready&&enabled(p.target));
+ if(due)return {...result,reason:'complete',target:due.target,cost:0,action:{type:'club-complete',project:due.id}};
+ if(s.marketEvolution?.threads.length)return {...result,reason:'talks'};
+ const orders=s.clubBasic.events.filter(e=>e.kind==='project'||e.kind==='staff-contract');
+ if(day-(orders.at(-1)?.day??-Infinity)<45)return {...result,reason:'pause'};
+ const start=(seasonNumber(s)-1)*B.SEASON_DAYS+1;
+ const journal=s.clubBasic.events.filter(e=>e.day>=start);
+ const projects=journal.filter(e=>e.kind==='project');
+ const hires=journal.filter(e=>e.kind==='staff-contract');
+ const closed=new Set(journal.filter(e=>e.kind==='downsizing').map(e=>e.target));
+ const injured=user(s).players.filter(p=>B.status(s,p.id).injuryDays>0).length;
+ const youth=user(s).players.filter(p=>p.age<=23).length;
+ const options=[];
+ function add(target,score,cost,commitment,action){
+  if(!closed.has(target))options.push({target,score,cost,commitment,action});
+ }
+ if(projects.length<2){
+  const scores={training:79,academy:q.autoAcademy?85:66,medical:injured>=2?99:55,
+   stadium:91,coach:88,physio:injured>=2?100:75,scout:q.autoTransfers?70:48};
+  for(const x of c.investments){
+   const k=x.target;
+   if(!enabled(k)||x.busy||x.cost===null)continue;
+   if(k==='stadium'&&!(c.supporters>=c.capacity&&c.stadiumProjection?.paybackSeasons>0&&c.stadiumProjection.paybackSeasons<=5))continue;
+   const repeat=projects.some(p=>staffProject(p.target)===staffProject(k));
+   const score=scores[k]-12*(x.visibleLevel-(staffProject(k)?0:1))-(repeat?30:0);
+   add(k,score,x.cost,x.cost+13*x.extraUpkeep,{type:'club-invest',target:k});
+  }
+  const v=c.services;
+  if(q.autoCampus&&v&&!v.level&&!v.busy&&v.paybackSeasons>0&&v.paybackSeasons<=3)
+   add('services',64,v.cost,v.cost+13*v.upkeep,{type:'club-invest',target:'services'});
+ }
+ if(q.autoStaff&&hires.length<2&&start+B.SEASON_DAYS-1-day>=90){
+  const focus=a.priority!=='balanced'?a.priority:youth*2>=user(s).players.length?'youth':'balanced';
+  for(const [k,list,can] of [['coach',a.candidates,a.canContract],['physio',a.medicalCandidates,a.canMedicalContract]]){
+   if(!can)continue;
+   for(const p of list){
+    const periods=Math.floor(p.endDay/F.PERIOD)-Math.floor(day/F.PERIOD);
+    const score=k==='coach'?(p.focus===focus?84:43):injured>=2?88+p.skill:57-p.skill;
+    add(k,score,p.fee,p.fee+periods*p.wage,{type:'staff-contract',id:p.id});
+   }
+  }
+ }
+ const pick=options.filter(x=>x.commitment<=budget).sort((a,b)=>b.score-a.score||a.commitment-b.commitment)[0];
+ return pick?{...result,...pick,reason:'planned'}:{...result,reason:options.length?'reserve':'limit'};
+}
+function delegatedInvestment(s){
+ const plan=investmentPlan(s);
+ if(!plan?.action)return s;
+ // Use the ordinary finance ledger, eligibility checks and due dates.
+ const updated=runCommand(s,plan.action,true);
+ if(F.available(updated)<plan.reserve)return s;
+ updated.rev=s.rev;
+ return updated;
+}
 function managementCommand(s,a){const q=s.managementBasic;if(a.type==='enable-management'){enableManagement(s);return;}if(!q)throw Error('managementBoundary');
  if(a.type==='management-read'){if(!managementIdle(s)||typeof a.read!=='boolean')throw Error('managementBoundary');const m=q.inbox.find(x=>x.id===a.id);if(!m||m.read===a.read)throw Error('managementMessage');m.read=a.read;return;}
  if(!managementBoundary(s))throw Error('managementBoundary');
  if(a.type==='management-captain'){if(a.id!==null&&!user(s).players.some(p=>p.id===a.id))throw Error('managementCaptain');q.captain=a.id;return;}
+ if(a.type==='management-delegate'&&investmentKey(a.task)){
+  if(!investmentControl(s)||typeof a.enabled!=='boolean'||Object.keys(a).some(k=>!['type','task','enabled'].includes(k)))throw Error('managementBoundary');
+  const key=investmentKey(a.task);
+  if(a.enabled)q[key]=true;else delete q[key];
+  return;
+ }
  if(a.type==='management-delegate'&&a.task==='transfers'){
   if(!transferDelegationAvailable(s)||typeof a.enabled!=='boolean')throw Error('managementBoundary');
   if(a.listReserves!==undefined&&(typeof a.listReserves!=='boolean'||!a.enabled))throw Error('managementBoundary');
@@ -1861,6 +1946,7 @@ function managementAdvance(before,s,a){const q=s.managementBasic;if(!q)return;co
  if(q.inbox.length>MANAGEMENT_INBOX_LIMIT)q.inbox.splice(0,q.inbox.length-MANAGEMENT_INBOX_LIMIT);
 }
 function validateManagement(s){if(s.managementBasic===undefined)return;const q=s.managementBasic,day=B.clock(s).day,season=seasonNumber(s),ok=(n,a,b)=>Number.isSafeInteger(n)&&n>=a&&n<=b,str=(x,len=256)=>typeof x==='string'&&x.length<=len,kind=['market','contracts','contracts-expired','injury','suspension','cup-result','captain-left','objective'];
+ for(const key of ['autoCampus','autoStaff'])if(q?.[key]!==undefined&&(q[key]!==true||!investmentControl(s)))throw Error('managementState');
  if(q?.autoListing!==undefined&&(q.autoListing!==true||!q.autoTransfers))throw Error('managementState');
  if(q?.autoTransfers!==undefined&&(q.autoTransfers!==true||!transferDelegationAvailable(s)))throw Error('managementState');
  if(q?.autoAcademy!==undefined&&(q.autoAcademy!==true||!academyDelegationAvailable(s)))throw Error('managementState');
@@ -1869,7 +1955,7 @@ function validateManagement(s){if(s.managementBasic===undefined)return;const q=s
  const ids=new Set(),reports=new Set();let lastDay=0;for(const m of q.inbox){if(!m||!kind.includes(m.kind)||!str(m.id,512)||m.id!==JSON.stringify([m.day,m.kind,m.ref,m.dueDay,m.detail])||ids.has(m.id)||!ok(m.day,Math.max(1,lastDay),day)||!ok(m.season,1,season)||m.season!==Math.floor((m.day-1)/365)+1||!str(m.ref)||!m.ref||!str(m.label)||!ok(m.amount,0,1000)||m.dueDay!==null&&!ok(m.dueDay,m.day,m.kind==='injury'?m.day+28:m.season*365)||!str(m.detail,32)||m.kind==='suspension'&&!['league','national','international'].includes(m.detail)||m.kind!=='suspension'&&m.detail!==''||typeof m.read!=='boolean')throw Error('managementState');ids.add(m.id);lastDay=m.day;}
  lastDay=0;for(const p of q.reports){if(!p||!str(p.playerId)||!p.playerId||!str(p.name)||!p.name||!M.roles.includes(p.role)||p.clubId!==null&&(!str(p.clubId)||!p.clubId)||p.clubName!==null&&!str(p.clubName)||!ok(p.day,Math.max(1,lastDay),day)||!ok(p.season,1,season)||p.season!==Math.floor((p.day-1)/365)+1||!ok(p.ability,15,95)||!Array.isArray(p.potential)||p.potential.length!==2||!ok(p.potential[0],p.ability,95)||!ok(p.potential[1],p.potential[0],95)||!ok(p.value,0,1e9)||!ok(p.fee,0,1e9)||p.source!=='local-market-estimate'||p.windowLastDay!==null&&!ok(p.windowLastDay,p.day,p.season*365)||reports.has(`${p.day}:${p.playerId}`))throw Error('managementState');reports.add(`${p.day}:${p.playerId}`);lastDay=p.day;}
 }
-function managementView(s){return s.managementBasic?{...copy(s.managementBasic),...(transferDelegationAvailable(s)?{transferControl:true}:{}),canManage:managementBoundary(s),canRead:managementIdle(s),unread:s.managementBasic.inbox.filter(m=>!m.read).length}:null;}
+function managementView(s){return s.managementBasic?{...copy(s.managementBasic),...(investmentControl(s)?{investmentControl:true}:{}),...(transferDelegationAvailable(s)?{transferControl:true}:{}),canManage:managementBoundary(s),canRead:managementIdle(s),unread:s.managementBasic.inbox.filter(m=>!m.read).length}:null;}
 
 function unchangedSelection(s,a){
  if(a.type==='market-list-sale')return Object.keys(a).length===3&&typeof a.listed==='boolean'&&T.saleListable(s,a.id)&&T.saleListed(s,a.id)===a.listed;
@@ -1882,6 +1968,7 @@ function unchangedSelection(s,a){
  if(!s.basicEdition||!managementBoundary(s))return false;
  const q=s.managementBasic;
  if(a.type==='management-captain')return a.id===q.captain;
+ if(a.type==='management-delegate'&&investmentKey(a.task))return investmentControl(s)&&typeof a.enabled==='boolean'&&Object.keys(a).length===3&&!!q[investmentKey(a.task)]===a.enabled;
  if(a.type==='management-delegate'&&a.task==='transfers')return transferDelegationAvailable(s)&&!!q.autoTransfers===a.enabled&&!!q.autoListing===(a.listReserves??false)&&(!Object.hasOwn(a,'listReserves')||a.enabled);
  if(a.type==='management-delegate'&&a.task==='academy')return academyDelegationAvailable(s)&&!!q.autoAcademy===a.enabled;
  if(a.type==='management-delegate')return ['lineup','training'].includes(a.task)&&typeof a.enabled==='boolean'&&q[a.task==='lineup'?'autoLineup':'autoTraining']===a.enabled;
@@ -2015,6 +2102,8 @@ function runCurrent(input,action,decoded){
   refreshReserveListing(result);
   validate(result);
  }
+ if((result.managementBasic?.autoCampus||result.managementBasic?.autoStaff)&&['next','cup-next','season'].includes(a.type))
+  result=delegatedInvestment(result);
  const next=prepareCurrent(result,false);
  if(decoded&&next!==result)validate(next);
  // Automatic adoption only on a completed-season boundary. Never touch an old draw.
@@ -2113,5 +2202,5 @@ function pack(s){validate(s);return encodeValidated(s);}
 function encodeValidated(s,payload=JSON.stringify(s)){return JSON.stringify({format:formatOf(s),checksum:checksum(payload),payload});}
 function unpack(raw){const e=JSON.parse(raw);if(!e||!['mf-r23.1','mf-r23.2','mf-r23.3','mf-r23.4','mf-r23.5','mf-r23.5.1','mf-r23.6.1','mf-r24.1','mf-r24.2b','mf-r24.3a','mf-r24.3b','mf-r24.4','mf-r24.5','mf-r24.6','mf-r24.7c','mf-r24.7d','mf-r24.7d2','mf-r24.7d3','mf-r24.7d4','mf-r24.8.3','mf-r25.1','mf-r25.2','mf-r25.3','mf-r25.4','mf-r25.5','mf-r25.6','mf-r25.7','mf-r25.8','mf-r25.9','mf-r25.10.2','mf-r25.10.4','mf-r25.10.4.1','mf-r25.10.9','mf-r25.10.10','mf-r25.10.11','mf-r25.10.12','mf-r25.10.13','mf-r25.10.14','mf-r25.10.15','mf-r25.10.16','mf-r25.10.18','mf-r25.10.22','mf-r25.10.23','mf-r25.10.24','mf-r25.10.25','mf-r25.10.30','mf-r25.10.31','mf-r25.10.32','mf-r25.10.33','mf-r25.10.37-staff1','mf-r25.10.38-campus1','mf-r25.10.39-rule3','mf-r25.10.40-commercial1','mf-r25.10.41-gscm-capital1','mf-r25.10.42-gscm-eco1','mf-r25.10.43-trx04','mf-r25.10.44-nationalblock1','mf-r25.10.45-nationalinterleave2','mf-r25.10.46-continentalinterleave1','mf-r25.10.47-continentalai1','mf-r25.10.48-followon1','mf-r25.10.49-fans1','mf-r25.10.50-commercial2','mf-r25.10.51-stadium1','mf-r25.10.52-pricing1','mf-r25.10.53-training1','mf-r25.10.54-medical1','mf-r25.10.55-academy1','mf-r25.10.56-bids1','mf-r25.10.57-global1','mf-r25.10.58-delegated1','mf-r25.10.59-vacancies1','mf-r25.10.60-listing1'].includes(e.format)||typeof e.payload!=='string'||checksum(e.payload)!==e.checksum)throw Error('save');const s=validate(JSON.parse(e.payload));if(e.format!==formatOf(s))throw Error('save');return s;}
 function storage(adapter){return {read(){const raw=adapter.getItem(KEY);return {raw,state:raw===null?null:unpack(raw)};},commit(expected,s){const raw=pack(s);if(adapter.getItem(KEY)!==expected)throw Error('conflict');adapter.setItem(KEY,raw);return {raw,state:s};},restore(raw){if(typeof raw!=='string'||raw.length>8*1024*1024)throw Error('save');const s=unpack(raw);if(adapter.getItem(KEY)!==null)throw Error('conflict');adapter.setItem(KEY,raw);return {raw,state:s};}};}
-return Object.freeze({USER,KEY,playerDisplayName,create,command,prepareAdvanced,createCurrent,commandCurrent,simulationAction,openSimulation,prepareCurrent,assertCurrentAction,advancedIntegration,unchangedSelection,validate,worldBoundary:D.worldBoundary,worldAdvanced:D.worldSummary,scoutBoundary:T.scoutBoundary,negotiationBoundary:T.negotiationBoundary,matchEngineBoundary,academy:academyView,academyIntake,academyReport,academyPlan,management:managementView,contractPlan,transferPlan,managementBoundary,trainingRecommendation,user,team,fixture,userSide,opponent,aiPlan,opponentPlan,schedule,table,form,summary,overview,clubJourney,seasonNumber,seasonPlayers,market,marketStatus,transferWindows:B.transferWindows,worldView,worldNavigation,progression,simulationStep,marketTime,calendarUpgradeAvailable,cupFixture,qualificationSlots,clubHistory,pack,unpack,storage,calendar:competitionCalendar,calendarClock:B.clock,availability:B.matchStatus,registration:B.registrationView,registrationBoundary:B.registrationBoundary,finance:F.view,financeOutlook:(s,withPending=false)=>advancedIntegration(s)?.some(x=>x.active)?F.outlook(s,withPending):null,financeBoundary:F.boundary,squad:Q.view,squadBoundary:Q.boundary,squadFocuses:Q.focuses,clubBasic:H.view,clubBasicBoundary:H.boundary,competitionBasicBoundary:D.boundary,competitionBasic:s=>D.view(s,divisions(s)),leagueView,competitionLeague,competitionWorldLeague,competitionWorldLeagueDates,competitionWorldClock,nationalBlockDue,openContinentalCheckpoint,advanceContinentalCheckpoint,competitionCups,competitionWorldCups,competitionTimeline,domesticBerths,continentalBerths,continentalPool,editionCount,globalQualification,competitionWorldQualification,globalQuotas,worldEdition:B.worldEdition,globalActive,superParticipants,competitionRegion:region,clubTrophies,clubView,marketBasicBoundary:T.boundary,rosterBoundary:T.rosterBoundary,termsBoundary:T.termsBoundary,marketLoan:(s,id)=>T.activeLoan(s,id)});
+return Object.freeze({USER,KEY,playerDisplayName,create,command,prepareAdvanced,createCurrent,commandCurrent,simulationAction,openSimulation,prepareCurrent,assertCurrentAction,advancedIntegration,unchangedSelection,validate,worldBoundary:D.worldBoundary,worldAdvanced:D.worldSummary,scoutBoundary:T.scoutBoundary,negotiationBoundary:T.negotiationBoundary,matchEngineBoundary,academy:academyView,academyIntake,academyReport,academyPlan,investmentPlan,management:managementView,contractPlan,transferPlan,managementBoundary,trainingRecommendation,user,team,fixture,userSide,opponent,aiPlan,opponentPlan,schedule,table,form,summary,overview,clubJourney,seasonNumber,seasonPlayers,market,marketStatus,transferWindows:B.transferWindows,worldView,worldNavigation,progression,simulationStep,marketTime,calendarUpgradeAvailable,cupFixture,qualificationSlots,clubHistory,pack,unpack,storage,calendar:competitionCalendar,calendarClock:B.clock,availability:B.matchStatus,registration:B.registrationView,registrationBoundary:B.registrationBoundary,finance:F.view,financeOutlook:(s,withPending=false)=>advancedIntegration(s)?.some(x=>x.active)?F.outlook(s,withPending):null,financeBoundary:F.boundary,squad:Q.view,squadBoundary:Q.boundary,squadFocuses:Q.focuses,clubBasic:H.view,clubBasicBoundary:H.boundary,competitionBasicBoundary:D.boundary,competitionBasic:s=>D.view(s,divisions(s)),leagueView,competitionLeague,competitionWorldLeague,competitionWorldLeagueDates,competitionWorldClock,nationalBlockDue,openContinentalCheckpoint,advanceContinentalCheckpoint,competitionCups,competitionWorldCups,competitionTimeline,domesticBerths,continentalBerths,continentalPool,editionCount,globalQualification,competitionWorldQualification,globalQuotas,worldEdition:B.worldEdition,globalActive,superParticipants,competitionRegion:region,clubTrophies,clubView,marketBasicBoundary:T.boundary,rosterBoundary:T.rosterBoundary,termsBoundary:T.termsBoundary,marketLoan:(s,id)=>T.activeLoan(s,id)});
 });
