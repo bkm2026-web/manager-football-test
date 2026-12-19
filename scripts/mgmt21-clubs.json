@@ -1,0 +1,16 @@
+{
+  "seeds": [42, 123, 731],
+  "seasons": 10,
+  "followSeasons": 17,
+  "clubs": {
+    "ENG": ["Eastbridge Town", "Hillford Athletic", "Westmere Rovers"],
+    "ROU": ["Stejarul Teghes", "Viitorul Arges", "Olimpia Sud"],
+    "BRA": ["Estrela do Vale", "União das Pedras", "Aurora do Sul"],
+    "GER": ["Nordtal 04", "Grünwald Adler", "Rotstein 09"],
+    "ESP": ["Costa Azul", "Sierra Norte", "Unión del Parque"],
+    "JPN": ["Aoba United", "Minato Stars", "Sakura Hills"],
+    "POR": ["Atlético do Rio", "Vale Verde", "União da Praia"],
+    "DEN": ["Nordhavn Boldklub", "Søpark IF", "Havblik BK"],
+    "RSA": ["Valley Strikers", "Coastal Stars", "Highland United"]
+  }
+}
