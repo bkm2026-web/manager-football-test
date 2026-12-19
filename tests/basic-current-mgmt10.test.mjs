@@ -38,20 +38,18 @@ for(const version of [4,5])test('MGMT10 full squad, archive replay and vacancies
   return cur;
  };
  if(version===5){
-  // MGMT-19 changes results and subsequent recruitment. Seed 42 now
-  // naturally reaches 23. Verify it and branch from the same S3 opening
-  // to exercise the full 24-player case through a real academy command.
+  // Keep the 23-player test independent of the assistant finding an
+  // affordable S3 signing. The untouched branch recruits a 24th player.
   for(let i=0;i<400&&C.seasonNumber(s)<3;i++)s=advance(s);
   assert.equal(C.seasonNumber(s),3);
-  const natural=endOfThird(s);
-  assert.equal(C.user(natural).players.length,23);
-  const rolled=advance(natural);
+  assert.equal(C.user(s).players.length,23);
+  const paused=C.commandCurrent(s,{type:'management-delegate',task:'transfers',enabled:false});
+  const smaller=delegate(endOfThird(paused),'transfers');
+  assert.equal(C.user(smaller).players.length,23);
+  const rolled=advance(smaller);
   assert.deepEqual(rolled.journey.history.at(-1).vacancies,['r23:club:p13']);
   assert.equal(T.sizeAt(rolled,4,true),22);
   assert.equal(C.pack(C.unpack(C.pack(rolled))),C.pack(rolled));
-  const mid=C.academy(s).players.find(p=>p.canPromote&&p.player.role==='MID');
-  assert.ok(mid);
-  s=C.commandCurrent(s,{type:'academy-promote',id:mid.player.id});
  }
  s=endOfThird(s);
  assert.equal(C.user(s).players.length,24);

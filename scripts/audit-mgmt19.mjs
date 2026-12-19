@@ -3,13 +3,18 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
-const [before,after,timing]=process.argv.slice(2);
+// For MGMT-20, use the previous 'after' directory as 'before' and
+// supply the independent S11 replays via --mgmt20 <replay directory>.
+const args=process.argv.slice(2);
+const replay=args[2]==='--mgmt20'?args.splice(2,2)[1]:null;
+const [before,after,timing]=args;
 assert.ok(before&&after&&(!timing||timing==='--timing'));
 const read=f=>JSON.parse(readFileSync(f,'utf8'));
 const digest=f=>createHash('sha256').update(readFileSync(f)).digest('hex');
 const keys=read(new URL('../docs/mgmt14-seasons.json',import.meta.url)).map(x=>x.country+x.seed).sort();
 assert.equal(new Set(keys).size,12);
-const baseline=read(new URL('../docs/mgmt18-results.json',import.meta.url));
+const previous=replay?read(new URL('../docs/mgmt19-results.json',import.meta.url)):null;
+const baseline=previous?.after??read(new URL('../docs/mgmt18-results.json',import.meta.url));
 const sum=(rs,f)=>rs.reduce((n,r)=>n+f(r),0);
 const ratio=(x,n)=>n?Number((x/n).toFixed(3)):null;
 const isD1=r=>r.tier===1;
@@ -31,12 +36,22 @@ for(const key of keys){
    return r;
   };
   a=get(before,a);b=get(after,b);
-  const ref=baseline.seasons.find(x=>x.key===key&&x.year===y);
+  const ref=previous?previous.rows.find(x=>x.key===key&&x.y===y)?.after:baseline.seasons.find(x=>x.key===key&&x.year===y);
   assert.ok(ref);
   for(const field of ['tier','rank','points'])assert.equal(a[field],ref[field]);
   if(y===11)assert.equal(a.opening,b.opening);
-  assert.equal(a.ai.sharpness,70*a.ai.starts);
-  assert.equal(a.peakBytes,0);assert.ok(b.peakBytes>0);
+  if(previous){
+   assert.equal(a.closing,ref.closing);
+   assert.ok(a.peakBytes>0);
+   for(const [band,g] of Object.entries(b.growth))if(band.startsWith('ai')){
+    assert.ok(g.delta>=0&&g.delta<=g.n);
+    if(band==='aiVeteran')assert.equal(g.delta,0);
+   }
+  }else{
+   assert.equal(a.ai.sharpness,70*a.ai.starts);
+   assert.equal(a.peakBytes,0);
+  }
+  assert.ok(b.peakBytes>0);
   pairs.push({before:a,after:b});
  }
 }
@@ -84,4 +99,19 @@ results.rows=pairs.map(({before:a,after:b})=>{
  const fields=r=>({tier:r.tier,rank:r.rank,points:r.points,games:r.manager.games,to:r.to,closing:r.closing});
  return {key:a.key,y:a.y,...(a.y===11?{opening:a.opening}:{}),before:fields(a),after:fields(b)};
 });
+if(previous){
+ const rows=keys.map(key=>{
+  const r=read(join(replay,key+'.json')),expected=pairs.find(p=>p.after.key===key&&p.after.y===11).after;
+  assert.equal(r.key,key);assert.equal(r.tier,expected.tier);
+  assert.equal(r.opening,expected.opening);assert.equal(r.closing,expected.closing);
+  assert.equal(r.fixtures,expected.manager.games);
+  assert.ok(r.changed>0&&r.changed<=r.fixtures&&r.replays===16*r.changed);
+  assert.ok(r.awards>=r.improved&&r.improved>=0);
+  for(const field of ['points','control'])assert.ok(r[field]>=0&&r[field]<=3*r.replays);
+  return r;
+ });
+ const total=field=>sum(rows,r=>r[field]);
+ results.replay={...Object.fromEntries(['fixtures','changed','starters','replays','points','control','wins','controlWins','awards','improved'].map(k=>[k,total(k)])),
+  ppg:ratio(total('points'),total('replays')),controlPPG:ratio(total('control'),total('replays')),rows};
+}
 console.log(JSON.stringify(results,null,2));

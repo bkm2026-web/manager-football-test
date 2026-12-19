@@ -57,11 +57,26 @@ function run(country,strength,name){
   assert.equal(combined.filter(q=>q.season===y&&q.kind==='club-world').length,y===4?1:0);
  }
  const world=combined.find(q=>q.season===4&&q.kind==='club-world');assert.equal(world.rounds.length,7);assert.equal(world.rounds.flat().length,63);
+ // Reconcile every managed kickoff with the archived fixture, including
+ // the exact elimination round. Background fixtures are counted above.
+ const played=s.world.history.filter(q=>kinds.includes(q.kind)).flatMap(q=>
+  q.rounds.flatMap((rs,i)=>rs.filter(f=>[f.home,f.away].includes(s.clubId)).map(()=>[q.season,q.kind,i+1])));
+ assert.deepEqual(managed,played);
  return {country,steps,managed,restores,receipts,aiSteps,compactBytes,archives:all.map(q=>[q.season,q.kind,q.rounds.length,q.rounds.flat().length])};
 }
 test('WLIVE-12B.4C: four-season AI chronology, no early rollover, actual World Club groups and knockouts',()=>{
  const r=run('AND',90,'Follow-on QA');assert.equal(r.receipts,87);assert.equal(r.aiSteps,23);assert.equal(r.managed.length,0);console.log('WLIVE-12B.4C AI',JSON.stringify(r));
 });
 test('WLIVE-12B.4C: qualified managed Intercontinental and Club World, elimination and rollover',()=>{
- const r=run('CAN',95,'Follow-on Managed QA');assert.ok(r.managed.some(q=>q[0]===2&&q[1]==='intercontinental'));assert.ok(r.managed.some(q=>q[0]===4&&q[1]==='club-world'));assert.equal(r.managed.length,6);assert.equal(r.receipts,19);console.log('WLIVE-12B.4C managed',JSON.stringify(r));
+ const r=run('CAN',95,'Follow-on Managed QA');
+ // MGMT-20 qualifies this club again in S3, leaving two AI-only
+ // Intercontinentals (five matches each) and four European Super Cups.
+ assert.deepEqual(r.managed,[
+  [2,'intercontinental',1],[2,'intercontinental',2],[2,'intercontinental',3],
+  [3,'intercontinental',1],
+  [4,'club-world',1],[4,'club-world',2],[4,'club-world',3]
+ ]);
+ assert.equal(r.receipts,14);
+ assert.equal(r.aiSteps,10);
+ console.log('WLIVE-12B.4C managed',JSON.stringify(r));
 });
