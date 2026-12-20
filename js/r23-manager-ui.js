@@ -1354,7 +1354,19 @@ function refreshTacticPresentation(host,plan,status){
  const summary=host.querySelector('[data-mfw-decision-summary]');
  if(summary){summary.textContent=status.textContent;summary.dataset.mfwCxPending=status.dataset.mfwCxPending;summary.classList.toggle('r24102-invalid',status.classList.contains('r24102-invalid'));}
 }
-function spatialChoices(s,plan){if(s.match.spatialVersion!==1)return '';const side=s.match[C.userSide(s)];return `<section class="r23-card mfw109-decisions"><h2>${tr('Formație și roluri individuale','Formation & player duties')}</h2><div class="mfw-tactic-shape-row"><label class="r23-field"${tacticalDraftAttrs(M.shapeOf(side.plan))}><span>${tr('Formație în joc','In-match formation')}</span><select data-mfw109-formation>${Object.keys(M.formations).map(f=>`<option value="${f}"${M.shapeOf(plan)===f?' selected':''}>${f}</option>`).join('')}</select></label>${formationPreview(plan)}</div><p class="r23-note">${tr('Schimbările de jucători folosesc posturile actuale; noua formație redistribuie apoi același lot.','Substitutions use the current slots; the new formation then redistributes the same XI.')}</p><details><summary>${tr('Sarcini individuale','Individual duties')}</summary><div class="r23-lineups">${M.on(side).filter(p=>(s.match.flexKeeperVersion===1?side.xi[0]!==p.id:p.role!=='GK')).map(p=>`<label class="r23-field"${tacticalDraftAttrs(side.duties?.[p.id]||'balanced')}><span>${esc(C.playerDisplayName(p.name))}</span><select data-mfw109-duty="${esc(p.id)}">${M.duties.map(v=>`<option value="${v}"${(draftDuties[p.id]||side.duties?.[p.id]||'balanced')===v?' selected':''}>${esc(dutyLabel(v))}</option>`).join('')}</select></label>`).join('')}</div></details></section>`;}
+function spatialChoices(s,plan){
+ const side=s.match[C.userSide(s)];
+ const shape=`<div class="mfw-tactic-shape-row"><label class="r23-field"${tacticalDraftAttrs(M.shapeOf(side.plan))}><span>${tr('Formație în joc','In-match formation')}</span><select data-mfw109-formation>${Object.keys(M.formations).map(f=>`<option value="${f}"${M.shapeOf(plan)===f?' selected':''}>${f}</option>`).join('')}</select></label>${formationPreview(plan)}</div>`;
+ const duties=`<div class="r23-lineups">${M.on(side).filter(p=>(s.match.flexKeeperVersion===1?side.xi[0]!==p.id:p.role!=='GK')).map(p=>`<label class="r23-field"${tacticalDraftAttrs(side.duties?.[p.id]||'balanced')}><span>${esc(C.playerDisplayName(p.name))}</span><select data-mfw109-duty="${esc(p.id)}">${M.duties.map(v=>`<option value="${v}"${(draftDuties[p.id]||side.duties?.[p.id]||'balanced')===v?' selected':''}>${esc(dutyLabel(v))}</option>`).join('')}</select></label>`).join('')}</div>`;
+ return `<section class="mfw-lb-plan" hidden>
+  <div class="lb-settings" tabindex="0" aria-label="${tr('Tactică','Tactics')}">
+   ${shape}${tactics(plan,true,side.plan)}<p class="r23-note">${tr('Schimbările de jucători folosesc posturile actuale; noua formație redistribuie apoi același lot.','Substitutions use the current slots; the new formation then redistributes the same XI.')}</p>
+  </div>
+  <div class="lb-duties" tabindex="0" aria-label="${tr('Roluri','Duties')}">
+   <h3>${tr('Sarcini individuale','Individual duties')}</h3>${duties}
+  </div>
+ </section>`;
+}
 
 // MATCHART-02: deterministic display names only; never modify a club or save.
 function stadiumName(name=''){
@@ -1454,7 +1466,7 @@ function liveBenchHTML(m,side,form,slot,draft,sort,asc,moving=false){
    }
   }
   const label=inactive?r+' · '+tr('Liber','Vacant'):next?'→ '+name(next):name(p);
-  return `<button type="button" class="mfw-lb-player" data-lb-slot="${i}" data-fit="${fit.fit}" aria-pressed="${slot===i}" title="${esc(title)}" aria-label="${esc(title)}" ${vacant?'disabled':''}><b>${label}</b><span>${detail}</span></button>`;
+  return `<button type="button" class="mfw-lb-player" data-lb-slot="${i}" data-position="${r}" data-fit="${fit.fit}" aria-pressed="${slot===i}" title="${esc(title)}" aria-label="${esc(title)}" ${vacant?'disabled':''}><b>${label}</b><span>${detail}</span></button>`;
  };
  const pitch=['GK','DEF','MID','FWD'].map(r=>`<div data-line="${r}">${v.starters.filter(x=>x.r===r).map(marker).join('')}</div>`).join('');
  const metrics=(values,base)=>values.map((n,i)=>{
@@ -1463,7 +1475,7 @@ function liveBenchHTML(m,side,form,slot,draft,sort,asc,moving=false){
  }).join('');
  const candidate=({p,values,available})=>{
   const pending=draft[slot]===p.id;
-  return `<button type="button" class="mfw-lb-row" data-lb-in="${esc(p.id)}" aria-pressed="${pending}" ${available?'':'disabled'} title="${esc(C.playerDisplayName(p.name))}"><b>${pending?'✓ ':''}${name(p)} <small>${p.role}</small></b>${metrics(values,v.reference)}</button>`;
+  return `<button type="button" class="mfw-lb-row" data-lb-in="${esc(p.id)}" aria-pressed="${pending}" ${available?'':'aria-disabled="true" tabindex="-1"'} title="${esc(C.playerDisplayName(p.name))}"><b>${pending?'✓ ':''}${name(p)} <small>${p.role}</small></b>${metrics(values,v.reference)}</button>`;
  };
  const head=['ovr','energy','form'].map((key,i)=>`<button type="button" data-lb-sort="${key}" aria-label="${[tr('OVR pe post','Position OVR'),tr('Energie','Energy'),tr('Formă','Form')][i]}">${['OVR','%',tr('For.','Form')][i]}${sort===key?(asc?'↑':'↓'):''}</button>`).join('');
  const ref=v.ref?`<div class="mfw-lb-row mfw-lb-ref"><b>${name(v.ref)} · ${v.target}</b>${metrics(v.reference)}</div>`:'';
@@ -1480,7 +1492,7 @@ function liveBenchHTML(m,side,form,slot,draft,sort,asc,moving=false){
  }
  const goal=v.keepers.length?`<strong>${tr('În poartă · fără schimbare','In goal · no sub')}</strong>${v.keepers.map(candidate).join('')}`:'';
  const reserves=v.options.map(candidate).join('')||tr('Fără rezerve','No substitutes');
- return `<div class="mfw-lb-pitch">${pitch}</div><div class="mfw-lb-list"><div class="mfw-lb-row mfw-lb-head"><b>${intro}</b>${head}</div>${ref}<div>${move}${undo}${reset}</div><div class="mfw-lb-scroll">${v.remaining===0?goal+reserves:reserves+goal}</div></div>`;
+ return `<div class="mfw-lb-pitch">${pitch}</div><div class="mfw-lb-list"><div class="mfw-lb-row mfw-lb-head"><b>${intro}</b>${head}</div>${ref}<div>${move}${undo}${reset}</div><div class="mfw-lb-scroll" tabindex="0" aria-label="${tr('Rezerve','Bench')}">${v.remaining===0?goal+reserves:reserves+goal}</div></div>`;
 }
 function liveBench(s){
  const m=s.match,side=m[C.userSide(s)],form=s.squad?.players||{};
@@ -1488,7 +1500,7 @@ function liveBench(s){
 }
 panel.addEventListener('click',e=>{
  const b=e.target.closest('[data-lb-tab],[data-lb-reset],[data-lb-move],[data-lb-slot],[data-lb-in],[data-lb-undo],[data-lb-sort]');
- if(!b||b.disabled||storageBusy||flowBusy||!current?.state)return;
+ if(!b||b.disabled||b.getAttribute('aria-disabled')==='true'||storageBusy||flowBusy||!current?.state)return;
  const host=b.closest('.r24112-dialog-content,#r23-decisions'),board=host?.querySelector('.mfw-lb');
  if(!board)return;
  const s=current.state,m=cupActive(s)?.match||s.match,side=m[C.userSide({match:m})];
@@ -1749,9 +1761,13 @@ function assistantStatus(m){if(m.spatialVersion!==1)return '';return `<details c
 function assistantPanel(s,cup){const m=s.match,a=M.assistantAdvice(m),side=m[C.userSide(s)];if(m.assistantMode!=='semi')return '';if(!a)return notice(tr('Semiautomat: nicio propunere nouă la acest minut.','Semi-automatic: no new proposal at this minute.'));const changes=[];if(M.shapeOf(side.plan)!==M.shapeOf(a.plan))changes.push(`${planLabel('formation')}: ${M.shapeOf(side.plan)} → ${M.shapeOf(a.plan)}`);for(const key of Object.keys(M.activeOptions(a.plan)))if(side.plan[key]!==a.plan[key])changes.push(`${planLabel(key)}: ${optLabel(key,side.plan[key])} → ${optLabel(key,a.plan[key])}`);for(const c of a.changes)changes.push(`${tr('Schimbare','Substitution')}: ${nameIn(m,C.userSide(s),side.xi[c.slot])} → ${nameIn(m,C.userSide(s),c.in)}`);return `<div class="mfw115-assistant" data-mfw115-advice><h3>${tr('Propunere asistent','Assistant proposal')} · ${M.minute(m)}′</h3><ul>${changes.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>${button('assistant-accept',tr('Acceptă propunerea și continuă 5′','Accept proposal and continue 5′'),true)}${notice(tr('Continuă normal pentru a nu aplica propunerea.','Continue normally to skip this proposal.'))}</div>`;}
 function matchControls(s,t,cup){const action=cup?'cup-advance':'advance',side=s.match[C.userSide(s)],players=M.on(side),energy=players.length?Math.round(players.reduce((n,p)=>n+p.energy,0)/players.length):0;if(s.match.spatialVersion===1)return `${assistantPanel(s,cup)}<div class="r24102-match-kpis"><div><span>${tr('Energie','Energy')}</span><b>${energy}%</b></div><div><span>${tr('Schimbări','Subs')}</span><b>${5-side.subs}/5</b></div></div><div class="r23-play r23-live-actions r24102-actions">${button(action,tr(`Continuă ${Math.min(90,t+5)}′`,`Continue ${Math.min(90,t+5)}′`),true,'data-r23-mode="live" data-mfw109-auto="current"')}${t<45?button(action,tr('Până la pauză','Half-time'),false,'data-r23-mode="period" aria-label="'+esc(tr('Până la pauză','To half-time'))+'"'):''}${button(action,tr('Meci complet','Full match'),false,'data-r23-mode="full" aria-label="'+esc(tr('Simulează până la final','Simulate full match'))+'"')}${button('coach-panel',tr('Tactică și schimbări','Tactics & subs'),false,'aria-label="'+esc(tr('Tactică și schimbări','Tactics & substitutions'))+'"')}<button type="button" class="r23-btn mfw109-chain" data-mfw109-chain aria-pressed="false">${tr('Redare auto: oprită','Auto play: off')}</button><p class="r24102-draft" data-r24102-draft aria-live="polite"></p></div>`;return `<div class="r24102-match-kpis"><div><span>${tr('Energie titulari','Starter energy')}</span><b>${energy}%</b></div><div><span>${tr('Schimbări rămase','Subs left')}</span><b>${5-side.subs}/5</b></div></div><div class="r23-play r23-live-actions r24102-actions${t%45===30?' r24102-actions-two':''}">${button(action,tr(`Continuă până la ${t+15}′`,`Continue to ${t+15}′`),true,'data-r23-mode="step"')}${t===45&&!cup?button('finish',tr('Joacă repriza a doua','Play second half')):t%45!==30?button(action,t<45?tr('Până la pauză','To half-time'):tr('Până la final','To full-time'),false,'data-r23-mode="period"'):''}${button('coach-panel',tr('Tactică și schimbări','Tactics & substitutions'))}<p class="r24102-draft" data-r24102-draft aria-live="polite"></p></div>`;}
 function matchDecisions(s,plan,cup){
- const tacticsUI=spatialChoices(s,plan)+tactics(plan,true,s.match[C.userSide(s)].plan);
- const content=s.match.spatialVersion===1?liveBench(s)+`<section class="mfw-lb-plan" hidden>${tacticsUI}</section>`:tacticsUI+subs(s);
- return `<div id="r23-decisions" class="r23-decisions r24102-decisions">${content}<p class="mfw-tactic-draft-summary" data-mfw-decision-summary></p>${button(cup?'cup-advance':'coach-step',tr('Aplică deciziile și continuă','Apply decisions and continue'),true,s.match.spatialVersion===1?'data-r23-mode="live" data-mfw109-auto="current"':cup?'data-r23-mode="step"':'')}</div>`;}
+ const spatial=s.match.spatialVersion===1;
+ const content=spatial?liveBench(s)+spatialChoices(s,plan):tactics(plan,true,s.match[C.userSide(s)].plan)+subs(s);
+ const label=spatial?tr('Aplică și continuă','Apply & continue'):tr('Aplică deciziile și continuă','Apply decisions and continue');
+ const apply=button(cup?'cup-advance':'coach-step',label,true,spatial?'data-r23-mode="live" data-mfw109-auto="current"':cup?'data-r23-mode="step"':'');
+ const actions=`<p class="mfw-tactic-draft-summary" data-mfw-decision-summary aria-live="polite"></p>${apply}`;
+ return `<div id="r23-decisions" class="r23-decisions r24102-decisions">${content}${spatial?`<div class="lb-actions">${actions}</div>`:actions}</div>`;
+}
 function syncMatchDraft(){const status=panel.querySelector('[data-r24102-draft]');if(!status)return;const s=current?.state,m=cupActive(s)?.match||s.match,side=m[m.home.id===C.USER?'home':'away'],swap=(draftXI||side.xi).includes(draftSubs[0]),changes=Object.values(draftSubs).filter(id=>id&&!side.xi.includes(id)),edits=Number(!!draftXI)+Number(swap)+Object.keys(M.activeOptions(side.plan)).filter(k=>draftPlan&&draftPlan[k]!==side.plan[k]).length+(draftPlan&&M.shapeOf(draftPlan)!==M.shapeOf(side.plan)?1:0)+Object.keys(draftDuties).filter(id=>draftDuties[id]!== (side.duties?.[id]||'balanced')).length;const invalid=swap&&!!draftSubs[(draftXI||side.xi).indexOf(draftSubs[0])]||changes.length+side.subs>5||new Set(changes).size!==changes.length;status.textContent=invalid?tr('Verifică schimbările: limită depășită sau rezervă aleasă de două ori.','Check substitutions: limit exceeded or duplicate substitute.'):changes.length||edits?tr(`Tactică: ${edits} · Schimbări: ${changes.length}. Se aplică la continuare.`,`Tactical edits: ${edits} · Substitutions: ${changes.length}. Applied on advance.`):tr('Nicio decizie în așteptare.','No pending decisions.');status.dataset.mfwCxPending=String(!!(invalid||changes.length||edits));status.classList.toggle('r24102-invalid',invalid);refreshTacticPresentation(panel,draftPlan||side.plan,status);for(const b of panel.querySelectorAll('[data-r23-act=advance],[data-r23-act=cup-advance],[data-r23-act=finish],[data-r23-act=coach-step]'))b.disabled=invalid;}
 // R24.8.2: shared read-only dashboard and navigation; no new career commands or save fields.
 const navIcons={stadium:'<ellipse cx="12" cy="12" rx="9" ry="5"/><path d="M3 12v4c0 3 4 5 9 5s9-2 9-5v-4M7 9V5m10 4V5M5 5h4m6 0h4"/><ellipse cx="12" cy="12" rx="4" ry="2"/>',academy:'<path d="M12 3 2 8l10 5 10-5-10-5ZM6 10v6c3 3 9 3 12 0v-6m4-2v7"/>',staff:'<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2M9 11h6m-6 4h6m-6 3h3"/>',home:'<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>',match:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 8h4v8H3m18-8h-4v8h4"/><circle cx="12" cy="12" r="3"/>',squad:'<circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/>',market:'<path d="M3 8h17m-5-5 5 5-5 5M21 16H4m5-5-5 5 5 5"/>',finance:'<path d="M4 6h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm0 0 12-3v3m4 5h-5a2 2 0 0 0 0 4h5"/>',table:'<path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v3a5 5 0 0 0 5 5m9-8h4v3a5 5 0 0 1-5 5M12 15v5m-5 1h10"/>',club:'<path d="m12 3 8 3v6c0 5-5 8-8 9-3-1-8-4-8-9V6z"/>',messages:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',more:'<path d="M4 6h16M4 12h16M4 18h16"/>'};
