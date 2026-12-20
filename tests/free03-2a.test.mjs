@@ -70,12 +70,12 @@ test('A borrowed player cannot cover a permanent sale at the floor',()=>{
  assert.equal(C.user(s).players.length,14);
  assert.ok(!C.market(s).sales.some(v=>v.canReduce));
 });
-test('The second goalkeeper remains protected and staff retain their targets',()=>{
+test('Manual sales include keepers while staff retain their targets',()=>{
  let s=fresh();
  for(const p of C.user(s).players)s=list(s,p.id);
  const m=C.market(s);
  assert.ok(m.sales.some(o=>o.player.role==='GK'));
- assert.ok(!m.sales.some(o=>o.player.role==='GK'&&o.canReduce));
+ assert.ok(m.sales.some(o=>o.player.role==='GK'&&o.canReduce));
  assert.ok(m.sales.some(o=>o.player.role==='DEF'&&o.canReduce));
  assert.ok(!T.view(s,true).sales.some(o=>o.canReduce));
 });

@@ -116,10 +116,7 @@ function calendar(s){const start=offset(s),c=s.world?.current;const fixtures=s.s
 const registrationRules=Object.freeze({league:24,national:22,international:20});
 const minimum=Object.freeze({GK:2,DEF:6,MID:6,FWD:4});
 const seniorFloor=13;
-function seniorCoverage(ps){
- const keepers=ps.filter(p=>p.role==='GK').length;
- return ps.length>=seniorFloor&&keepers>=2&&ps.length-keepers>=10;
-}
+const seniorCoverage=ps=>ps.length>=seniorFloor;
 const own=s=>s.teams.find(t=>t.id===s.clubId).players;
 const categories=Object.keys(registrationRules);
 const registrationBoundary=s=>!!s.marketTerms&&!s.registrationBasic&&s.phase==='ready'&&s.round===0&&!s.world?.current;
@@ -136,19 +133,7 @@ const registrationWindow=s=>!!s.registrationBasic&&s.phase==='ready'&&!s.world?.
 function registrationList(s,comp,preferred=[],fill=true){
  const ps=own(s),byId=new Map(ps.map(p=>[p.id,p])),limit=registrationRules[comp];
  const ids=preferred.filter(id=>byId.has(id));
- const gk=id=>byId.get(id).role==='GK';
- // Keep the selected XI and fill only the gaps needed to field a team.
- for(const [keeper,n] of [[true,2],[false,10]]){
-  const matches=id=>gk(id)===keeper;
-  for(const p of ps){
-   if(ids.filter(matches).length>=n)break;
-   if(matches(p.id)&&!ids.includes(p.id))ids.push(p.id);
-  }
- }
- for(let i=ids.length-1;ids.length>limit&&i>=0;i--){
-  const keeper=gk(ids[i]);
-  if(ids.filter(id=>gk(id)===keeper).length>(keeper?2:10))ids.splice(i,1);
- }
+ ids.splice(limit);
  for(const p of ps)if(ids.length<(fill?limit:seniorFloor)&&!ids.includes(p.id))ids.push(p.id);
  return ids;
 }

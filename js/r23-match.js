@@ -15,7 +15,18 @@ const tacticOptions=Object.freeze({...options,...advancedOptions});
 const activeOptions=plan=>plan?.advancedVersion===1?tacticOptions:options;
 const formationOf=value=>typeof value==='string'?value:shapeOf(value);
 const fieldRole=r=>['DEF','MID','FWD'].includes(r);
-function canPlay(p,role,plan){return !!p&&(p.role===role||plan?.advancedVersion===1&&fieldRole(p.role)&&fieldRole(role));}
+function classicRole(p,role,plan){return !!p&&(p.role===role||plan?.advancedVersion===1&&fieldRole(p.role)&&fieldRole(role));}
+function canPlay(p,role,plan){
+ return classicRole(p,role,plan)||!!p&&plan?.advancedVersion===1&&roles.includes(role)&&roles.includes(p.role);
+}
+function keeperRank(a,b){
+ return Number(b.role==='GK')-Number(a.role==='GK')||
+  positionQuality(b,'GK')*(.65+.35*b.energy/100)-positionQuality(a,'GK')*(.65+.35*a.energy/100)||a.id.localeCompare(b.id);
+}
+function matchKeeper(side){
+ const p=side.players.find(p=>p.id===side.xi[0]&&!side.inactive?.includes(p.id))??on(side).sort(keeperRank)[0];
+ return {...p,save:positionQuality(p,'GK')};
+}
 const adaptation=(p,role)=>p.role===role?1:.9;
 function positionQuality(p,role){return Math.round(roleQuality(p,role)*adaptation(p,role));}
 
@@ -38,6 +49,11 @@ function quality(p){return roleQuality(p,p.role);}
 function recommend(players,formation='4-3-3',preferred=[],preserveSlots=false){const used=new Set(),required=shapeRoles(formationOf(formation));
  if(formation?.advancedVersion===1){const xi=Array(11).fill(null),rank=(a,b,r)=>Number(b.role===r)-Number(a.role===r)||Number(preferred.includes(b.id))-Number(preferred.includes(a.id))||positionQuality(b,r)*(.65+.35*b.energy/100)-positionQuality(a,r)*(.65+.35*a.energy/100)||a.id.localeCompare(b.id);
   if(preserveSlots)for(let i=0;i<11;i++){const p=players.find(p=>p.id===preferred[i]);if(canPlay(p,required[i],formation)&&!used.has(p.id)){xi[i]=p.id;used.add(p.id);}}
+  // Reserve the best emergency keeper before filling outfield positions.
+  if(!xi[0]&&!players.some(p=>p.role==='GK'&&!used.has(p.id))){
+   const p=players.filter(p=>!used.has(p.id)).sort(keeperRank)[0];
+   if(p){xi[0]=p.id;used.add(p.id);}
+  }
   // Fill natural positions first so an emergency secondary assignment cannot
   // consume the last natural player in another line.
   for(const natural of [true,false])for(let i=0;i<11;i++)if(!xi[i]){const r=required[i],p=players.filter(p=>!used.has(p.id)&&(natural?p.role===r:canPlay(p,r,formation))).sort((a,b)=>rank(a,b,r))[0];if(p){xi[i]=p.id;used.add(p.id);}}
@@ -128,17 +144,30 @@ function validateAttack(e,active,opActive){const bad=()=>{throw Error('state');}
 // Versioned Basic rules. A sparse incident budget (one restricted player per role)
 // protects the next XI. A small senior squad may run out of outfield
 // cover before reaching the usual one-incident-per-role limit.
+function swapKeeper(m,k,id,t){
+ const s=m[k],i=s.xi.indexOf(id);
+ if(i<=0||s.inactive.includes(id))throw Error('substitution');
+ [s.xi[0],s.xi[i]]=[s.xi[i],s.xi[0]];
+ if(s.duties)delete s.duties[id];
+ m.events.push({type:'keeper-switch',minute:t,side:k,player:id,xi:s.xi.slice()});
+}
+function coverGoal(m,k,t){
+ const s=m[k];
+ if(m.flexKeeperVersion!==1||s.id!=='r23:club'||!s.inactive.includes(s.xi[0]))return;
+ swapKeeper(m,k,on(s).sort(keeperRank)[0].id,t);
+}
 function incident(m,minute){
  for(const k of ['home','away']){const s=m[k],active=on(s),other=k==='home'?'away':'home';const limited=new Set([...s.restricted.map(id=>s.players.find(p=>p.id===id)?.role),...(s.absentRoles||[])]);
   const canRemove=p=>active.length>7&&!limited.has(p.role)&&(
-   p.role==='GK'||s.id!=='r23:club'||
-   s.players.filter(q=>q.role!=='GK'&&!s.restricted.includes(q.id)).length>10);
+   s.id!=='r23:club'||(m.flexKeeperVersion===1?
+    s.players.length-s.restricted.length>11:
+    p.role==='GK'||s.players.filter(q=>q.role!=='GK'&&!s.restricted.includes(q.id)).length>10));
   const foul=rand(m)<(s.plan.press==='high'?.20:s.plan.press==='low'?.10:.15);
   if(foul){const p=pick(m,active),yellow=m.events.some(e=>e.type==='card'&&e.side===k&&e.player===p.id&&e.card==='yellow');m.events.push({type:'foul',minute,side:k,player:p.id});
-   const v=rand(m);if(canRemove(p)&&(v<.035||yellow&&v<.40)){m.events.push({type:'card',minute,side:k,player:p.id,card:'red',reason:v<.035?'direct':'second-yellow'});s.inactive.push(p.id);s.restricted.push(p.id);limited.add(p.role);}else if(!yellow&&v<.48)m.events.push({type:'card',minute,side:k,player:p.id,card:'yellow'});
+   const v=rand(m);if(canRemove(p)&&(v<.035||yellow&&v<.40)){m.events.push({type:'card',minute,side:k,player:p.id,card:'red',reason:v<.035?'direct':'second-yellow'});s.inactive.push(p.id);s.restricted.push(p.id);limited.add(p.role);coverGoal(m,k,minute);}else if(!yellow&&v<.48)m.events.push({type:'card',minute,side:k,player:p.id,card:'yellow'});
    if(rand(m)<.27)setPiece(m,minute,other,rand(m)<.09?'penalty':'free-kick');
   }
-  if(rand(m)<.012*(active[0]?.preparation?Math.min(2.5,active.reduce((n,p)=>n+injuryWeight(p),0)/active.length):1)){const pool=on(s).filter(p=>canRemove(p)&&on(s).length>7);if(pool.length){const p=injuryPlayer(m,pool),days=pick(m,[14,21,28]);m.events.push({type:'injury',minute,side:k,player:p.id,days});s.inactive.push(p.id);s.restricted.push(p.id);const slot=s.xi.indexOf(p.id),bench=s.players.filter(q=>canPlay(q,shapeRoles(shapeOf(s.plan))[slot],s.plan)&&!s.used.includes(q.id)&&!s.blocked.includes(q.id)).sort((a,b)=>positionQuality(b,shapeRoles(shapeOf(s.plan))[slot])*b.energy-positionQuality(a,shapeRoles(shapeOf(s.plan))[slot])*a.energy||a.id.localeCompare(b.id));if(s.subs<5&&bench.length){const q=bench[0];s.xi[slot]=q.id;s.used.push(q.id);s.subs++;m.events.push({type:'sub',minute,side:k,out:p.id,in:q.id,reason:'injury'});}}}
+  if(rand(m)<.012*(active[0]?.preparation?Math.min(2.5,active.reduce((n,p)=>n+injuryWeight(p),0)/active.length):1)){const pool=on(s).filter(p=>canRemove(p)&&on(s).length>7);if(pool.length){const p=injuryPlayer(m,pool),days=pick(m,[14,21,28]);m.events.push({type:'injury',minute,side:k,player:p.id,days});s.inactive.push(p.id);s.restricted.push(p.id);const slot=s.xi.indexOf(p.id),flex=m.flexKeeperVersion===1&&s.id==='r23:club',bench=s.players.filter(q=>(flex?canPlay:classicRole)(q,shapeRoles(shapeOf(s.plan))[slot],s.plan)&&!s.used.includes(q.id)&&!s.blocked.includes(q.id)).sort((a,b)=>flex&&slot===0?keeperRank(a,b):positionQuality(b,shapeRoles(shapeOf(s.plan))[slot])*b.energy-positionQuality(a,shapeRoles(shapeOf(s.plan))[slot])*a.energy||a.id.localeCompare(b.id));if(s.subs<5&&bench.length){const q=bench[0];s.xi[slot]=q.id;s.used.push(q.id);s.subs++;m.events.push({type:'sub',minute,side:k,out:p.id,in:q.id,reason:'injury'});}coverGoal(m,k,minute);}}
  }
  if(rand(m)<.20)setPiece(m,minute,rand(m)<(m.balanceVersion===2?.535:.52)?'home':'away','corner');
 }
@@ -232,7 +261,7 @@ function spatialNearest(ps,at){
 }
 function spatialPlayer(s,id,slot){const p=s.players.find(x=>x.id===id),r=shapeRoles(shapeOf(s.plan))[slot];return p.role===r?p:{...p,conditionFactor:(p.conditionFactor??1)*.9};}
 function spatialKick(m,k,center=false){const s=m[k],a=teamPositions(m,s,k,[500,300],null,true),target=center?[500,300]:toWorld(k,60,300),p=center?spatialNearest(a.filter(x=>x.role!=='GK'),target):a.find(x=>x.role==='GK')||spatialNearest(a,target);m.flow={side:k,player:p.id,at:target};}
-function spatialInit(m){m.spatialVersion=1;m.origin={rng:m.rng,sides:Object.fromEntries(['home','away'].map(k=>{const s=m[k];return [k,{xi:s.xi.slice(),plan:copyPlan(s.plan),restricted:s.restricted.slice(),energy:s.players.map(p=>p.energy),minutes:s.players.map(p=>p.minutes||0)}];}))};m.orders=[];spatialKick(m,'home',true);}
+function spatialInit(m){m.spatialVersion=1;if([m.home,m.away].some(s=>s.id==='r23:club'))m.flexKeeperVersion=1;m.origin={rng:m.rng,sides:Object.fromEntries(['home','away'].map(k=>{const s=m[k];return [k,{xi:s.xi.slice(),plan:copyPlan(s.plan),restricted:s.restricted.slice(),energy:s.players.map(p=>p.energy),minutes:s.players.map(p=>p.minutes||0)}];}))};m.orders=[];spatialKick(m,'home',true);}
 // R25.10.18 experimental league calibration: initial XI strength contextualizes
 // finishing at lower levels; local defender skill moderates pressure. No score,
 // country, tier, manager ownership or random draw is used in this adjustment.
@@ -317,12 +346,19 @@ function spatialPossession(m,t){
 function spatialReform(s,k,t,m,p){const from=shapeOf(s.plan),to=shapeOf(p);if(from===to)return;const players=s.xi.map(id=>s.players.find(x=>x.id===id)),xi=recommend(players,p,s.xi,true);m.events.push({type:'reform',minute:t,side:k,from,to,xi:xi.slice()});s.xi=xi;}
 function spatialCoach(m,k,plan,changes=[],orders={}){
  const t=minute(m),s=m[k];if(!s||t<5||t>=90||t%5||!Array.isArray(changes)||!orders||typeof orders!=='object'||Array.isArray(orders))throw Error('intervention');
+ const swaps=changes.filter(c=>c.slot===0&&s.xi.includes(c.in));
+ if(swaps.length){
+  if(m.flexKeeperVersion!==1||s.id!=='r23:club'||swaps.length!==1||
+    changes.some(c=>c!==swaps[0]&&(c.slot===0||s.xi[c.slot]===swaps[0].in)))throw Error('substitution');
+  swapKeeper(m,k,swaps[0].in,t);
+  changes=changes.filter(c=>c!==swaps[0]);
+ }
  const p=checkPlan(plan);if(p.advancedVersion!==s.plan.advancedVersion||changes.length+s.subs>5)throw Error('plan');const slots=shapeRoles(shapeOf(s.plan)),usedSlots=new Set();
  // Substitution indices refer to the current XI; formation is applied after substitutions.
  for(const c of changes){const i=c.slot;if(!Number.isInteger(i)||i<0||i>10||usedSlots.has(i)||s.used.includes(c.in)||s.blocked.includes(c.in)||s.inactive.includes(s.xi[i])||!s.players.some(q=>q.id===c.in&&canPlay(q,slots[i],s.plan)))throw Error('substitution');usedSlots.add(i);const out=s.xi[i];s.xi[i]=c.in;s.used.push(c.in);s.subs++;m.events.push({type:'sub',minute:t,side:k,out,in:c.in});}
  spatialReform(s,k,t,m,p);
  for(const key of Object.keys(activeOptions(p)))if(p[key]!==s.plan[key])m.events.push({type:'tactic',minute:t,side:k,key,from:s.plan[key],to:p[key]});s.plan=p;
- for(const id of Object.keys(orders).sort()){const duty=orders[id];if(!duties.includes(duty)||!s.used.includes(id)||!s.players.some(q=>q.id===id&&q.role!=='GK'))throw Error('duty');if(!s.xi.includes(id)||s.inactive.includes(id))continue;const from=s.duties?.[id]||'balanced';if(from===duty)continue;if(!s.duties)s.duties={};if(duty==='balanced')delete s.duties[id];else s.duties[id]=duty;m.events.push({type:'duty',minute:t,side:k,player:id,from,to:duty});}
+ for(const id of Object.keys(orders).sort()){const duty=orders[id];if(!duties.includes(duty)||!s.used.includes(id)||!s.players.some(q=>q.id===id&&(m.flexKeeperVersion===1||q.role!=='GK')))throw Error('duty');if(!s.xi.includes(id)||s.inactive.includes(id)||m.flexKeeperVersion===1&&s.xi[0]===id)continue;const from=s.duties?.[id]||'balanced';if(from===duty)continue;if(!s.duties)s.duties={};if(duty==='balanced')delete s.duties[id];else s.duties[id]=duty;m.events.push({type:'duty',minute:t,side:k,player:id,from,to:duty});}
 }
 // Same deterministic policy for the opposing AI and the delegated manager.
 // A proposal never advances time, changes state, or consumes RNG.
@@ -361,7 +397,7 @@ function spatialProposal(m,k,t,before){
  const result=score(m),s=m[k],op=otherSide(k),diff=result[k==='home'?0:1]-result[k==='home'?1:0],ps=on(s),energy=ps.reduce((a,p)=>a+p.energy,0)/ps.length;
  const plan=m.realismVersion===1?spatialRealismPlan(m,k,t,before,diff,energy):checkPlan({...s.plan,mentality:diff<0?'attacking':diff>0&&t>=60?'defensive':'balanced',tempo:energy<65?'slow':diff<0?'quick':'balanced',press:energy<66?'low':diff<0?'high':'balanced',line:diff>0&&t>=60?'low':diff<0?'high':'mid',build:before[op].line==='high'?'direct':before[op].press==='high'?'mixed':s.plan.build,...(t>=60&&diff<0?{formation:'4-3-3'}:t>=75&&diff>0?{formation:'4-5-1'}:{})});
  const changes=[];
- if(t>=45&&s.subs<5){const slots=shapeRoles(shapeOf(s.plan)),pool=ps.filter(p=>p.role!=='GK'&&p.energy<(t===45?78:t===60?84:90)).sort((a,b)=>a.energy-b.energy||a.id.localeCompare(b.id));
+ if(t>=45&&s.subs<5){const slots=shapeRoles(shapeOf(s.plan)),pool=ps.filter(p=>(m.flexKeeperVersion===1&&s.id==='r23:club'?s.xi[0]!==p.id:p.role!=='GK')&&p.energy<(t===45?78:t===60?84:90)).sort((a,b)=>a.energy-b.energy||a.id.localeCompare(b.id));
   for(const out of pool){const slot=s.xi.indexOf(out.id),r=slots[slot],fresh=s.players.filter(q=>q.role===r&&!s.used.includes(q.id)&&!s.blocked.includes(q.id)&&q.energy>=out.energy+7&&positionQuality(q,r)*(.7+.3*q.energy/100)>=positionQuality(out,r)*(.7+.3*out.energy/100)-5).sort((a,b)=>positionQuality(b,r)*b.energy-positionQuality(a,r)*a.energy||a.id.localeCompare(b.id))[0];if(!fresh)continue;changes.push({slot,in:fresh.id});break;}}
  return {plan,changes};
 }
@@ -411,6 +447,8 @@ function validateSpatial(m){
  const managed=['home','away'].find(k=>!m.aiSides.includes(k));if(m.assistantMode!==undefined&&(!managed||!['auto','semi'].includes(m.assistantMode)))bad();const basic=Object.fromEntries(['home','away'].map(k=>[k,{blocked:m[k].blocked,restricted:o[k].restricted,absentRoles:m[k].absentRoles}]));
  if(t===90&&completedReplay&&sameReplay(completedReplay.match,m))return completedReplay.minutes.slice();
  const r=create(teams.home,teams.away,o.home.xi,o.away.xi,o.home.plan,o.away.plan,m.origin.rng,basic,2,{version:1,calibration:1,spatial:1,managedId:managed?m[managed].id:'__ai__',...(m.assistantMode?{assistantMode:m.assistantMode}:{}),...(m.realismVersion===1?{realism:1,venue:m.venue}:{}),...(m.unifiedMatchVersion===1?{unified:1}:{...(m.chanceQualityVersion===1?{chanceQuality:1}:{}),...(m.progressionVersion===1?{progression:1}:{}),...(m.teamShapeVersion===1?{teamShape:1}:{}),...(m.keeperSupportVersion===1?{keeperSupport:1}:{})})});
+ // Pre-FREE-03.2B journals must replay with their original incident rules.
+ if(m.flexKeeperVersion===undefined)delete r.flexKeeperVersion;
  let last=0;for(const order of m.orders){if(!managed||order.side!==managed||!Number.isInteger(order.minute)||order.minute<=last||order.minute>t||order.minute%5)bad();spatialRun(r,order.minute,true);spatialCoach(r,order.side,order.plan,order.changes,order.duties);r.orders.push(clone(order));last=order.minute;}
  if(t>last)spatialRun(r,t,m.minute!==undefined);if(m.minute===undefined)delete r.minute;
  if(!sameReplay(r,m))bad();
@@ -424,7 +462,7 @@ function spatialFrames(m,{from=0,highlights=false}={}){if(m.spatialVersion!==1)r
  for(const e of m.events){const s=sides[e.side],op=otherSide(e.side);
   if((e.pitch||e.pitchSet)&&e.minute>from&&(!highlights||e.type==='shot'))for(const step of (e.pitch?e.pitch.steps:[e.pitchSet])){const positions={};for(const k of ['home','away'])positions[k]=teamPositions(m,sides[k],k,step.from,k===e.side?step.actor:null,k===e.side);frames.push({minute:e.minute,side:e.side,kind:step.kind,actor:step.actor,target:step.target??null,defender:step.defender,from:step.from,to:step.to,ok:step.ok,outcome:step.kind==='shot'?e.outcome:null,source:e.source||null,score:goals.slice(),positions});}
   if(e.type==='shot'&&e.outcome==='goal')goals[e.side==='home'?0:1]++;
-  if(e.type==='sub'){s.xi[s.xi.indexOf(e.out)]=e.in;}else if(e.type==='injury'||e.type==='card'&&e.card==='red')s.inactive.push(e.player);else if(e.type==='reform'){s.xi=e.xi.slice();s.plan=checkPlan({...s.plan,formation:e.to});}else if(e.type==='tactic')s.plan[e.key]=e.to;else if(e.type==='duty')s.duties[e.player]=e.to;
+  if(e.type==='keeper-switch'){s.xi=e.xi.slice();delete s.duties[e.player];}else if(e.type==='sub'){s.xi[s.xi.indexOf(e.out)]=e.in;}else if(e.type==='injury'||e.type==='card'&&e.card==='red')s.inactive.push(e.player);else if(e.type==='reform'){s.xi=e.xi.slice();s.plan=checkPlan({...s.plan,formation:e.to});}else if(e.type==='tactic')s.plan[e.key]=e.to;else if(e.type==='duty')s.duties[e.player]=e.to;
  }
  return frames;
 }
@@ -463,5 +501,5 @@ function intervene(input,side,plan,changes=[]){if(minute(input)!==45)throw Error
 function interval(m,from=0,to=minute(m)){if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<from||to>minute(m))throw Error('interval');return stats({basic:m.basic,engineVersion:m.engineVersion,spatialVersion:m.spatialVersion,events:m.events.filter(e=>e.minute>from&&e.minute<=to)});}
 function contributors(m,side){const s=m[side],op=side==='home'?'away':'home';return s.players.map(p=>{const shots=m.events.filter(e=>e.type==='shot'&&e.side===side&&e.player===p.id);return {id:p.id,name:p.name,goals:shots.filter(e=>e.outcome==='goal').length,shots:shots.length,created:m.events.filter(e=>e.type==='shot'&&e.side===side&&e.passer===p.id).length,saves:m.events.filter(e=>e.type==='shot'&&e.side===op&&e.keeper===p.id&&e.outcome==='save').length};}).filter(p=>p.shots||p.created||p.saves);}
 function shapeProfile(players,xi,plan,version){const p=profile(makeSide({id:'preview',name:'preview',players},xi,plan),version);return {mid:Number(p.mid.toFixed(1)),def:Number(p.def.toFixed(1)),pace:Number(p.pace.toFixed(1)),support:Number((100*p.support).toFixed(1))};}
-return Object.freeze({roles,formations,shapeRoles,shapeOf,shapeProfile,options,advancedOptions,advancedDefaults,tacticOptions,activeOptions,canPlay,positionQuality,positioned,defaults,clone,clamp,rand,pick,checkPlan,checkXI,quality,recommend,create,minute,playHalf,advance,coach,intervene,score,stats,interval,contributors,validateBasic,on,spatialFrames,duties,assistantAdvice,spatialStyle});
+return Object.freeze({roles,formations,shapeRoles,shapeOf,shapeProfile,options,advancedOptions,advancedDefaults,tacticOptions,activeOptions,canPlay,matchKeeper,positionQuality,positioned,defaults,clone,clamp,rand,pick,checkPlan,checkXI,quality,recommend,create,minute,playHalf,advance,coach,intervene,score,stats,interval,contributors,validateBasic,on,spatialFrames,duties,assistantAdvice,spatialStyle});
 });
