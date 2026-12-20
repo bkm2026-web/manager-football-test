@@ -1425,13 +1425,36 @@ function moveLivePlayer(side,xi,from,to,draft){
  return next.every((id,i)=>id===side.xi[i])?null:next;
 }
 function liveBenchHTML(m,side,form,slot,draft,sort,asc,moving=false){
+ const original=side.xi;
  if(draftXI)side={...side,xi:draftXI};
  const v=liveBenchModel(m,side,form,slot,draft,sort,asc);
  const name=p=>esc(shortPlayerName(p,side.players));
+ const sign=n=>n>0?'+'+n:String(n);
  const marker=({p,i,r,inactive,next})=>{
-  const fit=pitchFit(p,r);
-  const title=inactive?tr('Post liber','Vacant position'):pitchLabel(p,r,fit);
-  return `<button type="button" class="mfw-lb-player" data-lb-slot="${i}" data-fit="${fit.fit}" aria-pressed="${slot===i}" title="${esc(title)}" aria-label="${esc(title+(next?' → '+C.playerDisplayName(next.name):''))}" ${inactive&&(!moving||slot===0)?'disabled':''}><b>${inactive?r:name(p)}</b><span>${inactive?tr('Liber','Vacant'):next?'→ '+name(next):`<strong>${fit.symbol}${fit.rating}</strong> · ${Math.round(p.energy)}%`}</span></button>`;
+  const preview=moving&&slot!==i&&!(inactive&&slot===0);
+  // A queued substitute travels with the outgoing player.
+  const source=preview?v.starters[slot]:v.starters[i];
+  const player=source.next||source.p;
+  const fit=pitchFit(player,r);
+  const oldSlot=preview?slot:original.indexOf(source.p.id);
+  const before=M.positionQuality(player,v.starters[oldSlot].r);
+  const changed=preview||oldSlot!==i;
+  const vacant=inactive&&!preview;
+  let title=vacant?tr('Post liber','Vacant position'):pitchLabel(player,r,fit);
+  let detail=vacant?tr('Liber','Vacant'):`<strong>${fit.symbol}${fit.rating}</strong> · ${Math.round(player.energy)}%`;
+  if(changed&&!vacant){
+   const delta=fit.rating-before;
+   detail=`<strong>${fit.symbol}${before}→${fit.rating}</strong>`;
+   title+=' · Δ OVR '+sign(delta);
+   if(preview&&!inactive){
+    const other=next||p;
+    const back=M.positionQuality(other,v.target)-M.positionQuality(other,r);
+    detail+=' / '+sign(back);
+    title+=' · '+C.playerDisplayName(other.name)+' Δ OVR '+sign(back);
+   }
+  }
+  const label=inactive?r+' · '+tr('Liber','Vacant'):next?'→ '+name(next):name(p);
+  return `<button type="button" class="mfw-lb-player" data-lb-slot="${i}" data-fit="${fit.fit}" aria-pressed="${slot===i}" title="${esc(title)}" aria-label="${esc(title)}" ${vacant?'disabled':''}><b>${label}</b><span>${detail}</span></button>`;
  };
  const pitch=['GK','DEF','MID','FWD'].map(r=>`<div data-line="${r}">${v.starters.filter(x=>x.r===r).map(marker).join('')}</div>`).join('');
  const metrics=(values,base)=>values.map((n,i)=>{
@@ -1448,10 +1471,16 @@ function liveBenchHTML(m,side,form,slot,draft,sort,asc,moving=false){
  const intro=!v.ref?tr('Alege un titular','Select a starter'):v.remaining===0&&!draft[slot]?tr('Schimbări epuizate','No subs left'):tr('Rezerve','Bench');
  const reset=draftXI?`<button type="button" data-lb-reset>${tr('Reset posturi','Reset positions')}</button>`:'';
  const move=v.ref&&m.flexKeeperVersion===1?`<button type="button" data-lb-move aria-pressed="${moving}">${moving?tr('Anulează','Cancel'):tr('Mută · gratis','Move · free')}</button>`:'';
- const hint=moving?tr('Alege destinația','Pick destination'):'';
+ if(moving){
+  const selected=v.starters[slot];
+  const who=selected.next||selected.p;
+  const guide=tr('OVR înainte → după / diferența celuilalt jucător','OVR before → after / other player’s change');
+  const key=tr('✓ Natural · ≈ Adaptat · ! Nepotrivit','✓ Natural · ≈ Adapted · ! Poor fit');
+  return `<div class="mfw-lb-pitch">${pitch}</div><div class="mfw-lb-list"><b>${name(who)} · ${v.target}</b><div>${move}</div><div class="mfw-lb-scroll" role="status"><strong>${tr('Alege destinația','Pick destination')}</strong><p>${guide}</p>${key}</div></div>`;
+ }
  const goal=v.keepers.length?`<strong>${tr('În poartă · fără schimbare','In goal · no sub')}</strong>${v.keepers.map(candidate).join('')}`:'';
  const reserves=v.options.map(candidate).join('')||tr('Fără rezerve','No substitutes');
- return `<div class="mfw-lb-pitch">${pitch}</div><div class="mfw-lb-list"><div class="mfw-lb-row mfw-lb-head"><b>${hint||intro}</b>${head}</div>${ref}<div>${move}${undo}${reset}</div><div class="mfw-lb-scroll" ${moving?'inert':''}>${v.remaining===0?goal+reserves:reserves+goal}</div></div>`;
+ return `<div class="mfw-lb-pitch">${pitch}</div><div class="mfw-lb-list"><div class="mfw-lb-row mfw-lb-head"><b>${intro}</b>${head}</div>${ref}<div>${move}${undo}${reset}</div><div class="mfw-lb-scroll">${v.remaining===0?goal+reserves:reserves+goal}</div></div>`;
 }
 function liveBench(s){
  const m=s.match,side=m[C.userSide(s)],form=s.squad?.players||{};
