@@ -1563,7 +1563,10 @@ panel.addEventListener('click',e=>{
   const item=liveDecisions(m,side)[Number(b.dataset.lbCancel)];
   if(!item)return;
   if(!undoLiveDecision(side,item)){
-   b.textContent=tr('Anulează întâi mutarea dependentă','Undo the dependent move first');
+   const label=b.parentElement.firstElementChild;
+   const previous=label.textContent;
+   label.textContent=tr('Anulează întâi mutarea dependentă','Undo the dependent move first');
+   setTimeout(()=>{label.textContent=previous;},2800);
    return;
   }
   data.moving='false';
@@ -1572,7 +1575,7 @@ panel.addEventListener('click',e=>{
   for(const el of host.querySelectorAll('[data-r23-plan]'))el.value=plan[el.dataset.r23Plan];
   host.querySelector('[data-mfw109-formation]').value=M.shapeOf(plan);
   refreshLiveDuties(host,m,side);
-  syncMatchDraft();
+  syncMatchDraft(true);
  }
  if(b.hasAttribute('data-lb-reset')&&draftXI){
   const queued=Object.entries(draftSubs);
@@ -1601,7 +1604,7 @@ panel.addEventListener('click',e=>{
   }else if(!b.dataset.lbIn||draftSubs[slot]===b.dataset.lbIn)delete draftSubs[slot];
   else draftSubs[slot]=b.dataset.lbIn;
   for(const id of Object.keys(draftDuties))if(!side.xi.includes(id)&&!Object.values(draftSubs).includes(id))delete draftDuties[id];
-  syncMatchDraft();
+  syncMatchDraft(b.hasAttribute('data-lb-undo'));
  }
  const form=s.squad?.players||{};
  board.innerHTML=liveBenchHTML(m,side,form,slot,draftSubs,data.lbSortby,data.asc==='true',data.moving==='true');
@@ -1613,6 +1616,14 @@ panel.addEventListener('click',e=>{
   (buttons[Math.min(Number(b.dataset.lbCancel),buttons.length-1)]||host.querySelector('[data-lb-tab][aria-pressed=true]'))?.focus({preventScroll:true});
  }else board.querySelector(focus)?.focus({preventScroll:true});
 });
+panel.addEventListener('wheel',e=>{
+ if(e.ctrlKey||e.shiftKey||e.deltaX||!e.deltaY||e.defaultPrevented)return;
+ const strip=e.target.closest('.lb-actions [data-mfw-decision-summary]');
+ if(!strip||strip.scrollWidth<=strip.clientWidth)return;
+ const before=strip.scrollLeft;
+ strip.scrollLeft+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?strip.clientWidth:1);
+ if(strip.scrollLeft!==before)e.preventDefault();
+},{passive:false});
 function subs(s){const m=s.match[C.userSide(s)];return `<section class="r23-card"><h2>${tr('Schimbări','Substitutions')}</h2>${notice(tr('Maximum 5 schimbări, fără reintrare. Mutarea unui titular în poartă nu consumă o schimbare.','Up to five substitutions, no re-entry. Moving a player on the pitch into goal costs no substitution.'))}<details class="r23-sub-details"><summary>${tr("Alege schimbările","Choose substitutions")}</summary><div class="r23-lineups">${m.xi.map((id,i)=>{const p=m.players.find(p=>p.id===id);const assigned=M.shapeRoles(M.shapeOf(m.plan))[i],swaps=i===0&&s.match.flexKeeperVersion===1?M.on(m).filter(x=>x.id!==id):[],bench=m.players.filter(x=>m.subs<5&&M.canPlay(x,assigned,m.plan)&&!m.used.includes(x.id)&&!m.blocked?.includes(x.id)).sort((a,b)=>b.energy-a.energy||a.id.localeCompare(b.id));return `<label class="r23-field"${tacticalDraftAttrs('')}><span>${esc(C.playerDisplayName(p.name))} · ${role(assigned)} · ${Math.round(p.energy)}%${m.inactive?.includes(id)?' · '+tr('Indisponibil','Off the pitch'):!bench.length&&!swaps.length?' · '+tr('Fără rezervă','No substitute'):''}</span><select data-r23-sub="${i}"${m.inactive?.includes(id)||!bench.length&&!swaps.length?' disabled':''}><option value="">${tr('Păstrează','Keep player')}</option>${swaps.map(x=>`<option value="${esc(x.id)}"${draftSubs[i]===x.id?' selected':''}>${tr('Mută în poartă','Move into goal')} · ${esc(C.playerDisplayName(x.name))} · ${M.positionQuality(x,'GK')}</option>`).join('')}${bench.map(p=>`<option value="${esc(p.id)}"${draftSubs[i]===p.id?' selected':''}>${esc(C.playerDisplayName(p.name))} · ${M.positionQuality(p,assigned)}${p.role!==assigned?' · '+tr('secundar','secondary'):''} · ${Math.round(p.energy)}%</option>`).join('')}</select></label>`;}).join('')}</div></details></section>`;}
 function status(s){const rows=C.table(s),r=rows.find(x=>x.id===C.USER),f=C.form(s),o=C.overview(s);const target=C.summary(s).promotionPlaces>0?tr('Loc de promovare','Promotion place'):tr('Primul loc','Top spot');const goal=o.gap===null?tr('Primul meci te așteaptă.','Your first match awaits.'):o.rank<=o.targetRank?tr('Ești în zona obiectivului.','You are in the target positions.'):o.gap===0?tr('La egalitate de puncte cu zona obiectivului; contează golaverajul.','Level on points with the target; goal difference matters.'):tr(`${Math.abs(o.gap)} puncte până la zona obiectivului.`,`${Math.abs(o.gap)} points to the target positions.`);return `<section class="r23-card r23-journey"><h2>${tr('Drumul tău','Your journey')}</h2><div class="r23-metrics r23-summary"><div><strong>${o.rank??'—'}/${rows.length}</strong><span>${tr('Loc','Position')}</span></div><div><strong>${r.pts}</strong><span>${tr('Puncte','Points')}</span></div><div><strong>${o.remaining}</strong><span>${tr('Meciuri rămase','Matches left')}</span></div></div><p>${tr('Formă','Form')}: ${f.length?f.map(v=>`<span class="r23-form r23-${v}">${lang()==='en'?v:{W:'V',D:'E',L:'Î'}[v]}</span>`).join(' '):'—'}</p><p><b>${target}</b> · ${esc(goal)}</p>${o.last?`<p>${tr('Ultimul meci','Last match')}: ${esc(o.last.opponent)} <b>${o.last.gf}–${o.last.ga}</b></p>`:''}${o.firstWin?notice(tr('Ai câștigat primul meci al carierei.','You have earned your first career win.')):''}${o.scorer?`<p class="r23-story"><b>${esc(C.playerDisplayName(o.scorer.name))}</b> · ${o.scorer.goals} ${tr('goluri în acest sezon','goals this season')}${o.scorer.departed?' · '+tr('a părăsit lotul','left the squad'):''}</p>`:''}${o.young?`<p class="r23-story"><b>${esc(C.playerDisplayName(o.young.name))}</b> · ${o.young.age} ${tr('ani','years')} · ${o.young.minutes} ${tr('minute în acest sezon','minutes this season')}</p>`:''}</section>`;}
 // R24.11: purely visual editor; all values are stored with the career.
@@ -1891,12 +1902,47 @@ function undoLiveDecision(side,item){
  }
  return true;
 }
-function renderLiveDecisions(m,side){
- const summary=panel.querySelector('.lb-actions [data-mfw-decision-summary]');
+// FREE-03.2C3.7. Measure only the decision strip, never scroll the dialog.
+function decisionStripSnapshot(summary){
+ if(!summary)return null;
+ const left=summary.getBoundingClientRect().left;
+ const cards=[...summary.querySelectorAll('[data-lb-item]')].map(el=>{
+  const box=el.getBoundingClientRect();
+  return {key:el.dataset.lbItem,x:box.left-left,visible:box.right>left&&box.left<left+summary.clientWidth};
+ });
+ return {cards,scroll:summary.scrollLeft};
+}
+function decisionStripOffset(before,cards,width,max,undo){
+ const clamp=x=>Math.min(max,Math.max(0,x));
+ const previous=new Set(before.cards.map(c=>c.key));
+ const added=!undo&&cards.find(c=>!previous.has(c.key));
+ if(added){
+  if(added.x+added.width>before.scroll+width)return clamp(added.x+added.width-width);
+  if(added.x<before.scroll)return clamp(added.x);
+ }
+ for(const old of before.cards){
+  if(!old.visible)continue;
+  const kept=cards.find(c=>c.key===old.key);
+  if(kept)return clamp(kept.x-old.x);
+ }
+ return clamp(before.scroll);
+}
+function renderLiveDecisions(m,side,summary,before,undo){
  if(!summary)return;
  const items=liveDecisions(m,side);
  if(!items.length)return;
- summary.innerHTML=items.map(({label},i)=>`<button type="button" data-lb-cancel="${i}" aria-label="${esc(tr('Anulează','Undo')+' '+label)}">${esc(label)} ×</button>`).join('');
+ summary.innerHTML=items.map(({label,kind,key},i)=>{
+  const id=JSON.stringify([kind,kind==='move'?liveMoves.get(draftXI)[key]:kind==='sub'?draftSubs[key]:key,label]);
+  return `<span class="lb-item" title="${esc(label)}" data-lb-item="${esc(id)}"><span>${esc(label)}</span><button type="button" data-lb-cancel="${i}" aria-label="${esc(tr('Anulează','Undo')+' '+label)}">×</button></span>`;
+ }).join('');
+ const width=summary.clientWidth;
+ if(!width)return;
+ const origin=summary.getBoundingClientRect().left-summary.scrollLeft;
+ const cards=[...summary.querySelectorAll('[data-lb-item]')].map(el=>{
+  const box=el.getBoundingClientRect();
+  return {key:el.dataset.lbItem,x:box.left-origin,width:box.width};
+ });
+ summary.scrollLeft=decisionStripOffset(before,cards,width,Math.max(0,summary.scrollWidth-width),undo);
 }
 function liveApplied(m,items){
  if(!items.length)return;
@@ -1907,7 +1953,11 @@ function liveApplied(m,items){
  panel.append(note);
  setTimeout(()=>note.remove(),4200);
 }
-function syncMatchDraft(){const status=panel.querySelector('[data-r24102-draft]');if(!status)return;const s=current?.state,m=cupActive(s)?.match||s.match,side=m[m.home.id===C.USER?'home':'away'],swap=(draftXI||side.xi).includes(draftSubs[0]),changes=Object.values(draftSubs).filter(id=>id&&!side.xi.includes(id)),edits=Number(!!draftXI)+Number(swap)+Object.keys(M.activeOptions(side.plan)).filter(k=>draftPlan&&draftPlan[k]!==side.plan[k]).length+(draftPlan&&M.shapeOf(draftPlan)!==M.shapeOf(side.plan)?1:0)+(m.spatialVersion===1?Object.keys(liveDutyOrders(m,side)).length:0);const invalid=swap&&!!draftSubs[(draftXI||side.xi).indexOf(draftSubs[0])]||changes.length+side.subs>5||new Set(changes).size!==changes.length;status.textContent=invalid?tr('Verifică schimbările: limită depășită sau rezervă aleasă de două ori.','Check substitutions: limit exceeded or duplicate substitute.'):changes.length||edits?tr(`Tactică: ${edits} · Schimbări: ${changes.length}. Se aplică la continuare.`,`Tactical edits: ${edits} · Substitutions: ${changes.length}. Applied on advance.`):tr('Nicio decizie în așteptare.','No pending decisions.');status.dataset.mfwCxPending=String(!!(invalid||changes.length||edits));status.classList.toggle('r24102-invalid',invalid);refreshTacticPresentation(panel,draftPlan||side.plan,status);if(!invalid&&m.spatialVersion===1)renderLiveDecisions(m,side);for(const b of panel.querySelectorAll('[data-r23-act=advance],[data-r23-act=cup-advance],[data-r23-act=finish],[data-r23-act=coach-step]'))b.disabled=invalid;}
+function syncMatchDraft(undo=false){const status=panel.querySelector('[data-r24102-draft]');if(!status)return;const s=current?.state,m=cupActive(s)?.match||s.match,side=m[m.home.id===C.USER?'home':'away'],swap=(draftXI||side.xi).includes(draftSubs[0]),changes=Object.values(draftSubs).filter(id=>id&&!side.xi.includes(id)),edits=Number(!!draftXI)+Number(swap)+Object.keys(M.activeOptions(side.plan)).filter(k=>draftPlan&&draftPlan[k]!==side.plan[k]).length+(draftPlan&&M.shapeOf(draftPlan)!==M.shapeOf(side.plan)?1:0)+(m.spatialVersion===1?Object.keys(liveDutyOrders(m,side)).length:0);const invalid=swap&&!!draftSubs[(draftXI||side.xi).indexOf(draftSubs[0])]||changes.length+side.subs>5||new Set(changes).size!==changes.length;status.textContent=invalid?tr('Verifică schimbările: limită depășită sau rezervă aleasă de două ori.','Check substitutions: limit exceeded or duplicate substitute.'):changes.length||edits?tr(`Tactică: ${edits} · Schimbări: ${changes.length}. Se aplică la continuare.`,`Tactical edits: ${edits} · Substitutions: ${changes.length}. Applied on advance.`):tr('Nicio decizie în așteptare.','No pending decisions.');status.dataset.mfwCxPending=String(!!(invalid||changes.length||edits));status.classList.toggle('r24102-invalid',invalid);const strip=m.spatialVersion===1?panel.querySelector('.lb-actions [data-mfw-decision-summary]'):null;
+ const before=decisionStripSnapshot(strip);
+ refreshTacticPresentation(panel,draftPlan||side.plan,status);
+ if(!invalid&&strip)renderLiveDecisions(m,side,strip,before,undo);
+ for(const b of panel.querySelectorAll('[data-r23-act=advance],[data-r23-act=cup-advance],[data-r23-act=finish],[data-r23-act=coach-step]'))b.disabled=invalid;}
 // R24.8.2: shared read-only dashboard and navigation; no new career commands or save fields.
 const navIcons={stadium:'<ellipse cx="12" cy="12" rx="9" ry="5"/><path d="M3 12v4c0 3 4 5 9 5s9-2 9-5v-4M7 9V5m10 4V5M5 5h4m6 0h4"/><ellipse cx="12" cy="12" rx="4" ry="2"/>',academy:'<path d="M12 3 2 8l10 5 10-5-10-5ZM6 10v6c3 3 9 3 12 0v-6m4-2v7"/>',staff:'<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2M9 11h6m-6 4h6m-6 3h3"/>',home:'<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>',match:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 8h4v8H3m18-8h-4v8h4"/><circle cx="12" cy="12" r="3"/>',squad:'<circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/>',market:'<path d="M3 8h17m-5-5 5 5-5 5M21 16H4m5-5-5 5 5 5"/>',finance:'<path d="M4 6h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm0 0 12-3v3m4 5h-5a2 2 0 0 0 0 4h5"/>',table:'<path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v3a5 5 0 0 0 5 5m9-8h4v3a5 5 0 0 1-5 5M12 15v5m-5 1h10"/>',club:'<path d="m12 3 8 3v6c0 5-5 8-8 9-3-1-8-4-8-9V6z"/>',messages:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',more:'<path d="M4 6h16M4 12h16M4 18h16"/>'};
 function navIcon(k){return `<svg class="r2482-icon" data-mfw-icon="${esc(k)}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${navIcons[k]||''}</svg>`;}
