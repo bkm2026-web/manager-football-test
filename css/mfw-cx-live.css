@@ -3733,3 +3733,29 @@ html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-match-pr
  html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-match-prep][open]>.r24112-dialog-content.mfw-match-prep-tabs>.r251032-pages-body .mfw-prep-roster-layout .mfw-prep-horizontal-pitch .r24120-pitch-player[data-mfw-fit]>b{font-size:clamp(8px,1.25vw,10px)!important;line-height:1!important}
  html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-match-prep][open]>.r24112-dialog-content.mfw-match-prep-tabs>.r251032-pages-body .mfw-prep-roster-layout .mfw-prep-horizontal-pitch .r24120-pitch-player[data-mfw-fit] .r24120-pitch-number{padding:0!important;line-height:1!important}
 }
+
+/* FREE-03.2C2: keep the current player visible inside the roster scroll area. */
+#r23-panel [data-mfw-prep-roster] .mfw-prep-sort{
+ appearance:none!important;display:block!important;box-sizing:border-box!important;
+ min-width:0!important;width:100%!important;min-height:26px!important;height:auto!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:3px!important;
+ color:inherit!important;background:transparent!important;box-shadow:none!important;
+ font:inherit!important;font-size:clamp(9px,1.25vw,12px)!important;letter-spacing:0!important;
+ text-transform:none!important;white-space:nowrap!important;cursor:pointer;text-align:center!important
+}
+#r23-panel [data-mfw-prep-roster] .mfw-prep-sort[data-active=true]{background:color-mix(in srgb,var(--ink) 12%,transparent)!important;text-decoration:underline;text-underline-offset:3px}
+#r23-panel [data-mfw-prep-roster] .mfw-prep-sort:focus-visible{outline:2px solid currentColor!important;outline-offset:-2px}
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-match-prep][open]>.r24112-dialog-content.mfw-match-prep-tabs>.r251032-pages-body .mfw-prep-roster-layout[data-mfw-prep-roster] .mfw-prep-roster-scroll .mfw-prep-roster-row[data-current=true]{
+ position:sticky!important;top:0;z-index:2;background:var(--surface,#142a29)!important;
+ background:linear-gradient(color-mix(in srgb,var(--mfw-swap-gold,#ecc560) 14%,transparent) 0 100%),var(--surface,#142a29)!important
+}
+#r23-panel [data-mfw-prep-roster] .mfw-prep-roster-scroll{scroll-padding-top:45px}
+#r23-panel [data-mfw-prep-roster] .mfw-prep-identity{display:block;min-width:0;text-align:left}
+#r23-panel [data-mfw-prep-roster] .mfw-prep-player-name{display:block}
+#r23-panel [data-mfw-prep-roster] .mfw-prep-natural{display:block;font-variant-numeric:tabular-nums;font-size:10px;line-height:1.1}
+#r23-panel [data-mfw-prep-roster] :is(.mfw-prep-return,.mfw-prep-out){display:block;font-size:clamp(10px,1.2vw,12px);line-height:1.15;white-space:normal;overflow-wrap:normal;letter-spacing:0;font-variant-numeric:tabular-nums}
+#r23-panel [data-mfw-prep-roster] :is(.mfw-prep-return[data-sign=down],.mfw-prep-out){color:var(--studio-bad,inherit)}
+#r23-panel [data-mfw-prep-roster] .mfw-prep-return[data-sign=up]{color:var(--studio-good,inherit)}
+#r23-panel [data-mfw-prep-roster] .mfw-studio-rating[data-fit=natural]{color:var(--studio-good,inherit)}
+#r23-panel [data-mfw-prep-roster] .mfw-studio-rating[data-fit=adapted]{color:var(--studio-warn,inherit)}
+#r23-panel [data-mfw-prep-roster] .mfw-studio-rating[data-fit=poor]{color:var(--studio-bad,inherit)}
