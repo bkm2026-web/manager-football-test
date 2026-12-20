@@ -203,10 +203,6 @@ function academyReport(s){
    }
   }
   inSquad++;
-  if(!g.sale&&s.marketTerms){
-   const rule=T.resale(s,g.id);
-   if(rule.required!==undefined)g.progress={archived:rule.minutes,current:owned.get(g.id).minutes,required:rule.required,eligible:rule.eligible,earliest:rule.earliestSeason};
-  }
  }
  // New levels count strictly after completion. Billed amounts can include arrears.
  let works=0,upkeep=0,level=1,i=0;
@@ -220,7 +216,7 @@ function academyReport(s){
   }
   upkeep+=H.academyUpkeep(level,s);
  }
- return {works,upkeep,inSquad,sold,receipts,coverage:receipts-works-upkeep,expiring,mode,graduates:Object.fromEntries(graduates),required:s.marketTerms?T.MIN_RESALE_MINUTES:null};
+ return {works,upkeep,inSquad,sold,receipts,coverage:receipts-works-upkeep,expiring,mode,graduates:Object.fromEntries(graduates)};
 }
 function academyView(s){if(!s.basicEdition)return null;const a=s.academy,blocked=academyPromoteBlock(s);return {active:!!a,canStart:!a&&academyBoundary(s),blocked,level:s.clubBasic.levels.academy,capacity:s.academyEvolution?YOUTH_SIZE:ACADEMY_SIZE,maxAge:ACADEMY_MAX_AGE,seniorSize:user(s).players.length,seniorMax:24,players:(a?.players||[]).map(v=>({...copy(v),ovr:M.quality(v.player),wage:Q.wage(v.player,s),expires:seasonNumber(s)+1,...(s.academyEvolution?{canPromote:!blocked&&youthEligible(a.players.filter(x=>x!==v))}:{})})),promotions:copy(a?.promotions||[]),...(s.academyEvolution?{competition:youthView(s)}:{})};}
 function validateAcademy(s,pids){const a=s.academy;if(a===undefined)return;const now=seasonNumber(s),day=B.clock(s).day,ok=(n,l,h)=>Number.isSafeInteger(n)&&n>=l&&n<=h,fail=()=>{throw Error('academyState');};if(!s.basicEdition||!a||a.version!==1||!ok(a.openingDay,1,day)||!ok(a.serial,ACADEMY_SIZE,(s.academyEvolution?YOUTH_SIZE*(now-Math.floor((a.openingDay-1)/365)+1):ACADEMY_SIZE*(now-Math.floor((a.openingDay-1)/365))))||!Array.isArray(a.players)||a.players.length>(s.academyEvolution?YOUTH_SIZE:ACADEMY_SIZE)||!Array.isArray(a.promotions)||a.promotions.length>a.serial)fail();const start=Math.floor((a.openingDay-1)/365)+1,used=new Set();function check(v,year){const p=v?.player;if(!p||typeof p.id!=='string'||!p.id.startsWith(USER+':a')||!ok(Number(p.id.slice((USER+':a').length)),1,a.serial)||p.id!==USER+':a'+Number(p.id.slice((USER+':a').length))||used.has(p.id)||typeof p.name!=='string'||!p.name||!M.roles.includes(p.role)||!ok(v.joinedSeason,start,year)||p.age!==17+year-v.joinedSeason||!ok(p.age,17,ACADEMY_MAX_AGE)||!ok(v.intakeLevel,1,5)||attributes.some(k=>!ok(p[k],15,95))||!ok(v.potential,M.quality(p),95)||p.energy!==100||p.minutes!==0||p.apps!==0||p.goals!==0)fail();used.add(p.id);}
@@ -1628,7 +1624,8 @@ function delegatedLeagueXI(s){
  const grad=s.academy.promotions.find(v=>v.season===seasonNumber(s));
  if(!grad||(s.round-grad.round)%2||xi.includes(grad.id)||T.saleListed(s,grad.id))return xi;
  const p=eligible.find(v=>v.id===grad.id);
- if(!p||p.energy<80||p.minutes>=T.MIN_RESALE_MINUTES)return xi;
+ const academyRotationTarget=900;
+ if(!p||p.energy<80||p.minutes>=academyRotationTarget)return xi;
  const slots=M.shapeRoles(M.shapeOf(s.tactics));
  const score=v=>M.positionQuality(v,p.role)*(.65+.35*v.energy/100);
  const starter=eligible.filter(v=>v.role===p.role&&slots[xi.indexOf(v.id)]===p.role).sort((a,b)=>score(a)-score(b))[0];

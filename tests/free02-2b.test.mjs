@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import C from '../js/r23-career.js';
+import {readFileSync} from 'node:fs';
+const fresh=()=>C.createCurrent({country:'ROU',manager:'Ana',name:'Club Test',color:'#208060',seed:42,globalCapitalVersion:1,globalEconomyVersion:1,inauguralWorldVersion:1,nationalBlockVersion:5});
+const act=C.commandCurrent,restore=s=>C.unpack(C.pack(s));
+const list=id=>({type:'market-list-sale',id,listed:true});
+test('Promoted junior can be sold immediately without playing',()=>{
+ let s=fresh();
+ const id=C.academyPlan(s).candidate.id;
+ s=restore(act(s,{type:'academy-promote',id}));
+ s=restore(act(s,list(id)));
+ const o=C.market(s).sales.find(x=>x.player.id===id);
+ assert.ok(o);
+ const b=o.competitors.find(x=>x.clubId.startsWith('ROU:4:'));
+ assert.ok(b);
+ const proposal={type:'market-sell',id:null,out:id,mode:'reduce',clubId:b.clubId,quote:b.quote,negotiation:{version:1,wagePercent:null,feePercent:b.bidPercent}};
+ const next=restore(act(s,{type:'market-accept',proposal}));
+ assert.equal(C.user(s).players.find(p=>p.id===id).minutes,0);
+ assert.equal(C.calendarClock(next).day,C.calendarClock(s).day);
+ assert.ok(!C.user(next).players.some(p=>p.id===id));
+ assert.equal(next.teams.find(t=>t.id===b.clubId).players.filter(p=>p.id===id).length,1);
+ assert.equal(next.marketBasic.potential[id],s.squad.players[id].potential);
+ assert.equal(C.finance(next).balance,C.finance(s).balance+b.price);
+ assert.equal(C.academyReport(next).sold,1);
+ assert.equal(C.academyReport(next).graduates[id].sale.amount,b.price);
+ assert.ok(!C.market(next).saleList.includes(id));
+ assert.throws(()=>act(next,{type:'market-accept',proposal}));
+ assert.equal(C.finance(restore(next)).balance,C.finance(next).balance);
+});
+test('Market and academy no longer display resale thresholds',()=>{
+ const ui=readFileSync(new URL('../js/r23-manager-ui.js',import.meta.url),'utf8');
+ assert.doesNotMatch(ui,/resaleBlocked|900 (?:league )?(?:minute|minutes)|revânzare/i);
+});
+test('Free signing still counts as a transaction this season',()=>{
+ let s=fresh();
+ const o=C.market(s).offers.find(v=>!v.clubId);
+ const id=o.player.id;
+ s=restore(act(s,{type:'market-free',id,out:null,mode:'expand',quote:o.quote,years:2,negotiation:{version:1,wagePercent:100,feePercent:100}}));
+ assert.ok(C.user(s).players.some(p=>p.id===id));
+ assert.ok(!C.market(s).sales.some(v=>v.player.id===id));
+ assert.ok(!('resaleBlocked' in C.market(s)));
+});
