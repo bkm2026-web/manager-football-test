@@ -1298,16 +1298,88 @@ function finalScene(s,m,score,phase){
   <div class="mfw-final-teams">${team(m.home)}<strong>${score.join(' – ')}</strong>${team(m.away)}</div>
   <button type="button" class="r23-btn" data-final-replay>${replayIcon('play')} ${tr('Reluare 2D','2D replay')}</button></div>`;
 }
-function spatialBoard(s,m,score,phase,t){return `<div class="r24102-board mfw109-board" data-mfw109-board${t===90?' data-final-scene':''}>${t===90?finalScene(s,m,score,phase):''}<div class="mfw109-score" role="group" aria-label="${tr('Scor și minut salvate','Saved score and minute')}" data-mfw-saved-minute="${t}" data-mfw-score-phase="${t===90?'final':t===45?'half':'live'}" style="--mfw-saved-progress:${100*t/90}%">${t===90?`<button type="button" data-final-return aria-label="${tr('Înapoi la rezultat','Back to result')}">← ${tr('Scor','Score')}</button>`:`<span title="${esc(BRAND)}">${brandMark()}</span>`}<b data-mfw-score-team="home" data-mfw-score-own="${m.home.id===C.USER}" title="${esc(m.home.name)}">${esc(m.home.name)}</b><strong class="r24102-score-value" title="${tr('Scor salvat','Saved score')}">${score.join(' – ')}</strong><b data-mfw-score-team="away" data-mfw-score-own="${m.away.id===C.USER}" title="${esc(m.away.name)}">${esc(m.away.name)}</b><small title="${tr('Minut și scor salvate','Saved minute and score')}">${t}′ · ${phase}</small></div><div class="mfw109-field-wrap"><canvas data-mfw109-pitch width="1000" height="600" role="img" aria-label="${tr('Teren 2D, pozițiile calculate și mingea din jurnalul meciului','2D pitch, calculated player positions and ball from match journal')}"></canvas><div class="mfw109-overlay" role="group" aria-label="${tr('Redarea fazei înregistrate','Recorded phase replay')}"><span class="mfw109-replay-tag" aria-hidden="true">${tr('Redare','Replay')}</span><span data-mfw109-frame></span><b data-mfw109-result title="${tr('Scor în redare','Replay score')}"></b></div></div><div class="mfw109-transport"><button type="button" data-mfw109-play aria-label="${tr('Redă sau pune pauză','Play or pause')}">${replayIcon('play')}</button><button type="button" data-mfw109-restart title="${tr('Reia redarea','Replay')}">${replayIcon('restart')}</button><button type="button" data-mfw109-speed title="${tr('Viteză de redare','Playback speed')}">${spatialSpeed}×</button><button type="button" data-mfw109-watch="all" aria-pressed="${spatialWatch==='all'}">${tr('Tot','All')}</button><button type="button" data-mfw109-watch="highlights" aria-label="${tr('Faze importante','Highlights')}" title="${tr('Faze importante','Highlights')}" aria-pressed="${spatialWatch==='highlights'}">${tr('Faze','Keys')}</button><button type="button" data-mfw109-focus aria-label="${tr('Mărește sau restrânge terenul','Expand or reduce pitch')}" aria-pressed="${spatialFocus}">${replayIcon(spatialFocus?'shrink':'expand')}</button><span data-mfw109-progress></span></div></div>`;}
+// FREE-03.2C4. Replay navigation never advances the saved match.
+function replayIndex(frames,anchor){
+ if(!anchor||!frames.length)return 0;
+ const same=frames.findIndex(f=>f.minute===anchor.minute&&f.actor===anchor.actor&&f.kind===anchor.kind&&f.from===anchor.from&&f.to===anchor.to);
+ if(same>=0)return same;
+ const next=frames.findIndex(f=>f.minute>=anchor.minute);
+ return next===-1?frames.length-1:next;
+}
+function replayIncident(m,side,from,to){
+ if(to>=90)return null;
+ const events=m.events.filter(e=>e.side===side&&e.minute>from&&e.minute<=to);
+ return events.find(e=>e.type==='card'&&e.card==='red')||events.find(e=>e.type==='injury')||null;
+}
+function replayStopNotice(p){
+ if(!p.incident)return;
+ if(p.chain){p.chain=false;p.chainLabel?.();}
+ const e=p.incident;
+ const reason=e.type==='card'?tr('Eliminare','Red card'):tr('Accidentare','Injury');
+ const line=p.host.querySelector('[data-mfw109-frame]');
+ line.textContent=e.minute+'′ · '+reason+' · '+(p.names[e.player]||'');
+ p.host.querySelector('[data-mfw109-result]').textContent=M.score(p.m).join(' – ');
+ p.host.querySelector('.mfw109-replay-tag').textContent=tr('Pauză','Paused');
+ p.host.dataset.incident='true';
+}
+function spatialBoard(s,m,score,phase,t){return `<div class="r24102-board mfw109-board" data-mfw109-board${t===90?' data-final-scene':''}>${t===90?finalScene(s,m,score,phase):''}<div class="mfw109-score" role="group" aria-label="${tr('Scor și minut salvate','Saved score and minute')}" data-mfw-saved-minute="${t}" data-mfw-score-phase="${t===90?'final':t===45?'half':'live'}" style="--mfw-saved-progress:${100*t/90}%">${t===90?`<button type="button" data-final-return aria-label="${tr('Înapoi la rezultat','Back to result')}">← ${tr('Scor','Score')}</button>`:`<button type="button" data-live-coach aria-haspopup="dialog" aria-label="${tr('Tactică și schimbări','Tactics and substitutions')}">${tr('Tactică','Tactics')}</button>`}<b data-mfw-score-team="home" data-mfw-score-own="${m.home.id===C.USER}" title="${esc(m.home.name)}">${esc(m.home.name)}</b><strong class="r24102-score-value" title="${tr('Scor salvat','Saved score')}">${score.join(' – ')}</strong><b data-mfw-score-team="away" data-mfw-score-own="${m.away.id===C.USER}" title="${esc(m.away.name)}">${esc(m.away.name)}</b><small title="${tr('Minut și scor salvate','Saved minute and score')}">${t}′ · ${phase}</small></div><div class="mfw109-field-wrap"><canvas data-mfw109-pitch title="${tr('Atinge pentru pauză sau redare','Tap to pause or play')}" width="1000" height="600" role="img" aria-label="${tr('Teren 2D, pozițiile calculate și mingea din jurnalul meciului','2D pitch, calculated player positions and ball from match journal')}"></canvas><div class="mfw109-overlay" role="group" aria-label="${tr('Redarea fazei înregistrate','Recorded phase replay')}"><span class="mfw109-replay-tag" aria-hidden="true">${tr('Redare','Replay')}</span><span data-mfw109-frame></span><b data-mfw109-result title="${tr('Scor în redare','Replay score')}"></b></div></div><div class="mfw109-transport"><button type="button" data-mfw109-play aria-label="${tr('Redă sau pune pauză','Play or pause')}">${replayIcon('play')}</button><button type="button" data-mfw109-restart title="${tr('Reia redarea','Replay')}">${replayIcon('restart')}</button><button type="button" data-mfw109-speed title="${tr('Viteză de redare','Playback speed')}">${spatialSpeed}×</button><button type="button" data-mfw109-watch="all" aria-pressed="${spatialWatch==='all'}">${tr('Tot','All')}</button><button type="button" data-mfw109-watch="highlights" aria-label="${tr('Faze importante','Highlights')}" title="${tr('Faze importante','Highlights')}" aria-pressed="${spatialWatch==='highlights'}">${tr('Faze','Keys')}</button><button type="button" data-mfw109-focus aria-label="${tr('Mărește sau restrânge terenul','Expand or reduce pitch')}" aria-pressed="${spatialFocus}">${replayIcon(spatialFocus?'shrink':'expand')}</button><span data-mfw109-progress></span></div></div>`;}
 function mountSpatial(s){const host=panel.querySelector('[data-mfw109-board]'),m=cupActive(s)?.match||s?.match;if(!host||m?.spatialVersion!==1){spatialPending=null;return;}const canvas=host.querySelector('canvas'),ctx=canvas.getContext('2d');if(!ctx)return;const t=M.minute(m),pending=spatialPending;spatialPending=null;
  const baseFrom=pending?.from??Math.max(0,t-5),userSide=m.home.id===C.USER?'home':'away',kit=s.identity?.[userSide],colors={primary:s.color,secondary:s.identity?.secondary||'#142a20',accent:s.identity?.accent||'#ffffff'},ownColor=colors[kit?.base||'primary'];const palette={home:userSide==='home'?ownColor:'#ebf2ff',away:userSide==='away'?ownColor:'#ebf2ff'},luminance=hex=>{const c=hex.replace('#','');return .2126*parseInt(c.slice(0,2),16)+.7152*parseInt(c.slice(2,4),16)+.0722*parseInt(c.slice(4,6),16);};if(luminance(ownColor)>205)palette[userSide==='home'?'away':'home']='#ed7446';const trim=colors[kit?.base==='primary'?'secondary':'primary'];
  const names=Object.fromEntries(['home','away'].flatMap(k=>m[k].players.map(p=>[p.id,C.playerDisplayName(p.name)])));const p=spatialPlayback={host,canvas,ctx,m,baseFrom,frames:[],i:0,elapsed:0,last:0,playing:false,lastPaint:0,palette,names,userSide,kit,trim,chain:!!pending?.chain};
- const select=mode=>{spatialWatch=mode;p.frames=M.spatialFrames(m,{from:t===90?0:p.baseFrom,highlights:mode==='highlights'});p.i=0;p.elapsed=0;p.last=0;for(const b of host.querySelectorAll('[data-mfw109-watch]'))b.setAttribute('aria-pressed',String(b.dataset.mfw109Watch===mode));drawSpatial(p,0);};
+ const replayCache=new Map();
+ p.incident=replayIncident(m,userSide,baseFrom,t);
+ const select=(mode,keep=false)=>{
+  const prior=keep?(p.frames[p.i]||p.anchor):null;
+  if(prior)p.anchor=prior;
+  spatialWatch=mode;
+  if(!replayCache.has(mode))replayCache.set(mode,M.spatialFrames(m,{from:t===90?0:p.baseFrom,highlights:mode==='highlights'}));
+  p.frames=replayCache.get(mode);
+  p.i=replayIndex(p.frames,prior);
+  const same=prior&&p.frames[p.i]?.from===prior.from&&p.frames[p.i]?.to===prior.to;
+  if(!same)p.elapsed=0;
+  p.last=0;
+  const empty=!p.frames.length;
+  for(const el of host.querySelectorAll('[data-mfw109-play],[data-mfw109-restart]'))el.disabled=empty;
+  if(empty){
+   p.playing=p.chain=false;p.chainLabel?.();
+   host.querySelector('[data-mfw109-play]').innerHTML=replayIcon('play');
+   host.querySelector('[data-mfw109-result]').textContent='';
+  }
+  for(const b of host.querySelectorAll('[data-mfw109-watch]'))b.setAttribute('aria-pressed',String(b.dataset.mfw109Watch===mode));
+  drawSpatial(p,p.elapsed);
+ };
  const play=()=>{if(!p.frames.length)return;if(p.i>=p.frames.length-1&&p.elapsed>=1){p.i=0;p.elapsed=0;}p.playing=!p.playing;p.last=0;host.querySelector('[data-mfw109-play]').innerHTML=replayIcon(p.playing?'pause':'play');if(p.playing&&!spatialAnimation)spatialAnimation=root.requestAnimationFrame(spatialTick);};
+ canvas.addEventListener('click',()=>host.querySelector('[data-mfw109-play]').click());
+ host.querySelector('[data-live-coach]')?.addEventListener('click',()=>{
+  const coach=panel.querySelector('[data-r23-act="coach-panel"]');
+  if(!coach||coach.disabled)return;
+  if(spatialFocus)host.querySelector('[data-mfw109-focus]').click();
+  coach.click();
+ });
  p.play=play;host.closest('.mfw109-room').classList.toggle('mfw109-focus',spatialFocus);host.querySelector('[data-mfw109-focus]').addEventListener('click',e=>{spatialFocus=!spatialFocus;host.closest('.mfw109-room').classList.toggle('mfw109-focus',spatialFocus);e.currentTarget.innerHTML=replayIcon(spatialFocus?'shrink':'expand');e.currentTarget.setAttribute('aria-pressed',String(spatialFocus));drawSpatial(p,p.elapsed);});
- const chain=panel.querySelector('[data-mfw109-chain]');if(chain){const label=()=>{chain.setAttribute('aria-pressed',String(p.chain));chain.textContent=p.chain?tr('Redare auto: pornită','Auto play: on'):tr('Redare auto: oprită','Auto play: off');};p.chainLabel=label;label();chain.addEventListener('click',()=>{p.chain=!p.chain;label();if(p.chain&&!p.playing){if(p.frames.length&&p.elapsed>=1){spatialChain(p);}else if(p.frames.length)play();else{p.chain=false;label();}}});}
- host.querySelector('[data-mfw109-play]').addEventListener('click',()=>{if(p.playing){p.chain=false;p.chainLabel?.();}play();});host.querySelector('[data-mfw109-restart]').addEventListener('click',()=>{p.i=0;p.elapsed=0;p.last=0;drawSpatial(p,0);});host.querySelector('[data-mfw109-speed]').addEventListener('click',e=>{spatialSpeed=spatialSpeed===1?2:spatialSpeed===2?4:1;e.currentTarget.textContent=spatialSpeed+'×';});
- for(const b of host.querySelectorAll('[data-mfw109-watch]'))b.addEventListener('click',()=>{p.chain=false;p.chainLabel?.();select(b.dataset.mfw109Watch);});
+ const chain=panel.querySelector('[data-mfw109-chain]');
+ if(chain){
+  const label=()=>{
+   chain.setAttribute('aria-pressed',String(p.chain));
+   chain.textContent=p.chain?tr('Redare auto: pornită','Auto play: on'):tr('Redare auto: oprită','Auto play: off');
+  };
+  p.chainLabel=label;label();
+  chain.addEventListener('click',()=>{
+   p.chain=!p.chain;label();
+   if(!p.chain||p.playing)return;
+   if(!p.frames.length){p.chain=false;label();return;}
+   if(host.dataset.incident){
+    p.incident=null;
+    delete host.dataset.incident;
+    host.querySelector('.mfw109-replay-tag').textContent=tr('Redare','Replay');
+    drawSpatial(p,p.elapsed);
+   }
+   if(p.elapsed>=1)spatialChain(p);
+   else play();
+  });
+ }
+ host.querySelector('[data-mfw109-play]').addEventListener('click',()=>{if(p.playing){p.chain=false;p.chainLabel?.();}play();});host.querySelector('[data-mfw109-restart]').addEventListener('click',()=>{p.i=0;p.elapsed=0;p.last=0;if(p.host.dataset.incident){delete p.host.dataset.incident;host.querySelector('.mfw109-replay-tag').textContent=tr('Redare','Replay');}drawSpatial(p,0);});host.querySelector('[data-mfw109-speed]').addEventListener('click',e=>{spatialSpeed=spatialSpeed===1?2:spatialSpeed===2?4:1;e.currentTarget.textContent=spatialSpeed+'×';});
+ for(const b of host.querySelectorAll('[data-mfw109-watch]'))b.addEventListener('click',()=>{p.chain=false;p.chainLabel?.();select(b.dataset.mfw109Watch,true);});
  if(t===90){
   const replay=host.querySelector('[data-final-replay]'),back=host.querySelector('[data-final-return]');
   p.showResult=()=>{
@@ -1325,18 +1397,40 @@ function mountSpatial(s){const host=panel.querySelector('[data-mfw109-board]'),m
    play();
   };
  }
- select(pending?.watch??(t===90?'highlights':spatialWatch));if(root.ResizeObserver){p.observer=new ResizeObserver(()=>{if(spatialPlayback===p)drawSpatial(p,p.elapsed);});p.observer.observe(canvas);}if(pending?.auto&&!root.matchMedia('(prefers-reduced-motion: reduce)').matches){if(p.frames.length)host.removeAttribute('data-final-scene');if(!p.frames.length&&p.chain){p.chain=false;p.chainLabel?.();}play();}
+ select(pending?.watch??(t===90?'highlights':spatialWatch));
+ if(root.ResizeObserver){
+  p.observer=new ResizeObserver(()=>{if(spatialPlayback===p)drawSpatial(p,p.elapsed);});
+  p.observer.observe(canvas);
+ }
+ if(!pending?.auto||!p.frames.length||root.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  p.chain=false;p.chainLabel?.();
+  if(p.incident)replayStopNotice(p);
+ }else{
+  host.removeAttribute('data-final-scene');
+  play();
+ }
 }
-function spatialTick(now){spatialAnimation=0;const p=spatialPlayback;if(!p||!p.host.isConnected||!p.playing||document.hidden||panel.inert||stale){if(p){p.playing=false;p.chain=false;p.chainLabel?.();p.host.querySelector('[data-mfw109-play]').innerHTML=replayIcon('play');}return;}const delta=p.last?Math.min(100,now-p.last):0;p.last=now;p.elapsed+=delta*spatialSpeed/820;while(p.elapsed>=1&&p.i<p.frames.length-1){p.elapsed-=1;p.i++;}if(p.elapsed>=1){p.elapsed=1;p.playing=false;p.host.querySelector('[data-mfw109-play]').innerHTML=replayIcon('play');}if(now-p.lastPaint>=32||!p.playing){p.lastPaint=now;drawSpatial(p,p.elapsed);}if(p.playing)spatialAnimation=root.requestAnimationFrame(spatialTick);else if(p.showResult)p.showResult();else if(p.chain)spatialChain(p);}
+function spatialTick(now){spatialAnimation=0;const p=spatialPlayback;if(!p||!p.host.isConnected||!p.playing||document.hidden||panel.inert||stale){if(p){p.playing=false;p.chain=false;p.chainLabel?.();p.host.querySelector('[data-mfw109-play]').innerHTML=replayIcon('play');}return;}const delta=p.last?Math.min(100,now-p.last):0;p.last=now;p.elapsed+=delta*spatialSpeed/820;while(p.elapsed>=1&&p.i<p.frames.length-1){p.elapsed-=1;p.i++;}if(p.elapsed>=1){p.elapsed=1;p.playing=false;p.host.querySelector('[data-mfw109-play]').innerHTML=replayIcon('play');}if(now-p.lastPaint>=16||!p.playing){p.lastPaint=now;drawSpatial(p,p.elapsed);}if(p.playing)spatialAnimation=root.requestAnimationFrame(spatialTick);else if(p.showResult)p.showResult();else if(p.incident){if(!p.host.dataset.incident||p.chain)replayStopNotice(p);}else if(p.chain)spatialChain(p);}
 async function spatialChain(p){const s=current?.state,c=cupActive(s),m=c?.match||s?.match,t=m?M.minute(m):90;if(spatialPlayback!==p||!active||tab!=='match'||m!==p.m||t>=90||t===45||M.assistantAdvice(m)||document.hidden||panel.inert||stale||panel.querySelector('dialog[open]')||draftXI||draftPlan||Object.values(draftSubs).some(Boolean)||Object.keys(draftDuties).length){p.chain=false;p.chainLabel?.();return;}spatialPending={from:t,watch:spatialWatch,auto:true,chain:true};if(!await commit({type:c?'cup-advance':'advance',mode:'live'})){spatialPending=null;}}
 function drawSpatial(p,fraction){const {canvas,ctx,m,frames}=p,rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;const dpr=Math.min(1.75,root.devicePixelRatio||1),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}const scale=Math.min(w/1040,h/640),ox=(w-1040*scale)/2,oy=(h-640*scale)/2;ctx.setTransform(1,0,0,1,0,0);const surround=ctx.createLinearGradient(0,0,w,h);surround.addColorStop(0,'#193d32');surround.addColorStop(1,'#0c241f');ctx.fillStyle=surround;ctx.fillRect(0,0,w,h);ctx.setTransform(scale,0,0,scale,ox+20*scale,oy+20*scale);
  const grad=ctx.createLinearGradient(0,0,0,600);grad.addColorStop(0,'#236544');grad.addColorStop(.52,'#30794d');grad.addColorStop(1,'#225c40');ctx.fillStyle=grad;ctx.fillRect(0,0,1000,600);for(let i=0;i<10;i++){ctx.fillStyle=i%2?'#ffffff09':'#0a30110b';ctx.fillRect(i*100,0,100,600);}ctx.strokeStyle='#e2f5dfb8';ctx.lineWidth=2.4;ctx.lineJoin='round';ctx.strokeRect(12,12,976,576);ctx.beginPath();ctx.moveTo(500,12);ctx.lineTo(500,588);ctx.stroke();ctx.beginPath();ctx.arc(500,300,89,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#e2f5df';ctx.beginPath();ctx.arc(500,300,3.8,0,Math.PI*2);ctx.fill();for(const x of [12,823]){ctx.strokeRect(x,135,165,330);}ctx.strokeRect(12,225,55,150);ctx.strokeRect(933,225,55,150);/* Penalty arcs and corner marks are presentation only. */for(const [x,a,b] of [[118,-.86,.86],[882,Math.PI-.86,Math.PI+.86]]){ctx.beginPath();ctx.arc(x,300,89,a,b);ctx.stroke();}for(const [x,y,a] of [[12,12,0],[988,12,Math.PI/2],[988,588,Math.PI],[12,588,Math.PI*1.5]]){ctx.beginPath();ctx.arc(x,y,10,a,a+Math.PI/2);ctx.stroke();}for(const x of [118,882]){ctx.beginPath();ctx.arc(x,300,3.8,0,Math.PI*2);ctx.fill();}ctx.strokeStyle='#c9d8d1';ctx.lineWidth=2;ctx.strokeRect(-9,260,21,80);ctx.strokeRect(988,260,21,80);
  // Stadium surround with visible MFW advertising (not extra UI panels).
  ctx.fillStyle='#102d25';ctx.fillRect(0,-18,1000,13);ctx.fillRect(0,605,1000,13);ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillStyle='#c7ed82';for(const x of [70,225,775,930]){ctx.fillText('MFW',x,-8);ctx.fillText('MFW',x,615);}ctx.fillText('MFW - MANAGER FOOTBALL WORLD',500,-8);ctx.fillText('START SMALL. DREAM BIG.',500,615);
- const f=frames[p.i];if(!f){p.host.querySelector('[data-mfw109-frame]').textContent=tr('Nicio fază disponibilă','No recorded phase');p.host.querySelector('[data-mfw109-progress]').textContent='0/0';return;}
+ const f=frames[p.i];
+ if(p.incident&&!p.playing&&(!f||fraction>=1||p.host.dataset.incident)){
+  replayStopNotice(p);
+  p.host.querySelector('[data-mfw109-progress]').textContent=f?(p.i+1)+'/'+frames.length:'0/0';
+  if(!f)return;
+ }
+ if(p.host.dataset.incident&&p.playing){
+  delete p.host.dataset.incident;
+  p.host.querySelector('.mfw109-replay-tag').textContent=tr('Redare','Replay');
+ }
+ if(!f){p.host.querySelector('[data-mfw109-frame]').textContent=tr('Nicio fază disponibilă','No recorded phase');p.host.querySelector('[data-mfw109-progress]').textContent='0/0';return;}
  const prev=frames[Math.max(0,p.i-1)],lerp=(a,b,t)=>a+(b-a)*t,move=Math.min(1,fraction*2);const ball=[lerp(f.from[0],f.to[0],fraction),lerp(f.from[1],f.to[1],fraction)];ctx.strokeStyle='#f2f8d285';ctx.lineWidth=2;ctx.setLineDash([7,9]);ctx.beginPath();ctx.moveTo(...f.from);ctx.lineTo(...f.to);ctx.stroke();ctx.setLineDash([]);
  for(const k of ['home','away'])for(const q of f.positions[k]){const old=prev.positions[k].find(x=>x.id===q.id);let x=old?lerp(old.at[0],q.at[0],move):q.at[0],y=old?lerp(old.at[1],q.at[1],move):q.at[1];if(q.id===f.actor&&f.kind==='dribble'&&f.ok){x=ball[0];y=ball[1];}if(q.id===f.defender&&!f.ok&&f.kind!=='shot'){x=lerp(x,f.to[0],fraction);y=lerp(y,f.to[1],fraction);}const active=q.id===f.actor||q.id===f.target;ctx.fillStyle='#0a251b66';ctx.beginPath();ctx.ellipse(x+2,y+12,15,5,0,0,Math.PI*2);ctx.fill();if(active){ctx.beginPath();ctx.strokeStyle='#142f26aa';ctx.lineWidth=5;ctx.arc(x,y,22,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.strokeStyle='#fff0a5';ctx.lineWidth=2.7;ctx.arc(x,y,22,0,Math.PI*2);ctx.stroke();}ctx.fillStyle=q.role==='GK'?(k==='home'?'#ffcb64':'#f09fc1'):p.palette[k];ctx.strokeStyle='#10251f';ctx.lineWidth=2;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(x-7,y-15);ctx.lineTo(x-14,y-11);ctx.lineTo(x-19,y-3);ctx.lineTo(x-12,y+2);ctx.lineTo(x-10,y-1);ctx.lineTo(x-10,y+14);ctx.lineTo(x+10,y+14);ctx.lineTo(x+10,y-1);ctx.lineTo(x+12,y+2);ctx.lineTo(x+19,y-3);ctx.lineTo(x+14,y-11);ctx.lineTo(x+7,y-15);ctx.quadraticCurveTo(x,y-8,x-7,y-15);ctx.closePath();ctx.fill();ctx.stroke();if(k===p.userSide&&q.role!=='GK'&&p.kit&&p.kit.pattern!=='plain'){ctx.save();ctx.clip();ctx.fillStyle=p.trim;ctx.strokeStyle=p.trim;ctx.lineWidth=5;const pattern=p.kit.pattern;if(pattern==='vertical')ctx.fillRect(x-4,y-15,8,30);else if(pattern==='horizontal'){ctx.fillRect(x-13,y-5,26,6);ctx.fillRect(x-13,y+7,26,3);}else if(pattern==='halves')ctx.fillRect(x,y-15,20,30);else{ctx.beginPath();ctx.moveTo(x-15,y+(pattern==='sash'?12:-10));if(pattern==='chevron')ctx.lineTo(x,y+3);ctx.lineTo(x+15,y-10);ctx.stroke();}ctx.restore();}/* Subtle seams, retaining actual kit colors. */ctx.beginPath();ctx.strokeStyle='#ffffff65';ctx.lineWidth=1.5;ctx.moveTo(x-13,y-9);ctx.lineTo(x-7,y-12);ctx.moveTo(x+13,y-9);ctx.lineTo(x+7,y-12);ctx.stroke();ctx.fillStyle='#f7fbf9';ctx.font='bold 13px system-ui';ctx.strokeStyle='#10251f';ctx.lineWidth=2.8;ctx.textAlign='center';ctx.strokeText(String(q.slot+1),x,y+7);ctx.fillText(String(q.slot+1),x,y+7);}
  ctx.fillStyle='#15231e';ctx.beginPath();ctx.ellipse(ball[0]+2,ball[1]+4,6,3,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.strokeStyle='#172822';ctx.lineWidth=2;ctx.beginPath();ctx.arc(ball[0],ball[1],6.5,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#263a33';ctx.beginPath();ctx.arc(ball[0],ball[1],2,0,Math.PI*2);ctx.fill();
+ if(p.host.dataset.incident)return;
  const label=f.kind==='shot'?(f.outcome==='goal'?tr('GOL','GOAL'):f.outcome==='save'?tr('Parat','Saved'):tr('Pe lângă','Wide')):f.kind==='dribble'?(f.ok?tr('Dribling','Dribble'):tr('Deposedat','Tackled')):f.ok?tr('Pasă','Pass'):tr('Intercepție','Interception');const action=p.host.querySelector('[data-mfw109-frame]'),out=p.host.querySelector('[data-mfw109-result]'),progress=p.host.querySelector('[data-mfw109-progress]');const info=`${f.minute}′ · ${p.names[f.actor]||''} · ${label}`;if(action.textContent!==info)action.textContent=info;const tally=f.score.slice();if(f.outcome==='goal'&&fraction>=.85)tally[f.side==='home'?0:1]++;const sc=tally.join(' – '),counter=`${p.i+1}/${frames.length}`;if(out.textContent!==sc)out.textContent=sc;if(progress.textContent!==counter)progress.textContent=counter;
 }
 // Read-only representation of the selected formation, not new player coordinates.

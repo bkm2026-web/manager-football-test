@@ -3865,3 +3865,11 @@ html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-live-dec
 #r23-panel .lb-applied{
  position:fixed;z-index:2147483640;bottom:max(7px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);pointer-events:none;max-width:90vw;width:max-content;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:12px;padding:7px 12px;color:#edfff8;background:#103e34;border:1px solid #6ac69d;font-size:clamp(11px,1.5vw,16px)
 }
+
+/* FREE-03.2C4: live shortcuts stay in the score and replay rows. */
+html:root body.mf-manager-only #r23-panel .mfw109-room .mfw109-score button[data-live-coach]{
+ display:inline-flex!important;align-items:center;justify-content:center;min-height:0!important;min-width:0!important;width:auto!important;height:clamp(26px,4.7dvh,36px)!important;padding:0 8px!important;margin:0!important;border-radius:9px!important;border:1px solid #6aac91!important;background:#205f4b!important;color:#fff!important;font:600 clamp(11px,1.4vw,14px)/1 system-ui!important;cursor:pointer;touch-action:manipulation
+}
+#r23-panel .mfw109-board [data-mfw109-pitch]{cursor:pointer;touch-action:manipulation}
+html:root body.mf-manager-only #r23-panel .mfw109-room .mfw109-board[data-incident] .mfw109-overlay{background:#523719!important;color:#fff3dc!important}
+html:root body.mf-manager-only #r23-panel .mfw109-room .mfw109-board[data-incident] .mfw109-replay-tag{color:#ffdc91!important}
