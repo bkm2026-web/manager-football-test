@@ -106,8 +106,14 @@ function validate(s){if(s.finance===undefined)return;const f=s.finance,clock=B.c
  }
  if(clubMoney.size||deals.size||payroll.size||scouting.size||balance!==f.balance||periods.size!==Math.floor(f.throughDay/PERIOD)-Math.floor(f.openingDay/PERIOD)||[...periods.values()].some(n=>n!==2))fail();
 }
+// ECON-13. Only the guaranteed league distribution backs recurring wages.
+function fairPlay(income,payroll){
+ const cap=Math.floor(income*7/10);
+ return {income,payroll,cap,room:Math.max(0,cap-payroll),
+  status:payroll>cap?'over':payroll*10>=income*6?'warning':'ok'};
+}
 function view(s){if(!s.finance)return null;const f=s.finance,clock=B.clock(s),start=(clock.season-1)*B.SEASON_DAYS+1;let income=0,expense=0;for(const e of f.entries)if(e.day>=start){if(e.amount>0)income+=e.amount;else expense-=e.amount;}
- const due=(Math.floor(f.throughDay/PERIOD)+1)*PERIOD,contract=H.view(s)?.sponsor,terms=periodTerms(s),t=terms(due),operationsArrears=operatingDebt(s,terms),periodWages=s.squad?Object.values(s.squad.players).reduce((n,p)=>n+p.wage,0):0,periodExpense=t.operating+periodWages,sponsorIncome=contract&&yearOf(due)===contract.expiresSeason?contract.period:0;return {version:VERSION,balance:f.balance,available:available(s),reserve:periodExpense+(s.squad?.arrears||0)+operationsArrears,operationsArrears,openingCash:f.openingCash,seasonIncome:income,seasonExpense:expense,nextDueDay:due,nextDueSeason:Math.floor((due-1)/B.SEASON_DAYS)+1,nextDueSeasonDay:(due-1)%B.SEASON_DAYS+1,periodIncome:t.income+sponsorIncome,periodExpense,...(f.economyStartDay!==undefined?{economyStartDay:f.economyStartDay,centralIncome:t.income,sponsorIncome,periodOperatingCost:t.operating,operatingBase:t.base,upkeep:t.upkeep,periodWages,periodNet:t.income+sponsorIncome-periodExpense}:{}),...(s.squad?{wageArrears:s.squad.arrears}:{}),recent:f.entries.slice(-8).reverse().map(e=>({...e}))};}
+ const due=(Math.floor(f.throughDay/PERIOD)+1)*PERIOD,contract=H.view(s)?.sponsor,terms=periodTerms(s),t=terms(due),operationsArrears=operatingDebt(s,terms),periodWages=s.squad?Object.values(s.squad.players).reduce((n,p)=>n+p.wage,0):0,periodExpense=t.operating+periodWages,sponsorIncome=contract&&yearOf(due)===contract.expiresSeason?contract.period:0;return {version:VERSION,balance:f.balance,available:available(s),reserve:periodExpense+(s.squad?.arrears||0)+operationsArrears,operationsArrears,openingCash:f.openingCash,seasonIncome:income,seasonExpense:expense,nextDueDay:due,nextDueSeason:Math.floor((due-1)/B.SEASON_DAYS)+1,nextDueSeasonDay:(due-1)%B.SEASON_DAYS+1,periodIncome:t.income+sponsorIncome,periodExpense,...(f.economyStartDay!==undefined?{economyStartDay:f.economyStartDay,centralIncome:t.income,...(s.worldEvolution&&s.globalEconomyVersion===1?{fairPlay:fairPlay(t.income,periodWages)}:{}),sponsorIncome,periodOperatingCost:t.operating,operatingBase:t.base,upkeep:t.upkeep,periodWages,periodNet:t.income+sponsorIncome-periodExpense}:{}),...(s.squad?{wageArrears:s.squad.arrears}:{}),recent:f.entries.slice(-8).reverse().map(e=>({...e}))};}
 // ECON-11. One complete future season at today's demand and roster.
 // This is a conservative planning scenario, never an entry in the ledger.
 function nextSeason(s,tier,clubs,raises=0){
@@ -155,5 +161,5 @@ function outlook(s,withPending=false){
  for(const e of days){cash+=e.amount;if(cash<low){low=cash;lowDay=e.day;}}
  return {throughDay:end,home,dues,receipts,costs,net:receipts-costs,closing:cash,low,lowDay,shortfall:Math.max(0,-low),...(withPending?{pendingCosts}: {})};
 }
-return Object.freeze({VERSION,PERIOD,SUPPORT,OPERATIONS,leagueTerms,payObligation,commercialTerms,clubProjection,economyBoundary,enableEconomy,boundary,enable,advance,validate,view,outlook,nextSeason,planningReserve,available,gate,prize});
+return Object.freeze({VERSION,PERIOD,SUPPORT,OPERATIONS,fairPlay,leagueTerms,payObligation,commercialTerms,clubProjection,economyBoundary,enableEconomy,boundary,enable,advance,validate,view,outlook,nextSeason,planningReserve,available,gate,prize});
 });

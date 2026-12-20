@@ -1709,6 +1709,7 @@ function recruitmentOptions(s,v,bar,annual=seasonBudget(s)){
   if(s.journey.history.at(-1)?.vacancies?.includes(p.id))continue;
   if(junior?.role===p.role&&!T.saleListed(s,junior.id)&&gain<6)continue;
   const wage=Q.negotiatedWage(p,s,2,100);
+  if(wage>(v.finance.fairPlay?.room??Infinity))continue;
   if(o.cost+F.planningReserve(annual,v.finance.periodExpense,3,wage)>v.budget)continue;
   const score=gain-Math.max(0,p.age-25)*0.6-10*(o.cost+12*wage)/Math.max(1,v.budget);
   // Only credit points that actually close a severe gap. Keep the unadjusted
@@ -1749,7 +1750,7 @@ function delegatedTransfer(s){
  let updated;
  try{updated=runCommand(s,{type:'market-accept',proposal},true);}
  catch(error){
-  if(['budget','marketOffer','offerExpired','rosterSize','negotiationProposal'].includes(error.message))return s;
+  if(['budget','fairPlay','marketOffer','offerExpired','rosterSize','negotiationProposal'].includes(error.message))return s;
   throw error;
  }
  if(proposal.mode==='expand'){
