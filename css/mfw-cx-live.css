@@ -3717,3 +3717,19 @@ html:root body.mf-manager-only #r23-panel #r23-found[data-step=badge] [data-r241
  }
  html:root body.mf-manager-only #r23-panel #r23-found[data-step=badge] .r2411-choice>span{min-height:44px!important}
 }
+
+/* FREE-03.2C1. Keep position stripes and selection outlines independent of fit. */
+.r24120-pitch-player[data-mfw-fit="natural"]{--pitch-fit:#91f5b1}
+.r24120-pitch-player[data-mfw-fit="adapted"]{--pitch-fit:#ffe082}
+.r24120-pitch-player[data-mfw-fit="poor"]{--pitch-fit:#ffaaa6}
+#r23-panel .r24120-pitch-player[data-mfw-fit] .r24120-pitch-number,
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-match-prep][open]>.r24112-dialog-content.mfw-match-prep-tabs>.r251032-pages-body .mfw-prep-roster-layout .mfw-prep-horizontal-pitch .r24120-pitch-player[data-mfw-fit] .r24120-pitch-number{color:var(--pitch-fit)!important;font-variant-numeric:tabular-nums}
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-match-prep][open]>.r24112-dialog-content.mfw-match-prep-tabs>.r251032-pages-body .mfw-prep-roster-layout .mfw-prep-horizontal-pitch .r24120-pitch-player[data-mfw-fit] .r24130-pitch-metrics::before{display:none!important}
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-match-prep][open]>.r24112-dialog-content.mfw-match-prep-tabs>.r251032-pages-body .mfw-prep-roster-layout .mfw-prep-horizontal-pitch .r24120-pitch-player[data-mfw-fit] .r24130-pitch-metrics>small{display:inline!important;color:#f1faf6!important;font-size:clamp(9px,1.3vw,12px)!important;line-height:1!important;font-variant-numeric:tabular-nums;margin:0!important;padding:0!important}
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-match-prep][open]>.r24112-dialog-content.mfw-match-prep-tabs>.r251032-pages-body .mfw-prep-roster-layout .mfw-prep-horizontal-pitch .r24120-pitch-player[data-mfw-fit] .r24130-pitch-metrics{gap:2px!important}
+@media (max-height:500px){
+ html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-match-prep][open]>.r24112-dialog-content.mfw-match-prep-tabs>.r251032-pages-body .mfw-prep-roster-layout .mfw-prep-horizontal-pitch .r24120-pitch-player[data-mfw-fit]{padding-block:0!important}
+ html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-match-prep][open]>.r24112-dialog-content.mfw-match-prep-tabs>.r251032-pages-body .mfw-prep-roster-layout .mfw-prep-horizontal-pitch .r24120-pitch-player[data-mfw-fit] .r24130-pitch-metrics>small{font-size:9px!important}
+ html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-match-prep][open]>.r24112-dialog-content.mfw-match-prep-tabs>.r251032-pages-body .mfw-prep-roster-layout .mfw-prep-horizontal-pitch .r24120-pitch-player[data-mfw-fit]>b{font-size:clamp(8px,1.25vw,10px)!important;line-height:1!important}
+ html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-match-prep][open]>.r24112-dialog-content.mfw-match-prep-tabs>.r251032-pages-body .mfw-prep-roster-layout .mfw-prep-horizontal-pitch .r24120-pitch-player[data-mfw-fit] .r24120-pitch-number{padding:0!important;line-height:1!important}
+}
