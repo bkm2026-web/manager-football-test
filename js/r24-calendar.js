@@ -115,6 +115,11 @@ function calendar(s){const start=offset(s),c=s.world?.current;const fixtures=s.s
 // R24.7D.4: explicit competition registration; fictional Basic rules, not federation regulations.
 const registrationRules=Object.freeze({league:24,national:22,international:20});
 const minimum=Object.freeze({GK:2,DEF:6,MID:6,FWD:4});
+const seniorFloor=13;
+function seniorCoverage(ps){
+ const keepers=ps.filter(p=>p.role==='GK').length;
+ return ps.length>=seniorFloor&&keepers>=2&&ps.length-keepers>=10;
+}
 const own=s=>s.teams.find(t=>t.id===s.clubId).players;
 const categories=Object.keys(registrationRules);
 const registrationBoundary=s=>!!s.marketTerms&&!s.registrationBasic&&s.phase==='ready'&&s.round===0&&!s.world?.current;
@@ -128,14 +133,33 @@ function transferWindow(s,round=s.round){
  return i<0?null:i;
 }
 const registrationWindow=s=>!!s.registrationBasic&&s.phase==='ready'&&!s.world?.current&&transferWindow(s)!==null;
-function registrationList(s,comp,preferred=[],fill=true){const ps=own(s),byId=new Map(ps.map(p=>[p.id,p])),ids=preferred.filter(id=>byId.has(id));for(const [role,n] of Object.entries(minimum)){for(const p of ps.filter(p=>p.role===role)){if(ids.filter(id=>byId.get(id).role===role).length>=n)break;if(!ids.includes(p.id))ids.push(p.id);}}// An Advanced XI may contain more natural-role duplicates than the cup list
- // can accommodate. Remove only surplus natural-role coverage, from the end.
- for(let i=ids.length-1;ids.length>registrationRules[comp]&&i>=0;i--){const role=byId.get(ids[i]).role;if(ids.filter(id=>byId.get(id).role===role).length>minimum[role])ids.splice(i,1);}
- if(fill)for(const p of ps)if(!ids.includes(p.id)&&ids.length<registrationRules[comp])ids.push(p.id);return ids;}
-function validRegistration(s,comp,ids){if(!Object.hasOwn(registrationRules,comp)||!Array.isArray(ids)||ids.length<18||ids.length>registrationRules[comp]||new Set(ids).size!==ids.length||ids.some(id=>!own(s).some(p=>p.id===id))||Object.entries(minimum).some(([r,n])=>own(s).filter(p=>p.role===r&&ids.includes(p.id)).length<n))throw Error('registration');}
+function registrationList(s,comp,preferred=[],fill=true){
+ const ps=own(s),byId=new Map(ps.map(p=>[p.id,p])),limit=registrationRules[comp];
+ const ids=preferred.filter(id=>byId.has(id));
+ const gk=id=>byId.get(id).role==='GK';
+ // Keep the selected XI and fill only the gaps needed to field a team.
+ for(const [keeper,n] of [[true,2],[false,10]]){
+  const matches=id=>gk(id)===keeper;
+  for(const p of ps){
+   if(ids.filter(matches).length>=n)break;
+   if(matches(p.id)&&!ids.includes(p.id))ids.push(p.id);
+  }
+ }
+ for(let i=ids.length-1;ids.length>limit&&i>=0;i--){
+  const keeper=gk(ids[i]);
+  if(ids.filter(id=>gk(id)===keeper).length>(keeper?2:10))ids.splice(i,1);
+ }
+ for(const p of ps)if(ids.length<(fill?limit:seniorFloor)&&!ids.includes(p.id))ids.push(p.id);
+ return ids;
+}
+function validRegistration(s,comp,ids){
+ if(!Object.hasOwn(registrationRules,comp)||!Array.isArray(ids)||ids.length>registrationRules[comp]||new Set(ids).size!==ids.length)throw Error('registration');
+ const ps=own(s).filter(p=>ids.includes(p.id));
+ if(ps.length!==ids.length||!seniorCoverage(ps))throw Error('registration');
+}
 function enableRegistration(s){if(!registrationBoundary(s))throw Error('registrationBoundary');s.registrationBasic={version:1,openingSeason:season(s),season:season(s),lists:Object.fromEntries(categories.map(c=>[c,registrationList(s,c,s.lineup)])),deferred:{},loanReserves:{}};}
 function registrationCommand(s,a){if(!registrationWindow(s))throw Error('registrationWindow');validRegistration(s,a.competition,a.ids);s.registrationBasic.lists[a.competition]=a.ids.slice();}
-function syncRegistration(before,s){const r=s.registrationBasic;if(!r)return;if(r.season!==season(s)){r.season=season(s);for(const c of categories)r.lists[c]=registrationList(s,c,s.lineup);return;}const former=new Set(before?own(before).map(p=>p.id):[]),arrivals=own(s).filter(p=>!former.has(p.id)).map(p=>p.id);if(!before?.registrationBasic||!arrivals.length&&own(s).length===former.size&&own(s).every(p=>former.has(p.id)))return;for(const c of categories){const ids=registrationList(s,c,r.lists[c],false);for(const id of arrivals)if(!ids.includes(id)&&ids.length<registrationRules[c])ids.push(id);validRegistration(s,c,ids);r.lists[c]=ids;}}
+function syncRegistration(before,s){const r=s.registrationBasic;if(!r)return;if(r.season!==season(s)){r.season=season(s);for(const c of categories)r.lists[c]=registrationList(s,c,s.lineup);return;}const former=new Set(before?own(before).map(p=>p.id):[]),arrivals=own(s).filter(p=>!former.has(p.id)).map(p=>p.id);if(!before?.registrationBasic||!arrivals.length&&own(s).length===former.size&&own(s).every(p=>former.has(p.id)))return;for(const c of categories){const ids=registrationList(s,c,[...r.lists[c].filter(id=>own(s).some(p=>p.id===id)),...arrivals].slice(0,registrationRules[c]),false);for(const id of arrivals)if(!ids.includes(id)&&ids.length<registrationRules[c])ids.push(id);validRegistration(s,c,ids);r.lists[c]=ids;}}
 function registered(s,id,comp=clock(s).competition){return !s.registrationBasic||!own(s).some(p=>p.id===id)||s.registrationBasic.lists[comp].includes(id);}
 function matchStatus(s,id,day=clock(s).day,comp=clock(s).competition){const a=status(s,id,day,comp);if(!s.registrationBasic)return a;const entry=registered(s,id,comp);return {...a,registered:entry,eligible:a.eligible&&entry,deferred:!!s.registrationBasic.deferred[id]?.[comp]};}
 function matchRoster(s,t,comp){return s.registrationBasic&&t.id===s.clubId?{...t,players:t.players.filter(p=>registered(s,p.id,comp))}:t;}
@@ -171,5 +195,5 @@ function competitionDeferred(s,day,comp){const a=s.basic.availability,q=s.regist
 function serviceDeferred(s,day=clock(s).day,comp=clock(s).competition){const r=s.registrationBasic;if(!r)return;if(s.basicEdition){competitionDeferred(s,day,comp);return;}const a=s.basic.availability,q=r.deferred;const known=new Set();for(const t of [...s.teams,...(s.journey?.inactive||[])]){if(!t.players)continue;for(const p of t.players)known.add(p.id);for(const role of Object.keys(minimum)){const ps=t.players.filter(p=>p.role===role).sort((x,y)=>x.id.localeCompare(y.id));const active=ps.filter(p=>a[p.id]&&(a[p.id].until>day||categories.some(c=>a[p.id][c])));if(active.length>1){const injured=active.filter(p=>a[p.id].until>day);if(injured.length>1)throw Error('registrationInjuryConflict');const keep=injured[0]||active[0];for(const p of active.filter(p=>p!==keep)){const v=a[p.id],pending=q[p.id]??={league:0,national:0,international:0};for(const c of categories)if(v[c])pending[c]++;delete a[p.id];}}if(!ps.some(p=>a[p.id]&&(a[p.id].until>day||categories.some(c=>a[p.id][c])))){const p=ps.find(p=>categories.some(c=>q[p.id]?.[c]));if(p){const v=a[p.id]={until:0,league:0,international:0,national:0};for(const c of categories)if(q[p.id][c]){v[c]=1;q[p.id][c]--;}if(!categories.some(c=>q[p.id][c]))delete q[p.id];}}}}for(const id of Object.keys(q))if(!known.has(id))delete q[id];}
 function newSeason(s){if(!s.basic)return;if(s.marketBasic&&!s.marketTerms){s.basic.availability={};return;} /* Basic market season editions reset eligibility after returning loans. */ const known=new Set([...s.teams,...(s.journey?.inactive||[])].flatMap(t=>(t.players||[]).map(p=>p.id)));for(const id of Object.keys(s.basic.availability))if(!known.has(id))delete s.basic.availability[id];const day=offset(s)+1;prune(s,day);serviceDeferred(s,day);}
 function validate(s){if(s.registrationBasic!==undefined){const r=s.registrationBasic;if(!s.marketTerms||!r||r.version!==1||!Number.isSafeInteger(r.openingSeason)||r.openingSeason<1||r.openingSeason>season(s)||r.season!==season(s)||!r.lists||Object.keys(r.lists).length!==3||!r.deferred||Object.getPrototypeOf(r.deferred)!==Object.prototype||!r.loanReserves||Object.getPrototypeOf(r.loanReserves)!==Object.prototype)throw Error('registration');for(const c of categories)validRegistration(s,c,r.lists[c]);const known=new Set([...s.teams,...(s.journey?.inactive||[])].flatMap(t=>(t.players||[]).map(p=>p.id)));for(const [id,v] of Object.entries(r.deferred)){if(!known.has(id)||!v||Object.keys(v).length!==3||categories.some(c=>!Number.isSafeInteger(v[c])||v[c]<0||v[c]>1000)||!categories.some(c=>v[c]))throw Error('registration');}}if(s.basic===undefined)return;const b=s.basic;if(!b||b.version!==VERSION||!b.availability||Object.getPrototypeOf(b.availability)!==Object.prototype||Object.keys(b.availability).length>20000)throw Error('state');const max=clock(s).day+28;for(const [id,a] of Object.entries(b.availability)){if(!id.includes(':')||id.length>256||!a||!Number.isSafeInteger(a.until)||a.until<0||a.until>max||![0,1].includes(a.league)||![0,1].includes(a.international)||a.national!==undefined&&(!s.competitionBasic||![0,1].includes(a.national)))throw Error('state');}for(const t of [...s.teams,...(s.journey?.inactive||[]),...(s.world?.current?.teams||[])]){if(!t.players)continue;const roles=new Set();for(const p of t.players){const a=b.availability[p.id];if(a&&(a.until>clock(s).day||a.league||a.international||a.national)){if(roles.has(p.role))throw Error('state');roles.add(p.role);}}}}
-return Object.freeze({VERSION,SEASON_DAYS,STEP,transferWindows,transferWindow,continentalInterleaveActive,nationalInterleaveActive,nationalInterleaveCuts,nationalInterleaveLeagueDay,nationalBlockActive,nationalBlockCut,nationalBlockLeagueDay,leagueDate,INTERLEAVED_VERSION,INTERLEAVED_LEAGUE_CAPACITY,INTERLEAVED_MIN_GAP,interleavedSeasonPlan,nextInterleavedRound,globalCalendar,worldEdition,seededCalendar,leagueLastDay,cupOffset,cupDate,groupTables,cupRounds,cupIds,cupFixtures,knockoutRounds,knockoutIds,knockoutFixtures,cupStep,cupSlot,cupCompetition,leagueStep,leagueOffset,leagueDay,cupDay,clock,calendar,status,restriction,eligible,enable,medicalContract,medicalEdition,medicalSpecialist,medicalPolicy,medicalReduction,injuryDuration,settle,prune,newSeason,validate,registrationBoundary,registrationWindow,enableRegistration,registrationCommand,syncRegistration,registered,matchStatus,matchRoster,registrationView,serviceDeferred});
+return Object.freeze({seniorFloor,seniorCoverage,VERSION,SEASON_DAYS,STEP,transferWindows,transferWindow,continentalInterleaveActive,nationalInterleaveActive,nationalInterleaveCuts,nationalInterleaveLeagueDay,nationalBlockActive,nationalBlockCut,nationalBlockLeagueDay,leagueDate,INTERLEAVED_VERSION,INTERLEAVED_LEAGUE_CAPACITY,INTERLEAVED_MIN_GAP,interleavedSeasonPlan,nextInterleavedRound,globalCalendar,worldEdition,seededCalendar,leagueLastDay,cupOffset,cupDate,groupTables,cupRounds,cupIds,cupFixtures,knockoutRounds,knockoutIds,knockoutFixtures,cupStep,cupSlot,cupCompetition,leagueStep,leagueOffset,leagueDay,cupDay,clock,calendar,status,restriction,eligible,enable,medicalContract,medicalEdition,medicalSpecialist,medicalPolicy,medicalReduction,injuryDuration,settle,prune,newSeason,validate,registrationBoundary,registrationWindow,enableRegistration,registrationCommand,syncRegistration,registered,matchStatus,matchRoster,registrationView,serviceDeferred});
 });

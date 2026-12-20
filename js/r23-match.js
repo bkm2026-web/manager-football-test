@@ -126,16 +126,19 @@ function validateAttack(e,active,opActive){const bad=()=>{throw Error('state');}
  else if(!complete||!opActive.has(a.defender)||Object.keys(a).length!==4||a.end==='shot'&&(e.type!=='shot'||e.player!==last.to||e.passer!==last.from)||a.end==='stopped'&&e.type!=='turnover')bad();
 }
 // Versioned Basic rules. A sparse incident budget (one restricted player per role)
-// guarantees all five shapes remain selectable with the existing fixed 18-player roster.
+// protects the next XI. A small senior squad may run out of outfield
+// cover before reaching the usual one-incident-per-role limit.
 function incident(m,minute){
  for(const k of ['home','away']){const s=m[k],active=on(s),other=k==='home'?'away':'home';const limited=new Set([...s.restricted.map(id=>s.players.find(p=>p.id===id)?.role),...(s.absentRoles||[])]);
-  const canRemove=p=>active.length>7&&!limited.has(p.role);
+  const canRemove=p=>active.length>7&&!limited.has(p.role)&&(
+   p.role==='GK'||s.id!=='r23:club'||
+   s.players.filter(q=>q.role!=='GK'&&!s.restricted.includes(q.id)).length>10);
   const foul=rand(m)<(s.plan.press==='high'?.20:s.plan.press==='low'?.10:.15);
   if(foul){const p=pick(m,active),yellow=m.events.some(e=>e.type==='card'&&e.side===k&&e.player===p.id&&e.card==='yellow');m.events.push({type:'foul',minute,side:k,player:p.id});
    const v=rand(m);if(canRemove(p)&&(v<.035||yellow&&v<.40)){m.events.push({type:'card',minute,side:k,player:p.id,card:'red',reason:v<.035?'direct':'second-yellow'});s.inactive.push(p.id);s.restricted.push(p.id);limited.add(p.role);}else if(!yellow&&v<.48)m.events.push({type:'card',minute,side:k,player:p.id,card:'yellow'});
    if(rand(m)<.27)setPiece(m,minute,other,rand(m)<.09?'penalty':'free-kick');
   }
-  if(rand(m)<.012*(active[0]?.preparation?Math.min(2.5,active.reduce((n,p)=>n+injuryWeight(p),0)/active.length):1)){const pool=on(s).filter(p=>!limited.has(p.role)&&on(s).length>7);if(pool.length){const p=injuryPlayer(m,pool),days=pick(m,[14,21,28]);m.events.push({type:'injury',minute,side:k,player:p.id,days});s.inactive.push(p.id);s.restricted.push(p.id);const slot=s.xi.indexOf(p.id),bench=s.players.filter(q=>canPlay(q,shapeRoles(shapeOf(s.plan))[slot],s.plan)&&!s.used.includes(q.id)&&!s.blocked.includes(q.id)).sort((a,b)=>positionQuality(b,shapeRoles(shapeOf(s.plan))[slot])*b.energy-positionQuality(a,shapeRoles(shapeOf(s.plan))[slot])*a.energy||a.id.localeCompare(b.id));if(s.subs<5&&bench.length){const q=bench[0];s.xi[slot]=q.id;s.used.push(q.id);s.subs++;m.events.push({type:'sub',minute,side:k,out:p.id,in:q.id,reason:'injury'});}}}
+  if(rand(m)<.012*(active[0]?.preparation?Math.min(2.5,active.reduce((n,p)=>n+injuryWeight(p),0)/active.length):1)){const pool=on(s).filter(p=>canRemove(p)&&on(s).length>7);if(pool.length){const p=injuryPlayer(m,pool),days=pick(m,[14,21,28]);m.events.push({type:'injury',minute,side:k,player:p.id,days});s.inactive.push(p.id);s.restricted.push(p.id);const slot=s.xi.indexOf(p.id),bench=s.players.filter(q=>canPlay(q,shapeRoles(shapeOf(s.plan))[slot],s.plan)&&!s.used.includes(q.id)&&!s.blocked.includes(q.id)).sort((a,b)=>positionQuality(b,shapeRoles(shapeOf(s.plan))[slot])*b.energy-positionQuality(a,shapeRoles(shapeOf(s.plan))[slot])*a.energy||a.id.localeCompare(b.id));if(s.subs<5&&bench.length){const q=bench[0];s.xi[slot]=q.id;s.used.push(q.id);s.subs++;m.events.push({type:'sub',minute,side:k,out:p.id,in:q.id,reason:'injury'});}}}
  }
  if(rand(m)<.20)setPiece(m,minute,rand(m)<(m.balanceVersion===2?.535:.52)?'home':'away','corner');
 }
