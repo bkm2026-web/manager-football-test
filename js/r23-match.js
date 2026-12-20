@@ -346,6 +346,19 @@ function spatialPossession(m,t){
 function spatialReform(s,k,t,m,p){const from=shapeOf(s.plan),to=shapeOf(p);if(from===to)return;const players=s.xi.map(id=>s.players.find(x=>x.id===id)),xi=recommend(players,p,s.xi,true);m.events.push({type:'reform',minute:t,side:k,from,to,xi:xi.slice()});s.xi=xi;}
 function spatialCoach(m,k,plan,changes=[],orders={}){
  const t=minute(m),s=m[k];if(!s||t<5||t>=90||t%5||!Array.isArray(changes)||!orders||typeof orders!=='object'||Array.isArray(orders))throw Error('intervention');
+ // FREE-03.2C3.2. Move the entire XI, including vacancy markers, before bench entries.
+ if(changes[0]?.positions){
+  const xi=changes[0].positions;
+  if(m.flexKeeperVersion!==1||s.id!=='r23:club'||!Array.isArray(xi)||xi.length!==11||
+     new Set(xi).size!==11||!xi.every(id=>s.xi.includes(id))||s.inactive.includes(xi[0]))throw Error('positions');
+  if(xi[0]!==s.xi[0])swapKeeper(m,k,xi[0],t);
+  if(xi.some((id,i)=>s.xi[i]!==id)){
+   const shape=shapeOf(s.plan);
+   s.xi=xi.slice();
+   m.events.push({type:'reform',minute:t,side:k,from:shape,to:shape,xi:xi.slice(),reposition:true});
+  }
+  changes=changes.slice(1);
+ }
  const swaps=changes.filter(c=>c.slot===0&&s.xi.includes(c.in));
  if(swaps.length){
   if(m.flexKeeperVersion!==1||s.id!=='r23:club'||swaps.length!==1||
