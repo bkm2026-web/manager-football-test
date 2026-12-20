@@ -107,6 +107,12 @@ function validate(s){if(s.finance===undefined)return;const f=s.finance,clock=B.c
  if(clubMoney.size||deals.size||payroll.size||scouting.size||balance!==f.balance||periods.size!==Math.floor(f.throughDay/PERIOD)-Math.floor(f.openingDay/PERIOD)||[...periods.values()].some(n=>n!==2))fail();
 }
 // ECON-13. Only the guaranteed league distribution backs recurring wages.
+// FREE-01: authority comes from the execution path, never a saved preference.
+function wageDecision(actor,room,delta){
+ if(!['manager','staff','opponent'].includes(actor))throw Error('authority');
+ const excess=Math.max(0,delta-room);
+ return {actor,excess,status:!excess?'available':actor==='manager'?'risk':'blocked'};
+}
 function fairPlay(income,payroll){
  const cap=Math.floor(income*7/10);
  return {income,payroll,cap,room:Math.max(0,cap-payroll),
@@ -161,5 +167,5 @@ function outlook(s,withPending=false){
  for(const e of days){cash+=e.amount;if(cash<low){low=cash;lowDay=e.day;}}
  return {throughDay:end,home,dues,receipts,costs,net:receipts-costs,closing:cash,low,lowDay,shortfall:Math.max(0,-low),...(withPending?{pendingCosts}: {})};
 }
-return Object.freeze({VERSION,PERIOD,SUPPORT,OPERATIONS,fairPlay,leagueTerms,payObligation,commercialTerms,clubProjection,economyBoundary,enableEconomy,boundary,enable,advance,validate,view,outlook,nextSeason,planningReserve,available,gate,prize});
+return Object.freeze({VERSION,PERIOD,SUPPORT,OPERATIONS,wageDecision,fairPlay,leagueTerms,payObligation,commercialTerms,clubProjection,economyBoundary,enableEconomy,boundary,enable,advance,validate,view,outlook,nextSeason,planningReserve,available,gate,prize});
 });

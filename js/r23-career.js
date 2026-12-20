@@ -1709,7 +1709,7 @@ function recruitmentOptions(s,v,bar,annual=seasonBudget(s)){
   if(s.journey.history.at(-1)?.vacancies?.includes(p.id))continue;
   if(junior?.role===p.role&&!T.saleListed(s,junior.id)&&gain<6)continue;
   const wage=Q.negotiatedWage(p,s,2,100);
-  if(wage>(v.finance.fairPlay?.room??Infinity))continue;
+  if(F.wageDecision('staff',v.finance.fairPlay?.room??Infinity,wage).status==='blocked')continue;
   if(o.cost+F.planningReserve(annual,v.finance.periodExpense,3,wage)>v.budget)continue;
   const score=gain-Math.max(0,p.age-25)*0.6-10*(o.cost+12*wage)/Math.max(1,v.budget);
   // Only credit points that actually close a severe gap. Keep the unadjusted
@@ -1748,7 +1748,7 @@ function delegatedTransfer(s){
  if(!proposal)return s;
  // One durable revision for the calendar action and its delegated decision.
  let updated;
- try{updated=runCommand(s,{type:'market-accept',proposal},true);}
+ try{updated=runCommand(s,{type:'market-accept',proposal},true,undefined,'staff');}
  catch(error){
   if(['budget','fairPlay','marketOffer','offerExpired','rosterSize','negotiationProposal'].includes(error.message))return s;
   throw error;
@@ -1890,7 +1890,7 @@ function delegatedInvestment(s){
  const plan=investmentPlan(s);
  if(!plan?.action)return s;
  // Use the ordinary finance ledger, eligibility checks and due dates.
- const updated=runCommand(s,plan.action,true);
+ const updated=runCommand(s,plan.action,true,undefined,'staff');
  if(F.available(updated)<plan.reserve)return s;
  updated.rev=s.rev;
  return updated;
@@ -2138,7 +2138,7 @@ function coachMatch(m,side,a){
 const calendarMarkers=['nationalBlockFromSeason','nationalInterleaveFromSeason','continentalInterleaveFromSeason','continentalAIFromSeason','followOnFromSeason'];
 function calendarUpgradeAvailable(s){return s?.inauguralWorldVersion===1&&s.unifiedMatchVersion===1&&s.phase==='complete'&&calendarMarkers.every(k=>s[k]===undefined)&&progression(s).action.type==='season';}
 function command(input,action,currentPolicy=false){return runCommand(input,action,currentPolicy);}
-function runCommand(input,action,currentPolicy,decoded){
+function runCommand(input,action,currentPolicy,decoded,actor='manager'){
  if(input?.unifiedMatchVersion===1)assertCurrentAction(action);
  const owned=decoded&&input===decoded.state;
  if(!owned)validate(input);
@@ -2184,7 +2184,7 @@ function runCommand(input,action,currentPolicy,decoded){
  else if(a.type==='enable-competition'){D.enable(s);}
  else if(a.type==='enable-club'){H.enable(s);}
  else if(['club-advanced-enable','club-invest','club-complete','club-downsize','staff-focus','staff-contract','club-sponsor'].includes(a.type)){H.command(s,a);}
- else if(['market-buy','market-sell','market-free','market-loan','market-watch','market-list-sale','market-decline'].includes(a.type)){T.command(s,a);}
+ else if(['market-buy','market-sell','market-free','market-loan','market-watch','market-list-sale','market-decline'].includes(a.type)){T.command(s,a,actor);}
  else if(s.marketBasic&&['market-sign','recruit'].includes(a.type))throw Error('marketOffer');
  else if(['squad-training','player-training','team-intensity','player-intensity','training-week','training-preset','player-talk','renew-contract','renew-expiring'].includes(a.type)){if(s.marketBasic&&a.type==='renew-contract'&&T.activeLoan(s,a.id))throw Error('marketLoan');Q.command(s,a);}
  else if(a.type==='lineup'&&s.phase==='ready'){s.lineup=validXI(s,user(s),a.xi,s.tactics,B.leagueDay(s),'league');}

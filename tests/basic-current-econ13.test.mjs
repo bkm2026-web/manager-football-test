@@ -26,7 +26,7 @@ test('ECON-13 manager and domestic accounts use guaranteed distributions only',(
  assert.deepEqual(C.finance(C.unpack(raw)).fairPlay,f.fairPlay);
  assert.equal(C.pack(s),raw);
 });
-test('ECON-13 a free signing uses negotiated wages and respects the last unit of room',()=>{
+test('FREE-01 delegated free signing respects the last unit of room',()=>{
  const s=make(),o=C.market(s).offers.find(o=>!o.clubId&&o.canBuy);
  const act={type:'market-free',id:o.player.id,mode:'expand',out:null,years:2,quote:o.quote,
   negotiation:{version:1,wagePercent:100,feePercent:100}};
@@ -35,10 +35,10 @@ test('ECON-13 a free signing uses negotiated wages and respects the last unit of
  const contract=Object.values(s.squad.players)[0];
  contract.wage+=C.finance(s).fairPlay.room-o.wage+1;
  const before=JSON.stringify(s);
- assert.throws(()=>T.command(s,act),/fairPlay/);
+ assert.throws(()=>T.command(s,act,'staff'),/fairPlay/);
  assert.equal(JSON.stringify(s),before);
  contract.wage--;
- T.command(s,act);
+ T.command(s,act,'staff');
  assert.equal(s.marketBasic.deals.at(-1).terms.wage,o.wage);
 });
 test('ECON-13 domestic borrower must have wage room regardless of cash',()=>{
