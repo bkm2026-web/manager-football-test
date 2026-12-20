@@ -303,7 +303,15 @@ function ageRoster(s,t,c,observed,budgets){if(!t.players)return;const j=s.journe
 // Only one budget, reset at the next season. No wages, debt, sales proceeds or hidden fees.
 function allocation(tier,clubs=0,rank=0){return Math.round((10000+Math.max(0,6-tier)*8000+Math.max(0,clubs-rank)*2000)/1000)*1000;}
 function playerRecord(p){return {id:p.id,name:p.name,age:p.age,role:p.role,ability:M.quality(p),apps:p.apps,goals:p.goals,minutes:p.minutes};}
-function seasonPlayers(s){return [...user(s).players.map(playerRecord),...(s.market?.transfers||[]).map(t=>({...t.out})),...(s.marketBasic?T.departures(s):[])];}
+function seasonPlayers(s){
+ const rows=[...user(s).players.map(playerRecord),...(s.market?.transfers||[]).map(t=>({...t.out}))];
+ if(s.marketBasic)for(const prior of T.departures(s)){
+  const current=rows.find(p=>p.id===prior.id);
+  if(current)for(const k of ['apps','minutes','goals'])current[k]+=prior[k];
+  else rows.push(prior);
+ }
+ return rows;
+}
 function windowAt(s,round=s.round){if(round<0||round>=s.schedule.length)return null;const mid=Math.floor(s.schedule.length/2);if(round<Math.min(3,mid))return 0;if(round>=mid&&round<Math.min(mid+3,s.schedule.length))return 1;return null;}
 function openingBudget(s){return s.journey?s.journey.budget:Math.max(20000,allocation(s.tier));}
 function enableFinance(s){const cash=s.market?.budget??(s.globalCapitalVersion===1?T.globalOpeningCapital(s.country):openingBudget(s));F.enable(s,cash);if(s.market){s.market.initial-=s.market.budget;s.market.budget=0;}if(s.journey)s.journey.budget=0;}
@@ -1727,7 +1735,7 @@ function transferPlan(s){
  const {keep,bar}=transferProtection(s);
  const automatic=s.marketBasic.assistantListing;
  if(automatic&&!T.reserveCandidates(s,keep).some(p=>p.id===automatic))keep.add(automatic);
- const v=market(s);
+ const v=T.view(s,true);
  if(!v.open)return null;
  if(sell){
   const sale=v.sales.filter(o=>o.canReduce&&T.saleListed(s,o.player.id)&&!keep.has(o.player.id)&&o.price>=o.basePrice)
