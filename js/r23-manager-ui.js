@@ -1101,6 +1101,11 @@ function competitionContextRoute(s,kind,options){if(!s?.competitionBasic)return;
   [tr('Sold','Balance'),euro(q.balance)],
   [tr('Restanțe','Arrears'),euro(q.wageArrears+q.operationsArrears)],
   [tr('Prognoză 30 zile','30-day projection'),euro(q.net)],
+  ...(q.marketBudget!==undefined?[
+   [tr('Net anual estimat','Estimated annual net'),euro(q.annualNet)],
+   [tr('Rezervă financiară','Cash reserve'),euro(q.reserve)],
+   [tr('Buget de transferuri','Transfer budget'),euro(q.marketBudget)]
+  ]:[]),
   [tr('Întreținere','Upkeep'),euro(q.upkeep)],
   ...(q.academyLevel?[[tr('Academie','Academy'),tierText(root.MFWClub.visibleLevel('academy',q.academyLevel))]]:[])
  ]:q?.source==='projectedBaseline'?[[tr('Prognoză 30 zile','30-day projection'),euro(q.net)]]:q?.source==='userLedger'?[[tr('Sold','Balance'),euro(q.balance)],[tr('Restanțe','Arrears'),euro(q.wageArrears+q.operationsArrears)]]:[];
