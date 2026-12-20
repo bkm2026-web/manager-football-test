@@ -7,7 +7,7 @@ const env={M,C:{userSide:()=> 'home',playerDisplayName:a=>a},tr:a=>a,esc:a=>a,ro
 const render=Function(...Object.keys(env),[
  line('const button='),line('const notice='),line('function tacticalDraftAttrs'),line('function tactics('),
  part('function pitchFit','function nativePitch'),part('function formationPreview','function refreshTacticPresentation'),
- part('function spatialChoices','\n}'),'}',
+ part('function liveDutyPlayers','// MATCHART-02'),
  part('function liveBenchModel','panel.addEventListener'),part('function matchDecisions','function syncMatchDraft'),
  'return matchDecisions'].join('\n'))(...Object.values(env));
 let html;
