@@ -3849,3 +3849,14 @@ html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-live-dec
  html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-live-decisions][open]:has(.mfw-lb) .mfw-lb-pitch button.mfw-lb-player{max-height:42px!important}
  html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-live-decisions][open]:has(.mfw-lb) .mfw-lb-list .mfw-lb-row{font-size:10px!important}
 }
+
+/* FREE-03.2C3.6 — scroll pending decisions horizontally without moving Apply. */
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-live-decisions][open]:has(.mfw-lb) .lb-actions .mfw-tactic-draft-summary:has([data-lb-cancel]){
+ display:flex!important;gap:5px!important;align-items:center!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;touch-action:pan-x!important;scrollbar-width:thin;padding:0!important;box-shadow:none!important
+}
+html:root body.mf-manager-only #r23-panel dialog.r24112-dialog[data-mfw-live-decisions][open]:has(.mfw-lb) .lb-actions button[data-lb-cancel]{
+ flex:none!important;white-space:nowrap!important;padding:0 8px!important;height:calc(var(--lb-control) - 4px)!important;font-size:clamp(11px,1.3vw,14px)!important;touch-action:pan-x!important;color:inherit!important;background:color-mix(in srgb,currentColor 8%,transparent)!important;border:1px solid #8dac9d77!important;cursor:pointer
+}
+#r23-panel .lb-applied{
+ position:fixed;z-index:2147483640;bottom:max(7px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);pointer-events:none;max-width:90vw;width:max-content;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:12px;padding:7px 12px;color:#edfff8;background:#103e34;border:1px solid #6ac69d;font-size:clamp(11px,1.5vw,16px)
+}

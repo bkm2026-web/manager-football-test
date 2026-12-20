@@ -1535,7 +1535,7 @@ function liveBench(s){
  return `<div class="mfw-lb-bar"><button type="button" data-lb-tab="bench" aria-pressed="true">${tr('Schimbări','Subs')}</button><button type="button" data-lb-tab="plan" aria-pressed="false">${tr('Tactică și roluri','Tactics & duties')}</button><b>${M.minute(m)}′ · ${M.score(m).join('–')}</b><span>${M.on(side).length}v${M.on(m[m.home===side?'away':'home']).length}</span><span data-lb-left>${5-side.subs-Object.values(draftSubs).filter(id=>id&&!side.xi.includes(id)).length}/5</span></div><section class="mfw-lb" data-lb-sortby="ovr">${liveBenchHTML(m,side,form,null,draftSubs,'ovr',false)}</section>`;
 }
 panel.addEventListener('click',e=>{
- const b=e.target.closest('[data-lb-tab],[data-lb-reset],[data-lb-move],[data-lb-slot],[data-lb-in],[data-lb-undo],[data-lb-sort]');
+ const b=e.target.closest('[data-lb-cancel],[data-lb-tab],[data-lb-reset],[data-lb-move],[data-lb-slot],[data-lb-in],[data-lb-undo],[data-lb-sort]');
  if(!b||b.disabled||b.getAttribute('aria-disabled')==='true'||storageBusy||flowBusy||!current?.state)return;
  const host=b.closest('.r24112-dialog-content,#r23-decisions'),board=host?.querySelector('.mfw-lb');
  if(!board)return;
@@ -1558,7 +1558,22 @@ panel.addEventListener('click',e=>{
  }
  const data=board.dataset;
  if(b.dataset.lbSort)data.benchTop='0';
- else saveBenchScroll(board);
+ else if(!board.hidden)saveBenchScroll(board);
+ if(b.hasAttribute('data-lb-cancel')){
+  const item=liveDecisions(m,side)[Number(b.dataset.lbCancel)];
+  if(!item)return;
+  if(!undoLiveDecision(side,item)){
+   b.textContent=tr('Anulează întâi mutarea dependentă','Undo the dependent move first');
+   return;
+  }
+  data.moving='false';
+  if(item.kind==='move')delete data.slot;
+  const plan=draftPlan||side.plan;
+  for(const el of host.querySelectorAll('[data-r23-plan]'))el.value=plan[el.dataset.r23Plan];
+  host.querySelector('[data-mfw109-formation]').value=M.shapeOf(plan);
+  refreshLiveDuties(host,m,side);
+  syncMatchDraft();
+ }
  if(b.hasAttribute('data-lb-reset')&&draftXI){
   const queued=Object.entries(draftSubs);
   draftSubs={};
@@ -1571,7 +1586,7 @@ panel.addEventListener('click',e=>{
  if(b.hasAttribute('data-lb-move'))data.moving=String(data.moving!=='true');
  if(b.dataset.lbSlot!==undefined){
   if(data.moving==='true'){
-   draftXI=moveLivePlayer(side,draftXI,Number(data.slot),Number(b.dataset.lbSlot),draftSubs);
+   draftXI=stageLiveMove(side,draftXI,Number(data.slot),Number(b.dataset.lbSlot),draftSubs);
    data.moving='false';
    syncMatchDraft();
   }
@@ -1582,7 +1597,7 @@ panel.addEventListener('click',e=>{
   if(slot===null)return;
   if(slot===0&&side.xi.includes(b.dataset.lbIn)){
    delete draftSubs[0];
-   draftXI=moveLivePlayer(side,draftXI,(draftXI||side.xi).indexOf(b.dataset.lbIn),0,draftSubs);
+   draftXI=stageLiveMove(side,draftXI,(draftXI||side.xi).indexOf(b.dataset.lbIn),0,draftSubs);
   }else if(!b.dataset.lbIn||draftSubs[slot]===b.dataset.lbIn)delete draftSubs[slot];
   else draftSubs[slot]=b.dataset.lbIn;
   for(const id of Object.keys(draftDuties))if(!side.xi.includes(id)&&!Object.values(draftSubs).includes(id))delete draftDuties[id];
@@ -1593,7 +1608,10 @@ panel.addEventListener('click',e=>{
  restoreBenchScroll(board);
  host.querySelector('[data-lb-left]').textContent=(5-side.subs-Object.values(draftSubs).filter(id=>id&&!side.xi.includes(id)).length)+'/5';
  const focus=b.dataset.lbSort?'[data-lb-sort="'+data.lbSortby+'"]':'[data-lb-slot="'+slot+'"]';
- board.querySelector(focus)?.focus({preventScroll:true});
+ if(b.hasAttribute('data-lb-cancel')){
+  const buttons=host.querySelectorAll('[data-lb-cancel]');
+  (buttons[Math.min(Number(b.dataset.lbCancel),buttons.length-1)]||host.querySelector('[data-lb-tab][aria-pressed=true]'))?.focus({preventScroll:true});
+ }else board.querySelector(focus)?.focus({preventScroll:true});
 });
 function subs(s){const m=s.match[C.userSide(s)];return `<section class="r23-card"><h2>${tr('Schimbări','Substitutions')}</h2>${notice(tr('Maximum 5 schimbări, fără reintrare. Mutarea unui titular în poartă nu consumă o schimbare.','Up to five substitutions, no re-entry. Moving a player on the pitch into goal costs no substitution.'))}<details class="r23-sub-details"><summary>${tr("Alege schimbările","Choose substitutions")}</summary><div class="r23-lineups">${m.xi.map((id,i)=>{const p=m.players.find(p=>p.id===id);const assigned=M.shapeRoles(M.shapeOf(m.plan))[i],swaps=i===0&&s.match.flexKeeperVersion===1?M.on(m).filter(x=>x.id!==id):[],bench=m.players.filter(x=>m.subs<5&&M.canPlay(x,assigned,m.plan)&&!m.used.includes(x.id)&&!m.blocked?.includes(x.id)).sort((a,b)=>b.energy-a.energy||a.id.localeCompare(b.id));return `<label class="r23-field"${tacticalDraftAttrs('')}><span>${esc(C.playerDisplayName(p.name))} · ${role(assigned)} · ${Math.round(p.energy)}%${m.inactive?.includes(id)?' · '+tr('Indisponibil','Off the pitch'):!bench.length&&!swaps.length?' · '+tr('Fără rezervă','No substitute'):''}</span><select data-r23-sub="${i}"${m.inactive?.includes(id)||!bench.length&&!swaps.length?' disabled':''}><option value="">${tr('Păstrează','Keep player')}</option>${swaps.map(x=>`<option value="${esc(x.id)}"${draftSubs[i]===x.id?' selected':''}>${tr('Mută în poartă','Move into goal')} · ${esc(C.playerDisplayName(x.name))} · ${M.positionQuality(x,'GK')}</option>`).join('')}${bench.map(p=>`<option value="${esc(p.id)}"${draftSubs[i]===p.id?' selected':''}>${esc(C.playerDisplayName(p.name))} · ${M.positionQuality(p,assigned)}${p.role!==assigned?' · '+tr('secundar','secondary'):''} · ${Math.round(p.energy)}%</option>`).join('')}</select></label>`;}).join('')}</div></details></section>`;}
 function status(s){const rows=C.table(s),r=rows.find(x=>x.id===C.USER),f=C.form(s),o=C.overview(s);const target=C.summary(s).promotionPlaces>0?tr('Loc de promovare','Promotion place'):tr('Primul loc','Top spot');const goal=o.gap===null?tr('Primul meci te așteaptă.','Your first match awaits.'):o.rank<=o.targetRank?tr('Ești în zona obiectivului.','You are in the target positions.'):o.gap===0?tr('La egalitate de puncte cu zona obiectivului; contează golaverajul.','Level on points with the target; goal difference matters.'):tr(`${Math.abs(o.gap)} puncte până la zona obiectivului.`,`${Math.abs(o.gap)} points to the target positions.`);return `<section class="r23-card r23-journey"><h2>${tr('Drumul tău','Your journey')}</h2><div class="r23-metrics r23-summary"><div><strong>${o.rank??'—'}/${rows.length}</strong><span>${tr('Loc','Position')}</span></div><div><strong>${r.pts}</strong><span>${tr('Puncte','Points')}</span></div><div><strong>${o.remaining}</strong><span>${tr('Meciuri rămase','Matches left')}</span></div></div><p>${tr('Formă','Form')}: ${f.length?f.map(v=>`<span class="r23-form r23-${v}">${lang()==='en'?v:{W:'V',D:'E',L:'Î'}[v]}</span>`).join(' '):'—'}</p><p><b>${target}</b> · ${esc(goal)}</p>${o.last?`<p>${tr('Ultimul meci','Last match')}: ${esc(o.last.opponent)} <b>${o.last.gf}–${o.last.ga}</b></p>`:''}${o.firstWin?notice(tr('Ai câștigat primul meci al carierei.','You have earned your first career win.')):''}${o.scorer?`<p class="r23-story"><b>${esc(C.playerDisplayName(o.scorer.name))}</b> · ${o.scorer.goals} ${tr('goluri în acest sezon','goals this season')}${o.scorer.departed?' · '+tr('a părăsit lotul','left the squad'):''}</p>`:''}${o.young?`<p class="r23-story"><b>${esc(C.playerDisplayName(o.young.name))}</b> · ${o.young.age} ${tr('ani','years')} · ${o.young.minutes} ${tr('minute în acest sezon','minutes this season')}</p>`:''}</section>`;}
@@ -1818,7 +1836,78 @@ function matchDecisions(s,plan,cup){
  const actions=`<p class="mfw-tactic-draft-summary" data-mfw-decision-summary aria-live="polite"></p>${apply}`;
  return `<div id="r23-decisions" class="r23-decisions r24102-decisions">${content}${spatial?`<div class="lb-actions">${actions}</div>`:actions}</div>`;
 }
-function syncMatchDraft(){const status=panel.querySelector('[data-r24102-draft]');if(!status)return;const s=current?.state,m=cupActive(s)?.match||s.match,side=m[m.home.id===C.USER?'home':'away'],swap=(draftXI||side.xi).includes(draftSubs[0]),changes=Object.values(draftSubs).filter(id=>id&&!side.xi.includes(id)),edits=Number(!!draftXI)+Number(swap)+Object.keys(M.activeOptions(side.plan)).filter(k=>draftPlan&&draftPlan[k]!==side.plan[k]).length+(draftPlan&&M.shapeOf(draftPlan)!==M.shapeOf(side.plan)?1:0)+(m.spatialVersion===1?Object.keys(liveDutyOrders(m,side)).length:0);const invalid=swap&&!!draftSubs[(draftXI||side.xi).indexOf(draftSubs[0])]||changes.length+side.subs>5||new Set(changes).size!==changes.length;status.textContent=invalid?tr('Verifică schimbările: limită depășită sau rezervă aleasă de două ori.','Check substitutions: limit exceeded or duplicate substitute.'):changes.length||edits?tr(`Tactică: ${edits} · Schimbări: ${changes.length}. Se aplică la continuare.`,`Tactical edits: ${edits} · Substitutions: ${changes.length}. Applied on advance.`):tr('Nicio decizie în așteptare.','No pending decisions.');status.dataset.mfwCxPending=String(!!(invalid||changes.length||edits));status.classList.toggle('r24102-invalid',invalid);refreshTacticPresentation(panel,draftPlan||side.plan,status);for(const b of panel.querySelectorAll('[data-r23-act=advance],[data-r23-act=cup-advance],[data-r23-act=finish],[data-r23-act=coach-step]'))b.disabled=invalid;}
+// FREE-03.2C3.6. Keep move history local to the current draft array.
+const liveMoves=new WeakMap();
+function stageLiveMove(side,xi,from,to,subs){
+ const ids=xi||side.xi,next=moveLivePlayer(side,xi,from,to,subs);
+ if(next&&next!==xi){
+  const moves=liveMoves.get(xi)||[];
+  const previous=moves.at(-1);
+  const pair=[ids[from],ids[to]];
+  liveMoves.set(next,previous&&previous.every(id=>pair.includes(id))?moves.slice(0,-1):[...moves,pair]);
+ }
+ return next;
+}
+function undoLiveMove(side,index){
+ const moves=liveMoves.get(draftXI)||[];
+ const subs={};
+ for(const [slot,id] of Object.entries(draftSubs))subs[side.xi.indexOf(draftXI[slot])]=id;
+ let xi=null;
+ for(const [i,[a,b]] of moves.entries()){
+  if(i===index)continue;
+  const ids=xi||side.xi;
+  const next=stageLiveMove(side,xi,ids.indexOf(a),ids.indexOf(b),subs);
+  if(next===xi)return false; // Removing this move would leave the goal vacant.
+  xi=next;
+ }
+ draftXI=xi;draftSubs=subs;
+ return true;
+}
+function liveDecisions(m,side){
+ const items=[],players=new Map(side.players.map(p=>[p.id,p]));
+ const name=id=>side.inactive.includes(id)?tr('Liber','Vacant'):shortPlayerName(players.get(id),side.players);
+ const add=(kind,key,label)=>items.push({kind,key,label});
+ for(const [i,[a,b]] of (liveMoves.get(draftXI)||[]).entries())add('move',i,name(a)+' ↔ '+name(b));
+ for(const [i,id] of Object.entries(draftSubs))if(id)add('sub',i,name((draftXI||side.xi)[i])+' → '+name(id));
+ if(draftPlan){
+  if(M.shapeOf(draftPlan)!==M.shapeOf(side.plan))add('plan','formation',M.shapeOf(draftPlan));
+  for(const key of Object.keys(M.activeOptions(side.plan)))if(draftPlan[key]!==side.plan[key])
+   add('plan',key,planLabel(key)+' · '+optLabel(key,draftPlan[key]));
+ }
+ for(const [id,value] of Object.entries(liveDutyOrders(m,side)))add('duty',id,name(id)+' · '+dutyLabel(value));
+ return items;
+}
+function undoLiveDecision(side,item){
+ const {kind,key}=item;
+ if(kind==='move')return undoLiveMove(side,key);
+ if(kind==='sub'){
+  delete draftDuties[draftSubs[key]];
+  delete draftSubs[key];
+ }else if(kind==='duty')delete draftDuties[key];
+ else if(kind==='plan'){
+  if(key==='formation'&&!side.plan.formation)delete draftPlan.formation;
+  else draftPlan[key]=side.plan[key];
+  if(M.shapeOf(draftPlan)===M.shapeOf(side.plan)&&Object.keys(M.activeOptions(side.plan)).every(k=>draftPlan[k]===side.plan[k]))draftPlan=null;
+ }
+ return true;
+}
+function renderLiveDecisions(m,side){
+ const summary=panel.querySelector('.lb-actions [data-mfw-decision-summary]');
+ if(!summary)return;
+ const items=liveDecisions(m,side);
+ if(!items.length)return;
+ summary.innerHTML=items.map(({label},i)=>`<button type="button" data-lb-cancel="${i}" aria-label="${esc(tr('Anulează','Undo')+' '+label)}">${esc(label)} ×</button>`).join('');
+}
+function liveApplied(m,items){
+ if(!items.length)return;
+ panel.querySelector('.lb-applied')?.remove();
+ const note=document.createElement('div');
+ note.className='lb-applied';note.setAttribute('role','status');
+ note.textContent=M.minute(m)+'′ ✓ '+tr('Decizii aplicate','Decisions applied')+' · '+items.length+' · '+items.slice(0,2).map(x=>x.label).join(' · ');
+ panel.append(note);
+ setTimeout(()=>note.remove(),4200);
+}
+function syncMatchDraft(){const status=panel.querySelector('[data-r24102-draft]');if(!status)return;const s=current?.state,m=cupActive(s)?.match||s.match,side=m[m.home.id===C.USER?'home':'away'],swap=(draftXI||side.xi).includes(draftSubs[0]),changes=Object.values(draftSubs).filter(id=>id&&!side.xi.includes(id)),edits=Number(!!draftXI)+Number(swap)+Object.keys(M.activeOptions(side.plan)).filter(k=>draftPlan&&draftPlan[k]!==side.plan[k]).length+(draftPlan&&M.shapeOf(draftPlan)!==M.shapeOf(side.plan)?1:0)+(m.spatialVersion===1?Object.keys(liveDutyOrders(m,side)).length:0);const invalid=swap&&!!draftSubs[(draftXI||side.xi).indexOf(draftSubs[0])]||changes.length+side.subs>5||new Set(changes).size!==changes.length;status.textContent=invalid?tr('Verifică schimbările: limită depășită sau rezervă aleasă de două ori.','Check substitutions: limit exceeded or duplicate substitute.'):changes.length||edits?tr(`Tactică: ${edits} · Schimbări: ${changes.length}. Se aplică la continuare.`,`Tactical edits: ${edits} · Substitutions: ${changes.length}. Applied on advance.`):tr('Nicio decizie în așteptare.','No pending decisions.');status.dataset.mfwCxPending=String(!!(invalid||changes.length||edits));status.classList.toggle('r24102-invalid',invalid);refreshTacticPresentation(panel,draftPlan||side.plan,status);if(!invalid&&m.spatialVersion===1)renderLiveDecisions(m,side);for(const b of panel.querySelectorAll('[data-r23-act=advance],[data-r23-act=cup-advance],[data-r23-act=finish],[data-r23-act=coach-step]'))b.disabled=invalid;}
 // R24.8.2: shared read-only dashboard and navigation; no new career commands or save fields.
 const navIcons={stadium:'<ellipse cx="12" cy="12" rx="9" ry="5"/><path d="M3 12v4c0 3 4 5 9 5s9-2 9-5v-4M7 9V5m10 4V5M5 5h4m6 0h4"/><ellipse cx="12" cy="12" rx="4" ry="2"/>',academy:'<path d="M12 3 2 8l10 5 10-5-10-5ZM6 10v6c3 3 9 3 12 0v-6m4-2v7"/>',staff:'<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2M9 11h6m-6 4h6m-6 3h3"/>',home:'<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>',match:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 8h4v8H3m18-8h-4v8h4"/><circle cx="12" cy="12" r="3"/>',squad:'<circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/>',market:'<path d="M3 8h17m-5-5 5 5-5 5M21 16H4m5-5-5 5 5 5"/>',finance:'<path d="M4 6h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm0 0 12-3v3m4 5h-5a2 2 0 0 0 0 4h5"/>',table:'<path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v3a5 5 0 0 0 5 5m9-8h4v3a5 5 0 0 1-5 5M12 15v5m-5 1h10"/>',club:'<path d="m12 3 8 3v6c0 5-5 8-8 9-3-1-8-4-8-9V6z"/>',messages:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',more:'<path d="M4 6h16M4 12h16M4 18h16"/>'};
 function navIcon(k){return `<svg class="r2482-icon" data-mfw-icon="${esc(k)}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${navIcons[k]||''}</svg>`;}
@@ -3052,7 +3141,7 @@ function compactJump(id){const el=panel.querySelector('#'+id);if(!el)return fals
 function focusControl(control){if(!control)return;if(control.hasAttribute('data-r24104-squad-sort')){const view=panel.querySelector('[data-mfw-sqx-view][aria-pressed=true]');if(view){view.focus({preventScroll:true});return;}}const target=control.classList.contains('r251031-native-select')?control.nextElementSibling:control;root.MFWWorkspace?.reveal(target);const shortcut=target?.closest('[data-mfw128-filter-source]')?.parentElement.querySelector('[data-mfw128-shortcut=filters]');if(shortcut?.getClientRects().length&&!target?.getClientRects().length)shortcut.focus({preventScroll:true});else target?.focus({preventScroll:true});}
 function compactSelectors(){
  for(const select of panel.querySelectorAll('select:not([multiple])')){
-  if(select.dataset.r251031Native!==undefined||select.hidden||select.classList.contains('r251031-native-select')||select.size>1)continue;
+  if(select.closest(".mfw-lb-plan")||select.dataset.r251031Native!==undefined||select.hidden||select.classList.contains('r251031-native-select')||select.size>1)continue;
   const isMarket=select.classList.contains('r24114-market-select');
   const button=document.createElement('button');button.type='button';button.className='r23-btn r251031-picker-trigger'+(isMarket?' r251031-market-trigger':'');
   const label=select.getAttribute('aria-label')||(select.closest('label')||(select.id?select.labels?.[0]:null))?.firstChild?.textContent?.trim()||select.title||tr('Alege opțiunea','Choose option');
@@ -3813,7 +3902,7 @@ panel.addEventListener('click',async e=>{const b=e.target.closest('[data-r23-act
   delete draftMarket['buyer:'+id];compactOpen=null;render();
  }
  return;
-}if(a==='market-list-sale'){const id=b.dataset.r24Id,listed=b.dataset.mfwTrxSetListed==='true';const s=current.state;const first=listed&&s.marketBasic.saleList===undefined;const pending=!listed&&s.marketEvolution?.threads.some(t=>t.proposal.type==='market-sell'&&t.proposal.out===id);commit({type:a,id,listed},first?tr('Prima listare extinde formatul carierei. Exportă o copie înainte; versiunile mai vechi nu pot deschide noua salvare. Continui?','First listing extends the career format. Export a backup first; older builds cannot open the new save. Continue?'):pending?tr('Retragi jucătorul și anulezi negocierile sale de vânzare?','Remove this player and cancel their sale negotiations?'):undefined);return;}if(a==='market-watch'){commit({type:a,id:b.dataset.r24Id});return;}if(['market-counter','market-confirm','market-cancel'].includes(a)){commit({type:a,threadId:Number(b.dataset.mfw112Id)},a==='market-confirm'?tr('Confirmi tranzacția agreată?','Confirm the agreed deal?'):undefined);return;}if(['market-buy','market-free','market-loan','market-sell'].includes(a)){const sell=a==='market-sell',card=b.closest(sell?'[data-r24-sale]':'[data-r24-target]');const mode=b.dataset.r247d2Mode,id=mode==='reduce'?null:sell?card.querySelector('[data-r24-sale-replacement]').value:card.dataset.r24Target,out=mode==='expand'?null:sell?card.dataset.r24Sale:card.querySelector('[data-r24-market-release]').value;if((!id&&mode!=='reduce')||(!out&&mode!=='expand'))return;const choice=sell?card.querySelector('[data-mfw112-buyer]')?.selectedOptions[0]:null;const proposal={type:a,id,out,...(mode?{mode}:{}),...(sell?{clubId:choice?.value||card.dataset.r24Club}:{}),...(current.state.marketAdvanced&&a!=='market-loan'?{negotiation:{version:1,feePercent:Number(card.querySelector('[data-r256-fee]').value),wagePercent:sell?null:Number(card.querySelector('[data-r256-wage]').value)}}:{}),...(current.state.marketTerms?{quote:choice?.dataset.quote||card.dataset.r247d3Quote,...(a!=='market-loan'&&mode!=='reduce'?{years:Number(card.querySelector('[data-r247d3-years]').value)}:{})}:{})};if(current.state.marketEvolution&&a!=='market-loan'){if(await commit({type:'market-propose',proposal})){compactOpen=null;marketView='negotiations';render();}}else commit(proposal,tr('Confirmi tranzacția afișată?','Confirm the displayed transaction?'));return;}if(a==='enable-squad'){if(root.confirm(tr('Activezi managementul lotului? Exportă înainte.','Enable squad management? Export a backup first.')))commit({type:'enable-squad'});return;}if(a==='renew-contract'||a==='renew-expiring'){commit(a==='renew-expiring'?{type:a}:{type:a,id:b.dataset.r24Id,years:Number(b.dataset.r24Years),...(current.state.marketAdvanced?{quote:b.closest('[data-r256-renew]').dataset.r256Quote,wagePercent:Number(b.closest('[data-r256-renew]').querySelector('[data-r256-renew-wage]').value)}:{})},tr('Confirmi prelungirea și salariile actualizate?','Confirm extension and updated wages?'));return;}if(a==='enable-finance'){if(root.confirm(tr('Activezi soldul comun? Exportă înainte de actualizare.','Enable shared cash? Export a backup before updating.')))commit({type:'enable-finance'});return;}if(a==='enable-basic'){if(root.confirm(tr('Activezi regulile noi pentru meciurile viitoare? Exportă înainte de actualizare.','Enable updated rules for future matches? Export a backup before updating.')))commit({type:'enable-basic'});return;}if(a==='assistant-accept'){const c=cupActive(current.state),m=c?.match||current.state.match;if(!M.assistantAdvice(m))return;const question=draftXI||draftPlan||Object.values(draftSubs).some(Boolean)||Object.keys(draftDuties).length?tr('Propunerea va înlocui deciziile manuale nesalvate. Continui?','The proposal will replace unsaved manual decisions. Continue?'):undefined;if(question&&!root.confirm(question))return;spatialPending={from:M.minute(m),watch:spatialWatch,auto:true};if(await commit({type:c?'cup-advance':'advance',mode:'live',acceptAssistant:true}))root.scrollTo(0,0);return;}if(a==='finish'||a==='advance'||a==='coach-step'||a==='cup-advance'){const changes=Object.entries(draftSubs).filter(([,id])=>id).map(([slot,inside])=>({slot:Number(slot),in:inside}));if(draftXI)changes.unshift({positions:draftXI.slice()});const m=cupActive(current.state)?.match||current.state.match;if(m?.spatialVersion===1&&m.assistantMode!=='auto'&&['period','full'].includes(b.dataset.r23Mode)&&!root.confirm(tr('Avansezi fără intervenții automate. Propunerile din intervalele sărite nu vor fi aplicate. Continui?','Advance without automatic interventions. Proposals in skipped intervals will not be applied. Continue?')))return;if(m?.spatialVersion===1&&b.dataset.r23Mode==='live')spatialPending={from:M.minute(m),watch:b.dataset.mfw109Auto==='current'?spatialWatch:(b.dataset.mfw109Auto||'all'),auto:true};if(await commit({type:a==='coach-step'?'advance':a,plan:draftPlan||((m)=>m[m.home.id===C.USER?'home':'away'].plan)(cupActive(current.state)?.match||current.state.match),changes,mode:b.dataset.r23Mode,...(m?.spatialVersion===1?{duties:liveDutyOrders(m,m[C.userSide({match:m})])}:{})}))root.scrollTo(0,0);}else if(a==='market-sign'){const card=b.closest('[data-r23-offer]');const out=card.querySelector('[data-r23-release]').value;if(!out){error=()=>errorLabel(Error('recruit'));render();return;}commit({type:'market-sign',id:card.dataset.r23Offer,out});}else if(['start','kickoff','next','bye','recommend','season','cup-open','cup-kickoff','cup-next'].includes(a)){const opening=['start','kickoff','cup-kickoff'].includes(a)&&current.state.matchEvolution===1&&(current.state.unifiedMatchVersion===1||current.state.worldEvolution?.balanceFromDay!==undefined),assistantMode=opening?(panel.querySelector('[data-mfw115-mode]')?.value||assistantChoice):undefined;if(opening&&assistantMode!=='auto'&&(a==='start'||['period','full'].includes(b.dataset.r23Mode))&&!root.confirm(tr('Simulare fără asistent automat: deciziile din intervalele sărite nu vor fi aplicate. Continui?','Simulation without automatic assistance: decisions in skipped intervals will not be applied. Continue?')))return;if(['kickoff','cup-kickoff'].includes(a)&&b.dataset.mfw109Auto)spatialPending={from:0,watch:b.dataset.mfw109Auto,auto:true};if(await commit({type:a==='recommend'&&cupActive(current.state)?'cup-recommend':a,...(a==='cup-open'?{kind:b.dataset.r23Kind}:{}),...(b.dataset.r23Mode?{mode:b.dataset.r23Mode}:{}),...(opening?{assistantMode}:{})})&&a!=='recommend')root.scrollTo(0,0);}});
+}if(a==='market-list-sale'){const id=b.dataset.r24Id,listed=b.dataset.mfwTrxSetListed==='true';const s=current.state;const first=listed&&s.marketBasic.saleList===undefined;const pending=!listed&&s.marketEvolution?.threads.some(t=>t.proposal.type==='market-sell'&&t.proposal.out===id);commit({type:a,id,listed},first?tr('Prima listare extinde formatul carierei. Exportă o copie înainte; versiunile mai vechi nu pot deschide noua salvare. Continui?','First listing extends the career format. Export a backup first; older builds cannot open the new save. Continue?'):pending?tr('Retragi jucătorul și anulezi negocierile sale de vânzare?','Remove this player and cancel their sale negotiations?'):undefined);return;}if(a==='market-watch'){commit({type:a,id:b.dataset.r24Id});return;}if(['market-counter','market-confirm','market-cancel'].includes(a)){commit({type:a,threadId:Number(b.dataset.mfw112Id)},a==='market-confirm'?tr('Confirmi tranzacția agreată?','Confirm the agreed deal?'):undefined);return;}if(['market-buy','market-free','market-loan','market-sell'].includes(a)){const sell=a==='market-sell',card=b.closest(sell?'[data-r24-sale]':'[data-r24-target]');const mode=b.dataset.r247d2Mode,id=mode==='reduce'?null:sell?card.querySelector('[data-r24-sale-replacement]').value:card.dataset.r24Target,out=mode==='expand'?null:sell?card.dataset.r24Sale:card.querySelector('[data-r24-market-release]').value;if((!id&&mode!=='reduce')||(!out&&mode!=='expand'))return;const choice=sell?card.querySelector('[data-mfw112-buyer]')?.selectedOptions[0]:null;const proposal={type:a,id,out,...(mode?{mode}:{}),...(sell?{clubId:choice?.value||card.dataset.r24Club}:{}),...(current.state.marketAdvanced&&a!=='market-loan'?{negotiation:{version:1,feePercent:Number(card.querySelector('[data-r256-fee]').value),wagePercent:sell?null:Number(card.querySelector('[data-r256-wage]').value)}}:{}),...(current.state.marketTerms?{quote:choice?.dataset.quote||card.dataset.r247d3Quote,...(a!=='market-loan'&&mode!=='reduce'?{years:Number(card.querySelector('[data-r247d3-years]').value)}:{})}:{})};if(current.state.marketEvolution&&a!=='market-loan'){if(await commit({type:'market-propose',proposal})){compactOpen=null;marketView='negotiations';render();}}else commit(proposal,tr('Confirmi tranzacția afișată?','Confirm the displayed transaction?'));return;}if(a==='enable-squad'){if(root.confirm(tr('Activezi managementul lotului? Exportă înainte.','Enable squad management? Export a backup first.')))commit({type:'enable-squad'});return;}if(a==='renew-contract'||a==='renew-expiring'){commit(a==='renew-expiring'?{type:a}:{type:a,id:b.dataset.r24Id,years:Number(b.dataset.r24Years),...(current.state.marketAdvanced?{quote:b.closest('[data-r256-renew]').dataset.r256Quote,wagePercent:Number(b.closest('[data-r256-renew]').querySelector('[data-r256-renew-wage]').value)}:{})},tr('Confirmi prelungirea și salariile actualizate?','Confirm extension and updated wages?'));return;}if(a==='enable-finance'){if(root.confirm(tr('Activezi soldul comun? Exportă înainte de actualizare.','Enable shared cash? Export a backup before updating.')))commit({type:'enable-finance'});return;}if(a==='enable-basic'){if(root.confirm(tr('Activezi regulile noi pentru meciurile viitoare? Exportă înainte de actualizare.','Enable updated rules for future matches? Export a backup before updating.')))commit({type:'enable-basic'});return;}if(a==='assistant-accept'){const c=cupActive(current.state),m=c?.match||current.state.match;if(!M.assistantAdvice(m))return;const question=draftXI||draftPlan||Object.values(draftSubs).some(Boolean)||Object.keys(draftDuties).length?tr('Propunerea va înlocui deciziile manuale nesalvate. Continui?','The proposal will replace unsaved manual decisions. Continue?'):undefined;if(question&&!root.confirm(question))return;spatialPending={from:M.minute(m),watch:spatialWatch,auto:true};if(await commit({type:c?'cup-advance':'advance',mode:'live',acceptAssistant:true}))root.scrollTo(0,0);return;}if(a==='finish'||a==='advance'||a==='coach-step'||a==='cup-advance'){const changes=Object.entries(draftSubs).filter(([,id])=>id).map(([slot,inside])=>({slot:Number(slot),in:inside}));if(draftXI)changes.unshift({positions:draftXI.slice()});const m=cupActive(current.state)?.match||current.state.match;if(m?.spatialVersion===1&&m.assistantMode!=='auto'&&['period','full'].includes(b.dataset.r23Mode)&&!root.confirm(tr('Avansezi fără intervenții automate. Propunerile din intervalele sărite nu vor fi aplicate. Continui?','Advance without automatic interventions. Proposals in skipped intervals will not be applied. Continue?')))return;if(m?.spatialVersion===1&&b.dataset.r23Mode==='live')spatialPending={from:M.minute(m),watch:b.dataset.mfw109Auto==='current'?spatialWatch:(b.dataset.mfw109Auto||'all'),auto:true};const applied=m?.spatialVersion===1?liveDecisions(m,m[C.userSide({match:m})]):[];if(await commit({type:a==='coach-step'?'advance':a,plan:draftPlan||((m)=>m[m.home.id===C.USER?'home':'away'].plan)(cupActive(current.state)?.match||current.state.match),changes,mode:b.dataset.r23Mode,...(m?.spatialVersion===1?{duties:liveDutyOrders(m,m[C.userSide({match:m})])}:{})})){root.scrollTo(0,0);liveApplied(m,applied);}}else if(a==='market-sign'){const card=b.closest('[data-r23-offer]');const out=card.querySelector('[data-r23-release]').value;if(!out){error=()=>errorLabel(Error('recruit'));render();return;}commit({type:'market-sign',id:card.dataset.r23Offer,out});}else if(['start','kickoff','next','bye','recommend','season','cup-open','cup-kickoff','cup-next'].includes(a)){const opening=['start','kickoff','cup-kickoff'].includes(a)&&current.state.matchEvolution===1&&(current.state.unifiedMatchVersion===1||current.state.worldEvolution?.balanceFromDay!==undefined),assistantMode=opening?(panel.querySelector('[data-mfw115-mode]')?.value||assistantChoice):undefined;if(opening&&assistantMode!=='auto'&&(a==='start'||['period','full'].includes(b.dataset.r23Mode))&&!root.confirm(tr('Simulare fără asistent automat: deciziile din intervalele sărite nu vor fi aplicate. Continui?','Simulation without automatic assistance: decisions in skipped intervals will not be applied. Continue?')))return;if(['kickoff','cup-kickoff'].includes(a)&&b.dataset.mfw109Auto)spatialPending={from:0,watch:b.dataset.mfw109Auto,auto:true};if(await commit({type:a==='recommend'&&cupActive(current.state)?'cup-recommend':a,...(a==='cup-open'?{kind:b.dataset.r23Kind}:{}),...(b.dataset.r23Mode?{mode:b.dataset.r23Mode}:{}),...(opening?{assistantMode}:{})})&&a!=='recommend')root.scrollTo(0,0);}});
 panel.addEventListener('pointerdown',e=>{const nav=panel.querySelector('.r2482-expanded');if(nav&&!nav.contains(e.target)){nav.classList.remove('r2482-expanded');nav.querySelector('.r2482-more')?.setAttribute('aria-expanded','false');}});
 panel.addEventListener('keydown',e=>{if(e.key==='Escape'){const nav=panel.querySelector('.r2482-expanded');if(nav){nav.classList.remove('r2482-expanded');const b=nav.querySelector('.r2482-more');b.setAttribute('aria-expanded','false');b.focus();}}});
 document.getElementById('mf-language')?.addEventListener('change',()=>{if(active&&!current?.state&&!loadFailed)readFounder();entryText();render();});
