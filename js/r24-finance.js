@@ -108,6 +108,34 @@ function validate(s){if(s.finance===undefined)return;const f=s.finance,clock=B.c
 }
 function view(s){if(!s.finance)return null;const f=s.finance,clock=B.clock(s),start=(clock.season-1)*B.SEASON_DAYS+1;let income=0,expense=0;for(const e of f.entries)if(e.day>=start){if(e.amount>0)income+=e.amount;else expense-=e.amount;}
  const due=(Math.floor(f.throughDay/PERIOD)+1)*PERIOD,contract=H.view(s)?.sponsor,terms=periodTerms(s),t=terms(due),operationsArrears=operatingDebt(s,terms),periodWages=s.squad?Object.values(s.squad.players).reduce((n,p)=>n+p.wage,0):0,periodExpense=t.operating+periodWages,sponsorIncome=contract&&yearOf(due)===contract.expiresSeason?contract.period:0;return {version:VERSION,balance:f.balance,available:available(s),reserve:periodExpense+(s.squad?.arrears||0)+operationsArrears,operationsArrears,openingCash:f.openingCash,seasonIncome:income,seasonExpense:expense,nextDueDay:due,nextDueSeason:Math.floor((due-1)/B.SEASON_DAYS)+1,nextDueSeasonDay:(due-1)%B.SEASON_DAYS+1,periodIncome:t.income+sponsorIncome,periodExpense,...(f.economyStartDay!==undefined?{economyStartDay:f.economyStartDay,centralIncome:t.income,sponsorIncome,periodOperatingCost:t.operating,operatingBase:t.base,upkeep:t.upkeep,periodWages,periodNet:t.income+sponsorIncome-periodExpense}:{}),...(s.squad?{wageArrears:s.squad.arrears}:{}),recent:f.entries.slice(-8).reverse().map(e=>({...e}))};}
+// ECON-11. One complete future season at today's demand and roster.
+// This is a conservative planning scenario, never an entry in the ledger.
+function nextSeason(s,tier,clubs,raises=0){
+ if(!ECON.active(s)||!H.ruleOf3Boundary(s)||!s.squad)return null;
+ const c=H.view(s),season=B.clock(s).season+1,start=(season-1)*B.SEASON_DAYS;
+ const core=leagueTerms(tier,clubs,0,s),upkeep=H.upkeepSchedule(s);
+ const payroll=Object.values(s.squad.players).reduce((n,p)=>n+p.wage,raises);
+ let dues=0,maintenance=0;
+ for(let d=(Math.floor(start/PERIOD)+1)*PERIOD;d<=start+B.SEASON_DAYS;d+=PERIOD){
+  dues++;
+  maintenance+=upkeep(d)+H.pendingUpkeep(c,d,s);
+ }
+ // No unbuilt capacity or services, cup gates, sales, awards or unsigned sponsors.
+ const attendance=Math.min(c.capacity,c.supporters);
+ const tickets=H.ticketRevenue(s,attendance,H.leagueTicket(s,tier));
+ const gate=(clubs-1)*(tickets+(c.services?.level?c.services.perHome:0));
+ const central=dues*core.income,operating=dues*core.base,wages=dues*payroll;
+ const income=central+gate,cost=operating+maintenance+wages;
+ return {season,tier,clubs,dues,central,gate,operating,maintenance,wages,raises,income,cost,net:income-cost};
+}
+// Keep the existing minimum cash runway. In a loss-making scenario cover
+// the projected gap plus one period of liquidity (two before campus spending).
+function planningReserve(plan,expense,periods,extra=0){
+ const floor=periods*(expense+extra);
+ if(!plan)return floor;
+ const gap=Math.max(0,plan.dues*extra-plan.net);
+ return Math.max(floor,gap+(periods-2)*(expense+extra));
+}
 // R25.10: fixed-input planning scenario, not a financial ledger or a prediction of results.
 // Only the present season, confirmed league home fixtures and existing recurring terms.
 function outlook(s,withPending=false){
@@ -127,5 +155,5 @@ function outlook(s,withPending=false){
  for(const e of days){cash+=e.amount;if(cash<low){low=cash;lowDay=e.day;}}
  return {throughDay:end,home,dues,receipts,costs,net:receipts-costs,closing:cash,low,lowDay,shortfall:Math.max(0,-low),...(withPending?{pendingCosts}: {})};
 }
-return Object.freeze({VERSION,PERIOD,SUPPORT,OPERATIONS,leagueTerms,payObligation,commercialTerms,clubProjection,economyBoundary,enableEconomy,boundary,enable,advance,validate,view,outlook,available,gate,prize});
+return Object.freeze({VERSION,PERIOD,SUPPORT,OPERATIONS,leagueTerms,payObligation,commercialTerms,clubProjection,economyBoundary,enableEconomy,boundary,enable,advance,validate,view,outlook,nextSeason,planningReserve,available,gate,prize});
 });
