@@ -103,6 +103,71 @@ function managerRecord(s){
  }
  return record;
 }
+// A foreign mandate follows the host league clock. The founding club stays in place.
+function hostCountry(code){return Catalog.countries.find(c=>c.code===code);}
+function hostTeam(s,job){
+ const c=hostCountry(job.country),base=D.foreignClubs(s,c,job.tier).find(t=>t.id===job.club);
+ if(!base)bad();
+ return internationalTeam(s,base,c);
+}
+function worldOffers(s,reputation,career){
+ const year=seasonNumber(s);
+ if(!D.worldActive(s,year))return [];
+ const countries=Catalog.countries.filter(c=>c.code!==s.country),offers=[];
+ const offset=(s.seed+year+s.round)%countries.length;
+ for(let i=0;i<countries.length&&offers.length<3;i++){
+  const c=countries[(offset+i)%countries.length];
+  const tier=Math.min(c.divisions.length,Math.max(1,4-Math.floor(reputation/25)));
+  const league=leagueView(s,c.code,year,tier,true);
+  if(!league?.rows||league.playedRounds>=league.totalRounds)continue;
+  const start=Math.floor((league.rows.length-1)*(1-reputation/100)*.8);
+  const index=league.rows.findIndex((r,n)=>n>=start&&!(career.left===r.id&&career.leftSeason===year&&career.leftRound===s.round));
+  if(index>=0)offers.push({...league.rows[index],country:c.code,tier,rank:index+1,played:league.playedRounds,total:league.totalRounds});
+ }
+ return offers;
+}
+function hostProgress(s,job){
+ const c=hostCountry(job.country),clubs=D.foreignClubs(s,c,job.tier);
+ const rounds=schedule(clubs.map(t=>t.id)),played=worldLeaguePlayed(s,rounds.length);
+ const rank=foreignRanked(s,c,job.tier,clubs,played);
+ return {...rank,rounds,played};
+}
+function hostKey(year,code,tier){return year+'|'+code+'|'+tier;}
+function saveHostRounds(s,job,progress){
+ const archive=s.coaching.hostRounds??={};
+ archive[hostKey(job.season,job.country,job.tier)]=progress.results;
+}
+function advanceHost(s){
+ const job=s.coaching?.current;
+ if(!job?.country)return;
+ if(job.total&&worldLeaguePlayed(s,job.total)<=job.cursor)return;
+ const p=hostProgress(s,job);
+ if(p.played<=job.cursor)return;
+ for(let n=job.cursor;n<p.played;n++){
+  const f=p.results[n].find(r=>r.home===job.club||r.away===job.club);
+  if(!f)continue;
+  const side=id=>{
+   const t=p.teams.find(t=>t.id===id);
+   const selection=managerPlan(s,t,aiSelection(s,t,worldLeagueDay(s,p.rounds.length,n),'league',2));
+   return {t,...selection,plan:M.checkPlan({...M.advancedDefaults,...selection.plan})};
+  };
+  const h=side(f.home),a=side(f.away);
+  const seed=internationalRng(s,job.country,job.season,job.tier,n,f.home,f.away,'appointment').rng;
+  const limits={home:{blocked:[],restricted:[]},away:{blocked:[],restricted:[]}};
+  const m=M.create(h.t,a.t,h.xi,a.xi,h.plan,a.plan,seed,limits,2,unifiedEngine(job.club,'league'));
+  [f.h,f.a]=M.score(M.advance(m,'full'));
+  const diff=(f.h-f.a)*(f.home===job.club?1:-1);
+  job[diff>0?'w':diff<0?'l':'d']++;
+ }
+ job.cursor=p.played;
+ saveHostRounds(s,job,p);
+ if(p.played===p.rounds.length){
+  delete job.lineup;
+  s.coaching.history.push({...job,endSeason:job.season,endRound:p.played});
+  s.coaching.current=null;s.coaching.left=job.club;
+  s.coaching.leftSeason=job.season;s.coaching.leftRound=s.round;
+ }
+}
 function managerJobs(s){
  const career=s.coaching||{current:managerRecord(s),history:[]};
  const current=career.current,external=!!current&&current.club!==USER;
@@ -113,7 +178,10 @@ function managerJobs(s){
  const open=s.basicEdition===1&&s.unifiedMatchVersion===1&&s.round<s.schedule.length&&!s.world?.current&&['ready','report'].includes(s.phase)&&!s.marketEvolution?.threads?.length&&s.marketDay===undefined;
  const offers=open&&!external?rows.map((r,i)=>({...r,rank:i+1})).filter(r=>r.id!==USER&&(r.id!==career.left||career.leftSeason!==seasonNumber(s)||career.leftRound!==s.round)&&r.rank>Math.floor(rows.length*(1-reputation/100)*.65))
   .sort((a,b)=>a.rank-b.rank||a.id.localeCompare(b.id)).slice(0,3):[];
- return {current,external,history:career.history,played,reputation,offers,open,rows};
+ if(open&&!external)offers.push(...worldOffers(s,reputation,career));
+ const host=current?.country?hostProgress(s,current):null;
+ return {current,external,history:career.history,played,reputation,offers,open,rows:host?.rows??rows,
+  host:host?{played:host.played,total:host.rounds.length,next:host.rounds[host.played],last:host.results.at(-1)}:null};
 }
 function managerDecision(input,a){
  const view=managerJobs(input);
@@ -131,7 +199,7 @@ function managerDecision(input,a){
   if(a.auto===true)delete career.current.lineup;
   else{
    if(typeof a.shape!=='string'||!Object.hasOwn(M.formations,a.shape))throw Error('formation');
-   const xi=validXI(s,team(s,a.club),a.xi,a.shape,B.leagueDay(s),'league');
+   const xi=validXI(s,career.current.country?hostTeam(s,career.current):team(s,a.club),a.xi,a.shape,B.leagueDay(s),'league');
    career.current.lineup={shape:a.shape,xi};
   }
  }else if(a.type==='manager-plan'){
@@ -145,16 +213,19 @@ function managerDecision(input,a){
   const old=career.current;
   if(old){
    delete old.lineup;
-   if(old.w+old.d+old.l)career.history.push({...old,endSeason:seasonNumber(s),endRound:s.round});
+   if(old.w+old.d+old.l)career.history.push({...old,endSeason:seasonNumber(s),endRound:old.cursor??s.round});
    career.left=old.club;career.leftSeason=seasonNumber(s);career.leftRound=s.round;
   }
   const club=back?USER:a.club;
-  career.current=quit?null:{club,name:team(s,club).name,season:seasonNumber(s),round:s.round,w:0,d:0,l:0,plan:'balance'};
+  const offer=view.offers.find(r=>r.id===club);
+  const abroad=offer?.country?{country:offer.country,tier:offer.tier,cursor:offer.played,total:offer.total}:{};
+  career.current=quit?null:{club,name:offer?.name??team(s,club).name,season:seasonNumber(s),round:offer?.played??s.round,w:0,d:0,l:0,plan:'balance',...abroad};
+  if(career.current?.country)saveHostRounds(s,career.current,hostProgress(s,career.current));
  }
  s.rev++;validate(s);return s;
 }
 function managerRound(s,rows){
- const job=s.coaching?.current;if(!job)return;
+ const job=s.coaching?.current;if(!job||job.country)return;
  const f=rows.find(x=>x.home===job.club||x.away===job.club);
  if(f){
   const diff=(f.h-f.a)*(f.home===job.club?1:-1);
@@ -187,7 +258,7 @@ function appointmentSelection(s,t,selection){
 function managerSquad(s){
  const job=s.coaching?.current;
  if(!job||job.club===USER)return null;
- const t=team(s,job.club),day=B.leagueDay(s),pool=available(s,t,day,'league');
+ const t=job.country?hostTeam(s,job):team(s,job.club),day=B.leagueDay(s),pool=available(s,t,day,'league');
  const auto=aiSelection(s,t,day,'league'),selected=appointmentSelection(s,t,auto);
  const shapes={};
  for(const shape of Object.keys(M.formations)){
@@ -249,7 +320,21 @@ function reportOwner(s,m){
 function validateCoaching(s){
  if(s.coaching===undefined)return;
  const c=s.coaching;
- if(!c||!Array.isArray(c.history)||c.history.some(r=>!r||!Number.isSafeInteger(r.endRound)||!Number.isSafeInteger(r.endSeason))||c.current!==null&&!s.teams.some(t=>t.id===c.current?.club))bad();
+ if(!c||!Array.isArray(c.history)||c.history.some(r=>!r||!Number.isSafeInteger(r.endRound)||!Number.isSafeInteger(r.endSeason))||c.current!==null&&!c.current?.country&&!s.teams.some(t=>t.id===c.current?.club))bad();
+ if(c.hostRounds!==undefined){
+  if(!c.hostRounds||Array.isArray(c.hostRounds)||typeof c.hostRounds!=='object')bad();
+  for(const [key,results] of Object.entries(c.hostRounds)){
+   const [y,code,k]=key.split('|'),year=Number(y),tier=Number(k),country=hostCountry(code);
+   if(!country||code===s.country||!Number.isInteger(year)||year<1||year>seasonNumber(s)||!D.worldActive(s,year)||!country.divisions.some(d=>d.tier===tier)||key!==hostKey(year,code,tier))bad();
+   const rounds=schedule(D.foreignClubs(s,country,tier,year).map(t=>t.id));
+   if(!Array.isArray(results)||results.length>rounds.length)bad();
+   for(const [i,row] of results.entries())if(!Array.isArray(row)||row.length!==rounds[i].length||row.some((f,j)=>!f||f.home!==rounds[i][j].home||f.away!==rounds[i][j].away||![f.h,f.a].every(n=>Number.isSafeInteger(n)&&n>=0)))bad();
+  }
+ }
+ if(c.current?.country){
+  const job=c.current;
+  if(job.season!==seasonNumber(s)||job.total!==schedule(D.foreignClubs(s,hostCountry(job.country),job.tier).map(t=>t.id)).length||job.cursor!==c.hostRounds?.[hostKey(job.season,job.country,job.tier)]?.length||job.cursor<job.round||hostTeam(s,job).name!==job.name)bad();
+ }
  if(c.live!==undefined){
   const f=appointmentFixture(s),m=c.live;
   if(!f||!m||m.home?.id!==f.home||m.away?.id!==f.away||m.unifiedMatchVersion!==1||m.spatialVersion!==1||
@@ -259,6 +344,18 @@ function validateCoaching(s){
  }
  for(const r of [...c.history,c.current].filter(x=>x!==null)){
   if(!r||typeof r.club!=='string'||typeof r.name!=='string'||![r.w,r.d,r.l,r.season,r.round].every(n=>Number.isSafeInteger(n)&&n>=0)||r.season<1||r.season>seasonNumber(s))bad();
+  if(r.country!==undefined){
+   const results=c.hostRounds?.[hostKey(r.season,r.country,r.tier)];
+   if(!results||!Number.isInteger(r.cursor)||r.cursor<r.round||r.cursor>results.length||r!==c.current&&r.endRound!==r.cursor)bad();
+   const counts={w:0,d:0,l:0};
+   for(const round of results.slice(r.round,r.cursor)){
+    const f=round.find(m=>m.home===r.club||m.away===r.club);
+    if(!f)continue;
+    const diff=(f.h-f.a)*(f.home===r.club?1:-1);
+    counts[diff>0?'w':diff<0?'l':'d']++;
+   }
+   if(['w','d','l'].some(k=>r[k]!==counts[k]))bad();
+  }
   if(r.lineup!==undefined){
    const l=r.lineup;
    if(r.club===USER||!l||typeof l.shape!=='string'||!Object.hasOwn(M.formations,l.shape)||!Array.isArray(l.xi)||l.xi.length!==11||new Set(l.xi).size!==11||l.xi.some(id=>typeof id!=='string'||!id))bad();
@@ -684,7 +781,10 @@ const internationalRng=T.internationalRng;
 const projectedRoster=T.projectedRoster;
 function internationalTeam(s,t,c){if(c.code===s.country){const own=domesticActive(s)?nationalBase(s,t.id):team(s,t.id);const players=copy(own.players);players.forEach(resetPlayer);return {...t,players};}return {...t,players:projectedRoster(s,t,c)};}
 // A single deterministic domestic ranking per foreign association and season, independent of cup/draw/order.
-function foreignRanked(s,c,tier=1,clubs=D.foreignClubs(s,c,tier),limit=Infinity,year=seasonNumber(s)){const teams=clubs.map(t=>year===seasonNumber(s)?internationalTeam(s,t,c):({...t,players:projectedRoster(s,t,c,year)})),results=fastResults(internationalRng(s,c.code,year,...(tier===1?['league']:['league',tier])),teams,limit);return {teams,rows:standings(teams,results),results};}
+function foreignRanked(s,c,tier=1,clubs=D.foreignClubs(s,c,tier),limit=Infinity,year=seasonNumber(s)){const teams=clubs.map(t=>year===seasonNumber(s)?internationalTeam(s,t,c):({...t,players:projectedRoster(s,t,c,year)})),results=fastResults(internationalRng(s,c.code,year,...(tier===1?['league']:['league',tier])),teams,limit);
+ const saved=s.coaching?.hostRounds?.[hostKey(year,c.code,tier)];
+ if(saved)for(let i=0;i<Math.min(saved.length,results.length);i++)results[i]=saved[i];
+ return {teams,rows:standings(teams,results),results};}
 // New domestic governance: the inactive D1 result is computed by the same fast league algorithm
 // from a season-specific seed, and is also the table used for promotion/relegation at rollover.
 function domesticTop(s,year=seasonNumber(s)){
@@ -2431,7 +2531,7 @@ function runCommand(input,action,currentPolicy,decoded,actor='manager',record=fa
  else if(a.type==='season'&&s.phase==='complete'){preseason(s);if(a.calendarUpgrade===5)for(const k of calendarMarkers)s[k]=seasonNumber(s);B.newSeason(s);}
  else if(a.type==='recruit'){recruit(s,a);}
  else if(a.type==='market-sign'){marketSign(s,a);}
- else throw Error('command');if(['next','cup-next'].includes(a.type))enterContinentalWindows(s);if(s.basic){if(a.type==='market-sign'||a.type==='recruit')delete s.basic.availability[a.out];if(a.type==='season'&&superParticipants(s)){B.syncRegistration(input,s);}else{B.prune(s);B.syncRegistration(input,s);if(s.registrationBasic&&['next','season','cup-next','cup-open'].includes(a.type))B.serviceDeferred(s);syncLineup(s);}}H.advance(input,s,currentPolicy);academyAdvance(input,s);if(a.type==='season'&&domesticActive(s)&&superParticipants(s)){openDomesticSuper(s);B.prune(s);B.serviceDeferred(s);syncLineup(s);}Q.advance(input,s,a);if(s.academyEvolution&&a.type==='academy-promote')graduateTraining(s);F.advance(input,s,a,Q);T.advanceAccounts(input,s);if(s.basicEdition&&a.type==='next'&&s.marketDay===undefined){T.aiWindow(s);T.syncContracts(s);}T.advanceEvolution(input,s);settleContinentalAI(s);if(a.type==='next'&&s.phase==='complete'&&B.nationalBlockActive(s)){sealContinentalBackground(s);sealGlobalBackground(s);}if(a.type==='cup-next'&&s.world?.current?.status==='complete'){if(s.world.current.kind==='national')sealContinentalBackground(s);else if(continentalKind(s.world.current.kind))sealEuropeanSuper(s);sealGlobalBackground(s);}s.rev++;managementAdvance(input,s,a);Q.syncAIPreparation(s);validate(s);return s;}
+ else throw Error('command');if(['next','cup-next'].includes(a.type))enterContinentalWindows(s);if(s.basic){if(a.type==='market-sign'||a.type==='recruit')delete s.basic.availability[a.out];if(a.type==='season'&&superParticipants(s)){B.syncRegistration(input,s);}else{B.prune(s);B.syncRegistration(input,s);if(s.registrationBasic&&['next','season','cup-next','cup-open'].includes(a.type))B.serviceDeferred(s);syncLineup(s);}}H.advance(input,s,currentPolicy);academyAdvance(input,s);if(a.type==='season'&&domesticActive(s)&&superParticipants(s)){openDomesticSuper(s);B.prune(s);B.serviceDeferred(s);syncLineup(s);}Q.advance(input,s,a);if(s.academyEvolution&&a.type==='academy-promote')graduateTraining(s);F.advance(input,s,a,Q);T.advanceAccounts(input,s);if(s.basicEdition&&a.type==='next'&&s.marketDay===undefined){T.aiWindow(s);T.syncContracts(s);}T.advanceEvolution(input,s);advanceHost(s);settleContinentalAI(s);if(a.type==='next'&&s.phase==='complete'&&B.nationalBlockActive(s)){sealContinentalBackground(s);sealGlobalBackground(s);}if(a.type==='cup-next'&&s.world?.current?.status==='complete'){if(s.world.current.kind==='national')sealContinentalBackground(s);else if(continentalKind(s.world.current.kind))sealEuropeanSuper(s);sealGlobalBackground(s);}s.rev++;managementAdvance(input,s,a);Q.syncAIPreparation(s);validate(s);return s;}
 function checkRegistrationMatch(s,m,live,comp,day){for(const k of ['home','away']){const side=m[k];if(side.absentRoles!==undefined&&(!s.registrationBasic||side.id!==USER))bad();if(s.registrationBasic&&live&&side.id===USER){const base=B.matchRoster(s,user(s),comp),expected=B.restriction(s,base,day,comp).absentRoles||[];if(JSON.stringify(side.absentRoles||[])!==JSON.stringify(expected))bad();}}}
 function validate(s){const previous=validationScope;validationScope={state:s,values:new Map()};try{return validateState(s);}finally{validationScope=previous;}}
 function validateState(s){

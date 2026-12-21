@@ -300,6 +300,7 @@ function settleClub(s,club,d,arrival){
 function frozenIds(s){
   const frozen=new Set((s.world?.pendingContinentalAI||[]).flatMap(x=>x.entrants.map(t=>t.id)));
   for(const rows of s.world?.pendingContinental?.stats||[])for(const v of rows)frozen.add(v.id.split(':').slice(0,3).join(':'));
+  if(s.coaching?.current?.country)frozen.add(s.coaching.current.club);
   return frozen;
 }
 const pools=new WeakMap();
@@ -920,7 +921,7 @@ function applyAccountRollover(s,day,funds,membership){if(!unifiedAt(s,day)){for(
 function settleAccounts(s,day,billed,membership){
  const a=state(s).aiAccounts,rows=[],id=s.coaching?.current?.club;
  // Save the exemption on the bill so later resignations cannot rewrite past payments.
- const managed=id&&id!==s.clubId&&worldAt(s,day)?id:undefined;
+ const managed=id&&id!==s.clubId&&!foreign(s,id)&&worldAt(s,day)?id:undefined;
  for(const t of domesticCatalog(s))rows.push(applyAccountMonth(s,t,day,billed[t.id],state(s).aiFunds[t.id],a.arrears,a.operatingArrears,membership,s.worldEvolution?.aiAcademies,undefined,managed));
  a.months.push({day,rows,...(managed?{managed}:{})});
 }
