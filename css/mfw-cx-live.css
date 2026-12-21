@@ -4037,3 +4037,9 @@ html:root body.mf-manager-only #r23-panel .mfw109-room.job-live>.mfw109-board{
 #r23-panel .job-live .mfw109-transport>button{flex:1 0 29px;min-block-size:29px!important;min-inline-size:0!important;max-height:52px}
 #r23-panel .job-live .mfw109-transport [data-mfw109-progress]{margin:auto;text-align:center}
 html:root body.mf-manager-only #r23-panel .mfw109-room.job-live>.mfw109-board[data-short-strip]{grid-template-columns:minmax(0,1fr) 88px!important}
+
+#r23-panel .mfw-jobs.job-office{grid-template-columns:minmax(0,42fr) minmax(0,58fr);grid-template-rows:auto auto minmax(0,1fr)}
+#r23-panel .job-office .job-finance{grid-column:1/-1;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:clamp(11px,1.35vw,15px);padding:3px 8px}
+#r23-panel .job-office [data-r23-act="office-player"]{display:block;width:100%!important;text-align:left;white-space:normal}
+#r23-panel .job-office .job-row>span{flex:1;min-width:110px;overflow-wrap:anywhere}
+#r23-panel .job-office .job-row small{opacity:.85}
