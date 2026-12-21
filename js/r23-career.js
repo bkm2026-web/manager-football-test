@@ -145,13 +145,14 @@ function hostTeam(s,job){
  if(!base)bad();
  return internationalTeam(s,base,c);
 }
-function worldOffers(s,reputation,career){
+function worldOffers(s,base,career,interest){
  const year=seasonNumber(s);
  if(!D.worldActive(s,year))return [];
  const countries=Catalog.countries.filter(c=>c.code!==s.country),offers=[];
  const offset=(s.seed+year+s.round)%countries.length;
  for(let i=0;i<countries.length&&offers.length<3;i++){
   const c=countries[(offset+i)%countries.length];
+  const reputation=offers.length?base:interest;
   const tier=Math.min(c.divisions.length,Math.max(1,4-Math.floor(reputation/25)));
   const league=leagueView(s,c.code,year,tier,true);
   if(!league?.rows||league.playedRounds>=league.totalRounds)continue;
@@ -316,6 +317,13 @@ function managerProfile(s){
  for(const h of honours)if(clubs.has(h.club))clubs.get(h.club).titles++;
  return {name:s.manager,clubs:clubs.size,byClub:[...clubs.values()].reverse(),entries,totals,cups,reputation:managerReputation(totals),honours:honours.sort((a,b)=>b.year-a.year),moves};
 }
+function recentAchievements(profile,year){
+ const recent=x=>x.year>=year-1&&x.year<=year;
+ const titles=profile.honours.filter(recent);
+ const promotions=profile.moves.filter(x=>recent(x)&&x.to<x.tier&&
+  !titles.some(t=>t.kind==='league'&&t.club===x.club&&t.year===x.year));
+ return Math.min(20,titles.length*10+promotions.length*7);
+}
 function managerJobs(s){
  const career=s.coaching||{current:managerRecord(s),history:[]};
  const current=career.current,external=!!current&&current.club!==USER;
@@ -324,11 +332,22 @@ function managerJobs(s){
  const reputation=managerReputation(totals);
  const rows=table(s);
  const open=s.basicEdition===1&&s.unifiedMatchVersion===1&&s.round<s.schedule.length&&!s.world?.current&&['ready','report'].includes(s.phase)&&!s.marketEvolution?.threads?.length&&s.marketDay===undefined;
- const offers=open&&!external?rows.map((r,i)=>({...r,rank:i+1})).filter(r=>r.id!==USER&&(r.id!==career.left||career.leftSeason!==seasonNumber(s)||career.leftRound!==s.round)&&r.rank>Math.floor(rows.length*(1-reputation/100)*.65))
-  .sort((a,b)=>a.rank-b.rank||a.id.localeCompare(b.id)).slice(0,3):[];
- if(open&&!external)offers.push(...worldOffers(s,reputation,career));
+ const offers=[];
+ let interest=reputation;
+ if(open&&!external){
+  const year=seasonNumber(s);
+  if(played||career.founderGames?.length||career.cupLog?.length||s.world?.history?.length)
+   interest=Math.min(100,reputation+recentAchievements(managerProfile(s),year));
+  const eligible=rows.map((r,i)=>({...r,rank:i+1})).filter(r=>r.id!==USER&&
+   !(r.id===career.left&&career.leftSeason===year&&career.leftRound===s.round));
+  const threshold=score=>Math.floor(rows.length*(1-score/100)*.65);
+  const best=eligible.find(r=>r.rank>threshold(interest));
+  if(best)offers.push(best);
+  offers.push(...eligible.filter(r=>r!==best&&r.rank>threshold(reputation)).slice(0,2));
+  offers.push(...worldOffers(s,reputation,career,interest));
+ }
  const host=current?.country?hostProgress(s,current):null;
- return {current,external,history:career.history,played,reputation,offers,open,rows:host?.rows??rows,
+ return {current,external,history:career.history,played,reputation,interest,offers,open,rows:host?.rows??rows,
   host:host?{played:host.played,total:host.rounds.length,next:host.rounds[host.played],last:host.results.at(-1)}:null};
 }
 const workPlans=['recovery','balanced','intensive'];

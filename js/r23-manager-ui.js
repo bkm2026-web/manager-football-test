@@ -4796,7 +4796,8 @@ function managerDesk(s){
   const abroad=abroadOffers&&v.offers.some(o=>o.country);
   body='<h3>'+tr('Oferte · până la finalul campionatului','Offers · until league end')+'</h3>'+
    (v.offers.some(o=>o.country)?'<div class="job-plans">'+button('jobs-local',tr('Național','Domestic'),!abroad)+button('jobs-abroad',tr('Internațional','International'),abroad)+'</div>':'')+
-   notice(abroad?tr('Live 2D, transferuri directe, contracte și investiții.','Live 2D, direct transfers, contracts and investments.'):tr('Primul 11, tactică, Live 2D și administrarea clubului.','Starting XI, tactics, Live 2D and club management.'))+
+   (v.open?notice(tr('Interesul cluburilor','Club interest')+' '+v.interest+'/100 · '+tr('Reputație','Reputation')+' '+v.reputation+
+    (v.interest>v.reputation?' + '+(v.interest-v.reputation)+tr(' din trofee și promovări recente',' from recent trophies and promotions'):'')): '')+
    v.offers.filter(o=>!!o.country===abroad).map(r=>'<div class="job-row"><span>'+esc(r.name)+'<br><small>'+(r.country??s.country)+' · D'+(r.tier??s.tier)+' · '+(r.p?'#'+r.rank+' · '+r.pts+' '+tr('pct.','pts'):tr('Fără meciuri','No games yet'))+'</small></span>'+button('manager-sign',tr('Acceptă','Accept'),false,'data-club="'+esc(r.id)+'"')+'</div>').join('')+
    (!v.open?notice(tr('Ofertele se deschid între etapele ligii, fără negocieri în curs.','Offers open between league rounds with no pending talks.')):'')+
    (!job?advance()+button('manager-return',tr('Revino la ','Return to ')+C.user(s).name,true):v.open?resign:'');
