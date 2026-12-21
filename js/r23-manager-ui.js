@@ -604,7 +604,7 @@ function flowChoiceAvailable(s){
 function flowReceiptText(s){
  const r=flowReceipt;
  if(!r||r.state!==s||r.session!==session)return '';
- return r.count+'/'+r.target+' '+tr('etape salvate','rounds saved')+(r.stop==='season'?' · '+tr('Final S','Season end'):'');
+ return r.count+'/'+r.target+' '+tr('etape salvate','rounds saved')+(r.stop==='user'?' · '+tr('Oprit','Stopped'):r.stop==='season'?' · '+tr('Final S','Season end'):'');
 }
 function flowRoundChoices(){
  const label=tr('Număr de etape','Number of rounds');
@@ -632,28 +632,74 @@ function openCareerFlow(){
  d.querySelector('[data-market-days],[data-r23-act="market-talks"],[data-r23-act="career-flow-play"],[data-mfw-flow-count="1"]')?.focus({preventScroll:true});
  return true;
 }
+// FREE-03.2C7: derive the receipt from the committed state, never from a pending action.
+function savedRoundText(s,action){
+ if(action.type==='bye')return tr('Etapă liberă','Rest round');
+ if(action.type==='world-next')return tr('Calendar internațional','International calendar');
+ const cup=action.type==='cup-kickoff'?cupActive(s):null;
+ const m=cup?cup.match:s.match;
+ if(!m)return tr('Etapă salvată','Round saved');
+ const score=M.score(m);
+ const result=cup?.rounds?.at(-1)?.find(r=>r.home===m.home.id&&r.away===m.away.id);
+ const pens=result?.pen;
+ return m.home.name+'  '+score.join('–')+'  '+m.away.name+(pens?' · '+tr('pen. ','pens ')+pens.h+'–'+pens.a:'');
+}
+function flowProgress(dialog,target,requestStop){
+ if(!dialog)return null;
+ dialog.dataset.simulating='';
+ const view=document.createElement('section');
+ view.className='mfw-sim-view';
+ view.innerHTML=`<div><b id="mfw-sim-label" role="status"></b><button type="button" class="r23-btn" data-sim-stop>${tr('Oprește','Stop')}</button></div><progress max="${target}" value="0" aria-labelledby="mfw-sim-label"></progress><ol aria-live="polite"></ol>`;
+ dialog.append(view);
+ const bar=view.querySelector('progress'),label=view.querySelector('b'),list=view.querySelector('ol'),button=view.querySelector('button');
+ label.textContent=tr('Simulare','Simulating')+' · 0/'+target;
+ button.addEventListener('click',requestStop);
+ button.focus({preventScroll:true});
+ return {
+  stopping(){button.disabled=true;button.textContent=tr('Se oprește…','Stopping…');},
+  saved(count,text){
+   bar.value=count;label.textContent=tr('Etape salvate','Rounds saved')+' · '+count+'/'+target;
+   const row=document.createElement('li');row.textContent=text;list.prepend(row);list.scrollTop=0;
+  }
+ };
+}
+function flowHistory(s){
+ const r=flowReceipt;
+ if(!r||r.state!==s||r.session!==session||r.target===1||!r.results?.length)return '';
+ return `<details class="mfw-sim-history"><summary>${tr('Rezultate simulare','Simulation results')} · ${r.count}/${r.target}</summary><ol>${r.results.map(text=>`<li>${esc(text)}</li>`).join('')}</ol></details>`;
+}
 async function runCareerFlow(target,dialog){
  if(flowBusy||storageBusy||!current?.state||!flowChoiceAvailable(current.state)||![1,3,5,10].includes(target))return;
- const batch={},year=C.seasonNumber(current.state),activeSession=session,was=panel.inert;
- let count=0,steps=0,stop=null,failed=null;
- const status=dialog?.querySelector('[data-mfw-flow-status]'),cancel=e=>{if(flowBusy)e.preventDefault();};
+ const batch={},year=C.seasonNumber(current.state),activeSession=session,was=panel.inert,results=[];
+ let count=0,steps=0,stop=null,failed=null,requested=false,progress;
+ const requestStop=()=>{requested=true;progress?.stopping();};
+ const cancel=e=>{if(flowBusy){e.preventDefault();requestStop();}};
  let releaseFlow;flowIdle=new Promise(resolve=>{releaseFlow=resolve;});
  flowBusy=true;panel.inert=true;stopSpatialPlayback();
- dialog?.addEventListener('cancel',cancel);
- for(const el of dialog?.querySelectorAll('button,select,input')||[])el.disabled=true;
  try{
+  dialog?.addEventListener('cancel',cancel);
+  for(const el of dialog?.querySelectorAll('button,select,input')||[])el.disabled=true;
+  progress=flowProgress(dialog,target,requestStop);
+  let yieldNow=true,lastYield=0;
   while(count<target&&steps<64){
+   if(requested){stop='user';break;}
    if(activeSession!==session||C.seasonNumber(current.state)!==year)throw Error('conflict');
    const p=C.simulationStep(current.state);
    if(p.stop){stop=p.stop;break;}
    assertWritable();const expectedRaw=current.raw;
-   if(status)status.textContent=tr('Se simulează… ','Simulating… ')+count+'/'+target;
-   // Yield for the status paint; the panel and all choices remain locked.
-   await new Promise(resolve=>root.setTimeout(resolve,0));
+   // Yield on visible changes or a long transition, not every internal calendar action.
+   if(yieldNow||Date.now()-lastYield>=40){
+    await new Promise(resolve=>root.setTimeout(resolve,0));
+    lastYield=Date.now();
+    if(requested){stop='user';break;}
+   }
    assertWritable();if(activeSession!==session||current.raw!==expectedRaw)throw Error('conflict');
    current=await durable(()=>store.apply(expectedRaw,p.action,batch));
-   count+=p.count;steps++;
-   if(status)status.textContent=tr('Salvat: ','Saved: ')+count+'/'+target;
+   count+=p.count;steps++;yieldNow=!!p.count;
+   if(p.count){
+    const text=savedRoundText(current.state,p.action);
+    results.push(text);progress?.saved(count,text);
+   }
   }
   if(steps>=64&&count<target&&!stop)throw Error('command');
   if(!stop)stop=C.simulationStep(current.state).stop||null;
@@ -665,7 +711,7 @@ async function runCareerFlow(target,dialog){
   flowBusy=false;releaseFlow();
   if(!was&&(!root.mfCanPlay2915||root.mfCanPlay2915()))panel.inert=false;
   if(activeSession===session){
-   flowReceipt={session,state:current?.state,count,target,stop};compactOpen=null;draftPlan=null;draftSubs={};draftXI=null;draftDuties={};draftMarket={};draftYears={};tab='match';
+   flowReceipt={session,state:current?.state,count,target,stop,results};compactOpen=null;draftPlan=null;draftSubs={};draftXI=null;draftDuties={};draftMarket={};draftYears={};tab='match';
    render();panel.querySelector('.r2482-screen')?.focus({preventScroll:true});root.scrollTo(0,0);
   }
  }
@@ -1443,6 +1489,55 @@ function mountSpatial(s){const host=panel.querySelector('[data-mfw109-board]'),m
 }
 function spatialTick(now){spatialAnimation=0;const p=spatialPlayback;if(!p||!p.host.isConnected||!p.playing||document.hidden||panel.inert||stale){if(p){p.playing=false;p.chain=false;p.chainLabel?.();p.host.querySelector('[data-mfw109-play]').innerHTML=replayIcon('play');}return;}const delta=p.last?Math.min(100,now-p.last):0;p.last=now;p.elapsed+=delta*spatialSpeed/820;while(p.elapsed>=1&&p.i<p.frames.length-1){p.elapsed-=1;p.i++;}if(p.elapsed>=1){p.elapsed=1;p.playing=false;p.host.querySelector('[data-mfw109-play]').innerHTML=replayIcon('play');}if(now-p.lastPaint>=16||!p.playing){p.lastPaint=now;drawSpatial(p,p.elapsed);}if(p.playing)spatialAnimation=root.requestAnimationFrame(spatialTick);else if(p.showResult)p.showResult();else if(p.incident){if(!p.host.dataset.incident||p.chain)replayStopNotice(p);}else if(p.chain)spatialChain(p);}
 async function spatialChain(p){const s=current?.state,c=cupActive(s),m=c?.match||s?.match,t=m?M.minute(m):90;if(spatialPlayback!==p||!active||tab!=='match'||m!==p.m||t>=90||t===45||M.assistantAdvice(m)||document.hidden||panel.inert||stale||panel.querySelector('dialog[open]')||draftXI||draftPlan||Object.values(draftSubs).some(Boolean)||Object.keys(draftDuties).length){p.chain=false;p.chainLabel?.();return;}spatialPending={from:t,watch:spatialWatch,auto:true,chain:true};if(!await commit({type:c?'cup-advance':'advance',mode:'live'})){spatialPending=null;}}
+// FREE-03.2C7: draw in pitch coordinates. Body animation follows the recorded stride.
+function drawMatchPlayer(p,q,k,x,y,stride,heading,actor,receiver,size){
+ const ctx=p.ctx,keeper=q.role==='GK',own=k===p.userSide;
+ const cloth=keeper?(k==='home'?'#ffbd42':'#fb86bb'):p.palette[k];
+ const trim=own&&!keeper?p.trim:'#20394b',ink='#102530';
+ const skin=['#e5a678','#995738','#ffc599','#b87046'][q.slot%4];
+ ctx.save();ctx.translate(x,y);ctx.scale(size,size);
+ ctx.fillStyle='#071e24a6';ctx.beginPath();ctx.ellipse(2,17,14,4,0,0,Math.PI*2);ctx.fill();
+ if(actor||receiver){
+  ctx.beginPath();ctx.ellipse(0,14,19,8,0,0,Math.PI*2);
+  ctx.strokeStyle='#092a28';ctx.lineWidth=5;ctx.stroke();
+  ctx.strokeStyle=actor?'#ffdf57':'#9af3ff';ctx.lineWidth=2.8;ctx.stroke();
+  if(actor){
+   ctx.fillStyle='#ffe056';ctx.beginPath();ctx.moveTo(-6,-30);ctx.lineTo(6,-30);ctx.lineTo(0,-24);ctx.closePath();ctx.fill();
+  }
+ }
+ ctx.lineCap='round';ctx.lineJoin='round';
+ const line=(x1,y1,x2,y2,width,color)=>{
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+ };
+ for(const sign of [-1,1]){
+  const foot=sign*(5+stride*4),base=15+sign*stride*2;
+  line(sign*4,7,foot,base,6,ink);line(sign*4,8,foot,base,3.8,cloth);
+  line(foot,base,foot+2.5*heading,base,4,ink);
+  line(sign*9,-6,sign*14,2-sign*stride*5,6,ink);
+  line(sign*9,-6,sign*14,2-sign*stride*5,3.8,keeper?'#fff':skin);
+ }
+ ctx.fillStyle=ink;ctx.fillRect(-9,2,18,8);
+ line(-8,8,8,8,1.5,'#ffffff8c');
+ ctx.translate(0,-Math.abs(stride)*1.3);
+ ctx.beginPath();ctx.moveTo(-6,-13);ctx.lineTo(-13,-10);ctx.lineTo(-16,-4);ctx.lineTo(-10,-1);
+ ctx.lineTo(-9,5);ctx.lineTo(9,5);ctx.lineTo(10,-1);ctx.lineTo(16,-4);ctx.lineTo(13,-10);ctx.lineTo(6,-13);ctx.closePath();
+ ctx.fillStyle=cloth;ctx.fill();ctx.strokeStyle=ink;ctx.lineWidth=1.6;ctx.stroke();
+ ctx.save();ctx.clip();ctx.fillStyle=trim;
+ const pattern=own&&!keeper?p.kit?.pattern:'plain';
+ if(pattern==='vertical')ctx.fillRect(-4,-13,8,20);
+ if(pattern==='horizontal'){ctx.fillRect(-10,-8,20,5);ctx.fillRect(-10,1,20,3);}
+ if(pattern==='halves')ctx.fillRect(0,-13,12,20);
+ if(pattern==='sash')line(-10,5,10,-12,5,trim);
+ if(pattern==='chevron'){line(-10,-10,0,-4,4,trim);line(0,-4,10,-10,4,trim);}
+ ctx.fillStyle='#001d3844';ctx.fillRect(6,-10,4,16);
+ line(-12,-10,12,-10,1.6,'#ffffff96');ctx.restore();
+ ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.strokeStyle=ink;ctx.lineWidth=2.5;ctx.fillStyle='#fff';
+ const number=String(q.slot+1);ctx.strokeText(number,0,-2);ctx.fillText(number,0,-2);
+ ctx.beginPath();ctx.arc(heading,-16,5.6,0,Math.PI*2);ctx.fillStyle=skin;ctx.fill();ctx.strokeStyle=ink;ctx.lineWidth=1.5;ctx.stroke();
+ ctx.fillStyle=['#392d28','#28252a','#9d6337','#4c3227','#dbab60'][q.slot%5];ctx.beginPath();ctx.arc(heading,-17,5.1,Math.PI*.87,Math.PI*2.15);ctx.fill();
+ ctx.restore();
+}
 function drawSpatial(p,fraction){const {canvas,ctx,m,frames}=p,rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;const dpr=Math.min(1.75,root.devicePixelRatio||1),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}const scale=Math.min(w/1040,h/640),ox=(w-1040*scale)/2,oy=(h-640*scale)/2;ctx.setTransform(1,0,0,1,0,0);const surround=ctx.createLinearGradient(0,0,w,h);surround.addColorStop(0,'#193d32');surround.addColorStop(1,'#0c241f');ctx.fillStyle=surround;ctx.fillRect(0,0,w,h);ctx.setTransform(scale,0,0,scale,ox+20*scale,oy+20*scale);
  const grad=ctx.createLinearGradient(0,0,0,600);grad.addColorStop(0,'#236544');grad.addColorStop(.52,'#30794d');grad.addColorStop(1,'#225c40');ctx.fillStyle=grad;ctx.fillRect(0,0,1000,600);for(let i=0;i<10;i++){ctx.fillStyle=i%2?'#ffffff09':'#0a30110b';ctx.fillRect(i*100,0,100,600);}ctx.strokeStyle='#e2f5dfb8';ctx.lineWidth=2.4;ctx.lineJoin='round';ctx.strokeRect(12,12,976,576);ctx.beginPath();ctx.moveTo(500,12);ctx.lineTo(500,588);ctx.stroke();ctx.beginPath();ctx.arc(500,300,89,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#e2f5df';ctx.beginPath();ctx.arc(500,300,3.8,0,Math.PI*2);ctx.fill();for(const x of [12,823]){ctx.strokeRect(x,135,165,330);}ctx.strokeRect(12,225,55,150);ctx.strokeRect(933,225,55,150);/* Penalty arcs and corner marks are presentation only. */for(const [x,a,b] of [[118,-.86,.86],[882,Math.PI-.86,Math.PI+.86]]){ctx.beginPath();ctx.arc(x,300,89,a,b);ctx.stroke();}for(const [x,y,a] of [[12,12,0],[988,12,Math.PI/2],[988,588,Math.PI],[12,588,Math.PI*1.5]]){ctx.beginPath();ctx.arc(x,y,10,a,a+Math.PI/2);ctx.stroke();}for(const x of [118,882]){ctx.beginPath();ctx.arc(x,300,3.8,0,Math.PI*2);ctx.fill();}ctx.strokeStyle='#c9d8d1';ctx.lineWidth=2;ctx.strokeRect(-9,260,21,80);ctx.strokeRect(988,260,21,80);
  // Stadium surround with visible MFW advertising (not extra UI panels).
@@ -1459,7 +1554,18 @@ function drawSpatial(p,fraction){const {canvas,ctx,m,frames}=p,rect=canvas.getBo
  }
  if(!f){p.host.querySelector('[data-mfw109-frame]').textContent=tr('Nicio fază disponibilă','No recorded phase');p.host.querySelector('[data-mfw109-progress]').textContent='0/0';return;}
  const prev=frames[Math.max(0,p.i-1)],lerp=(a,b,t)=>a+(b-a)*t,move=Math.min(1,fraction*2);const ball=[lerp(f.from[0],f.to[0],fraction),lerp(f.from[1],f.to[1],fraction)];ctx.strokeStyle='#f2f8d285';ctx.lineWidth=2;ctx.setLineDash([7,9]);ctx.beginPath();ctx.moveTo(...f.from);ctx.lineTo(...f.to);ctx.stroke();ctx.setLineDash([]);
- for(const k of ['home','away'])for(const q of f.positions[k]){const old=prev.positions[k].find(x=>x.id===q.id);let x=old?lerp(old.at[0],q.at[0],move):q.at[0],y=old?lerp(old.at[1],q.at[1],move):q.at[1];if(q.id===f.actor&&f.kind==='dribble'&&f.ok){x=ball[0];y=ball[1];}if(q.id===f.defender&&!f.ok&&f.kind!=='shot'){x=lerp(x,f.to[0],fraction);y=lerp(y,f.to[1],fraction);}const active=q.id===f.actor||q.id===f.target;ctx.fillStyle='#0a251b66';ctx.beginPath();ctx.ellipse(x+2,y+12,15,5,0,0,Math.PI*2);ctx.fill();if(active){ctx.beginPath();ctx.strokeStyle='#142f26aa';ctx.lineWidth=5;ctx.arc(x,y,22,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.strokeStyle='#fff0a5';ctx.lineWidth=2.7;ctx.arc(x,y,22,0,Math.PI*2);ctx.stroke();}ctx.fillStyle=q.role==='GK'?(k==='home'?'#ffcb64':'#f09fc1'):p.palette[k];ctx.strokeStyle='#10251f';ctx.lineWidth=2;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(x-7,y-15);ctx.lineTo(x-14,y-11);ctx.lineTo(x-19,y-3);ctx.lineTo(x-12,y+2);ctx.lineTo(x-10,y-1);ctx.lineTo(x-10,y+14);ctx.lineTo(x+10,y+14);ctx.lineTo(x+10,y-1);ctx.lineTo(x+12,y+2);ctx.lineTo(x+19,y-3);ctx.lineTo(x+14,y-11);ctx.lineTo(x+7,y-15);ctx.quadraticCurveTo(x,y-8,x-7,y-15);ctx.closePath();ctx.fill();ctx.stroke();if(k===p.userSide&&q.role!=='GK'&&p.kit&&p.kit.pattern!=='plain'){ctx.save();ctx.clip();ctx.fillStyle=p.trim;ctx.strokeStyle=p.trim;ctx.lineWidth=5;const pattern=p.kit.pattern;if(pattern==='vertical')ctx.fillRect(x-4,y-15,8,30);else if(pattern==='horizontal'){ctx.fillRect(x-13,y-5,26,6);ctx.fillRect(x-13,y+7,26,3);}else if(pattern==='halves')ctx.fillRect(x,y-15,20,30);else{ctx.beginPath();ctx.moveTo(x-15,y+(pattern==='sash'?12:-10));if(pattern==='chevron')ctx.lineTo(x,y+3);ctx.lineTo(x+15,y-10);ctx.stroke();}ctx.restore();}/* Subtle seams, retaining actual kit colors. */ctx.beginPath();ctx.strokeStyle='#ffffff65';ctx.lineWidth=1.5;ctx.moveTo(x-13,y-9);ctx.lineTo(x-7,y-12);ctx.moveTo(x+13,y-9);ctx.lineTo(x+7,y-12);ctx.stroke();ctx.fillStyle='#f7fbf9';ctx.font='bold 13px system-ui';ctx.strokeStyle='#10251f';ctx.lineWidth=2.8;ctx.textAlign='center';ctx.strokeText(String(q.slot+1),x,y+7);ctx.fillText(String(q.slot+1),x,y+7);}
+ const figures=[],size=Math.max(.94,Math.min(1.34,17/(42*scale/dpr)));
+ for(const k of ['home','away'])for(const q of f.positions[k]){const old=prev.positions[k].find(x=>x.id===q.id);let x=old?lerp(old.at[0],q.at[0],move):q.at[0],y=old?lerp(old.at[1],q.at[1],move):q.at[1];if(q.id===f.actor&&f.kind==='dribble'&&f.ok){x=ball[0];y=ball[1]-14*size;}if(q.id===f.defender&&!f.ok&&f.kind!=='shot'){x=lerp(x,f.to[0],fraction);y=lerp(y,f.to[1],fraction);}
+  const dx=old?q.at[0]-old.at[0]:0,dy=old?q.at[1]-old.at[1]:0;
+  const running=q.id===f.actor&&f.kind==='dribble'&&f.ok;
+  const distance=running?Math.hypot(f.to[0]-f.from[0],f.to[1]-f.from[1]):Math.hypot(dx,dy);
+  const duration=running?fraction:move;
+  const stride=Math.min(1,distance/24)*Math.sin(duration*Math.PI*2);
+  const heading=Math.abs(dx)>5?Math.sign(dx):k==='home'?1:-1;
+  figures.push({q,k,x,y,stride,heading,order:q.id===f.actor?2:q.id===f.target?1:0});
+ }
+ figures.sort((a,b)=>a.order-b.order||a.y-b.y);
+ for(const v of figures)drawMatchPlayer(p,v.q,v.k,v.x,v.y,v.stride,v.heading,v.order===2,v.order===1,size);
  ctx.fillStyle='#15231e';ctx.beginPath();ctx.ellipse(ball[0]+2,ball[1]+4,6,3,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.strokeStyle='#172822';ctx.lineWidth=2;ctx.beginPath();ctx.arc(ball[0],ball[1],6.5,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#263a33';ctx.beginPath();ctx.arc(ball[0],ball[1],2,0,Math.PI*2);ctx.fill();
  if(p.host.dataset.incident)return;
  const label=f.kind==='shot'?(f.outcome==='goal'?tr('GOL','GOAL'):f.outcome==='save'?tr('Parat','Saved'):tr('Pe lângă','Wide')):f.kind==='dribble'?(f.ok?tr('Dribling','Dribble'):tr('Deposedat','Tackled')):f.ok?tr('Pasă','Pass'):tr('Intercepție','Interception');const action=p.host.querySelector('[data-mfw109-frame]'),out=p.host.querySelector('[data-mfw109-result]'),progress=p.host.querySelector('[data-mfw109-progress]');const info=`${f.minute}′ · ${p.names[f.actor]||''} · ${label}`;if(action.textContent!==info)action.textContent=info;const tally=f.score.slice();if(f.outcome==='goal'&&fraction>=.85)tally[f.side==='home'?0:1]++;const sc=tally.join(' – '),counter=`${p.i+1}/${frames.length}`;if(out.textContent!==sc)out.textContent=sc;if(progress.textContent!==counter)progress.textContent=counter;
@@ -2913,6 +3019,8 @@ function compactLayout(){
     const snapshot=controls.querySelector(':scope > [data-ax01-snapshot]');
     if(next&&snapshot){
      snapshot.after(next);
+     const history=flowHistory(current.state);
+     if(history)next.insertAdjacentHTML('afterend',history);
      controls.classList.add('mfw-ft-controls');
      label.remove();
     }
@@ -3398,7 +3506,10 @@ function readView(s,name,params={}){
  const value=get(name,params);cached.values.set(key,JSON.stringify(value));return value;
 }
 function render(){if(!active||flowBusy)return;const previous=paintReads;paintReads={state:current?.state,values:new Map(),batch:tab==='club'||tab==='squad',reader:null};try{return renderPanel();}finally{paintReads=previous;}}
-function renderPanel(){if(!active)return;stopSpatialPlayback();const activeFocus=document.activeElement,focused=activeFocus?.matches('.r251031-picker-trigger')?activeFocus.previousElementSibling:activeFocus;nativeTacticsFocus=focused&&panel.contains(focused)?focused.matches('[data-r23-formation]')?'formation':focused.matches('[data-r23-xi]')?focused.dataset.r23Xi:null:null;root.MFWWorkspace?.rememberScroll(panel);ax15CaptureList();const oldTab=panel.querySelector('.r2482-screen')?.dataset.r2482Screen;const oldYouth=oldTab===tab&&tab==='club'?panel.querySelector('.mfw-rule3-player-scroll'):null;const youthScroll=oldYouth?.scrollTop||0;const youthOpen=new Set([...(oldYouth?.querySelectorAll('[data-mfw-rule3-player][open]')||[])].map(e=>e.dataset.mfwRule3Player));const openedProfiles=new Set([...panel.querySelectorAll('[data-r24104-profile][open]')].map(e=>e.dataset.r24104Profile));const openedTraining=new Set([...panel.querySelectorAll('[data-r24-player][open]')].map(e=>e.dataset.r24Player));const inboxOpen=panel.querySelector('[data-r247d-inbox] details')?.open;const xiOpen=panel.querySelector(".r23-xi-details")?.open,subOpen=panel.querySelector(".r23-sub-details")?.open;const s=current?.state;const err=error?`<p role="alert" class="r23-error">${esc(error())}</p>`:'';let content='';if(loadFailed){content=notice(tr('Nu se creează o altă carieră peste o salvare indisponibilă. Poți exporta copia brută dacă este citibilă.','No new career will overwrite an unavailable save. You can export the raw copy if it can be read.'))+(current?.raw!==null?button('export',tr('Exportă copia brută','Export raw copy'))+manageSave(true):'');}else if(!s){content=tab==='manage'?restoreView():founderView();}else{const u=C.user(s),heading=tab==='manage'?`<div class="r23-identity">${crest(u.name,s.color,true,s.identity)}<div><h1>${esc(u.name)}</h1><small>${esc(s.manager)} · ${esc(countryLabel(countryOf(s)))}</small></div></div>`:careerHeader(s);const tabs=navigation(s);let body='';if(tab==='manage')body='';else if(tab==='home')body=dashboard(s);else if(tab==='finance')body=financesView(s);else if(tab==='messages')body=messagesPanel(s);else if(tab==='squad')body=sectionLinks([['r24101-players',tr('Jucători','Players')],...(s.squad?[['r24101-training',tr('Antrenament','Training')]]:[]),...(s.clubBasic?[['r24101-tools',tr('Căpitan și delegare','Captain & delegation')]]:[])])+squad(s)+managerTools(s);else if(tab==='market')body=marketPanel(s);else if(tab==='table'&&s.competitionBasic)body=competitionCenter(s);else if(tab==='table')body=sectionLinks([['r24101-table',tr('Clasament','Table')],['r24101-calendar',tr('Calendar','Schedule')],['r24106-history',tr('Istoric','History')],...(s.competitionBasic?[['r24106-explore',tr('Explorează','Explore')]]:[]),...(s.marketTerms?[['r24101-registration',tr('Înscrieri','Registration')]]:[])])+table(s)+calendarPanel(s)+cupBoard(s)+registrationPanel(s)+history(s)+cupHistory(s)+competitionExplorer(s);else if(tab==='club')body=clubPanel(s);else if(cupActive(s))body=cupPanel(s);else if(s.phase==='ready')body=ready(s);else if(['live','half'].includes(s.phase))body=live(s);else if(s.phase==='report')body=report(s,button('next',C.marketTime(s)?tr('Alege ziua','Choose day'):careerProgress(s).label,true,'data-mfw-progress-primary'))+(s.match?matchFeedback(s):'')+status(s);else body=seasonEnd(s);if(tab==='match')body=basicUpgrade(s)+body+((s.phase!=='ready'||cupActive(s))?managerBriefing(s):'');content=tab==='manage'?manageSave(false):`<div class="r2482-shell r24130-shell" data-mfw-visual="1" data-mfw-visual-section="${tab}">${heading}${tabs}<div class="r2482-screen" tabindex="-1" data-r2482-screen="${tab}">${body}</div><div class="r23-footer">${button('export',tr('Exportă cariera','Export career'))}</div>${careerFlowMarkup(s)}</div>`;}
+function renderPanel(){if(!active)return;stopSpatialPlayback();const activeFocus=document.activeElement,focused=activeFocus?.matches('.r251031-picker-trigger')?activeFocus.previousElementSibling:activeFocus;nativeTacticsFocus=focused&&panel.contains(focused)?focused.matches('[data-r23-formation]')?'formation':focused.matches('[data-r23-xi]')?focused.dataset.r23Xi:null:null;root.MFWWorkspace?.rememberScroll(panel);ax15CaptureList();const oldTab=panel.querySelector('.r2482-screen')?.dataset.r2482Screen;const oldYouth=oldTab===tab&&tab==='club'?panel.querySelector('.mfw-rule3-player-scroll'):null;const youthScroll=oldYouth?.scrollTop||0;const youthOpen=new Set([...(oldYouth?.querySelectorAll('[data-mfw-rule3-player][open]')||[])].map(e=>e.dataset.mfwRule3Player));const openedProfiles=new Set([...panel.querySelectorAll('[data-r24104-profile][open]')].map(e=>e.dataset.r24104Profile));const openedTraining=new Set([...panel.querySelectorAll('[data-r24-player][open]')].map(e=>e.dataset.r24Player));const inboxOpen=panel.querySelector('[data-r247d-inbox] details')?.open;const xiOpen=panel.querySelector(".r23-xi-details")?.open,subOpen=panel.querySelector(".r23-sub-details")?.open;const s=current?.state;const err=error?`<p role="alert" class="r23-error">${esc(error())}</p>`:'';let content='';if(loadFailed){content=notice(tr('Nu se creează o altă carieră peste o salvare indisponibilă. Poți exporta copia brută dacă este citibilă.','No new career will overwrite an unavailable save. You can export the raw copy if it can be read.'))+(current?.raw!==null?button('export',tr('Exportă copia brută','Export raw copy'))+manageSave(true):'');}else if(!s){content=tab==='manage'?restoreView():founderView();}else{const u=C.user(s),heading=tab==='manage'?`<div class="r23-identity">${crest(u.name,s.color,true,s.identity)}<div><h1>${esc(u.name)}</h1><small>${esc(s.manager)} · ${esc(countryLabel(countryOf(s)))}</small></div></div>`:careerHeader(s);const tabs=navigation(s);let body='';if(tab==='manage')body='';else if(tab==='home')body=dashboard(s);else if(tab==='finance')body=financesView(s);else if(tab==='messages')body=messagesPanel(s);else if(tab==='squad')body=sectionLinks([['r24101-players',tr('Jucători','Players')],...(s.squad?[['r24101-training',tr('Antrenament','Training')]]:[]),...(s.clubBasic?[['r24101-tools',tr('Căpitan și delegare','Captain & delegation')]]:[])])+squad(s)+managerTools(s);else if(tab==='market')body=marketPanel(s);else if(tab==='table'&&s.competitionBasic)body=competitionCenter(s);else if(tab==='table')body=sectionLinks([['r24101-table',tr('Clasament','Table')],['r24101-calendar',tr('Calendar','Schedule')],['r24106-history',tr('Istoric','History')],...(s.competitionBasic?[['r24106-explore',tr('Explorează','Explore')]]:[]),...(s.marketTerms?[['r24101-registration',tr('Înscrieri','Registration')]]:[])])+table(s)+calendarPanel(s)+cupBoard(s)+registrationPanel(s)+history(s)+cupHistory(s)+competitionExplorer(s);else if(tab==='club')body=clubPanel(s);else if(cupActive(s))body=cupPanel(s);else if(s.phase==='ready')body=ready(s);else if(['live','half'].includes(s.phase))body=live(s);else if(s.phase==='report')body=report(s,button('next',C.marketTime(s)?tr('Alege ziua','Choose day'):careerProgress(s).label,true,'data-mfw-progress-primary'))+(s.match?matchFeedback(s):'')+status(s);else body=seasonEnd(s);if(tab==='match'){
+ const match=cupActive(s)?.match||s.match;
+ const finalBoard=match?.spatialVersion===1&&M.minute(match)===90;
+ body=basicUpgrade(s)+body+(finalBoard?'':flowHistory(s))+((s.phase!=='ready'||cupActive(s))?managerBriefing(s):'');}content=tab==='manage'?manageSave(false):`<div class="r2482-shell r24130-shell" data-mfw-visual="1" data-mfw-visual-section="${tab}">${heading}${tabs}<div class="r2482-screen" tabindex="-1" data-r2482-screen="${tab}">${body}</div><div class="r23-footer">${button('export',tr('Exportă cariera','Export career'))}</div>${careerFlowMarkup(s)}</div>`;}
  document.body.classList.toggle('r2411-founding',!s&&!loadFailed&&tab!=='manage');panel.classList.toggle('r2411-founding',!s&&!loadFailed&&tab!=='manage');panel.classList.toggle('r2482-career',!!s&&!loadFailed&&tab!=='manage');panel.innerHTML=`${s&&!loadFailed&&tab!=='manage'?'':`<div class="r23-top">${button('close',tr('← Meniu principal','← Main menu'))}<span class="r2482-brand"><span class="r251042-full-brand">${esc(BRAND)}</span><small>${tr('CARIERA','CAREER')} ${slotId}</small></span></div>`}${err}${content}`;if(inboxOpen&&panel.querySelector('[data-r247d-inbox] details'))panel.querySelector('[data-r247d-inbox] details').open=true;if(xiOpen&&panel.querySelector(".r23-xi-details"))panel.querySelector(".r23-xi-details").open=true;if(subOpen&&panel.querySelector(".r23-sub-details"))panel.querySelector(".r23-sub-details").open=true;for(const d of panel.querySelectorAll('[data-r24104-profile]'))if(openedProfiles.has(d.dataset.r24104Profile))d.open=true;for(const d of panel.querySelectorAll('[data-r24-player]'))if(openedTraining.has(d.dataset.r24Player))d.open=true;syncMatchDraft();automaticAdvancedUI(s);compactLayout();nativeShell();compactSelectors();root.MFWWorkspace?.enhance(panel);root.MFWAdaptive?.applyPanel(panel);reopenCompact();cpxShowDecisionReceipt();if(tab==='match')mountSpatial(s);else spatialPending=null;ax15RestoreList();if(oldYouth){const list=panel.querySelector('.mfw-rule3-player-scroll');if(list){for(const d of list.querySelectorAll('[data-mfw-rule3-player]'))if(youthOpen.has(d.dataset.mfwRule3Player))d.open=true;list.scrollTop=youthScroll;}}
 }
 async function open(id,section='home'){if(storageBusy||active||!storageReady)return;assistantChoice='auto';competitionCenterState=competitionHome();root.MFWWorkspace?.reset();nativeHistory=[];compactOpen=null;compactTabs.clear();nativeTactics.clear();nativeTacticsFocus=null;ax15ListPositions.clear();slotId=id;trxHeaderOrders.clear();store=L.forCurrentSlot(adapter,id);session++;founder=newFounder();founderStep='identity';kitEditor='home';panel.innerHTML='';load();active=true;if(section!=='manage')await ensureAdvanced();tab=section==='home'?resumeTab(current?.state):section;draftPlan=null;draftSubs={};draftXI=null;draftDuties={};draftMarket={};draftYears={};marketFilter='all';marketView='all';scoutClub=null;scoutRole='all';marketSort='gain';ax05Goal='all';squadFilter='all';squadSort='position';calendarAll=false;exploreCountry=null;exploreSeason=null;exploreTier=null;document.body.classList.add('r23-active');panel.hidden=false;document.querySelector('.skipGameContent')?.setAttribute('href','#r23-panel');render();panel.focus();root.scrollTo(0,0);}

@@ -3931,3 +3931,20 @@ html:root body.mf-manager-only dialog.r251032-global-picker[data-r251041-select]
  html:root body.mf-manager-only #r23-panel dialog.r251031-picker.mfw-live-options[open]{padding:6px!important;gap:4px!important}
  html:root body.mf-manager-only #r23-panel dialog.r251031-picker.mfw-live-options .r251031-picker-grid button.r251031-option{min-height:36px!important}
 }
+
+/* FREE-03.2C7 — keep Stop reachable while the career is locked for writing. */
+html:root body.mf-manager-only #r23-panel dialog.mfw-flow-dialog[data-simulating][open]{
+ display:grid!important;grid-template-rows:auto minmax(0,1fr)!important;gap:8px!important;width:min(94vw,620px)!important;height:auto!important;max-height:92dvh!important;overflow:hidden!important;pointer-events:auto!important
+}
+html:root body.mf-manager-only #r23-panel dialog[data-simulating] :is(.mfw-flow-options,.mfw-flow-note,.mfw-flow-status,header button,header p,header b){display:none!important}
+html:root body.mf-manager-only #r23-panel .mfw-sim-view{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:8px;min-height:0;min-width:0;font-size:clamp(12px,1.7vw,16px);font-variant-numeric:tabular-nums}
+html:root body.mf-manager-only #r23-panel .mfw-sim-view>div{display:flex;justify-content:space-between;align-items:center;gap:6px}
+html:root body.mf-manager-only #r23-panel .mfw-sim-view button[data-sim-stop]{width:auto!important;min-height:36px!important;border-radius:10px!important;padding:4px 14px!important;background:#793e33!important;color:#fff4ea!important;border:1px solid #d88d71!important;pointer-events:auto!important}
+html:root body.mf-manager-only #r23-panel .mfw-sim-view progress{width:100%;height:10px;accent-color:#58cd98;border:0;border-radius:8px;overflow:hidden}
+html:root body.mf-manager-only #r23-panel .mfw-sim-view progress::-webkit-progress-bar{background:#67877b40}
+html:root body.mf-manager-only #r23-panel .mfw-sim-view progress::-webkit-progress-value{background:#58cd98}
+html:root body.mf-manager-only #r23-panel :is(.mfw-sim-view,.mfw-sim-history) ol{min-height:0;max-height:44dvh;margin:0;padding:0 6px;list-style:none;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+html:root body.mf-manager-only #r23-panel :is(.mfw-sim-view,.mfw-sim-history) li{padding:7px 2px;border-bottom:1px solid #91ad9e42;line-height:1.25;overflow-wrap:anywhere}
+html:root body.mf-manager-only #r23-panel .mfw-sim-view li:first-child{font-weight:750;background:#62c69718}
+html:root body.mf-manager-only #r23-panel .mfw-sim-history{flex:none;font-size:clamp(11px,1.4vw,14px)}
+html:root body.mf-manager-only #r23-panel .mfw-sim-history summary{cursor:pointer;padding:7px 4px;font-weight:700}
