@@ -725,7 +725,7 @@ function hostContracts(s,id,players){
 }
 function syncHostBooks(s){
  const x=state(s),job=s.coaching?.current;
- if(job?.country)(x.hostBooks??={})[job.club]??={opened:B.clock(s).day,contracts:{}};
+ if(job?.country&&foreign(s,job.club))(x.hostBooks??={})[job.club]??={opened:B.clock(s).day,contracts:{}};
  for(const [id,b] of Object.entries(x?.hostBooks??{}))b.contracts=hostContracts(s,id,resolveClub(s,id).players);
 }
 function hostProjection(s,id,tier,clubs,day,payroll){

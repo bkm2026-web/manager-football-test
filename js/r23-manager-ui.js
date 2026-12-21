@@ -3978,6 +3978,7 @@ function decisionTitle(a){
  if(a.type==='manager-trade')return tr('Confirmă schimbul','Confirm exchange');
  if(a.type==='manager-invest')return tr('Confirmă investiția','Confirm investment');
  if(a.type==='manager-renew')return tr('Prelungește contractul','Extend contract');
+ if(a.type==='manager-extend')return tr('Contract de manager','Manager contract');
  if(a.type==='manager-sign')return tr('Acceptă oferta','Accept offer');
  if(a.type==='manager-resign')return tr('Demisie','Resign');
  if(a.task==='campus')return tr('Delegare campus','Delegate campus');
@@ -4602,19 +4603,33 @@ async function officeControl(a,b){
 }
 let abroadOffers=false;
 function managerDesk(s){
- const v=C.managerJobs(s),job=v.current,id=job?.club;
+ const v=C.managerJobs(s),job=v.current,id=job?.club,extension=s.coaching?.extension;
  const name=k=>v.rows.find(t=>t.id===k)?.name||'—';
  const fixture=(v.host?.next??s.schedule[s.round])?.find(f=>[f.home,f.away].includes(id));
  const recent=id||v.history.at(-1)?.club;
  const last=(v.host?v.host.last:s.results.at(-1))?.find(f=>[f.home,f.away].includes(recent));
  const record=r=>r.w+' / '+r.d+' / '+r.l;
  const standing=v.rows.findIndex(t=>t.id===id);
- const summary=job?esc(job.name)+' · '+(job.country??s.country)+' D'+(job.tier??s.tier)+' · '+(v.rows[standing]?.p?'#'+(standing+1):'—'):tr('Fără contract','Free agent');
+ const summary=job?esc(job.name)+' · '+(job.country??s.country)+' D'+(job.tier??s.tier)+' · '+(v.rows[standing]?.p?'#'+(standing+1):'—')+(job.through?tr(' · până în S',' · through S')+job.through:''):extension?esc(extension.name):tr('Fără contract','Free agent');
  const head='<header>'+button(job&&!v.external?'manager-back':'close',job&&!v.external?tr('← Club','← Club'):tr('← Meniu','← Menu'))+'<div><b>'+esc(s.manager)+' · S'+C.seasonNumber(s)+'</b><br>'+summary+'</div><strong>'+tr('Reputație','Reputation')+' '+v.reputation+'/100</strong></header>';
  const resign=button('manager-resign',tr('Demisie','Resign'));
  const history='<h3>'+tr('Mandate · V / E / Î','Appointments · W / D / L')+'</h3>'+[...(job?[job]:[]),...v.history.slice().reverse()].map(r=>'<div class="job-row"><span>'+esc(r.name)+'<br><small>'+(r.country?r.country+' · D'+r.tier+' · ':'')+'S'+r.season+' · '+tr('Etapa','Round')+' '+(r.round+1)+(r===job?' · '+tr('Activ','Active'):' → S'+r.endSeason+' · '+r.endRound)+'</small></span><b>'+record(r)+'</b></div>').join('');
+ const advance=()=>{
+  const step=C.simulationStep(s);
+  return step.stop==='season'?button('manager-season',tr('Începe sezonul următor','Start next season'),true):
+   step.action?button('manager-step',tr('Continuă calendarul','Advance calendar'),true):'';
+ };
  let body;
- if(v.external){
+ if(extension){
+  const e=extension,signed=e.through>e.season;
+  const choose=(n,label)=>button('manager-extend',label,n===1,'data-years="'+n+'"');
+  body='<h3>'+esc(e.name)+' · '+(e.country??s.country)+' D'+e.tier+'</h3>'+
+   '<p>'+tr('Sezon încheiat · V / E / Î ','Season complete · W / D / L ')+record(e)+'</p>'+
+   (signed?notice(tr('Contract până la finalul sezonului ','Contract through season ')+e.through)+advance():
+    '<b>'+tr('Prelungește mandatul','Extend appointment')+'</b><div class="job-plans">'+[1,2,3].map(n=>choose(n,'+'+n+tr(n===1?' sezon':' sezoane',n===1?' season':' seasons'))).join('')+'</div>')+
+   choose(0,signed?tr('Demisie','Resign'):tr('Caută alte oferte','Explore other offers'))+
+   button('manager-return',tr('Revino la ','Return to ')+C.user(s).name);
+ }else if(v.external){
   const squad=C.managerSquad(s);
   const changes=squad.changed.map(id=>squad.players.find(p=>p.id===id)?.name||tr('Jucător plecat','Departed player'));
   const step=C.simulationStep(s).action;
@@ -4636,7 +4651,7 @@ function managerDesk(s){
    notice(abroad?tr('Live 2D, transferuri directe, contracte și investiții.','Live 2D, direct transfers, contracts and investments.'):tr('Primul 11, tactică, Live 2D și administrarea clubului.','Starting XI, tactics, Live 2D and club management.'))+
    v.offers.filter(o=>!!o.country===abroad).map(r=>'<div class="job-row"><span>'+esc(r.name)+'<br><small>'+(r.country??s.country)+' · D'+(r.tier??s.tier)+' · '+(r.p?'#'+r.rank+' · '+r.pts+' '+tr('pct.','pts'):tr('Fără meciuri','No games yet'))+'</small></span>'+button('manager-sign',tr('Acceptă','Accept'),false,'data-club="'+esc(r.id)+'"')+'</div>').join('')+
    (!v.open?notice(tr('Ofertele se deschid între etapele ligii, fără negocieri în curs.','Offers open between league rounds with no pending talks.')):'')+
-   (!job?button('manager-return',tr('Revino la ','Return to ')+C.user(s).name,true):v.open?resign:'');
+   (!job?advance()+button('manager-return',tr('Revino la ','Return to ')+C.user(s).name,true):v.open?resign:'');
  }
  return '<section class="mfw-jobs">'+head+'<div class="r23-card">'+body+'</div><div class="r23-card">'+history+'</div></section>';
 }
@@ -4810,9 +4825,18 @@ panel.addEventListener('click',async e=>{const b=e.target.closest('[data-r23-act
   compactOpen=null;tab=a==='manager-open'?'manager':'club';render();return;
  }
  if(a==='jobs-local'||a==='jobs-abroad'){abroadOffers=a==='jobs-abroad';render();return;}
+ if(a==='manager-extend'){
+  const e=current.state.coaching?.extension,years=Number(b.dataset.years);
+  if(e)await commit({type:a,club:e.club,season:e.season,years},!years&&e.through>e.season?tr('Renunți la contract?','Leave this contract?'):undefined);
+  return;
+ }
+ if(a==='manager-season'){
+  if(C.simulationStep(current.state).stop==='season'&&await commit({type:'season'})){tab='manager';render();}
+  return;
+ }
  if(a==='manager-step'){
   const step=C.simulationStep(current.state).action;
-  if(step&&C.managerJobs(current.state).external)await commit(step);
+  if(step&&current.state.coaching&&current.state.coaching.current?.club!==C.USER)await commit(step);
   return;
  }
  if(a==='manager-plan'){if(current.state.coaching?.current?.plan!==b.dataset.plan)await commit({type:a,plan:b.dataset.plan});return;}
@@ -4820,7 +4844,7 @@ panel.addEventListener('click',async e=>{const b=e.target.closest('[data-r23-act
   const offer=C.managerJobs(current.state).offers.find(t=>t.id===b.dataset.club);
   if(a==='manager-sign'&&!offer)return;
   const question=offer?tr('Preiei până la finalul campionatului echipa ','Take charge until league end at ')+offer.name+'?':
-   a==='manager-resign'?tr('Închei mandatul acum? Poți reveni la clubul fondat.','End this appointment now? You can return to your founding club.'):null;
+   a==='manager-return'&&current.state.coaching?.extension?tr('Renunți la mandat și revii la clubul fondat?','Leave and return to your founding club?'):a==='manager-resign'?tr('Închei mandatul acum? Poți reveni la clubul fondat.','End this appointment now? You can return to your founding club.'):null;
   if(await commit(offer?{type:a,club:offer.id}:{type:a},question)){
    compactOpen=null;tab=a==='manager-return'?'home':'manager';render();
   }
