@@ -1908,6 +1908,12 @@ function delegatedInvestment(s){
  return updated;
 }
 function managementCommand(s,a){const q=s.managementBasic;if(a.type==='enable-management'){enableManagement(s);return;}if(!q)throw Error('managementBoundary');
+ if(a.type==='management-read-all'){
+  if(!managementIdle(s))throw Error('managementBoundary');
+  if(!q.inbox.some(m=>!m.read))throw Error('managementMessage');
+  for(const m of q.inbox)m.read=true;
+  return;
+ }
  if(a.type==='management-read'){if(!managementIdle(s)||typeof a.read!=='boolean')throw Error('managementBoundary');const m=q.inbox.find(x=>x.id===a.id);if(!m||m.read===a.read)throw Error('managementMessage');m.read=a.read;return;}
  if(!managementBoundary(s))throw Error('managementBoundary');
  if(a.type==='management-captain'){if(a.id!==null&&!user(s).players.some(p=>p.id===a.id))throw Error('managementCaptain');q.captain=a.id;return;}
@@ -2187,7 +2193,7 @@ function runCommand(input,action,currentPolicy,decoded,actor='manager'){
  }
  // UAT11/12: league advance or opening national Super Cup; historical post-league cup replay must remain exact.
  if(currentPolicy&&((['start','kickoff','bye'].includes(a.type)&&s.phase==='ready'&&!s.world?.current)||(a.type==='cup-kickoff'&&s.phase==='ready'&&s.round===0&&s.world?.current?.kind==='national-super'&&s.world.current.status==='ready')))H.ensureSponsor(s);
- if(['market-propose','market-counter','market-cancel'].includes(a.type)){T.evolutionCommand(s,a);}else if(a.type==='academy-training'||a.type==='academy-lineup'){youthCommand(s,a);}else if(a.type==='advanced-enable'){activateAdvanced(s);}else if(a.type==='world-enable'){D.enableWorld(s);}else if(['scout-enable','scout-order'].includes(a.type)){T.scoutCommand(s,a);}else if(a.type==='market-advanced-enable'){T.enableNegotiation(s);}else if(a.type==='match-engine-enable'){if(!matchEngineBoundary(s))throw Error('matchEngine');s.matchEngineVersion=1;}else if(['academy-start','academy-promote'].includes(a.type))academyCommand(s,a);else if(a.type==='enable-registration')B.enableRegistration(s);else if(a.type==='registration-set')B.registrationCommand(s,a);else if(a.type==='enable-terms')T.enableTerms(s);else if(a.type==='enable-roster')T.enableRoster(s);else if(a.type==='enable-management'||['management-captain','management-delegate','management-read','management-scout'].includes(a.type))managementCommand(s,a);
+ if(['market-propose','market-counter','market-cancel'].includes(a.type)){T.evolutionCommand(s,a);}else if(a.type==='academy-training'||a.type==='academy-lineup'){youthCommand(s,a);}else if(a.type==='advanced-enable'){activateAdvanced(s);}else if(a.type==='world-enable'){D.enableWorld(s);}else if(['scout-enable','scout-order'].includes(a.type)){T.scoutCommand(s,a);}else if(a.type==='market-advanced-enable'){T.enableNegotiation(s);}else if(a.type==='match-engine-enable'){if(!matchEngineBoundary(s))throw Error('matchEngine');s.matchEngineVersion=1;}else if(['academy-start','academy-promote'].includes(a.type))academyCommand(s,a);else if(a.type==='enable-registration')B.enableRegistration(s);else if(a.type==='registration-set')B.registrationCommand(s,a);else if(a.type==='enable-terms')T.enableTerms(s);else if(a.type==='enable-roster')T.enableRoster(s);else if(a.type==='enable-management'||['management-captain','management-delegate','management-read','management-read-all','management-scout'].includes(a.type))managementCommand(s,a);
  else if(typeof a.type==='string'&&a.type.startsWith('cup-'))cupCommand(s,a);
  else if(a.type==='enable-basic'){B.enable(s);}
  else if(a.type==='enable-finance'){enableFinance(s);}
