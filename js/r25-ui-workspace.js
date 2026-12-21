@@ -290,7 +290,17 @@
    const d=wrapper.querySelector(':scope > dialog.r24112-dialog'),trigger=wrapper.querySelector(':scope > .r24112-open'),content=d?.querySelector(':scope > .r24112-dialog-content');
    if(d&&trigger&&content){wrapper.classList.remove('r23-card','r24112-launcher');wrapper.classList.add('r251041-inline-content');trigger.hidden=true;d.classList.add('r251041-inline-stub');d.hidden=true;wrapper.append(...content.childNodes);inline.push([d,ids.get(wrapper)||ids.get(opponent),wrapper]);}
    if(wrapper===team)wrapper.classList.add('mfw-prep-team-host');
-   else if(wrapper===tactics){const advanced=wrapper.querySelector(':scope > [data-r254-tactics]');if(advanced?.querySelector('[data-r23-plan]')){const detail=document.createElement('details'),label=document.createElement('summary');detail.className='mfw-prep-advanced';label.textContent=tr('Setări tactice avansate','Advanced tactical settings');advanced.before(detail);detail.append(label,advanced);}}
+   else if(wrapper===tactics){
+    const advanced=wrapper.querySelector(':scope > [data-r254-tactics]');
+    if(advanced?.querySelector('[data-r23-plan]')){
+     const tips=wrapper.querySelectorAll(':scope > .r23-note,:scope > [data-r254-tactics] > .r23-note');
+     if(tips.length){
+      const help=document.createElement('details'),label=document.createElement('summary');
+      label.textContent=tr('Cum influențează tactica jocul','How tactics affect play');
+      help.className='mfw-tactic-help';help.append(label,...tips);wrapper.append(help);
+     }
+    }
+   }
    else if(wrapper!==opponent){if(wrapper.matches('.r23-opponent-memory'))groups[2].nodes.push(wrapper);else extras.append(wrapper);}
   }
   if(extras.children.length>1)groups[2].nodes.push(extras);
