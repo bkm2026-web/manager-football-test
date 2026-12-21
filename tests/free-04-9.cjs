@@ -22,7 +22,7 @@ apply('manager-sign',{club});
 assert.equal(v.state.country,s.country);
 assert.deepEqual(C.user(v.state),C.user(s));
 assert.match(desk(v.state),/job-open/);
-assert.doesNotMatch(desk(v.state),/office-open/);
+assert.match(desk(v.state),/office-open/);
 const M=require('../js/r23-match');
 const live=(step,data={})=>apply('manager-live',{step,...data}).coaching.live;
 assert.match(desk(v.state),/job-live-start/);

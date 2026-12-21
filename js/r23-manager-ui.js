@@ -1190,7 +1190,7 @@ function competitionContextRoute(s,kind,options){if(!s?.competitionBasic)return;
  }
  function fr01ClubDetails(s,club){
  const q=club.economy;
- const rows=q?.source==='domesticAccount'?[
+ const rows=q?.source==='hostAccount'?[[tr('Sold','Balance'),euro(q.balance)],[tr('Venituri / 30 zile','Income / 30 days'),euro(q.receipts)],[tr('Cheltuieli / 30 zile','Expenses / 30 days'),euro(q.expenses)],[tr('Restanțe','Arrears'),euro(q.arrears)]]:q?.source==='domesticAccount'?[
   [tr('Sold','Balance'),euro(q.balance)],
   [tr('Restanțe','Arrears'),euro(q.wageArrears+q.operationsArrears)],
   [tr('Prognoză 30 zile','30-day projection'),euro(q.net)],
@@ -1203,7 +1203,7 @@ function competitionContextRoute(s,kind,options){if(!s?.competitionBasic)return;
   [tr('Întreținere','Upkeep'),euro(q.upkeep)],
   ...(q.academyLevel?[[tr('Academie','Academy'),tierText(root.MFWClub.visibleLevel('academy',q.academyLevel))]]:[])
  ]:q?.source==='projectedBaseline'?[[tr('Prognoză 30 zile','30-day projection'),euro(q.net)]]:q?.source==='userLedger'?[[tr('Sold','Balance'),euro(q.balance)],[tr('Restanțe','Arrears'),euro(q.wageArrears+q.operationsArrears)]]:[];
- const label=q?.source==='domesticAccount'?tr('Cont persistent AI','Persistent AI account'):q?.source==='projectedBaseline'?tr('Economie externă: estimare, fără sold persistent.','Foreign economy: estimate, no persistent balance.'):tr('Registrul clubului','Club ledger');
+ const label=q?.source==='hostAccount'?tr('Contul clubului','Club account'):q?.source==='domesticAccount'?tr('Cont persistent AI','Persistent AI account'):q?.source==='projectedBaseline'?tr('Economie externă: estimare, fără sold persistent.','Foreign economy: estimate, no persistent balance.'):tr('Registrul clubului','Club ledger');
  const economy=rows.length?`<div data-mfw113-account data-fr01-economy="${esc(q.source)}">${notice(label)}<dl class="mfw-fr01-facts">${rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${q.academyPolicy===2?`<p class="r23-note" data-mfw114-policy>${tr('Investiții AI: rezervă de 6 perioade, excedent sustenabil sau capital acumulat cu rezervă extinsă.','AI investment: 6-period reserve, sustainable surplus or accumulated capital with extended reserve.')}</p>`:''}</div>`:'';
  const history=club.history?.length?`<div data-r258-history><h4>${tr('Istoric recent','Recent history')}</h4>${club.history.slice().reverse().map((h,i)=>`<p class="r23-event">S${h.season} · D${h.tier} · #${h.rank} · ${h.points} ${tr('pct.','pts')}${i===0&&h.tier!==club.tier?` · ${club.tier<h.tier?tr('Promovat','Promoted'):tr('Retrogradat','Relegated')}`:''}</p>`).join('')}</div>`:'';
  return economy||history?`<details class="mfw-fr01-club-context" data-fr01-club-context><summary>${tr('Economie și istoric','Economy and history')}</summary>${economy}${history}</details>`:'';
@@ -4547,7 +4547,8 @@ function officePanel(d){
   if(!selected)left+=notice(!v.ready?tr('Avansează calendarul până la etapa de ligă.','Advance the calendar to the next league round.'):!v.open?tr('Fereastra este închisă.','Transfer window closed.'):tr('Nicio ofertă eligibilă.','No eligible offers.'));
   if(selected)right='<b>'+tr('Primești în schimbul lui ','Incoming in exchange for ')+esc(selected.name)+'</b>'+options.map(o=>row(label(o.in)+'<br><small>'+esc(o.name)+' · '+tr('Salariu ','Wage ')+euro(o.wage)+'<br>'+impact(o)+'</small>',action('trade',(buy?'−':'+')+euro(o.fee),v.offers.indexOf(o)))).join('');
  }
- if(!contracts)left='<div>'+action('tab',tr('Direct','Direct'),buy?'direct-buy':'direct-sell',direct)+action('tab',buy?tr('Schimb + plătesc','Swap + pay'):tr('Schimb + încasez','Swap + receive'),buy?'buy':'sell',!direct)+'</div>'+left;
+ if(contracts&&v.away)right+=notice(tr('Bugetul de transfer rezervă salariile și întreținerea pentru 30 de zile, plus restanțele.','Transfer funds exclude 30 days of wages and upkeep plus arrears.'));
+ if(!contracts&&!v.away)left='<div>'+action('tab',tr('Direct','Direct'),buy?'direct-buy':'direct-sell',direct)+action('tab',buy?tr('Schimb + plătesc','Swap + pay'):tr('Schimb + încasez','Swap + receive'),buy?'buy':'sell',!direct)+'</div>'+left;
  return '<section class="mfw-jobs job-office">'+header+finances+'<div class="r23-card" data-office-list>'+left+'</div><div class="r23-card">'+right+(history?'<h3>'+tr('Transferuri · S','Deals · S')+v.year+'</h3>'+history:'')+'</div></section>';
 }
 async function officeControl(a,b){
@@ -4620,7 +4621,7 @@ function managerDesk(s){
   const play=step&&['kickoff','bye'].includes(step.type);
   body='<h3>'+tr('Campionat · etapa','League · round')+' '+((v.host?.played??s.round)+1)+'/'+(v.host?.total??s.schedule.length)+'</h3>'+
    '<p>'+(fixture?esc(name(fixture.home))+' – '+esc(name(fixture.away)):tr('Etapă liberă','Bye'))+'</p>'+
-   (v.host?notice(tr('Mandat internațional · Live 2D sau simulare.','International appointment · Live 2D or simulation.')):button('office-open',tr('Transferuri și buget','Transfers & budget')))+
+   button('office-open',tr('Transferuri și buget','Transfers & budget'))+
    (C.managerCampus(s)?button('office-campus',tr('Staff și facilități','Staff & facilities')):'')+
    button('job-open',tr('Lot și primul 11','Squad & XI')+' · '+squad.shape+' · '+(squad.custom?tr('Manual','Manual'):tr('Auto','Auto')))+
    (changes.length?notice(tr('Înlocuiți temporar','Temporary replacements for')+' · '+changes.join(', ')):'')+
@@ -4632,7 +4633,7 @@ function managerDesk(s){
   const abroad=abroadOffers&&v.offers.some(o=>o.country);
   body='<h3>'+tr('Oferte · până la finalul campionatului','Offers · until league end')+'</h3>'+
    (v.offers.some(o=>o.country)?'<div class="job-plans">'+button('jobs-local',tr('Național','Domestic'),!abroad)+button('jobs-abroad',tr('Internațional','International'),abroad)+'</div>':'')+
-   notice(abroad?tr('Primul 11, tactică și Live 2D. Finanțele rămân la club.','Starting XI, tactics and Live 2D. Club handles finances.'):tr('Primul 11, tactică, Live 2D și administrarea clubului.','Starting XI, tactics, Live 2D and club management.'))+
+   notice(abroad?tr('Live 2D, transferuri directe, contracte și investiții.','Live 2D, direct transfers, contracts and investments.'):tr('Primul 11, tactică, Live 2D și administrarea clubului.','Starting XI, tactics, Live 2D and club management.'))+
    v.offers.filter(o=>!!o.country===abroad).map(r=>'<div class="job-row"><span>'+esc(r.name)+'<br><small>'+(r.country??s.country)+' · D'+(r.tier??s.tier)+' · '+(r.p?'#'+r.rank+' · '+r.pts+' '+tr('pct.','pts'):tr('Fără meciuri','No games yet'))+'</small></span>'+button('manager-sign',tr('Acceptă','Accept'),false,'data-club="'+esc(r.id)+'"')+'</div>').join('')+
    (!v.open?notice(tr('Ofertele se deschid între etapele ligii, fără negocieri în curs.','Offers open between league rounds with no pending talks.')):'')+
    (!job?button('manager-return',tr('Revino la ','Return to ')+C.user(s).name,true):v.open?resign:'');

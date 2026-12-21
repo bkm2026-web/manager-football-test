@@ -22,7 +22,7 @@ apply('manager-sign',{club});
 assert.equal(v.state.country,s.country);
 assert.deepEqual(C.user(v.state),C.user(s));
 assert.match(desk(v.state),/job-open/);
-assert.doesNotMatch(desk(v.state),/office-open/);
+assert.match(desk(v.state),/office-open/);
 const sq=C.managerSquad(v.state);
 apply('manager-lineup',{club,shape:sq.shape,xi:sq.xi});
 apply('manager-plan',{plan:'attack'});
