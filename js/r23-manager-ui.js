@@ -1611,18 +1611,82 @@ function drawPitchSurface(ctx){
  // Stadium surround with visible MFW advertising (not extra UI panels).
  ctx.fillStyle='#102d25';ctx.fillRect(0,-18,1000,13);ctx.fillRect(0,605,1000,13);ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillStyle='#c7ed82';for(const x of [70,225,775,930]){ctx.fillText('MFW',x,-8);ctx.fillText('MFW',x,615);}ctx.fillText('MFW - MANAGER FOOTBALL WORLD',500,-8);ctx.fillText('START SMALL. DREAM BIG.',500,615);
 }
+function stadiumSeats(ctx,palette){
+ // Local coordinates run along the rail, then away from the grass.
+ function tier(length,rows,color){
+  ctx.fillStyle='#0a171e';ctx.fillRect(0,0,length,rows*9+4);
+  for(let row=0;row<rows;row++){
+   const y=4+9*row;
+   ctx.fillStyle=row%2?'#253844':'#1b303a';ctx.fillRect(0,y,length,7);
+   for(let x=5+row%2*4;x<length-4;x+=8){
+    if(x%100<10)continue;
+    const hash=Math.imul(x*73+row*509,2654435761);
+    const seed=Math.imul(hash^(hash>>>16),2246822519)>>>0;
+    if(seed%13===0)continue;
+    ctx.fillStyle=[color,color,color,'#b3c2c7','#526678','#26333e','#e7c372'][seed%7];
+    const cx=x+(seed%3)-1,cy=y+((seed>>>9)%3);
+    ctx.beginPath();ctx.ellipse(cx,cy+3,3.5,2.7,0,0,2*Math.PI);ctx.fill();
+    ctx.fillStyle=['#553e37','#c08d70','#e9ba8d','#201e23'][(seed>>>12)%4];
+    ctx.beginPath();ctx.arc(cx,cy+1,1.9,0,Math.PI*2);ctx.fill();
+   }
+  }
+  for(let x=0;x<length;x+=100){
+   ctx.fillStyle='#596369';ctx.fillRect(x,3,7,rows*9);
+   ctx.fillStyle='#182a32';for(let j=0;j<rows*2;j++)ctx.fillRect(x,4+j*4.5,7,2);
+  }
+  ctx.fillStyle=color;ctx.fillRect(0,1,length,2);
+ }
+ for(const side of ['home','away']){
+  const left=side==='home',color=palette[side];
+  ctx.save();ctx.translate(left?-12:1012,left?0:600);ctx.rotate(left?Math.PI/2:-Math.PI/2);
+  tier(600,11,color);ctx.restore();
+  for(const top of [true,false]){
+   ctx.save();ctx.translate(left?0:650,top?-1:601);ctx.scale(1,top?-1:1);
+   tier(350,2,color);ctx.restore();
+  }
+ }
+}
+function stadiumReaction(ctx,palette,f,shot){
+ if(!shot?.arrived||f.outcome!=='goal')return;
+ const left=f.side==='home',t=shot.after;
+ ctx.save();ctx.fillStyle=palette[f.side];
+ // Scarves rise in a staggered wave, then stay raised on the paused goal.
+ for(let i=0;i<16;i++){
+  const x=(left?18:668)+i*21;
+  const lift=Math.min(1,Math.max(0,t*3-i%4*.28));
+  if(!lift)continue;
+  for(const y of [-7,607]){
+   ctx.save();ctx.translate(x,y+(y<0?-1:1)*lift*7);ctx.rotate(.23*Math.sin(t*7+i));
+   ctx.fillStyle='#dca87e';
+   for(const hand of [-6,6])ctx.fillRect(hand,-1,2,(y<0?1:-1)*lift*8);
+   ctx.fillStyle='#11242c';ctx.fillRect(-9,-3,18,6);
+   ctx.fillStyle=palette[f.side];ctx.fillRect(-8,-2,16,4);
+   ctx.fillStyle='#fff';ctx.fillRect(-6,-2,2,4);ctx.fillRect(4,-2,2,4);ctx.restore();
+  }
+ }
+ for(let i=0;i<6;i++){
+  const y=50+100*i,dir=left?-1:1;
+  ctx.save();ctx.translate(left?-14:1014,y);ctx.scale(dir,1);
+  ctx.rotate(.17*Math.sin(i+7*t));
+  ctx.fillStyle='#ccd6d6';ctx.fillRect(0,-18,2,36);
+  ctx.fillStyle=palette[f.side];ctx.fillRect(2,-18,18+9*t,20);
+  ctx.fillStyle='#11242c';ctx.fillRect(2,-10,18+9*t,4);ctx.restore();
+ }
+ ctx.restore();
+}
 function paintPitch(p,scale){
  const density=Math.min(2,Math.max(1,Math.ceil(scale)));
- if(p.surface?.density!==density){
+ const key=p.palette.home+'|'+p.palette.away;
+ if(p.surface?.density!==density||p.surface.key!==key){
   const layer=p.canvas.ownerDocument?.createElement('canvas');
-  if(!layer){drawPitchSurface(p.ctx);return;}
-  layer.width=1000*density;layer.height=640*density;
+  if(!layer){drawPitchSurface(p.ctx);stadiumSeats(p.ctx,p.palette);return;}
+  layer.width=1240*density;layer.height=640*density;
   const brush=layer.getContext('2d');
-  if(!brush){drawPitchSurface(p.ctx);return;}
-  brush.setTransform(density,0,0,density,0,20*density);
-  drawPitchSurface(brush);p.surface={layer,density};
+  if(!brush){drawPitchSurface(p.ctx);stadiumSeats(p.ctx,p.palette);return;}
+  brush.setTransform(density,0,0,density,120*density,20*density);
+  drawPitchSurface(brush);stadiumSeats(brush,p.palette);p.surface={layer,density,key};
  }
- p.ctx.drawImage(p.surface.layer,0,-20,1000,640);
+ p.ctx.drawImage(p.surface.layer,-120,-20,1240,640);
 }
 // Each recorded lineup describes the start of a step. Only blend linked touches.
 function playerMotion(f,next,k,q,t,size){
@@ -1689,6 +1753,7 @@ function spaceFigures(figures,f,t,size){
 function drawSpatial(p,fraction){const {canvas,ctx,m,frames}=p,rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;const dpr=Math.min(1.75,root.devicePixelRatio||1),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}const scale=Math.min(w/1040,h/640),ox=(w-1040*scale)/2,oy=(h-640*scale)/2;ctx.setTransform(1,0,0,1,0,0);const surround=ctx.createLinearGradient(0,0,w,h);surround.addColorStop(0,'#193d32');surround.addColorStop(1,'#0c241f');ctx.fillStyle=surround;ctx.fillRect(0,0,w,h);ctx.setTransform(scale,0,0,scale,ox+20*scale,oy+20*scale);
  const shot=frames[p.i]?.kind==='shot'?shotMotion(frames[p.i],fraction):null;
  paintPitch(p,scale);
+ stadiumReaction(ctx,p.palette,frames[p.i],shot);
  drawGoalNet(ctx,false,shot?.dir===-1?shot.recoil:0);
  drawGoalNet(ctx,true,shot?.dir===1?shot.recoil:0);
  const f=frames[p.i];
