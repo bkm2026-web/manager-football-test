@@ -4492,10 +4492,12 @@ let jobOffice=null;
 function officePanel(d){
  const v=d.view,contracts=d.mode==='contracts',buy=d.mode==='buy';
  const action=(a,text,i,active=false)=>button('office-'+a,text,active,'data-item="'+i+'"');
- const tabs=[['buy',tr('Cumpără','Buy')],['sell',tr('Vinde','Sell')],['contracts',tr('Contracte','Contracts')]];
+ const tabs=[['buy',tr('Schimb + plătesc','Swap + pay')],['sell',tr('Schimb + încasez','Swap + receive')],['contracts',tr('Contracte','Contracts')]];
  const header='<header>'+button('office-back',tr('← Mandat','← Manager'))+tabs.map(([key,label])=>action('tab',label,key,d.mode===key)).join('')+'</header>';
  const finances='<div class="job-finance">'+[[tr('Sold','Balance'),v.balance],[tr('Disponibil','Available'),v.budget],[tr('Salarii / 30 zile','Wages / 30 days'),v.payroll]].map(([label,n])=>'<span>'+label+' <b>'+euro(n)+'</b></span>').join('')+'</div>';
  const row=(text,right)=>'<div class="job-row"><span>'+text+'</span>'+right+'</div>';
+ const signed=(n,format)=> (n>0?'+':n<0?'−':'')+format(Math.abs(n));
+ const impact=o=>'OVR '+signed(o.in.ability-o.out.ability,String)+' · '+tr('Salarii / 30 zile ','Wages / 30 days ')+signed(o.delta,euro)+' · '+tr('Sold după schimb ','Balance after exchange ')+euro(v.balance+(o.buy?-o.fee:o.fee));
  const label=p=>esc(p.name)+'<br><small>'+p.role+' · '+p.age+' · OVR '+p.ability+'</small>';
  const history=v.history.slice().reverse().map(h=>row(esc((h.buyer===v.id?h.out:h.in).name)+' → '+esc((h.buyer===v.id?h.in:h.out).name),'<b>'+(h.buyer===v.id?'−':'+')+euro(h.amount)+'</b>')).join('');
  let left='',right='';
@@ -4509,7 +4511,7 @@ function officePanel(d){
   const options=offers.filter(o=>o.out.id===selected?.id).sort((a,b)=>buy?b.in.ability-a.in.ability||a.fee-b.fee:b.fee-a.fee);
   left='<b>'+tr('Cedezi','Outgoing')+'</b>'+candidates.map(c=>action('player',c.role+' · '+c.name+' · '+c.ability,v.contracts.indexOf(c),selected===c)).join('');
   if(!selected)left+=notice(!v.ready?tr('Avansează calendarul până la etapa de ligă.','Advance the calendar to the next league round.'):!v.open?tr('Fereastra este închisă.','Transfer window closed.'):tr('Nicio ofertă eligibilă.','No eligible offers.'));
-  if(selected)right='<b>'+tr('Primești în schimbul lui ','Incoming in exchange for ')+esc(selected.name)+'</b>'+options.map(o=>row(label(o.in)+'<br><small>'+esc(o.name)+' · '+tr('Salariu ','Wage ')+euro(o.wage)+'</small>',action('trade',(buy?'−':'+')+euro(o.fee),v.offers.indexOf(o)))).join('');
+  if(selected)right='<b>'+tr('Primești în schimbul lui ','Incoming in exchange for ')+esc(selected.name)+'</b>'+options.map(o=>row(label(o.in)+'<br><small>'+esc(o.name)+' · '+tr('Salariu ','Wage ')+euro(o.wage)+'<br>'+impact(o)+'</small>',action('trade',(buy?'−':'+')+euro(o.fee),v.offers.indexOf(o)))).join('');
  }
  return '<section class="mfw-jobs job-office">'+header+finances+'<div class="r23-card" data-office-list>'+left+'</div><div class="r23-card">'+right+(history?'<h3>'+tr('Schimburi · S','Deals · S')+v.year+'</h3>'+history:'')+'</div></section>';
 }
