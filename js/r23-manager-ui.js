@@ -3831,6 +3831,7 @@ function renderPanel(){if(!active)return;stopSpatialPlayback();const activeFocus
   if(jobOffice){panel.innerHTML=err+(jobOffice.mode==='campus'?jobCampusPanel(jobOffice):officePanel(jobOffice));return;}
   if(jobDraft?.state!==s)jobDraft=null;
   if(clubPage?.state!==s)clubPage=null;
+  if(clubPage?.page==='offer'){panel.innerHTML=err+clubPage.html;return;}
   if(clubPage?.page==='profile'){panel.innerHTML=managerProfilePanel(s);return;}
   const activeJob=s.coaching?.current;
   const home=activeJob&&activeJob.club!==C.USER&&clubPage?.page!=='desk';
@@ -4748,6 +4749,26 @@ function managerProfilePanel(s){
   '<h3>'+tr('Promovări și retrogradări','Promotions and relegations')+'</h3>'+(moves||'—')+
   '<p>'+tr('Reputația se bazează pe campionat. Meciurile decise la penalty-uri se numără ca egaluri.','Reputation reflects league results. Shootouts count as draws.')+'</p></div></section>';
 }
+function offerPanel(s,offer){
+ // The same transition as signing, on an isolated state, without committing to a slot.
+ const trial=C.commandCurrent(s,{type:'manager-sign',club:offer.id});
+ const squad=C.managerSquad(trial),market=C.managerMarket(trial,true),campus=C.managerCampus(trial);
+ const players=squad.players.slice().sort((a,b)=>b.rating-a.rating);
+ const avg=Math.round(players.reduce((n,p)=>n+p.rating,0)/Math.max(1,players.length));
+ const line=(label,value)=>'<div class="job-row"><span>'+esc(label)+'</span><b>'+esc(String(value))+'</b></div>';
+ const level=({target,from})=>target==='coach'&&!from?tr('Fără staff','No staff'):
+  ['Basic',tr('Mediu','Medium'),tr('Avansat','Advanced')][target==='coach'?from-1:from===1?0:from<5?1:2];
+ const standing=offer.p?'#'+offer.rank+' · '+offer.pts+' '+tr('pct.','pts'):tr('Fără meciuri','No games yet');
+ return '<section class="mfw-jobs"><header>'+button('offer-back',tr('← Oferte','← Offers'))+
+  '<strong>'+esc(offer.name)+'</strong>'+button('manager-sign',tr('Acceptă','Accept'),false,'data-club="'+esc(offer.id)+'"')+'</header>'+
+  '<div class="r23-card"><h3>'+tr('Lot','Squad')+' · '+players.length+' · '+tr('Rating mediu','Average rating')+' '+avg+'</h3>'+
+  players.map(p=>line(p.role+' · '+p.name+(p.eligible?'':tr(' · Indisponibil',' · Unavailable')),p.rating)).join('')+
+  '</div><div class="r23-card"><h3>'+esc(offer.country??s.country)+' · D'+(offer.tier??s.tier)+' · '+standing+'</h3>'+
+  line(tr('Etape rămase în mandat','Rounds left in charge'),(offer.total??s.schedule.length)-(offer.played??s.round))+
+  (market?line(tr('Buget transferuri','Transfer budget'),euro(market.budget))+line(tr('Sold','Balance'),euro(market.balance)):'')+
+  line(tr('Stadion','Stadium'),stadiumName(offer.name))+
+  (campus?campus.options.map(o=>line(jobCampusName(o.target),level(o))).join(''):'')+'</div></section>';
+}
 let abroadOffers=false;
 function managerDesk(s){
  const v=C.managerJobs(s),job=v.current,id=job?.club,extension=s.coaching?.extension;
@@ -4798,7 +4819,7 @@ function managerDesk(s){
    (v.offers.some(o=>o.country)?'<div class="job-plans">'+button('jobs-local',tr('Național','Domestic'),!abroad)+button('jobs-abroad',tr('Internațional','International'),abroad)+'</div>':'')+
    (v.open?notice(tr('Interesul cluburilor','Club interest')+' '+v.interest+'/100 · '+tr('Reputație','Reputation')+' '+v.reputation+
     (v.interest>v.reputation?' + '+(v.interest-v.reputation)+tr(' din trofee și promovări recente',' from recent trophies and promotions'):'')): '')+
-   v.offers.filter(o=>!!o.country===abroad).map(r=>'<div class="job-row"><span>'+esc(r.name)+'<br><small>'+(r.country??s.country)+' · D'+(r.tier??s.tier)+' · '+(r.p?'#'+r.rank+' · '+r.pts+' '+tr('pct.','pts'):tr('Fără meciuri','No games yet'))+'</small></span>'+button('manager-sign',tr('Acceptă','Accept'),false,'data-club="'+esc(r.id)+'"')+'</div>').join('')+
+   v.offers.filter(o=>!!o.country===abroad).map(r=>'<div class="job-row"><span>'+esc(r.name)+'<br><small>'+(r.country??s.country)+' · D'+(r.tier??s.tier)+' · '+(r.p?'#'+r.rank+' · '+r.pts+' '+tr('pct.','pts'):tr('Fără meciuri','No games yet'))+'</small></span>'+button('offer-view',tr('Vezi clubul','View club'),false,'data-club="'+esc(r.id)+'"')+'</div>').join('')+
    (!v.open?notice(tr('Ofertele se deschid între etapele ligii, fără negocieri în curs.','Offers open between league rounds with no pending talks.')):'')+
    (!job?advance()+button('manager-return',tr('Revino la ','Return to ')+C.user(s).name,true):v.open?resign:'');
  }
@@ -4979,6 +5000,12 @@ panel.addEventListener('click',async e=>{const b=e.target.closest('[data-r23-act
  if(a==='manager-open'||a==='manager-back'){
   compactOpen=null;tab=a==='manager-open'?'manager':'club';render();return;
  }
+ if(a==='offer-view'){
+  const state=current.state,offer=C.managerJobs(state).offers.find(o=>o.id===b.dataset.club);
+  if(offer){clubPage={state,page:'offer',html:offerPanel(state,offer)};render();}
+  return;
+ }
+ if(a==='offer-back'){clubPage=null;render();return;}
  if(a==='jobs-local'||a==='jobs-abroad'){abroadOffers=a==='jobs-abroad';render();return;}
  if(a==='manager-extend'){
   const e=current.state.coaching?.extension,years=Number(b.dataset.years);
