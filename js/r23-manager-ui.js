@@ -3817,7 +3817,7 @@ function renderPanel(){if(!active)return;stopSpatialPlayback();const activeFocus
    return;
   }
   if(jobOffice?.state!==s)jobOffice=null;
-  if(jobOffice){panel.innerHTML=err+officePanel(jobOffice);return;}
+  if(jobOffice){panel.innerHTML=err+(jobOffice.mode==='campus'?jobCampusPanel(jobOffice):officePanel(jobOffice));return;}
   if(jobDraft?.state!==s)jobDraft=null;
   panel.innerHTML=err+(jobDraft?jobRoster(jobDraft):managerDesk(s));return;
  }
@@ -3976,6 +3976,7 @@ root.MFWConfirmUpdate=message=>askDecision(tr('Actualizare MFW','MFW update'),me
 function decisionTitle(a){
  if(a.type==='manager-trade'&&a.direct)return a.buy?tr('Confirmă achiziția','Confirm purchase'):tr('Confirmă vânzarea','Confirm sale');
  if(a.type==='manager-trade')return tr('Confirmă schimbul','Confirm exchange');
+ if(a.type==='manager-invest')return tr('Confirmă investiția','Confirm investment');
  if(a.type==='manager-renew')return tr('Prelungește contractul','Extend contract');
  if(a.type==='manager-sign')return tr('Acceptă oferta','Accept offer');
  if(a.type==='manager-resign')return tr('Demisie','Resign');
@@ -4490,6 +4491,26 @@ function changeJobXI(d,a,i){
  }
 }
 let jobOffice=null;
+function jobCampusName(k){
+ return {coach:tr('Staff tehnic','Coaching staff'),academy:tr('Academie','Academy'),training:tr('Bază de antrenament','Training ground')}[k];
+}
+function jobCampusPanel(d){
+ const v=d.view,q=v.options[d.index],tier=(k,n)=>k==='coach'&&!n?tr('Fără staff','No staff'):
+  [tr('Basic','Basic'),tr('Mediu','Medium'),tr('Avansat','Advanced')][k==='coach'?n-1:n===1?0:n<5?1:2];
+ const header='<header>'+button('office-back',tr('← Mandat','← Manager'))+'<strong>'+esc(d.name)+'</strong></header>';
+ const finance='<div class="job-finance"><span>'+tr('Sold ','Balance ')+euro(v.balance)+'</span><span>'+tr('Întreținere / 30 zile ','Upkeep / 30 days ')+euro(v.upkeep)+'</span></div>';
+ const choices=v.options.map((o,i)=>button('office-player',jobCampusName(o.target)+' · '+tier(o.target,o.from),i===d.index,'data-item="'+i+'"')).join('');
+ const effect={coach:tr('Formă de joc mai bună după meciuri.','Higher match sharpness after games.'),academy:tr('Dezvoltare mai rapidă pentru juniori.','Faster development for youth players.'),training:tr('Mai puțină oboseală după meciuri.','Lower training load after games.')}[q.target];
+ let detail='<b>'+jobCampusName(q.target)+(q.to?' → '+tier(q.target,q.to):'')+'</b><p>'+effect+'</p>';
+ if(!q.to)detail+=notice(tr('Nivel maxim','Maximum level'));
+ else{
+  detail+='<p>'+tr('Cost ','Cost ')+euro(q.cost)+' · +'+euro(q.upkeep)+tr(' / 30 zile',' / 30 days')+'</p>';
+  if(!v.ready)detail+=notice(tr('Disponibil între etape.','Available between rounds.'));
+  else if(q.cost>v.balance)detail+=notice(tr('Mai ai nevoie de ','Short by ')+euro(q.cost-v.balance));
+  else detail+=button('office-invest',q.target==='coach'&&!q.from?tr('Angajează','Hire'):tr('Îmbunătățește','Upgrade'),true)+' '+tr('Sold rămas ','Balance left ')+euro(v.balance-q.cost);
+ }
+ return '<section class="mfw-jobs job-office">'+header+finance+'<div class="r23-card" data-office-list>'+choices+'</div><div class="r23-card">'+detail+'</div></section>';
+}
 function officePanel(d){
  const v=d.view,contracts=d.mode==='contracts',direct=d.mode.startsWith('direct-'),buy=d.mode.endsWith('buy');
  const action=(a,text,i,active=false)=>button('office-'+a,text,active,'data-item="'+i+'"');
@@ -4531,6 +4552,11 @@ function officePanel(d){
 }
 async function officeControl(a,b){
  if(a==='office-back'){jobOffice=null;render();return;}
+ if(a==='office-campus'){
+  const view=C.managerCampus(current.state);
+  if(view){jobOffice={state:current.state,view,mode:'campus',index:0,name:current.state.coaching.current.name};render();}
+  return;
+ }
  if(a==='office-open'){
   const view=C.managerMarket(current.state);
   if(view){jobOffice={state:current.state,view,mode:view.open?'direct-buy':'contracts'};render();}
@@ -4538,6 +4564,16 @@ async function officeControl(a,b){
  }
  const d=jobOffice;if(!d||d.state!==current.state)return;
  const i=b.dataset.item,v=d.view,club=v.id;
+ if(d.mode==='campus'){
+  if(a==='office-player'&&v.options[i]){d.index=Number(i);render();return;}
+  const q=v.options[d.index];
+  if(a!=='office-invest'||!q.to||!v.ready||q.cost>v.balance)return;
+  const question=d.name+' · '+jobCampusName(q.target)+' · '+euro(q.cost)+' · +'+euro(q.upkeep)+tr(' / 30 zile',' / 30 days')+' · '+tr('Sold rămas ','Balance left ')+euro(v.balance-q.cost);
+  if(await commit({type:'manager-invest',club,target:q.target,to:q.to,cost:q.cost},question)){
+   jobOffice={...d,state:current.state,view:C.managerCampus(current.state)};render();
+  }
+  return;
+ }
  const top=panel.querySelector('[data-office-list]').scrollTop;
  if(a==='office-scope'){d.scope=i;d.selected=null;render();return;}
  if(a==='office-tab'){d.mode=i;d.selected=null;render();return;}
@@ -4584,6 +4620,7 @@ function managerDesk(s){
   body='<h3>'+tr('Campionat · etapa','League · round')+' '+(s.round+1)+'/'+s.schedule.length+'</h3>'+
    '<p>'+(fixture?esc(name(fixture.home))+' – '+esc(name(fixture.away)):tr('Etapă liberă','Bye'))+'</p>'+
    button('office-open',tr('Transferuri și buget','Transfers & budget'))+
+   (C.managerCampus(s)?button('office-campus',tr('Staff și facilități','Staff & facilities')):'')+
    button('job-open',tr('Lot și primul 11','Squad & XI')+' · '+squad.shape+' · '+(squad.custom?tr('Manual','Manual'):tr('Auto','Auto')))+
    (changes.length?notice(tr('Înlocuiți temporar','Temporary replacements for')+' · '+changes.join(', ')):'')+
    '<div class="job-plans">'+[['protect',tr('Defensiv','Defensive')],['balance',tr('Echilibrat','Balanced')],['attack',tr('Ofensiv','Attacking')]].map(([key,label])=>button('manager-plan',label,job.plan===key,'data-plan="'+key+'" aria-pressed="'+(job.plan===key)+'"')).join('')+'</div>'+

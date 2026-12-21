@@ -190,14 +190,15 @@ function settleAI(s,t,side,day){
  if(t.id===s.clubId||!aiTrainingActive(s)||!s.teams.some(team=>team.id===t.id)&&
   !s.journey?.inactive?.some(team=>team.id===t.id))return;
  const records=s.squad.aiPreparation??={};
+ const {coach,training}=H.campusLevels(s,t.id,day);
  for(const p of t.players){
   const mp=side.players.find(q=>q.id===p.id);
   if(!mp?.preparation)continue;
   const minutes=mp.minutes-p.minutes,{sharpness,load}=mp.preparation;
   records[p.id]={day:Math.max(day,records[p.id]?.day??0),minutes,
    until:s.basic.availability[p.id]?.until||0,
-   sharpness:M.clamp(sharpness+(minutes>=45?5:minutes>0?2:-2),0,100),
-   load:M.clamp(load+Math.round(minutes/6),0,100)};
+   sharpness:M.clamp(sharpness+(minutes>=45?5:minutes>0?2:-2)+coach,0,100),
+   load:M.clamp(load+Math.round(minutes/6)-(training-1),0,100)};
  }
 }
 // Domestic transfers retain the player's record. Discard departures, including
