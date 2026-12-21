@@ -4620,19 +4620,19 @@ function managerDesk(s){
   const play=step&&['kickoff','bye'].includes(step.type);
   body='<h3>'+tr('Campionat · etapa','League · round')+' '+((v.host?.played??s.round)+1)+'/'+(v.host?.total??s.schedule.length)+'</h3>'+
    '<p>'+(fixture?esc(name(fixture.home))+' – '+esc(name(fixture.away)):tr('Etapă liberă','Bye'))+'</p>'+
-   (v.host?notice(tr('Mandat internațional · primul 11, tactică și simulare.','International appointment · starting XI, tactics and simulation.')):button('office-open',tr('Transferuri și buget','Transfers & budget')))+
+   (v.host?notice(tr('Mandat internațional · Live 2D sau simulare.','International appointment · Live 2D or simulation.')):button('office-open',tr('Transferuri și buget','Transfers & budget')))+
    (C.managerCampus(s)?button('office-campus',tr('Staff și facilități','Staff & facilities')):'')+
    button('job-open',tr('Lot și primul 11','Squad & XI')+' · '+squad.shape+' · '+(squad.custom?tr('Manual','Manual'):tr('Auto','Auto')))+
    (changes.length?notice(tr('Înlocuiți temporar','Temporary replacements for')+' · '+changes.join(', ')):'')+
    '<div class="job-plans">'+[['protect',tr('Defensiv','Defensive')],['balance',tr('Echilibrat','Balanced')],['attack',tr('Ofensiv','Attacking')]].map(([key,label])=>button('manager-plan',label,job.plan===key,'data-plan="'+key+'" aria-pressed="'+(job.plan===key)+'"')).join('')+'</div>'+
    (last&&(v.host?.played??s.round)>job.round?'<p>'+esc(name(last.home))+' '+last.h+' – '+last.a+' '+esc(name(last.away))+'</p>':'')+
-   (!v.host&&play&&fixture?button('job-live-start','Live 2D',true):'')+
+   ((v.host||play)&&fixture?button('job-live-start','Live 2D',true):'')+
    (step?button('manager-step',v.host?tr('Avansează calendarul','Advance calendar'):play?tr('Simulează etapa','Simulate round'):tr('Continuă calendarul','Advance calendar'),!!v.host||!play||!fixture):notice(tr('Calendar blocat. Revino la clubul fondat pentru decizia manuală.','Calendar blocked. Return to your founding club for the manual decision.')))+resign;
  }else{
   const abroad=abroadOffers&&v.offers.some(o=>o.country);
   body='<h3>'+tr('Oferte · până la finalul campionatului','Offers · until league end')+'</h3>'+
    (v.offers.some(o=>o.country)?'<div class="job-plans">'+button('jobs-local',tr('Național','Domestic'),!abroad)+button('jobs-abroad',tr('Internațional','International'),abroad)+'</div>':'')+
-   notice(abroad?tr('Alegi titularii și tactica. Meciurile se simulează. Fără Live 2D sau administrare financiară.','Choose your XI and tactics. Simulated matches only. No Live 2D or financial controls.'):tr('Primul 11, tactică, Live 2D și administrarea clubului.','Starting XI, tactics, Live 2D and club management.'))+
+   notice(abroad?tr('Primul 11, tactică și Live 2D. Finanțele rămân la club.','Starting XI, tactics and Live 2D. Club handles finances.'):tr('Primul 11, tactică, Live 2D și administrarea clubului.','Starting XI, tactics, Live 2D and club management.'))+
    v.offers.filter(o=>!!o.country===abroad).map(r=>'<div class="job-row"><span>'+esc(r.name)+'<br><small>'+(r.country??s.country)+' · D'+(r.tier??s.tier)+' · '+(r.p?'#'+r.rank+' · '+r.pts+' '+tr('pct.','pts'):tr('Fără meciuri','No games yet'))+'</small></span>'+button('manager-sign',tr('Acceptă','Accept'),false,'data-club="'+esc(r.id)+'"')+'</div>').join('')+
    (!v.open?notice(tr('Ofertele se deschid între etapele ligii, fără negocieri în curs.','Offers open between league rounds with no pending talks.')):'')+
    (!job?button('manager-return',tr('Revino la ','Return to ')+C.user(s).name,true):v.open?resign:'');
