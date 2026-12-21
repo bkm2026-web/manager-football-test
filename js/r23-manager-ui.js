@@ -1392,7 +1392,7 @@ function replayStopNotice(p){
  p.host.querySelector('.mfw109-replay-tag').textContent=tr('Pauză','Paused');
  p.host.dataset.incident='true';
 }
-function spatialBoard(s,m,score,phase,t,named=[]){return `<div class="r24102-board mfw109-board" data-mfw109-board${t===90?' data-final-scene':''}>${t===90?finalScene(s,m,score,phase,named):''}<div class="mfw109-score" role="group" aria-label="${tr('Scor și minut salvate','Saved score and minute')}" data-mfw-saved-minute="${t}" data-mfw-score-phase="${t===90?'final':t===45?'half':'live'}" style="--mfw-saved-progress:${100*t/90}%">${t===90?`<button type="button" data-final-return aria-label="${tr('Înapoi la rezultat','Back to result')}">← ${tr('Scor','Score')}</button>`:`<button type="button" data-live-coach aria-haspopup="dialog" aria-label="${tr('Tactică și schimbări','Tactics and substitutions')}">${tr('Tactică','Tactics')}</button>`}<b data-mfw-score-team="home" data-mfw-score-own="${m.home.id===C.USER}" title="${esc(m.home.name)}">${esc(m.home.name)}</b><strong class="r24102-score-value" title="${tr('Scor salvat','Saved score')}">${score.join(' – ')}</strong><b data-mfw-score-team="away" data-mfw-score-own="${m.away.id===C.USER}" title="${esc(m.away.name)}">${esc(m.away.name)}</b><small title="${tr('Minut și scor salvate','Saved minute and score')}">${t}′ · ${phase}</small></div><div class="mfw109-field-wrap"><canvas data-mfw109-pitch title="${tr('Atinge pentru pauză sau redare','Tap to pause or play')}" width="1000" height="600" role="img" aria-label="${tr('Teren 2D, pozițiile calculate și mingea din jurnalul meciului','2D pitch, calculated player positions and ball from match journal')}"></canvas><div class="mfw109-overlay" role="group" aria-label="${tr('Redarea fazei înregistrate','Recorded phase replay')}"><span class="mfw109-replay-tag" aria-hidden="true">${tr('Redare','Replay')}</span><span data-mfw109-frame></span><b data-mfw109-result title="${tr('Scor în redare','Replay score')}"></b></div></div><div class="mfw109-transport"><button type="button" data-mfw109-play aria-label="${tr('Redă sau pune pauză','Play or pause')}">${replayIcon('play')}</button><button type="button" data-mfw109-restart title="${tr('Reia redarea','Replay')}">${replayIcon('restart')}</button><button type="button" data-mfw109-speed title="${tr('Viteză de redare','Playback speed')}">${spatialSpeed}×</button><button type="button" data-mfw109-watch="all" aria-pressed="${spatialWatch==='all'}">${tr('Tot','All')}</button><button type="button" data-mfw109-watch="highlights" aria-label="${tr('Faze importante','Highlights')}" title="${tr('Faze importante','Highlights')}" aria-pressed="${spatialWatch==='highlights'}">${tr('Faze','Keys')}</button><button type="button" data-mfw109-focus aria-label="${tr('Mărește sau restrânge terenul','Expand or reduce pitch')}" aria-pressed="${spatialFocus}">${replayIcon(spatialFocus?'shrink':'expand')}</button><span data-mfw109-progress></span></div></div>`;}
+function spatialBoard(s,m,score,phase,t,named=[]){return `<div class="r24102-board mfw109-board" data-mfw109-board${t===90?' data-final-scene':''}>${t===90?finalScene(s,m,score,phase,named):''}<div class="mfw109-score" role="group" aria-label="${tr('Scor și minut salvate','Saved score and minute')}" data-mfw-saved-minute="${t}" data-mfw-score-phase="${t===90?'final':t===45?'half':'live'}" style="--mfw-saved-progress:${100*t/90}%">${t===90?`<button type="button" data-final-return aria-label="${tr('Înapoi la rezultat','Back to result')}">← ${tr('Scor','Score')}</button>`:`<button type="button" data-live-coach aria-haspopup="dialog" aria-label="${tr('Tactică și schimbări','Tactics and substitutions')}">${tr('Tactică','Tactics')}</button>`}<b data-mfw-score-team="home" data-mfw-score-own="${m.home.id===C.USER}" title="${esc(m.home.name)}">${esc(m.home.name)}</b><strong class="r24102-score-value" title="${tr('Scor salvat','Saved score')}">${score.join(' – ')}</strong><b data-mfw-score-team="away" data-mfw-score-own="${m.away.id===C.USER}" title="${esc(m.away.name)}">${esc(m.away.name)}</b><small title="${tr('Minut și scor salvate','Saved minute and score')}">${t}′ · ${phase}</small></div><div class="mfw109-field-wrap"><canvas data-mfw109-pitch title="${tr('Atinge pentru pauză sau redare','Tap to pause or play')}" width="1000" height="600" tabindex="0" role="button" aria-label="${tr('Teren 2D · Redă sau pune pauză','2D pitch · Play or pause')}"></canvas><div class="mfw109-overlay" role="group" aria-label="${tr('Redarea fazei înregistrate','Recorded phase replay')}"><span class="mfw109-replay-tag" aria-hidden="true">${tr('Redare','Replay')}</span><span data-mfw109-frame></span><b data-mfw109-result title="${tr('Scor în redare','Replay score')}"></b></div></div><div class="mfw109-transport"><button type="button" data-mfw109-play aria-label="${tr('Redă sau pune pauză','Play or pause')}">${replayIcon('play')}</button><button type="button" data-mfw109-restart title="${tr('Reia redarea','Replay')}">${replayIcon('restart')}</button><button type="button" data-mfw109-speed title="${tr('Viteză de redare','Playback speed')}">${spatialSpeed}×</button><button type="button" data-mfw109-watch="all" aria-pressed="${spatialWatch==='all'}">${tr('Tot','All')}</button><button type="button" data-mfw109-watch="highlights" aria-label="${tr('Faze importante','Highlights')}" title="${tr('Faze importante','Highlights')}" aria-pressed="${spatialWatch==='highlights'}">${tr('Faze','Keys')}</button><button type="button" data-mfw109-focus aria-label="${tr('Mărește sau restrânge terenul','Expand or reduce pitch')}" aria-pressed="${spatialFocus}">${replayIcon(spatialFocus?'shrink':'expand')}</button><span data-mfw109-progress></span></div></div>`;}
 function mountSpatial(s){const host=panel.querySelector('[data-mfw109-board]'),m=cupActive(s)?.match||s?.match;if(!host||m?.spatialVersion!==1){spatialPending=null;return;}const canvas=host.querySelector('canvas'),ctx=canvas.getContext('2d');if(!ctx)return;const t=M.minute(m),pending=spatialPending;spatialPending=null;
  const baseFrom=pending?.from??Math.max(0,t-5),userSide=m.home.id===C.USER?'home':'away',kit=s.identity?.[userSide],colors={primary:s.color,secondary:s.identity?.secondary||'#142a20',accent:s.identity?.accent||'#ffffff'},ownColor=colors[kit?.base||'primary'];const palette={home:userSide==='home'?ownColor:'#ebf2ff',away:userSide==='away'?ownColor:'#ebf2ff'},luminance=hex=>{const c=hex.replace('#','');return .2126*parseInt(c.slice(0,2),16)+.7152*parseInt(c.slice(2,4),16)+.0722*parseInt(c.slice(4,6),16);};if(luminance(ownColor)>205)palette[userSide==='home'?'away':'home']='#ed7446';const trim=colors[kit?.base==='primary'?'secondary':'primary'];
  const names=Object.fromEntries(['home','away'].flatMap(k=>m[k].players.map(p=>[p.id,C.playerDisplayName(p.name)])));const p=spatialPlayback={host,canvas,ctx,m,baseFrom,frames:[],i:0,elapsed:0,last:0,playing:false,lastPaint:0,palette,names,userSide,kit,trim,chain:!!pending?.chain};
@@ -1420,6 +1420,14 @@ function mountSpatial(s){const host=panel.querySelector('[data-mfw109-board]'),m
   drawSpatial(p,p.elapsed);
  };
  const play=()=>{if(!p.frames.length)return;if(p.i>=p.frames.length-1&&p.elapsed>=1){p.i=0;p.elapsed=0;}p.playing=!p.playing;p.last=0;host.querySelector('[data-mfw109-play]').innerHTML=replayIcon(p.playing?'pause':'play');if(p.playing&&!spatialAnimation)spatialAnimation=root.requestAnimationFrame(spatialTick);};
+ canvas.addEventListener('keydown',e=>{
+  if(e.key===' '||e.key==='Enter'){
+   e.preventDefault();
+   if(!e.repeat)host.querySelector('[data-mfw109-play]').click();
+  }else if(e.key==='Escape'&&spatialFocus){
+   e.stopPropagation();host.querySelector('[data-mfw109-focus]').click();
+  }
+ });
  canvas.addEventListener('click',()=>host.querySelector('[data-mfw109-play]').click());
  host.querySelector('[data-live-coach]')?.addEventListener('click',()=>{
   const coach=panel.querySelector('[data-r23-act="coach-panel"]');
@@ -1433,7 +1441,7 @@ function mountSpatial(s){const host=panel.querySelector('[data-mfw109-board]'),m
   toggle.setAttribute('aria-pressed','false');
   toggle.innerHTML=replayIcon('expand');
  }
- p.play=play;host.closest('.mfw109-room').classList.toggle('mfw109-focus',spatialFocus);host.querySelector('[data-mfw109-focus]').addEventListener('click',e=>{spatialFocus=!spatialFocus;host.closest('.mfw109-room').classList.toggle('mfw109-focus',spatialFocus);e.currentTarget.innerHTML=replayIcon(spatialFocus?'shrink':'expand');e.currentTarget.setAttribute('aria-pressed',String(spatialFocus));drawSpatial(p,p.elapsed);});
+ p.play=play;host.closest('.mfw109-room').classList.toggle('mfw109-focus',spatialFocus);host.querySelector('[data-mfw109-focus]').addEventListener('click',e=>{spatialFocus=!spatialFocus;host.closest('.mfw109-room').classList.toggle('mfw109-focus',spatialFocus);e.currentTarget.innerHTML=replayIcon(spatialFocus?'shrink':'expand');e.currentTarget.setAttribute('aria-pressed',String(spatialFocus));p.viewport=null;drawSpatial(p,p.elapsed);});
  const chain=panel.querySelector('[data-mfw109-chain]');
  if(chain){
   const label=()=>{
@@ -1455,7 +1463,7 @@ function mountSpatial(s){const host=panel.querySelector('[data-mfw109-board]'),m
    else play();
   });
  }
- host.querySelector('[data-mfw109-play]').addEventListener('click',()=>{if(p.playing){p.chain=false;p.chainLabel?.();}play();});host.querySelector('[data-mfw109-restart]').addEventListener('click',()=>{p.i=0;p.elapsed=0;p.last=0;if(p.host.dataset.incident){delete p.host.dataset.incident;host.querySelector('.mfw109-replay-tag').textContent=tr('Redare','Replay');}drawSpatial(p,0);});host.querySelector('[data-mfw109-speed]').addEventListener('click',e=>{spatialSpeed=spatialSpeed===1?2:spatialSpeed===2?4:1;e.currentTarget.textContent=spatialSpeed+'×';});
+ host.querySelector('[data-mfw109-play]').addEventListener('click',()=>{if(p.playing){p.chain=false;p.chainLabel?.();}play();});host.querySelector('[data-mfw109-restart]').addEventListener('click',()=>{p.i=0;p.elapsed=0;p.last=0;if(p.host.dataset.incident){delete p.host.dataset.incident;host.querySelector('.mfw109-replay-tag').textContent=tr('Redare','Replay');}drawSpatial(p,0);});host.querySelector('[data-mfw109-speed]').addEventListener('click',e=>{spatialSpeed=spatialSpeed===1?2:spatialSpeed===2?4:1;e.currentTarget.textContent=spatialSpeed+'×';if(!p.playing)drawSpatial(p,p.elapsed);});
  for(const b of host.querySelectorAll('[data-mfw109-watch]'))b.addEventListener('click',()=>{p.chain=false;p.chainLabel?.();select(b.dataset.mfw109Watch,true);});
  if(t===90){
   const replay=host.querySelector('[data-final-replay]'),back=host.querySelector('[data-final-return]');
@@ -1477,8 +1485,22 @@ function mountSpatial(s){const host=panel.querySelector('[data-mfw109-board]'),m
  }
  select(pending?.watch??(t===90?'highlights':spatialWatch));
  if(root.ResizeObserver){
-  p.observer=new ResizeObserver(()=>{if(spatialPlayback===p)drawSpatial(p,p.elapsed);});
+  const strip=host.querySelector('.mfw109-transport');
+  p.observer=new root.ResizeObserver(entries=>{
+   if(spatialPlayback!==p)return;
+   for(const {target,contentRect} of entries){
+    if(target===strip&&contentRect.height>0){
+     const compact=contentRect.height<(host.hasAttribute('data-short-strip')?226:210);
+     if(compact!==host.hasAttribute('data-short-strip'))host.toggleAttribute('data-short-strip',compact);
+    }
+    if(target===canvas){
+     p.viewport=contentRect;
+     drawSpatial(p,p.elapsed);
+    }
+   }
+  });
   p.observer.observe(canvas);
+  if(strip)p.observer.observe(strip);
  }
  if(!pending?.auto||!p.frames.length||root.matchMedia('(prefers-reduced-motion: reduce)').matches){
   p.chain=false;p.chainLabel?.();
@@ -1768,10 +1790,13 @@ function replayHighlight(ctx,f,shot,label,scale,ox,oy,dpr){
  ctx.save();
  ctx.strokeStyle=color;ctx.lineWidth=2.5;
  ctx.beginPath();ctx.arc(...shot.ball,14,0,Math.PI*2);ctx.stroke();
- // Keep the result on the opposite flank, clear of the goalmouth.
+ // Prefer the empty margin beyond the anchored goal, otherwise use the opposite flank.
  ctx.setTransform(scale,0,0,scale,ox+20*scale,oy+20*scale);
  const unit=Math.max(1,Math.min(2.2,13*dpr/scale/16));
- ctx.translate(f.side==='home'?155:845,8+16*unit);
+ const margin=ox/scale+20;
+ const edge=162;
+ const inset=margin>=edge+140*unit?1000+(edge+margin)/2:155;
+ ctx.translate(f.side==='home'?inset:1000-inset,8+16*unit);
  ctx.scale(unit,unit);ctx.fillStyle='#061d21ef';
  if(ctx.roundRect){ctx.beginPath();ctx.roundRect(-62,-16,124,32,12);ctx.fill();}
  else ctx.fillRect(-62,-16,124,32);
@@ -1779,7 +1804,7 @@ function replayHighlight(ctx,f,shot,label,scale,ox,oy,dpr){
  ctx.font='bold 16px system-ui';ctx.fillText(label,0,1,112);
  ctx.restore();
 }
-function drawSpatial(p,fraction){const {canvas,ctx,m,frames}=p,rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;const dpr=Math.min(1.75,root.devicePixelRatio||1),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}const scale=Math.min(w/1040,h/640),ox=(w-1040*scale)/2,oy=(h-640*scale)/2;ctx.setTransform(1,0,0,1,0,0);const surround=ctx.createLinearGradient(0,0,w,h);surround.addColorStop(0,'#193d32');surround.addColorStop(1,'#0c241f');ctx.fillStyle=surround;ctx.fillRect(0,0,w,h);ctx.setTransform(scale,0,0,scale,ox+20*scale,oy+20*scale);
+function drawSpatial(p,fraction){const {canvas,ctx,m,frames}=p,rect=p.viewport||canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;const dpr=Math.min(1.75,root.devicePixelRatio||1,Math.sqrt(2400000/(rect.width*rect.height))),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}const scale=Math.min(w/1040,h/640),ox=(w-1040*scale)/2,oy=(h-640*scale)/2;ctx.setTransform(1,0,0,1,0,0);const surround=ctx.createLinearGradient(0,0,w,h);surround.addColorStop(0,'#193d32');surround.addColorStop(1,'#0c241f');ctx.fillStyle=surround;ctx.fillRect(0,0,w,h);ctx.setTransform(scale,0,0,scale,ox+20*scale,oy+20*scale);
  const shot=frames[p.i]?.kind==='shot'?shotMotion(frames[p.i],fraction):null;
  const zoom=replayZoom(frames[p.i],fraction,typeof spatialSpeed==='number'?spatialSpeed:1,p.motionQuery?.matches);
  if(zoom>1){
@@ -4515,7 +4540,7 @@ document.getElementById('mf-currency')?.addEventListener('change',()=>{queueMicr
 async function verifyOpenSlot(){if(!active||!store||stale||storageBusy||flowBusy)return;const opened=session,expected=current?.raw;let changed;try{const raw=vault?.mode()==='indexeddb'?await vault.verify(slotId):store.raw();if(opened!==session||storageBusy||flowBusy)return;changed=raw!==current?.raw;}catch(_){changed=true;}if(opened!==session||storageBusy||flowBusy||current?.raw!==expected||!changed)return;stale=true;error=()=>tr('Salvarea locală s-a schimbat sau nu este accesibilă. Exportă copia deschisă dacă ai nevoie, apoi redeschide cariera.','The local save changed or is inaccessible. Export the open copy if needed, then reopen the career.');render();}
 root.addEventListener('storage',e=>{if(e.key===null||S.ids.some(id=>S.key(id)===e.key)){if(active&&(e.key===null||e.key===store.key))verifyOpenSlot();else entryText();}});
 root.addEventListener('pageshow',e=>{if(e.persisted)verifyOpenSlot();});
-function pauseSpatialForSuspend(){const p=spatialPlayback;if(!p)return;p.playing=false;p.chain=false;p.last=0;p.chainLabel?.();const b=p.host.querySelector('[data-mfw109-play]');if(b)b.textContent='▶';if(spatialAnimation)root.cancelAnimationFrame(spatialAnimation);spatialAnimation=0;}
+function pauseSpatialForSuspend(){const p=spatialPlayback;if(!p)return;p.playing=false;p.chain=false;p.last=0;p.chainLabel?.();const b=p.host.querySelector('[data-mfw109-play]');if(b)b.innerHTML=replayIcon('play');if(spatialAnimation)root.cancelAnimationFrame(spatialAnimation);spatialAnimation=0;}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verifyOpenSlot();else pauseSpatialForSuspend();});
 root.addEventListener('pagehide',pauseSpatialForSuspend);
 if(storageReady)entryText();else{entry.inert=true;entry.innerHTML='<p role="status">'+esc(tr('Se verifică salvările…','Checking saves…'))+'</p>';root.addEventListener('mfw-writer-ready',startStorage);if(root.mfCanPlay2915?.())startStorage();}

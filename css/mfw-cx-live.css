@@ -3948,3 +3948,43 @@ html:root body.mf-manager-only #r23-panel :is(.mfw-sim-view,.mfw-sim-history) li
 html:root body.mf-manager-only #r23-panel .mfw-sim-view li:first-child{font-weight:750;background:#62c69718}
 html:root body.mf-manager-only #r23-panel .mfw-sim-history{flex:none;font-size:clamp(11px,1.4vw,14px)}
 html:root body.mf-manager-only #r23-panel .mfw-sim-history summary{cursor:pointer;padding:7px 4px;font-weight:700}
+
+/* FREE-03.2C12: fit the six controls to the actual replay area. */
+#r23-panel [data-mfw109-pitch]:focus-visible{
+ outline:2px solid #e8ce78!important;
+ outline-offset:-3px;
+}
+html:root body.mf-manager-only #r23-panel .mfw109-room>.mfw109-board[data-short-strip]{
+ grid-template-columns:minmax(0,1fr) 88px!important;
+}
+html:root body.mf-manager-only #r23-panel .mfw109-room .mfw109-board[data-short-strip]>.mfw109-transport{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-template-rows:repeat(3,minmax(32px,1fr)) auto!important;
+ min-width:0!important;
+ min-height:0!important;
+ width:100%!important;
+ box-sizing:border-box;
+ padding:0!important;
+ gap:3px!important;
+ overflow:auto!important;
+ align-content:start!important;
+ scrollbar-width:thin;
+}
+html:root body.mf-manager-only #r23-panel .mfw109-room .mfw109-board[data-short-strip]>.mfw109-transport>button{
+ min-inline-size:0!important;
+ min-block-size:0!important;
+ width:100%!important;
+ height:100%!important;
+ max-height:56px!important;
+ padding:2px!important;
+ margin:0!important;
+ font-size:12px!important;
+ box-sizing:border-box;
+}
+html:root body.mf-manager-only #r23-panel .mfw109-room .mfw109-board[data-short-strip] [data-mfw109-progress]{
+ grid-column:1/-1;
+ text-align:center;
+ font-size:11px;
+ line-height:14px;
+}
