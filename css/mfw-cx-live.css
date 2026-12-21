@@ -4012,3 +4012,28 @@ html:root body.mf-manager-only #r23-panel .mfw109-room .mfw109-board[data-short-
 #r23-panel .job-roster button[aria-pressed=true]{background:#16634e!important;box-shadow:inset 0 0 0 2px #8ee6b7;color:#fff!important}
 #r23-panel .job-roster button:disabled{opacity:.68}
 #r23-panel .job-roster p{font-size:.85rem;margin:6px 0}
+
+/* FREE-04.2. Keep the saved clock and the next step outside the replay controls. */
+#r23-panel .mfw109-room.job-live{
+ display:grid!important;grid-template-columns:minmax(0,1fr) clamp(128px,20vw,245px)!important;
+ grid-template-rows:minmax(0,1fr)!important;gap:6px;min-width:0;min-height:0;
+ width:100%;height:100%;max-height:96dvh;box-sizing:border-box
+}
+#r23-panel .job-live>footer{display:flex;flex-direction:column;justify-content:center;gap:6px;overflow:auto;min-height:0}
+#r23-panel .job-live>footer button{margin:0;min-height:38px;white-space:normal;line-height:1.15;font-size:clamp(11px,1.4vw,16px);padding:4px 6px}
+#r23-panel .job-live>footer button:last-child{min-height:44px}
+#r23-panel .mfw109-room.job-live.mfw109-focus{
+ grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important
+}
+#r23-panel .job-live.mfw109-focus>footer{flex-direction:row}
+#r23-panel .job-live.mfw109-focus>footer button{flex:1;min-width:0;min-height:34px}
+html:root body.mf-manager-only #r23-panel .mfw109-room.job-live>.mfw109-board{
+ grid-template-columns:minmax(0,1fr) 48px!important;grid-template-rows:auto minmax(0,1fr)!important;
+ min-width:0;min-height:0;width:100%;height:100%;box-sizing:border-box
+}
+#r23-panel .job-live .mfw109-score{grid-area:1/1/2/-1!important}
+#r23-panel .job-live .mfw109-field-wrap{grid-area:2/1!important}
+#r23-panel .job-live .mfw109-transport{grid-area:2/2!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch;min-height:0;overflow-y:auto;gap:2px!important}
+#r23-panel .job-live .mfw109-transport>button{flex:1 0 29px;min-block-size:29px!important;min-inline-size:0!important;max-height:52px}
+#r23-panel .job-live .mfw109-transport [data-mfw109-progress]{margin:auto;text-align:center}
+html:root body.mf-manager-only #r23-panel .mfw109-room.job-live>.mfw109-board[data-short-strip]{grid-template-columns:minmax(0,1fr) 88px!important}
