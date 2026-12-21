@@ -1624,6 +1624,68 @@ function paintPitch(p,scale){
  }
  p.ctx.drawImage(p.surface.layer,0,-20,1000,640);
 }
+// Each recorded lineup describes the start of a step. Only blend linked touches.
+function playerMotion(f,next,k,q,t,size){
+ const attack=k===f.side,actor=q.id===f.actor,receiver=q.id===f.target;
+ const keeper=q.role==='GK',press=!attack&&q.id===f.defender;
+ const linked=f.ok&&f.kind!=='shot'&&next?.side===f.side&&next.actor===(f.target||f.actor)
+  &&next.from[0]===f.to[0]&&next.from[1]===f.to[1];
+ const dest=linked?next.positions[k].find(v=>v.id===q.id)?.at:null;
+ const start=actor?f.from:q.at;
+ const carry=actor&&f.kind==='dribble';
+ const contact=(receiver&&f.ok)||(press&&!f.ok&&f.kind!=='shot')||(carry&&f.ok);
+ const end=contact?f.to:dest||start;
+ const dx=end[0]-start[0],dy=end[1]-start[1],dir=k==='home'?1:-1;
+ const ease=t*t*(3-2*t),wave=linked||contact?4*t*(1-t):ease;
+ const u=carry&&f.ok?t:ease;
+ let x=start[0]+dx*u,y=start[1]+dy*u;
+ const bx=f.from[0]+(f.to[0]-f.from[0])*t,by=f.from[1]+(f.to[1]-f.from[1])*t;
+ const gap=Math.hypot(bx-x,by-y),near=Math.max(0,1-gap/530);
+ let run=0,bend=0;
+ if(carry&&!f.ok){
+  const chase=Math.min(.72,65/Math.max(1,Math.hypot(f.to[0]-x,f.to[1]-y)));
+  x+=(f.to[0]-x)*chase*t;y+=(f.to[1]-y)*chase*t;
+ }else if(!keeper&&!actor){
+  if(attack){
+   // Peel away into a passing lane. The receiver settles at the recorded touch.
+   run=receiver?-dir*10:dir*near*(q.role==='FWD'?28:q.role==='MID'?18:6);
+   bend=(y<300?-1:1)*(receiver?8:near*14);
+  }else if(!contact){
+   const close=Math.min(Math.max(0,gap-42),press?40:near*15)/Math.max(1,gap);
+   run=(bx-x)*close;bend=(by-y)*close;
+  }
+  x+=run*wave;y+=bend*wave;
+ }
+ const pace=Math.hypot(dx,dy)+2*Math.hypot(run,bend)+(carry&&!f.ok?45:0);
+ const cycles=Math.max(1,Math.min(3,Math.round(pace/46)));
+ const stride=Math.min(1,pace/24)*Math.sin(t*cycles*2*Math.PI);
+ const look=actor?f.to[0]-f.from[0]:bx-x;
+ const heading=Math.abs(look)>6?Math.sign(look):dir;
+ return {x:Math.max(12,Math.min(988,x)),y:Math.max(18,Math.min(588,y))-14*size,stride,heading};
+}
+function spaceFigures(figures,f,t,size){
+ // Ease the contact constraint between passer and receiver across linked touches.
+ const weights=figures.map(({q})=>{
+  if(q.id===f.actor)return f.kind==='pass'?t:0;
+  if(q.id===(f.ok?f.target:f.defender))return f.kind==='shot'?0:1-t;
+  return 1;
+ });
+ const gap=34*size;
+ for(let i=0;i<figures.length;i++)for(let j=i+1;j<figures.length;j++){
+  const a=figures[i],b=figures[j],dx=b.x-a.x,dy=b.y-a.y;
+  if(Math.abs(dx)>=gap||Math.abs(dy)>=gap)continue;
+  const d=Math.hypot(dx,dy);
+  if(d>=gap)continue;
+  const push=(gap-d)/Math.max(1,weights[i]+weights[j]);
+  const x=d?dx/d:1,y=d?dy/d:0;
+  a.x-=x*push*weights[i];a.y-=y*push*weights[i];
+  b.x+=x*push*weights[j];b.y+=y*push*weights[j];
+ }
+ for(const v of figures){
+  v.x=Math.max(12,Math.min(988,v.x));
+  v.y=Math.max(18-14*size,Math.min(588-14*size,v.y));
+ }
+}
 function drawSpatial(p,fraction){const {canvas,ctx,m,frames}=p,rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;const dpr=Math.min(1.75,root.devicePixelRatio||1),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}const scale=Math.min(w/1040,h/640),ox=(w-1040*scale)/2,oy=(h-640*scale)/2;ctx.setTransform(1,0,0,1,0,0);const surround=ctx.createLinearGradient(0,0,w,h);surround.addColorStop(0,'#193d32');surround.addColorStop(1,'#0c241f');ctx.fillStyle=surround;ctx.fillRect(0,0,w,h);ctx.setTransform(scale,0,0,scale,ox+20*scale,oy+20*scale);
  const shot=frames[p.i]?.kind==='shot'?shotMotion(frames[p.i],fraction):null;
  paintPitch(p,scale);
@@ -1640,8 +1702,7 @@ function drawSpatial(p,fraction){const {canvas,ctx,m,frames}=p,rect=canvas.getBo
   p.host.querySelector('.mfw109-replay-tag').textContent=tr('Redare','Replay');
  }
  if(!f){p.host.querySelector('[data-mfw109-frame]').textContent=tr('Nicio fază disponibilă','No recorded phase');p.host.querySelector('[data-mfw109-progress]').textContent='0/0';return;}
- const last=frames[p.i-1],prev=last&&last.minute===f.minute&&last.side===f.side?last:f;
- const lerp=(a,b,t)=>a+(b-a)*t,move=Math.min(1,fraction*(shot?6:2));
+ const lerp=(a,b,t)=>a+(b-a)*t;
  const ball=shot?shot.ball:[lerp(f.from[0],f.to[0],fraction),lerp(f.from[1],f.to[1],fraction)];
  if(!shot){
   ctx.strokeStyle='#f2f8d285';ctx.lineWidth=2;ctx.setLineDash([7,9]);ctx.beginPath();ctx.moveTo(...f.from);ctx.lineTo(...f.to);ctx.stroke();ctx.setLineDash([]);
@@ -1650,13 +1711,9 @@ function drawSpatial(p,fraction){const {canvas,ctx,m,frames}=p,rect=canvas.getBo
   ctx.strokeStyle='#fffdcd9c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(...tail);ctx.lineTo(...ball);ctx.stroke();
  }
  const figures=[],size=Math.max(.94,Math.min(1.34,17/(42*scale/dpr)));
- for(const k of ['home','away'])for(const q of f.positions[k]){const old=prev.positions[k].find(x=>x.id===q.id);let x=old?lerp(old.at[0],q.at[0],move):q.at[0],y=old?lerp(old.at[1],q.at[1],move):q.at[1];if(q.id===f.actor&&f.kind==='dribble'&&f.ok){x=ball[0];y=ball[1]-14*size;}if(q.id===f.defender&&!f.ok&&f.kind!=='shot'){x=lerp(x,f.to[0],fraction);y=lerp(y,f.to[1],fraction);}
-  const dx=old?q.at[0]-old.at[0]:0,dy=old?q.at[1]-old.at[1]:0;
-  const running=q.id===f.actor&&f.kind==='dribble'&&f.ok;
-  const distance=running?Math.hypot(f.to[0]-f.from[0],f.to[1]-f.from[1]):Math.hypot(dx,dy);
-  const duration=running?fraction:move;
-  const stride=Math.min(1,distance/24)*Math.sin(duration*Math.PI*2);
-  let heading=Math.abs(dx)>5?Math.sign(dx):k==='home'?1:-1,pose=null;
+ for(const k of ['home','away'])for(const q of f.positions[k]){
+  let {x,y,stride,heading}=playerMotion(f,frames[p.i+1],k,q,fraction,size);
+  let pose=f.kind==='pass'&&q.id===f.actor?{kick:Math.max(0,1-fraction*5)}:null;
   if(shot&&q.id===f.actor){
    heading=shot.dir;
    pose={kick:Math.max(0,1-Math.abs(fraction-.14)/.14)};
@@ -1676,6 +1733,7 @@ function drawSpatial(p,fraction){const {canvas,ctx,m,frames}=p,rect=canvas.getBo
   }
   figures.push({q,k,x,y,stride,heading,pose,order:q.id===f.actor?2:q.id===f.target?1:0});
  }
+ spaceFigures(figures,f,fraction,size);
  figures.sort((a,b)=>a.order-b.order||a.y-b.y);
  for(const v of figures)drawMatchPlayer(p,v.q,v.k,v.x,v.y,v.stride,v.heading,v.order===2,v.order===1,size,v.pose);
  ctx.fillStyle='#15231e';ctx.beginPath();ctx.ellipse(ball[0]+2,ball[1]+4+(shot?.lift||0),6,3,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.strokeStyle='#172822';ctx.lineWidth=2;ctx.beginPath();ctx.arc(ball[0],ball[1],6.5,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#263a33';ctx.beginPath();ctx.arc(ball[0],ball[1],2,0,Math.PI*2);ctx.fill();
