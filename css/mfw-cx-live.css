@@ -3907,3 +3907,27 @@ html:root body.mf-manager-only #r23-panel .mfw-rounds input[type=radio]{position
 html:root body.mf-manager-only #r23-panel .mfw-rounds label>span{display:grid!important;place-items:center;min-height:34px!important;border:1px solid var(--line,#88af9c66);border-radius:9px;font-weight:700}
 html:root body.mf-manager-only #r23-panel dialog.mfw-live-options .r251031-picker-grid button.r251031-option[aria-pressed=true],html:root body.mf-manager-only #r23-panel .mfw-rounds input:checked+span{background:#21674f!important;border-color:#94e6be!important;color:white!important;box-shadow:inset 0 -3px #8ae5b6!important}
 html:root body.mf-manager-only #r23-panel .mfw-rounds input:focus-visible+span{outline:2px solid currentColor;outline-offset:-3px}
+
+/* FREE-03.2C6. Short choices stay compact. Long lists scroll beneath search. */
+html:root body.mf-manager-only #r23-panel .r24120-continue[data-live-forward] .r24120-continue-face{font-variant-numeric:tabular-nums;white-space:nowrap}
+html:root body.mf-manager-only #r23-panel .r24120-continue[data-live-forward] .r24120-continue-face>b{font-size:clamp(11px,1.58vw,16px)!important}
+html:root body.mf-manager-only #r23-panel select.r251031-native-select[hidden]{display:none!important}
+html:root body.mf-manager-only #r23-panel select[data-transfer-policy]+button.r251031-picker-trigger{width:100%!important;min-width:0!important;min-height:36px!important;border-radius:10px!important}
+html:root body.mf-manager-only #r23-panel dialog.r251031-picker.mfw-live-options[data-choice-size="1"] .r251031-picker-grid{grid-template-columns:1fr!important}
+html:root body.mf-manager-only #r23-panel dialog.r251031-picker.mfw-live-options[data-choice-size="2"] .r251031-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html:root body.mf-manager-only #r23-panel dialog.r251031-picker.mfw-live-options.mfw-choice-list[open]{width:min(94vw,740px)!important;max-height:92dvh!important}
+html:root body.mf-manager-only #r23-panel dialog.r251031-picker.mfw-live-options.mfw-choice-search[open]{grid-template-rows:auto auto minmax(0,1fr)!important}
+html:root body.mf-manager-only #r23-panel dialog.mfw-choice-search>input[type=search]{box-sizing:border-box!important;width:100%!important;min-height:34px!important;max-height:40px!important;padding:5px 10px!important;border-radius:9px!important;font-size:16px!important;margin:0!important}
+html:root body.mf-manager-only #r23-panel dialog.r251031-picker.mfw-choice-list .r251031-picker-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))!important;align-content:start!important;overscroll-behavior:contain!important;scroll-padding-block:3px}
+html:root body.mf-manager-only #r23-panel dialog.r251031-picker.mfw-choice-list .r251031-picker-grid button.r251031-option{justify-content:flex-start!important;text-align:start!important;white-space:normal!important;overflow-wrap:anywhere!important;height:auto!important;line-height:1.2!important}
+html:root body.mf-manager-only #r23-panel dialog.r251031-picker.mfw-live-options .r251031-option[aria-pressed=true]::before{content:'✓';margin-inline-end:5px}
+html:root body.mf-manager-only #r23-panel dialog.r251031-picker.mfw-live-options .r251031-option:disabled{opacity:.5!important}
+html:root body.mf-manager-only #r23-panel dialog.r251031-picker.mfw-live-options .r251031-option:focus-visible{outline:2px solid currentColor!important;outline-offset:-3px}
+html:root body.mf-manager-only #r23-panel dialog.mfw-choice-list .r251031-picker-grid p[role=status]{grid-column:1/-1;margin:6px;text-align:center}
+html:root body.mf-manager-only dialog.r251032-global-picker[data-r251041-select] .r251032-global-options{gap:5px!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))!important;overflow-y:auto!important;touch-action:pan-y}
+html:root body.mf-manager-only dialog.r251032-global-picker[data-r251041-select] button.r251032-global-option{border-radius:9px!important;border:1px solid var(--line,#88af9c66)!important;text-align:center!important}
+html:root body.mf-manager-only dialog.r251032-global-picker[data-r251041-select] button.r251032-global-option[aria-pressed=true]{background:#21674f!important;border-color:#94e6be!important;color:white!important}
+@media(max-height:360px){
+ html:root body.mf-manager-only #r23-panel dialog.r251031-picker.mfw-live-options[open]{padding:6px!important;gap:4px!important}
+ html:root body.mf-manager-only #r23-panel dialog.r251031-picker.mfw-live-options .r251031-picker-grid button.r251031-option{min-height:36px!important}
+}

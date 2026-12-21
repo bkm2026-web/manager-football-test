@@ -1888,7 +1888,7 @@ function managerBriefing(s){
 function transferControl(q,disabled){
  const mode=q.autoListing?'auto':q.autoTransfers?'assisted':'manual';
  const options=[['manual',tr('Manual','Manual')],['assisted',tr('Asistat','Assisted')],['auto',tr('Automat','Automatic')]];
- return '<select data-transfer-policy data-r251031-native aria-label="'+tr('Transferuri','Transfers')+'" '+disabled+' style="width:100%;min-width:0;min-height:44px">'+options.map(([id,label])=>'<option value="'+id+'"'+(id===mode?' selected':'')+'>'+label+'</option>').join('')+'</select>';
+ return '<select data-transfer-policy aria-label="'+tr('Transferuri','Transfers')+'" '+disabled+' style="width:100%;min-width:0;min-height:44px">'+options.map(([id,label])=>'<option value="'+id+'"'+(id===mode?' selected':'')+'>'+label+'</option>').join('')+'</select>';
 }
 function investmentTools(s,q,disabled){
  if(!q.investmentControl)return '';
@@ -2093,7 +2093,19 @@ function navigation(s){const unread=C.management(s)?.unread||0;const items=[['ho
 function dashLink(k,label,anchor=''){return button('tab',label,false,`data-r23-tab="${k}"${anchor?` data-r24101-jump="${anchor}"`:''}`);}
 function dashHead(icon,title,link){return `<div class="r2482-card-head"><h2>${navIcon(icon)}<span>${esc(title)}</span></h2>${link||''}</div>`;}
 function crest(name,color,own=false,identity=null){if(own&&identity)return `<span class="r2482-crest r24101-crest r2482-crest-own" aria-hidden="true">${identitySVG(name,color,identity)}</span>`;const words=String(name??'').trim().match(/[\p{L}\p{N}]+/gu)||[],meaningful=words.filter(w=>!/^(FC|CF|SC|AC|AS|FK|SK|CS|AFC|IF|BK)$/i.test(w)),parts=meaningful.length?meaningful:words,initials=(parts.length===1?Array.from(parts[0]).slice(0,2).join(''):parts.slice(0,2).map(w=>Array.from(w)[0]).join('')).toUpperCase()||'MF',shade=own&&/^#[0-9a-f]{6}$/i.test(color)?color:'#50675d';return `<span class="r2482-crest r24101-crest${own?' r2482-crest-own':''}" aria-hidden="true"><svg viewBox="0 0 48 54" focusable="false"><path d="M3 4H45V27Q45 43 24 51Q3 43 3 27Z" fill="#17231e" stroke="#d5ded8" stroke-width="1.7"/><path d="M7 8H41V27Q41 40 24 46Q7 40 7 27Z" fill="${shade}"/><path d="M7 8H17V42L7 35Z" fill="#fff" opacity=".16"/><path d="M7 19H41V36H7Z" fill="#14201c" opacity=".86"/><text x="24" y="31" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="system-ui,sans-serif">${esc(initials)}</text></svg></span>`;}
-function careerHeader(s){const u=C.user(s),clock=C.calendarClock(s),f=C.finance(s),unread=C.management(s)?.unread||0;const next=careerProgress(s);const section={home:tr('Acasă','Home'),match:tr('Meci','Match'),squad:tr('Lot','Squad'),market:tr('Transferuri','Transfers'),finance:tr('Finanțe','Finances'),table:tr('Competiții','Competitions'),club:tr('Club','Club'),messages:tr('Mesaje','Inbox')}[tab]||'';return `<header class="r23-identity r24101-career-head r24120-header" data-mfw-game-identity="1"><button type="button" class="r23-btn r24120-menu-toggle" data-r24120-menu aria-label="${tr('Deschide navigarea','Open navigation')}" aria-expanded="false">${navIcon('more')}</button>${button('native-back','←',false,`data-r24120-home aria-label="${tr('Înapoi','Back')}" ${!nativeHistory.length&&tab==='home'?'disabled':''}`)}<div class="r24120-brand">${crest(u.name,s.color,true,s.identity)}<div><h1 title="${esc(u.name)}">${esc(u.name)}</h1><small class="r251042-career-subtitle" title="${esc(BRAND+' · '+section+' · D'+s.tier)}">${brandMark()}<span class="r251042-section-name">${esc(section)} · ${tr('D','D')}${s.tier}</span></small></div></div><div class="r24120-header-tools"><button type="button" class="r23-btn r24120-balance" data-r23-act="tab" data-r23-tab="finance" aria-label="${tr('Finanțele clubului','Club finances')}"><small>${tr('Sold','Balance')}</small><b>${euro(f?f.balance:C.market(s).budget)}</b></button><button type="button" class="r23-btn r24120-inbox" data-r23-act="tab" data-r23-tab="messages" aria-label="${tr('Mesaje','Inbox')} · ${unread}">${navIcon('messages')}${unread?`<span>${unread}</span>`:''}</button><button type="button" class="r23-btn r23-primary r24120-continue" data-r23-act="${flowChoiceAvailable(s)?'career-flow':next.type==='tab'?'tab':'career-continue'}" ${flowChoiceAvailable(s)?'aria-haspopup="dialog" data-mfw-flow-open':''} data-r23-tab="match" data-mfw-progress="${esc(next.type)}" aria-label="${esc(flowChoiceAvailable(s)?tr('Continuă cariera · alege modul de progres','Continue career · choose progression mode'):next.label)}" title="${esc(next.label)}"><span class="r24120-continue-face"><b>${esc(flowChoiceAvailable(s)?tr('Continuă','Continue'):next.short)} ›</b><small${flowReceiptText(s)?' role="status" data-mfw-flow-receipt':''}>${esc(flowReceiptText(s)||'S'+C.seasonNumber(s)+' · '+tr('Ziua','Day')+' '+clock.seasonDay)}</small></span></button></div></header>`;}
+// FREE-03.2C6: the header remains visible when pitch focus hides the action rail.
+function liveHeaderStep(s,page){
+ if(page!=='match')return '';
+ const cup=cupActive(s),match=cup?cup.match:s.match;
+ if(match?.spatialVersion!==1||!['live','half'].includes(cup?cup.status:s.phase))return '';
+ const minute=M.minute(match);
+ if(!Number.isInteger(minute)||minute<0||minute>=90)return '';
+ const target=Math.min(90,minute+5);
+ const label=tr(`Continuă ${target}′`,`Continue ${target}′`);
+ const action=cup?'cup-advance':'advance';
+ return `<button type="button" class="r23-btn r23-primary r24120-continue" data-r23-act="${action}" data-r23-mode="live" data-mfw109-auto="current" data-mfw-progress="${action}" data-live-forward aria-label="${esc(label)}"><span class="r24120-continue-face"><b>${esc(label)} ›</b><small>${minute}′ → ${target}′</small></span></button>`;
+}
+function careerHeader(s){const u=C.user(s),clock=C.calendarClock(s),f=C.finance(s),unread=C.management(s)?.unread||0;const next=careerProgress(s);const section={home:tr('Acasă','Home'),match:tr('Meci','Match'),squad:tr('Lot','Squad'),market:tr('Transferuri','Transfers'),finance:tr('Finanțe','Finances'),table:tr('Competiții','Competitions'),club:tr('Club','Club'),messages:tr('Mesaje','Inbox')}[tab]||'';return `<header class="r23-identity r24101-career-head r24120-header" data-mfw-game-identity="1"><button type="button" class="r23-btn r24120-menu-toggle" data-r24120-menu aria-label="${tr('Deschide navigarea','Open navigation')}" aria-expanded="false">${navIcon('more')}</button>${button('native-back','←',false,`data-r24120-home aria-label="${tr('Înapoi','Back')}" ${!nativeHistory.length&&tab==='home'?'disabled':''}`)}<div class="r24120-brand">${crest(u.name,s.color,true,s.identity)}<div><h1 title="${esc(u.name)}">${esc(u.name)}</h1><small class="r251042-career-subtitle" title="${esc(BRAND+' · '+section+' · D'+s.tier)}">${brandMark()}<span class="r251042-section-name">${esc(section)} · ${tr('D','D')}${s.tier}</span></small></div></div><div class="r24120-header-tools"><button type="button" class="r23-btn r24120-balance" data-r23-act="tab" data-r23-tab="finance" aria-label="${tr('Finanțele clubului','Club finances')}"><small>${tr('Sold','Balance')}</small><b>${euro(f?f.balance:C.market(s).budget)}</b></button><button type="button" class="r23-btn r24120-inbox" data-r23-act="tab" data-r23-tab="messages" aria-label="${tr('Mesaje','Inbox')} · ${unread}">${navIcon('messages')}${unread?`<span>${unread}</span>`:''}</button>${liveHeaderStep(s,tab)||`<button type="button" class="r23-btn r23-primary r24120-continue" data-r23-act="${flowChoiceAvailable(s)?'career-flow':next.type==='tab'?'tab':'career-continue'}" ${flowChoiceAvailable(s)?'aria-haspopup="dialog" data-mfw-flow-open':''} data-r23-tab="match" data-mfw-progress="${esc(next.type)}" aria-label="${esc(flowChoiceAvailable(s)?tr('Continuă cariera · alege modul de progres','Continue career · choose progression mode'):next.label)}" title="${esc(next.label)}"><span class="r24120-continue-face"><b>${esc(flowChoiceAvailable(s)?tr('Continuă','Continue'):next.short)} ›</b><small${flowReceiptText(s)?' role="status" data-mfw-flow-receipt':''}>${esc(flowReceiptText(s)||'S'+C.seasonNumber(s)+' · '+tr('Ziua','Day')+' '+clock.seasonDay)}</small></span></button>`}</div></header>`;}
 
 function jumpTo(id){if(tab==='table'&&competitionNavigateAnchor(current?.state,id))return;if(compactJump(id))return;const section=panel.querySelector('#'+id);if(!section)return;fr01RevealFocus(section);}
 function fr01ContextDestination(kind){
@@ -3336,20 +3348,32 @@ function compactSelectors(scope=panel){
   const caption=document.createElement('span'),chevron=document.createElement('span');chevron.textContent='▾';chevron.setAttribute('aria-hidden','true');button.append(caption,chevron);
   function sync(){caption.textContent=select.selectedOptions[0]?.textContent||tr('Alege','Choose');button.disabled=select.disabled;button.setAttribute('aria-label',label+': '+caption.textContent);}
   sync();select._mfwSyncPicker=sync;select.after(button);select.classList.add('r251031-native-select');select.tabIndex=-1;select.setAttribute('aria-hidden','true');
-  if(live){
-   select.hidden=true;
-   select.addEventListener('click',e=>e.preventDefault());
-   button.classList.add('mfw-live-choice');
-  }
+  select.hidden=true;
+  select.addEventListener('click',e=>e.preventDefault());
+  if(live)button.classList.add('mfw-live-choice');
   select.addEventListener('change',sync);
   button.addEventListener('click',()=>{
    if(select.disabled)return;
-   const d=document.createElement('dialog');d.className=live?'r251031-picker mfw-live-options':'r251031-picker';d.setAttribute('aria-label',label);
+   const d=document.createElement('dialog');d.className='r251031-picker mfw-live-options';
+   d.dataset.choiceSize=String(select.options.length);
+   if(select.options.length>6)d.className+=' mfw-choice-list';
+   if(select.options.length>12)d.className+=' mfw-choice-search';d.setAttribute('aria-label',label);
    const header=document.createElement('header'),h=document.createElement('h2'),back=document.createElement('button');h.textContent=label;back.className='r23-btn';back.type='button';back.textContent=tr('Închide','Close');header.append(h,back);d.append(header);
    const grid=document.createElement('div');grid.className='r251031-picker-grid';const opts=[...select.options];
-   const renderOptions=(query='')=>{grid.replaceChildren();for(const o of opts){if(query&&!o.textContent.toLocaleLowerCase().includes(query.toLocaleLowerCase()))continue;const b=document.createElement('button');b.type='button';b.className='r23-btn r251031-option';b.disabled=o.disabled||!!o.closest('optgroup')?.disabled;b.textContent=o.textContent;b.setAttribute('aria-pressed',String(o.selected));b.addEventListener('click',()=>{const changed=select.value!==o.value;d.close();if(changed){select.value=o.value;select.dispatchEvent(new Event('input',{bubbles:true}));if(select.isConnected)select.dispatchEvent(new Event('change',{bubbles:true}));}});grid.append(b);}if(!grid.children.length){const msg=document.createElement('p');msg.textContent=tr('Nicio opțiune','No options');grid.append(msg);}};
-   if(opts.length>12){const search=document.createElement('input');search.type='search';search.placeholder=tr('Caută…','Search…');search.setAttribute('aria-label',search.placeholder);search.addEventListener('input',()=>renderOptions(search.value));d.append(search);}
-   renderOptions();d.append(grid);panel.append(d);back.addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});d.addEventListener('close',()=>{d.remove();button.setAttribute('aria-expanded','false');if(button.isConnected)button.focus({preventScroll:true});});button.setAttribute('aria-expanded','true');d.showModal();(grid.querySelector('[aria-pressed=true]:not(:disabled)')||grid.querySelector('button:not(:disabled)')||back).focus({preventScroll:true});
+   const normalize=value=>value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase();
+   const renderOptions=(query='')=>{
+    grid.replaceChildren();
+    const term=normalize(query);
+    for(const o of opts){if(term&&!normalize(o.textContent).includes(term))continue;const b=document.createElement('button');b.type='button';b.className='r23-btn r251031-option';b.disabled=o.disabled||!!o.closest('optgroup')?.disabled;b.textContent=o.textContent;b.setAttribute('aria-pressed',String(o.selected));b.addEventListener('click',()=>{const changed=select.value!==o.value;d.close();if(changed){select.value=o.value;select.dispatchEvent(new Event('input',{bubbles:true}));if(select.isConnected)select.dispatchEvent(new Event('change',{bubbles:true}));}});grid.append(b);}if(!grid.children.length){const msg=document.createElement('p');msg.setAttribute('role','status');msg.textContent=tr('Nicio opțiune','No options');grid.append(msg);}
+    grid.scrollTop=0;
+   };
+   if(opts.length>12){const search=document.createElement('input');search.type='search';search.placeholder=tr('Caută…','Search…');search.setAttribute('aria-label',tr('Caută în opțiuni','Search choices'));search.setAttribute('aria-label',search.placeholder);search.addEventListener('input',()=>renderOptions(search.value));d.append(search);}
+   renderOptions();d.append(grid);panel.append(d);back.addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});d.addEventListener('close',()=>{d.remove();button.setAttribute('aria-expanded','false');if(button.isConnected)button.focus({preventScroll:true});});button.setAttribute('aria-expanded','true');back.setAttribute('autofocus','');
+   d.showModal();
+   const chosen=grid.querySelector('[aria-pressed=true]:not(:disabled)')||grid.querySelector('button:not(:disabled)');
+   (chosen||back).focus({preventScroll:true});
+   chosen?.scrollIntoView({block:'nearest',inline:'nearest'});
+
   });
  }
 }
@@ -4069,6 +4093,10 @@ panel.addEventListener('change',async e=>{if(storageBusy)return;const el=e.targe
   quick.closest('.mfw-trx-quick').querySelector('p').textContent=option.dataset.summary;
  }}else if(el.dataset.r24SaleReplacement!==undefined){draftMarket['sell:'+el.closest('[data-r24-sale]').dataset.r24Sale]=el.value;render();}else if(el.dataset.r24104SquadFilter!==undefined){squadFilter=el.value;rerenderControl(el);}else if(el.dataset.r24104SquadSort!==undefined){squadSort=el.value;rerenderControl(el);}else if(el.dataset.r24104MarketGoal!==undefined){if(['all','upgrade','budget','youth','national','global'].includes(el.value)){ax05Goal=el.value;rerenderControl(el);}}else if(el.dataset.r24104MarketSort!==undefined){if(s.basicEdition===1){const order=trxOfferOrder(el.value);if(!order)return;trxHeaderOrders.set(trxHeaderKey('offer'),order);}else marketSort=el.value;rerenderControl(el);}else if(el.dataset.r247d3Years!==undefined){const card=el.closest('[data-r24-target],[data-r24-sale]');if(card)draftYears[card.dataset.r24Target||'sell:'+card.dataset.r24Sale]=Number(el.value);}else if(el.dataset.r23MarketFilter!==undefined){marketFilter=el.value;rerenderControl(el);}else if(el.dataset.r23Release!==undefined){const card=el.closest('[data-r23-offer]'),id=card.dataset.r23Offer,v=C.market(s),offer=v.offers.find(o=>o.player.id===id),out=C.user(s).players.find(p=>p.id===el.value&&p.role===offer?.player.role);draftMarket[id]=el.value;card.querySelector('[data-r23-comparison]').textContent=out?comparison(offer.player,out):tr('Compară cu un fotbalist din lot.','Compare with a squad player.');card.querySelector('[data-r23-act=market-sign]').disabled=!out||!offer||offer.cost>v.budget;}});
 panel.addEventListener('click',async e=>{const b=e.target.closest('[data-r23-act]');if(!b||b.disabled||storageBusy||flowBusy)return;e.stopPropagation();const a=b.dataset.r23Act;
+ if(b.hasAttribute('data-live-forward')){
+  if(!current?.state||!liveHeaderStep(current.state,tab)||!b.isConnected)return;
+  pauseSpatialForSuspend();
+ }
  if(a==='market-time'||a==='market-talks'){await advanceMarketTime(b);return;}
  if(['career-flow','next','career-continue','start','kickoff','bye'].includes(a)&&!C.marketTime(current.state)&&current?.state?.globalEconomyVersion===1&&current.state.marketEvolution?.threads.length){
   compactOpen=null;tab='market';marketView='negotiations';render();return;
