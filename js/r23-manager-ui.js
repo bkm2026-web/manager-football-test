@@ -1397,6 +1397,7 @@ function mountSpatial(s){const host=panel.querySelector('[data-mfw109-board]'),m
  const baseFrom=pending?.from??Math.max(0,t-5),userSide=m.home.id===C.USER?'home':'away',kit=s.identity?.[userSide],colors={primary:s.color,secondary:s.identity?.secondary||'#142a20',accent:s.identity?.accent||'#ffffff'},ownColor=colors[kit?.base||'primary'];const palette={home:userSide==='home'?ownColor:'#ebf2ff',away:userSide==='away'?ownColor:'#ebf2ff'},luminance=hex=>{const c=hex.replace('#','');return .2126*parseInt(c.slice(0,2),16)+.7152*parseInt(c.slice(2,4),16)+.0722*parseInt(c.slice(4,6),16);};if(luminance(ownColor)>205)palette[userSide==='home'?'away':'home']='#ed7446';const trim=colors[kit?.base==='primary'?'secondary':'primary'];
  const names=Object.fromEntries(['home','away'].flatMap(k=>m[k].players.map(p=>[p.id,C.playerDisplayName(p.name)])));const p=spatialPlayback={host,canvas,ctx,m,baseFrom,frames:[],i:0,elapsed:0,last:0,playing:false,lastPaint:0,palette,names,userSide,kit,trim,chain:!!pending?.chain};
  const replayCache=new Map();
+ p.motionQuery=root.matchMedia?.('(prefers-reduced-motion: reduce)');
  p.incident=replayIncident(m,userSide,baseFrom,t);
  const select=(mode,keep=false)=>{
   const prior=keep?(p.frames[p.i]||p.anchor):null;
@@ -1750,8 +1751,41 @@ function spaceFigures(figures,f,t,size){
   v.y=Math.max(18-14*size,Math.min(588-14*size,v.y));
  }
 }
+// Anchor the attacking goal. Bound the crop by the shot origin and end point.
+function replayZoom(f,t,speed,reduced){
+ if(reduced||speed>=4||f?.kind!=='shot')return 1;
+ const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
+ const envelope=smooth(t/.56)*smooth((1-t)/.29);
+ const anchor=f.side==='home'?1020:-20;
+ const span=Math.max(Math.abs(f.from[0]-anchor),Math.abs(f.to[0]-anchor));
+ const height=Math.max(Math.abs(f.from[1]-300),Math.abs(f.to[1]-300));
+ const room=Math.min(speed===2?.22:.42,1040/(span+50)-1,320/(height+65)-1);
+ return 1+Math.max(0,room)*envelope;
+}
+function replayHighlight(ctx,f,shot,label,scale,ox,oy,dpr){
+ if(!shot?.arrived)return;
+ const color=f.outcome==='goal'?'#dafa69':f.outcome==='save'?'#86e3ff':'#ffe1a0';
+ ctx.save();
+ ctx.strokeStyle=color;ctx.lineWidth=2.5;
+ ctx.beginPath();ctx.arc(...shot.ball,14,0,Math.PI*2);ctx.stroke();
+ // Keep the result on the opposite flank, clear of the goalmouth.
+ ctx.setTransform(scale,0,0,scale,ox+20*scale,oy+20*scale);
+ const unit=Math.max(1,Math.min(2.2,13*dpr/scale/16));
+ ctx.translate(f.side==='home'?155:845,8+16*unit);
+ ctx.scale(unit,unit);ctx.fillStyle='#061d21ef';
+ if(ctx.roundRect){ctx.beginPath();ctx.roundRect(-62,-16,124,32,12);ctx.fill();}
+ else ctx.fillRect(-62,-16,124,32);
+ ctx.fillStyle=color;ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.font='bold 16px system-ui';ctx.fillText(label,0,1,112);
+ ctx.restore();
+}
 function drawSpatial(p,fraction){const {canvas,ctx,m,frames}=p,rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;const dpr=Math.min(1.75,root.devicePixelRatio||1),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}const scale=Math.min(w/1040,h/640),ox=(w-1040*scale)/2,oy=(h-640*scale)/2;ctx.setTransform(1,0,0,1,0,0);const surround=ctx.createLinearGradient(0,0,w,h);surround.addColorStop(0,'#193d32');surround.addColorStop(1,'#0c241f');ctx.fillStyle=surround;ctx.fillRect(0,0,w,h);ctx.setTransform(scale,0,0,scale,ox+20*scale,oy+20*scale);
  const shot=frames[p.i]?.kind==='shot'?shotMotion(frames[p.i],fraction):null;
+ const zoom=replayZoom(frames[p.i],fraction,typeof spatialSpeed==='number'?spatialSpeed:1,p.motionQuery?.matches);
+ if(zoom>1){
+  const anchor=shot.dir===1?1020:-20;
+  ctx.translate(anchor,300);ctx.scale(zoom,zoom);ctx.translate(-anchor,-300);
+ }
  paintPitch(p,scale);
  stadiumReaction(ctx,p.palette,frames[p.i],shot);
  drawGoalNet(ctx,false,shot?.dir===-1?shot.recoil:0);
@@ -1803,7 +1837,9 @@ function drawSpatial(p,fraction){const {canvas,ctx,m,frames}=p,rect=canvas.getBo
  for(const v of figures)drawMatchPlayer(p,v.q,v.k,v.x,v.y,v.stride,v.heading,v.order===2,v.order===1,size,v.pose);
  ctx.fillStyle='#15231e';ctx.beginPath();ctx.ellipse(ball[0]+2,ball[1]+4+(shot?.lift||0),6,3,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.strokeStyle='#172822';ctx.lineWidth=2;ctx.beginPath();ctx.arc(ball[0],ball[1],6.5,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#263a33';ctx.beginPath();ctx.arc(ball[0],ball[1],2,0,Math.PI*2);ctx.fill();
  if(p.host.dataset.incident)return;
- const label=shot&&!shot.arrived?tr('Șut','Shot'):f.kind==='shot'?(f.outcome==='goal'?tr('GOL','GOAL'):f.outcome==='save'?tr('Parat','Saved'):tr('Pe lângă','Wide')):f.kind==='dribble'?(f.ok?tr('Dribling','Dribble'):tr('Deposedat','Tackled')):f.ok?tr('Pasă','Pass'):tr('Intercepție','Interception');const action=p.host.querySelector('[data-mfw109-frame]'),out=p.host.querySelector('[data-mfw109-result]'),progress=p.host.querySelector('[data-mfw109-progress]');const info=`${f.minute}′ · ${p.names[f.actor]||''} · ${label}`;if(action.textContent!==info)action.textContent=info;const tally=f.score.slice();if(f.outcome==='goal'&&shot?.arrived)tally[f.side==='home'?0:1]++;const sc=tally.join(' – '),counter=`${p.i+1}/${frames.length}`;if(out.textContent!==sc)out.textContent=sc;if(progress.textContent!==counter)progress.textContent=counter;
+ const label=shot&&!shot.arrived?tr('Șut','Shot'):f.kind==='shot'?(f.outcome==='goal'?tr('GOL','GOAL'):f.outcome==='save'?tr('Parat','Saved'):tr('Pe lângă','Wide')):f.kind==='dribble'?(f.ok?tr('Dribling','Dribble'):tr('Deposedat','Tackled')):f.ok?tr('Pasă','Pass'):tr('Intercepție','Interception');
+ replayHighlight(ctx,f,shot,label,scale,ox,oy,dpr);
+ const action=p.host.querySelector('[data-mfw109-frame]'),out=p.host.querySelector('[data-mfw109-result]'),progress=p.host.querySelector('[data-mfw109-progress]');const info=`${f.minute}′ · ${p.names[f.actor]||''} · ${label}`;if(action.textContent!==info)action.textContent=info;const tally=f.score.slice();if(f.outcome==='goal'&&shot?.arrived)tally[f.side==='home'?0:1]++;const sc=tally.join(' – '),counter=`${p.i+1}/${frames.length}`;if(out.textContent!==sc)out.textContent=sc;if(progress.textContent!==counter)progress.textContent=counter;
 }
 // Read-only representation of the selected formation, not new player coordinates.
 function formationPreview(plan){
