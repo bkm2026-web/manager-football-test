@@ -3873,3 +3873,37 @@ html:root body.mf-manager-only #r23-panel .mfw109-room .mfw109-score button[data
 #r23-panel .mfw109-board [data-mfw109-pitch]{cursor:pointer;touch-action:manipulation}
 html:root body.mf-manager-only #r23-panel .mfw109-room .mfw109-board[data-incident] .mfw109-overlay{background:#523719!important;color:#fff3dc!important}
 html:root body.mf-manager-only #r23-panel .mfw109-room .mfw109-board[data-incident] .mfw109-replay-tag{color:#ffdc91!important}
+
+/* FREE-03.2C5. Full-time stadium and result rail. */
+html:root body.mf-manager-only #r23-panel .mfw-final-scene .mfw-ft-bottom{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+html:root body.mf-manager-only #r23-panel .mfw-ft-players{display:flex;flex:1;min-width:0;gap:6px}
+html:root body.mf-manager-only #r23-panel .mfw-ft-players>div{flex:1;min-width:0;display:grid;gap:2px;background:#08241fd9;border-inline-start:3px solid #a1e4b7;border-radius:8px;padding:5px 7px;font-size:clamp(11px,1.35vw,15px)}
+html:root body.mf-manager-only #r23-panel .mfw-ft-players :is(b,span){min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:root body.mf-manager-only #r23-panel .mfw-ft-players span{color:#c3edd8;font-size:.94em}
+html:root body.mf-manager-only #r23-panel .mfw109-room[data-r24102-state=final]>.r24114-match-controls.mfw-ft-controls{display:flex!important;flex-direction:column!important;gap:5px!important;min-height:0!important;overflow-y:auto!important;touch-action:pan-y}
+html:root body.mf-manager-only #r23-panel .mfw-ft-controls>.mfw-ft-impact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:3px 8px;padding:6px 8px;border-radius:9px;background:color-mix(in srgb,var(--r2482-accent,#5fbc91) 12%,transparent);font-size:clamp(11px,1.35vw,15px);font-variant-numeric:tabular-nums}
+html:root body.mf-manager-only #r23-panel .mfw-ft-controls>[data-mfw-progress-primary]{flex:none!important;min-height:36px!important;white-space:normal!important;margin:0!important;width:100%!important}
+@media(max-height:400px){
+ html:root body.mf-manager-only #r23-panel .mfw-final-scene .mfw-ft-bottom button[data-final-replay]{min-height:32px!important;padding:3px 7px!important;font-size:11px!important}
+ html:root body.mf-manager-only #r23-panel .mfw-final-scene .mfw-ft-bottom{gap:4px}
+ html:root body.mf-manager-only #r23-panel .mfw-ft-players>div{padding:3px 5px}
+ html:root body.mf-manager-only #r23-panel .mfw-ft-controls .mfw-ax01-snapshot :is(small,b){font-size:10px!important}
+}
+/* In-game choices use the same selected state on touch and desktop. */
+html:root body.mf-manager-only #r23-panel .mfw-lb-plan select[hidden]{display:none!important}
+html:root body.mf-manager-only #r23-panel .mfw-lb-plan label.r23-field button.mfw-live-choice{display:flex!important;align-items:center;justify-content:space-between;gap:3px;width:100%!important;min-width:0!important;min-height:0!important;height:var(--lb-control)!important;padding:0 6px!important;margin:0!important;font-size:inherit!important;line-height:1.15!important;border:1px solid var(--line,#87ac9c66)!important;border-radius:9px!important;background:color-mix(in srgb,currentColor 6%,transparent)!important;color:inherit!important}
+html:root body.mf-manager-only #r23-panel .mfw-lb-plan label.r23-field button.mfw-live-choice span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:root body.mf-manager-only #r23-panel .mfw-lb-plan label[data-mfw-tactic-pending=true] button.mfw-live-choice{border-color:var(--r2482-accent,#6bc697)!important}
+html:root body.mf-manager-only #r23-panel dialog.r251031-picker.mfw-live-options[open]{display:grid!important;grid-template-rows:auto minmax(0,1fr)!important;box-sizing:border-box!important;inset:0!important;margin:auto!important;width:min(94vw,560px)!important;max-width:94vw!important;min-height:0!important;height:fit-content!important;max-height:90dvh!important;padding:10px!important;gap:8px!important;border-radius:15px!important;overflow:hidden!important;background:var(--surface,#142822)!important;color:var(--ink,#ecfff5)!important}
+html:root body.mf-manager-only #r23-panel dialog.mfw-live-options header{display:flex!important;justify-content:space-between;align-items:center;gap:6px}
+html:root body.mf-manager-only #r23-panel dialog.mfw-live-options header h2{font-size:clamp(14px,2vw,19px)!important;margin:0!important}
+html:root body.mf-manager-only #r23-panel dialog.mfw-live-options header button{width:auto!important;min-height:32px!important;padding:4px 10px!important}
+html:root body.mf-manager-only #r23-panel dialog.mfw-live-options .r251031-picker-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;min-height:0!important;overflow-y:auto!important;touch-action:pan-y}
+html:root body.mf-manager-only #r23-panel dialog.mfw-live-options .r251031-picker-grid:has(>:nth-child(4)):not(:has(>:nth-child(5))){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html:root body.mf-manager-only #r23-panel dialog.mfw-live-options .r251031-picker-grid button.r251031-option{display:flex!important;justify-content:center!important;align-items:center!important;text-align:center!important;border:1px solid var(--line,#88af9c66)!important;border-radius:10px!important;background:color-mix(in srgb,currentColor 6%,transparent)!important;color:inherit!important;font-size:clamp(12px,1.7vw,16px)!important}
+html:root body.mf-manager-only #r23-panel dialog[data-mfw-flow-dialog] .mfw-rounds{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;min-width:0!important;width:100%!important}
+html:root body.mf-manager-only #r23-panel .mfw-rounds label{position:relative;display:block!important;min-width:0!important;margin:0!important;padding:0!important;cursor:pointer}
+html:root body.mf-manager-only #r23-panel .mfw-rounds input[type=radio]{position:absolute!important;inset:0!important;margin:0!important;opacity:0!important;width:100%!important;height:100%!important;min-height:0!important;cursor:pointer}
+html:root body.mf-manager-only #r23-panel .mfw-rounds label>span{display:grid!important;place-items:center;min-height:34px!important;border:1px solid var(--line,#88af9c66);border-radius:9px;font-weight:700}
+html:root body.mf-manager-only #r23-panel dialog.mfw-live-options .r251031-picker-grid button.r251031-option[aria-pressed=true],html:root body.mf-manager-only #r23-panel .mfw-rounds input:checked+span{background:#21674f!important;border-color:#94e6be!important;color:white!important;box-shadow:inset 0 -3px #8ae5b6!important}
+html:root body.mf-manager-only #r23-panel .mfw-rounds input:focus-visible+span{outline:2px solid currentColor;outline-offset:-3px}
