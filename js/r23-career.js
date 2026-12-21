@@ -234,13 +234,17 @@ function founderGames(s){
 }
 function managerProfile(s){
  const now=seasonNumber(s),c=s.coaching??{current:managerRecord(s),history:[]};
- const totals={w:0,d:0,l:0},cups={w:0,d:0,l:0},honours=[],moves=[],clubs=new Set();
+ const totals={w:0,d:0,l:0},cups={w:0,d:0,l:0},honours=[],moves=[],clubs=new Map();
  const spells=[...c.history,c.current].filter(Boolean);
  const years=[...(s.journey?.history??[]),summary(s)];
  const entries=spells.flatMap(job=>{
   const code=job.country??s.country,end=job.endSeason??now,active=job===c.current;
   const parts=[{season:job.season,w:job.w,d:job.d,l:job.l}];
-  clubs.add(job.club);
+  const row=clubs.get(job.club)??{club:job.club,league:{w:0,d:0,l:0},cups:{w:0,d:0,l:0},titles:0};
+  Object.assign(row,{name:job.name,code,active});
+  for(const k of ['w','d','l'])row.league[k]+=job[k];
+  clubs.delete(job.club);
+  clubs.set(job.club,row);
   const tier=job.tier??years.find(y=>y.season===job.season)?.tier;
   const result=(year,division,rank,to)=>{
    const info={year,club:job.club,name:job.name,code,tier:division,rank};
@@ -286,7 +290,9 @@ function managerProfile(s){
   const job=spells.findLast(j=>j.club===r.club&&j.season<=r.year);
   const code=job?.country??r.code??s.country;
   const diff=(r.h-r.a)*(r.home===r.club?1:-1);
-  cups[diff===0?'d':diff>0?'w':'l']++;
+  const outcome=diff===0?'d':diff>0?'w':'l';
+  cups[outcome]++;
+  if(clubs.has(r.club))clubs.get(r.club).cups[outcome]++;
   if(r.winner!==r.club)continue;
   let final=r.final;
   if(final===undefined){
@@ -307,7 +313,8 @@ function managerProfile(s){
   }
   if(final)honours.push({year:r.year,club:r.club,code,region:region(code),name:job?.name??(r.home===r.club?r.homeName:r.awayName),kind:r.kind});
  }
- return {name:s.manager,clubs:clubs.size,entries,totals,cups,reputation:managerReputation(totals),honours:honours.sort((a,b)=>b.year-a.year),moves};
+ for(const h of honours)if(clubs.has(h.club))clubs.get(h.club).titles++;
+ return {name:s.manager,clubs:clubs.size,byClub:[...clubs.values()].reverse(),entries,totals,cups,reputation:managerReputation(totals),honours:honours.sort((a,b)=>b.year-a.year),moves};
 }
 function managerJobs(s){
  const career=s.coaching||{current:managerRecord(s),history:[]};

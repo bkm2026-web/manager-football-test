@@ -4729,6 +4729,11 @@ function managerProfilePanel(s){
  const names=x=>'S'+x.year+' · '+x.name+' · '+x.code;
  const trophies=p.honours.map(x=>line(names(x),x.kind==='league'?tr('Campion','Champion')+' D'+x.tier:cupName(x.kind,x.region))).join('');
  const moves=p.moves.slice().reverse().map(x=>line(names(x),(x.to<x.tier?tr('Promovare','Promotion'):tr('Retrogradare','Relegation'))+' · D'+x.tier+' → D'+x.to)).join('');
+ const clubRows=p.byClub.map(x=>{
+  const label=x.name+' · '+x.code+(x.active?' · '+tr('Activ','Active'):'');
+  return '<details><summary>'+esc(label)+' · '+tr('Trofee','Trophies')+' '+x.titles+'</summary>'+
+   stat(tr('Campionat','League'),x.league)+stat(tr('Cupe','Cups'),x.cups)+'</details>';
+ }).join('');
  const rows=p.entries.slice().reverse().map(x=>{
   const period='S'+x.season+(x.end!==x.season?'–S'+x.end:'')+(x.active?' · '+tr('Activ','Active'):'');
   return '<div class="job-row"><span><b>'+esc(x.name)+'</b> · '+esc(x.code)+' · D'+x.tier+'<br><small>'+period+' · '+tr('Reputație','Reputation')+' '+x.before+' → '+x.after+'</small></span><b>'+record(x)+'</b></div>';
@@ -4737,6 +4742,7 @@ function managerProfilePanel(s){
   '<strong>'+esc(p.name)+' · '+p.clubs+' '+tr('cluburi','clubs')+'</strong><b>'+tr('Reputație','Reputation')+' '+p.reputation+'/100</b></header>'+
   '<div class="r23-card"><h3>'+tr('Meciuri · V / E / Î','Matches · W / D / L')+'</h3>'+
   stat(tr('Campionat','League'),p.totals)+stat(tr('Cupe','Cups'),p.cups)+
+  '<h3>'+tr('Bilanț pe club','Record by club')+'</h3>'+clubRows+
   '<h3>'+tr('Parcurs','Career history')+'</h3>'+rows+'</div><div class="r23-card"><h3>'+tr('Trofee','Trophies')+' · '+p.honours.length+'</h3>'+
   (trophies||notice(tr('Niciun trofeu câștigat încă.','No trophies yet.')))+
   '<h3>'+tr('Promovări și retrogradări','Promotions and relegations')+'</h3>'+(moves||'—')+
