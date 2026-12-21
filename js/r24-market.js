@@ -1,5 +1,5 @@
 /* R24.4 Market Basic: persistent domestic player ownership, atomic roster exchanges, cash journal.
- * Fixed 18-player registrations are retained until Competition/registration is extended.
+ * Direct transfers change roster sizes in domestic and projected clubs.
  * Domestic AI accounts reconcile counterpart cash, wages and operating costs; no online authority. */
 (function(root,factory){const n=typeof module!=='undefined'&&module.exports;const api=factory(n?require('./r23-match.js'):root.MFR23Match,n?require('./r24-calendar.js'):root.MFWCalendar,n?require('./r24-finance.js'):root.MFWFinance,n?require('./r23-catalog.js'):root.MFR23Catalog,n?require('./r24-squad.js'):root.MFWSquad,n?require('./r24-club.js'):root.MFWClub);if(n)module.exports=api;else root.MFWMarket=api;})(globalThis,function(M,B,F,Catalog,Q,H){
 'use strict';
@@ -208,6 +208,10 @@ const projections=new Map();
 function projectedRoster(s,t,c,yearEnd=s.journey?.season||1){
  const moves=(state(s)?.deals||[]).filter(d=>d.abroad&&d.clubId===t.id);
  for(const d of s.rosterBasic?.aiDeals||[]){
+  if(d.direct&&(d.buyer===t.id||d.seller===t.id)){
+   moves.push({day:d.day,season:d.season,ai:true,direct:true,in:d.in,abroad:d.buyerArrival});
+   continue;
+  }
   if(d.buyer===t.id&&d.buyerArrival)moves.push({day:d.day,season:d.season,ai:true,aiReplacement:d.out,abroad:d.buyerArrival});
   if(d.seller===t.id&&d.sellerArrival)moves.push({day:d.day,season:d.season,ai:true,aiReplacement:d.in,abroad:d.sellerArrival});
  }
@@ -221,14 +225,19 @@ function projectedRoster(s,t,c,yearEnd=s.journey?.season||1){
   const recruits=roster(rng,t,c);const retiring=players.map(p=>p.age>=36);
   // One sporting renewal at most every third season, in addition to natural retirements.
   const weakest=year%3===0?players.map((p,i)=>({p,i})).filter(({p,i})=>p.age>=29&&!retiring[i]).sort((a,b)=>M.quality(a.p)-M.quality(b.p)||a.i-b.i)[0]?.i:-1;
-  players=players.map((p,i)=>{if(retiring[i]||i===weakest){const q=recruits[i];q.id=t.id+':intl:'+year+':'+i;q.age=retiring[i]?17+Math.floor(M.rand(rng)*4):21+Math.floor(M.rand(rng)*7);for(const k of ATTR)q[k]=M.clamp(q[k]+(retiring[i]?-4:1),15,95);return q;}
+  players=players.map((p,i)=>{if(retiring[i]||i===weakest){const q={...recruits[i%recruits.length],role:p.role};q.id=t.id+':intl:'+year+':'+i;q.age=retiring[i]?17+Math.floor(M.rand(rng)*4):21+Math.floor(M.rand(rng)*7);for(const k of ATTR)q[k]=M.clamp(q[k]+(retiring[i]?-4:1),15,95);return q;}
    const age=p.age+1,step=age<=23?1:age>=33?-2:age>=30?-1:0;const q={...p,age};for(const k of ATTR)q[k]=M.clamp(q[k]+step,15,95);resetPlayer(q);return q;});
  }
   for(const d of moves)if(d.season===year){
-   const out=d.kind==='purchase'?d.in:d.aiReplacement;
+   if(d.direct&&d.abroad){
+    if(players.length>=MAX||players.some(p=>p.id===d.abroad.id))fail();
+    players.push({...d.abroad});continue;
+   }
+   const out=d.direct||d.kind==='purchase'?d.in:d.aiReplacement;
    const i=players.findIndex(p=>p.id===out.id);
    if(i<0||Object.entries(record(players[i])).some(([key,value])=>out[key]!==value))fail();
-   players[i]={...d.abroad};
+   if(d.direct){if(players.length<=B.seniorFloor)fail();players.splice(i,1);}
+   else players[i]={...d.abroad};
   }
  }
  if(key){
@@ -708,22 +717,25 @@ function appointmentMarket(s){
  });
  const offers=[],direct=[];
  if(open){
-  const pool=team.players.filter(p=>available(s,p,used)&&accounts.contracts[p.id]?.clubId===id);
-  for(const other of s.teams){
+  const outgoing=team.players.filter(p=>available(s,p,used)&&accounts.contracts[p.id]?.clubId===id);
+  for(const other of [...s.teams,...pool(s,used).abroad]){
+   const international=foreign(s,other.id),country=international?worldIndex.get(other.id).country.code:s.country;
+   const cash=international?foreignFunds(s,other.id):null;
    if(other.id===id||other.id===s.clubId)continue;
    const quote=(p,buy)=>{
     const fee=value(p,s),buyer=buy?id:other.id;
-    if(fee<=0||fee>purchaseLimit(s,buyer,budgets,p,null))return;
-    direct.push({buy,other:other.id,name:other.name,player:record(p),fee,
+    if(fee<=0||fee>(international&&!buy?cash:purchaseLimit(s,buyer,budgets,p,null)))return;
+    direct.push({buy,international,country,other:other.id,name:other.name,player:record(p),fee,
      delta:buy?wage(p,s):-accounts.contracts[p.id].wage});
    };
    if(team.players.length>B.seniorFloor&&other.players.length<MAX)
-    for(const q of pool)if(q.age<36)quote(q,false);
+    for(const q of outgoing)if(q.age<36)quote(q,false);
    const core=coreAI(other);
    for(const p of other.players){
-    if(core.has(p.id)||!available(s,p,used)||accounts.contracts[p.id]?.clubId!==other.id)continue;
+    if(core.has(p.id)||!available(s,p,used)||!international&&accounts.contracts[p.id]?.clubId!==other.id)continue;
     if(p.age<36&&other.players.length>B.seniorFloor)quote(p,true);
-    for(const q of pool){
+    if(international)continue;
+    for(const q of outgoing){
      if(p.role!==q.role)continue;
      const buy=M.quality(p)>M.quality(q);
      const [incoming,out,buyer,seller]=buy?[p,q,team,other]:[q,p,other,team];
@@ -754,20 +766,23 @@ function appointmentCommand(s,a){
  const o=(direct?v.direct:v.offers).find(r=>r.other===a.other&&r.fee===a.fee&&r.buy===a.buy&&
   (direct?r.player.id===a.player:r.in.id===a.in&&r.out.id===a.out));
  if(!o)throw Error('command');
- const team=s.teams.find(t=>t.id===v.id),other=s.teams.find(t=>t.id===o.other);
+ const team=s.teams.find(t=>t.id===v.id),other=resolveClub(s,o.other);
  const [buyer,seller]=o.buy?[team,other]:[other,team];
  const d={id:'ai:coach:'+s.rosterBasic.aiDeals.length,mandate:v.id,season:v.year,round:s.round,day:B.clock(s).day,window:windowAt(s),
   buyer:buyer.id,seller:seller.id,in:direct?o.player:o.buy?o.in:o.out,amount:o.fee,pricingVersion:2,recruitment:1};
  const j=seller.players.findIndex(p=>p.id===d.in.id);
  if(direct){
   d.direct=true;
-  buyer.players.push(seller.players.splice(j,1)[0]);
+  const player=seller.players.splice(j,1)[0];
+  if(foreign(s,buyer.id))d.buyerArrival={...reset(player),energy:100};
+  else buyer.players.push(player);
  }else{
   d.out=o.buy?o.out:o.in;
   const i=buyer.players.findIndex(p=>p.id===d.out.id);
   [buyer.players[i],seller.players[j]]=[seller.players[j],buyer.players[i]];
  }
- x.aiFunds[d.buyer].balance-=d.amount;x.aiFunds[d.seller].balance+=d.amount;
+ if(!foreign(s,d.buyer))x.aiFunds[d.buyer].balance-=d.amount;
+ if(!foreign(s,d.seller))x.aiFunds[d.seller].balance+=d.amount;
  s.rosterBasic.aiDeals.push(d);
  x.watch=x.watch.filter(id=>!idsOf(d).includes(id));
  const lineup=s.coaching.current.lineup;
@@ -1155,9 +1170,10 @@ function validate(s,pids){if(!state(s))return;const x=state(s),now=season(s),day
     if(d.seller!==null||buyerAway||d.amount!==0||d.in.apps||d.in.minutes||d.in.goals||
        d.out.age<26||d.out.age<d.in.age||d.in.ability-d.out.ability<2)fail();
    }else if(d.source!=='global'||worldIndex.get(d.buyer).country.code===worldIndex.get(d.seller).country.code)fail();
-  }else if(buyerAway||sellerAway||d.source!==undefined||d.bidders!==undefined)fail();
+  }else if(d.source!==undefined||d.bidders!==undefined||
+    (buyerAway||sellerAway)&&(!direct||foreign(s,d.mandate)||buyerAway&&sellerAway))fail();
   if(buyerAway?!arrivalMatches(d.buyerArrival,d.in):d.buyerArrival!==undefined)fail();
-  if(sellerAway?!arrivalMatches(d.sellerArrival,d.out):d.sellerArrival!==undefined)fail();
+  if(sellerAway&&!direct?!arrivalMatches(d.sellerArrival,d.out):d.sellerArrival!==undefined)fail();
   if(!agent&&(!direct&&d.in.ability-d.out.ability<(manual?1:5)||d.amount!==value(d.in,s,dealVersion(s,d))-(direct?0:value(d.out,s,dealVersion(s,d)))||d.amount<=0))fail();
   const n=d.season===now?s.teams.length:s.journey?.history[d.season-1]?.clubs;if(!n)fail();
   const length=(n+n%2-1)*2,smart=d.recruitment!==undefined;

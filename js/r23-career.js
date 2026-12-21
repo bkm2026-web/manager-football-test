@@ -1228,7 +1228,7 @@ function validateContinentalCheckpoint(s,p){
  const ids=new Set();
  for(const [i,t] of c.teams.entries()){
   const b=ordered[i],e=p.entrants[i],country=Catalog.countries.find(x=>x.code===b.country),base=country.divisions.flatMap(d=>d.clubs).find(x=>x.id===b.id);
-  if(!base||!e||e.id!==b.id||e.country!==b.country||e.name!==b.name||e.rank!==b.rank||e.qualification!==continentalQualification(s,b,p.season)||e.rating!==base.rating||!Number.isInteger(e.ability)||e.ability<15||e.ability>95||JSON.stringify(entryMeta(t))!==JSON.stringify(e)||!Array.isArray(t.players)||t.players.length!==18)bad();
+  if(!base||!e||e.id!==b.id||e.country!==b.country||e.name!==b.name||e.rank!==b.rank||e.qualification!==continentalQualification(s,b,p.season)||e.rating!==base.rating||!Number.isInteger(e.ability)||e.ability<15||e.ability>95||JSON.stringify(entryMeta(t))!==JSON.stringify(e)||!Array.isArray(t.players)||t.players.length!==clubSizeAt(s,t,p.season))bad();
   for(const player of t.players){
    if(!player||typeof player.id!=='string'||ids.has(player.id)||!marketRecord(playerRecord(player))||attributes.some(k=>!Number.isInteger(player[k])||player[k]<15||player[k]>95)||!Number.isFinite(player.energy)||player.energy<0||player.energy>100||player.apps>c.rounds.length)bad();
    ids.add(player.id);
@@ -1324,7 +1324,7 @@ function validateContinentalAI(s){
   const ids=new Set();
   for(const [i,t] of p.entrants.entries()){
    const b=ordered[i],country=Catalog.countries.find(c=>c.code===b.country),base=country.divisions.flatMap(d=>d.clubs).find(x=>x.id===b.id),stats=p.stats[i];
-   if(!base||t.id!==b.id||t.name!==b.name||t.country!==b.country||t.rating!==base.rating||t.rank!==b.rank||t.qualification!==continentalQualification(s,b,year)||!Number.isInteger(t.ability)||t.ability<15||t.ability>95||!Array.isArray(stats)||stats.length!==18)bad();
+   if(!base||t.id!==b.id||t.name!==b.name||t.country!==b.country||t.rating!==base.rating||t.rank!==b.rank||t.qualification!==continentalQualification(s,b,year)||!Number.isInteger(t.ability)||t.ability<15||t.ability>95||!Array.isArray(stats)||stats.length!==clubSizeAt(s,t,year))bad();
    for(const q of stats){
     if(!Array.isArray(q)||q.length!==5||typeof q[0]!=='string'||ids.has(q[0])||!(registered(t.id,q[0],year))||!q.slice(1,4).every(marketCount)||q[1]>due||!Number.isFinite(q[4])||q[4]<0||q[4]>100)bad();
     ids.add(q[0]);
@@ -1457,7 +1457,7 @@ function validateFollowOn(s){
   const ids=new Set(),registered=T.registrationLookup(s);
   for(const [i,t] of p.entrants.entries()){
    const b=ordered[i],stats=p.stats[i];
-   if(t.id!==b.id||t.name!==b.name||t.country!==b.country||t.rating!==b.rating||t.rank!==undefined||t.qualification!==undefined||!Number.isInteger(t.ability)||t.ability<15||t.ability>95||!Array.isArray(stats)||stats.length!==18)bad();
+   if(t.id!==b.id||t.name!==b.name||t.country!==b.country||t.rating!==b.rating||t.rank!==undefined||t.qualification!==undefined||!Number.isInteger(t.ability)||t.ability<15||t.ability>95||!Array.isArray(stats)||stats.length!==clubSizeAt(s,t,year))bad();
    for(const q of stats){
     if(!Array.isArray(q)||q.length!==5||typeof q[0]!=='string'||ids.has(q[0])||!(registered(t.id,q[0],year))||!q.slice(1,4).every(marketCount)||q[1]>p.rounds.length||!Number.isFinite(q[4])||q[4]<0||q[4]>100)bad();
     ids.add(q[0]);
