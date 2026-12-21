@@ -3811,7 +3811,8 @@ function readView(s,name,params={}){
 function render(){if(!active||flowBusy)return;const previous=paintReads;paintReads={state:current?.state,values:new Map(),batch:tab==='club'||tab==='squad',reader:null};try{return renderPanel();}finally{paintReads=previous;}}
 function renderPanel(){if(!active)return;stopSpatialPlayback();const activeFocus=document.activeElement,focused=activeFocus?.matches('.r251031-picker-trigger')?activeFocus.previousElementSibling:activeFocus;nativeTacticsFocus=focused&&panel.contains(focused)?focused.matches('[data-r23-formation]')?'formation':focused.matches('[data-r23-xi]')?focused.dataset.r23Xi:null:null;root.MFWWorkspace?.rememberScroll(panel);ax15CaptureList();const oldTab=panel.querySelector('.r2482-screen')?.dataset.r2482Screen;const oldYouth=oldTab===tab&&tab==='club'?panel.querySelector('.mfw-rule3-player-scroll'):null;const youthScroll=oldYouth?.scrollTop||0;const youthOpen=new Set([...(oldYouth?.querySelectorAll('[data-mfw-rule3-player][open]')||[])].map(e=>e.dataset.mfwRule3Player));const openedProfiles=new Set([...panel.querySelectorAll('[data-r24104-profile][open]')].map(e=>e.dataset.r24104Profile));const openedTraining=new Set([...panel.querySelectorAll('[data-r24-player][open]')].map(e=>e.dataset.r24Player));const inboxOpen=panel.querySelector('[data-r247d-inbox] details')?.open;const xiOpen=panel.querySelector(".r23-xi-details")?.open,subOpen=panel.querySelector(".r23-sub-details")?.open;const s=current?.state;const err=error?`<p role="alert" class="r23-error">${esc(error())}</p>`:'';let content='';
  if(s&&!loadFailed&&(tab==='manager'||(s.coaching&&s.coaching.current?.club!==C.USER&&tab!=='manage'))){
-  panel.classList.add('r2482-career');panel.innerHTML=err+managerDesk(s);return;
+  panel.classList.add('r2482-career');if(jobDraft?.state!==s)jobDraft=null;
+  panel.innerHTML=err+(jobDraft?jobRoster(jobDraft):managerDesk(s));return;
  }
  if(loadFailed){content=notice(tr('Nu se creează o altă carieră peste o salvare indisponibilă. Poți exporta copia brută dacă este citibilă.','No new career will overwrite an unavailable save. You can export the raw copy if it can be read.'))+(current?.raw!==null?button('export',tr('Exportă copia brută','Export raw copy'))+manageSave(true):'');}else if(!s){content=tab==='manage'?restoreView():founderView();}else{const u=C.user(s),heading=tab==='manage'?`<div class="r23-identity">${crest(u.name,s.color,true,s.identity)}<div><h1>${esc(u.name)}</h1><small>${esc(s.manager)} · ${esc(countryLabel(countryOf(s)))}</small></div></div>`:careerHeader(s);const tabs=navigation(s);let body='';if(tab==='manage')body='';else if(tab==='home')body=dashboard(s);else if(tab==='finance')body=financesView(s);else if(tab==='messages')body=messagesPanel(s);else if(tab==='squad')body=sectionLinks([['r24101-players',tr('Jucători','Players')],...(s.squad?[['r24101-training',tr('Antrenament','Training')]]:[]),...(s.clubBasic?[['r24101-tools',tr('Căpitan și delegare','Captain & delegation')]]:[])])+squad(s)+managerTools(s);else if(tab==='market')body=marketPanel(s);else if(tab==='table'&&s.competitionBasic)body=competitionCenter(s);else if(tab==='table')body=sectionLinks([['r24101-table',tr('Clasament','Table')],['r24101-calendar',tr('Calendar','Schedule')],['r24106-history',tr('Istoric','History')],...(s.competitionBasic?[['r24106-explore',tr('Explorează','Explore')]]:[]),...(s.marketTerms?[['r24101-registration',tr('Înscrieri','Registration')]]:[])])+table(s)+calendarPanel(s)+cupBoard(s)+registrationPanel(s)+history(s)+cupHistory(s)+competitionExplorer(s);else if(tab==='club')body=clubPanel(s);else if(cupActive(s))body=cupPanel(s);else if(s.phase==='ready')body=ready(s);else if(['live','half'].includes(s.phase))body=live(s);else if(s.phase==='report')body=report(s,button('next',C.marketTime(s)?tr('Alege ziua','Choose day'):careerProgress(s).label,true,'data-mfw-progress-primary'))+(s.match?matchFeedback(s):'')+status(s);else body=seasonEnd(s);if(tab==='match'){
  const match=cupActive(s)?.match||s.match;
@@ -3820,7 +3821,7 @@ function renderPanel(){if(!active)return;stopSpatialPlayback();const activeFocus
  document.body.classList.toggle('r2411-founding',!s&&!loadFailed&&tab!=='manage');panel.classList.toggle('r2411-founding',!s&&!loadFailed&&tab!=='manage');panel.classList.toggle('r2482-career',!!s&&!loadFailed&&tab!=='manage');panel.innerHTML=`${s&&!loadFailed&&tab!=='manage'?'':`<div class="r23-top">${button('close',tr('← Meniu principal','← Main menu'))}<span class="r2482-brand"><span class="r251042-full-brand">${esc(BRAND)}</span><small>${tr('CARIERA','CAREER')} ${slotId}</small></span></div>`}${err}${content}`;if(inboxOpen&&panel.querySelector('[data-r247d-inbox] details'))panel.querySelector('[data-r247d-inbox] details').open=true;if(xiOpen&&panel.querySelector(".r23-xi-details"))panel.querySelector(".r23-xi-details").open=true;if(subOpen&&panel.querySelector(".r23-sub-details"))panel.querySelector(".r23-sub-details").open=true;for(const d of panel.querySelectorAll('[data-r24104-profile]'))if(openedProfiles.has(d.dataset.r24104Profile))d.open=true;for(const d of panel.querySelectorAll('[data-r24-player]'))if(openedTraining.has(d.dataset.r24Player))d.open=true;syncMatchDraft();automaticAdvancedUI(s);compactLayout();nativeShell();compactSelectors();root.MFWWorkspace?.enhance(panel);root.MFWAdaptive?.applyPanel(panel);reopenCompact();cpxShowDecisionReceipt();if(tab==='match')mountSpatial(s);else spatialPending=null;ax15RestoreList();if(oldYouth){const list=panel.querySelector('.mfw-rule3-player-scroll');if(list){for(const d of list.querySelectorAll('[data-mfw-rule3-player]'))if(youthOpen.has(d.dataset.mfwRule3Player))d.open=true;list.scrollTop=youthScroll;}}
 }
 async function open(id,section='home'){if(storageBusy||active||!storageReady)return;assistantChoice='auto';competitionCenterState=competitionHome();root.MFWWorkspace?.reset();nativeHistory=[];compactOpen=null;compactTabs.clear();nativeTactics.clear();nativeTacticsFocus=null;ax15ListPositions.clear();slotId=id;trxHeaderOrders.clear();store=L.forCurrentSlot(adapter,id);session++;founder=newFounder();founderStep='identity';kitEditor='home';panel.innerHTML='';load();active=true;if(section!=='manage')await ensureAdvanced();tab=section==='home'?resumeTab(current?.state):section;draftPlan=null;draftSubs={};draftXI=null;draftDuties={};draftMarket={};draftYears={};marketFilter='all';marketView='all';scoutClub=null;scoutRole='all';marketSort='gain';ax05Goal='all';squadFilter='all';squadSort='position';calendarAll=false;exploreCountry=null;exploreSeason=null;exploreTier=null;document.body.classList.add('r23-active');panel.hidden=false;document.querySelector('.skipGameContent')?.setAttribute('href','#r23-panel');render();panel.focus();root.scrollTo(0,0);}
-function close(){if(storageBusy||flowBusy)return;flowReceipt=null;cpxDecisionReceipt=null;stopSpatialPlayback();spatialPending=null;spatialFocus=false;root.MFWWorkspace?.reset();for(const d of panel.querySelectorAll('dialog[open]'))d.close();nativeHistory=[];compactOpen=null;compactTabs.clear();nativeTactics.clear();nativeTacticsFocus=null;ax15ListPositions.clear();session++;active=false;panel.hidden=true;panel.replaceChildren();current=null;store=null;draftPlan=null;draftSubs={};draftXI=null;draftDuties={};draftMarket={};draftYears={};document.body.classList.remove('r23-active','r2411-founding');document.querySelector('.skipGameContent')?.setAttribute('href','#r23-entry');entryText();entry.querySelector(`[data-r23-slot="${slotId}"]`)?.focus({preventScroll:true});root.scrollTo(0,0);}
+function close(){if(storageBusy||flowBusy)return;jobDraft=null;flowReceipt=null;cpxDecisionReceipt=null;stopSpatialPlayback();spatialPending=null;spatialFocus=false;root.MFWWorkspace?.reset();for(const d of panel.querySelectorAll('dialog[open]'))d.close();nativeHistory=[];compactOpen=null;compactTabs.clear();nativeTactics.clear();nativeTacticsFocus=null;ax15ListPositions.clear();session++;active=false;panel.hidden=true;panel.replaceChildren();current=null;store=null;draftPlan=null;draftSubs={};draftXI=null;draftDuties={};draftMarket={};draftYears={};document.body.classList.remove('r23-active','r2411-founding');document.querySelector('.skipGameContent')?.setAttribute('href','#r23-entry');entryText();entry.querySelector(`[data-r23-slot="${slotId}"]`)?.focus({preventScroll:true});root.scrollTo(0,0);}
 // GSCM-04: present existing cash and forecast in three plain-language states.
 // The reserve remains optional. No extra ledger, gate, formula or saved setting.
 function financialHealth(f,out=null){
@@ -4383,6 +4384,41 @@ function ax13LegacyModel(s,r){
  const data=ax13LegacyData(s.journey?.history||[],r||C.summary(s),s.phase==='complete',s.world?.history||[],s.world?.current,s.clubId,s.clubBasic?.events||[],s.academy?.promotions||[]);
  if(cache)cache.legacy=data;return data;
 }
+let jobDraft=null;
+function jobRoster(d){
+ const players=d.players,slots=M.shapeRoles(d.shape),wanted=slots[d.slot];
+ const row=(p,i)=>{
+  const starter=i>=0,allowed=p.eligible&&p.role===wanted;
+  const why=p.injuryDays?tr('Accidentat','Injured')+' · '+p.injuryDays+' '+tr('z','d'):p.suspended?tr('Suspendat','Suspended'):!p.eligible?tr('Indisponibil','Unavailable'):'';
+  return '<button type="button" class="r23-btn" data-r23-act="'+(starter?'job-pick':'job-swap')+'" data-index="'+(starter?i:players.indexOf(p))+'" '+(starter?'aria-pressed="'+(i===d.slot)+'"':allowed?'':'disabled')+'><small>'+esc(p.role)+'</small><span>'+esc(p.name)+(why?'<small> · '+esc(why)+'</small>':'')+'</span><b>'+p.rating+'</b><span>'+p.energy+'%</span></button>';
+ };
+ const heading=label=>'<div class="job-cols"><b>'+label+'</b><span>OVR</span><span>%</span></div>';
+ const bench=players.filter(p=>!d.xi.includes(p.id)).sort((a,b)=>Number(b.role===wanted&&b.eligible)-Number(a.role===wanted&&a.eligible)||b.rating-a.rating);
+ const target=players.find(p=>p.id===d.xi[d.slot]);
+ return '<section class="mfw-jobs job-roster"><header>'+button('job-cancel',tr('← Înapoi','← Back'))+
+  button('job-shape',d.shape+' ↻',false,'aria-label="'+tr('Schimbă formația','Cycle formation')+'"')+
+  button('job-auto',tr('Selecție automată','Auto select'))+button('job-save',tr('Salvează 11','Save XI'),true)+'</header>'+
+  '<div class="r23-card" data-job-starters>'+heading(tr('Titulari','Starting XI'))+d.xi.map((id,i)=>row(players.find(p=>p.id===id),i)).join('')+'</div>'+
+  '<div class="r23-card" data-job-bench>'+heading(tr('Rezerve','Bench'))+'<p role="status">'+esc(target.name)+' · '+wanted+' → '+(bench.some(p=>p.eligible&&p.role===wanted)?tr('Alege rezerva','Choose a substitute'):tr('Nicio rezervă eligibilă','No eligible substitute'))+'</p>'+bench.map(p=>row(p,-1)).join('')+'</div></section>';
+}
+function changeJobXI(d,a,i){
+ if(a==='job-pick')d.slot=i;
+ if(a==='job-swap'){
+  const p=d.players[i];
+  if(!p?.eligible||p.role!==M.shapeRoles(d.shape)[d.slot]||d.xi.includes(p.id))return;
+  d.xi[d.slot]=p.id;
+ }
+ if(a==='job-shape'){
+  const keys=Object.keys(d.shapes);
+  d.shape=keys[(keys.indexOf(d.shape)+1)%keys.length];
+  const pool=[...new Set([...d.xi,...d.shapes[d.shape]])];
+  d.xi=M.shapeRoles(d.shape).map(role=>{
+   const i=pool.findIndex(id=>d.players.some(p=>p.id===id&&p.role===role));
+   return pool.splice(i,1)[0];
+  });
+  d.slot=0;
+ }
+}
 function managerDesk(s){
  const v=C.managerJobs(s),job=v.current,id=job?.club;
  const name=k=>s.teams.find(t=>t.id===k)?.name||'—';
@@ -4397,15 +4433,19 @@ function managerDesk(s){
  const history='<h3>'+tr('Mandate · V / E / Î','Appointments · W / D / L')+'</h3>'+[...(job?[job]:[]),...v.history.slice().reverse()].map(r=>'<div class="job-row"><span>'+esc(r.name)+'<br><small>S'+r.season+' · '+tr('Etapa','Round')+' '+(r.round+1)+(r===job?' · '+tr('Activ','Active'):' → S'+r.endSeason+' · '+r.endRound)+'</small></span><b>'+record(r)+'</b></div>').join('');
  let body;
  if(v.external){
+  const squad=C.managerSquad(s);
+  const changes=squad.changed.map(id=>squad.players.find(p=>p.id===id)?.name||tr('Jucător plecat','Departed player'));
   const step=C.simulationStep(s).action;
   const play=step&&['kickoff','bye'].includes(step.type);
   body='<h3>'+tr('Campionat · etapa','League · round')+' '+(s.round+1)+'/'+s.schedule.length+'</h3>'+
    '<p>'+(fixture?esc(name(fixture.home))+' – '+esc(name(fixture.away)):tr('Etapă liberă','Bye'))+'</p>'+
+   button('job-open',tr('Lot și primul 11','Squad & XI')+' · '+squad.shape+' · '+(squad.custom?tr('Manual','Manual'):tr('Auto','Auto')))+
+   (changes.length?notice(tr('Înlocuiți temporar','Temporary replacements for')+' · '+changes.join(', ')):'')+
    '<div class="job-plans">'+[['protect',tr('Defensiv','Defensive')],['balance',tr('Echilibrat','Balanced')],['attack',tr('Ofensiv','Attacking')]].map(([key,label])=>button('manager-plan',label,job.plan===key,'data-plan="'+key+'" aria-pressed="'+(job.plan===key)+'"')).join('')+'</div>'+
    (last&&s.round>job.round?'<p>'+esc(name(last.home))+' '+last.h+' – '+last.a+' '+esc(name(last.away))+'</p>':'')+
    (step?button('manager-step',play?tr('Simulează etapa','Simulate round'):tr('Continuă calendarul','Advance calendar'),true):notice(tr('Calendar blocat. Revino la clubul fondat pentru decizia manuală.','Calendar blocked. Return to your founding club for the manual decision.')))+resign;
  }else{
-  body=(!job&&last&&s.round===s.schedule.length?'<p>'+esc(name(last.home))+' '+last.h+' – '+last.a+' '+esc(name(last.away))+'</p>':'')+'<h3>'+tr('Oferte · mandate tactice','Offers · coaching appointments')+'</h3>'+notice(tr('Până la finalul campionatului. Alegi tactica și simulezi etapele. Lotul și finanțele rămân la club.','Until league end. Choose tactics and simulate rounds. Squad and finances stay with each club.'))+
+  body=(!job&&last&&s.round===s.schedule.length?'<p>'+esc(name(last.home))+' '+last.h+' – '+last.a+' '+esc(name(last.away))+'</p>':'')+'<h3>'+tr('Oferte · mandate tactice','Offers · coaching appointments')+'</h3>'+notice(tr('Până la finalul campionatului. Alegi titularii și tactica, apoi simulezi etapele. Lotul și finanțele rămân la club.','Until league end. Pick your XI and tactics, then simulate rounds. Squad and finances stay with each club.'))+
    v.offers.map(r=>'<div class="job-row"><span>'+esc(r.name)+'<br><small>D'+s.tier+' · '+(r.p?'#'+r.rank+' · '+r.pts+' '+tr('pct.','pts'):tr('Fără meciuri','No games yet'))+'</small></span>'+button('manager-sign',tr('Acceptă','Accept'),false,'data-club="'+esc(r.id)+'"')+'</div>').join('')+
    (!v.open?notice(tr('Ofertele se deschid între etapele ligii, fără negocieri în curs.','Offers open between league rounds with no pending talks.')):'')+
    (!job?button('manager-return',tr('Revino la ','Return to ')+C.user(s).name,true):v.open?resign:'');
@@ -4553,6 +4593,29 @@ panel.addEventListener('change',async e=>{if(storageBusy)return;const el=e.targe
   quick.closest('.mfw-trx-quick').querySelector('p').textContent=option.dataset.summary;
  }}else if(el.dataset.r24SaleReplacement!==undefined){draftMarket['sell:'+el.closest('[data-r24-sale]').dataset.r24Sale]=el.value;render();}else if(el.dataset.r24104SquadFilter!==undefined){squadFilter=el.value;rerenderControl(el);}else if(el.dataset.r24104SquadSort!==undefined){squadSort=el.value;rerenderControl(el);}else if(el.dataset.r24104MarketGoal!==undefined){if(['all','upgrade','budget','youth','national','global'].includes(el.value)){ax05Goal=el.value;rerenderControl(el);}}else if(el.dataset.r24104MarketSort!==undefined){if(s.basicEdition===1){const order=trxOfferOrder(el.value);if(!order)return;trxHeaderOrders.set(trxHeaderKey('offer'),order);}else marketSort=el.value;rerenderControl(el);}else if(el.dataset.r247d3Years!==undefined){const card=el.closest('[data-r24-target],[data-r24-sale]');if(card)draftYears[card.dataset.r24Target||'sell:'+card.dataset.r24Sale]=Number(el.value);}else if(el.dataset.r23MarketFilter!==undefined){marketFilter=el.value;rerenderControl(el);}else if(el.dataset.r23Release!==undefined){const card=el.closest('[data-r23-offer]'),id=card.dataset.r23Offer,v=C.market(s),offer=v.offers.find(o=>o.player.id===id),out=C.user(s).players.find(p=>p.id===el.value&&p.role===offer?.player.role);draftMarket[id]=el.value;card.querySelector('[data-r23-comparison]').textContent=out?comparison(offer.player,out):tr('Compară cu un fotbalist din lot.','Compare with a squad player.');card.querySelector('[data-r23-act=market-sign]').disabled=!out||!offer||offer.cost>v.budget;}});
 panel.addEventListener('click',async e=>{const b=e.target.closest('[data-r23-act]');if(!b||b.disabled||storageBusy||flowBusy)return;e.stopPropagation();const a=b.dataset.r23Act;
+ if(a==='job-open'){
+  const state=current.state,squad=C.managerSquad(state);
+  if(squad){jobDraft={...squad,state,slot:0};render();}
+  return;
+ }
+ if(a.startsWith('job-')){
+  const d=jobDraft;
+  if(!d||d.state!==current.state)return;
+  if(a==='job-cancel'){jobDraft=null;render();return;}
+  if(a==='job-save'||a==='job-auto'){
+   await commit({type:'manager-lineup',club:d.club,...(a==='job-auto'?{auto:true}:{shape:d.shape,xi:d.xi.slice()})});
+   return;
+  }
+  const top=panel.querySelector('[data-job-starters]').scrollTop;
+  changeJobXI(d,a,Number(b.dataset.index));
+  render();
+  const list=panel.querySelector('[data-job-starters]');
+  if(list){
+   list.scrollTop=a==='job-shape'?0:top;
+   list.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+  }
+  return;
+ }
  if(a==='manager-open'||a==='manager-back'){
   compactOpen=null;tab=a==='manager-open'?'manager':'club';render();return;
  }

@@ -3998,3 +3998,17 @@ html:root body.mf-manager-only #r23-panel .mfw109-room .mfw109-board[data-short-
 #r23-panel .mfw-jobs .job-row{padding:5px 0;border-bottom:1px solid #879d9744}
 #r23-panel .mfw-jobs .r23-btn{width:auto!important;min-height:36px;margin:2px}
 #r23-panel .mfw-jobs .job-plans button{flex:1}
+
+#r23-panel .mfw-jobs.job-roster{grid-template-columns:repeat(2,minmax(0,1fr))}
+#r23-panel .job-roster>.r23-card{padding:0 6px 6px!important}
+#r23-panel .job-roster .r23-card button,#r23-panel .job-roster .job-cols{
+ display:grid!important;grid-template-columns:36px minmax(0,1fr) 38px 48px;
+ align-items:center;width:100%!important;text-align:left;gap:3px;
+ margin:2px 0;padding:4px 6px;font-size:clamp(11px,1.5vw,15px);box-sizing:border-box
+}
+#r23-panel .job-roster .job-cols{position:sticky;top:0;background:#12332c;color:#eef8ec;z-index:1;margin:0}
+#r23-panel .job-roster .job-cols b{grid-column:span 2}
+#r23-panel .job-roster button span{white-space:normal;overflow-wrap:anywhere}
+#r23-panel .job-roster button[aria-pressed=true]{background:#16634e!important;box-shadow:inset 0 0 0 2px #8ee6b7;color:#fff!important}
+#r23-panel .job-roster button:disabled{opacity:.68}
+#r23-panel .job-roster p{font-size:.85rem;margin:6px 0}
