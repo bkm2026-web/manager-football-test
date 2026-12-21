@@ -207,6 +207,7 @@ function checksum(text){let n=2166136261;for(let i=0;i<text.length;i++)n=Math.im
 const projections=new Map();
 function projectedRoster(s,t,c,yearEnd=s.journey?.season||1){
  const moves=(state(s)?.deals||[]).filter(d=>d.abroad&&d.clubId===t.id);
+ for(const g of s.coaching?.promotions??[])if(!g.local&&g.club===t.id&&g.season<=yearEnd)moves.push({day:g.day,season:g.season,direct:true,ai:true,abroad:g.player});
  for(const d of s.rosterBasic?.aiDeals||[]){
   if(d.direct&&(d.buyer===t.id||d.seller===t.id)){
    moves.push({day:d.day,season:d.season,ai:true,direct:true,in:d.in,abroad:d.buyer===t.id?d.buyerArrival:undefined});

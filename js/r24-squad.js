@@ -220,7 +220,17 @@ function syncAIPreparation(s,check=false){
    !(x.until===0||inRange(x.until,x.day+1,x.day+28)))fail();
  }
 }
-function matchTeam(s,t,xi,evolution=false,day){if(!s.squad||t.id!==s.clubId)return evolution?{...t,players:t.players.map(p=>({...p,preparation:aiSnapshot(s,p,day)}))}:t;return {...t,players:t.players.map(p=>{const v=s.squad.players[p.id];const current=own(s).find(x=>x.id===p.id);return {...p,...(evolution?{preparation:prepareSnapshot(current,v)}:{}),...Object.fromEntries(['pace','pass','defend','finish','save','stamina'].map(k=>[k,current[k]])),conditionFactor:Number(M.clamp(1+(v.form-50)/1600+(v.morale-65)/2000+(s.squad.cohesion-50)/2000+(s.managementBasic?.captain&&xi?.includes(s.managementBasic.captain) ? .005 : 0),.94,1.06).toFixed(4))};})};}
+function matchTeam(s,t,xi,evolution=false,day){
+ const training=s.coaching?.training?.[t.id];
+ if(training&&evolution&&t.id!==s.clubId)return {...t,players:t.players.map(p=>{
+  const preparation=aiSnapshot(s,p,day),x=training.players[p.id];
+  if(x){
+   preparation.load=M.clamp(preparation.load+(x.load??0),0,100);
+   for(const k of ['technique','decisions','composure'])preparation[k]=M.clamp(preparation[k]+(x.gain??0),1,95);
+  }
+  return {...p,preparation};
+ })};
+ if(!s.squad||t.id!==s.clubId)return evolution?{...t,players:t.players.map(p=>({...p,preparation:aiSnapshot(s,p,day)}))}:t;return {...t,players:t.players.map(p=>{const v=s.squad.players[p.id];const current=own(s).find(x=>x.id===p.id);return {...p,...(evolution?{preparation:prepareSnapshot(current,v)}:{}),...Object.fromEntries(['pace','pass','defend','finish','save','stamina'].map(k=>[k,current[k]])),conditionFactor:Number(M.clamp(1+(v.form-50)/1600+(v.morale-65)/2000+(s.squad.cohesion-50)/2000+(s.managementBasic?.captain&&xi?.includes(s.managementBasic.captain) ? .005 : 0),.94,1.06).toFixed(4))};})};}
 function training(s,p,v,days){const focus=v.focus==='team'?s.squad.teamFocus:v.focus;if(!days)return;const healthyDays=days;if(s.clubBasic){const rate=s.clubBasic.levels.training-1+H.coachRate(s,p),day=B.clock(s).day;days+=Math.floor(day*rate/10)-Math.floor((day-days)*rate/10);}if(focus==='recovery'){p.energy=Math.min(100,p.energy+days);v.progress=0;return;}
  // Intensity is independent of skill, facilities and aptitude. It changes real energy
  // even for older/capped players. Recovery focus supersedes intensity.

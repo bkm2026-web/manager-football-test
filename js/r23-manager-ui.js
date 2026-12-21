@@ -4510,14 +4510,38 @@ let jobOffice=null;
 function jobCampusName(k){
  return {coach:tr('Staff tehnic','Coaching staff'),academy:tr('Academie','Academy'),training:tr('Bază de antrenament','Training ground')}[k];
 }
+function jobDevelopmentPanel(d){
+ const v=d.development,academy=d.index===1;
+ const plans={recovery:tr('Recuperare','Recovery'),balanced:tr('Echilibrat','Balanced'),intensive:tr('Intensiv','Intensive')};
+ const head='<header>'+button('office-back',tr('← Înapoi','← Back'))+'<strong>'+esc(d.name)+'</strong>'+button('office-building',tr('Facilități','Facilities'))+'</header>';
+ const row=(i,label)=>button('office-select',label,d.selected===i,'data-item="'+i+'"');
+ const list=academy?v.juniors.map(({player:p},i)=>row(i,p.role+' · '+p.name+' · '+p.age+' · '+Math.round(M.quality(p)))):
+  [row(-1,tr('Tot lotul','Whole squad')+' · '+(plans[v.plan]??'Auto')),...v.players.map((p,i)=>row(i,p.role+' · '+p.name+' · '+(plans[p.override??v.plan]??'Auto')+' · +'+(p.gain??0)))];
+ let info;
+ if(academy){
+  const j=v.juniors[d.selected];
+  info=j?'<h3>'+esc(j.player.name)+'</h3><p>'+tr('Rating / Potențial','Rating / Potential')+' · '+Math.round(M.quality(j.player))+' / '+Math.round(j.potential)+'</p>'+
+   (v.room?button('office-promote',tr('Promovează la seniori','Promote to first team'),true):notice(tr('Lot complet · 24','Squad full · 24'))):
+   notice(tr('Următoarea serie vine sezonul viitor.','Next intake arrives next season.'));
+ }else{
+  const p=v.players[d.selected];
+  info='<h3>'+esc(p?.name??tr('Tot lotul','Whole squad'))+'</h3>'+
+   (p?'<p>'+tr('Pregătire','Preparation')+' +'+(p.gain??0)+' / 8 · '+tr('Efort suplimentar','Load adjustment')+' '+(p.load??0)+'</p>':'')+
+   Object.entries(plans).map(([k,label])=>button('office-plan',label,(p?.override??v.plan)===k,'data-plan="'+k+'"')).join('')+
+   (p?.override?button('office-plan',tr('Urmează echipa','Use team plan'),false,'data-plan="team"'):'')+
+   '<p>'+tr('După fiecare meci de campionat, antrenamentul intensiv accelerează progresul și crește oboseala. Recuperarea reduce efortul.','After each league game, intensive training speeds up progress and increases fatigue. Recovery reduces load.')+'</p>';
+ }
+ return '<section class="mfw-jobs job-office">'+head+'<div class="r23-card" data-office-list>'+list.join('')+'</div><div class="r23-card">'+info+'</div></section>';
+}
 function jobCampusPanel(d){
+ if(d.development&&!d.building&&d.index>0)return jobDevelopmentPanel(d);
  const v=d.view,q=v.options[d.index],tier=(k,n)=>k==='coach'&&!n?tr('Fără staff','No staff'):
   [tr('Basic','Basic'),tr('Mediu','Medium'),tr('Avansat','Advanced')][k==='coach'?n-1:n===1?0:n<5?1:2];
  const header='<header>'+button('office-back',tr('← Înapoi','← Back'))+'<strong>'+esc(d.name)+'</strong></header>';
  const finance='<div class="job-finance"><span>'+tr('Sold ','Balance ')+euro(v.balance)+'</span><span>'+tr('Întreținere / 30 zile ','Upkeep / 30 days ')+euro(v.upkeep)+'</span></div>';
  const choices=v.options.map((o,i)=>button('office-player',jobCampusName(o.target)+' · '+tier(o.target,o.from),i===d.index,'data-item="'+i+'"')).join('');
  const effect={coach:tr('Formă de joc mai bună după meciuri.','Higher match sharpness after games.'),academy:tr('Dezvoltare mai rapidă pentru juniori.','Faster development for youth players.'),training:tr('Mai puțină oboseală după meciuri.','Lower training load after games.')}[q.target];
- let detail='<b>'+jobCampusName(q.target)+(q.to?' → '+tier(q.target,q.to):'')+'</b><p>'+effect+'</p>';
+ let detail=(d.development&&d.index>0?button('office-program',d.index===1?tr('Juniori','Youth'):tr('Program','Training plan')):'')+'<b>'+jobCampusName(q.target)+(q.to?' → '+tier(q.target,q.to):'')+'</b><p>'+effect+'</p>';
  if(!q.to)detail+=notice(tr('Nivel maxim','Maximum level'));
  else{
   detail+='<p>'+tr('Cost ','Cost ')+euro(q.cost)+' · +'+euro(q.upkeep)+tr(' / 30 zile',' / 30 days')+'</p>';
@@ -4571,7 +4595,7 @@ async function officeControl(a,b){
  if(a==='office-back'){jobOffice=null;render();return;}
  if(a==='office-campus'){
   const view=C.managerCampus(current.state);
-  if(view){jobOffice={state:current.state,view,mode:'campus',index:Number(b.dataset.index||0),name:current.state.coaching.current.name};render();}
+  if(view){jobOffice={state:current.state,view,mode:'campus',development:C.managerDevelopment(current.state),selected:b.dataset.index==='1'?0:-1,index:Number(b.dataset.index||0),name:current.state.coaching.current.name};render();}
   return;
  }
  if(a==='office-open'||a==='office-contracts'){
@@ -4582,12 +4606,24 @@ async function officeControl(a,b){
  const d=jobOffice;if(!d||d.state!==current.state)return;
  const i=b.dataset.item,v=d.view,club=v.id;
  if(d.mode==='campus'){
-  if(a==='office-player'&&v.options[i]){d.index=Number(i);render();return;}
+  if(a==='office-player'&&v.options[i]){d.index=Number(i);d.selected=d.index===1?0:-1;render();return;}
+  if(a==='office-building'||a==='office-program'){d.building=a==='office-building';render();return;}
+  if(a==='office-select'){const box=panel.querySelector('[data-office-list]'),top=box.scrollTop;d.selected=Number(i);render();panel.querySelector('[data-office-list]').scrollTop=top;return;}
+  if(a==='office-promote'||a==='office-plan'){
+   const promote=a==='office-promote',dev=d.development,top=panel.querySelector('[data-office-list]').scrollTop;
+   const action=promote?{type:'manager-promote',club,player:dev.juniors[d.selected].player.id}:
+    {type:'manager-training',club,plan:b.dataset.plan,player:dev.players[d.selected]?.id};
+   if(await commit(action)){
+    jobOffice={...d,state:current.state,development:C.managerDevelopment(current.state),view:C.managerCampus(current.state),selected:promote?0:d.selected};
+    render();panel.querySelector('[data-office-list]').scrollTop=top;
+   }
+   return;
+  }
   const q=v.options[d.index];
   if(a!=='office-invest'||!q.to||!v.ready||q.cost>v.balance)return;
   const question=d.name+' · '+jobCampusName(q.target)+' · '+euro(q.cost)+' · +'+euro(q.upkeep)+tr(' / 30 zile',' / 30 days')+' · '+tr('Sold rămas ','Balance left ')+euro(v.balance-q.cost);
   if(await commit({type:'manager-invest',club,target:q.target,to:q.to,cost:q.cost},question)){
-   jobOffice={...d,state:current.state,view:C.managerCampus(current.state)};render();
+   jobOffice={...d,state:current.state,development:C.managerDevelopment(current.state),view:C.managerCampus(current.state)};render();
   }
   return;
  }
