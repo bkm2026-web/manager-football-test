@@ -440,12 +440,12 @@ function aiClubName(s,id){
 }
 function aiDealRow(s,d){
  const buyer=aiClubName(s,d.buyer),free=d.source==='free';
- const title=buyer+(free?' · '+tr('Liber de contract','Free agent'):' ↔ '+aiClubName(s,d.seller));
+ const title=buyer+(free?' · '+tr('Liber de contract','Free agent'):(d.direct?' ← ':' ↔ ')+aiClubName(s,d.seller));
  const incoming=C.playerDisplayName(d.in.name)+' · '+d.in.role+' · '+d.in.age+' · OVR '+d.in.ability;
- const outgoing=(free?tr('Pleacă liber','Released')+' ':'')+C.playerDisplayName(d.out.name)+' ('+d.out.ability+')';
+ const outgoing=d.direct?'':(free?tr('Pleacă liber','Released')+' ':'')+C.playerDisplayName(d.out.name)+' ('+d.out.ability+')';
  const rivals=d.bidders>1?' · '+d.bidders+' '+tr('ofertanți','bidders'):'';
  const details=tr('Etapa','Round')+' '+(d.round+1)+(free?'':' · '+tr('Plătit de primul club','Paid by first club')+' '+euro(d.amount))+rivals;
- return `<article class="r23-player" data-mfw-ai-deal="${esc(d.id)}" ${trxSortData({name:C.playerDisplayName(d.in.name),role:d.in.role,age:d.in.age,ovr:d.in.ability,amount:d.amount,club:buyer,date:trxDealDate(d),dateLabel:trxDealDateLabel(d)})}><b>${esc(title)}</b><p>${esc(incoming)} ${free?'·':'↔'} ${esc(outgoing)}</p><small>S${d.season} · ${esc(details)}</small></article>`;
+ return `<article class="r23-player" data-mfw-ai-deal="${esc(d.id)}" ${trxSortData({name:C.playerDisplayName(d.in.name),role:d.in.role,age:d.in.age,ovr:d.in.ability,amount:d.amount,club:buyer,date:trxDealDate(d),dateLabel:trxDealDateLabel(d)})}><b>${esc(title)}</b><p>${esc(incoming)} ${d.direct?'':free?'·':'↔'} ${esc(outgoing)}</p><small>S${d.season} · ${esc(details)}</small></article>`;
 }
 function basicMarketPanel(s,v){
  const refs=referencePlayers(s),ranges=C.transferWindows(s);
@@ -3974,6 +3974,7 @@ function askDecision(title,question,acceptLabel){
 }
 root.MFWConfirmUpdate=message=>askDecision(tr('Actualizare MFW','MFW update'),message,tr('Actualizează','Update'));
 function decisionTitle(a){
+ if(a.type==='manager-trade'&&a.direct)return a.buy?tr('Confirmă achiziția','Confirm purchase'):tr('Confirmă vânzarea','Confirm sale');
  if(a.type==='manager-trade')return tr('Confirmă schimbul','Confirm exchange');
  if(a.type==='manager-renew')return tr('Prelungește contractul','Extend contract');
  if(a.type==='manager-sign')return tr('Acceptă oferta','Accept offer');
@@ -4490,20 +4491,28 @@ function changeJobXI(d,a,i){
 }
 let jobOffice=null;
 function officePanel(d){
- const v=d.view,contracts=d.mode==='contracts',buy=d.mode==='buy';
+ const v=d.view,contracts=d.mode==='contracts',direct=d.mode.startsWith('direct-'),buy=d.mode.endsWith('buy');
  const action=(a,text,i,active=false)=>button('office-'+a,text,active,'data-item="'+i+'"');
- const tabs=[['buy',tr('Schimb + plătesc','Swap + pay')],['sell',tr('Schimb + încasez','Swap + receive')],['contracts',tr('Contracte','Contracts')]];
- const header='<header>'+button('office-back',tr('← Mandat','← Manager'))+tabs.map(([key,label])=>action('tab',label,key,d.mode===key)).join('')+'</header>';
+ const tabs=[['direct-buy',tr('Cumpără','Buy')],['direct-sell',tr('Vinde','Sell')],['contracts',tr('Contracte','Contracts')]];
+ const header='<header>'+button('office-back',tr('← Mandat','← Manager'))+tabs.map(([key,label])=>action('tab',label,key,d.mode===key||key==='direct-'+d.mode)).join('')+'</header>';
  const finances='<div class="job-finance">'+[[tr('Sold','Balance'),v.balance],[tr('Disponibil','Available'),v.budget],[tr('Salarii / 30 zile','Wages / 30 days'),v.payroll]].map(([label,n])=>'<span>'+label+' <b>'+euro(n)+'</b></span>').join('')+'</div>';
  const row=(text,right)=>'<div class="job-row"><span>'+text+'</span>'+right+'</div>';
  const signed=(n,format)=> (n>0?'+':n<0?'−':'')+format(Math.abs(n));
  const impact=o=>'OVR '+signed(o.in.ability-o.out.ability,String)+' · '+tr('Salarii / 30 zile ','Wages / 30 days ')+signed(o.delta,euro)+' · '+tr('Sold după schimb ','Balance after exchange ')+euro(v.balance+(o.buy?-o.fee:o.fee));
  const label=p=>esc(p.name)+'<br><small>'+p.role+' · '+p.age+' · OVR '+p.ability+'</small>';
- const history=v.history.slice().reverse().map(h=>row(esc((h.buyer===v.id?h.out:h.in).name)+' → '+esc((h.buyer===v.id?h.in:h.out).name),'<b>'+(h.buyer===v.id?'−':'+')+euro(h.amount)+'</b>')).join('');
+ const history=v.history.slice().reverse().map(h=>row(h.direct?(h.buyer===v.id?'→ ':'← ')+esc(h.in.name):esc((h.buyer===v.id?h.out:h.in).name)+' → '+esc((h.buyer===v.id?h.in:h.out).name),'<b>'+(h.buyer===v.id?'−':'+')+euro(h.amount)+'</b>')).join('');
  let left='',right='';
  if(contracts){
   left=v.contracts.map((c,i)=>row(label(c)+' · '+(c.wage==null?'—':euro(c.wage))+' · '+(c.expires?'S'+c.expires:'—'),c.renew?action('renew','+1 → S'+c.renew,i):'')).join('');
   right=notice(v.ready?tr('Prelungire cu un sezon la salariul actual, până la trei sezoane cu cel curent inclus.','Extend one season at the current wage, up to three including this season.'):tr('Poți prelungi contracte înaintea unei etape de ligă.','Renewals are available before a league round.'));
+ }else if(direct){
+  const list=v.direct.filter(o=>o.buy===buy).sort((a,b)=>b.player.ability-a.player.ability||a.fee-b.fee);
+  const players=[...new Map(list.map(o=>[o.player.id,o.player])).values()];
+  const selected=players.find(p=>p.id===d.selected)||players[0];
+  left=players.map(p=>action('pick',p.role+' · '+p.name+' · '+p.ability,listIndex(p),selected===p)).join('');
+  function listIndex(p){return v.direct.findIndex(o=>o.buy===buy&&o.player.id===p.id);}
+  if(!selected)left=notice(!v.ready?tr('Avansează până la etapa de ligă.','Advance to the league round.'):!v.open?tr('Fereastra este închisă.','Transfer window closed.'):!buy&&v.contracts.length<=13?tr('Lot minim de 13 jucători.','Minimum squad of 13.'):tr('Nicio ofertă eligibilă.','No eligible offers.'));
+  else right='<b>'+label(selected)+'</b>'+list.filter(o=>o.player.id===selected.id).map(o=>row(esc(o.name)+'<br><small>'+tr('Salarii / 30 zile ','Wages / 30 days ')+signed(o.delta,euro)+' · '+tr('Sold după transfer ','Balance after transfer ')+euro(v.balance+(buy?-o.fee:o.fee))+'</small>',action('direct',(buy?tr('Cumpără ','Buy '):tr('Vinde ','Sell '))+euro(o.fee),v.direct.indexOf(o)))).join('');
  }else{
   const offers=v.offers.filter(o=>o.buy===buy);
   const candidates=v.contracts.filter(c=>offers.some(o=>o.out.id===c.id));
@@ -4513,26 +4522,32 @@ function officePanel(d){
   if(!selected)left+=notice(!v.ready?tr('Avansează calendarul până la etapa de ligă.','Advance the calendar to the next league round.'):!v.open?tr('Fereastra este închisă.','Transfer window closed.'):tr('Nicio ofertă eligibilă.','No eligible offers.'));
   if(selected)right='<b>'+tr('Primești în schimbul lui ','Incoming in exchange for ')+esc(selected.name)+'</b>'+options.map(o=>row(label(o.in)+'<br><small>'+esc(o.name)+' · '+tr('Salariu ','Wage ')+euro(o.wage)+'<br>'+impact(o)+'</small>',action('trade',(buy?'−':'+')+euro(o.fee),v.offers.indexOf(o)))).join('');
  }
- return '<section class="mfw-jobs job-office">'+header+finances+'<div class="r23-card" data-office-list>'+left+'</div><div class="r23-card">'+right+(history?'<h3>'+tr('Schimburi · S','Deals · S')+v.year+'</h3>'+history:'')+'</div></section>';
+ if(!contracts)left='<div>'+action('tab',tr('Direct','Direct'),buy?'direct-buy':'direct-sell',direct)+action('tab',buy?tr('Schimb + plătesc','Swap + pay'):tr('Schimb + încasez','Swap + receive'),buy?'buy':'sell',!direct)+'</div>'+left;
+ return '<section class="mfw-jobs job-office">'+header+finances+'<div class="r23-card" data-office-list>'+left+'</div><div class="r23-card">'+right+(history?'<h3>'+tr('Transferuri · S','Deals · S')+v.year+'</h3>'+history:'')+'</div></section>';
 }
 async function officeControl(a,b){
  if(a==='office-back'){jobOffice=null;render();return;}
  if(a==='office-open'){
   const view=C.managerMarket(current.state);
-  if(view){jobOffice={state:current.state,view,mode:view.open?'buy':'contracts'};render();}
+  if(view){jobOffice={state:current.state,view,mode:view.open?'direct-buy':'contracts'};render();}
   return;
  }
  const d=jobOffice;if(!d||d.state!==current.state)return;
  const i=b.dataset.item,v=d.view,club=v.id;
  const top=panel.querySelector('[data-office-list]').scrollTop;
  if(a==='office-tab'){d.mode=i;d.selected=null;render();return;}
- if(a==='office-player'){d.selected=v.contracts[i].id;render();}
+ if(a==='office-pick'){d.selected=v.direct[i].player.id;render();}
+ else if(a==='office-player'){d.selected=v.contracts[i].id;render();}
  else{
   let action,question;
   if(a==='office-renew'){
    const c=v.contracts[i];
    action={type:'manager-renew',club,player:c.id,expires:c.renew};
    question=c.name+' · S'+c.expires+' → S'+c.renew+' · '+euro(c.wage)+tr(' / 30 zile',' / 30 days');
+  }else if(a==='office-direct'){
+   const o=v.direct[i];
+   action={type:'manager-trade',direct:true,club,other:o.other,player:o.player.id,fee:o.fee,buy:o.buy};
+   question=o.player.name+' · '+o.name+'\\n'+(o.buy?tr('Plătești ','Pay '):tr('Încasezi ','Receive '))+euro(o.fee)+'\\n'+tr('Sold după transfer ','Balance after transfer ')+euro(v.balance+(o.buy?-o.fee:o.fee))+'\\n'+tr('Salarii / 30 zile ','Wages / 30 days ')+euro(v.payroll+o.delta);
   }else if(a==='office-trade'){
    const o=v.offers[i];
    action={type:'manager-trade',club,other:o.other,in:o.in.id,out:o.out.id,fee:o.fee,buy:o.buy};

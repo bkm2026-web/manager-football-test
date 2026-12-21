@@ -7,8 +7,8 @@ for(const en of [true,false]){
   const offer={buy,out,in:{...out,id:2,ability:buy?73:67},fee:200,delta:buy?15:-15,wage:50,name:'B'};
   const view={contracts:[out],offers:[offer],balance:1000,budget:500,payroll:80,history:[]};
   const render=()=>panel({mode:buy?'buy':'sell',view});
-  assert.ok(render().includes(en?'Swap + pay':'Schimb + plătesc'));
-  assert.ok(render().includes(en?'Swap + receive':'Schimb + încasez'));
+  if(buy)assert.ok(render().includes(en?'Swap + pay':'Schimb + plătesc'));
+  else assert.ok(render().includes(en?'Swap + receive':'Schimb + încasez'));
   assert.ok(render().includes('OVR '+(buy?'+3':'−3')+' · '+(en?'Wages / 30 days ':'Salarii / 30 zile ')+(buy?'+15':'−15')+' · '+(en?'Balance after exchange ':'Sold după schimb ')+(buy?800:1200)));
   offer.delta=0;
   assert.match(render(),/30 (days|zile) 0 ·/);
