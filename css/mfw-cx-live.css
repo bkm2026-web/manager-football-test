@@ -4058,3 +4058,8 @@ html body.mf-manager-only #r23-panel .mfw-qual-round .mfw129-fixture>small{grid-
 #r23-panel #ax02-plan .mfw-tactic-help>summary{display:list-item!important;list-style:revert!important;cursor:pointer;padding:8px 0}
 #r23-panel #ax02-plan .mfw-tactic-help>summary::marker{content:'▸  '}
 #r23-panel #ax02-plan .mfw-tactic-help[open]>summary::marker{content:'▾  '}
+#r23-panel .mfw-jobs.mfw-club-home{grid-template-columns:minmax(0,1fr);gap:4px}
+#r23-panel .mfw-club-home>header{flex-wrap:nowrap;gap:4px;padding:0}
+#r23-panel .mfw-club-home>header strong{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#r23-panel .mfw-club-home>.r2482-screen{min-height:0!important;height:100%!important;overflow:auto!important;padding:0!important}
+#r23-panel .mfw-jobs .job-row[aria-current=true]{background:color-mix(in srgb,var(--r2482-accent,#b8d589) 15%,transparent);font-weight:700}

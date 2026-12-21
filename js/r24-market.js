@@ -776,7 +776,7 @@ function investCampus(s,a){
  }
  (x.campusEvents??=[]).push({day:B.clock(s).day,club:v.id,target:q.target,to:q.to,cost:q.cost,afterDeals:s.rosterBasic.aiDeals.length});
 }
-function appointmentMarket(s){
+function appointmentMarket(s,summaryOnly=false){
  const id=s.coaching?.current?.club,x=state(s),away=foreign(s,id),team=resolveClub(s,id);
  if(!team||id===s.clubId||s.coaching.live||!away&&!x?.aiFunds?.[id]||!x.aiAccounts)return null;
  const year=season(s),accounts=away?{contracts:hostContracts(s,id,team.players)}:x.aiAccounts,budgets=aiBudgets(s),window=windowAt(s);
@@ -791,7 +791,7 @@ function appointmentMarket(s){
  const payroll=away?contracts.reduce((n,c)=>n+c.wage,0):aiPayroll(s)[id];
  const budget=away?Math.max(0,balance-payroll-hostExpenses(s,id,Infinity)-(x.hostBooks?.[id]?.arrears??0)):budgets[id];
  const offers=[],direct=[];
- if(open){
+ if(open&&!summaryOnly){
   const home=away?worldIndex.get(id).country:null;
   const frozen=frozenIds(s);
   const peers=away?home.divisions.flatMap(d=>d.clubs).filter(t=>t.id!==id&&!frozen.has(t.id)).map(t=>resolveClub(s,t.id)):[];
