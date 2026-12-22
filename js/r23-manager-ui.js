@@ -1954,7 +1954,7 @@ function venueMarkup(venue,cls=''){
  return venue?'<small class="mfw-match-venue '+cls+'" data-mfw-match-venue="'+esc(venue)+'" title="'+esc(venue)+'">'+esc(venue)+'</small>':'';
 }
 function matchBanner(s,home,away,score,phase,minute=null){const team=(x,loc,side)=>`<div class="r24102-team"><div class="r2411-match-identity">${crest(x.name,s.color,x.id===C.USER,s.identity)}${x.id===C.USER&&s.identity?`<span class="r2411-match-kit" data-r2411-match-kit="${side}" role="img" aria-label="${esc(side==='home'?tr('Echipament acasă','Home kit'):tr('Echipament deplasare','Away kit'))}">${kitSVG(s.color,{...s.identity,text:s.identity.text||x.name},s.identity[side])}</span>`:''}</div><b>${esc(x.name)}</b><small>${loc}${x.id===C.USER?' · '+tr('Echipa ta','Your team'):''}</small>${x.plan?`<small>${M.shapeOf(x.plan)}</small>`:''}</div>`;return `<div class="r24102-board"><div class="r24102-board-meta"><span class="r251042-match-brand" title="${esc(BRAND+' · '+tr('Centrul de meci','Match Centre'))}">${brandMark()}<span class="mfw-match-heading-copy"><span>${esc(matchHeading(s))}</span>${venueMarkup(matchVenue(home,!!cupActive(s)),'mfw-match-board-venue')}</span></span><strong>${esc(phase)}</strong></div><div class="r24102-scoreline">${team(home,cupActive(s)?tr('Teren neutru','Neutral venue'):tr('Acasă','Home'),'home')}<div class="r24102-score-core"><strong class="r24102-score-value">${score?score.join(' – '):'VS'}</strong>${minute===null?'':`<span class="r24102-minute">${minute}′</span>`}</div>${team(away,cupActive(s)?tr('Teren neutru','Neutral venue'):tr('Deplasare','Away'),'away')}</div>${minute===null?'':`<div class="r23-clock" role="progressbar" aria-label="${tr('Minut','Minute')}" aria-valuemin="0" aria-valuemax="90" aria-valuenow="${minute}"><span style="width:${minute/90*100}%"></span></div><div class="r24102-clock-labels"><span>0′</span><span>45′</span><span>90′</span></div>`}</div>`;}
-function matchPreview(s,fixture,teams,actions){const home=teams.find(t=>t.id===fixture.home),away=teams.find(t=>t.id===fixture.away);return `<section class="r23-card r24102-match-room" data-r24102-state="ready">${matchBanner(s,home,away,null,tr('ÎNAINTE DE MECI','PRE-MATCH'))}${assistantPicker(s)}${actions}${s.unifiedMatchVersion===1?`<p class="r255-engine-status" data-r255-engine="active">${tr('MFW Match Engine 2D','MFW Match Engine 2D')}</p>`:s.basicEdition===1?notice(tr('Actualizarea motorului se aplică la următorul start sigur.','The engine update applies at the next safe kickoff.')):notice(tr('Salvare istorică: consultare, export sau finalizarea unui meci deja început.','Historical save: view, export or finish a match already in progress.'))}</section>`;}
+function matchPreview(s,fixture,teams,actions){const home=teams.find(t=>t.id===fixture.home),away=teams.find(t=>t.id===fixture.away);return `<section class="r23-card r24102-match-room" data-r24102-state="ready">${matchBanner(s,home,away,null,tr('ÎNAINTE DE MECI','PRE-MATCH'))}${assistantPicker(s)}${actions}${directButton(s,C.USER,home.id===C.USER?away.id:home.id)}${s.unifiedMatchVersion===1?`<p class="r255-engine-status" data-r255-engine="active">${tr('MFW Match Engine 2D','MFW Match Engine 2D')}</p>`:s.basicEdition===1?notice(tr('Actualizarea motorului se aplică la următorul start sigur.','The engine update applies at the next safe kickoff.')):notice(tr('Salvare istorică: consultare, export sau finalizarea unui meci deja început.','Historical save: view, export or finish a match already in progress.'))}</section>`;}
 function matchMetric(label,a,b,ownSide,key){const sum=a+b,fmt=n=>key==='xg'?n.toFixed(2):String(n);return `<div class="r24102-metric" data-r24102-metric="${key}"><div><b>${fmt(a)}</b><span>${label}</span><b>${fmt(b)}</b></div><div class="r24102-track" aria-hidden="true"><i class="${ownSide==='home'?'own':''}" style="width:${sum?a/sum*100:0}%"></i><i class="${ownSide==='away'?'own':''}" style="width:${sum?b/sum*100:0}%"></i></div></div>`;}
 function attackDetail(m,e){const a=e.attack;if(!a)return '';const route={short:tr('Scurt','Short'),central:tr('Central','Central'),direct:tr('Direct','Direct'),wide:tr('Flanc','Wide')}[a.route],opp=e.side==='home'?'away':'home';const passes=a.passes.map(p=>`${esc(nameIn(m,e.side,p.from))} → ${esc(nameIn(m,e.side,p.to))}${p.completed?'':` · ${tr('Interceptat de','Intercepted by')} ${esc(nameIn(m,opp,p.defender))}`}`).join(' / ');return `<small class="r255-sequence">${route} · ${passes}${a.end==='stopped'?' · '+tr('Oprit de','Stopped by')+' '+esc(nameIn(m,opp,a.defender)):''}</small>`;}
 function matchEvent(m,e){const key=e.type==='shot'&&e.outcome==='goal'?'goal':e.type==='card'?e.card:e.type;const icon=({goal:'⚽',yellow:'▮',red:'▮',injury:'+',sub:'↔',tactic:'↗',shot:'•',foul:'!',turnover:'·'})[key]||'·';return `<div class="r24102-event" data-r24102-event="${esc(key)}" data-r24102-side="${esc(e.side)}"><time>${esc(e.minute)}′</time><span class="r24102-event-symbol" aria-hidden="true">${icon}</span><div><small>${esc(m[e.side].name)}</small><span>${['shot','turnover','tactic','possession'].includes(e.type)?eventText(m,e).slice(esc(m[e.side].name).length+3):eventText(m,e)}</span>${attackDetail(m,e)}</div></div>`;}
@@ -2712,8 +2712,9 @@ function homeMatchContext(s){
  const ownSide=(live||played)&&match?(match.home.id===C.USER?'home':'away'):fixture?(fixture.home===C.USER?'home':'away'):null;
  const opponent=(live||played)&&match?match[ownSide==='home'?'away':'home']:fixture?(cup?cup.teams:s.teams).find(t=>t.id===(ownSide==='home'?fixture.away:fixture.home)):null;
  const score=(live||played)&&match?M.score(match):null;
+ const duel=fixture&&opponent?C.directRecord(s,C.USER,opponent.id):null;
  return {cup,phase,match,fixture,ownSide,opponent,score,live,
-  title:live?tr('Meci în desfășurare','Match in progress'):played?tr('Ultimul meci','Last match'):phase==='complete'?tr('Bilanț','Review'):opponent?tr('Următorul meci','Next match'):tr('Etapă de repaus','Rest round'),
+  title:duel&&(duel.local||duel.rivalry)?rivalryLabel(duel):live?tr('Meci în desfășurare','Match in progress'):played?tr('Ultimul meci','Last match'):phase==='complete'?tr('Bilanț','Review'):opponent?tr('Următorul meci','Next match'):tr('Etapă de repaus','Rest round'),
   action:live?tr('Reia meciul','Resume match'):phase==='report'?tr('Vezi rezultatul','View result'):phase==='complete'?careerProgress(s).label:opponent?tr('Pregătește meciul','Prepare match'):tr('Vezi etapa','View round')};
 }
 function cx2HomeRow(tab,label,value,detail,anchor='',attrs=''){
@@ -4707,8 +4708,9 @@ function clubHome(s,page='home'){
  const tier=k=>level(k)===1?'Basic':level(k)<5?tr('Mediu','Medium'):tr('Avansat','Advanced');
  const step=C.simulationStep(s).action;
  const play=fixture&&(v.host||['kickoff','bye'].includes(step?.type));
+ const duel=fixture?C.directRecord(s,id,fixture.home===id?fixture.away:fixture.home):null;
  const cards=[
-  tile('match','sport','match',tr('Următorul meci','Next match'),'club-desk',match+note(tr('Etapa ','Round ')+(round+1)+'/'+total)+'<span class="mfw-home-match-cta">'+tr('Tactică și meci','Tactics & match')+' ›</span>','data-mfw-home-match-art="'+!!fixture+'"'),
+  tile('match','sport','match',duel?.local?tr('Derby local','Local derby'):duel?.rivalry?tr('Rivalitate sportivă','Sporting rivalry'):tr('Următorul meci','Next match'),'club-desk',match+note(tr('Etapa ','Round ')+(round+1)+'/'+total)+'<span class="mfw-home-match-cta">'+tr('Tactică și meci','Tactics & match')+' ›</span>','data-mfw-home-match-art="'+!!fixture+'"'),
   tile('league','sport','table',tr('Clasament','Standings'),'club-league',metric((own.p?rank:'—')+'/'+rows.length,own.pts+tr(' pct',' pts'))+note(own.w+' / '+own.d+' / '+own.l)+'<span class="mfw-home-form">'+form+'</span>'),
   tile('squad','sport','squad',tr('Lot și primul 11','Squad & XI'),'job-open',metric((players.length-out.length)+'/'+players.length,squad.shape+' · '+energy+'%')),
   tile('finance','business','finance',tr('Club și finanțe','Club & finances'),'club-finance',metric(euro(market.balance),tr('sold','balance'))),
@@ -4778,6 +4780,44 @@ function identityRows(s,id,line){
   (bonus!=null?line(tr('Bonus sponsor / 30 zile','Sponsor bonus / 30 days'),'+'+euro(bonus)):'');
 }
 let abroadOffers=false;
+function rivalryLabel(r){
+ return r.local?tr('Derby local','Local derby'):r.rivalry?tr('Rivalitate sportivă','Sporting rivalry'):tr('Meciuri directe','Head-to-head');
+}
+function directButton(s,id,other){
+ if(!other)return button('direct-record',tr('Meciuri directe','Head-to-head'));
+ const r=C.directRecord(s,id,other);
+ return button('direct-record',rivalryLabel(r)+' · '+r.w+' / '+r.d+' / '+r.l,false,'data-other="'+esc(other)+'"');
+}
+function directDialog(s,other){
+ const v=C.managerJobs(s),id=v.current?.club??C.USER;
+ const teams=new Map(v.rows.filter(t=>t.id!==id).map(t=>[t.id,t.name]));
+ if(id===C.USER){
+  for(const t of [...s.teams,...(s.journey?.inactive??[]),...(s.world?.current?.teams??[])])if(t.id!==id)teams.set(t.id,t.name);
+ }
+ if(!teams.size)return;
+ const d=document.createElement('dialog');
+ d.style.cssText='width:min(640px,92vw);max-height:86dvh;overflow:auto;background:#102234;color:#f1f7fa;border:1px solid #547185;border-radius:16px;padding:14px;font:inherit';
+ d.setAttribute('aria-label',tr('Meciuri directe','Head-to-head'));
+ const draw=k=>{
+  const r=C.directRecord(s,id,k),can=id===C.USER&&s.journey&&C.rivalAllowed(s,k);
+  const local=s.journey?.localRival===k;
+  d.innerHTML='<header style="display:flex;align-items:center;justify-content:space-between"><strong>'+esc(v.current?.name??C.user(s).name)+' · '+rivalryLabel(r)+'</strong>'+button('direct-close',tr('Închide','Close'))+'</header>'+
+   '<select style="width:100%;padding:8px;margin:8px 0;background:#20384e;color:white" aria-label="'+tr('Adversar','Opponent')+'">'+[...teams].map(([key,name])=>'<option value="'+esc(key)+'" '+(key===k?'selected':'')+'>'+esc(name)+(id===C.USER&&key===s.journey?.localRival?' · '+tr('Rival local','Local rival'):'')+'</option>').join('')+'</select>'+
+   '<b>'+tr('V / E / Î','W / D / L')+' · '+r.w+' / '+r.d+' / '+r.l+'</b> '+
+   (can?button('direct-local',local?tr('Elimină rivalul local','Clear local rival'):s.journey.localRival?tr('Schimbă rivalul local','Replace local rival'):tr('Alege ca rival local','Set local rival')):'')+
+   (r.games.length?r.games.map(g=>'<div style="display:flex;gap:12px;justify-content:space-between;padding:8px 0;border-bottom:1px solid #365064"><span>S'+g.year+' · '+(g.kind==='league'?tr('Campionat','League')+' · '+g.round:tr('Cupă','Cup'))+' · '+(g.home?tr('Acasă','Home'):tr('Deplasare','Away'))+'</span><b>'+g.gf+' – '+g.ga+(g.pen?' · '+(g.pen==='W'?tr('victorie la penalty-uri','shootout win'):tr('înfrângere la penalty-uri','shootout loss')):'')+'</b></div>').join(''):'<p>'+tr('Nicio confruntare înregistrată.','No recorded meetings.')+'</p>')+
+   '<small>'+tr('Doar scoruri păstrate în carieră. Penalty-urile contează ca egal.','Recorded scores only. Shootouts count as draws.')+'</small>';
+  d.querySelector('select').onchange=e=>draw(e.target.value);
+  d.onclick=async e=>{
+   const a=e.target.closest('button')?.dataset.r23Act;
+   if(a==='direct-close')d.close();
+   if(a==='direct-local'&&can&&current.state===s){d.close();if(await commit({type:'club-rival',id:local?null:k}))render();}
+  };
+ };
+ draw(teams.has(other)?other:teams.keys().next().value);
+ d.onclose=()=>d.remove();document.body.append(d);d.showModal();
+}
+
 function managerDesk(s){
  const v=C.managerJobs(s),job=v.current,id=job?.club,extension=s.coaching?.extension;
  const name=k=>v.rows.find(t=>t.id===k)?.name||'—';
@@ -4789,7 +4829,7 @@ function managerDesk(s){
  const summary=job?esc(job.name)+' · '+(job.country??s.country)+' D'+(job.tier??s.tier)+' · '+(v.rows[standing]?.p?'#'+(standing+1):'—')+(job.through?tr(' · până în S',' · through S')+job.through:''):extension?esc(extension.name):tr('Fără contract','Free agent');
  const head='<header>'+button(v.external?'club-home':job?'manager-back':'close',v.external?tr('← Acasă','← Home'):job?tr('← Club','← Club'):tr('← Meniu','← Menu'))+'<div><b>'+esc(s.manager)+' · S'+C.seasonNumber(s)+'</b><br>'+summary+'</div><strong>'+tr('Reputație','Reputation')+' '+v.reputation+'/100</strong></header>';
  const resign=button('manager-resign',tr('Demisie','Resign'));
- const history=button('manager-profile',tr('Profil și palmares','Profile & honours'),true)+'<h3>'+tr('Mandate · V / E / Î','Appointments · W / D / L')+'</h3>'+[...(job?[job]:[]),...v.history.slice().reverse()].map(r=>'<div class="job-row"><span>'+esc(r.name)+'<br><small>'+(r.country?r.country+' · D'+r.tier+' · ':'')+'S'+r.season+' · '+tr('Etapa','Round')+' '+(r.round+1)+(r===job?' · '+tr('Activ','Active'):' → S'+r.endSeason+' · '+r.endRound)+'</small></span><b>'+record(r)+'</b></div>').join('');
+ const history=(job?directButton(s,id,fixture&&(fixture.home===id?fixture.away:fixture.home)):'')+button('manager-profile',tr('Profil și palmares','Profile & honours'),true)+'<h3>'+tr('Mandate · V / E / Î','Appointments · W / D / L')+'</h3>'+[...(job?[job]:[]),...v.history.slice().reverse()].map(r=>'<div class="job-row"><span>'+esc(r.name)+'<br><small>'+(r.country?r.country+' · D'+r.tier+' · ':'')+'S'+r.season+' · '+tr('Etapa','Round')+' '+(r.round+1)+(r===job?' · '+tr('Activ','Active'):' → S'+r.endSeason+' · '+r.endRound)+'</small></span><b>'+record(r)+'</b></div>').join('');
  const advance=()=>{
   const step=C.simulationStep(s);
   return step.stop==='season'?button('manager-season',tr('Începe sezonul următor','Start next season'),true):
@@ -5008,6 +5048,7 @@ panel.addEventListener('click',async e=>{const b=e.target.closest('[data-r23-act
  if(a==='manager-open'||a==='manager-back'){
   compactOpen=null;tab=a==='manager-open'?'manager':'club';render();return;
  }
+ if(a==='direct-record'){directDialog(current.state,b.dataset.other);return;}
  if(a==='offer-view'){
   const state=current.state,offer=C.managerJobs(state).offers.find(o=>o.id===b.dataset.club);
   if(offer){clubPage={state,page:'offer',html:offerPanel(state,offer)};render();}

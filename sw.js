@@ -1,7 +1,7 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "r25.10.36-free04.20";
-const SIGNATURE = "08c4516a130c55f2ea48d34a9ca5e99d32423a411d72a95865a1ec6b822622d6";
+const RELEASE = "r25.10.36-free04.21";
+const SIGNATURE = "d2dc89f1735bb14c9b80913dcc15cd8ec030f97fa16e00d7de9f5505f76bd5eb";
 const ASSET_HASHES = {
   "css/mfw-route-cx.css": "861492b3c3c6a404352d52aa80599bf2816f5f4f51ddbb6ead324eddbd12622e",
   "assets/mfw-match-tunnel-3d.webp": "f2d4a7400e9898dd383853611c34749b4fe78998fdfe1a29a604ab60200f9aae",
@@ -35,19 +35,19 @@ const ASSET_HASHES = {
   "js/r24-squad.js": "9cf4ea8ade1d9808802ba91b2895ccdbf5bcb60afcd0be0a30066994d67966b8",
   "js/r24-market.js": "619bf8699aabb41d8a47cc5e8652722c4230ecf301991a3e67f70f77476cf7b3",
   "js/r24-competition.js": "fdde39ccd08c7390c13ceab12744546b9993427ebb4d2a126169cff1da151d74",
-  "js/r23-career.js": "016166ef56480a0e852ce463f783b62f5c3f45cd8afc9efc46bac3ef7ece290d",
+  "js/r23-career.js": "37f5f470a0c9f2d3960e80d78d25dcfef3851305aede05aa6e0dcc18a49fdc09",
   "js/vendor/pako-1.0.11.min.js": "a48af4a9de23353a273895de9b20b22da17eeb8ffc72f1bca736588c6a65d031",
   "js/r24-save-codec.js": "fdfd03da29a8080fe83097f0fc106cec20d75fe11d5a14582937e6ac57f01904",
   "js/r23-slots.js": "122fe48def6e889202c432eb65b26aa09cf7e345779d01851b9985859dab4df5",
   "js/r25-career-storage.js": "f48f7965e2e325af0406f1df277b34c5c778e1905e600ffca8f549cdd2080e4c",
-  "js/r24-core.js": "4987001c92511dc8b1f3420f617ea4d14ac0020b343df55d454c7b06952e9fc2",
+  "js/r24-core.js": "2e2f54c1af0f77211c89647e50be63e2c7b60193fb2b3f460eeab43d2a53af90",
   "js/r24-local-session.js": "7613c8ac404689f6a71a03891a77d5bc4eb995a684a5069abbb8e648f2536f14",
   "js/r25-current-google.js": "20b7835750ae714acfc6972ed4619ec413ad382fd1a4ecd5980f4c6d70299685",
-  "js/r23-manager-ui.js": "5f9cd38442356ada1667ce1b5a603f30060ed882913d7c332a6dee39c305c215",
+  "js/r23-manager-ui.js": "40cc97687a3202bcca08d303e15532ff34f3c2beb3485d04d1409cdc56b2bdaa",
   "privacy.html": "59256ec73fb083805c57ad5307431579d9a3503772eb20eeb4c30db8ac5be976",
   "terms.html": "aa69db8105f5eb6a1e1c97186fde718127a027d5b7c5eed16865614b406490cd",
-  "index.html": "b7f1e917a76a843e8393d341acd3d752324258db205d59ad5bdbcdd719a4d6ac",
-  "start.html": "b7f1e917a76a843e8393d341acd3d752324258db205d59ad5bdbcdd719a4d6ac",
+  "index.html": "4c4622b97e66d1e20b6e14899c2070b4129093f500b0be4582a308261f7b2ce7",
+  "start.html": "4c4622b97e66d1e20b6e14899c2070b4129093f500b0be4582a308261f7b2ce7",
   "js/mf-global-rankings.js": "8165d4ec9452e8be081122dbf00e167f527aa0b3d3342c26baea2d0a50911b81",
   "css/mf-global-rankings.css": "e535e6a22ff63b31ddf376d4890d40569f1746d190d200e166241a7fa0584b7b",
   "js/mf-legacy.js": "59649bb5f945d70c422039f4c1f424bf432b42c974638cc599eaf420f50c9973",
@@ -70,7 +70,7 @@ const ASSET_HASHES = {
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
   "js/stability.js": "1e0d393c4c61f2511b00e0a09df160d2990777def7df84dfe2d8bc3febdeb924",
   "js/cloud-save.js": "6d718c41feaa60d61533e8f97386b32a780e19342163f24d8e8b40743aace301",
-  "manifest.webmanifest": "7807c4405375bf87c39d3175eb37cfc9363592da75d17b15c402be7b2d95badb",
+  "manifest.webmanifest": "fd4420a005a60136ee4411f9999b31e0b0111a332f148cf8de3ffb0e1f4aa56c",
   "icon-192.png": "7e18d49b97116e915858b417a520755b4e1c84962833197c4ba74ac81b13c488",
   "icon-512.png": "474cc61b02598128821586def73ff948badcfb29f970e4c844a4c790d4512156",
   "icon-maskable-512.png": "474cc61b02598128821586def73ff948badcfb29f970e4c844a4c790d4512156",
