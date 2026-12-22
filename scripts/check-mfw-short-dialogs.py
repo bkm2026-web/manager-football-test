@@ -432,6 +432,10 @@ try:
     live.locator('[data-r23-act="coach-panel"]').tap()
     decisions=p.locator('#r23-decisions > dialog[open]')
     decisions.wait_for()
+    # FREE-03.2C: live decisions open on Subs; formation and instructions live on the Plan tab.
+    plan_tab=decisions.locator('[data-lb-tab="plan"]')
+    if plan_tab.count() and plan_tab.get_attribute('aria-pressed')!='true':
+     plan_tab.tap();decisions.locator('.mfw-lb-plan:not([hidden])').wait_for()
     formation=decisions.locator('[data-mfw109-formation]')
     original=formation.input_value()
     alternative=formation.locator('option').evaluate_all('es=>es.find(e=>!e.disabled&&!e.selected)?.value')
@@ -452,7 +456,15 @@ try:
     new_press=press.locator('option').evaluate_all('es=>es.find(e=>!e.disabled&&!e.selected)?.value')
     choose_visible(p,press,new_press)
     assert press.locator('xpath=..').get_attribute('data-mfw-tactic-pending')=='true'
-    assert summary.text_content()==p.locator('[data-r24102-draft]').text_content()
+    # FREE-03.2C3: in Live 2D the decision summary is a strip of undoable items; the match-room draft keeps the count.
+    items=summary.locator('[data-lb-item]')
+    if items.count():
+     import re as _re
+     edits=_re.search(r'(\d+)',p.locator('[data-r24102-draft]').text_content())
+     assert edits and items.count()==int(edits.group(1)),(items.count(),p.locator('[data-r24102-draft]').text_content())
+     assert all(items.nth(i).locator('[data-lb-cancel]').count()==1 for i in range(items.count()))
+    else:
+     assert summary.text_content()==p.locator('[data-r24102-draft]').text_content()
     assert raw(p)==current,'Unconfirmed tactical draft wrote career bytes'
     p.screenshot(path=str(out.parent/f'design05-tactical-draft-{lang}.png'))
     choose_visible(p,press,old_press)

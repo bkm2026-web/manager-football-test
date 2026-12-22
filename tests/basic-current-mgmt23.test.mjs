@@ -4,9 +4,11 @@ import {readFileSync} from 'node:fs';
 import {countries,seeds,years,arms} from '../scripts/audit-mgmt23.mjs';
 import C from '../js/r23-career.js';
 import M from '../js/r23-match.js';
+import T from '../js/r24-market.js';
 const source=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const lib=source('js/r23-career.js');
-const plan=new Function('M',lib.slice(lib.indexOf('function delegatedPlan('),lib.indexOf('function setupMatch('))+';return delegatedPlan')(M);
+// STAB-02: FREE-04.19 added a market-module destructure (T) inside the extracted career slice.
+const plan=new Function('M','T',lib.slice(lib.indexOf('function delegatedPlan('),lib.indexOf('function setupMatch('))+';return delegatedPlan')(M,T);
 const q={autoLineup:true,autoTraining:true};
 const s={managementBasic:q,unifiedMatchVersion:1};
 const base={...M.defaults,...M.advancedDefaults};

@@ -20,7 +20,7 @@ Ofertele și pagina Club și finanțe afișează stadionul, locurile, suporterii
 Document de stare. Actualizat la STAB-01, 2026-12-21, după rularea efectivă a testelor.
 
 ## Stare de livrare
-- Branch Test: candidat STAB-01 (release `r25.10.36-stab1`). `npm test` verde: static 4/4, părți motor, `test:basic`, `test:free`.
+- Branch Test: FREE-04.22 + STAB-02 (release `r25.10.36-free04.22`). `npm test` verde: static 4/4, părți motor, `test:basic`, `test:free`; verificările de browser din aeii-development aliniate (STAB-02).
 - Producție (Prod): HOLD. Nu se publică și nu se face merge fără aprobarea proprietarului.
 - Regula de 3 (Basic / Medium / Advanced): normativ obligatoriu; etapele A–C implementate în Test, auditul D rămâne deschis.
 

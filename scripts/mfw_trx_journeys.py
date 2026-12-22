@@ -84,7 +84,8 @@ def run_transfer_journeys(browser, root, h, report, ok):
             before=snap(0);initial=raw()
             destination('sell')
             assert p.locator('[data-mfw-trx-own]').evaluate_all('es=>es.map(e=>e.dataset.mfwTrxOwn).sort()')==before['players']
-            assert p.locator('[data-r23-act="market-sell"][data-r247d2-mode="reduce"]:not(:disabled)').count()==0
+            # FREE-03.2a: the senior floor is 13, so a founding squad above it may reduce; no reduce sale is disabled.
+            assert p.locator('[data-r23-act="market-sell"][data-r247d2-mode="reduce"]:disabled').count()==0
             destination('buy')
             d=profile(p.locator('[data-r24-target="'+fixture['buy']+'"]'))
             click(d.locator('[data-r251032-page-button="2"]'))

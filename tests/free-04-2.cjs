@@ -16,6 +16,8 @@ const screen=Function('C','M',`
  const panel={querySelector:()=>null},tr=(a,b)=>b,esc=String,button=a=>a,replayIcon=a=>a;
  const spatialWatch='all',spatialSpeed=1,spatialFocus=false;
  const finalScene=()=>'<div>FT</div>',mountSpatial=()=>{};
+ ${ui.slice(ui.indexOf('const cupActive='),ui.indexOf('\n',ui.indexOf('const cupActive=')))}
+ ${ui.slice(ui.indexOf('function crowdText('),ui.indexOf('function crowdLine('))}
  ${ui.slice(ui.indexOf('function spatialBoard'),ui.indexOf('function mountSpatial'))}
  ${ui.slice(ui.indexOf('let jobCoach='),ui.indexOf('async function jobLiveControl'))}
  return (s,d=null)=>{jobCoach=d;jobTouchline(s);return panel.innerHTML};

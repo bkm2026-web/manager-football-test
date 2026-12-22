@@ -36,7 +36,7 @@ assert.equal(C.managerJobs(end).played,row.p);
 assert.equal(apply('manager-return').round,end.round);
 console.log('FREE-04 OK',first.name,row.p,r.w,r.d,r.l);
 const ui=require('node:fs').readFileSync(__dirname+'/../js/r23-manager-ui.js','utf8');
-const desk=Function('C','tr','button','notice','esc','let abroadOffers=false;'+ui.slice(ui.indexOf('function managerDesk'),ui.indexOf('function managerPath'))+';return managerDesk')(C,a=>a,a=>a,String,String);
+const desk=Function('C','tr','button','notice','esc','let abroadOffers=false;'+ui.slice(ui.indexOf('function crowdText('),ui.indexOf('function directDialog('))+ui.slice(ui.indexOf('function managerDesk'),ui.indexOf('function managerPath'))+';return managerDesk')(C,a=>a,a=>a,String,String);
 // FREE-04.18: the desk lists offers; signing moved into the offer detail panel (covered by free-04-18).
 assert.match(desk(initial),/offer-view/);
 assert.match(desk(signed),/manager-step/);

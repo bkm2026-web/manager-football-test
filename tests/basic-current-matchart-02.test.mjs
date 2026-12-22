@@ -2,10 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {pwaAssets} from '../scripts/pwa-release.mjs';
+import C from '../js/r23-career.js';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const ui=read('js/r23-manager-ui.js');
 const helpers=ui.slice(ui.indexOf('// MATCHART-02:'),ui.indexOf('function matchBanner('));
-const api=new Function('tr',helpers+';return {stadiumName,matchVenue,homeFixtureVenue};')((ro,en)=>en);
+// STAB-02: FREE-04.19 moved venue naming into the career module (C.clubVenueName).
+const api=new Function('tr','C',helpers+';return {stadiumName,matchVenue,homeFixtureVenue};')((ro,en)=>en,C);
 test('MATCHART-02 stadium name is deterministic, strips standalone FC, keeps names and suffixes',()=>{
  for(const [name,expected] of [["FC Rapid","Rapid Arena"],[" FC  Dinamo București ","Dinamo București Arena"],["Universitatea Craiova","Universitatea Craiova Arena"],["F.C. Argeș","Argeș Arena"],["Rapid FC","Rapid Arena"],["FC Rapid Arena","Rapid Arena"],["FC Rapid Stadion","Rapid Stadion"],["AFC Rapid","AFC Rapid Arena"],["FC","Main Arena"],["","Main Arena"]])assert.equal(api.stadiumName(name),expected,name);
 });

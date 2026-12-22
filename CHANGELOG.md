@@ -1,3 +1,15 @@
+## STAB-02 · 22.12.2026
+
+Fără funcții noi și fără schimbări de runtime: release ID neschimbat. Pe HEAD fc174923 (FREE-04.22) CI-ul pica la `npm test` (MF checks și Test – Advanced development). Cauza: testele nu fuseseră actualizate pentru dependențele noi din FREE-03.2C–04.22. Niciun bug de joc găsit.
+
+**Node (`npm test`):** FR04A acceptă handler-ul propriu al dialogului de meciuri directe (`direct-close`, `direct-local`, FREE-04.21), verificând că fiecare acțiune are `a==='…'`; DESIGN-04 primește `C.matchCrowd` și `crowdText` (tribune FREE-04.22); MATCHART-02 folosește `C.clubVenueName` real (FREE-04.19), deci regulile numelor de stadion sunt verificate pe funcția reală; MGMT23 primește modulul de piață `T`; free-04 și free-04-2 primesc helperii de spectatori și meciuri directe.
+
+**Browser (job-ul „Club growth practical UI”):** vânzarea „reduce” e permisă peste lotul minim de 13 (FREE-03.2a); palmaresul are patru tab-uri, inclusiv Parcurs; numărul de runde e un grup radio 3/5/10; rezultatul simulării e lista „Rezultate simulare”; formația live se editează din tab-ul Plan, iar rezumatul deciziilor live e o listă de modificări anulabile, cu numărul egal cu cel din camera meciului.
+
+**Rulat local pe acest commit:** `npm test` complet; regresiile r246/mf-living-club, AX15, FR02 portable, `pwa:generate` fără diferențe în `sw.js`, staging; 16 din 17 verificări de browser din workflow (Chrome headless). Tranziția R22 nu a fost rulată local: are nevoie de copia de producție pregătită în CI. `.gitignore` exclude acum `__pycache__/`, generat de scripturile Python de browser.
+
+Test only. Producția HOLD.
+
 
 ## FREE-04.22 · 22.12.2026
 

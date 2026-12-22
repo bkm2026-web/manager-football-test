@@ -1,3 +1,7 @@
+## STAB-02 · 22.12.2026
+
+Doar teste, fără runtime. CI-ul pica pe fc174923 din cauza harness-urilor neactualizate după FREE-03.2C–04.22 (5 teste Node, 2 FREE, 4 scripturi de browser). Toate sunt aliniate; detalii în CHANGELOG. Regulă: o funcție care primește o dependență nouă (de exemplu `C.matchCrowd`, `T`, un tab nou) cere actualizarea testelor care o extrag, în același commit, plus `npm test` verde înainte de commit.
+
 
 ## FREE-04.22 · 22.12.2026
 

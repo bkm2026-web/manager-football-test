@@ -43,7 +43,10 @@ test('FR04A: literal and dynamic career actions have explicit dispatch cases',()
  // Prefix routes (`a.startsWith('office-')`) hand a whole family to one dedicated handler.
  const prefixes=[...dispatch.matchAll(/\ba\.startsWith\('([a-z][a-z0-9-]*-)'\)/g)].map(m=>m[1]);
  const routed=name=>prefixes.some(prefix=>name.startsWith(prefix));
- assert.deepEqual([...known].filter(name=>name==='open'||name==='manage'?!entryCases.has(name):!panelCases.has(name)&&!routed(name)),[]);
+ // STAB-02: self-contained dialogs (FREE-04.21 head-to-head) dispatch their own buttons via `d.onclick` reading dataset.r23Act.
+ const dialogCases=new Set([...ui.matchAll(/\.onclick=(?:async )?e=>\{\s*const a=e\.target\.closest\('button'\)\?\.dataset\.r23Act;([\s\S]*?)\n\s*\};/g)].flatMap(m=>[...cases(m[1])]));
+ assert.ok(dialogCases.has('direct-close')&&dialogCases.has('direct-local'),'Head-to-head dialog handler not found');
+ assert.deepEqual([...known].filter(name=>name==='open'||name==='manage'?!entryCases.has(name):!panelCases.has(name)&&!routed(name)&&!dialogCases.has(name)),[]);
  console.log('FR04A career action inventory:',known.size,'unique commands,',expressions.size,'dynamic expressions');
 });
 test('FR04A: Competition Center rendered actions have explicit dispatch cases',()=>{
@@ -246,8 +249,8 @@ test('DESIGN-03: canvas preserves actual frame positions, number, ball, score an
 });
 
 test('DESIGN-04: saved scoreboard and replay are distinguished, home/away identity and controls preserved',()=>{
- const source=section('function replayIcon(','function mountSpatial(');
- const board=new Function('crest','matchVenue','cupActive','C','BRAND','brandMark','tr','esc','spatialSpeed','spatialFocus','spatialWatch',source+';return spatialBoard;')(()=>'<i></i>',()=> 'Test Arena',()=>null,{USER:'user',userSide:()=>'away'},'MFW',()=>'<i>MFW</i>',(ro,en)=>en,s=>String(s).replaceAll('<','&lt;').replaceAll('"','&quot;'),2,false,'all');
+ const source=section('function replayIcon(','function mountSpatial(')+';'+section('function crowdText(','function crowdLine(');
+ const board=new Function('crest','matchVenue','cupActive','C','BRAND','brandMark','tr','esc','spatialSpeed','spatialFocus','spatialWatch',source+';return spatialBoard;')(()=>'<i></i>',()=> 'Test Arena',()=>null,/* STAB-02: FREE-04.22 stands read the shared crowd model. */{USER:'user',userSide:()=>'away',matchCrowd:()=>({attendance:15000,capacity:20000,occupancy:75,estimated:true,level:1})},'MFW',()=>'<i>MFW</i>',(ro,en)=>en,s=>String(s).replaceAll('<','&lt;').replaceAll('"','&quot;'),2,false,'all');
  const m={home:{id:'rival',name:'Rival <FC>'},away:{id:'user',name:'My FC'}};
  for(const [t,phase,key,progress] of [[0,'LIVE','live',0],[45,'HALF-TIME','half',50],[90,'FULL-TIME','final',100]]){
   const html=board({},m,[2,1],phase,t);

@@ -35,10 +35,14 @@ def flow_check(browser, lang, width, height, touch):
    assert bounds['height']>=28 and bounds['width']>=44,bounds
   if n==1:press(d.locator('[data-mfw-flow-count="1"]'))
   else:
-   d.locator('[data-mfw-flow-count-select]').select_option(str(n))
+   # The round count is now a 3/5/10 radio group instead of a select.
+   d.locator('[data-mfw-flow-count-select][value="'+str(n)+'"]').check()
    press(d.locator('[data-mfw-flow-count="many"]'))
   d.wait_for(state='hidden',timeout=120000)
-  p.locator('[data-mfw-flow-receipt]:visible').wait_for(timeout=120000)
+  # The old receipt became the multi-round results history; a single round shows none.
+  if n>1:
+   hist=p.locator('.mfw-sim-history:visible');hist.wait_for(timeout=120000)
+   assert hist.locator('li').count()>=1
   assert p.locator('#r23-panel .r23-error:visible').count()==0
  try:
   p.evaluate("""keys=>{const C=MFR23Career,make=version=>C.createCurrent({country:'AND',manager:'QA',name:'Flow QA',seed:42,color:'#15803d',inauguralWorldVersion:1,...(version?{nationalBlockVersion:version,globalCapitalVersion:1,globalEconomyVersion:1}:{})});let a=make(0),b=make(5);
@@ -181,7 +185,8 @@ try:
     section(p,host.locator('[data-r251032-page-button="club:story"]'),'click')
     legacy=p.locator('[data-ax13-legacy]:visible')
     legacy.wait_for()
-    assert legacy.locator('[data-ax13-tab]').count()==3
+    # FREE-03.2D/04.15 added the manager career path as a fourth legacy view.
+    assert legacy.locator('[data-ax13-tab]').evaluate_all('es=>es.map(e=>e.dataset.ax13Tab)')==['trophies','records','timeline','path']
     assert legacy.locator('[data-ax13-total]').inner_text()=='0'
     assert legacy.locator('[data-ax13-trophy]').count()==0
     legacy.locator('[data-ax13-tab="records"]').click()
