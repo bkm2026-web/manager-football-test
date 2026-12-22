@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## FREE-04.20 · 22.12.2026
+
+Doar carierele noi create din interfață primesc worldEvolution.clubAppealVersion 1. Prestigiul (60%) și suporterii (40%, plafon 50.000) adaugă maximum 0,5 la scorul ofertelor AI eligibile și maximum 3% la sponsorizările periodice naționale și ale cluburilor străine cu registru financiar. Fișa ofertei și Club și finanțe arată bonusul. Carierele existente păstrează regulile anterioare. Test dedicat în tests/free-04-20.cjs.
+
 ## FREE-04.19 · 22.12.2026
 
 Ofertele și pagina Club și finanțe afișează stadionul, locurile, suporterii și prestigiul. Capacitatea depinde de identitatea inițială. Clasările din ultimele trei sezoane încheiate influențează prestigiul și suporterii. Date informative, fără modificarea salvărilor, economiei sau simulării. Test local dedicat în tests/free-04-19.cjs. Suita integrală rămâne pentru CI conform acordului proprietarului.

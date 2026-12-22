@@ -4763,15 +4763,19 @@ function offerPanel(s,offer){
   '</div><div class="r23-card"><h3>'+esc(offer.country??s.country)+' · D'+(offer.tier??s.tier)+' · '+standing+'</h3>'+
   line(tr('Etape rămase în mandat','Rounds left in charge'),(offer.total??s.schedule.length)-(offer.played??s.round))+
   (market?line(tr('Buget transferuri','Transfer budget'),euro(market.budget))+line(tr('Sold','Balance'),euro(market.balance)):'')+
-  identityRows(s,offer.id,line)+
+  identityRows(trial,offer.id,line)+
   (campus?campus.options.map(o=>line(jobCampusName(o.target),level(o))).join(''):'')+'</div></section>';
 }
 function identityRows(s,id,line){
  const x=C.aiClubIdentity(s,id);
  if(!x)return '';
+ const enabled=s.worldEvolution?.clubAppealVersion===1;
+ const bonus=enabled?C.clubView(s,id.split(':')[0],id)?.economy?.sponsorBonus:null;
  const fmt=n=>n.toLocaleString(tr('ro-RO','en-GB'));
  return line(tr('Stadion','Stadium'),x.stadium)+line(tr('Locuri','Capacity'),fmt(x.capacity))+
-  line(tr('Suporteri','Supporters'),fmt(x.supporters))+line(tr('Prestigiu','Prestige'),x.prestige+'/100');
+  line(tr('Suporteri','Supporters'),fmt(x.supporters))+line(tr('Prestigiu','Prestige'),x.prestige+'/100')+
+  (enabled?line(tr('Atractivitate','Appeal'),Math.round(100*C.clubAppeal(s,id))+'/100'):'')+
+  (bonus!=null?line(tr('Bonus sponsor / 30 zile','Sponsor bonus / 30 days'),'+'+euro(bonus)):'');
 }
 let abroadOffers=false;
 function managerDesk(s){
@@ -4943,7 +4947,7 @@ function fr02CloudBridge(){
  return Object.freeze({list,read,restore,canReplace,replace,close});
 }
 entry.addEventListener('click',e=>{const b=e.target.closest('[data-r23-act]');if(!b)return;if(b.dataset.r23Act==='google-connect'){root.MFWCurrentGoogle?.open(b,fr02CloudBridge());return;}if(b.dataset.r23Act==='open')open(Number(b.dataset.r23Slot));else if(b.dataset.r23Act==='manage'){open(Number(b.dataset.r23ManageSlot),'manage');}});
-panel.addEventListener('submit',async e=>{if(e.target.id!=='r23-found')return;if(storageBusy){e.preventDefault();return;}e.preventDefault();e.stopPropagation();readFounder();try{if(loadFailed||current?.raw!==null)throw Error('conflict');assertWritable();const seed=root.crypto.getRandomValues(new Uint32Array(1))[0]||1;const s=C.createCurrent({...founder,identity:founderIdentity(),seed,inauguralWorldVersion:1,nationalBlockVersion:5,globalCapitalVersion:1,globalEconomyVersion:1,basic:true,finance:true,squad:true,marketBasic:true,competitionBasic:true,clubBasic:true,balanceVersion:1,managementVersion:1,rosterVersion:1,termsVersion:1,registrationVersion:1,basicEdition:1,advancedDefaults:true});current=await durable(()=>store.commit(null,s));error='';tab='home';render();root.scrollTo(0,0);}catch(err){error=()=>errorLabel(err);render();}});
+panel.addEventListener('submit',async e=>{if(e.target.id!=='r23-found')return;if(storageBusy){e.preventDefault();return;}e.preventDefault();e.stopPropagation();readFounder();try{if(loadFailed||current?.raw!==null)throw Error('conflict');assertWritable();const seed=root.crypto.getRandomValues(new Uint32Array(1))[0]||1;const s=C.createCurrent({...founder,identity:founderIdentity(),seed,inauguralWorldVersion:1,nationalBlockVersion:5,globalCapitalVersion:1,globalEconomyVersion:1,clubAppealVersion:1,basic:true,finance:true,squad:true,marketBasic:true,competitionBasic:true,clubBasic:true,balanceVersion:1,managementVersion:1,rosterVersion:1,termsVersion:1,registrationVersion:1,basicEdition:1,advancedDefaults:true});current=await durable(()=>store.commit(null,s));error='';tab='home';render();root.scrollTo(0,0);}catch(err){error=()=>errorLabel(err);render();}});
 function setFounderStep(step){if(step==='colors')step='badge';if(!['identity','badge','kits'].includes(step))return;founderStep=step;const f=panel.querySelector('#r23-found');if(!f)return;f.dataset.step=step;for(const b of f.querySelectorAll('[data-r2411-step]'))b.setAttribute('aria-pressed',String(b.dataset.r2411Step===step));const fields=f.querySelector('.r2411-fields');if(fields)fields.scrollTop=0;}
 function setKitEditor(side){if(!['home','away'].includes(side))return;kitEditor=side;const f=panel.querySelector('#r23-found');if(!f)return;f.dataset.kit=side;for(const b of f.querySelectorAll('[data-r2411-kit]'))b.setAttribute('aria-pressed',String(b.dataset.r2411Kit===side));}
 panel.addEventListener('click',e=>{const step=e.target.closest('[data-r2411-step]'),kit=e.target.closest('[data-r2411-kit]');if(step)setFounderStep(step.dataset.r2411Step);if(kit)setKitEditor(kit.dataset.r2411Kit);});
