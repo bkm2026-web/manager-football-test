@@ -41,9 +41,8 @@ test('TRX-03: agreed permanent purchase is the only point cash, roster and contr
  assert.throws(()=>C.commandCurrent(done,{type:'market-confirm',threadId:thread.id}));
 });
 test('TRX-03: own-player independent sale respects roster minimum, pays cash and removes contract',()=>{
- const s=make(),v=market(s);assert.ok(v.sales.length);assert.equal(v.sales.filter(o=>o.canReduce).length,0);
- const blocked=v.sales[0];
- assert.throws(()=>C.commandCurrent(s,{type:'market-propose',proposal:{type:'market-sell',mode:'reduce',id:null,out:blocked.player.id,clubId:blocked.clubId,quote:blocked.quote,negotiation:fee(true)}}));
+ // FREE-03.2a: the senior floor is 13 (refusal at the floor is covered by free03-2a); a founding squad above it can reduce.
+ const s=make(),v=market(s);assert.ok(v.sales.length);assert.ok(C.user(s).players.length>13);assert.equal(v.sales.filter(o=>o.canReduce).length,v.sales.length);
  const b=buy(s).done,o=market(b).sales.find(o=>o.canReduce);assert.ok(o);
  const id=o.player.id,{thread,done}=deal(b,{type:'market-sell',mode:'reduce',id:null,out:id,clubId:o.clubId,quote:o.quote,negotiation:fee(true)}),d=market(done).deals[0];
  assert.equal(own(done).length,own(b).length-1);assert.ok(!own(done).includes(id));

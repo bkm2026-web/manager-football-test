@@ -15,7 +15,7 @@ const base={country:'AND',manager:'QA',name:'Flow QA',color:'#15803d',seed:42,in
 const harness=new Function('C','B','M','initial','store','failureAt','conflictAt',`
  let current=initial,session=1,storageBusy=false,compactOpen=null,draftPlan=null,draftSubs={},draftDuties={},draftMarket={},draftYears={},tab='home',error='',renderCount=0,commands=0,stale=false,statusHistory=[];
  const status={set textContent(v){statusHistory.push(v)}};
- const dialog={open:true,querySelector(q){return q==='[data-mfw-flow-status]'?status:null},querySelectorAll(){return this.buttons},buttons:[{disabled:false},{disabled:false},{disabled:false}],addEventListener(){},removeEventListener(){},close(){this.open=false}};
+ const domNode=()=>{const n={className:'',innerHTML:'',textContent:'',value:0,disabled:false,scrollTop:0,children:[],append(c){n.children.push(c)},prepend(c){n.children.unshift(c)},addEventListener(){},focus(){},querySelector(){return n.kids||(n.kids=domNode())}};return n;}; const document={createElement:()=>domNode()}; const dialog={open:true,dataset:{},append(){},querySelector(q){return q==='[data-mfw-flow-status]'?status:null},querySelectorAll(){return this.buttons},buttons:[{disabled:false},{disabled:false},{disabled:false}],addEventListener(){},removeEventListener(){},close(){this.open=false}};
  const panel={inert:false,querySelector(){return null}};
  const root={MFWCalendar:B,setTimeout:fn=>fn(),scrollTo(){}};
  const tr=(ro,en)=>en,esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),button=(a,l,p,attrs='')=>'<button data-r23-act="'+a+'" '+attrs+'>'+esc(l)+'</button>',sportingDate=day=>'Day '+day,cupName=(kind)=>kind,cupActive=s=>s.world?.current;

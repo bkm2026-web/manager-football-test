@@ -21,7 +21,8 @@ test('ECON-09 preview is read only, manual XI and other delegations survive acti
  assert.equal(C.finance(a).periodExpense,C.finance(s).periodExpense+v.wage);
  assert.equal(C.finance(a).balance,C.finance(s).balance);
  assert.equal(profile.expires,C.seasonNumber(a)+1);
- assert.equal(T.resale(a,v.id).eligible,false);
+ // FREE-02.2b: no resale threshold for promoted graduates.
+ assert.equal(C.academyReport(a).graduates[v.id].progress,undefined);
  assert.equal(C.academyPlan(a).reason,'done');
  const packed=C.pack(a);
  assert.equal(JSON.parse(packed).format,'mf-r25.10.55-academy1');

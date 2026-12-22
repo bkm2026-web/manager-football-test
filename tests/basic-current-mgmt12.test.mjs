@@ -41,7 +41,9 @@ test('MGMT12 a real offer competes only on a tight budget or the last slot with 
  assert.ok(v.alternative.gain>=6);
  tight.managementBasic.autoTransfers=false;
  assert.equal(C.academyPlan(tight).reason,'ready');
- const u=C.user(s),p=u.players.at(-1),max=C.market(s).rosterMax;
+ // FREE-03.1: the manager has no squad cap (rosterMax null); delegated staff still stop at 24.
+ assert.equal(C.market(s).rosterMax,null);
+ const u=C.user(s),p=u.players.at(-1),max=24;
  while(u.players.length<max-1){
   const id='extra'+u.players.length;
   u.players.push({...p,id});s.squad.players[id]=s.squad.players[p.id];

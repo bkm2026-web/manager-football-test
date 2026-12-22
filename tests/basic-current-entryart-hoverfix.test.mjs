@@ -13,6 +13,6 @@ test('ENTRYART hoverfix eliminates the old welcome fallback and pins the same 3D
  assert.ok(home.includes('[data-mfw-home-tile=match]:not(:disabled):hover {\n  background-color:'));
  assert.ok(home.includes('[data-mfw-home-match-art=true]:is(:hover,:focus-visible,:focus-within,:active)'));
  assert.ok(read('scripts/check-mfw-cx-final.py').includes("assert_art_hover(p,hero"));
- assert.ok(read('index.html').includes('-entryart01-hoverfix1'));
+ /* STAB-01: release IDs no longer chain patch tags; the page release must match the service worker. */{const rel=read('index.html').match(/name="mf-release" content="([a-z0-9.-]+)"/)[1];assert.ok(read('sw.js').includes('const RELEASE = '+JSON.stringify(rel)+';'));}
  assert.equal(read('index.html'),read('start.html'));
 });

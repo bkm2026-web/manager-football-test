@@ -27,7 +27,8 @@ test('FR04A: literal and dynamic career actions have explicit dispatch cases',()
   "cup?a:'start'":['cup-kickoff','start'],
   action:['cup-advance','advance'],
   "cup?'cup-advance':'coach-step'":['cup-advance','coach-step'],
-  "q.compact?'storage-standard':'storage-compact'":['storage-standard','storage-compact']
+  "q.compact?'storage-standard':'storage-compact'":['storage-standard','storage-compact'],
+  "v.external?'club-home':job?'manager-back':'close'":['club-home','manager-back','close']
  };
  assert.match(ui,/function spatialKickoff\(cup\)\{const a=cup\?'cup-kickoff':'kickoff';/);
  assert.match(ui,/function matchControls\(s,t,cup\)\{const action=cup\?'cup-advance':'advance',/);
@@ -39,7 +40,10 @@ test('FR04A: literal and dynamic career actions have explicit dispatch cases',()
  const panelCases=cases(dispatch),entryCases=cases(entry);
  assert.ok(known.size>=60,'Unexpectedly small action inventory');
  for(const name of ['open','manage','google-connect'])assert.ok(entryCases.has(name),'Missing entry route '+name);
- assert.deepEqual([...known].filter(name=>name==='open'||name==='manage'?!entryCases.has(name):!panelCases.has(name)),[]);
+ // Prefix routes (`a.startsWith('office-')`) hand a whole family to one dedicated handler.
+ const prefixes=[...dispatch.matchAll(/\ba\.startsWith\('([a-z][a-z0-9-]*-)'\)/g)].map(m=>m[1]);
+ const routed=name=>prefixes.some(prefix=>name.startsWith(prefix));
+ assert.deepEqual([...known].filter(name=>name==='open'||name==='manage'?!entryCases.has(name):!panelCases.has(name)&&!routed(name)),[]);
  console.log('FR04A career action inventory:',known.size,'unique commands,',expressions.size,'dynamic expressions');
 });
 test('FR04A: Competition Center rendered actions have explicit dispatch cases',()=>{
@@ -216,18 +220,23 @@ test('DESIGN-02: existing player profile values remain visible in both languages
 });
 
 test('DESIGN-03: canvas preserves actual frame positions, number, ball, score and progress',()=>{
- const source=section('function drawSpatial(','function spatialChoices(');
+ const source=section('function drawMatchPlayer(','function spatialChoices(');
  const draw=new Function('root','tr',source+';return drawSpatial;')({devicePixelRatio:1},(ro,en)=>en);
  const calls=[],nodes={};const ctx=new Proxy({},{
-  get:(o,k)=>k in o?o[k]:(...args)=>{calls.push([k,...args]);if(k==='createLinearGradient')return {addColorStop(){}};},
+  get:(o,k)=>k in o?o[k]:(...args)=>{calls.push([k,...args]);if(/^create(?:Linear|Radial|Conic)Gradient$|^createPattern$/.test(k))return {addColorStop(){}};if(k==='measureText')return {width:String(args[0]??'').length*7};},
   set:(o,k,v)=>(o[k]=v,true)
  });
  const frame={positions:{home:[{id:'a',at:[110,300],role:'GK',slot:0},{id:'b',at:[300,200],role:'MID',slot:5}],away:[{id:'c',at:[890,300],role:'GK',slot:0},{id:'d',at:[700,400],role:'FWD',slot:10}]},from:[300,200],to:[700,400],actor:'b',target:'d',side:'home',kind:'pass',ok:true,score:[0,0],minute:5};
- const p={canvas:{width:0,height:0,getBoundingClientRect:()=>({width:700,height:400})},ctx,m:{},frames:[frame],i:0,palette:{home:'#123456',away:'#efefff'},names:{b:'Player B'},userSide:'home',kit:{pattern:'vertical'},trim:'#abcdef',host:{querySelector:k=>nodes[k]??=({textContent:''})}};
+ const p={canvas:{width:0,height:0,getBoundingClientRect:()=>({width:700,height:400})},ctx,m:{},frames:[frame],i:0,palette:{home:'#123456',away:'#efefff'},names:{b:'Player B'},userSide:'home',kit:{pattern:'vertical'},trim:'#abcdef',host:{dataset:{},querySelector:k=>nodes[k]??=({textContent:''})}};
  const snapshot=JSON.stringify(frame);
  draw(p,.5);
  assert.equal(JSON.stringify(frame),snapshot);
- assert.deepEqual(calls.filter(x=>x[0]==='strokeText').map(x=>x.slice(1)),[['1',110,307],['6',300,207],['1',890,307],['11',700,407]]);
+ // Figures are drawn in local coordinates: each shirt number follows a translate to the saved frame position,
+ // with one shared vertical offset for the chest (no per-player drift).
+ const numbers=calls.map((x,i)=>[x,i]).filter(([x])=>x[0]==='strokeText').map(([x,i])=>{const t=calls.slice(0,i).filter(c=>c[0]==='translate'&&(c[1]||c[2])).at(-1);return [x[1],t[1],t[2]];}).sort((a,b)=>a[1]-b[1]);
+ assert.deepEqual(numbers.map(([n,x])=>[n,x]),[['1',110],['6',300],['11',700],['1',890]]);
+ const want={110:300,300:200,700:400,890:300},offsets=new Set(numbers.map(([,x,y])=>Math.round((y-want[x])*100)/100));
+ assert.equal(offsets.size,1);assert.ok(Math.abs([...offsets][0])<20);
  assert.ok(calls.some(x=>x[0]==='arc'&&x[1]===500&&x[2]===300&&x[3]===6.5),'saved ball interpolation missing');
  assert.equal(nodes['[data-mfw109-frame]'].textContent,'5′ · Player B · Pass');
  assert.equal(nodes['[data-mfw109-progress]'].textContent,'1/1');
@@ -238,7 +247,7 @@ test('DESIGN-03: canvas preserves actual frame positions, number, ball, score an
 
 test('DESIGN-04: saved scoreboard and replay are distinguished, home/away identity and controls preserved',()=>{
  const source=section('function replayIcon(','function mountSpatial(');
- const board=new Function('crest','matchVenue','cupActive','C','BRAND','brandMark','tr','esc','spatialSpeed','spatialFocus','spatialWatch',source+';return spatialBoard;')(()=>'<i></i>',()=> 'Test Arena',()=>null,{USER:'user'},'MFW',()=>'<i>MFW</i>',(ro,en)=>en,s=>String(s).replaceAll('<','&lt;').replaceAll('"','&quot;'),2,false,'all');
+ const board=new Function('crest','matchVenue','cupActive','C','BRAND','brandMark','tr','esc','spatialSpeed','spatialFocus','spatialWatch',source+';return spatialBoard;')(()=>'<i></i>',()=> 'Test Arena',()=>null,{USER:'user',userSide:()=>'away'},'MFW',()=>'<i>MFW</i>',(ro,en)=>en,s=>String(s).replaceAll('<','&lt;').replaceAll('"','&quot;'),2,false,'all');
  const m={home:{id:'rival',name:'Rival <FC>'},away:{id:'user',name:'My FC'}};
  for(const [t,phase,key,progress] of [[0,'LIVE','live',0],[45,'HALF-TIME','half',50],[90,'FULL-TIME','final',100]]){
   const html=board({},m,[2,1],phase,t);

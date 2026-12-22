@@ -54,7 +54,9 @@ test('MGMT23 transfer selector and badge field keep native controls and non-shri
  const fn=new Function('tr',ui.slice(ui.indexOf('function transferControl('),ui.indexOf('function managerTools('))+';return transferControl')((ro,en)=>en);
  for(const [mode,opts] of [['manual',{}],['assisted',{autoTransfers:true}],['auto',{autoTransfers:true,autoListing:true}]]){
   const html=fn(opts,'');
-  assert.match(html,/<select data-transfer-policy data-r251031-native/);
+  // FREE-03.2c6: the transfer policy uses the shared compact picker (no native opt-out marker).
+  assert.match(html,/<select data-transfer-policy aria-label="Transfers"/);
+  assert.ok(!html.includes('data-r251031-native'));
   assert.ok(html.includes('value="'+mode+'" selected'));
   assert.equal(html.match(/<option /g).length,3);
  }

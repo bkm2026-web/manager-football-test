@@ -1,3 +1,13 @@
+# STAB-01 — Stabilizare (21.12.2026)
+
+Fără funcții noi. Detalii complete în CHANGELOG (intrarea STAB-01). Pe scurt:
+- Corecție: blocarea la trecerea în sezonul 2 cu gestiunea complet delegată (înscrieri duplicate) — `js/r24-calendar.js`, `syncRegistration`.
+- 28 de teste roșii din `test:basic` și 2 din testele FREE: aliniate la regulile FREE-02/03 sau harness-uri actualizate; hash-uri de determinism re-fixate după verificare.
+- `mf-release` scurt `r25.10.36-stab1`; cache SW regenerat; CI pe push; `npm test` include FREE.
+- Deschis: bundling/minificare (prima încărcare ~1,4 MB gzip), calibrarea egalurilor, testare pe telefon, decizia dacă regulile FREE trebuie condiționate de un marcaj pentru carierele vechi.
+
+---
+
 # ROUTECX-02 — Left navigation audit
 
 Date: 2026-12-15. [Handover](docs/advanced-evolution-ii/HANDOVER-ROUTECX-02-LEFT-NAVIGATION.md). Desktop main-menu whole words and Club rail alignment; single competition-button face with clear section/category selection; expanded native detail rails fit Team, Finance and Player Profile labels. 485 current regressions and four static groups passed; 36 expanded-detail states and 152 labels checked, Match images identical before/after at three viewports. Final integration: 16/16 theme/device profiles, 134 Home route observations, 24/24 mobile content targets and 16/16 desktop content targets passed, with zero JavaScript errors. Test only.

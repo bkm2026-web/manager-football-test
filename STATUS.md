@@ -1,10 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
-Document de stare, redactat din citirea repo-ului (fără rulare de teste).
-Dată: 2026-12-18.
+Document de stare. Actualizat la STAB-01, 2026-12-21, după rularea efectivă a testelor.
 
 ## Stare de livrare
-- Branch Test: candidat cu schimbări „Test only” (ultima intrare CHANGELOG: ROUTECX-02, 15.12.2026).
+- Branch Test: candidat STAB-01 (release `r25.10.36-stab1`). `npm test` verde: static 4/4, părți motor, `test:basic`, `test:free`.
 - Producție (Prod): HOLD. Nu se publică și nu se face merge fără aprobarea proprietarului.
 - Regula de 3 (Basic / Medium / Advanced): normativ obligatoriu; etapele A–C implementate în Test, auditul D rămâne deschis.
 
@@ -16,7 +15,7 @@ Dată: 2026-12-18.
 ## Verificări
 - Comanda principală: `npm test` (check static + teste de bază).
 - Workflow-uri CI declanșate pe branch-ul Test: aeii-development, gscm-*, rule3-validation, worldlive-long-career.
-- mf-checks.yml a fost configurat pe `main`, branch inexistent în acest repo; a fost mutat pe `Test`.
+- mf-checks.yml rulează `npm test` la push și pull request pe `Test` (STAB-01; înainte rula doar la pull request).
 
 ## Fișiere de intrare (păstrate intenționat)
 - `index.html` — intrarea principală.

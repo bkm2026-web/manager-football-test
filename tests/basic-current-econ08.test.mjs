@@ -27,17 +27,14 @@ test('ECON-08 next intake tracks vacancies and age, with no preview mutations',(
  assert.equal(C.academyIntake({...s,academyEvolution:undefined}),null);
  assert.equal(C.academyReport({...s,academyEvolution:undefined}),null);
 });
-test('ECON-08 sale progress follows the transfer rule, excluding open-season minutes and U20 apps',()=>{
- const s=promote(make()),v=s.academy.promotions[0],id=v.id;
- const read=()=>C.academyReport(s).graduates[id].progress;
- v.youth.minutes=1800;
- C.user(s).players.find(p=>p.id===id).minutes=950;
- assert.deepEqual(read(),{archived:0,current:950,required:900,eligible:false,earliest:2});
- s.journey.season=2;s.journey.history.push({season:1,players:[{id,minutes:899}]});
- assert.equal(read().eligible,false);
- s.journey.history[0].players[0].minutes=900;
- assert.equal(read().eligible,true);
- assert.equal(read().required,T.MIN_RESALE_MINUTES);
+// FREE-02.2b removed the 900-minute resale threshold: a graduate carries no sale progress,
+// while the report keeps the valuation and contract read model.
+test('ECON-08 graduates carry no resale threshold; valuation and contract remain in the report',()=>{
+ const s=promote(make()),id=s.academy.promotions[0].id,raw=C.pack(s),g=C.academyReport(s).graduates[id];
+ assert.equal(g.progress,undefined);assert.equal(g.sale,null);assert.equal(g.owned,true);
+ assert.ok(g.valuation.current>0&&g.valuation.initial>0);assert.equal(g.contract.expires,C.seasonNumber(s)+1);
+ assert.equal(T.resale,undefined);assert.equal(T.MIN_RESALE_MINUTES,undefined);
+ assert.equal(C.pack(s),raw);
 });
 test('ECON-08 records only first senior sales of actual graduates, including older ledger rows',()=>{
  const s=promote(promote(make())),[a,b]=s.academy.promotions.map(x=>x.id);

@@ -25,5 +25,5 @@ test('WLIVE-02: UI routes all World Calendar selectors to real countries, compet
  assert.ok(ui.includes("data-mfw-world-chronology"));
  assert.ok(css.includes('[data-mfw-world-chronology]'));
  assert.ok(css.includes('(max-height:500px)'));
- assert.ok(html.includes('-worldlive02'));
+ /* STAB-01: release IDs no longer chain patch tags; the page release must match the service worker. */{const rel=html.match(/name="mf-release" content="([a-z0-9.-]+)"/)[1];assert.ok(read('sw.js').includes('const RELEASE = '+JSON.stringify(rel)+';'));}
 });

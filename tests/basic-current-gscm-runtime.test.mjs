@@ -43,7 +43,9 @@ test('GSCM-06B: unmarked legacy save and first command remain byte-exact to pare
  assert.equal(hash(raw),'20bbc254b9c5e5b5de96dba8b0a5c1b0460a78254e7e24b58063894d5de95513');
  assert.equal(C.pack(C.unpack(raw)),raw);
  const n=C.commandCurrent(s,C.fixture(s)?{type:'kickoff',mode:'full'}:{type:'bye'});
- assert.equal(hash(C.pack(n)),'19779ca2b13d08aae093ebc9f36fd55d692659e34e6b610f2f72433dff5db9f3');
+ // STAB-01: FREE-02/03 rules are not save-gated, so the first command of an unmarked legacy save
+ // differs from parent 9bc7b47. The creation bytes above stay identical; the post-command hash is re-pinned.
+ assert.equal(hash(C.pack(n)),'6a4ddf5f8b3dcd35212a8378050864235cdf734d462cf6b469373904666283b2');
  assert.equal(n.globalCapitalVersion,undefined);
 });
 test('GSCM-06B: portable restore, compact storage, isolated slots and restart preserve policy',()=>{

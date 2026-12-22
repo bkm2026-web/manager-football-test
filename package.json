@@ -11,7 +11,7 @@
     "test:engine": "npm run test:basic",
     "test:browser": "python3 scripts/check-r25-10-3-2-ui-browser.py . /tmp/mfw-ui-browser/report.json",
     "test:season": "node scripts/check-basic-season.mjs",
-    "test": "npm run check:static && npm run engine:parts:check && npm run test:basic",
+    "test": "npm run check:static && npm run engine:parts:check && npm run test:basic && npm run test:free",
     "test:ui-info": "node scripts/check-r24-12-1-render-info.mjs . /tmp/mfw-render-info.json && node scripts/check-r24-12-1-players.cjs . /tmp/mfw-players.json",
     "test:advanced-season": "node scripts/check-r25-10-integration-season.mjs",
     "test:advanced-audit": "node scripts/check-r25-10-2-match-audit.mjs . 512 1",
@@ -135,7 +135,8 @@
     "test:storage-release-gate": "node --test tests/basic-current-storage-release-gate.test.mjs",
     "test:storage-release-browser": "python3 scripts/check-r25-10-35-browser.py . /tmp/mfw135-browser/report.json",
     "test:storage-mature": "node --expose-gc scripts/check-r25-10-35-mature.cjs /tmp/mfw135-mature.json",
-    "test:storage-native": "python3 scripts/check-r25-10-35-native.py"
+    "test:storage-native": "python3 scripts/check-r25-10-35-native.py",
+    "test:free": "node --test tests/free*.test.mjs tests/free*.cjs"
   },
   "devDependencies": {
     "playwright-core": "1.65.2"

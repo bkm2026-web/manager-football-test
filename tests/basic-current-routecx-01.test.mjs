@@ -36,7 +36,7 @@ test('ROUTECX-01 PWA loads the new shared route contract after desktop and inven
  const html=read('index.html'),css=read('css/mfw-route-cx.css');
  assert.equal(html,read('start.html'));
  assert.ok(html.indexOf('css/mfw-route-cx.css?v=')>html.indexOf('css/mfw-desktop-cx.css?v='));
- assert.ok(html.includes('-routecx01'));
+ /* STAB-01: release IDs no longer chain patch tags; the page release must match the service worker. */{const rel=read('index.html').match(/name="mf-release" content="([a-z0-9.-]+)"/)[1];assert.ok(read('sw.js').includes('const RELEASE = '+JSON.stringify(rel)+';'));}
  assert.ok(pwaAssets.includes('css/mfw-route-cx.css'));
  assert.ok(read('sw.js').includes(createHash('sha256').update(css).digest('hex')));
  const audit=read('scripts/check-mfw-cx-final.py');

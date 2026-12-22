@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import C from '../js/r23-career.js';
 import Catalog from '../js/r23-catalog.js';
+import F from '../js/r24-finance.js';
 
 function start(){
  const s=C.createCurrent({country:'ROU',manager:'QA',name:'Campus QA',seed:42,color:'#15803d',globalCapitalVersion:1,globalEconomyVersion:1,inauguralWorldVersion:1,nationalBlockVersion:5});
@@ -134,13 +135,14 @@ test('desk distinguishes pending decisions, club origin and deadline in both lan
  const v=C.market(s);
  const ui=readFileSync(new URL('../js/r23-manager-ui.js',import.meta.url),'utf8');
  const source=ui.slice(ui.indexOf('function negotiationDesk('),ui.indexOf('// AX05:',ui.indexOf('function negotiationDesk(')))
-  +ui.match(/function marketClubLabel[^\n]+/)[0]+ui.match(/function sportingDate\(day\)[^\n]+/)[0];
- const render=new Function('v','tr','C',`
-  const root={},esc=String,notice=String,euro=String,button=(_,label)=>label,trxSortData=()=>'';
+  +ui.match(/function marketClubLabel[^\n]+/)[0]+ui.match(/function sportingDate\(day\)[^\n]+/)[0]
+  +ui.slice(ui.indexOf('function transferRisk('),ui.indexOf('function negotiationDesk('));
+ const render=new Function('v','tr','C','F',`
+  const root={MFWFinance:F},esc=String,notice=String,euro=String,button=(_,label)=>label,trxSortData=()=>'';
   ${source}
   return negotiationDesk(v);`);
  for(const lang of [0,1]){
-  const html=render(v,(...args)=>args[lang],C);
+  const html=render(v,(...args)=>args[lang],C,F);
   assert.ok(html.includes(o.country+' · '+o.clubName));
   assert.ok(html.includes(['De confirmat · 1','Ready to sign · 1'][lang]));
   assert.ok(html.includes(['Termen S1 · Ziua ','Deadline S1 · Day '][lang]+v.evolution.threads[0].day));

@@ -1,3 +1,23 @@
+# STAB-01 — Stabilizare: teste verzi, versiune scurtă, CI pe push · 21 decembrie 2026
+
+Fără funcții noi. O corecție de joc, restul aliniază testele la regulile FREE-02/03 deja livrate.
+
+**Corecție de joc (r24-calendar.js):** cu toată gestiunea delegată, trecerea în sezonul 2 arunca `registration` și cariera se bloca. Lista de înscriere era refăcută la rollover cu juniorii promovați, apoi promovarea automată îi adăuga din nou ca „sosiri”, rezultând duplicate. `syncRegistration` elimină acum duplicatele la combinare; fără duplicate, rezultatul e identic octet cu octet. Reprodus și verificat pe calendarele 4 și 5 până la finalul S3.
+
+**Teste aliniate la regulile FREE (comportament intenționat, nu regresii):** fără prag de revânzare 900 minute (FREE-02.2b), fără plafon 24 pentru manager — staff-ul delegat păstrează 24 (FREE-03.1), lot minim 13 și fără cote pe posturi la înscriere (FREE-03.2a), orice senior poate apăra în tactica avansată (FREE-03.2b), fără plafon sezonier de scouting (FREE-02.1), selector de transferuri compact (FREE-03.2c6), semnarea managerului din panoul ofertei (FREE-04.18). Fișiere: academy, econ08, econ09, mgmt12, mgmt23, precision, scouting, tactics, trx-01/03/05, free-04.
+
+**Harness-uri de test actualizate** (UI-ul a primit dependențe noi): flow02 (vizualizare live a simulării), fr01-actions (rutare prin prefix `office-`/`job-live-`, helperi de desen 2D), global-market (`transferRisk`), matchart-01 (verificare limitată la blocul propriu), free03-2c31.
+
+**Hash-uri re-fixate după verificare:** PERF-01 și GSCM-06B (rezultate deterministe la rulări repetate, identice cu și fără corecția STAB-01; schimbarea vine din regulile FREE, care nu sunt condiționate de un marcaj în salvare, deci afectează și carierele vechi). Global governance: singura diferență față de fixture este marcajul `flexKeeperVersion:1`.
+
+**Release și cache:** `mf-release` = `r25.10.36-stab1` în loc de un șir de 2.274 de caractere repetat de 69 de ori; `index.html` 171 KB → 13 KB. Iconițele din manifest aveau versiunea veche; cache-ul service worker regenerat. Static 4/4. Testele entryart-01, entryart-hoverfix, routecx-01 și worldlive-02 căutau tag-uri de patch în versiune; verifică acum că release-ul paginii coincide cu cel din service worker.
+
+**Proces:** `npm test` include acum testele FREE (`test:free`); `mf-checks.yml` rulează și la push pe `Test` (înainte doar pe pull request, deci nu rula pe commit-urile directe). `AGENTS.md` rescris scurt (reguli); versiunea veche în `docs/history/`. Script opțional `tools/stab01-curata-dovezi-qa.sh` pentru 100 de foldere QA nefolosite (~207 MB).
+
+Test only. Producția HOLD.
+
+---
+
 # MGMT-19 — Pregătirea seniorilor AI · 18 decembrie 2026
 
 Seniorii AI din competițiile interne simulate individual păstrează ritmul și încărcarea între meciuri. Validarea sezonului permite și anii cu șase sau șapte trofee confirmate. Motorul de meci și OVR rămân neschimbate.

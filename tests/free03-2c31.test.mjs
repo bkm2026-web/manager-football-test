@@ -8,19 +8,20 @@ import {runInNewContext} from 'node:vm';
 const ui=readFileSync(new URL('../js/r23-manager-ui.js',import.meta.url),'utf8');
 const start=()=>C.commandCurrent(fresh(),{type:'kickoff',mode:'live'});
 function mount(s,lang='ro'){
- const draftSubs={},panel={addEventListener(k,f){this.click=f}};
+ const draftSubs={},panel={addEventListener(k,f){if(k==='click')this.click=f}};
  const line=prefix=>ui.split('\n').find(l=>l.startsWith(prefix));
  const part=(a,b)=>ui.slice(ui.indexOf('function '+a+'('),ui.indexOf('function '+b+'('));
  const {liveBenchModel:model,liveBench:render}=runInNewContext([
   line('const tr='),line('const esc='),line('const role='),line('const cupActive='),
   part('shortPlayerName','availabilityLabel'),part('pitchFit','nativePitch'),
   part('prepOrder','matchPrepRoster'),part('liveBenchModel','subs'),
+  'let draftDuties={},draftPlan=null;const liveMoves=new WeakMap();function refreshLiveDuties(){}function refreshTacticPresentation(){}',part('stageLiveMove','undoLiveMove'),
   '({liveBenchModel,liveBench})'
- ].join('\n'),{M,C,lang:()=>lang,draftSubs,panel,current:{state:s},storageBusy:false,flowBusy:false,syncMatchDraft(){}});
+ ].join('\n'),{M,C,lang:()=>lang,draftSubs,draftXI:null,panel,current:{state:s},storageBusy:false,flowBusy:false,syncMatchDraft(){}});
  const board={dataset:{lbSortby:'ovr'},querySelector:()=>null},left={},plan={hidden:true};
  const host={querySelector:q=>q==='.mfw-lb'?board:q==='.mfw-lb-plan'?plan:left,querySelectorAll:()=>[]};
  function click(dataset){
-  const button={dataset,closest:()=>host,hasAttribute:k=>k==='data-lb-undo'&&dataset.lbUndo!==undefined};
+  const button={dataset,closest:()=>host,getAttribute:()=>null,hasAttribute:k=>k==='data-lb-undo'&&dataset.lbUndo!==undefined};
   panel.click({target:{closest:()=>button}});
  }
  return {model,render,click,board,plan,left,draftSubs};

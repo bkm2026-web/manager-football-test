@@ -7,10 +7,12 @@ test('TRX-01: sale list starts from own roster; only real bids/loans attach, no 
  const start=ui.indexOf('function trxSaleRows('),end=ui.indexOf('function trxSaleLabel(',start);
  const {trxSaleRows:rows,trxSaleAvailability:status}=new Function(ui.slice(start,end)+';return {trxSaleRows,trxSaleAvailability};')();
  const players=[{id:'p1'},{id:'p2'},{id:'p3'},{id:'p4'}],bid={player:players[0],price:100},loan={player:players[1],fee:20},foreign={player:{id:'foreign'},price:999};
- const before=JSON.stringify(players),result=rows(players,[bid,foreign],[loan],[{id:'p3'}]);
+ const before=JSON.stringify(players),result=rows(players,[bid,foreign],[loan],['p3']);
  assert.deepEqual(result.map(r=>r.player.id),['p1','p2','p3','p4']);
  assert.equal(result[0].sale,bid);assert.equal(result[1].sale,null);assert.equal(result[1].loan,loan);
- assert.deepEqual(result.map(r=>status(r,true)),['bid','no-bid','restricted','no-bid']);
+ // FREE-02.2b: resale thresholds are gone; the fourth argument now marks players listed for sale.
+ assert.deepEqual(result.map(r=>status(r,true)),['bid','no-bid','no-bid','no-bid']);
+ assert.deepEqual(result.map(r=>r.listed),[false,false,true,false]);
  assert.deepEqual(result.map(r=>status(r,false)),['closed','closed','closed','closed']);
  assert.equal(JSON.stringify(players),before);
  assert.ok(ui.includes('data-mfw-trx-own'));assert.ok(ui.includes('data-r247d2-mode="reduce"'));

@@ -36,7 +36,7 @@ test('TRX-05 direct buy and sell are identical to one-round agreed transactions 
 });
 test('TRX-05 quick offer rejects altered terms, invalid quotes and roster floor, without mutation',()=>{
  const s=make(),v=market(s),o=v.offers.find(x=>x.clubId&&x.canBuy&&x.cost<=v.budget),p=purchase(s,o),raw=JSON.stringify(s);
- for(const q of [{...p,years:1},{...p,quote:'bad'},{...p,negotiation:{...p.negotiation,feePercent:85}},sale(v.sales[0])]){
+ for(const q of [{...p,years:1},{...p,quote:'bad'},{...p,negotiation:{...p.negotiation,feePercent:85}},{...sale(v.sales[0]),quote:'bad'}]){
   assert.throws(()=>C.commandCurrent(s,{type:'market-accept',proposal:q}));assert.equal(JSON.stringify(s),raw);
  }
  const free=v.offers.find(x=>!x.clubId&&x.canBuy),sign={...purchase(s,free),type:'market-free'};

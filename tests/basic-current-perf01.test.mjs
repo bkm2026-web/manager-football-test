@@ -6,6 +6,8 @@ import M from '../js/r23-match.js';
 import L from '../js/r24-local-session.js';
 
 const make=(version=5)=>C.createCurrent({country:'ROU',manager:'QA',name:'Perf QA',seed:42,color:'#15803d',inauguralWorldVersion:1,nationalBlockVersion:version,globalCapitalVersion:1,globalEconomyVersion:1});
+// STAB-01: fingerprints re-pinned after the FREE-02/03 squad, registration and keeper rules
+// (verified deterministic across runs; identical with and without the STAB-01 registration fix).
 for(const version of [4,5])test('PERF-01 deterministic results and saves over 10 Romanian rounds, calendar '+version,()=>{
  let raw=null,writes=0;
  const slot=L.forCurrentSlot({getItem:()=>raw,setItem:(k,v)=>{writes++;raw=v;}},1);
@@ -28,13 +30,13 @@ for(const version of [4,5])test('PERF-01 deterministic results and saves over 10
   // sporting fingerprint unchanged and pin the new transfer and save.
   const fifth=saved.rosterBasic.aiDeals[4];
   assert.deepEqual([fifth.buyer,fifth.seller,fifth.in.id],['NIR:2:11','ROU:4:2','ROU:4:2:p6']);
-  assert.equal(sport,'090a08f0f2cddd15d7b077c740490a94f8f45576747e5360c76166bf5b1f7648');
-  assert.equal(createHash('sha256').update(raw).digest('hex'),'a1676c2e6c202c3d1f13ccf7d4a89efc048c79150d4430a20a7c2cd52cf3f93f');
+  assert.equal(sport,'740c8880933b4a09af005a21fa156610b81010ef1677a3d7a6fe26459bbcaff7');
+  assert.equal(createHash('sha256').update(raw).digest('hex'),'bcfd990db4af38aa33e09b034fcf215bab707af8d238bceb095354489be39778');
  }else{
   // Calendar 4 still plays the original single-exchange market. Restore
   // only the calendar marker in its original field order for the historic
   // calendar 5 fingerprint. No team, match or transaction is rewritten.
-  assert.equal(sport,'79b399fd57056b683c0ee0ad1172ab33018fa5a3bfb39dfd3d598f8d8f68a9f5');
+  assert.equal(sport,'1cbac7ab277726393092e1cd2512132e67eaceed9bd1207b7f3b3cfc65159aa4');
   assert.equal(saved.followOnFromSeason,undefined);
  }
  const prior={};
@@ -42,13 +44,13 @@ for(const version of [4,5])test('PERF-01 deterministic results and saves over 10
   prior[key]=value;
   if(version===4&&key==='continentalAIFromSeason')prior.followOnFromSeason=1;
  }
- if(version===4)assert.equal(createHash('sha256').update(C.pack(prior)).digest('hex'),'9fdfd6c31a094b4e3c9f52d7e02c5ac907b8c9e5c735f97e0e33e5d8e92c4796');
+ if(version===4)assert.equal(createHash('sha256').update(C.pack(prior)).digest('hex'),'c6ced215e4d8edc44aa35bfd9b137b66fbc969fcfdfe4c3c76389c1a85197436');
  const message=prior.managementBasic.inbox[0];
  assert.equal(message.id,'[1,"market","1:0",36,""]');
  assert.equal(message.dueDay,36);
  message.dueDay=15;
  message.id='[1,"market","1:0",15,""]';
- assert.equal(createHash('sha256').update(C.pack(prior)).digest('hex'),version===5?'0daf4072dea19a70d4d3886525f557e9234a2866ba22500fa7225c32febad5cd':'fbd082b8c374f70bbea259d1649f7708d01d5c01b6e4a5cb9f31bee24e0e2615');
+ assert.equal(createHash('sha256').update(C.pack(prior)).digest('hex'),version===5?'3cb61a385df2f9deacb8cef1325e7ba43cca3e79578e4c1f15497b3e9ddf1d0a':'9e9d145f8ef606bb52884a4f7806ddef5a0ca752042fed84fd5a76b85c0dc65e');
 });
 test('PERF-01 completed replay checks changed events even after a successful validation',()=>{
  const s=make(),m=C.commandCurrent(s,C.simulationStep(s).action).match;
