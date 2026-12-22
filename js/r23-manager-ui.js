@@ -1941,10 +1941,7 @@ function spatialChoices(s,plan){
 }
 
 // MATCHART-02: deterministic display names only; never modify a club or save.
-function stadiumName(name=''){
- const clean=String(name??'').replace(/(^|\s)F\.?C\.?(?=\s|$)/gi,' ').replace(/\s+/g,' ').trim();
- return clean?/(?:^|\s)(Arena|Stadion)$/i.test(clean)?clean:clean+' Arena':'Main Arena';
-}
+function stadiumName(name=''){return C.clubVenueName(name);}
 function matchVenue(home,neutral=false){
  return !home?'':neutral?tr('Teren neutru','Neutral venue'):stadiumName(home.name);
 }
@@ -4698,7 +4695,7 @@ function clubHome(s,page='home'){
  }
  if(page==='finance'){
   const money=(k,n)=>line(k,euro(n));
-  return '<section class="mfw-jobs"><header>'+back+'<b>'+title+'</b></header><div class="r23-card"><h3>'+tr('Finanțe','Finances')+'</h3>'+money(tr('Sold','Balance'),market.balance)+money(tr('Buget transferuri','Transfer budget'),market.budget)+money(tr('Salarii / 30 zile','Wages / 30 days'),market.payroll)+money(tr('Întreținere / 30 zile','Upkeep / 30 days'),campus.upkeep)+'</div><div class="r23-card">'+button('office-contracts',tr('Contracte','Contracts')+' · '+market.contracts.length)+button('office-open',tr('Transferuri','Transfers'))+button('office-campus',tr('Investiții','Investments'))+'</div></section>';
+  return '<section class="mfw-jobs"><header>'+back+'<b>'+title+'</b></header><div class="r23-card"><h3>'+tr('Finanțe','Finances')+'</h3>'+money(tr('Sold','Balance'),market.balance)+money(tr('Buget transferuri','Transfer budget'),market.budget)+money(tr('Salarii / 30 zile','Wages / 30 days'),market.payroll)+money(tr('Întreținere / 30 zile','Upkeep / 30 days'),campus.upkeep)+identityRows(s,id,line)+'</div><div class="r23-card">'+button('office-contracts',tr('Contracte','Contracts')+' · '+market.contracts.length)+button('office-open',tr('Transferuri','Transfers'))+button('office-campus',tr('Investiții','Investments'))+'</div></section>';
  }
  const metric=(value,caption)=>'<div class="mfw-home-metric"><strong>'+esc(String(value))+'</strong><span>'+esc(caption)+'</span></div>';
  const note=t=>'<small class="mfw-home-note">'+esc(t)+'</small>';
@@ -4714,7 +4711,7 @@ function clubHome(s,page='home'){
   tile('match','sport','match',tr('Următorul meci','Next match'),'club-desk',match+note(tr('Etapa ','Round ')+(round+1)+'/'+total)+'<span class="mfw-home-match-cta">'+tr('Tactică și meci','Tactics & match')+' ›</span>','data-mfw-home-match-art="'+!!fixture+'"'),
   tile('league','sport','table',tr('Clasament','Standings'),'club-league',metric((own.p?rank:'—')+'/'+rows.length,own.pts+tr(' pct',' pts'))+note(own.w+' / '+own.d+' / '+own.l)+'<span class="mfw-home-form">'+form+'</span>'),
   tile('squad','sport','squad',tr('Lot și primul 11','Squad & XI'),'job-open',metric((players.length-out.length)+'/'+players.length,squad.shape+' · '+energy+'%')),
-  tile('finance','business','finance',tr('Finanțe','Finances'),'club-finance',metric(euro(market.balance),tr('sold','balance'))),
+  tile('finance','business','finance',tr('Club și finanțe','Club & finances'),'club-finance',metric(euro(market.balance),tr('sold','balance'))),
   tile('market','business','market',tr('Transferuri','Transfers'),'office-open',metric(euro(market.budget),market.open?tr('Deschis','Open'):tr('Închis','Closed'))),
   tile('inbox','business','messages',tr('Agenda managerului','Manager inbox'),'club-inbox',metric(messages.length,tr('informări','updates'))+messages.slice(0,2).map(m=>note(m[0]+' · '+m[1])).join('')),
   tile('campus','development','club',tr('Antrenament','Training ground'),'office-campus',metric(tier('training'),tr('bază','ground')),'data-index="2"'),
@@ -4766,8 +4763,15 @@ function offerPanel(s,offer){
   '</div><div class="r23-card"><h3>'+esc(offer.country??s.country)+' · D'+(offer.tier??s.tier)+' · '+standing+'</h3>'+
   line(tr('Etape rămase în mandat','Rounds left in charge'),(offer.total??s.schedule.length)-(offer.played??s.round))+
   (market?line(tr('Buget transferuri','Transfer budget'),euro(market.budget))+line(tr('Sold','Balance'),euro(market.balance)):'')+
-  line(tr('Stadion','Stadium'),stadiumName(offer.name))+
+  identityRows(s,offer.id,line)+
   (campus?campus.options.map(o=>line(jobCampusName(o.target),level(o))).join(''):'')+'</div></section>';
+}
+function identityRows(s,id,line){
+ const x=C.aiClubIdentity(s,id);
+ if(!x)return '';
+ const fmt=n=>n.toLocaleString(tr('ro-RO','en-GB'));
+ return line(tr('Stadion','Stadium'),x.stadium)+line(tr('Locuri','Capacity'),fmt(x.capacity))+
+  line(tr('Suporteri','Supporters'),fmt(x.supporters))+line(tr('Prestigiu','Prestige'),x.prestige+'/100');
 }
 let abroadOffers=false;
 function managerDesk(s){

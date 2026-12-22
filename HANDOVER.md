@@ -1,3 +1,8 @@
+
+## FREE-04.19 · 22.12.2026
+
+Ofertele și pagina Club și finanțe afișează stadionul, locurile, suporterii și prestigiul. Capacitatea depinde de identitatea inițială. Clasările din ultimele trei sezoane încheiate influențează prestigiul și suporterii. Date informative, fără modificarea salvărilor, economiei sau simulării. Test local dedicat în tests/free-04-19.cjs. Suita integrală rămâne pentru CI conform acordului proprietarului.
+
 # STAB-01 — Stabilizare (21.12.2026)
 
 Fără funcții noi. Detalii complete în CHANGELOG (intrarea STAB-01). Pe scurt:
