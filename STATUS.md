@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## UI-02 · 23.12.2026
+
+Reparat tremuratul meciului 2D pe desktop. Release `r25.10.36-bal1b-ui02`.
+
 ## BAL-01b · 23.12.2026
 
 Cariere noi: mentalitatea și linia depind de calitatea adversarului (`tacticDepthVersion`, `TD` în `js/r23-match.js`). BAL-02: 3/5 ținte; rămân capcanele de formație și intensitate mare. Release `r25.10.36-bal1b`.

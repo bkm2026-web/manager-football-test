@@ -42,8 +42,9 @@ const key=(key,repeat=false)=>canvas.keydownHandler({key,repeat,preventDefault()
 key(' ');assert.ok(!p.playing&&!p.chain);
 key(' ',true);assert.ok(!p.playing);
 key('Escape');assert.ok(!focus());
-for(const [height,expected] of [[180,true],[215,true],[270,false],[215,false]]){
- p.observer.notify([{target:strip,contentRect:{height}},{target:canvas,contentRect:{height,width:660}}]);
+// UI-02: the short strip applies only to a vertical side strip (width 88); a horizontal bar never toggles it.
+for(const [height,expected,width=88] of [[180,true],[215,true],[270,false],[215,false],[44,false,906]]){
+ p.observer.notify([{target:strip,contentRect:{height,width}},{target:canvas,contentRect:{height,width:660}}]);
  assert.equal(compact,expected);
  assert.equal(p.viewport.height,height);
  assert.equal(p.elapsed,.46);

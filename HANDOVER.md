@@ -1,3 +1,7 @@
+## UI-02 · 23.12.2026
+
+Meciul 2D nu mai tremură pe desktop (bucla `data-short-strip`). Pe Test: `r25.10.36-bal1b-ui02`; în prod aceeași reparație e `r25.10.36-ui02`.
+
 ## BAL-01b · 23.12.2026
 
 Tactică dependentă de adversar pentru carierele noi (`tacticDepthVersion`). Atacul nu mai e dominant, apărarea ajută contra favoritelor, adaptarea aduce +5,2 puncte pe sezon. 3/5 ținte BAL-02. Urmează BAL-01c (intensitate și antrenament) și BAL-01d (formații). Release `r25.10.36-bal1b`. Detalii în CHANGELOG.

@@ -1,3 +1,12 @@
+## UI-02 · 23.12.2026
+
+Reparație: meciul 2D tremura pe desktop și pe ferestre late. Fără schimbări de joc sau salvări. Release Test: `r25.10.36-bal1b-ui02` (aceeași reparație ca `r25.10.36-ui02` din prod, peste BAL-01b).
+
+- **Cauza:** bara de redare de sub teren (▷ ↻ 2× Tot Faze ⛶) e mereu joasă când e orizontală, așa că era tratată ca „bandă scurtă” (`data-short-strip`). Modul ăsta mută terenul în coloana îngustă de 88 px. Bara devenea atunci înaltă, modul se oprea și bucla relua: aranjamentul se schimba la fiecare cadru (44 de comutări pe secundă). Pe ecran se vedea un teren minuscul și butoane uriașe, alternând cu ecranul normal. Problema exista dinainte de UI-01.
+- **Reparația** (`js/r23-manager-ui.js`): banda scurtă se activează doar când bara e o coloană verticală, adică telefon în landscape, ca înainte. În plus, comutarea se oprește după 4 schimbări în 2 secunde, ca o buclă de acest tip să nu mai poată reapărea.
+
+Verificat în Chrome headless: 60/60 de cadre cu același aranjament la 1366×768, 1707×960, 1920×1080 și 1024×600 (înainte: 2 aranjamente, 30/30). La 858×390, 780×313 și 732×292 aranjamentul e identic cu cel de dinainte.
+
 ## BAL-01b · 23.12.2026
 
 Tactica depinde acum de adversar. Doar carierele **noi**, fondate din interfață (`tacticDepthVersion: 1`); carierele existente și `createCurrent` fără opțiune păstrează motorul vechi (testele golden-hash sunt neschimbate). Release: `r25.10.36-bal1b`.

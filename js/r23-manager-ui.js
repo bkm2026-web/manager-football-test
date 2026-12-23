@@ -1508,8 +1508,11 @@ function mountSpatial(s){const host=panel.querySelector('[data-mfw109-board]'),m
    if(spatialPlayback!==p)return;
    for(const {target,contentRect} of entries){
     if(target===strip&&contentRect.height>0){
-     const compact=contentRect.height<(host.hasAttribute('data-short-strip')?226:210);
-     if(compact!==host.hasAttribute('data-short-strip'))host.toggleAttribute('data-short-strip',compact);
+       // UI-02: a short strip only exists when the transport is a vertical side column. A horizontal
+       // bar under the pitch (desktop, wide windows) is always short; treating it as one moved the
+       // pitch into the 88px column, which made the bar tall again: the layout flipped every frame.
+       const had=host.hasAttribute('data-short-strip'),compact=contentRect.height>contentRect.width&&contentRect.height<(had?226:210);
+       if(compact!==had){const now=Date.now();p.stripFlips=(p.stripFlips||[]).filter(t=>now-t<2000);if(p.stripFlips.length<4){p.stripFlips.push(now);host.toggleAttribute('data-short-strip',compact);}else if(had)host.removeAttribute('data-short-strip');}
     }
     if(target===canvas){
      p.viewport=contentRect;
