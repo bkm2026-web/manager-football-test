@@ -1,3 +1,60 @@
+## BAL-01b · 23.12.2026
+
+Tactica depinde acum de adversar. Doar carierele **noi**, fondate din interfață (`tacticDepthVersion: 1`); carierele existente și `createCurrent` fără opțiune păstrează motorul vechi (testele golden-hash sunt neschimbate). Release: `r25.10.36-bal1b`.
+
+- **Mentalitatea și linia defensivă sunt compromisuri, nu bonusuri.** În motorul spațial, șansa de șut și calitatea ocaziei (xG) depind de diferența de calitate dintre cele două 11-uri (`tacticEdge` în `js/r23-match.js`). Ofensiv și linie sus: mai multe ocazii contra unei echipe mai slabe, dar expunere la contraatac contra uneia mai puternice. Defensiv și linie joasă: blocul frânează favoritele, dar irosește meciurile cu adversari mai slabi. Contra unui adversar egal, echilibrul e de obicei cel mai sigur.
+- **Deplasarea pe teren a liniei și a mentalității este mai mică** (45 → 18 și 28 → 10 unități), ca o singură setare să nu mai decidă singură meciul.
+- **Explicația din Tactică** spune jucătorului regula nouă (RO/EN), doar în carierele noi.
+- Constantele sunt într-un singur loc (`TD`), calibrate cu `npm run bal:depth`.
+- `bal:depth` are un al doilea scenariu, `matur` (carieră delegată până când clubul are cel puțin 4 rivali mai slabi), ca deciziile să fie măsurate și din poziția de favorit. O decizie e „fără efect” doar dacă nu schimbă nimic nici pe total, nici în vreun context.
+
+**Măsurat (`bal:depth`, 15 variante × 10 cariere × 2 scenarii):**
+
+| | Înainte (UI-01) | Acum |
+| --- | --- | --- |
+| Atac total față de bază | +7,5, cel mai bun peste tot | −4,3; cel mai bun doar contra echipelor mai slabe |
+| Apărare totală | −19,6 | −7,5; cea mai bună contra celor mai puternice |
+| Se adaptează la adversar | −10,6 | +5,2 (+3,9 față de cea mai bună alegere fixă) |
+| Ținte BAL-02 trecute | 1/5 | 3/5 |
+
+Rămân FAIL: capcanele de formație (4-4-2 −8,6, 3-5-2 −9,1) și intensitatea mare (−9,7), adică BAL-01c/d. Adaptarea are +3,9 față de ținta de +4, în marja de zgomot (±2,3).
+`bal:balance` pe 2 × 10 sezoane: fără crash; banii AI ×2,2; egaluri 26,8% / 27,4%; goluri 2,36 / 2,54.
+
+`npm test`: 744/744 + 98/98 (test nou `tests/free-bal01b.cjs`: marcaj opțional și validat, salvare/încărcare, doar meciurile carierei marcate, determinism), static 4/4.
+
+Test only. Producția HOLD.
+
+## BAL-01a · 22.12.2026
+
+Instrumente de măsurare pentru Etapa 1 din roadmap (balans și adâncimea deciziilor). Fără schimbări de joc, salvări sau runtime: release ID neschimbat (`r25.10.36-ui01`).
+
+- **`scripts/bal-depth.mjs` (BAL-02)** joacă aceleași 10 cariere de mai multe ori, schimbând câte o singură decizie (tactică, formație, intensitate, antrenament, rotație, adaptare la adversar), și compară punctele cu managerul de bază. Raportează punctele pe meci în funcție de adversar (mai slab, egal, mai puternic) și verifică țintele: nicio alegere dominantă, nicio capcană, adaptarea contează, fiecare mentalitate câștigă într-un context.
+- **`scripts/bal-balance.mjs` (BAL-01)** joacă cariere delegate pe 50 de sezoane și verifică seriile de titluri, campionii diferiți, banii AI, golurile și egalurile.
+- `npm run bal:depth`, `bal:depth:quick`, `bal:balance`, `bal:balance:quick`; ambele scripturi rulează în paralel pe toate nucleele.
+- CI nou `bal-checks.yml`: rapid la push pe `Test` când se schimbă `js/**`, complet săptămânal sau manual. Doar raport (rezultatele apar în sumarul job-ului) până la Poarta 1.
+- `AGENTS.md`: principiile de produs (§8) și regulile BAL (§9).
+
+**Linia de bază (cod UI-01):**
+- BAL-02, 15 variante × 10 cariere: atacul total aduce +7,5 ±1,5 puncte/sezon și e cel mai bun în toate contextele; apărarea totală −19,6, intensitatea mare −12,8, 4-4-2 −8,3, antrenamentul avansat −8,1; adaptarea la adversar −10,6. Trec doar controlul (lotul slăbit, −20,8). 4/5 ținte FAIL.
+- BAL-01, 2 × 20 de sezoane: fără crash; banii AI ×4,4 (țintă ≤ ×3); goluri 2,45 / 2,76; egaluri 28,2% / 26,4%. Rularea de 50 de sezoane (din STAB-01) arăta serii de 23 și 14 titluri.
+
+`npm test`: 744/744 + 97/97, static 4/4.
+
+## UI-01 · 22.12.2026
+
+Patch de afișare pentru ecranul de pre-meci, raportat de pe telefon în landscape (aproximativ 780–860 × 310–345 px CSS). Fără schimbări de joc, salvări sau simulare. Release: `r25.10.36-ui01`.
+
+- **Butoanele Live 2D / Simulare / Pregătire nu mai sunt tăiate.** Banda de spectatori (FREE-04.22) și butonul de meciuri directe (FREE-04.21) ocupau două rânduri sub card, care rămânea mai scund decât conținutul și se derula intern. Acum stau pe un singur rând: spectatorii în stânga, meciurile directe în dreapta (`css/mfw-cx-live.css`).
+- **„MFW” nu mai acoperă numele echipelor.** Panourile veneau din `mfw-stadium-signage.svg`, suprapus cu `cover` peste fundal, deci poziția lor față de nume depindea de raportul ecranului. Stratul e scos din fundalul cardului (pre-meci, final și varianta generală). Fotografia stadionului și branding-ul din antet rămân; fișierul SVG rămâne în cache.
+- **Meciuri directe fără istoric:** butonul arată „Meciuri directe · primul meci” în loc de „0 / 0 / 0”.
+- **Spectatori:** „Atmosferă: calmă” / „Atmosphere: quiet” în loc de „Atmosferă Calmă” / „Atmosphere · Quiet”.
+- **Dialogul de meciuri directe:** scorul V/E/Î și butonul de rival local stau pe un rând propriu, separate.
+- **Versiunea apare în antetul meniului principal** (`r25.10.36-ui01`, lângă numărul de opțiuni), citită din `mf-release` și inserată ca text; nu ocupă înălțime din grila meniului.
+
+Verificat în Chrome headless la 780×313, 858×344, 858×390, 732×292 și 1366×768, în română și engleză; `npm test` complet; verificările de browser din aeii-development. Nu e verificat pe un telefon fizic.
+
+Test only. Producția HOLD.
+
 ## STAB-02 · 22.12.2026
 
 Fără funcții noi și fără schimbări de runtime: release ID neschimbat. Pe HEAD fc174923 (FREE-04.22) CI-ul pica la `npm test` (MF checks și Test – Advanced development). Cauza: testele nu fuseseră actualizate pentru dependențele noi din FREE-03.2C–04.22. Niciun bug de joc găsit.

@@ -3624,9 +3624,9 @@ html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=financ
 
 /* MATCHART-01: dedicated 3D pre-match backdrop. Founder, live pitch, routes and geometry unchanged. */
 html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=match] :is(.mfw126-prematch,.mfw-rule3-prematch) > .r24102-board:not(.mfw109-board) {
-  background-image: linear-gradient(180deg,rgba(7,21,27,.56),rgba(7,21,27,.36) 52%,rgba(7,21,27,.60)),url('../assets/mfw-stadium-signage.svg'),url('../assets/mfw-match-tunnel-3d.webp') !important;
-  background-size: cover,cover,cover !important;
-  background-position: center,center 50%,center 56% !important;
+  background-image: linear-gradient(180deg,rgba(7,21,27,.56),rgba(7,21,27,.36) 52%,rgba(7,21,27,.60)),url('../assets/mfw-match-tunnel-3d.webp') !important;
+  background-size: cover,cover !important;
+  background-position: center,center 56% !important;
   background-repeat: no-repeat !important;
 }
 
@@ -4063,3 +4063,11 @@ html body.mf-manager-only #r23-panel .mfw-qual-round .mfw129-fixture>small{grid-
 #r23-panel .mfw-club-home>header strong{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #r23-panel .mfw-club-home>.r2482-screen{min-height:0!important;height:100%!important;overflow:auto!important;padding:0!important}
 #r23-panel .mfw-jobs .job-row[aria-current=true]{background:color-mix(in srgb,var(--r2482-accent,#b8d589) 15%,transparent);font-weight:700}
+
+/* UI-01: attendance and head-to-head share one row under the pre-match board, so the board keeps its full command row on short landscape screens. */
+html:root body.mf-manager-only #r23-panel .r24112-screen[data-r2482-screen=match]>.r24114-match-layout.r24102-match-room[data-r24102-state=ready]{grid-template-columns:minmax(0,1fr) auto!important;column-gap:8px!important}
+html:root body.mf-manager-only #r23-panel .r24112-screen[data-r2482-screen=match]>.r24114-match-layout.r24102-match-room[data-r24102-state=ready]>*,
+html:root body.mf-manager-only #r23-panel .r24112-screen[data-r2482-screen=match]>.r24114-match-layout.r24102-match-room[data-r24102-state=ready] .r24114-match-controls>*{grid-column:1/-1!important}
+html:root body.mf-manager-only #r23-panel .r24112-screen[data-r2482-screen=match]>.r24114-match-layout.r24102-match-room[data-r24102-state=ready] .r24114-match-controls>.mfw-attendance{grid-column:1!important;align-self:center;min-width:0}
+html:root body.mf-manager-only #r23-panel .r24112-screen[data-r2482-screen=match]>.r24114-match-layout.r24102-match-room[data-r24102-state=ready] .r24114-match-controls>[data-r23-act=direct-record]{grid-column:2!important;align-self:center;width:auto!important;min-width:0;min-height:36px!important;padding:4px 14px!important;white-space:nowrap}
+html:root body.mf-manager-only #r23-panel dialog.mfw-cx1-menu>header>.mfw-cx1-version{margin-left:auto;padding:0 6px;font-size:.66rem;line-height:1.2;font-weight:500;color:var(--muted,#9fb3ad);white-space:nowrap;font-variant-numeric:tabular-nums;opacity:.85}

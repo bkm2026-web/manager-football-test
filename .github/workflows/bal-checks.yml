@@ -1,0 +1,60 @@
+name: BAL balance and depth
+# BAL-01 / BAL-02 measurements. Report-only until Poarta 1: the targets are printed as PASS/FAIL
+# in the job summary but do not block the branch. Add --strict once every target passes.
+on:
+  push:
+    branches: [Test]
+    paths: ['js/**', 'scripts/bal-*.mjs']
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'quick (≈15 min) sau full (10 cariere × 2 scenarii, 50 sezoane; ≈60–90 min)'
+        default: quick
+        type: choice
+        options: [quick, full]
+  schedule:
+    - cron: '17 3 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: bal-checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  depth:
+    name: BAL-02 decision depth
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Depth
+        run: |
+          SEEDS=1,2,3,4
+          if [ "${{ github.event_name }}" != "push" ]; then SEEDS=1,2,3,4,5,6,7,8,9,10; fi
+          node scripts/bal-depth.mjs --seeds $SEEDS --json bal-depth.json | tee bal-depth.txt
+          { echo '```'; cat bal-depth.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bal-depth
+          path: bal-depth.json
+  balance:
+    name: BAL-01 long-career balance
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Balance
+        run: |
+          SEASONS=10
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.mode }}" = "full" ]; then SEASONS=50; fi
+          node scripts/bal-balance.mjs --seeds 7,42 --seasons $SEASONS --json bal-balance.json | tee bal-balance.txt
+          { echo '```'; cat bal-balance.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bal-balance
+          path: bal-balance.json

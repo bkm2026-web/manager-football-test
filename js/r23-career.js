@@ -55,7 +55,7 @@ function opponentPlan(s,t,cup=false){const c=cup?s.world?.current:null,comp=c?B.
 function matchBalance(s){return s.basicEdition?2:s.balanceVersion;}
 // Canonical sporting profile for new matches; venue changes only home advantage.
 function unifiedEngine(managedId,venue,assistantMode){return {version:1,managedId,calibration:1,spatial:1,realism:1,venue,unified:1,...(assistantMode?{assistantMode}:{})};}
-function matchEngine(s,calibration=1,spatial=s.matchEvolution===1,assistantMode,venue='league'){if(s.unifiedMatchVersion===1){if(calibration!==1||!spatial)throw Error('matchPolicy');return unifiedEngine(USER,venue,assistantMode);}return s.matchEngineVersion===1?{version:1,managedId:USER,...(calibration===1?{calibration}: {}),...(spatial&&calibration===1?{spatial:1}:{}),...(assistantMode?{assistantMode}:{}),...(spatial&&calibration===1&&s.matchRealismVersion===1?{realism:1,venue}:{}),...(spatial&&calibration===1&&s.chanceQualityVersion===1&&venue==='league'?{chanceQuality:1}:{}),...(spatial&&calibration===1&&s.progressionVersion===1&&venue==='league'?{progression:1}:{}),...(spatial&&calibration===1&&s.teamShapeVersion===1&&venue==='league'?{teamShape:1}:{}),...(spatial&&calibration===1&&s.keeperSupportVersion===1&&venue==='league'?{keeperSupport:1}:{})}:undefined;}
+function matchEngine(s,calibration=1,spatial=s.matchEvolution===1,assistantMode,venue='league'){if(s.unifiedMatchVersion===1){if(calibration!==1||!spatial)throw Error('matchPolicy');return {...unifiedEngine(USER,venue,assistantMode),...(s.tacticDepthVersion===1?{tacticDepth:1}:{})};}return s.matchEngineVersion===1?{version:1,managedId:USER,...(calibration===1?{calibration}: {}),...(spatial&&calibration===1?{spatial:1}:{}),...(assistantMode?{assistantMode}:{}),...(spatial&&calibration===1&&s.matchRealismVersion===1?{realism:1,venue}:{}),...(spatial&&calibration===1&&s.chanceQualityVersion===1&&venue==='league'?{chanceQuality:1}:{}),...(spatial&&calibration===1&&s.progressionVersion===1&&venue==='league'?{progression:1}:{}),...(spatial&&calibration===1&&s.teamShapeVersion===1&&venue==='league'?{teamShape:1}:{}),...(spatial&&calibration===1&&s.keeperSupportVersion===1&&venue==='league'?{keeperSupport:1}:{})}:undefined;}
 function matchEngineBoundary(s){const c=s.world?.current;return s.basicEdition===1&&!s.matchEngineVersion&&((s.phase==='ready'&&(!c||c.status==='complete'))||(s.phase==='complete'&&c?.status==='ready'));}
 function validMatchBalance(s,m){return m.balanceVersion===s.balanceVersion||s.basicEdition===1&&m.balanceVersion===2;}
 function available(s,t,day,comp){return B.eligible(s,t.players,day,comp);}
@@ -2841,6 +2841,8 @@ function createCurrent(options){
   s.foreignCupArchive={fromSeason:1,seasons:[]};
   s.worldChronologyFromSeason=1;
   if(options.clubAppealVersion===1)s.worldEvolution.clubAppealVersion=1;
+  // BAL-01b: tactical trade-offs for careers founded from the interface (see AGENTS §9).
+  if(options.tacticDepthVersion!==undefined){if(options.tacticDepthVersion!==1)throw Error('tacticDepthVersion');s.tacticDepthVersion=1;}
   if(options.nationalBlockVersion!==undefined){if(![1,2,3,4,5].includes(options.nationalBlockVersion))throw Error('nationalBlockVersion');s.nationalBlockFromSeason=1;if(options.nationalBlockVersion>=2)s.nationalInterleaveFromSeason=1;if(options.nationalBlockVersion>=3)s.continentalInterleaveFromSeason=1;if(options.nationalBlockVersion>=4)s.continentalAIFromSeason=1;if(options.nationalBlockVersion===5)s.followOnFromSeason=1;}
   validate(s);
  }

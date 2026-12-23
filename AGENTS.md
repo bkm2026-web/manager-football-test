@@ -36,5 +36,24 @@ Maximum trei niveluri de progresie/complexitate pentru orice funcționalitate vi
 - Nu adăuga în repo capturi, rapoarte JSON mari, zip-uri sau .docx de livrare. Dovezile QA merg ca artefacte CI sau atașamente la GitHub Release. Excepție: fixture-urile folosite efectiv de teste.
 - Acest fișier rămâne sub ~150 de rânduri: reguli, nu note de release.
 
-## 8. Rezumat pentru proprietar
+## 8. Principii de produs (decizia owner 22.12.2026)
+Jocul e complex în spate și ușor în față. Orice ecran sau funcție nouă respectă:
+1. O singură acțiune principală pe ecran; detaliile se deschid la cerere.
+2. Rezultate corecte și explicabile: puterea echipei contează, dar nu garantează titlul.
+3. Fără energie, timere, reclame forțate sau avantaje plătite în meci; jocul merge offline.
+4. Nu se scot funcții folosite de jucători; cel mult se mută în stratul avansat.
+5. Delegarea către staff e mereu disponibilă și dă rezultate comparabile cu managerul manual.
+6. Salvarea e sacră (vezi §3).
+7. Identitate: fotbalul de jos din toate țările — sate, comune, orașe mici, derby-uri locale, drumul până în prima ligă. Aceeași regulă pentru orice țară adăugată.
+
+## 9. Balans și adâncimea deciziilor (BAL-01 / BAL-02)
+- `npm run bal:depth` (BAL-02) și `npm run bal:balance` (BAL-01) măsoară jocul pe cariere reale, headless. Variante rapide: `bal:depth:quick`, `bal:balance:quick`. CI: `bal-checks.yml` (doar raport până la Poarta 1).
+- Orice schimbare în motor, tactici, antrenament, finanțe AI sau progresia jucătorilor rulează cel puțin `bal:depth:quick` înainte și după; raportul arată ambele rezultate.
+- `bal:depth` măsoară două scenarii: `start` (club nou, de obicei mai slab) și `matur` (carieră delegată până când clubul are cel puțin 4 rivali mai slabi). Contextul fiecărui meci (adversar mai slab / egal / mai puternic) se raportează separat.
+- Ținte BAL-02: nicio alegere fixă peste +3 puncte/sezon față de bază; nicio alegere sub −8 (capcană); adaptarea la adversar ≥ +4 peste cea mai bună alegere fixă; atac, echilibru și apărare câștigă fiecare într-un context.
+- Ținte BAL-01 (50 sezoane × 2 seed-uri): serie de titluri ≤ 5; ≥ 8 campioni diferiți în prima ligă; banii AI ≤ ×3; cluburi AI pot ajunge pe minus; 2,5–2,8 goluri/meci; 24–28% egaluri.
+- Schimbările de balans pentru cariere noi se activează prin marcaj de versiune în salvare (§3); nu modifica în tăcere rezultatele carierelor existente. BAL-01b: `tacticDepthVersion` (opțiune `createCurrent`, trimisă de interfață) → `m.tacticDepthVersion` în meciurile utilizatorului; constantele în `TD` din `js/r23-match.js`.
+- Scripturile de audit din `scripts/organization-*.cjs` și `progression-*.cjs` modifică motorul prin ancore de text: nu schimba semnăturile sau rândurile pe care le folosesc ca ancore (de ex. `function spatialPositions(s,k,ball,owner,possessing){`).
+
+## 10. Rezumat pentru proprietar
 La final: ce s-a schimbat pentru jucător, ce teste ai rulat (comanda + rezultatul), ce rămâne deschis. Fără auto-evaluări.

@@ -547,7 +547,7 @@ dialog[data-mfw-decision] :focus-visible{outline:2px solid var(--r2482-accent);o
 html:root body.mf-manager-only #r23-panel .mfw109-room>.mfw109-board[data-final-scene]>:not(.mfw-final-scene){visibility:hidden!important}
 html:root body.mf-manager-only #r23-panel .mfw109-board[data-final-scene]>.mfw-final-scene,
 html:root body.mf-manager-only #r23-panel .r2482-screen[data-r2482-screen=match] [data-r24102-state=final]>.r24102-board:not(.mfw109-board){
- background:linear-gradient(180deg,#06161ce0,#07151b66 52%,#07151bbd),url('../assets/mfw-stadium-signage.svg') center/cover no-repeat,url('../assets/mfw-match-tunnel-3d.webp') center 56%/cover no-repeat!important;
+ background:linear-gradient(180deg,#06161ce0,#07151b66 52%,#07151bbd),url('../assets/mfw-match-tunnel-3d.webp') center 56%/cover no-repeat!important;
 }
 #r23-panel [data-final-scene]>.mfw-final-scene{
  position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-items:center;padding:8px;gap:4px;

@@ -1,3 +1,15 @@
+## BAL-01b · 23.12.2026
+
+Tactică dependentă de adversar pentru carierele noi (`tacticDepthVersion`). Atacul nu mai e dominant, apărarea ajută contra favoritelor, adaptarea aduce +5,2 puncte pe sezon. 3/5 ținte BAL-02. Urmează BAL-01c (intensitate și antrenament) și BAL-01d (formații). Release `r25.10.36-bal1b`. Detalii în CHANGELOG.
+
+## BAL-01a · 22.12.2026
+
+Doar instrumente, fără runtime. `npm run bal:depth` și `npm run bal:balance` măsoară balansul și adâncimea deciziilor pe cariere reale; CI `bal-checks.yml` raportează la fiecare push în `js/**`. Linia de bază: 4/5 ținte BAL-02 și 3/5 ținte BAL-01 (pe 20 de sezoane) FAIL. Următorul patch (BAL-01b) schimbă motorul pentru cariere noi, prin marcaj de versiune. Detalii în CHANGELOG.
+
+## UI-01 · 22.12.2026
+
+Afișare pre-meci pe telefon în landscape: butoane netăiate, fără „MFW” peste nume, meciuri directe „primul meci”, „Atmosferă: calmă”, versiunea în antetul meniului principal. Release `r25.10.36-ui01`. Detalii în CHANGELOG.
+
 ## STAB-02 · 22.12.2026
 
 Doar teste, fără runtime. CI-ul pica pe fc174923 din cauza harness-urilor neactualizate după FREE-03.2C–04.22 (5 teste Node, 2 FREE, 4 scripturi de browser). Toate sunt aliniate; detalii în CHANGELOG. Regulă: o funcție care primește o dependență nouă (de exemplu `C.matchCrowd`, `T`, un tab nou) cere actualizarea testelor care o extrag, în același commit, plus `npm test` verde înainte de commit.

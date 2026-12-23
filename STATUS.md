@@ -1,5 +1,13 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-01b · 23.12.2026
+
+Cariere noi: mentalitatea și linia depind de calitatea adversarului (`tacticDepthVersion`, `TD` în `js/r23-match.js`). BAL-02: 3/5 ținte; rămân capcanele de formație și intensitate mare. Release `r25.10.36-bal1b`.
+
+## BAL-01a · 22.12.2026
+
+Instrumente BAL-01/BAL-02 (`scripts/bal-*.mjs`, `bal-checks.yml`). Linia de bază: atacul total dominant (+7,5), patru capcane, adaptarea nu contează; banii AI ×4,4 în 20 de sezoane. Runtime neschimbat (`r25.10.36-ui01`).
+
 ## FREE-04.22 · 22.12.2026
 
 Tribune 2D proporționale cu ocuparea, estimare înainte de meci și prezență la final. Cererea crește la derby (+20%), rivalitate (+10% în lipsa derby-ului), finală (+30%) și în ultimele trei etape dacă titlul, promovarea sau menținerea sunt în joc (+15%). Plafon cumulat 40%. Pentru toate carierele, inclusiv cele existente, meciurile viitoare contabilizate acasă pot aduce venituri suplimentare din bilete, servicii și bonus de prezență. Evenimentele vechi rămân neschimbate. La gazdele AI cifrele sunt estimări fără venit suplimentar. Test dedicat în tests/free-04-22.cjs.
@@ -20,7 +28,7 @@ Ofertele și pagina Club și finanțe afișează stadionul, locurile, suporterii
 Document de stare. Actualizat la STAB-01, 2026-12-21, după rularea efectivă a testelor.
 
 ## Stare de livrare
-- Branch Test: FREE-04.22 + STAB-02 (release `r25.10.36-free04.22`). `npm test` verde: static 4/4, părți motor, `test:basic`, `test:free`; verificările de browser din aeii-development aliniate (STAB-02).
+- Branch Test: FREE-04.22 + STAB-02 + UI-01 (release `r25.10.36-ui01`). Producția rulează `r25.10.36-free04.22` (publicat 22.12.2026). `npm test` verde: static 4/4, părți motor, `test:basic`, `test:free`; verificările de browser din aeii-development aliniate (STAB-02).
 - Producție (Prod): HOLD. Nu se publică și nu se face merge fără aprobarea proprietarului.
 - Regula de 3 (Basic / Medium / Advanced): normativ obligatoriu; etapele A–C implementate în Test, auditul D rămâne deschis.
 
