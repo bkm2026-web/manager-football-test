@@ -84,7 +84,7 @@ function trainDay(s,p,v,day,healthy,allowBase){const x=v.training,selected=v.foc
  const mode=safeIntensity(intensity(s,v),p.energy);if(!healthy){x.load=Math.max(0,x.load-5);x.sharpness=Math.max(0,x.sharpness-1);return;}
  if(focus==='recovery'||focus==='rest'){x.load=Math.max(0,x.load-(focus==='recovery'?9:6));x.sharpness=Math.max(0,x.sharpness-(focus==='rest'?2:1));p.energy=Math.min(100,p.energy+(focus==='recovery'?4:2));return;}
  const intensive=mode==='intense',light=mode==='light',overload=x.load>=70||p.energy<55;const units=overload?1:light?1:intensive?3:2;
- x.load=M.clamp(x.load+(session==='fitness'?3:1)+(intensive?5:light?-4:1),0,100);x.sharpness=M.clamp(x.sharpness+(overload?0:session==='tactical'?3:2),0,100);p.energy=M.clamp(Number((p.energy+(overload||light?1:intensive?-2:-1)).toFixed(2)),0,100);
+ x.load=M.clamp(x.load+(session==='fitness'?3:1)+(intensive?(s.balanceCD===1?2:5):light?-4:1),0,100);x.sharpness=M.clamp(x.sharpness+(overload?0:session==='tactical'?3:2),0,100);p.energy=M.clamp(Number((p.energy+(overload||light?1:intensive?-2:-1)).toFixed(2)),0,100);
  const attr=trainingAttribute(p,focus);
  if(allowBase&&attr&&!gainBlock(p,v,attr,s)&&(session!=='fitness'||attr==='stamina')){
   const bonus=H.trainingPoints(s),carry=bonus>0&&H.trainingPolicy(s);
