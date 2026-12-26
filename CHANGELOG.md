@@ -1,3 +1,13 @@
+## BAL-02 · 26.12.2026 · Test · r25.10.36-bal02
+
+În carierele noi, „Adversar și plan” compară titularii aleși cu primul 11 estimat al adversarului. „Aplică tactica” schimbă mentalitatea, linia, presingul și ritmul la cerere. Formația, titularii, lățimea și construcția rămân la alegerea managerului. Planul de Cupă este independent de cel de campionat.
+
+În meciurile conduse, combinația ofensivă cu linie înaltă valorifică superioritatea titularilor. În inferioritate, blocul defensiv jos favorizează contraatacul, în special când adversarul urcă linia. Efectul asupra ocaziilor este plafonat și simetric. La un club preluat, instrucțiunile managerului pentru mentalitate și ritm se aplică și când selecția AI pornește dintr-un plan simplu.
+
+La intensitate ușoară aleasă de manager, jucătorii păstrează recuperarea de energie. Pot câștiga ritm de joc până la 70% din aceste ședințe. Ritmul deja peste 70% se păstrează în ședință. Meciurile și antrenamentele normale ori intense pot crește ritmul peste prag. Protecția automată la oboseală rămâne neschimbată.
+
+Carierele existente, inclusiv BAL-01c/d, își păstrează regulile și jurnalul de meci. Nicio conversie automată. Exportă o copie JSON înainte de actualizare. Pentru BAL-01c/d vezi [nota versiunii](BAL-01cd.md).
+
 ## UI-02 · 23.12.2026
 
 Reparație: meciul 2D tremura pe desktop și pe ferestre late. Fără schimbări de joc sau salvări. Release Test: `r25.10.36-bal1b-ui02` (aceeași reparație ca `r25.10.36-ui02` din prod, peste BAL-01b).

@@ -1,3 +1,11 @@
+## BAL-02 · 26.12.2026 · Test · r25.10.36-bal02
+
+Reguli noi numai la fondare cu tacticalContextVersion=1, balanceCD=1 și tacticDepthVersion=1. Verifică și o carieră veche. La Pregătire → Adversar și plan, schimbă titularii, verifică estimarea, aplică sugestia și reia un meci salvat. Verifică separat Cupa și un mandat internațional. Păstrează Prod separat până la validarea experienței pe mobil și desktop. Vezi și [BAL-01c/d](BAL-01cd.md).
+
+Local, npm test integral (744 Basic, 105 FREE), static 4/4 și motor conforme. npm run bal:depth:quick înainte și după, 15 variante în două scenarii, 4 cariere: 4/5 → 5/5. Adaptare +1,4 → +6,5 puncte peste cea mai bună alegere fixă. 3-5-2 −7,1 → −2,9 și intensitate ușoară +2,6 → +0,9 față de bază. Verifică ritmul la 70% în antrenament ușor. Modul de siguranță automat rămâne separat.
+
+Pe încă 6 cariere (5–10), am rulat separat start și matur. După reglajul ședințelor ușoare am reluat pe acestea baza, intensitatea ușoară și adaptarea, păstrând rezultatele variantelor neafectate. Agregat 10 cariere × 2 scenarii: adaptare 38,6 vs. 33,9 puncte pentru 4-5-1, baza 31,7. Avantaj +4,7 puncte. Sunt simulări pentru România, cu adversari și parcursuri care pot diferi între versiunile motorului. Strategia de simulare folosește forța lotului, iar sugestia din interfață folosește titularii. Verifică manual experiența înainte de promovare.
+
 ## UI-02 · 23.12.2026
 
 Meciul 2D nu mai tremură pe desktop (bucla `data-short-strip`). Pe Test: `r25.10.36-bal1b-ui02`; în prod aceeași reparație e `r25.10.36-ui02`.
