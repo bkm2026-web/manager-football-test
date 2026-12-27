@@ -14,6 +14,8 @@
     "test": "npm run check:static && npm run engine:parts:check && npm run test:basic && npm run test:free",
     "bal:balance": "node scripts/bal-balance.mjs --seeds 7,42 --seasons 50",
     "bal:balance:quick": "node scripts/bal-balance.mjs --seeds 7,42 --seasons 10",
+    "bal:balance:25": "node scripts/bal-balance.mjs --seeds 7,42 --seasons 25",
+    "bal:balance:100": "node scripts/bal-balance.mjs --seeds 7,42 --seasons 100",
     "bal:depth": "node scripts/bal-depth.mjs",
     "bal:depth:quick": "node scripts/bal-depth.mjs --seeds 1,2,3,4",
     "test:ui-info": "node scripts/check-r24-12-1-render-info.mjs . /tmp/mfw-render-info.json && node scripts/check-r24-12-1-players.cjs . /tmp/mfw-players.json",

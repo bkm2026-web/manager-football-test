@@ -1,4 +1,4 @@
-// BAL-01 / BAL-02: shared helpers for the balance and decision-depth harnesses.
+// BAL-03 / BAL-02: shared helpers for the balance and decision-depth harnesses.
 // Both harnesses drive the real career engine headless, exactly like a player would,
 // so every number they report comes from the game itself.
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -11,7 +11,7 @@ export const C = (await import(pathToFileURL(resolve(ROOT, 'js/r23-career.js')).
 export const M = (await import(pathToFileURL(resolve(ROOT, 'js/r23-match.js')).href)).default;
 export const USER = 'r23:club';
 
-export const newCareer = seed => C.createCurrent({country: 'ROU', manager: 'QA', name: 'BAL QA', seed, color: '#15803d',
+export const newCareer = (seed, country = 'ROU') => C.createCurrent({country, manager: 'QA', name: 'BAL QA', seed, color: '#15803d',
   globalCapitalVersion: 1, globalEconomyVersion: 1, inauguralWorldVersion: 1, nationalBlockVersion: 5,
   // Same rule set as a career founded from the interface; BAL_LEGACY=1 measures the pre-BAL engine.
   ...(process.env.BAL_LEGACY === '1' ? {} : {clubAppealVersion: 1, tacticDepthVersion: 1, balanceCD: 1, tacticalContextVersion: 1})});

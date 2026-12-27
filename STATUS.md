@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-03 · Test · Instrumente de analiză
+
+[Raportul pe divizii](docs/bal-03.md) urmărește echilibrul sportiv și financiar la 10, 25, 50 și 100 de sezoane. Versiunea jocului rămâne `r25.10.36-bal02`. Calibrarea pe date istorice și modificările motorului rămân etape separate.
+
 ## BAL-02 · 26.12.2026 · Test · r25.10.36-bal02
 
 Cariere noi: recomandare opțională pentru campionat și Cupă, efect tactic plafonat în meciurile conduse, inclusiv mandate. Versiunile vechi rămân neschimbate. Teste locale: 744 Basic + 105 FREE. BAL-02 rapid 5/5, adaptare +6,5 puncte peste cea mai bună opțiune fixă. Antrenamentul ușor ales de manager reface ritmul până la 70%. Verifică separat eligibilitatea pentru Prod. [Versiunea precedentă BAL-01c/d](BAL-01cd.md).

@@ -1,6 +1,6 @@
 name: BAL balance and depth
-# BAL-01 / BAL-02 measurements. Report-only until Poarta 1: the targets are printed as PASS/FAIL
-# in the job summary but do not block the branch. Add --strict once every target passes.
+# BAL-03 reports descriptive measurements. Only technical errors fail the simulation.
+# BAL-02 decision-depth targets remain advisory.
 on:
   push:
     branches: [Test]
@@ -40,7 +40,7 @@ jobs:
           name: bal-depth
           path: bal-depth.json
   balance:
-    name: BAL-01 long-career balance
+    name: BAL-03 long-career measurements
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -49,12 +49,16 @@ jobs:
         with:
           node-version: '22'
       - name: Balance
+        shell: bash
         run: |
           SEASONS=10
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.mode }}" = "full" ]; then SEASONS=50; fi
-          node scripts/bal-balance.mjs --seeds 7,42 --seasons $SEASONS --json bal-balance.json | tee bal-balance.txt
+          status=0
+          node scripts/bal-balance.mjs --seeds 7,42 --seasons $SEASONS --json bal-balance.json | tee bal-balance.txt || status=$?
           { echo '```'; cat bal-balance.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: bal-balance
           path: bal-balance.json

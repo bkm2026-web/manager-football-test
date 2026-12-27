@@ -1,3 +1,7 @@
+## BAL-03 · Test · Măsurarea echilibrului
+
+Fiecare divizie are propria serie de titluri și folosește toate sezoanele arhivate. Raportul separă anii cu și fără clubul condus în ligă. Include promovări, reveniri, favorite, restanțe și rezerva în luni. Pragurile universale BAL-01 au fost retrase. Fără schimbări de joc, salvări sau versiune. [Metoda BAL-03](docs/bal-03.md).
+
 ## BAL-02 · 26.12.2026 · Test · r25.10.36-bal02
 
 În carierele noi, „Adversar și plan” compară titularii aleși cu primul 11 estimat al adversarului. „Aplică tactica” schimbă mentalitatea, linia, presingul și ritmul la cerere. Formația, titularii, lățimea și construcția rămân la alegerea managerului. Planul de Cupă este independent de cel de campionat.

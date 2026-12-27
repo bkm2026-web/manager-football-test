@@ -1,3 +1,7 @@
+## BAL-03 · Test · Verificarea carierelor
+
+Rulează `npm run bal:balance:quick` pentru două cariere de câte zece sezoane. Formatul JSON BAL-03 înlocuiește lista de verdicte cu indicatori pe divizii, perioade și mod de administrare. Compară aceeași țară, același număr de ani și aceleași valori inițiale. Rezervele de 3 și 12 luni sunt repere provizorii. Vezi [metoda și limitele](docs/bal-03.md). BAL-04 rămâne pentru datele istorice.
+
 ## BAL-02 · 26.12.2026 · Test · r25.10.36-bal02
 
 Reguli noi numai la fondare cu tacticalContextVersion=1, balanceCD=1 și tacticDepthVersion=1. Verifică și o carieră veche. La Pregătire → Adversar și plan, schimbă titularii, verifică estimarea, aplică sugestia și reia un meci salvat. Verifică separat Cupa și un mandat internațional. Păstrează Prod separat până la validarea experienței pe mobil și desktop. Vezi și [BAL-01c/d](BAL-01cd.md).
