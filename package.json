@@ -12,6 +12,7 @@
     "test:browser": "python3 scripts/check-r25-10-3-2-ui-browser.py . /tmp/mfw-ui-browser/report.json",
     "test:season": "node scripts/check-basic-season.mjs",
     "test": "npm run check:static && npm run engine:parts:check && npm run test:basic && npm run test:free",
+    "bal:history": "node scripts/bal-history.mjs",
     "bal:balance": "node scripts/bal-balance.mjs --seeds 7,42 --seasons 50",
     "bal:balance:quick": "node scripts/bal-balance.mjs --seeds 7,42 --seasons 10",
     "bal:balance:25": "node scripts/bal-balance.mjs --seeds 7,42 --seasons 25",

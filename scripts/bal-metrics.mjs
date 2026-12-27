@@ -1,4 +1,6 @@
 // BAL-03. Pure measurements. A missing denominator never means a zero rate.
+import {compareHistory} from './bal-history.mjs';
+
 const sum = (rows, key) => rows.reduce((total, row) => total + row[key], 0);
 const ratio = (value, base) => base > 0 ? value / base : null;
 
@@ -75,7 +77,7 @@ function rates(rows) {
 
 // Call with all years in chronological order. Changing the user's division must
 // never change which champion is counted or join two non-consecutive seasons.
-export function divisionReport(seasons, tier) {
+export function divisionReport(seasons, tier, country) {
   const rows = seasons.map(s => s.divisions.find(d => d.tier === tier));
   if (rows.some(d => !d)) throw Error('Lipsește liga ' + tier);
   let maxStreak = 0, run = 0, last;
@@ -87,7 +89,8 @@ export function divisionReport(seasons, tier) {
   const dropped = sum(rows, 'dropped'), bouncedBack = sum(rows, 'bouncedBack');
   const newcomers = sum(rows, 'newcomers'), survived = sum(rows, 'survived');
   return {
-    tier, ...rates(rows), distinctChampions: new Set(rows.map(d => d.champion)).size, maxStreak,
+    tier, ...rates(rows), historical: compareHistory(country, tier, rows),
+    distinctChampions: new Set(rows.map(d => d.champion)).size, maxStreak,
     active: rates(rows.filter(d => d.active)), background: rates(rows.filter(d => !d.active)),
     promoted: sum(rows, 'promoted'), relegated: sum(rows, 'relegated'),
     dropped, bouncedBack, immediateReturnRate: ratio(bouncedBack, dropped),
@@ -103,7 +106,7 @@ export function report({country, seed, mode, rows, error}, seasons) {
     if (count > rows.length) continue;
     const sample = rows.slice(0, count);
     const start = sample[0].economy, end = sample.at(-1).economy;
-    const divisions = sample[0].divisions.map(d => divisionReport(sample, d.tier));
+    const divisions = sample[0].divisions.map(d => divisionReport(sample, d.tier, country));
     const matches = sample.map(r => r.favourites);
     const games = sum(matches, 'games');
     checkpoints.push({

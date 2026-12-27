@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-04 · Test · Profiluri istorice
+
+[BAL-04](docs/bal-04.md) include seriile de titluri pentru 79 de țări. Canada are istoric parțial. Datele de meci acoperă 37 din 174 de divizii, inclusiv L1 și L2 din România. Rămân de investigat concentrarea titlurilor pe termen lung și relația cu bugetele. Jocul rămâne la `r25.10.36-bal02`.
+
 ## BAL-03 · Test · Instrumente de analiză
 
 [Raportul pe divizii](docs/bal-03.md) urmărește echilibrul sportiv și financiar la 10, 25, 50 și 100 de sezoane. Versiunea jocului rămâne `r25.10.36-bal02`. Calibrarea pe date istorice și modificările motorului rămân etape separate.

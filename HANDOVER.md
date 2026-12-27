@@ -1,3 +1,7 @@
+## BAL-04 · Test · Verificarea reperelor
+
+Rulează `npm run bal:history` pentru acoperire și `npm run bal:balance:quick` pentru comparația României. Tabelul principal rămâne cumulativ. Câmpul `historical` compară ultimele zece sezoane. Folosește [instrucțiunile de audit](docs/bal-04.md) la actualizarea surselor. Urmează BAL-05, analiza economiei cluburilor.
+
 ## BAL-03 · Test · Verificarea carierelor
 
 Rulează `npm run bal:balance:quick` pentru două cariere de câte zece sezoane. Formatul JSON BAL-03 înlocuiește lista de verdicte cu indicatori pe divizii, perioade și mod de administrare. Compară aceeași țară, același număr de ani și aceleași valori inițiale. Rezervele de 3 și 12 luni sunt repere provizorii. Vezi [metoda și limitele](docs/bal-03.md). BAL-04 rămâne pentru datele istorice.

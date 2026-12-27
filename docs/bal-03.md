@@ -38,7 +38,7 @@ Formatul JSON `BAL-03` conține `summary[].checkpoints` pentru intervalele cumul
 
 ## Limite și interpretare
 
-Două cariere pot scoate la iveală situații de investigat. Pentru generalizare sunt necesare alte țări, valori inițiale și date istorice comparabile. În BAL-04 urmează fundamentarea profilurilor de campionat. Până atunci nu există un prag universal de realism.
+Două cariere pot scoate la iveală situații de investigat. Pentru generalizare sunt necesare alte țări, valori inițiale și date istorice comparabile. [BAL-04](bal-04.md) adaugă repere istorice pe divizii. Nu există un prag universal de realism.
 
 Exemplu de control pe arhivele românești de la `0e52e7e`, 50 de sezoane fiecare. În fiecare carieră am numărat 12 000 de meciuri de Liga 1.
 

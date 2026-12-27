@@ -74,7 +74,7 @@ export function career({country, seed, seasons, mode}) {
 
 const fmt = (v, factor = 1) => v == null ? 'n/a' : (v * factor).toFixed(2).replace('.', ',');
 function print(summary, seasons) {
-  console.log('BAL-03 · Indicatori descriptivi');
+  console.log('BAL-03 · Indicatori descriptivi și repere istorice BAL-04');
   for (const run of summary) {
     console.log(`\n${run.country} · seed ${run.seed} · ${run.mode === 'delegated' ? 'delegat' : '11 recomandat'} · ${run.completed}/${seasons} sezoane`);
     for (const issue of run.issues) console.log('EROARE · ' + issue);
@@ -86,6 +86,20 @@ function print(summary, seasons) {
         const kept = d.newcomers ? d.survived + '/' + d.newcomers : 'n/a';
         console.log([d.tier, d.games, fmt(d.goalsPerGame), fmt(d.drawRate, 100), d.distinctChampions, d.maxStreak, kept]
           .map((v, i) => String(v).padEnd([6, 9, 13, 10, 11, 11, 0][i])).join(''));
+      }
+      for (const {tier, historical} of c.divisions) {
+        if (!historical?.simulated) continue;
+        const {real, simulated} = historical;
+        const fields = [];
+        if (simulated.champions) {
+          const label = x => x.profile + ' (' + fmt(x.sameClub, 100) + '% perechi cu aceeași campioană)';
+          fields.push(label(real.champions) + ' → ' + label(simulated.champions));
+        } else if (real.champions) fields.push('istoric incomplet pentru titluri');
+        if (real.matches) {
+          const label = x => fmt(x.goalsPerGame) + ' goluri/meci, ' + fmt(x.drawRate, 100) + '% egaluri';
+          fields.push(label(real.matches) + ' → ' + label(simulated.matches));
+        }
+        console.log('L' + tier + ' · istoric → ultimele 10 sezoane · ' + fields.join(' · '));
       }
     }
   }

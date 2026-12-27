@@ -1,3 +1,7 @@
+## BAL-04 · Test · Repere istorice pentru campionate
+
+Raportul de carieră compară ultimele zece sezoane cu istoricul țării și al diviziei. Am inclus 78 de profiluri de titluri și 120.880 de rezultate din 37 de divizii. Calculele sunt exclusiv pentru analiză. Jocul și salvările existente rămân neschimbate. [Surse și metodă](docs/bal-04.md).
+
 ## BAL-03 · Test · Măsurarea echilibrului
 
 Fiecare divizie are propria serie de titluri și folosește toate sezoanele arhivate. Raportul separă anii cu și fără clubul condus în ligă. Include promovări, reveniri, favorite, restanțe și rezerva în luni. Pragurile universale BAL-01 au fost retrase. Fără schimbări de joc, salvări sau versiune. [Metoda BAL-03](docs/bal-03.md).
