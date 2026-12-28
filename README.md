@@ -10,6 +10,11 @@
 
 [Deschide Drumul din D5 pe site-ul de test](https://bkm2026-web.github.io/manager-football-test/docs/drumul-din-d5.html). În **Promovare** alegi țara, startul și sezonul. În **Succesiune** poți schimba managerul și verifica promisiunile. Demonstrația este separată de cariera ta și nu citește salvările.
 
+**Verificare rapidă**
+
+1. Lasă selectate România, startul 7 și sezonul 1. Vei vedea 58 de puncte cu stafful, 64 cu tactica adaptată și 66 cu piața BAL-06. Prima promovare vine în sezoanele 3, 2 și respectiv 1.
+2. Deschide **Succesiune**, alege predarea echipei către directorul sportiv și setează 900 de minute și un singur debut. Fondatorul își respectă promisiunea, iar directorul răspunde pentru ratarea țintei de două debuturi. Schimbă valoarea la două pentru a vedea cum se actualizează bilanțul.
+
 ## PYR-01 · Cinci divizii în fiecare țară
 
 Într-o carieră nouă pornești în Divizia 5. Fiecare dintre cele 79 de țări are cinci divizii de 20 de cluburi. Joci 38 de meciuri de campionat, iar primele două echipe promovează. Carierele salvate își păstrează campionatele originale. [Structura și verificările PYR-01](docs/pyr-01.md).
