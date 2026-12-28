@@ -1,8 +1,8 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
-## Planificare · MFW RPG · Football Dynasty
+## BAL-08 și DEV-01 · Evaluare și proiectare
 
-[Roadmapul RPG](docs/mfw-rpg-roadmap.md) grupează cele șase componente și separă funcțiile propuse de cele disponibile în Test. Urmează evaluarea promovării din D5 și proiectarea carierei pe termen lung. Versiunea jocului rămâne `r25.10.36-bal07` și MF Store rămâne în modul catalog.
+[Prima măsurătoare D5](docs/bal-08.md) acoperă 60 de cariere și 300 de sezoane. Cu staff au promovat în cel mult trei sezoane 14/20 de cluburi, cu tactică adaptată 20/20. [DEV-01](docs/dev-01.md) definește succesiunea și separarea patrimoniului. Urmează DEV-02 și continuarea evaluării BAL-08. Versiunea jocului rămâne `r25.10.36-bal07` și MF Store rămâne în modul catalog.
 
 ## BAL-07 · Test · r25.10.36-bal07
 

@@ -1,3 +1,7 @@
+## BAL-08 și DEV-01 · Promovare și succesiune
+
+Am adăugat [comparația parcursurilor din D5](docs/bal-08.md) în patru țări și [un exemplu de predare a clubului](docs/dev-01.md) care separă promisiunile managerului de cele ale clubului. Sunt instrumente de testare și proiectare. Jocul și carierele noi sau existente păstrează regulile BAL-07 sau regulile versiunii la care au fost create.
+
 ## Documentație · MFW RPG · Football Dynasty
 
 Am publicat [roadmapul RPG](docs/mfw-rpg-roadmap.md) cu șase componente, etapele BAL-08–18 și DEV-01–11, dependențele și un exemplu de investiție în D5. Jocul și salvările rămân neschimbate.

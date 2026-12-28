@@ -1,6 +1,8 @@
-## MFW RPG · Următoarele etape pe Test
+## BAL-08 și DEV-01 · Test
 
-Consultă [roadmapul RPG](docs/mfw-rpg-roadmap.md). În BAL-08 măsoară prima promovare și include carierele rămase în D5 la sfârșitul observației. În DEV-01 definește ce păstrează clubul când se schimbă managerul. Țintele de progresie sunt statistice. Produsele și prețurile MF Store rămân de decis.
+Repetă [comparația din D5](docs/bal-08.md) cu `npm run bal:promotion -- --annual --json ../bal-08.json`. Toate intrările în D1 au venit din Gibraltar. Extinde observația înainte de BAL-09. Pentru DEV-02 verifică recomandările tactice ale staffului și păstrează controlul managerului. [DEV-01](docs/dev-01.md) se poate testa separat prin `npm run dev:succession`. Exemplul nu se conectează la salvări.
+
+`npm test` a trecut cu verificările statice 4/4, părțile motorului identice, 177 teste de bază și 60 în suita free. [Roadmapul RPG](docs/mfw-rpg-roadmap.md) păstrează deschise deciziile comerciale.
 
 ## BAL-07 · Test · r25.10.36-bal07
 

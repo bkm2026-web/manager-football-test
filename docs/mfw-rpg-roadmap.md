@@ -1,12 +1,12 @@
 # MFW RPG · Football Dynasty
 
-**Roadmap de produs · Test · Ediția 1**
+**Roadmap de produs · Test · Ediția 2**
 
 Punct de plecare — [BAL-07](bal-07.md), versiunea `r25.10.36-bal07`.
 
 Pornești cu un club dintr-o comună, alegi oamenii în care ai încredere și hotărăști ce construiești cu primii bani. Peste generații, un junior format de tine poate conduce echipa într-o finală continentală sau poate reveni ca antrenor la academia care l-a lansat.
 
-**Următorul pas este BAL-08**, evaluarea promovării din Divizia 5. În paralel, DEV-01 definește progresul de la prima investiție până la succesiune. Etapele de mai jos descriu direcția propusă. Acest document nu activează funcții, achiziții sau reguli noi în salvări.
+[BAL-08](bal-08.md) măsoară prima promovare din D5. [DEV-01](dev-01.md) definește progresul managerului și predarea clubului. Urmează DEV-02 pentru recomandările staffului și continuarea verificărilor BAL-08 în diviziile superioare. Jocul și salvările rămân la BAL-07.
 
 ## Cele șase componente
 
@@ -116,7 +116,7 @@ Pentru un club fondat în D5, testăm două ipoteze de ritm. În prima măsurăm
 
 **De decis după simulări** — cât de des e posibil un parcurs rapid și cât durează, în mod obișnuit, dezvoltarea prin resursele clubului. Cele două ipoteze au puncte de plecare diferite. Raportăm separat primul trofeu și capacitatea de a rămâne competitiv peste generații.
 
-### Prima verificare BAL-08
+### [Prima verificare BAL-08](bal-08.md)
 
 În cele două cariere delegate din [BAL-07](bal-07.md), o echipă a promovat după trei sezoane, iar cealaltă a rămas în D5 după opt. Aceste două rezultate justifică extinderea eșantionului.
 

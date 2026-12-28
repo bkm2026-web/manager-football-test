@@ -1,6 +1,6 @@
 # Manager Football World · Test
 
-**[Roadmap MFW RPG · Football Dynasty](docs/mfw-rpg-roadmap.md)** — Cele șase componente, etapele BAL și DEV, dependențele și țintele de progresie pe termen lung.
+**[Roadmap MFW RPG · Football Dynasty](docs/mfw-rpg-roadmap.md)** — Cele șase componente, etapele BAL și DEV, dependențele și țintele de progresie pe termen lung. [Promovarea din D5](docs/bal-08.md) · [Succesiunea la club](docs/dev-01.md).
 
 [Starea jocului](STATUS.md) · [Istoricul actualizărilor](CHANGELOG.md) · [Roadmap general](docs/roadmap.md)
 

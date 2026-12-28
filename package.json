@@ -14,6 +14,8 @@
     "test": "npm run check:static && npm run engine:parts:check && npm run test:basic && npm run test:free",
     "bal:history": "node scripts/bal-history.mjs",
     "bal:economy": "node scripts/bal-economy.mjs",
+    "bal:promotion": "node scripts/bal-promotion.mjs",
+    "dev:succession": "node scripts/dev-01-succession.mjs",
     "bal:balance": "node scripts/bal-balance.mjs --seeds 7,42 --seasons 50",
     "bal:balance:quick": "node scripts/bal-balance.mjs --seeds 7,42 --seasons 10",
     "bal:balance:25": "node scripts/bal-balance.mjs --seeds 7,42 --seasons 25",
