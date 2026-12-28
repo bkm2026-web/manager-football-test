@@ -1,3 +1,7 @@
+## BAL-05 · Test · Economia cluburilor și titlurile
+
+Am adăugat o [analiză a economiei cluburilor](docs/bal-05.md) pe cariere delegate. Registrul verifică soldurile AI și compară resursele campioanei cu cele ale rivalelor la începutul sezonului. Jocul, versiunea și salvările rămân neschimbate.
+
 ## PYR-01 · Test · r25.10.36-pyr01
 
 Carierele noi pornesc în Divizia 5, cu 20 de echipe și 38 de etape în fiecare divizie. Cele 79 de țări au împreună 395 de divizii și 7.900 de cluburi, inclusiv clubul fondat. Am extins tabelele financiare și am păstrat structura inițială pentru salvările anterioare. [Detalii](docs/pyr-01.md).

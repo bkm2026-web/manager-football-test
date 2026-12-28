@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-05 · Test · Analiză financiară
+
+[Raportul BAL-05](docs/bal-05.md) urmărește soldurile și titlurile în cele cinci ligi din România. Cluburile AI acumulează bani, iar clubul fondat cheltuiește mult mai mult pe achiziții decât o rivală AI din prima ligă. Rămân de investigat recrutarea, diferențele de lot și, separat, importul fișierelor JSON de peste 32 MiB. Versiunea jocului rămâne `r25.10.36-pyr01`.
+
 ## PYR-01 · Test · r25.10.36-pyr01
 
 [Structura 5 × 20](docs/pyr-01.md) este activă la fondarea unei cariere. Salvările anterioare continuă cu regulile proprii. Evaluarea tactică BAL-02 a trecut 2/5 criterii pe noul calendar. Rămâne de analizat diferența dintre 24 și 38 de meciuri în eșantionul din România.

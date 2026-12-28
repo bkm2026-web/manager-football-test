@@ -1,3 +1,7 @@
+## BAL-05 · Test · Verificarea economiei
+
+Rulează `npm run bal:economy -- --seeds 7 --seasons 1` pentru control și consultă [metoda și limitele](docs/bal-05.md) pentru seriile lungi. Înainte de a modifica veniturile, verifică ce oferte și ocazii de recrutare primește fiecare club și cum se schimbă valoarea primului 11. Tratează separat limita de import a salvărilor. BAL-02 REV rămâne pentru recalibrarea reperelor tactice la 38 de etape.
+
 ## PYR-01 · Test · r25.10.36-pyr01
 
 Interfața și profilul curent BAL folosesc `pyramidVersion: 1`. Pentru competiții și economie, alege catalogul cu `Catalog.forCareer(s)`. Respectă locul rezervat clubului fondat în D5. [Generatoare și verificări](docs/pyr-01.md). Înainte de publicare, revizuiește abaterile BAL-02 și dimensiunea salvărilor pentru cariere foarte lungi.

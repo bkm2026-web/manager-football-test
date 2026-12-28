@@ -1,0 +1,72 @@
+#!/usr/bin/env node
+import {writeFileSync} from 'node:fs';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+import {C, power, newCareer, nextAction, args, list, parallel} from './bal-lib.mjs';
+import {annualEngine} from './bal-annual.mjs';
+import {accounts, ledger} from './bal-ledger.mjs';
+import {checkpoints} from './bal-economy-report.mjs';
+
+export function economyCareer({seed, country, seasons, annual}, progress = () => {}) {
+  const rows = [];
+  let error;
+  try {
+    let state = newCareer(seed, country);
+    if (state.pyramidVersion !== 1) throw Error('Este necesară structura PYR-01');
+    for (const task of ['lineup','training','contracts','transfers','academy']) {
+      const config = task === 'contracts' ? {mode: 'auto'} : {enabled: true};
+      state = C.commandCurrent(state, {type: 'management-delegate', task, ...config});
+    }
+    const command = annual ? annualEngine() : C.commandCurrent;
+    let start = accounts(state);
+    for (let season = 1; season <= seasons; season++) {
+      const powers = Object.fromEntries([...state.teams, ...state.journey.inactive].map(t => [t.id, power(t)]));
+      let end, steps = 0;
+      while (C.seasonNumber(state) === season) {
+        if (++steps > 6000) throw Error('Limita de pași depășită');
+        end = state;
+        state = command(state, nextAction(state));
+      }
+      if (annual) C.validate(state);
+      const archive = state.competitionBasic.seasons.at(-1), next = accounts(state);
+      if (archive?.season !== season || C.seasonNumber(state) !== season + 1) throw Error('Arhivă incompletă');
+      rows.push(ledger(state, {archive, powers, start, end: accounts(end), tier: end.tier}, next));
+      start = next;
+      progress(season);
+    }
+  } catch (e) {
+    error = 'S' + (rows.length + 1) + ' · ' + e.message;
+  }
+  return {country, seed, rows, checkpoints: checkpoints(rows), error};
+}
+
+async function main() {
+  const o = args(process.argv.slice(2), {country: 'ROU', seeds: '7,42', seasons: 10});
+  const country = String(o.country).toUpperCase(), seeds = list(o.seeds), seasons = Number(o.seasons);
+  if (!/^[A-Z]{3}$/.test(country) || o.seasons === true || !Number.isSafeInteger(seasons) || seasons < 1 ||
+      !seeds.length || seeds.some(s => !Number.isSafeInteger(s)) || new Set(seeds).size !== seeds.length ||
+      o.json === true || (o.annual !== undefined && o.annual !== true))
+    throw Error('Verifică --country ROU --seeds 7,42 --seasons 100 --annual --json ../raport.json');
+  const annual = o.annual === true;
+  const careers = await parallel(fileURLToPath(import.meta.url), seeds.map(seed => ({seed, country, seasons, annual})));
+  for (const run of careers) {
+    if (!run || run.error || run.rows.length !== seasons) {
+      console.error(country, run?.seed, run?.error || 'Parcurs incomplet');
+      process.exitCode = 1;
+    }
+    for (const point of run?.checkpoints || []) {
+      const d = point.divisions[0].recent;
+      console.log(`${country} · ${run.seed} · S${point.seasons} · sold ×${point.cashGrowth.toFixed(2)} · costuri ×${point.expenseGrowth.toFixed(2)} · rezervă mediană ${point.current.medianMonths.toFixed(1)} luni`);
+      console.log(`L1 · ultimele ${d.seasons} sezoane · ${d.distinct} campioane · cel mai mare sold AI la ${d.richestWins} din ${d.aiWins} titluri AI`);
+    }
+  }
+  if (o.json) writeFileSync(o.json, JSON.stringify({schema: 'BAL-05', country, seeds, seasons, annual, careers}));
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (process.argv[2] === '--worker') {
+    const job = JSON.parse(process.argv[3]);
+    process.send(economyCareer(job, n => {
+      if (n % 10 === 0 || n === 25) console.log(job.country, job.seed, '· S' + n, 'verificat');
+    }));
+  } else await main();
+}
