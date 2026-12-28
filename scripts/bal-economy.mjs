@@ -6,11 +6,13 @@ import {annualEngine} from './bal-annual.mjs';
 import {accounts, ledger} from './bal-ledger.mjs';
 import {checkpoints} from './bal-economy-report.mjs';
 
-export function economyCareer({seed, country, seasons, annual}, progress = () => {}) {
+export function economyCareer({seed, country, seasons, annual, adoptAfter = 0}, progress = () => {}) {
   const rows = [];
   let error;
   try {
-    let state = newCareer(seed, country);
+    // BAL-06. Optional delayed activation only in this synthetic experiment.
+    // The game never upgrades existing saves. There is no import path here.
+    let state = newCareer(seed, country, adoptAfter ? false : undefined);
     if (state.pyramidVersion !== 1) throw Error('Este necesară structura PYR-01');
     for (const task of ['lineup','training','contracts','transfers','academy']) {
       const config = task === 'contracts' ? {mode: 'auto'} : {enabled: true};
@@ -19,6 +21,10 @@ export function economyCareer({seed, country, seasons, annual}, progress = () =>
     const command = annual ? annualEngine() : C.commandCurrent;
     let start = accounts(state);
     for (let season = 1; season <= seasons; season++) {
+      if (adoptAfter && season === adoptAfter + 1) {
+        state = {...state, recruitmentVersion: 1};
+        C.validate(state);
+      }
       const powers = Object.fromEntries([...state.teams, ...state.journey.inactive].map(t => [t.id, power(t)]));
       let end, steps = 0;
       while (C.seasonNumber(state) === season) {
@@ -29,7 +35,12 @@ export function economyCareer({seed, country, seasons, annual}, progress = () =>
       if (annual) C.validate(state);
       const archive = state.competitionBasic.seasons.at(-1), next = accounts(state);
       if (archive?.season !== season || C.seasonNumber(state) !== season + 1) throw Error('Arhivă incompletă');
-      rows.push(ledger(state, {archive, powers, start, end: accounts(end), tier: end.tier}, next));
+      const row = ledger(state, {archive, powers, start, end: accounts(end), tier: end.tier}, next);
+      const deals = state.rosterBasic.aiDeals.filter(d => d.season === season);
+      row.recruitment = {version: state.recruitmentVersion ?? 0, exchanges: deals.length,
+        imports: deals.filter(d => d.sellerArrival && start[d.buyer]).length,
+        projects: row.clubs.filter(c => c.campus > 0).length};
+      rows.push(row);
       start = next;
       progress(season);
     }
@@ -42,12 +53,14 @@ export function economyCareer({seed, country, seasons, annual}, progress = () =>
 async function main() {
   const o = args(process.argv.slice(2), {country: 'ROU', seeds: '7,42', seasons: 10});
   const country = String(o.country).toUpperCase(), seeds = list(o.seeds), seasons = Number(o.seasons);
+  const adoptAfter = Number(o['adopt-after'] ?? 0);
   if (!/^[A-Z]{3}$/.test(country) || o.seasons === true || !Number.isSafeInteger(seasons) || seasons < 1 ||
       !seeds.length || seeds.some(s => !Number.isSafeInteger(s)) || new Set(seeds).size !== seeds.length ||
+      o['adopt-after'] === true || !Number.isSafeInteger(adoptAfter) || adoptAfter < 0 || adoptAfter >= seasons ||
       o.json === true || (o.annual !== undefined && o.annual !== true))
-    throw Error('Verifică --country ROU --seeds 7,42 --seasons 100 --annual --json ../raport.json');
+    throw Error('Verifică --country ROU --seeds 7,42 --seasons 100 --annual --adopt-after 60 --json ../raport.json');
   const annual = o.annual === true;
-  const careers = await parallel(fileURLToPath(import.meta.url), seeds.map(seed => ({seed, country, seasons, annual})));
+  const careers = await parallel(fileURLToPath(import.meta.url), seeds.map(seed => ({seed, country, seasons, annual, adoptAfter})));
   for (const run of careers) {
     if (!run || run.error || run.rows.length !== seasons) {
       console.error(country, run?.seed, run?.error || 'Parcurs incomplet');
@@ -59,7 +72,7 @@ async function main() {
       console.log(`L1 · ultimele ${d.seasons} sezoane · ${d.distinct} campioane · cel mai mare sold AI la ${d.richestWins} din ${d.aiWins} titluri AI`);
     }
   }
-  if (o.json) writeFileSync(o.json, JSON.stringify({schema: 'BAL-05', country, seeds, seasons, annual, careers}));
+  if (o.json) writeFileSync(o.json, JSON.stringify({schema: 'BAL-05', country, seeds, seasons, annual, adoptAfter, careers}));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

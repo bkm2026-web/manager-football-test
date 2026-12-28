@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-06 · Test · r25.10.36-bal06
+
+[Candidatul BAL-06](docs/bal-06.md) extinde recrutarea și investițiile AI în carierele noi. În două simulări de 40 de sezoane, rivalele au plătit în medie de 2,62 ori mai mult pe achiziții. În experimentul separat din S61–70, cluburile fondate au păstrat toate cele 20 de titluri. `npm test` a trecut. Evaluarea tactică rapidă a trecut de la 2/5 la 1/5 criterii îndeplinite. Echilibrul pe termen lung rămâne deschis.
+
 ## BAL-05 · Test · Analiză financiară
 
 [Raportul BAL-05](docs/bal-05.md) urmărește soldurile și titlurile în cele cinci ligi din România. Cluburile AI acumulează bani, iar clubul fondat cheltuiește mult mai mult pe achiziții decât o rivală AI din prima ligă. Rămân de investigat recrutarea, diferențele de lot și, separat, importul fișierelor JSON de peste 32 MiB. Versiunea jocului rămâne `r25.10.36-pyr01`.

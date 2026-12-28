@@ -1,3 +1,7 @@
+## BAL-06 · Test · Recrutare și investiții AI
+
+La fondare, interfața setează `recruitmentVersion: 1`. Păstrează marcajul opțional. Pentru comparație folosește `BAL_PYR01=1` pe profilul anterior și [protocolul BAL-06](docs/bal-06.md). Urmărește promovarea din Liga 2, titularii cedați și înlocuitorii lor. Repetă evaluarea tactică pe cariere cu adversari de nivel comparabil. BAL-02 REV și importul peste 32 MiB rămân deschise.
+
 ## BAL-05 · Test · Verificarea economiei
 
 Rulează `npm run bal:economy -- --seeds 7 --seasons 1` pentru control și consultă [metoda și limitele](docs/bal-05.md) pentru seriile lungi. Înainte de a modifica veniturile, verifică ce oferte și ocazii de recrutare primește fiecare club și cum se schimbă valoarea primului 11. Tratează separat limita de import a salvărilor. BAL-02 REV rămâne pentru recalibrarea reperelor tactice la 38 de etape.

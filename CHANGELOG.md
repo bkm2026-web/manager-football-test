@@ -1,3 +1,7 @@
+## BAL-06 · Test · r25.10.36-bal06
+
+În carierele noi, mai multe cluburi AI pot face transferuri în aceeași etapă. Cluburile din țara ta pot investi surplusul în baza de antrenament și în antrenori dacă le rămân bani pentru un an de cheltuieli. Carierele existente își păstrează regulile la încărcare, import și repornire cu regulile curente. [Rezultate și limite](docs/bal-06.md).
+
 ## BAL-05 · Test · Economia cluburilor și titlurile
 
 Am adăugat o [analiză a economiei cluburilor](docs/bal-05.md) pe cariere delegate. Registrul verifică soldurile AI și compară resursele campioanei cu cele ale rivalelor la începutul sezonului. Jocul, versiunea și salvările rămân neschimbate.
