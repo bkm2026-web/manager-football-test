@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## Planificare · MFW RPG · Football Dynasty
+
+[Roadmapul RPG](docs/mfw-rpg-roadmap.md) grupează cele șase componente și separă funcțiile propuse de cele disponibile în Test. Urmează evaluarea promovării din D5 și proiectarea carierei pe termen lung. Versiunea jocului rămâne `r25.10.36-bal07` și MF Store rămâne în modul catalog.
+
 ## BAL-07 · Test · r25.10.36-bal07
 
 [Protecția titularilor](docs/bal-07.md) este activă la fondarea unei cariere. În eșantionul avansat, pierderea medie pe post a scăzut de la 9,42 la 2,40 puncte pe vânzare. În ambele cariere noi testate, prima promovare a întârziat. Urmează verificarea progresiei din D5 pe mai multe cariere. `npm test` a trecut. Evaluarea tactică rapidă a trecut de la 1/5 la 3/5 criterii îndeplinite. Avantajul formației 4-5-1 și jocul echilibrat rămân de analizat.

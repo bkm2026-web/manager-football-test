@@ -1,4 +1,12 @@
-# PYR-01 · Manager Football World · Test
+# Manager Football World · Test
+
+**[Roadmap MFW RPG · Football Dynasty](docs/mfw-rpg-roadmap.md)** — Cele șase componente, etapele BAL și DEV, dependențele și țintele de progresie pe termen lung.
+
+[Starea jocului](STATUS.md) · [Istoricul actualizărilor](CHANGELOG.md) · [Roadmap general](docs/roadmap.md)
+
+---
+
+## PYR-01 · Cinci divizii în fiecare țară
 
 Într-o carieră nouă pornești în Divizia 5. Fiecare dintre cele 79 de țări are cinci divizii de 20 de cluburi. Joci 38 de meciuri de campionat, iar primele două echipe promovează. Carierele salvate își păstrează campionatele originale. [Structura și verificările PYR-01](docs/pyr-01.md).
 

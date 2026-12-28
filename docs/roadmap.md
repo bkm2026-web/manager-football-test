@@ -1,6 +1,10 @@
 # Roadmap Manager Fotbal
 
-## Stadiu curent — R20 audit (8 decembrie 2026)
+## Direcția curentă · MFW RPG · Football Dynasty
+
+[Deschide roadmapul RPG](mfw-rpg-roadmap.md) pentru cele șase componente, dependențele dintre etape și criteriile de evaluare. Punctul de plecare este [BAL-07](bal-07.md). Urmează BAL-08 pentru promovare și DEV-01 pentru progresul carierei și succesiune.
+
+## Istoric · R20 audit (8 decembrie 2026)
 
 R20 audit: comparații multianuale și instrumente de diagnostic; vezi [raportul R20](r20-audit.md). Nu se schimbă formulele înaintea validării. R19.1: corecții funcționale de raportare și navigare. R19: codec MF177 optimizat și sursă separată, benchmark comparativ și verificări țintite; profilarea pe dispozitive și modularizarea suplimentară rămân deschise ([fișa R19](r19-release.md)). R16–R16.4: implementate ca versiuni candidate, vezi changelog. R18 (onboarding și UX) a fost devansat la cererea proprietarului; implementarea și probele izolate sunt descrise în [fișa R18](r18-release.md). R17: instalarea PWA pe mobil, funcționarea pe mobil și sincronizarea Drive au fost confirmate de proprietar; actualizarea, offline, restaurarea și conflictul între dispozitive rămân deschise. Nu trata aceste confirmări drept aprobarea integrală a lansării.
 

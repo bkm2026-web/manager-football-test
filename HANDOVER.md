@@ -1,3 +1,7 @@
+## MFW RPG · Următoarele etape pe Test
+
+Consultă [roadmapul RPG](docs/mfw-rpg-roadmap.md). În BAL-08 măsoară prima promovare și include carierele rămase în D5 la sfârșitul observației. În DEV-01 definește ce păstrează clubul când se schimbă managerul. Țintele de progresie sunt statistice. Produsele și prețurile MF Store rămân de decis.
+
 ## BAL-07 · Test · r25.10.36-bal07
 
 La fondare, `retentionVersion: 1` necesită `recruitmentVersion: 1`. Pentru [comparația cu BAL-06](docs/bal-07.md), folosește `BAL_06=1`. Urmărește separat transferurile, promovările din diviziile inferioare și titlurile în carierele avansate. În raportul de economie compară valoarea efectivă a înlocuitorului de pe post, inclusiv rezervele, cu cea a jucătorului cedat. Importul peste 32 MiB rămâne un subiect separat.

@@ -1,3 +1,7 @@
+## Documentație · MFW RPG · Football Dynasty
+
+Am publicat [roadmapul RPG](docs/mfw-rpg-roadmap.md) cu șase componente, etapele BAL-08–18 și DEV-01–11, dependențele și un exemplu de investiție în D5. Jocul și salvările rămân neschimbate.
+
 ## BAL-07 · Test · r25.10.36-bal07
 
 În carierele noi, cluburile își păstrează titularii greu de înlocuit. Când un jucător rămâne la club, în lista de transferuri poate apărea un coleg de pe același post. Regula se aplică și staffului. Carierele existente păstrează piața anterioară. [Cum decid cluburile și ce am verificat](docs/bal-07.md).
