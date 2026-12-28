@@ -25,7 +25,7 @@ function fromSources(source,{extension}={}){
     if(code.includes(legacy))code=exact(code,legacy,
      'function aiFunds(s){return Object.fromEntries(domesticCatalog(s).map(t=>{const opening=s.basicEdition===1?GSCM.existing(s.country,t.id).capital:allocation(t);return [t.id,{opening,annualGrant:annualGrant(t,s),balance:opening}];}));}');
     else code=exact(code,
-     'function openingAllocation(t,s){return s.globalCapitalVersion===1?globalOpeningCapital(s.country,t.id):allocation(t);}',
+     'function openingAllocation(t,s){return s.globalCapitalVersion===1?globalOpeningCapital(s.country,t.id,s):allocation(t);}',
      'function openingAllocation(t,s){return s.basicEdition===1?GSCM.existing(s.country,t.id).capital:allocation(t);}');
    }
    new Function('module','exports','require','GSCM','ECON',code)(m,m.exports,p=>load(p.replace(/^\.\//,'').replace(/\.js$/,'')),model,ECON);

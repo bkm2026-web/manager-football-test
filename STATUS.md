@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## PYR-01 · Test · r25.10.36-pyr01
+
+[Structura 5 × 20](docs/pyr-01.md) este activă la fondarea unei cariere. Salvările anterioare continuă cu regulile proprii. Evaluarea tactică BAL-02 a trecut 2/5 criterii pe noul calendar. Rămâne de analizat diferența dintre 24 și 38 de meciuri în eșantionul din România.
+
 ## BAL-04 · Test · Profiluri istorice
 
 [BAL-04](docs/bal-04.md) include seriile de titluri pentru 79 de țări. Canada are istoric parțial. Datele de meci acoperă 37 din 174 de divizii, inclusiv L1 și L2 din România. Rămân de investigat concentrarea titlurilor pe termen lung și relația cu bugetele. Jocul rămâne la `r25.10.36-bal02`.

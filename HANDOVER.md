@@ -1,3 +1,7 @@
+## PYR-01 · Test · r25.10.36-pyr01
+
+Interfața și profilul curent BAL folosesc `pyramidVersion: 1`. Pentru competiții și economie, alege catalogul cu `Catalog.forCareer(s)`. Respectă locul rezervat clubului fondat în D5. [Generatoare și verificări](docs/pyr-01.md). Înainte de publicare, revizuiește abaterile BAL-02 și dimensiunea salvărilor pentru cariere foarte lungi.
+
 ## BAL-04 · Test · Verificarea reperelor
 
 Rulează `npm run bal:history` pentru acoperire și `npm run bal:balance:quick` pentru comparația României. Tabelul principal rămâne cumulativ. Câmpul `historical` compară ultimele zece sezoane. Folosește [instrucțiunile de audit](docs/bal-04.md) la actualizarea surselor. Urmează BAL-05, analiza economiei cluburilor.

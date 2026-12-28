@@ -87,17 +87,21 @@ test('BAL-03: no performance cutoffs, technical failures reported at every horiz
   assert.ok(report({rows:rows.slice(0,9)},10).issues.length);
 });
 
-test('BAL-03: a real Andorran season includes both divisions and invalid input reports a failure', () => {
+test('BAL-03: a real Andorran season includes all divisions and invalid input reports a failure', () => {
   const run = country => career({country,seed:7,seasons:1,mode:'delegated'});
   const data = run('AND');
   assert.equal(data.error,undefined);
   const [row] = data.rows;
   assert.equal(row.economy.clubs, row.divisions.reduce((n,d)=>n+d.economy.clubs,0));
-  const [top,lower] = report(data,1).checkpoints[0].divisions;
-  assert.equal(top.active.games,0);
-  assert.equal(top.background.games,90);
-  assert.equal(lower.active.games,72);
-  assert.equal(row.favourites.games+row.favourites.level,lower.games);
+  // PYR-01: the current founding profile starts in D5 with exactly 20 clubs.
+  // The legacy harness still starts in the smaller Andorran second division.
+  const tiers = report(data,1).checkpoints[0].divisions;
+  const legacy = process.env.BAL_LEGACY === '1';
+  const games = legacy ? [90,72] : [380,380,380,380,380];
+  assert.deepEqual(tiers.map(d=>d.games),games);
+  assert.deepEqual(tiers.map(d=>d.active.games),games.map((n,i)=>i===games.length-1?n:0));
+  assert.deepEqual(tiers.map(d=>d.background.games),games.map((n,i)=>i===games.length-1?0:n));
+  assert.equal(row.favourites.games+row.favourites.level,tiers.at(-1).games);
   const broken = report(run('ZZZ'),1);
   assert.ok(broken.issues.length);
   assert.equal(broken.checkpoints.length,0);

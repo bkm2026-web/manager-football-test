@@ -1,4 +1,5 @@
 // Build-time read-only projection of the R22 catalog. No career/finance initialization.
+import {withPyramid} from './catalog-pyramid.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import vm from 'node:vm';
@@ -12,6 +13,7 @@ const catalog = JSON.parse(vm.runInContext(`chooseWorld2917(true); JSON.stringif
 for(const country of catalog) country.en=i18n.MFI18n.translate(country.name,'en');
 if(catalog.length!==79||catalog.some(c=>!c.divisions.length||c.divisions.some(d=>d.clubs.length<2||d.clubs.some(t=>!t.name||!Number.isFinite(t.rating)))))throw Error('Invalid catalog projection');
 const data={sourceSha256:hash,countries:catalog};
-const output='/* Generated from R22; see scripts/generate-r23-catalog.mjs. Fictional clubs and player name pools. */\n(function(root){const data='+JSON.stringify(data)+';if(typeof module!=="undefined"&&module.exports)module.exports=data;else root.MFR23Catalog=data;})(globalThis);\n';
+const projection='/* Generated from R22; see scripts/generate-r23-catalog.mjs. Fictional clubs and player name pools. */\n(function(root){const data='+JSON.stringify(data)+';if(typeof module!=="undefined"&&module.exports)module.exports=data;else root.MFR23Catalog=data;})(globalThis);\n';
+const output=withPyramid(projection);
 if(process.argv.includes('--check')){if(readFileSync('js/r23-catalog.js','utf8')!==output)throw Error('Catalog projection differs');}else writeFileSync('js/r23-catalog.js',output);
 console.log(`${catalog.length} associations, ${catalog.reduce((n,c)=>n+c.divisions.length,0)} divisions, ${catalog.reduce((n,c)=>n+c.divisions.reduce((m,d)=>m+d.clubs.length,0),0)} fictional clubs; source ${hash}`);

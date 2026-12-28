@@ -1,3 +1,7 @@
+## PYR-01 · Test · r25.10.36-pyr01
+
+Carierele noi pornesc în Divizia 5, cu 20 de echipe și 38 de etape în fiecare divizie. Cele 79 de țări au împreună 395 de divizii și 7.900 de cluburi, inclusiv clubul fondat. Am extins tabelele financiare și am păstrat structura inițială pentru salvările anterioare. [Detalii](docs/pyr-01.md).
+
 ## BAL-04 · Test · Repere istorice pentru campionate
 
 Raportul de carieră compară ultimele zece sezoane cu istoricul țării și al diviziei. Am inclus 78 de profiluri de titluri și 120.880 de rezultate din 37 de divizii. Calculele sunt exclusiv pentru analiză. Jocul și salvările existente rămân neschimbate. [Surse și metodă](docs/bal-04.md).
