@@ -425,16 +425,50 @@ function pool(s,used){
  const result={local,other,abroad,all:[...local,...other,...abroad]};
  pools.set(used,result);return result;
 }
-function targetList(s,used,freeByRole){const candidates=[];
+// BAL-07. A starter may leave if the first reserve or the actual replacement
+// can cover the role. Protect both the projected formation and the 4-3-3.
+// Never count a player twice or treat an unavailable reserve as fit cover.
+function retentionFloor(s,club){
+ const shape=recruitmentSlots(club),cover={};
+ for(const role of ROLES){
+  const n=Math.max(roleSlots(role),shape?.[role]??0);
+  const bench=rankRole(club,role).filter(p=>unrestricted(s,p))[n];
+  cover[role]=bench?M.quality(bench):0;
+ }
+ return p=>cover[p.role]>=M.quality(p)-3?0:M.quality(p)-3;
+}
+function targetList(s,used,freeByRole){
+ const candidates=[],floors=new Map();
  const recent=new Set([...records(s),...aiRecords(s)].flatMap(d=>[d.in?.id,d.out?.id]));
  const wanted=id=>recent.has(id)||state(s).watch.includes(id);
- for(const role of ROLES){const pool=s.teams.filter(t=>t.id!==s.clubId).map(t=>({club:t,p:t.players.filter(p=>p.role===role&&available(s,p,used)).sort((a,b)=>M.quality(b)-M.quality(a)||a.id.localeCompare(b.id))[0]})).filter(x=>x.p);pool.sort((a,b)=>M.quality(b.p)-M.quality(a.p)||a.club.id.localeCompare(b.club.id));const selected=pool.slice(0,4);for(const club of s.teams.filter(t=>t.id!==s.clubId))for(const p of club.players.filter(p=>p.role===role&&wanted(p.id)&&available(s,p,used)))if(!selected.some(y=>y.p.id===p.id))selected.push({club,p});for(const {club,p} of selected)candidates.push({player:p,clubId:club.id,clubName:club.name,cost:value(p,s),loanFee:loanFee(p,s)});const free=freeByRole?.[role]??freeCandidates(s,role,used);const budget=s.finance?.economyStartDay!==undefined?free.reduce((best,p)=>!best||Q.wageAt(p,s,90)<Q.wageAt(best,s,90)?p:best,null):null;for(const p of free.filter((p,i)=>i<4||wanted(p.id)||p===budget))candidates.push({player:p,clubId:null,clubName:null,cost:0,loanFee:null,...(p===budget?{budgetOption:true}:{})});}
+ const agents=freeByRole??Object.fromEntries(ROLES.map(role=>[role,freeCandidates(s,role,used)]));
+ function offered(club,p){
+  if(!available(s,p,used))return false;
+  if(s.retentionVersion!==1)return true;
+  if(!floors.has(club.id))floors.set(club.id,retentionFloor(s,club));
+  const free=agents[p.role][0];
+  return floors.get(club.id)(p)<=(free?M.quality(free):0);
+ }
+ const local=s.teams.filter(t=>t.id!==s.clubId);
+ for(const role of ROLES){
+  const pool=local.map(club=>({club,p:club.players.filter(p=>p.role===role&&offered(club,p))
+   .sort((a,b)=>M.quality(b)-M.quality(a)||a.id.localeCompare(b.id))[0]})).filter(x=>x.p);
+  pool.sort((a,b)=>M.quality(b.p)-M.quality(a.p)||a.club.id.localeCompare(b.club.id));
+  const selected=pool.slice(0,4);
+  for(const club of local)for(const p of club.players.filter(p=>p.role===role&&wanted(p.id)&&offered(club,p)))
+   if(!selected.some(y=>y.p.id===p.id))selected.push({club,p});
+  for(const {club,p} of selected)candidates.push({player:p,clubId:club.id,clubName:club.name,cost:value(p,s),loanFee:loanFee(p,s),
+   ...(s.retentionVersion===1?{loanCover:floors.get(club.id)(p)}:{})});
+  const free=agents[role];
+  const budget=s.finance?.economyStartDay!==undefined?free.reduce((best,p)=>!best||Q.wageAt(p,s,90)<Q.wageAt(best,s,90)?p:best,null):null;
+  for(const p of free.filter((p,i)=>i<4||wanted(p.id)||p===budget))candidates.push({player:p,clubId:null,clubName:null,cost:0,loanFee:null,...(p===budget?{budgetOption:true}:{})});
+ }
  if(wide(s)){
   const {other,abroad}=pool(s,used);
   const observed=new Set(observedTargets(s).map(r=>r.playerId));
   const add=(club,p)=>candidates.push({player:p,clubId:club.id,clubName:club.name,cost:value(p,s),loanFee:null,permanentOnly:true});
   for(const club of [...other,...abroad]){
-   const ps=club.players.filter(p=>available(s,p,used));
+   const ps=club.players.filter(p=>offered(club,p));
    if(!ps.length)continue;
    const pick=ps[(parseInt(checksum(club.id),16)+s.round)%ps.length];
    for(const p of ps)if(p===pick||observed.has(p.id)||wanted(p.id))add(club,p);
@@ -620,7 +654,7 @@ function command(s,a,actor='manager'){if(!state(s))throw Error('marketBoundary')
  }else{
   const offer=targetList(s,used).find(o=>o.player.id===a.id);if(!offer||offer.player.role!==out.role)throw Error('marketOffer');incoming=offer.player;club=resolveClub(s,offer.clubId);if(offer.permanentOnly&&a.type==='market-loan')throw Error('marketLoan');
   if(a.type==='market-loan'){
-   if(!club||out.age>=36||incoming.age>=36||s.squad.players[out.id].expires<=season(s))throw Error('marketLoan');kind='loan';amount=-loanFee(incoming,s);
+   if(!club||M.quality(out)<(offer.loanCover??0)||out.age>=36||incoming.age>=36||s.squad.players[out.id].expires<=season(s))throw Error('marketLoan');kind='loan';amount=-loanFee(incoming,s);
   }else if(a.type==='market-buy'&&club){other=coverSale(s,club,incoming,used);if(!other)throw Error('marketOffer');kind='purchase';amount=-value(incoming,s);}
   else if(a.type==='market-free'&&!club){kind='free';}
   else throw Error('marketOffer');
@@ -1377,7 +1411,7 @@ function scoutOffer(s,p,index){const q=s.scoutingAdvanced;if(!q)return null;cons
 function scoutCommand(s,a){if(a.type==='scout-enable'){enableScouting(s);return;}const q=s.scoutingAdvanced;if(!q||!Q.canManage(s))throw Error('scoutBoundary');const day=B.clock(s).day,level=s.clubBasic.levels.scout,cfg=scoutConfig(a.mode,level,s);if(!cfg||!Object.hasOwn(SCOUT_MODES,a.mode))throw Error('scoutMode');const o=targetList(s,locked(s)).find(o=>o.player.id===a.id);if(!o)throw Error('marketOffer');const status=scoutOffer(s,o.player),all=q.assignments;if(a.mode==='initial'?!status.canInitial:!status.canDetailed)throw Error('scoutOrder');if(all.filter(r=>r.dueDay>day).length>=1+level)throw Error('scoutCapacity');if(cfg.cost>F.available(s))throw Error('budget');const p=o.player,ability=M.quality(p),potential=Math.max(ability,state(s).potential[p.id]??Q.profile(s,p).potential);all.push({id:'scout:'+String(all.length+1),playerId:p.id,name:p.name,role:p.role,clubId:o.clubId,clubName:o.clubName,age:p.age,ability,marketValue:value(p,s),fee:o.cost,mode:a.mode,level,clubEventCount:s.clubBasic.events.length,day,season:season(s),dueDay:day+cfg.days,cost:cfg.cost,potential:scoutRange(ability,potential,cfg.width)});}
 function validateScouting(s){const q=s.scoutingAdvanced;if(q===undefined)return;const day=B.clock(s).day;if(!q||q.version!==1||!s.basicEdition||!s.marketBasic||!s.clubBasic||!s.finance||!inRange(q.openingDay,Math.max(s.clubBasic.openingDay,s.marketBasic.openingDay),day)||!Array.isArray(q.assignments))fail();let last=q.openingDay,eventCount=0,level=0;const active=[],byPlayer=new Map(),clubs=new Set(domesticCatalog(s).map(c=>c.id)),events=s.clubBasic.events;for(const [i,r] of q.assignments.entries()){if(!r||r.id!=='scout:'+String(i+1)||!inRange(r.day,last,day)||r.season!==Math.floor((r.day-1)/B.SEASON_DAYS)+1||!inRange(r.clubEventCount,eventCount,events.length)||(events[r.clubEventCount-1]?.day??0)>r.day||(events[r.clubEventCount]?.day??Infinity)<r.day||!inRange(r.level,0,3)||!Object.hasOwn(SCOUT_MODES,r.mode)||typeof r.playerId!=='string'||!r.playerId.includes(':')||r.playerId.length>256||typeof r.name!=='string'||!r.name||r.name.length>256||!ROLES.includes(r.role)||!inRange(r.age,17,36)||!inRange(r.ability,15,95)||r.marketValue!==value(r,s)||r.fee!==(r.clubId===null?0:r.marketValue)||!(r.clubId===null&&r.clubName===null||(clubs.has(r.clubId)||wide(s)&&worldIndex(s).has(r.clubId))&&r.clubId!==s.clubId&&typeof r.clubName==='string'&&r.clubName.length>0&&r.clubName.length<=256))fail();while(eventCount<r.clubEventCount){const e=events[eventCount++];if(e.target==='scout'){if(['investment','completion'].includes(e.kind))level++;else if(e.kind==='downsizing')level--;}}if(r.level!==level)fail();const cfg=scoutConfig(r.mode,r.level,s);if(r.cost!==cfg.cost||r.dueDay!==r.day+cfg.days||!Array.isArray(r.potential)||r.potential.length!==2||!Array.from({length:96-r.ability},(_,j)=>scoutRange(r.ability,r.ability+j,cfg.width)).some(v=>v[0]===r.potential[0]&&v[1]===r.potential[1]))fail();if(active.filter(x=>x>r.day).length>=1+r.level)fail();while(active.length&&active[0]<=r.day)active.shift();active.push(r.dueDay);active.sort((a,b)=>a-b);const key=JSON.stringify([r.season,r.playerId]),prior=byPlayer.get(key);if(r.mode==='initial'?!!prior:!prior||prior.mode!=='initial'||prior.dueDay>r.day)fail();byPlayer.set(key,r);last=r.day;eventCount=r.clubEventCount;}}
 function potentialRange(s,p,q,estimate){const lower=Math.max(q,Math.min(estimate,q+(p.age<=23?8:p.age<=28?3:0))),upper=Math.max(q,estimate),level=s.clubBasic?.levels.scout||0;if(!level)return [lower,upper];const actual=Math.max(q,state(s).potential[p.id]??Q.profile(s,p).potential),margin=[0,6,3,1][level];return [Math.max(q,Math.min(actual,Math.max(lower,actual-margin))),Math.max(actual,Math.min(upper,actual+margin))];}
-function view(s,delegated=false){const x=state(s),used=delegated?autonomousLocks(s):locked(s),w=windowAt(s),mid=Math.floor(s.schedule.length/2),can=open(s),scoutIndex=new Map(),day=B.clock(s).day,year=season(s),expand=canExpand(s,delegated),freeByRole=Object.fromEntries(ROLES.map(role=>[role,freeCandidates(s,role,used)])),ownByRole=Object.fromEntries(ROLES.map(role=>[role,own(s).players.filter(r=>r.role===role&&available(s,r,used))])),budgets=aiBudgets(s);if(s.scoutingAdvanced)for(const r of s.scoutingAdvanced.assignments){const rows=scoutIndex.get(r.playerId)||[];rows.push(r);scoutIndex.set(r.playerId,rows);}const offers=targetList(s,used,freeByRole).map(o=>{const p=o.player,q=M.quality(p),scout=s.scoutingAdvanced?scoutOffer(s,p,scoutIndex):null,potential=x.potential[p.id]??Math.min(95,q+(p.age<=23?20:p.age<=28?8:0));return {...o,...marketOrigin(s,o.clubId),...(s.marketAdvanced?{negotiationFloor:o.clubId?purchaseFloor(p):100}:{}),...(s.marketTerms?{quote:can?quote(day,p,o.clubId,false,s):null,expiresDay:can?day+1:null,canLoanIn:!o.permanentOnly&&!!o.clubId&&p.age<36&&expand&&freeByRole[p.role].length>0}:{}),wage:wage(p,s),marketValue:value(p,s),contractEnd:x.aiAccounts?.contracts[p.id]?.expires??Q.profile(s,p).expires,...(x.aiAccounts?.contracts[p.id]?{aiContract:{...x.aiAccounts.contracts[p.id]}}:{}),potentialEstimate:scout?(scout.last?.potential??null):potentialRange(s,p,q,potential),...(scout?{scouting:scout}:{}),watch:x.watch.includes(p.id),releases:ownByRole[p.role].map(r=>({id:r.id,name:r.name,ability:M.quality(r),loanEligible:!o.permanentOnly&&r.age<36&&p.age<36&&s.squad.players[r.id].expires>year})),canBuy:!o.clubId||freeByRole[p.role].length>0};});
+function view(s,delegated=false){const x=state(s),used=delegated?autonomousLocks(s):locked(s),w=windowAt(s),mid=Math.floor(s.schedule.length/2),can=open(s),scoutIndex=new Map(),day=B.clock(s).day,year=season(s),expand=canExpand(s,delegated),freeByRole=Object.fromEntries(ROLES.map(role=>[role,freeCandidates(s,role,used)])),ownByRole=Object.fromEntries(ROLES.map(role=>[role,own(s).players.filter(r=>r.role===role&&available(s,r,used))])),budgets=aiBudgets(s);if(s.scoutingAdvanced)for(const r of s.scoutingAdvanced.assignments){const rows=scoutIndex.get(r.playerId)||[];rows.push(r);scoutIndex.set(r.playerId,rows);}const offers=targetList(s,used,freeByRole).map(o=>{const p=o.player,q=M.quality(p),scout=s.scoutingAdvanced?scoutOffer(s,p,scoutIndex):null,potential=x.potential[p.id]??Math.min(95,q+(p.age<=23?20:p.age<=28?8:0));return {...o,...marketOrigin(s,o.clubId),...(s.marketAdvanced?{negotiationFloor:o.clubId?purchaseFloor(p):100}:{}),...(s.marketTerms?{quote:can?quote(day,p,o.clubId,false,s):null,expiresDay:can?day+1:null,canLoanIn:!o.permanentOnly&&!!o.clubId&&p.age<36&&expand&&freeByRole[p.role].length>0}:{}),wage:wage(p,s),marketValue:value(p,s),contractEnd:x.aiAccounts?.contracts[p.id]?.expires??Q.profile(s,p).expires,...(x.aiAccounts?.contracts[p.id]?{aiContract:{...x.aiAccounts.contracts[p.id]}}:{}),potentialEstimate:scout?(scout.last?.potential??null):potentialRange(s,p,q,potential),...(scout?{scouting:scout}:{}),watch:x.watch.includes(p.id),releases:ownByRole[p.role].map(r=>({id:r.id,name:r.name,ability:M.quality(r),loanEligible:!o.permanentOnly&&M.quality(r)>=(o.loanCover??0)&&r.age<36&&p.age<36&&s.squad.players[r.id].expires>year})),canBuy:!o.clubId||freeByRole[p.role].length>0};});
  return clone({basicMarket:true,...(s.basicEdition===1?{saleStatus:Object.fromEntries(own(s).players.map(p=>[p.id,saleStatus(s,p)])),saleList:(x.saleList||[]).slice(),saleListable:own(s).players.filter(p=>saleListable(s,p.id)).map(p=>p.id)}:{}),...(s.marketEvolution?{evolution:evolutionView(s,used)}:{}),...(s.scoutingAdvanced?{scouting:scouting(s,used,offers)}:{}),...(s.registrationBasic?{outboundOffers:can?loanOffers(s,used,budgets):[],outboundCount:outstanding(s)}:{}),...(s.marketTerms?{marketTerms:true,day}:{}),...(s.rosterBasic?{rosterSize:own(s).players.length,rosterMax:delegated||!s.basicEdition?MAX:null,canExpand:expand,aiDeals:s.rosterBasic.aiDeals.slice(-12).reverse(),aiDealCount:s.rosterBasic.aiDeals.length}:{}),window:w,open:can,budget:F.available(s),initial:s.finance.openingCash,finance:F.view(s),nextRound:s.round<mid?mid:null,offers,sales:sales(s,used,freeByRole,budgets).map(o=>s.marketTerms?{...o,quote:can?quote(day,o.player,o.clubId,true,s):null,expiresDay:can?day+1:null}:o),watch:x.watch.slice(),transfers:[],deals:x.deals.slice(-24).reverse(),dealCount:x.deals.length,activeLoans:records(s).filter(d=>d.kind==='loan'),windowDeals:w===null?0:records(s).filter(d=>d.window===w).length,freeCount:x.free.length});}
 function arrivalMatches(p,r){
  return !!p&&Object.keys(p).every(k=>['id','name','role','age',...ATTR,'energy','apps','goals','minutes'].includes(k))&&

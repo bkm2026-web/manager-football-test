@@ -1,3 +1,7 @@
+## BAL-07 · Test · r25.10.36-bal07
+
+În carierele noi, cluburile își păstrează titularii greu de înlocuit. Când un jucător rămâne la club, în lista de transferuri poate apărea un coleg de pe același post. Regula se aplică și staffului. Carierele existente păstrează piața anterioară. [Cum decid cluburile și ce am verificat](docs/bal-07.md).
+
 ## BAL-06 · Test · r25.10.36-bal06
 
 În carierele noi, mai multe cluburi AI pot face transferuri în aceeași etapă. Cluburile din țara ta pot investi surplusul în baza de antrenament și în antrenori dacă le rămân bani pentru un an de cheltuieli. Carierele existente își păstrează regulile la încărcare, import și repornire cu regulile curente. [Rezultate și limite](docs/bal-06.md).

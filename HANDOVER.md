@@ -1,3 +1,7 @@
+## BAL-07 · Test · r25.10.36-bal07
+
+La fondare, `retentionVersion: 1` necesită `recruitmentVersion: 1`. Pentru [comparația cu BAL-06](docs/bal-07.md), folosește `BAL_06=1`. Urmărește separat transferurile, promovările din diviziile inferioare și titlurile în carierele avansate. În raportul de economie compară valoarea efectivă a înlocuitorului de pe post, inclusiv rezervele, cu cea a jucătorului cedat. Importul peste 32 MiB rămâne un subiect separat.
+
 ## BAL-06 · Test · Recrutare și investiții AI
 
 La fondare, interfața setează `recruitmentVersion: 1`. Păstrează marcajul opțional. Pentru comparație folosește `BAL_PYR01=1` pe profilul anterior și [protocolul BAL-06](docs/bal-06.md). Urmărește promovarea din Liga 2, titularii cedați și înlocuitorii lor. Repetă evaluarea tactică pe cariere cu adversari de nivel comparabil. BAL-02 REV și importul peste 32 MiB rămân deschise.

@@ -2853,6 +2853,7 @@ function prepareCurrent(input,bumpRevision=true){
  if(prepared!==input&&bumpRevision){prepared.rev=input.rev+1;validate(prepared);}return prepared;
 }
 function createCurrent(options){
+ if(options.retentionVersion!==undefined&&(options.retentionVersion!==1||options.recruitmentVersion!==1))throw Error('retentionVersion');
  if(options.recruitmentVersion!==undefined&&(options.recruitmentVersion!==1||options.pyramidVersion!==1||
     options.inauguralWorldVersion!==1||options.nationalBlockVersion!==5||options.globalEconomyVersion!==1))throw Error('recruitmentVersion');
  if(options.nationalBlockVersion!==undefined&&options.inauguralWorldVersion!==1)throw Error('nationalBlockVersion');
@@ -2865,6 +2866,7 @@ function createCurrent(options){
   s.foreignCupArchive={fromSeason:1,seasons:[]};
   s.worldChronologyFromSeason=1;
   if(options.recruitmentVersion===1)s.recruitmentVersion=1;
+  if(options.retentionVersion===1)s.retentionVersion=1;
   if(options.clubAppealVersion===1)s.worldEvolution.clubAppealVersion=1;
   // BAL-01b: tactical trade-offs for careers founded from the interface (see AGENTS §9).
   if(options.tacticDepthVersion!==undefined){if(options.tacticDepthVersion!==1)throw Error('tacticDepthVersion');s.tacticDepthVersion=1;}
@@ -3037,6 +3039,7 @@ function runCommand(input,action,currentPolicy,decoded,actor='manager',record=fa
 function checkRegistrationMatch(s,m,live,comp,day){for(const k of ['home','away']){const side=m[k];if(side.absentRoles!==undefined&&(!s.registrationBasic||side.id!==USER))bad();if(s.registrationBasic&&live&&side.id===USER){const base=B.matchRoster(s,user(s),comp),expected=B.restriction(s,base,day,comp).absentRoles||[];if(JSON.stringify(side.absentRoles||[])!==JSON.stringify(expected))bad();}}}
 function validate(s){const previous=validationScope;validationScope={state:s,values:new Map()};try{return validateState(s);}finally{validationScope=previous;}}
 function validateState(s){
+ if(s?.retentionVersion!==undefined&&(s.retentionVersion!==1||s.recruitmentVersion!==1))bad();
  if(s?.recruitmentVersion!==undefined&&(s.recruitmentVersion!==1||s.pyramidVersion!==1||
     s.inauguralWorldVersion!==1||s.followOnFromSeason!==1||s.globalEconomyVersion!==1))bad();
  if(s?.pyramidVersion!==undefined&&(s.pyramidVersion!==1||s.basicEdition!==1||!s.journey))bad();

@@ -1,10 +1,25 @@
 #!/usr/bin/env node
 import {writeFileSync} from 'node:fs';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {C, power, newCareer, nextAction, args, list, parallel} from './bal-lib.mjs';
+import {C, M, power, newCareer, nextAction, args, list, parallel} from './bal-lib.mjs';
 import {annualEngine} from './bal-annual.mjs';
 import {accounts, ledger} from './bal-ledger.mjs';
 import {checkpoints} from './bal-economy-report.mjs';
+
+// BAL-07. Measure the actual loss of quality in a standard 4-3-3 line.
+// Reconstruct the line just before the sale from the receipt, so another
+// automatic transfer on the same matchday cannot be counted as part of it.
+export function saleImpact(state, deal) {
+  const {clubId, in: player, aiReplacement: free} = deal;
+  const club = state.teams.find(t => t.id === clubId) ?? state.journey.inactive.find(t => t.id === clubId);
+  const base = {clubId, role: player.role, quality: player.ability, free: free.ability};
+  if (!club) return {...base, foreign: true};
+  const slots = M.roles.filter(role => role === player.role).length;
+  const peers = club.players.filter(p => p.role === player.role && p.id !== free.id)
+    .map(M.quality).sort((a,b) => b - a);
+  const cover = Math.max(peers[slots - 1] ?? 0, free.ability);
+  return {...base, cover, loss: Math.max(0, player.ability - cover)};
+}
 
 export function economyCareer({seed, country, seasons, annual, adoptAfter = 0}, progress = () => {}) {
   const rows = [];
@@ -22,22 +37,27 @@ export function economyCareer({seed, country, seasons, annual, adoptAfter = 0}, 
     let start = accounts(state);
     for (let season = 1; season <= seasons; season++) {
       if (adoptAfter && season === adoptAfter + 1) {
-        state = {...state, recruitmentVersion: 1};
+        state = {...state, recruitmentVersion: 1, ...(process.env.BAL_06 === '1' ? {} : {retentionVersion: 1})};
         C.validate(state);
       }
       const powers = Object.fromEntries([...state.teams, ...state.journey.inactive].map(t => [t.id, power(t)]));
+      const salesToManager = [];
       let end, steps = 0;
       while (C.seasonNumber(state) === season) {
         if (++steps > 6000) throw Error('Limita de pași depășită');
         end = state;
         state = command(state, nextAction(state));
+        for (const deal of state.marketBasic.deals.slice(end.marketBasic.deals.length)) {
+          if (deal.kind === 'purchase') salesToManager.push(saleImpact(state, deal));
+        }
       }
       if (annual) C.validate(state);
       const archive = state.competitionBasic.seasons.at(-1), next = accounts(state);
       if (archive?.season !== season || C.seasonNumber(state) !== season + 1) throw Error('Arhivă incompletă');
       const row = ledger(state, {archive, powers, start, end: accounts(end), tier: end.tier}, next);
       const deals = state.rosterBasic.aiDeals.filter(d => d.season === season);
-      row.recruitment = {version: state.recruitmentVersion ?? 0, exchanges: deals.length,
+      row.recruitment = {version: state.recruitmentVersion ?? 0, retention: state.retentionVersion ?? 0,
+        salesToManager, exchanges: deals.length,
         imports: deals.filter(d => d.sellerArrival && start[d.buyer]).length,
         projects: row.clubs.filter(c => c.campus > 0).length};
       rows.push(row);

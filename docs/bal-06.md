@@ -28,9 +28,9 @@ Comenzile următoare măsoară două cariere delegate din România folosind meto
 
 ```sh
 BAL_PYR01=1 npm run bal:economy -- --annual --seeds 7,42 --seasons 40 --json ../inainte.json
-npm run bal:economy -- --annual --seeds 7,42 --seasons 40 --json ../dupa.json
+BAL_06=1 npm run bal:economy -- --annual --seeds 7,42 --seasons 40 --json ../dupa.json
 BAL_PYR01=1 npm run bal:economy -- --annual --seeds 7,42 --seasons 70 --json ../martor.json
-npm run bal:economy -- --annual --seeds 7,42 --seasons 70 --adopt-after 60 --json ../experiment.json
+BAL_06=1 npm run bal:economy -- --annual --seeds 7,42 --seasons 70 --adopt-after 60 --json ../experiment.json
 ```
 
 Opțiunea `--adopt-after 60` este un experiment exclusiv în memorie. Generează o carieră sintetică după regulile PYR-01 și activează marcajul înainte de prima acțiune din S61. Pentru comparația matură am folosit copiile de simulare BAL-05 păstrate la sfârșitul S60 și martorii lor din același studiu. Aceasta măsoară reacția unor cluburi deja dezvoltate la regulile noi. O carieră începută direct cu BAL-06 poate ajunge la alte loturi și alte clasamente.

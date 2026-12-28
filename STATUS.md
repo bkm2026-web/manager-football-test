@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-07 · Test · r25.10.36-bal07
+
+[Protecția titularilor](docs/bal-07.md) este activă la fondarea unei cariere. În eșantionul avansat, pierderea medie pe post a scăzut de la 9,42 la 2,40 puncte pe vânzare. În ambele cariere noi testate, prima promovare a întârziat. Urmează verificarea progresiei din D5 pe mai multe cariere. `npm test` a trecut. Evaluarea tactică rapidă a trecut de la 1/5 la 3/5 criterii îndeplinite. Avantajul formației 4-5-1 și jocul echilibrat rămân de analizat.
+
 ## BAL-06 · Test · r25.10.36-bal06
 
 [Candidatul BAL-06](docs/bal-06.md) extinde recrutarea și investițiile AI în carierele noi. În două simulări de 40 de sezoane, rivalele au plătit în medie de 2,62 ori mai mult pe achiziții. În experimentul separat din S61–70, cluburile fondate au păstrat toate cele 20 de titluri. `npm test` a trecut. Evaluarea tactică rapidă a trecut de la 2/5 la 1/5 criterii îndeplinite. Echilibrul pe termen lung rămâne deschis.
