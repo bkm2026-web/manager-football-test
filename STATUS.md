@@ -2,6 +2,8 @@
 
 ## BAL-08 și DEV-01 · Evaluare și proiectare
 
+[Drumul din D5](https://bkm2026-web.github.io/manager-football-test/docs/drumul-din-d5.html) este o demonstrație interactivă separată de joc, cu promovări simulate și un exemplu de succesiune. Nu accesează salvările.
+
 [Prima măsurătoare D5](docs/bal-08.md) acoperă 60 de cariere și 300 de sezoane. Cu staff au promovat în cel mult trei sezoane 14/20 de cluburi, cu tactică adaptată 20/20. [DEV-01](docs/dev-01.md) definește succesiunea și separarea patrimoniului. Urmează DEV-02 și continuarea evaluării BAL-08. Versiunea jocului rămâne `r25.10.36-bal07` și MF Store rămâne în modul catalog.
 
 ## BAL-07 · Test · r25.10.36-bal07

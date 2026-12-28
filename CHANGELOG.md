@@ -1,5 +1,7 @@
 ## BAL-08 și DEV-01 · Promovare și succesiune
 
+[Drumul din D5](https://bkm2026-web.github.io/manager-football-test/docs/drumul-din-d5.html) este o demonstrație interactivă separată de joc, cu promovări simulate și un exemplu de succesiune. Nu accesează salvările.
+
 Am adăugat [comparația parcursurilor din D5](docs/bal-08.md) în patru țări și [un exemplu de predare a clubului](docs/dev-01.md) care separă promisiunile managerului de cele ale clubului. Sunt instrumente de testare și proiectare. Jocul și carierele noi sau existente păstrează regulile BAL-07 sau regulile versiunii la care au fost create.
 
 ## Documentație · MFW RPG · Football Dynasty

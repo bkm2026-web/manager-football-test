@@ -1,5 +1,7 @@
 ## BAL-08 și DEV-01 · Test
 
+[Drumul din D5](https://bkm2026-web.github.io/manager-football-test/docs/drumul-din-d5.html) este o demonstrație interactivă separată de joc, cu promovări simulate și un exemplu de succesiune. Nu accesează salvările.
+
 Repetă [comparația din D5](docs/bal-08.md) cu `npm run bal:promotion -- --annual --json ../bal-08.json`. Toate intrările în D1 au venit din Gibraltar. Extinde observația înainte de BAL-09. Pentru DEV-02 verifică recomandările tactice ale staffului și păstrează controlul managerului. [DEV-01](docs/dev-01.md) se poate testa separat prin `npm run dev:succession`. Exemplul nu se conectează la salvări.
 
 `npm test` a trecut cu verificările statice 4/4, părțile motorului identice, 177 teste de bază și 60 în suita free. [Roadmapul RPG](docs/mfw-rpg-roadmap.md) păstrează deschise deciziile comerciale.

@@ -6,6 +6,10 @@
 
 ---
 
+## BAL-08 și DEV-01 · Demonstrație interactivă
+
+[Deschide Drumul din D5 pe site-ul de test](https://bkm2026-web.github.io/manager-football-test/docs/drumul-din-d5.html). În **Promovare** alegi țara, startul și sezonul. În **Succesiune** poți schimba managerul și verifica promisiunile. Demonstrația este separată de cariera ta și nu citește salvările.
+
 ## PYR-01 · Cinci divizii în fiecare țară
 
 Într-o carieră nouă pornești în Divizia 5. Fiecare dintre cele 79 de țări are cinci divizii de 20 de cluburi. Joci 38 de meciuri de campionat, iar primele două echipe promovează. Carierele salvate își păstrează campionatele originale. [Structura și verificările PYR-01](docs/pyr-01.md).

@@ -1,5 +1,7 @@
 # DEV-01 · MFW RPG Manager și MFW RPG Dynasty
 
+[Încearcă demonstrația pe site-ul de test](https://bkm2026-web.github.io/manager-football-test/docs/drumul-din-d5.html)
+
 **Specificație pentru Test și exemplu executabil.** [Roadmap](mfw-rpg-roadmap.md) · [Experimentul de promovare](bal-08.md). Succesiunea nu este activă în joc. Exemplul folosește date inventate și nu citește salvări.
 
 ## Un sezon în care ai terminat pe locul trei

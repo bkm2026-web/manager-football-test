@@ -1,5 +1,7 @@
 # BAL-08 · Drumul din D5
 
+[Încearcă demonstrația pe site-ul de test](https://bkm2026-web.github.io/manager-football-test/docs/drumul-din-d5.html)
+
 **Prima evaluare pe Test** · [Roadmap MFW RPG](mfw-rpg-roadmap.md) · [DEV-01](dev-01.md) · Motor `r25.10.36-bal07`
 
 În primele trei sezoane au promovat **14 din 20** de cluburi cu cinci sarcini delegate staffului și **20 din 20** când un script a adaptat și tactica la fiecare adversar. Am urmărit aceleași 20 de starturi și pe piața BAL-06. Toate cele 60 de cariere au încheiat cinci sezoane, fără erori tehnice. Este un prim diagnostic pentru D5. Motorul, interfața și salvările rămân neschimbate.
