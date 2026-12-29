@@ -1776,3 +1776,32 @@ body.mf-manager-only #r23-panel .r24120-drawer .r2482-more{display:none!importan
 #r23-panel .mfw-rule3-custom>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
 #r23-panel .mfw-rule3-custom>summary::before{content:'▸';margin-inline-end:6px}
 #r23-panel .mfw-rule3-custom[open]>summary::before{content:'▾'}
+
+/* DEV-02 · One compact decision, with the reasoning available on demand. */
+html:root body.mf-manager-only #r23-panel #r24101-tools .mfw-dev02 {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:8px;
+  padding:12px; margin:0 0 12px; min-width:0; overflow-wrap:anywhere;
+  border:1px solid var(--mfw-uds-edge); border-radius:14px;
+  background:var(--mfw-uds-soft); color:var(--mfw-uds-text);
+}
+#r23-panel .mfw-dev02-title {
+  color:var(--mfw-uds-link); font-size:.8rem; font-weight:800;
+  letter-spacing:.08em; text-transform:uppercase;
+}
+#r23-panel .mfw-dev02-pick {display:grid;grid-template-columns:1fr auto;align-items:center}
+#r23-panel .mfw-dev02-pick details {display:contents}
+#r23-panel .mfw-dev02-pick details>div {grid-column:1/-1}
+#r23-panel .mfw-dev02 summary {cursor:pointer;font-weight:650}
+html:root body.mf-manager-only #r23-panel #r24101-tools .mfw-dev02-pick summary {
+  display:grid; place-items:center; width:38px; min-height:38px; padding:0;
+  color:var(--mfw-uds-link); border:1px solid var(--mfw-uds-divider); border-radius:50%;
+}
+#r23-panel .mfw-dev02 summary::-webkit-details-marker {display:none}
+#r23-panel .mfw-dev02-actions {display:flex;flex-wrap:wrap;gap:6px}
+html:root body.mf-manager-only #r23-panel #r24101-tools .mfw-dev02-actions button {
+  flex:1 1 5em; padding:6px; min-height:44px; min-width:0; width:auto;
+  font-size:.92rem; white-space:normal;
+}
+html:root body.mf-manager-only #r23-panel #r24101-tools .mfw-dev02-actions button[data-staff-mode=approve] {
+  background:var(--mfw-uds-accent)!important;color:var(--mfw-uds-on-accent)!important;
+}

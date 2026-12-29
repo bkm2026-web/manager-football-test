@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## DEV-02 · Test · r25.10.36-dev02
+
+[Recomandările staffului](docs/dev-02.md) sunt în carieră, în **Acasă → Staff**. Planul de start se poate delega separat de selecția titularilor și de asistentul live. Succesiunea DEV-01 rămâne un prototip. Urmează DEV-03 pentru campus și continuarea evaluării promovărilor.
+
 ## BAL-08 și DEV-01 · Evaluare și proiectare
 
 [Drumul din D5](https://bkm2026-web.github.io/manager-football-test/docs/drumul-din-d5.html) este o demonstrație interactivă separată de joc, cu promovări simulate și un exemplu de succesiune. Nu accesează salvările.

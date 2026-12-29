@@ -1,3 +1,7 @@
+## DEV-02 · Test
+
+[Verifică planul de start](docs/dev-02.md) în cariera clubului fondat. Comanda `management-tactics` trece prin sesiunea de carieră și verifică revizia. Decizia se consumă doar la startul etapei de campionat. Păstrează separat intervențiile live și cupele. În DEV-03 folosește costurile și termenele existente pentru proiectele campusului. La reluarea BAL-08 măsoară delegarea DEV-02 pe aceleași starturi cu celelalte scenarii.
+
 ## BAL-08 și DEV-01 · Test
 
 [Drumul din D5](https://bkm2026-web.github.io/manager-football-test/docs/drumul-din-d5.html) este o demonstrație interactivă separată de joc, cu promovări simulate și un exemplu de succesiune. Nu accesează salvările.

@@ -1,3 +1,7 @@
+## DEV-02 · Test · r25.10.36-dev02
+
+În [Staff](docs/dev-02.md), antrenorul propune o tactică în funcție de adversar, energia titularilor și specializare. Poți aproba sau refuza pentru o etapă ori delega planurile de campionat. În carierele compatibile, alegerea este opțională și poate schimba desfășurarea meciurilor. Fără o decizie, comportamentul rămâne același. Nu se convertesc salvările.
+
 ## BAL-08 și DEV-01 · Promovare și succesiune
 
 [Drumul din D5](https://bkm2026-web.github.io/manager-football-test/docs/drumul-din-d5.html) este o demonstrație interactivă separată de joc, cu promovări simulate și un exemplu de succesiune. Nu accesează salvările.
