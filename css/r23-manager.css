@@ -1805,3 +1805,70 @@ html:root body.mf-manager-only #r23-panel #r24101-tools .mfw-dev02-actions butto
 html:root body.mf-manager-only #r23-panel #r24101-tools .mfw-dev02-actions button[data-staff-mode=approve] {
   background:var(--mfw-uds-accent)!important;color:var(--mfw-uds-on-accent)!important;
 }
+
+/* DEV-03 · Club project comparison. Scoped outside the normal campus rail. */
+#r23-panel .r24112-dialog-head>[data-dev03-compare]{
+  margin-left:auto!important;width:auto!important;min-height:44px!important;flex:none!important;
+  padding:0 12px!important;color:var(--r2482-accent)!important;border:1px solid currentColor!important;
+}
+#r23-panel .r24112-dialog-head>[data-dev03-compare]+[data-mfw-brand]{display:none!important}
+#r23-panel #mfw-campus-impact>.r24112-dialog-content{
+  display:block!important;overflow:auto!important;padding:clamp(6px,1vw,18px)!important;
+}
+#r23-panel #mfw-campus-impact .mfw-dev03{
+  --gold:#f3ce7b;--stroke:#39594e;
+  max-width:1100px;margin:auto;color:#f0f7ef;
+  font:500 clamp(13px,1.1vw,17px)/1.32 system-ui,sans-serif;
+}
+#mfw-campus-impact .dev03-sites,#mfw-campus-impact .dev03-focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1vw,16px)}
+#r23-panel #mfw-campus-impact .dev03-sites button{
+  display:flex!important;align-items:center;justify-content:center;flex-direction:column;
+  border-radius:14px!important;padding:10px 4px!important;cursor:pointer;color:#f4faf5!important;
+  background:linear-gradient(165deg,#23493d,#12291f)!important;border:1px solid var(--stroke)!important;
+  font:700 1.06em/1.3 system-ui,sans-serif;text-align:center;min-width:0;
+}
+#r23-panel #mfw-campus-impact .dev03-sites button[aria-pressed=true]{
+  border-color:var(--gold)!important;box-shadow:inset 0 0 0 1px var(--gold)!important;color:var(--gold)!important;
+}
+#mfw-campus-impact .dev03-sites svg{width:88%;max-height:23vh;filter:drop-shadow(0 5px 5px #061d1e55)}
+#r23-panel #mfw-campus-impact .mfw-dev03 small{display:block;color:#b9d1c5;font:500 .92em/1.35 system-ui,sans-serif}
+#mfw-campus-impact .dev03-focus{grid-template-columns:1.55fr 1fr;margin-top:clamp(6px,1vw,16px);align-items:start}
+#mfw-campus-impact :is(.dev03-current,.dev03-project){
+  position:relative;display:grid;align-content:center;gap:12px;border-radius:14px;
+  padding:clamp(12px,1.5vw,26px);background:#17342b;border:1px solid var(--stroke);min-width:0;
+}
+#mfw-campus-impact .dev03-current{align-self:stretch}
+#mfw-campus-impact .dev03-metrics{display:flex;flex-wrap:wrap;gap:5px 22px;padding-right:36px}
+#mfw-campus-impact .dev03-metric b{font-size:1.3em;font-variant-numeric:tabular-nums}
+#mfw-campus-impact .dev03-metric b span{color:var(--gold)}
+#mfw-campus-impact .dev03-current strong{padding-right:28px}
+#r23-panel #mfw-campus-impact .dev03-current summary{
+  display:grid;place-items:center;position:absolute;top:6px;right:6px;min-width:44px;min-height:44px;
+  border:1px solid var(--stroke);border-radius:50%;color:var(--gold);cursor:pointer;list-style:none;font-weight:bold;
+}
+#mfw-campus-impact .dev03-current details:not([open]){height:0}
+#mfw-campus-impact .dev03-current details p{color:#dae9e1;white-space:pre-line;overflow-wrap:anywhere;line-height:1.5;margin:0 0 8px}
+#mfw-campus-impact .dev03-project progress{width:100%;height:7px;accent-color:var(--gold)}
+#r23-panel #mfw-campus-impact [data-dev03-open]{
+  color:#16271f!important;background:var(--gold)!important;min-height:44px;border:0;border-radius:10px;
+  font:750 1em/1.2 system-ui,sans-serif;cursor:pointer;
+}
+#r23-panel #mfw-campus-impact :is(button,summary):focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-height:530px){
+  #r23-panel #mfw-campus-impact .dev03-sites button{flex-direction:row;padding:5px!important;font-size:1em}
+  #mfw-campus-impact .dev03-sites svg{width:44%;max-height:21vh}
+  #mfw-campus-impact :is(.dev03-current,.dev03-project){padding:9px;gap:6px}
+  #mfw-campus-impact .dev03-metrics{gap:4px 12px}
+}
+@media (max-width:620px){
+  #mfw-campus-impact .dev03-focus{grid-template-columns:1fr}
+  #r23-panel #mfw-campus-impact .dev03-sites button{flex-direction:column}
+  #mfw-campus-impact .dev03-sites svg{width:88%}
+}
+#r23-panel #mfw-campus-impact [data-dev03-preview]{
+  margin-left:auto!important;width:auto!important;min-height:44px!important;flex:none!important;
+  padding:0 12px!important;border:1px solid currentColor!important;
+}
+#r23-panel #mfw-campus-impact [data-dev03-preview][aria-pressed=true]{color:#152e25!important;background:#f3ce7b!important}
+#r23-panel #mfw-campus-impact [data-dev03-preview]+[data-mfw-brand]{display:none!important}
+#r23-panel #mfw-campus-impact [data-dev03-preview][hidden]{display:none!important}

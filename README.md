@@ -1,5 +1,9 @@
 # Manager Football World · Test
 
+## DEV-03 · MFW RPG Campus
+
+În [jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-dev03), deschide **Acasă → Campus și stadion → Impact în lot**. Compară investițiile în academie, antrenament și recuperare. [Ghidul campusului](docs/dev-03.md).
+
 ## DEV-02 · MFW RPG Staff
 
 [Încearcă în jocul de Test](https://bkm2026-web.github.io/manager-football-test/) din **Acasă → Staff** înaintea unei etape de campionat. Apasă **?** pentru explicație, apoi aprobă, refuză sau deleagă planul de start. [Cum funcționează specialiștii și delegarea](docs/dev-02.md).

@@ -6,7 +6,7 @@ Punct de plecare — [BAL-07](bal-07.md), versiunea `r25.10.36-bal07`.
 
 Pornești cu un club dintr-o comună, alegi oamenii în care ai încredere și hotărăști ce construiești cu primii bani. Peste generații, un junior format de tine poate conduce echipa într-o finală continentală sau poate reveni ca antrenor la academia care l-a lansat.
 
-[BAL-08](bal-08.md) măsoară prima promovare din D5. [DEV-01](dev-01.md) definește progresul managerului și predarea clubului. [DEV-02](dev-02.md) aduce recomandările staffului în carierele compatibile pe Test. Urmează DEV-03 pentru campus și continuarea verificărilor BAL-08 în diviziile superioare.
+[BAL-08](bal-08.md) măsoară prima promovare din D5. [DEV-01](dev-01.md) definește progresul managerului și predarea clubului. [DEV-02](dev-02.md) aduce recomandările staffului în carierele compatibile pe Test. [DEV-03](dev-03.md) compară investițiile campusului. Urmează DEV-04 pentru stadion și continuarea verificărilor BAL-08 în diviziile superioare.
 
 ## Cele șase componente
 
@@ -55,7 +55,7 @@ Dacă juniorul pleacă, procentul la revânzare produce venit doar când are loc
 | --- | --- | --- |
 | DEV-01 | Definim progresul pe 50–100 de sezoane, competențele managerului, istoricul promisiunilor și ce moștenește succesorul. Separăm averea personală de bugetul clubului. | BAL-05–07 |
 | [DEV-02](dev-02.md) | Staff cu specializări, caracter, contracte și recomandări argumentate. Managerul poate aproba, refuza sau delega. | DEV-01 |
-| DEV-03 | Campus vizual cu academie, pregătire, recuperare și efecte măsurabile asupra lotului. | DEV-01, DEV-02 |
+| [DEV-03](dev-03.md) | Campus vizual cu academie, pregătire, recuperare și efecte măsurabile asupra lotului. | DEV-01, DEV-02 |
 | DEV-04 | Stadion cu extinderi, servicii, locuri pentru parteneri, încasări și întreținere. | DEV-03 |
 | DEV-05 | Suporteri locali, naționali și internaționali. Abonamente, fidelitate, transport, școli și parteneriate cu localitățile vecine. | DEV-04 |
 | DEV-06 | Unificăm proiectele existente. Fiecare are responsabil, cost, durată, condiții, risc, recepție și bilanț după primul sezon. | DEV-02–05 |

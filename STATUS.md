@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## DEV-03 · Test · r25.10.36-dev03
+
+[MFW RPG Campus](docs/dev-03.md) compară efectele academiei, bazei de antrenament și centrului medical în carierele cu proiecte și trei niveluri vizibile. Urmează DEV-04 pentru stadion. Evaluarea promovărilor BAL-08 rămâne deschisă.
+
 ## DEV-02 · Test · r25.10.36-dev02
 
 [Recomandările staffului](docs/dev-02.md) sunt în carieră, în **Acasă → Staff**. Planul de start se poate delega separat de selecția titularilor și de asistentul live. Succesiunea DEV-01 rămâne un prototip. Urmează DEV-03 pentru campus și continuarea evaluării promovărilor.

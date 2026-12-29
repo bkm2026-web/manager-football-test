@@ -1,3 +1,7 @@
+## DEV-03 · Test · r25.10.36-dev03
+
+[Impact în lot](docs/dev-03.md) arată cum se schimbă cele trei clădiri, care jucători pot progresa și cât durează recuperarea după o accidentare nouă. Poți deschide clădirea sau urmări proiectul deja plătit. Previzualizarea este gratuită. Regulile sportive, costurile și formatul salvărilor se păstrează.
+
 ## DEV-02 · Test · r25.10.36-dev02
 
 În [Staff](docs/dev-02.md), antrenorul propune o tactică în funcție de adversar, energia titularilor și specializare. Poți aproba sau refuza pentru o etapă ori delega planurile de campionat. În carierele compatibile, alegerea este opțională și poate schimba desfășurarea meciurilor. Fără o decizie, comportamentul rămâne același. Nu se convertesc salvările.

@@ -3647,6 +3647,55 @@ function cx3FinanceLedger(screen,s){
   root.requestAnimationFrame(()=>{if(list.isConnected)list.scrollTop=saved.rosterScroll||0;});return true;
  }
 
+// DEV-03 · Use the same comparison from a home recommendation or the whole map.
+function campusImpact(s,v,campus,dialogs){
+ const impact=root.MFWCampusImpact;
+ if(!impact?.supported(v))return;
+ const label=tr('Impact în lot','Squad impact');
+ let origin;
+ const makeButton=(owner,key)=>{
+  const head=owner.querySelector(':scope > .r24112-dialog-head'),b=document.createElement('button');
+  b.type='button';b.className='r23-btn';b.dataset.dev03Compare=key;b.textContent=label;
+  b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','mfw-campus-impact');
+  head.querySelector('h2').after(b);
+  b.addEventListener('click',()=>{
+   origin={owner,b};
+   impact.mount(host,impact.compare(s,v),key,{tr,esc,euro,tierText,open});
+   dialog._mfwOpen();
+  });
+  return b;
+ };
+ const host=document.createElement('div');host.className='mfw-dev03';host.dataset.mfwDensitySkip='';
+ const trigger=makeButton(campus,'map');
+ const dialog=compactDialog('club:impact','MFW RPG · Campus',[host],campus,trigger,false);
+ dialog.id='mfw-campus-impact';
+ const preview=document.createElement('button');
+ preview.type='button';preview.className='r23-btn';preview.dataset.dev03Preview='';
+ dialog.querySelector('header h2').after(preview);
+ for(const key of ['academy','training','medical','stadium','projects']){
+  const owner=dialogs.get(key==='projects'?'club:r259:projects':'club:facility:'+key);
+  if(owner)makeButton(owner,key);
+ }
+ dialog.addEventListener('close',()=>{
+  if(origin?.owner.open){
+   compactOpen=origin.owner.dataset.r24112Key;
+   origin.b.focus({preventScroll:true});
+  }
+ });
+ function open(key,paid){
+  const next=dialogs.get(paid?'club:r259:projects':'club:facility:'+key);
+  if(!next)return;
+  const previous=origin.owner;
+  origin=null;
+  dialog.close();
+  if(previous!==campus&&previous!==next)previous.close();
+  if(!next.open)next._mfwOpen();
+  compactOpen=next.dataset.r24112Key;
+  const target=paid?next.querySelector('[data-r259-project="'+v.advanced.projects.find(p=>p.target===key).id+'"]'):null;
+  if(target)target.scrollIntoView({block:'nearest'});
+  next.querySelector('header button')?.focus({preventScroll:true});
+ }
+}
 function nativeDetails(screen,s){if(!s)return;if(screen.dataset.r2482Screen==='club'){ax13Setup(screen,s);if(s.basicEdition===1){const academy=screen.querySelector('#r252-academy');if(academy){mountCompetitionSort(academy,{name:tr('Jucător / club','Player / club'),role:tr('Post','Position'),age:tr('Vârstă','Age'),ovr:'OVR',pot:tr('Potențial','Potential'),apps:tr('Meciuri disputate (M/MIN/G)','Appearances (P/MIN/G)'),gains:tr('Creșteri de atribute (Creșteri/XP)','Attribute gains (Gains/XP)'),focus:tr('Plan individual','Individual plan')});}}}if(screen.dataset.r2482Screen==='finance')cx3FinanceLedger(screen,s);if(screen.dataset.r2482Screen==='squad'){ax03SetupComparison(screen);ax04Setup(screen);}if(screen.dataset.r2482Screen==='market')ax05Setup(screen);
  const pitch=screen.querySelector('.r24120-pitch');
  if(pitch?.closest('dialog[data-mfw-match-prep]')&&matchPrepRoster(pitch,s)){}
@@ -3823,6 +3872,7 @@ function nativeDetails(screen,s){if(!s)return;if(screen.dataset.r2482Screen==='c
     side.append(facilities);
    }else side.append(facilities,...content.childNodes);
    layout.classList.add('mfw-cx3-campus');layout.append(map,side);content.append(layout);
+   campusImpact(s,view,dev,nativeDialogs);
   }
  }
 }
