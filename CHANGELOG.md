@@ -1,3 +1,7 @@
+## BAL-08b · Test · Analiza promovărilor
+
+[Drumul spre D1](docs/bal-08b.md) extinde simulările la zece sezoane și adaugă delegarea investițiilor în campus și în personal. Raportul separă promovările în termen, întârzierile, retrogradările și perioadele încă deschise. Verificarea financiară include ordinele executate la schimbarea anului. Regulile de joc, salvările și versiunea `r25.10.36-dev08` rămân neschimbate.
+
 ## DEV-08 · Test · r25.10.36-dev08
 
 [Dynasty](docs/dev-08.md) adaugă promisiuni personale și ale clubului, încrederea jucătorilor și academiei, presă locală și istoricul managerilor. Poți desemna un fost căpitan, un director sau un membru al familiei pentru sezonul următor.

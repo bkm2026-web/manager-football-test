@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-08b · Test · Raport de echilibrare
+
+[Drumul spre D1](docs/bal-08b.md) compară primele promovări, investițiile și rezultatele pe țări. [Raportul interactiv](https://bkm2026-web.github.io/manager-football-test/docs/promovari.html) se deschide separat de joc. Versiunea jocului rămâne `r25.10.36-dev08`.
+
 ## DEV-08 · Test · r25.10.36-dev08
 
 [Dynasty](docs/dev-08.md) leagă promisiunile de încredere, presă și memorie. Succesiunea opțională păstrează obligațiile clubului și separă rezultatele și reputația fiecărui manager. Evaluarea promovărilor BAL-08 rămâne deschisă. DEV-09 depinde de analiza premiilor externe din BAL-16.

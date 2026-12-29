@@ -1,5 +1,9 @@
 # Manager Football World · Test
 
+## BAL-08b · Drumul spre D1
+
+[Compară promovările pe Test](https://bkm2026-web.github.io/manager-football-test/docs/promovari.html) pentru România, Anglia, Brazilia și Gibraltar. Alege divizia și vezi cum evoluează același club cu staff, tactică adaptată sau investiții delegate. [Metodă și rezultate](docs/bal-08b.md).
+
 ## DEV-08 · MFW RPG Dynasty
 
 În [jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-dev08), intră în **Acasă → Agenda managerului → Dynasty**. Fă o promisiune, vezi reacția presei sau alege cine preia clubul în sezonul următor. [Ghidul DEV-08](docs/dev-08.md) explică responsabilitățile și istoricul fiecărui manager.

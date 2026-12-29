@@ -2,7 +2,7 @@
 
 ## Direcția curentă · MFW RPG · Football Dynasty
 
-[Deschide roadmapul RPG](mfw-rpg-roadmap.md) pentru cele șase componente, dependențele dintre etape și criteriile de evaluare. Punctul de plecare este [BAL-07](bal-07.md). Vezi [prima evaluare BAL-08](bal-08.md) și [DEV-01 pentru progresul carierei și succesiune](dev-01.md). [DEV-02](dev-02.md) adaugă planurile tactice ale staffului în joc. [DEV-03](dev-03.md) adaugă comparația vizuală a proiectelor campusului. [DEV-04](dev-04.md) adaugă stadionul și locurile pentru parteneri. [DEV-05](dev-05.md) introduce abonamentele și parteneriatele comunității. [DEV-06](dev-06.md) reunește proiectele și bilanțurile anuale. [DEV-07](dev-07.md) adaugă finanțarea proiectelor. [DEV-08](dev-08.md) adaugă relații, presă, memorie și succesiune. Continuăm măsurătorile de promovare BAL-08. DEV-09 depinde de BAL-16.
+[Deschide roadmapul RPG](mfw-rpg-roadmap.md) pentru cele șase componente, dependențele dintre etape și criteriile de evaluare. Punctul de plecare este [BAL-07](bal-07.md). Vezi [prima evaluare BAL-08](bal-08.md) și [DEV-01 pentru progresul carierei și succesiune](dev-01.md). [DEV-02](dev-02.md) adaugă planurile tactice ale staffului în joc. [DEV-03](dev-03.md) adaugă comparația vizuală a proiectelor campusului. [DEV-04](dev-04.md) adaugă stadionul și locurile pentru parteneri. [DEV-05](dev-05.md) introduce abonamentele și parteneriatele comunității. [DEV-06](dev-06.md) reunește proiectele și bilanțurile anuale. [DEV-07](dev-07.md) adaugă finanțarea proiectelor. [DEV-08](dev-08.md) adaugă relații, presă, memorie și succesiune. [BAL-08b](bal-08b.md) compară zece sezoane până la D1, inclusiv investițiile delegate. DEV-09 depinde de BAL-16.
 
 ## Istoric · R20 audit (8 decembrie 2026)
 

@@ -28,15 +28,20 @@ export function transfers(state, season, ids) {
 
 // A season change can pay the first periodic bill of the following year.
 // Other entries (including a day-one home gate) belong to their sporting year.
-export function managerLedger(financeState, season, from, until) {
+export function managerLedger(financeState, season, from, until, openingEntries) {
   const bill = new Set(['support','sponsorIncome','operations','wages']);
   const manager = {opening: financeState.openingCash, purchases: 0, sales: 0, wages: 0, prize: 0};
   let change = 0;
-  for (const e of financeState.entries) {
+  // Delegated projects can be signed inside the rollover command. When
+  // available, use the actual opening cursor, even for first-day transactions.
+  const snapshot = openingEntries !== undefined;
+  if (snapshot && (!Number.isSafeInteger(openingEntries) || openingEntries < 0 ||
+      openingEntries > financeState.entries.length)) throw Error('Registru inițial invalid');
+  for (const [i,e] of financeState.entries.entries()) {
     const periodic = bill.has(e.kind);
-    const before = periodic ? e.day < from : e.day <= (season - 1) * calendar.SEASON_DAYS;
+    const before = snapshot ? i < openingEntries : periodic ? e.day < from : e.day <= (season - 1) * calendar.SEASON_DAYS;
     if (before) manager.opening += e.amount;
-    else if (periodic ? e.day < until : e.day <= season * calendar.SEASON_DAYS) {
+    else if (snapshot || (periodic ? e.day < until : e.day <= season * calendar.SEASON_DAYS)) {
       change += e.amount;
       if (e.kind === 'transferPurchase') manager.purchases -= e.amount;
       if (e.kind === 'transferSale') manager.sales += e.amount;
@@ -50,7 +55,7 @@ export function managerLedger(financeState, season, from, until) {
 export const cashChange = c => c.income + c.sponsors + c.gate + c.prize + c.transfers
   - c.wages - c.operations - c.academy - c.campus;
 
-export function ledger(state, {archive, start, end, tier, powers}, next) {
+export function ledger(state, {archive, start, end, tier, powers, openingEntries}, next) {
   const {season, divisions} = archive;
   const ids = catalog.forCareer(state).find(c => c.code === state.country).divisions.flatMap(d => d.clubs.map(t => t.id));
   const order = new Map(ids.map((id, i) => [id, i]));
@@ -71,7 +76,7 @@ export function ledger(state, {archive, start, end, tier, powers}, next) {
     if (!Number.isFinite(xi)) throw Error('Lipsește valoarea primului 11 pentru ' + id);
     const row = {tier: d.tier, rank: index + 1, id, name, pts, xi};
     if (id === USER) {
-      const manager = managerLedger(state.finance, season, from, until);
+      const manager = managerLedger(state.finance, season, from, until, openingEntries);
       if (season === state.journey.season - 1 && manager.closing !== state.finance.balance)
         throw Error('Soldul clubului fondat nu corespunde registrului');
       return {...row, ...manager};

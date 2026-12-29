@@ -6,7 +6,7 @@ Punct de plecare — [BAL-07](bal-07.md), versiunea `r25.10.36-bal07`.
 
 Pornești cu un club dintr-o comună, alegi oamenii în care ai încredere și hotărăști ce construiești cu primii bani. Peste generații, un junior format de tine poate conduce echipa într-o finală continentală sau poate reveni ca antrenor la academia care l-a lansat.
 
-[BAL-08](bal-08.md) măsoară prima promovare din D5. [DEV-01](dev-01.md) definește progresul managerului și predarea clubului. [DEV-02](dev-02.md) aduce recomandările staffului în carierele compatibile pe Test. [DEV-03](dev-03.md) compară investițiile campusului. [DEV-04](dev-04.md) leagă locurile pentru parteneri de încasările stadionului. [DEV-05](dev-05.md) introduce abonamentele și parteneriatele comunității. [DEV-06](dev-06.md) reunește proiectele și bilanțurile anuale. [DEV-07](dev-07.md) adaugă finanțarea proiectelor. [DEV-08](dev-08.md) adaugă relații, presă, memorie și succesiune. Continuăm BAL-08 în diviziile superioare. Evaluarea DEV-09 depinde de BAL-16.
+[BAL-08](bal-08.md) măsoară prima promovare din D5. [DEV-01](dev-01.md) definește progresul managerului și predarea clubului. [DEV-02](dev-02.md) aduce recomandările staffului în carierele compatibile pe Test. [DEV-03](dev-03.md) compară investițiile campusului. [DEV-04](dev-04.md) leagă locurile pentru parteneri de încasările stadionului. [DEV-05](dev-05.md) introduce abonamentele și parteneriatele comunității. [DEV-06](dev-06.md) reunește proiectele și bilanțurile anuale. [DEV-07](dev-07.md) adaugă finanțarea proiectelor. [DEV-08](dev-08.md) adaugă relații, presă, memorie și succesiune. [BAL-08b](bal-08b.md) compară zece sezoane până la D1, inclusiv investițiile delegate. Evaluarea DEV-09 depinde de BAL-16.
 
 ## Cele șase componente
 

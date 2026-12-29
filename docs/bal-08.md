@@ -49,7 +49,7 @@ Fiecare celulă arată **promovări / retrogradări / perioade încă deschise**
 
 **Toate promovările din D2 au venit din Gibraltar.** Acolo, diferența dintre valoarea medie a primului 11 al cluburilor AI din D1 și cea din D5 la fondare este 20,01. În Brazilia este 34,85, în Anglia 35,92 și în România 37,37. În Gibraltar, toate cele cinci cluburi cu staff au promovat din D4 la prima încercare. În celelalte trei țări niciunul dintre cele zece cluburi cu staff care au jucat în D4 nu a promovat de acolo în timpul observației. Diferența de valoare între ligile țării este o posibilă explicație. Trebuie verificată alături de recrutare și bugete.
 
-**Ce urmează.** În DEV-02 propunem să testăm o recomandare tactică explicată de staff, cu alegere între acceptare, refuz și delegare. În BAL-08 extindem numărul de starturi și durata observației pentru D4, D3 și D2. Separăm testele cu investiții, adăugăm sesiuni manuale reale și verificăm cât de des se repetă parcursul din Gibraltar. Pentru BAL-09 avem nevoie de mai multe țări și de zece sezoane efective în D1. Nu impunem rezultate sau termene de promovare.
+**Continuarea pe Test.** [DEV-02](dev-02.md) a introdus recomandările tactice ale staffului. [BAL-08b](bal-08b.md) extinde măsurarea la zece sezoane, urmărește și D4, D3 și D2 și adaugă investițiile delegate. [Compară parcursurile pe Test](https://bkm2026-web.github.io/manager-football-test/docs/promovari.html). Rămân de urmărit carierele manuale reale și zece sezoane efective în D1 pentru BAL-09.
 
 ## Cum reproducem verificarea
 

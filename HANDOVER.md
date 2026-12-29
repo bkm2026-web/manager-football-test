@@ -1,3 +1,7 @@
+## BAL-08b · Test
+
+[Analiza promovărilor](docs/bal-08b.md) folosește profilurile `staff,adaptive,projects`. Pentru acest lot, `bal-progress-report.mjs` compară starturile din `runs`. Câmpul istoric `pairs` rămâne rezervat comparației cu BAL-06. La schimbarea anului, scriptul citește poziția din registru înaintea primei comenzi, ca să includă o investiție făcută în timpul tranziției o singură dată. Raportul HTML se regenerează numai din loturi complete. Nu schimba regulile pe baza mediilor cumulate între țări.
+
 ## DEV-08 · Test
 
 [Dynasty](docs/dev-08.md) folosește un jurnal opțional cu versiunea 1. Comenzile de promisiune, nominalizare și retragere verifică revizia. La schimbarea sezonului, închide angajamentele scadente înaintea predării. Separă istoricul persoanelor după sezonul de început, inclusiv în cupe și la calculul ofertelor. Schimbarea clubului în același mandat personal păstrează reputația. Acoperirea pe termen lung rămâne la DEV-11.
