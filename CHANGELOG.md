@@ -1,3 +1,9 @@
+## DEV-07 · Test · r25.10.36-dev07
+
+În [Proiecte](docs/dev-07.md) compari plata din buget, avansul de la sponsor și creditul pe 12 scadențe. Vezi efectul asupra soldului, salariilor și întreținerii înainte de confirmare. Finanțele reflectă reținerile din sponsorizări și ratele, inclusiv după trecerea în alt sezon.
+
+Carierele existente păstrează plata din buget și regulile inițiale până alegi o finanțare. Exportă o copie JSON înainte să confirmi primul avans sau credit. Din acel moment, încasările sau cheltuielile viitoare se modifică și versiunile anterioare nu mai pot deschide salvarea.
+
 ## DEV-06 · Test · r25.10.36-dev06
 
 [Proiecte](docs/dev-06.md) reunește investițiile în campus și personal. Poți vedea responsabilul, costul, soldul după comandă, termenul, riscurile și rezultatele primelor 365 de zile de la recepție. Istoricul se afișează și în carierele compatibile deja începute. Regulile de joc și formatul salvărilor rămân neschimbate.

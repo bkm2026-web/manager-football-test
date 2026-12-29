@@ -2057,3 +2057,34 @@ html:root body.mf-manager-only #r23-panel #r24101-tools .mfw-dev02-actions butto
  #r23-panel .mfw-portfolio>.r24112-dialog-content:has(>[data-cpx-receipt]){gap:2px!important;padding-block:0!important}
  #r23-panel .mfw-dev06 .dev06-sheet:has(.dev06-progress) .dev06-tools{order:-1}
 }
+
+/* DEV-07 · Financing choices in the project sheet */
+#r23-panel .mfw-dev06 .dev07-sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#r23-panel .mfw-dev06 .dev07-funding{color:var(--gold);font-weight:650}
+#r23-panel .mfw-dev06 .dev07-margin{color:#d8e9df}
+#r23-panel .mfw-dev06 .dev07-margin b{color:var(--mint)}
+#r23-panel .mfw-dev06 .dev07-margin [data-risk=true]{color:#ffb69e}
+#r23-panel .mfw-dev06 .dev06-sheet>*{flex-shrink:0}
+#r23-panel .mfw-dev06 .dev06-help>div{margin-bottom:6px}
+@media(max-height:500px){
+ #r23-panel .mfw-dev06 .dev06-sheet:has(.dev07-sources){gap:4px;padding:5px 7px}
+ #r23-panel .mfw-dev06 .dev06-sheet:has(.dev07-sources) .dev06-stats>div{padding-block:3px}
+ #r23-panel .mfw-dev06 .dev07-sources button{padding:4px!important}
+}
+@media(max-height:380px){
+ #r23-panel .mfw-dev06 .dev06-sheet:has(.dev07-sources){gap:2px;line-height:1.2;padding-block:3px}
+}
+@media(max-height:330px) and (min-width:620px){
+ #r23-panel .mfw-dev06 .dev06-sheet:has(.dev07-sources){
+  display:grid;grid-template-columns:minmax(0,1fr) 80px;column-gap:5px;grid-auto-rows:max-content
+ }
+ #r23-panel .mfw-dev06 .dev06-sheet:has(.dev07-sources)>*{grid-column:1}
+ #r23-panel .mfw-dev06 .dev06-sheet:has(.dev07-sources) .dev06-tools{grid-area:3/2/5/3;flex-direction:column;justify-content:center;gap:2px}
+ #r23-panel .mfw-dev06 .dev06-sheet:has(.dev07-sources) .dev06-tools button{max-width:100%;padding:4px!important;overflow-wrap:anywhere}
+ #r23-panel .mfw-dev06 .dev06-sheet:has(.dev07-sources) .dev06-stats{grid-template-columns:1fr 1fr 1.3fr}
+ #r23-panel .mfw-dev06 .dev06-sheet:has(.dev07-sources) :is(.dev06-heading,.dev06-meta,.dev07-funding,.dev07-margin,.dev06-help){grid-column:1/-1}
+}
+@media(max-height:330px) and (min-width:620px) and (max-width:720px){
+ #r23-panel .mfw-dev06 .dev06-grid{grid-template-columns:23% minmax(0,1fr)}
+ #r23-panel .mfw-dev06 .dev07-margin{letter-spacing:-.1px}
+}

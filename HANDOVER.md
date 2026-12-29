@@ -1,3 +1,7 @@
+## DEV-07 · Test
+
+[Finanțarea](docs/dev-07.md) trece prin comanda existentă `club-invest` cu sursă și revizie doar pentru avans și credit. În jurnal, `funding` v1 precedă proiectul și în registru încasarea precedă plata. Păstrează formulele v1 pentru reconstituirea salvărilor. Scadențele se refac din zile absolute. Operațiunile includ rata și sponsorizările sunt nete de rețineri. În DEV-08 verifică și predarea clubului cu obligații încă active.
+
 ## DEV-06 · Test
 
 [Proiecte](docs/dev-06.md) reconstituie istoricul complet din evenimentele clubului. Păstrează ordinea evenimentelor din aceeași zi și separarea între încasările din servicii și totalul biletelor. Comenzile existente rămân singura cale de plată și recepție. DEV-07 va trata finanțarea.

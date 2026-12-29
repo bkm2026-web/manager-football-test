@@ -1,5 +1,9 @@
 # Manager Football World · Test
 
+## DEV-07 · MFW RPG Finanțarea proiectelor
+
+Pe [Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-dev07), deschide **Acasă → Campus și stadion → Proiecte → Plan și bilanț → Planificare**. Compară bugetul, avansul de la sponsor și creditul. Vezi soldul imediat și banii rămași după salarii la următoarea scadență. [Ghidul DEV-07](docs/dev-07.md) explică ratele și compatibilitatea salvărilor.
+
 ## DEV-06 · MFW RPG Proiecte
 
 În [jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-dev06), deschide **Acasă → Campus și stadion → Proiecte**. Din registru, apasă **Plan și bilanț**. Compară ofertele, recepționează lucrările și urmărește rezultatele primului an. [Ghidul DEV-06](docs/dev-06.md) explică responsabilitățile și calculele.

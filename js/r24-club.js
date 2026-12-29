@@ -608,9 +608,47 @@ function sponsorTerms(s,year,plan,fans,reputation){
 function homeBonus(x,attendance,s){
  return x?.attendanceTarget?Math.round(x.attendanceCap*Math.min(1,attendance/x.attendanceTarget)):attendanceReceipt(attendance,s);
 }
+// DEV-07 v1 · One financing event immediately before its prepaid project.
+// Rates and amounts come from validated project costs and signed fixed fees.
+function schedule(source,day,amount,project){
+ const start=Math.floor(day/PERIOD),count=source==='credit'?12:Math.floor(yr(day)*B.SEASON_DAYS/PERIOD)-start;
+ const interest=source==='credit'?Math.ceil(amount*8/100):0;
+ return {source,day,amount,project,interest,total:amount+interest,count,first:(start+1)*PERIOD,last:(start+count)*PERIOD};
+}
+function fundingDue(q,d){
+ if(!q||d%PERIOD||d<q.first||d>q.last)return 0;
+ const n=1+(d-q.first)/PERIOD;
+ return Math.floor(q.total*n/q.count)-Math.floor(q.total*(n-1)/q.count);
+}
+function fundingLeft(q,day){
+ return q.total-Math.floor(q.total*Math.min(q.count,Math.max(0,Math.floor(day/PERIOD)-Math.floor(q.day/PERIOD)))/q.count);
+}
+function fundingSchedule(s){
+ const rows=[];
+ s.clubBasic?.events?.forEach((e,i)=>{if(e.kind==='funding')rows.push(schedule(e.source,e.day,e.amount,i+2));});
+ return rows;
+}
+function fundingOffer(source,day,cost,contract,rows){
+ if(source!=='sponsor'&&source!=='credit')return null;
+ const sponsor=source==='sponsor';
+ if(rows.some(q=>q.source===source&&(sponsor?yr(q.day)===yr(day):q.last>day)))return null;
+ const dues=Math.floor(yr(day)*B.SEASON_DAYS/PERIOD)-Math.floor(day/PERIOD);
+ const amount=sponsor?Math.min(Math.floor(cost/3),Math.floor((contract?.period||0)*dues/2)):Math.floor(cost/2);
+ return amount>0?schedule(source,day,amount):null;
+}
+function fundOrder(s,a,cost,day){
+ if(!Object.hasOwn(a,'funding')){if(cost>spendable(s))throw Error('budget');return;}
+ if(!stadiumPolicy(s)||a.revision!==s.rev||Object.keys(a).length!==4||
+    (s.coaching&&s.coaching.current?.club!==s.clubId))throw Error('clubBoundary');
+ const m=model(s),offer=fundingOffer(a.funding,day,cost,m.contracts.get(yr(day)),m.funding);
+ if(!offer)throw Error('clubBoundary');
+ if(cost-offer.amount>spendable(s))throw Error('budget');
+ s.clubBasic.events.push({kind:'funding',version:1,day,source:offer.source,amount:offer.amount});
+}
 function model(s,observe=false){const c=s.clubBasic;if(!c)return null;const ticket=ticketPrice(s),throughDay=B.clock(s).day,levels=initialLevels(),money=new Map(),contracts=new Map(),matches=new Map(),seasons=new Map(),projects=new Map(),pending=new Map(),appointments=new Map(),coachContracts=new Set(),medicalContracts=new Set();let coachPriority='balanced',fans=initialSupporters(c.openingTier),reputation=initialReputation(c.openingTier),lastAttendance=null,last=c.openingDay,idx=0,rule3Seen=false;
  // AX10 observation only: the existing replay is authoritative. Capture a bounded
  // home-match history and the opening-of-season (or first available) reference.
+ const funding=[];
  let fanYear=0,opening,benchmark,extraSeats=0,partnerRate=0,community;
  function evolve(e,year){
   const archive=s.journey?.history[year-1];
@@ -652,6 +690,15 @@ function model(s,observe=false){const c=s.clubBasic;if(!c)return null;const tick
   else if(e.kind==='staff-contract'){const medical=B.medicalContract(e),role=medical?'physio':'coach',signed=medical?medicalContracts:coachContracts,candidate=(medical?medicalCandidates(s,e.day):staffCandidates(s,e.day)).find(c=>c.id===e.id);if(!advanced||!s.worldEvolution||e.day<s.worldEvolution.openingDay||medical&&(!medicalBoundary(s)||e.day<s.finance.economyStartDay)||!levels[role]||!candidate||signed.has(year)||Object.keys(e).length!==Object.keys(candidate).length+2||Object.keys(candidate).some(k=>candidate[k]!==e[k]))fail();signed.add(year);add('club-invest:'+idx,e.day,'clubInvestment',-e.fee);}
   else if(e.kind==='staff-focus'){if(!advanced||!levels.coach||!priorities.includes(e.priority)||e.priority===coachPriority)fail();coachPriority=e.priority;}
   else if(e.kind==='investment'){const k=e.target;if(advanced||k==='services')fail();if(!Object.hasOwn(specs,k)||levels[k]>=specs[k].max||e.level!==levels[k]+1||e.cost!==price(k,levels,s))fail();levels[k]++;if(group(k)==='staff'&&!appointments.has(k))appointments.set(k,{day:e.day,id:idx});add('club-invest:'+idx,e.day,'clubInvestment',-e.cost);}
+  else if(e.kind==='funding'){
+   const next=c.events[idx];
+   if(!advanced||!stadiumPolicy(s)||e.day<s.finance.economyStartDay||Object.keys(e).length!==5||e.version!==1||
+      next?.kind!=='project'||next.day!==e.day||!Number.isSafeInteger(next.cost))fail();
+   const q=fundingOffer(e.source,e.day,next.cost,contracts.get(year),funding);
+   if(!q||q.amount!==e.amount)fail();
+   funding.push({...q,project:idx+1});
+   add('funding:'+(idx+1),e.day,e.source==='credit'?'projectCredit':'sponsorAdvance',q.amount);
+  }
   else if(e.kind==='community'){
    if(!advanced||!stadiumPolicy(s)||e.day<s.finance.economyStartDay||Object.keys(e).length!==5||e.version!==1||!validCommunity(e,community))fail();
    community={passes:e.passes,outreach:e.outreach,loyalty:community?.loyalty??0};
@@ -681,8 +728,11 @@ function model(s,observe=false){const c=s.clubBasic;if(!c)return null;const tick
   else fail();
   if(observation&&e.day<referenceDay){observation.reference.supporters=fans;observation.reference.reputation=reputation;}
  }
- for(let d=(Math.floor(c.openingDay/PERIOD)+1)*PERIOD;d<=throughDay;d+=PERIOD){const contract=contracts.get(yr(d));if(contract&&contract.day<d)add('club-sponsor:'+d,d,'sponsorIncome',contract.period);}
- return {levels,extraSeats,partnerRate,community,fans,reputation,lastAttendance,contracts,matches,seasons,money,projects,pending,appointments,coachPriority,...(observation?{observation}:{})};
+ for(let d=(Math.floor(c.openingDay/PERIOD)+1)*PERIOD;d<=throughDay;d+=PERIOD){const contract=contracts.get(yr(d));if(contract&&contract.day<d){
+  const advance=funding.find(q=>q.source==='sponsor'&&q.first<=d&&d<=q.last);
+  add('club-sponsor:'+d,d,'sponsorIncome',contract.period-fundingDue(advance,d));
+ }}
+ return {levels,extraSeats,partnerRate,community,funding,fans,reputation,lastAttendance,contracts,matches,seasons,money,projects,pending,appointments,coachPriority,...(observation?{observation}:{})};
 }
 // Current-career fallback is invoked only by a sporting command on its private state copy.
 function ensureSponsor(s){if(!attendanceBoundary(s)||!s.clubBasic)return false;const day=B.clock(s).day;if(model(s).contracts.has(yr(day)))return false;startCommercial(s);s.clubBasic.events.push({kind:'sponsor',day,plan:'local'});return true;}
@@ -704,7 +754,7 @@ function command(s,a){if(a.type==='club-advanced-enable'){enableAdvanced(s);retu
   if(m.pending.has('facility'))throw Error('clubProjectBusy');
   if(a.type==='club-invest'){
    if(capacity(m.levels,m.extraSeats)>=MAX_SEATS)throw Error('clubInvestment');
-   const cost=standCost(s);if(cost>spendable(s))throw Error('budget');
+   const cost=standCost(s);fundOrder(s,a,cost,day);
    startStadium(s);
    c.events.push({kind:'project',day,target:'stadium',level:5,cost,dueDay:day+90,ruleOf3:1,seats:BLOCK});return;
   }
@@ -712,9 +762,10 @@ function command(s,a){if(a.type==='club-advanced-enable'){enableAdvanced(s);retu
    c.events.push({kind:'downsizing',day,target:'stadium',level:5,ruleOf3:1,seats:-BLOCK});return;
   }
  }
- if(a.type==='club-invest'){const k=a.target;if(k==='services'){if(!servicesBoundary(s))throw Error('clubBoundary');c.levels.services??=0;}if(!Object.hasOwn(specs,k)||c.levels[k]>=specs[k].max)throw Error('clubInvestment');const three=tierDecision(s,k),to=nextLevel(k,c.levels[k],three),cost=upgradeCost(k,c.levels[k],to,s);if(cost>spendable(s))throw Error('budget');if(s.clubAdvanced){const m=model(s);if(m.pending.has(group(k)))throw Error('clubProjectBusy');
+ if(a.type==='club-invest'){const k=a.target;if(k==='services'){if(!servicesBoundary(s))throw Error('clubBoundary');c.levels.services??=0;}if(!Object.hasOwn(specs,k)||c.levels[k]>=specs[k].max)throw Error('clubInvestment');const three=tierDecision(s,k),to=nextLevel(k,c.levels[k],three),cost=upgradeCost(k,c.levels[k],to,s);if(s.clubAdvanced){const m=model(s);if(m.pending.has(group(k)))throw Error('clubProjectBusy');
+ fundOrder(s,a,cost,day);
  if(advancedMedical(k,to,s)&&c.medicalStart===undefined)c.medicalStart=c.events.length+1;
- c.events.push({kind:'project',day,target:k,level:to,cost,dueDay:day+upgradeDays(k,c.levels[k],to),...(three?{ruleOf3:1}:{})});}else{c.levels[k]++;c.events.push({kind:'investment',day,target:k,level:c.levels[k],cost});}}
+ c.events.push({kind:'project',day,target:k,level:to,cost,dueDay:day+upgradeDays(k,c.levels[k],to),...(three?{ruleOf3:1}:{})});}else{if(Object.hasOwn(a,'funding'))throw Error('clubBoundary');if(cost>spendable(s))throw Error('budget');c.levels[k]++;c.events.push({kind:'investment',day,target:k,level:c.levels[k],cost});}}
  else if(a.type==='club-complete'){if(!s.clubAdvanced)throw Error('clubBoundary');const p=model(s).projects.get(a.project);if(!p||p.completedDay!==null||day<p.dueDay)throw Error('clubProjectDue');c.levels[p.target]=p.level;c.events.push({kind:'completion',day,project:p.id,target:p.target,level:p.level,...(p.seats?{seats:p.seats}:{})});}
  else if(a.type==='club-downsize'){const k=a.target;if(k==='coach'&&c.levels.coach===1&&specialist(s)||k==='physio'&&c.levels.physio===1&&B.medicalSpecialist(s))throw Error('staffContractActive');if(!s.clubAdvanced||s.finance?.economyStartDay===undefined||!Object.hasOwn(specs,k)||!Number.isInteger(c.levels[k])||c.levels[k]<=specs[k].initial)throw Error('clubDownsize');const m=model(s);if(m.pending.has(group(k)))throw Error('clubProjectBusy');const three=tierDecision(s,k);c.levels[k]=lowerLevel(k,c.levels[k],three);c.events.push({kind:'downsizing',day,target:k,level:c.levels[k],...(three?{ruleOf3:1}:{})});}
  else if(a.type==='staff-contract'){const medical=typeof a.id==='string'&&a.id.startsWith('physio:');if(!s.worldEvolution||!s.clubAdvanced||(medical?!medicalBoundary(s)||!c.levels.physio||B.medicalSpecialist(s):!c.levels.coach||specialist(s)))throw Error('staffContractActive');const v=(medical?medicalCandidates(s,day):staffCandidates(s,day)).find(v=>v.id===a.id);if(!v)throw Error('staffCandidate');if(v.fee>spendable(s))throw Error('budget');c.events.push({kind:'staff-contract',day,...v});}
@@ -849,12 +900,13 @@ function commercialView(s,m,day,contract,nextCapacity){
  const league=B.calendar(s).filter(x=>x.competition==='league'&&x.fixture&&!x.result&&x.day>=day&&x.day<=end);
  const home=league.filter(x=>x.fixture.home===s.clubId).length,games=league.length,attendance=partnerGate(s,m.fans,capacity(m.levels,m.extraSeats),leagueTicket(s,s.tier),m.partnerRate,m.community).attendance;
  const plans=sponsorPlans(s).map(plan=>ECON.active(s)?sponsorTerms(s,year,plan,m.fans,m.reputation):offer(plan,m.reputation,s)),local=plans.find(x=>x.plan==='local');
- const compare=x=>{const perHome=x.plan==='attendance'?homeBonus(x,attendance,s):0,scenarioWins=Math.floor(games/2),floor=x.period*dues,example=floor+perHome*home+x.win*scenarioWins;
+ const advance=m.funding.find(q=>q.source==='sponsor'&&yr(q.day)===year);
+ const compare=x=>{const perHome=x.plan==='attendance'?homeBonus(x,attendance,s):0,scenarioWins=Math.floor(games/2),floor=x.period*dues-(x===contract&&advance?fundingLeft(advance,day):0),example=floor+perHome*home+x.win*scenarioWins;
   const gap=Math.max(0,(local.period-x.period)*dues),perEvent=perHome||x.win;
   return {floor,example,perHome,scenarioWins,breakEven:gap===0?0:perEvent?Math.ceil(gap/perEvent):null};
  };
  const received={fixed:0,bonus:0},revenue={tickets:0,services:0,total:0};
- for(const e of s.finance.entries)if(yr(e.day)===year){if(e.kind==='sponsorIncome')received.fixed+=e.amount;else if(e.kind==='sponsorWin'||e.kind==='sponsorAttendance')received.bonus+=e.amount;else if(e.kind==='gate')revenue.tickets+=e.amount;else if(e.kind==='matchdayIncome')revenue.services+=e.amount;}
+ for(const e of s.finance.entries)if(yr(e.day)===year){if(e.kind==='sponsorIncome'||e.kind==='sponsorAdvance')received.fixed+=e.amount;else if(e.kind==='sponsorWin'||e.kind==='sponsorAttendance')received.bonus+=e.amount;else if(e.kind==='gate')revenue.tickets+=e.amount;else if(e.kind==='matchdayIncome')revenue.services+=e.amount;}
  revenue.total=revenue.tickets+revenue.services+received.fixed+received.bonus;
  const next=nextCapacity===null?attendance:partnerGate(s,m.fans,nextCapacity,leagueTicket(s,s.tier),m.partnerRate,m.community).attendance;
  const medium=contract?.plan==='attendance'?contract:plans.find(x=>x.plan==='attendance');
@@ -865,5 +917,5 @@ function view(s){if(!s.clubBasic)return null;const m=model(s,attendanceBoundary(
  const ticket=leagueTicket(s,s.tier),expected=partnerGate(s,m.fans,capacity(m.levels,m.extraSeats),ticket,m.partnerRate,m.community);
  const projection=stadium.cost!==null?stadiumProjection(capacity(m.levels,m.extraSeats),m.fans,ticket,stadium.cost,nextCapacity,s,m.partnerRate,m.community):null;
  const commercial=attendanceBoundary(s)?commercialView(s,m,day,contract,nextCapacity):null;return {nextCapacity,...(m.community?{community:m.community}:{}),ruleOf3:ruleOf3Boundary(s),...(commercial?{commercial}:{}),advanced:advancedView(s,m,day),levels:{...m.levels},capacity:capacity(m.levels,m.extraSeats),supporters:m.fans,...(ECON.active(s)&&ruleOf3Boundary(s)?fanProfile(s.country,s.tier,m.fans,m.reputation):{}),...(stadiumPolicy(s)?{ticketBase:ticket,ticketUnit:expected.income/expected.attendance,...(m.partnerRate?{partnerRate:m.partnerRate}:{})}:{}),stadiumProjection:projection&&stadiumPolicy(s)?returnEstimate(s,projection,stadium,day):projection,reputation:m.reputation,lastAttendance:m.lastAttendance,...(servicesBoundary(s)?{services:servicesView(s,m,day)}:{}),canManage:mutable(s),canSignSponsor:sponsorMutable(s),investments:Object.keys(specs).filter(k=>k!=='services').map(k=>investmentView(s,m,k)),sponsor:contract?{...contract,expiresSeason:yr(day)}:null,sponsors:commercial?commercial.offers:sponsorPlans(s).map(plan=>offer(plan,m.reputation,s)),recentInvestments:c.events.filter(e=>e.kind==='investment').slice(-5).reverse(),trainingBonus:trainingPoints(s,m.levels.training)*10+m.levels.coach*10,injuryReduction:(m.levels.medical-1)+m.levels.physio*2,academyBonus:(m.levels.academy-1)*2,scoutingLevel:m.levels.scout};}
-return Object.freeze({VERSION,communityReport,partnerGate,stadiumTerms,matchAttendance,campusLevels,campusQuote,campusUpkeep,fanProfile,fanResult,sportingReputation,globalEconomy:ECON,academyCost,academyUpkeep,commercialBaseline,spendable,upkeepSchedule,pendingUpkeep,leagueTicket,trainingPolicy,trainingLimit,trainingPoints,facilityPreview,ticketRevenue,stadiumProjection,visibleLevel,ruleOf3Boundary,ruleOf3Edition,servicesEdition,serviceReceipt,attendanceEdition,attendanceBoundary,attendanceReceipt,ensureSponsor,advancedBoundary,coachRate,boundary,enable,command,advance,validate,finance,view});
+return Object.freeze({VERSION,fundingSchedule,fundingDue,fundingLeft,fundingOffer,communityReport,partnerGate,stadiumTerms,matchAttendance,campusLevels,campusQuote,campusUpkeep,fanProfile,fanResult,sportingReputation,globalEconomy:ECON,academyCost,academyUpkeep,commercialBaseline,spendable,upkeepSchedule,pendingUpkeep,leagueTicket,trainingPolicy,trainingLimit,trainingPoints,facilityPreview,ticketRevenue,stadiumProjection,visibleLevel,ruleOf3Boundary,ruleOf3Edition,servicesEdition,serviceReceipt,attendanceEdition,attendanceBoundary,attendanceReceipt,ensureSponsor,advancedBoundary,coachRate,boundary,enable,command,advance,validate,finance,view});
 });
