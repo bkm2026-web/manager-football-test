@@ -1,3 +1,7 @@
+## DEV-05 · Test · r25.10.36-dev05
+
+[Comunitate](docs/dev-05.md) arată de unde vin suporterii și cum se schimbă asistența, fidelitatea și încasările când alegi abonamente, transport sau școli. Carierele existente păstrează regulile anterioare până la confirmare. După activare, programul se aplică meciurilor viitoare acasă, inclusiv în cupe. Oprirea păstrează istoricul, iar fidelitatea scade treptat. Exportă o copie JSON înainte de activare pentru a putea reveni la o versiune anterioară.
+
 ## DEV-04 · Test · r25.10.36-dev04
 
 [Stadionul](docs/dev-04.md) arată ocuparea și efectul extinderilor și serviciilor asupra încasărilor și întreținerii. Rezervările pentru parteneri pornesc la 0%. După confirmare, partenerii cumpără până la 100 de locuri la jumătate din tariful mediu. La meciurile de acasă se pot schimba încasările din bilete, servicii și bonusul de audiență. Meciurile încheiate păstrează încasările originale. Carierele existente nu sunt convertite automat. Exportă o copie înainte de prima rezervare pentru a putea reveni la o versiune anterioară.

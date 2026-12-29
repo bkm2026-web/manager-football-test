@@ -3664,6 +3664,18 @@ function campusImpact(s,v,campus,dialogs){
   b.type='button';b.className='r23-btn';b.dataset.dev03Compare=key;b.textContent=label;
   b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','mfw-campus-impact');
   headerAction(head,b);
+  if(v.ticketBase!==undefined&&root.MFWCommunity){
+   const btn=document.createElement('button'),target=document.createElement('div');
+   btn.type='button';btn.className='r23-btn';btn.textContent=tr('Comunitate','Community');
+   btn.dataset.dev05Open=key;btn.setAttribute('aria-haspopup','dialog');b.after(btn);
+   target.className='mfw-dev05';target.dataset.mfwDensitySkip='';
+   const id='club:community:'+key;
+   const page=compactDialog(id,tr('MFW RPG · Comunitate','MFW RPG · Community'),[target],owner,btn,false);
+   page.classList.add('mfw-community');
+   const mount=()=>root.MFWCommunity.mount(target,s,v,{tr,esc,euro,commit});
+   if(compactOpen===id)mount();
+   btn.onclick=()=>{mount();page._mfwOpen();};
+  }
   b.addEventListener('click',()=>{
    origin={owner,b};
    impact.mount(host,impact.compare(s,v),key,{tr,esc,euro,tierText,open});
@@ -4134,6 +4146,7 @@ function decisionTitle(a){
  if(a.task==='contracts')return tr('Delegare contracte','Delegate contracts');
  if(a.type==='season')return tr('Începe sezonul ','Start season ')+(C.seasonNumber(current.state)+1);
  if(a.type==='club-invest')return tr('Investiție · ','Investment · ')+cpxFacilityName(a.target);
+ if(a.type==='club-community')return tr('Program pentru suporteri','Supporter programme');
  if(a.type==='club-partners')return tr('Locuri pentru parteneri','Partner seats');
  if(a.type==='club-sponsor')return tr('Contract de sponsorizare','Sponsorship contract');
  if(a.type==='club-complete')return tr('Finalizează proiectul','Complete project');

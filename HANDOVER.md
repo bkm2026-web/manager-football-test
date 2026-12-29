@@ -1,3 +1,7 @@
+## DEV-05 · Test
+
+[Comunitate](docs/dev-05.md) folosește `communityReport` și `partnerGate` pentru estimări și decontare. Comanda `club-community` verifică revizia și salvează doar alegerile. Asistența, fidelitatea și încasările se refac cronologic. Păstrează ordinea locurilor la modificările de stadion. DEV-06 va unifica proiectele și bilanțul lor.
+
 ## DEV-04 · Test
 
 [Stadionul](docs/dev-04.md) folosește `stadiumTerms` pentru estimări și `partnerGate` pentru locuri și bilete. Comanda `club-partners` este opțională și verifică revizia. Jurnalul se reia în ordine, iar registrul financiar înregistrează o singură încasare din bilete pe meci acasă. În DEV-05 păstrează separat cererea publicului, locurile deja rezervate și asistența finală. Verifică și scenariile cu tribune pline, cupe și bonus de audiență.

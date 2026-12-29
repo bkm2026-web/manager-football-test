@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## DEV-05 · Test · r25.10.36-dev05
+
+[Comunitatea](docs/dev-05.md) este disponibilă în campusul clubului fondat cu economie globală și proiecte active. Programele sunt opționale. Urmează DEV-06 pentru unificarea proiectelor, în paralel cu evaluarea promovărilor BAL-08.
+
 ## DEV-04 · Test · r25.10.36-dev04
 
 [Tribune, extindere și servicii](docs/dev-04.md) sunt disponibile în stadionul clubului fondat cu economie globală și proiecte. Locurile pentru parteneri se activează opțional. Urmează DEV-05 pentru comunitate și suporteri. Evaluarea promovărilor BAL-08 rămâne deschisă.

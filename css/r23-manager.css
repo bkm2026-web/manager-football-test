@@ -1808,7 +1808,7 @@ html:root body.mf-manager-only #r23-panel #r24101-tools .mfw-dev02-actions butto
 
 /* DEV-03 · Club project comparison. Scoped outside the normal campus rail. */
 #r23-panel .r24112-dialog-head>.mfw-campus-tools{margin-left:auto;display:inline-flex;flex:none}
-#r23-panel .r24112-dialog-head>.mfw-campus-tools [data-dev03-compare]{
+#r23-panel .r24112-dialog-head>.mfw-campus-tools :is([data-dev03-compare],[data-dev05-open]){
   margin-left:auto!important;width:auto!important;min-height:44px!important;flex:none!important;
   padding:0 12px!important;color:var(--r2482-accent)!important;border:1px solid currentColor!important;
 }
@@ -1932,4 +1932,65 @@ html:root body.mf-manager-only #r23-panel #r24101-tools .mfw-dev02-actions butto
 }
 @media (max-width:620px){
  #r23-panel .mfw-dev04 .dev04-body{grid-template-columns:1fr}
+}
+
+/* DEV-05 · Supporter programme */
+#r23-panel .r24112-dialog-head>.mfw-campus-tools{gap:6px}
+#r23-panel dialog.mfw-community>.r24112-dialog-content{
+ display:block!important;overflow:auto!important;padding:clamp(6px,1vw,18px)!important;
+}
+#r23-panel .mfw-dev05{
+ --gold:#f3ce7b;--stroke:#39594e;--pad:clamp(10px,1.5vw,24px);
+ max-width:1100px;margin:auto;color:#f0f7ef;
+ font:500 clamp(13px,1.15vw,18px)/1.35 system-ui,sans-serif;
+ font-variant-numeric:tabular-nums;
+}
+#r23-panel .mfw-dev05 .dev05-grid{display:grid;grid-template-columns:1fr 1.12fr;gap:12px}
+#r23-panel .mfw-dev05 :is(.dev05-base,.dev05-settings,.dev05-summary){
+ background:#102e26;border:1px solid var(--stroke);border-radius:16px;padding:var(--pad);
+}
+#r23-panel .mfw-dev05 .dev05-base{
+ display:grid;grid-template-columns:40% 1fr;align-items:center;gap:var(--pad);
+ background:radial-gradient(circle at 20% 30%,#225a46,#102e26 72%);
+}
+#r23-panel .mfw-dev05 .dev05-ring{display:grid;place-items:center;text-align:center;font-size:.92em}
+#r23-panel .mfw-dev05 .dev05-ring>*{grid-area:1/1}
+#r23-panel .mfw-dev05 .dev05-ring b{display:block;font-size:1.75em;line-height:1.15}
+#r23-panel .mfw-dev05 .dev05-ring svg{display:block;width:100%;height:clamp(96px,25vh,220px)}
+#r23-panel .mfw-dev05 .dev05-origin{display:flex;align-items:center;gap:6px;padding:.42em 0}
+#r23-panel .mfw-dev05 .dev05-origin:before{content:'';background:var(--group);width:.6em;height:.6em;border-radius:50%}
+#r23-panel .mfw-dev05 .dev05-origin b{margin-left:auto}
+#r23-panel .mfw-dev05 .dev05-progress{grid-column:1/-1}
+#r23-panel .mfw-dev05 .dev05-progress b{float:right;color:var(--gold)}
+#r23-panel .mfw-dev05 .dev05-progress div{height:6px;border-radius:6px;background:#446358;margin-top:6px}
+#r23-panel .mfw-dev05 .dev05-progress div div{background:var(--gold)}
+#r23-panel .mfw-dev05 .dev05-settings{display:grid;align-content:space-evenly;gap:var(--pad)}
+#r23-panel .mfw-dev05 .dev05-field>div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+#r23-panel .mfw-dev05 :is([data-dev05-choice],[data-dev05-apply]){
+ width:auto!important;min-width:0!important;min-height:44px!important;height:auto!important;margin:0!important;
+ color:#f0f7ef!important;background:#1a3e34!important;border:1px solid #54766b!important;
+ border-radius:10px!important;padding:6px!important;font:inherit!important;font-weight:700!important;
+}
+#r23-panel .mfw-dev05 [aria-pressed=true][data-dev05-choice]{background:#194e3f!important;color:#94f6c6!important;border-color:#78ddad!important}
+#r23-panel .mfw-dev05 .dev05-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+#r23-panel .mfw-dev05 .dev05-summary strong{font-size:1.08em;color:var(--gold)}
+#r23-panel .mfw-dev05 [data-dev05-apply]{flex:none;min-width:24%!important}
+#r23-panel .mfw-dev05 [data-dev05-apply]:enabled{color:#12291f!important;background:var(--gold)!important}
+#r23-panel .mfw-dev05 summary{padding:12px 4px;cursor:pointer;color:var(--gold);font-weight:bold;min-height:44px}
+#r23-panel .mfw-dev05 details p{margin:8px 0;color:#d4e5dc;line-height:1.45}
+@media(max-height:500px){
+ #r23-panel .mfw-dev05{--pad:7px}
+ #r23-panel .mfw-dev05 .dev05-grid{gap:6px}
+ #r23-panel .mfw-dev05 .dev05-summary{margin-top:6px}
+ #r23-panel .mfw-dev05 .dev05-field>div{margin-top:3px}
+ #r23-panel .mfw-dev05 .dev05-origin{padding:.25em 0}
+}
+@media(max-width:720px){
+ #r23-panel .r24112-dialog-head>.mfw-campus-tools button:is([data-dev03-compare],[data-dev05-open]){padding:0 6px!important;font-size:13px!important}
+ #r23-panel .mfw-dev05 .dev05-base{grid-template-columns:36% 1fr}
+ #r23-panel .mfw-dev05 .dev05-origin{gap:4px}
+}
+@media(max-width:570px){
+ #r23-panel .mfw-dev05 .dev05-grid{grid-template-columns:1fr}
+ #r23-panel .mfw-dev05 .dev05-summary{flex-direction:column;align-items:stretch}
 }
