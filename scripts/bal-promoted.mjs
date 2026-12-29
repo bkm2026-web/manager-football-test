@@ -8,7 +8,8 @@ import {annualEngine} from './bal-annual.mjs';
 const modes={team:[],campus:['campus'],staff:['staff'],both:['campus','staff']};
 
 export function opening(country,seed,current,play=annualEngine()){
-  let s=newCareer(seed,country,true,true,current);
+  // Pin the original pyramid so BAL-08c remains reproducible after BAL-08d.
+  let s=newCareer(seed,country,true,true,current,false);
   if (!!s.promotionPlanVersion!==current || s.tier!==5) throw Error('Profil invalid');
   for(const task of ['lineup','training','contracts','transfers','academy'])
     s=C.commandCurrent(s,{type:'management-delegate',task,...(task==='contracts'?{mode:'auto'}:{enabled:true})});

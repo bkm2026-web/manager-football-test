@@ -1,3 +1,9 @@
+## BAL-08d · Test
+
+[Recalibrarea](docs/bal-08d.md) se activează la fondare prin `leagueStrengthVersion: 1` și necesită `pyramidVersion: 1`. Catalogul păstrează separat cele două distribuții și varianta cu 19 cluburi automate în D5 pentru țara fondatoare. Modifică `scripts/catalog-pyramid.mjs` și regenerează catalogul cu `node scripts/catalog-pyramid.mjs`. Păstrează tabelele de capital și venituri ale PYR-01.
+
+Pentru simulările anterioare folosește `BAL_08C=1`. Experimentul `scripts/bal-promoted.mjs` fixează explicit vechea distribuție ca să izoleze efectul recrutării BAL-08c. Pentru teste manuale, fondează un club nou și păstrează separat copiile JSON existente.
+
 ## BAL-08c · Test
 
 [Recrutarea după promovare](docs/bal-08c.md) se activează la fondare prin `promotionPlanVersion: 1`, dependent de `retentionVersion: 1`. Restartul păstrează marcajul inițial. `promotionNeeds` compară posturile numai în sezonul următor unei promovări confirmate. `promotionAdvice` citește aceeași evaluare. La deficit de cel puțin șase puncte, `investmentPlan` poate întoarce `reinforce` pentru prima fereastră de transferuri. Nu modifică bugetul și nu blochează investițiile manuale.

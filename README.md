@@ -1,5 +1,9 @@
 # Manager Football World · Test
 
+## BAL-08d · Forța ligilor
+
+[Compară oricare două țări](https://bkm2026-web.github.io/manager-football-test/docs/forta-ligilor.html) înainte și după recalibrare. În [carierele noi de pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal08d), D2, D3 și D4 pornesc de la valori adaptate fiecărei țări. [Metodă și rezultate](docs/bal-08d.md).
+
 ## BAL-08c · Primul sezon după promovare
 
 Într-o carieră nouă de pe [Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal08c), deschide **Acasă → Staff** după promovare. Când există un punct slab important, „Ce post întăresc după promovare?” compară postul cu rivalii noii ligi. [Cum funcționează și ce am măsurat](docs/bal-08c.md).

@@ -11,10 +11,10 @@ export const C = (await import(pathToFileURL(resolve(ROOT, 'js/r23-career.js')).
 export const M = (await import(pathToFileURL(resolve(ROOT, 'js/r23-match.js')).href)).default;
 export const USER = 'r23:club';
 
-export const newCareer = (seed, country = 'ROU', recruitment = process.env.BAL_PYR01 !== '1', retention = process.env.BAL_06 !== '1', promotion = process.env.BAL_08B !== '1') => C.createCurrent({country, manager: 'QA', name: 'BAL QA', seed, color: '#15803d',
+export const newCareer = (seed, country = 'ROU', recruitment = process.env.BAL_PYR01 !== '1', retention = process.env.BAL_06 !== '1', promotion = process.env.BAL_08B !== '1', strength = promotion && retention && recruitment && process.env.BAL_08C !== '1') => C.createCurrent({country, manager: 'QA', name: 'BAL QA', seed, color: '#15803d',
   globalCapitalVersion: 1, globalEconomyVersion: 1, inauguralWorldVersion: 1, nationalBlockVersion: 5,
   // Same rule set as a career founded from the interface; BAL_LEGACY=1 measures the pre-BAL engine.
-  ...(process.env.BAL_LEGACY === '1' ? {} : {pyramidVersion: 1, ...(recruitment ? {recruitmentVersion: 1, ...(retention ? {retentionVersion: 1, ...(promotion ? {promotionPlanVersion: 1} : {})} : {})} : {}), clubAppealVersion: 1, tacticDepthVersion: 1, balanceCD: 1, tacticalContextVersion: 1})});
+  ...(process.env.BAL_LEGACY === '1' ? {} : {pyramidVersion: 1, ...(strength ? {leagueStrengthVersion: 1} : {}), ...(recruitment ? {recruitmentVersion: 1, ...(retention ? {retentionVersion: 1, ...(promotion ? {promotionPlanVersion: 1} : {})} : {})} : {}), clubAppealVersion: 1, tacticDepthVersion: 1, balanceCD: 1, tacticalContextVersion: 1})});
 
 // Average quality of a team's best eleven: the same yardstick the balance simulation used.
 export const power = t => {

@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 
 const marker = '/* PYR-01 · GeoNames CC BY 4.0 · see catalog/README.md */';
 function installPyramid(catalog, localities) {
-  const size = 20, tiers = 5, homes = new Map();
+  const size = 20, tiers = 5;
   const prefixes = ['FC', 'AFC', 'SC', 'AC', 'Sporting', 'United', 'Athletic', 'City', 'Real', 'Sport', 'Racing', 'AS', 'Olympic', 'Inter', 'Dynamo'];
   function build(country) {
     const places = localities[country.code], names = new Set();
@@ -41,12 +41,31 @@ function installPyramid(catalog, localities) {
     });
     return {...country, divisions};
   }
-  let full;
+  // BAL-08d. Keep the two endpoints and the spread inside each division.
+  // The D5 to D4 gap uses at most a third of the whole national range.
+  function rebalance(country) {
+    const means = country.divisions.map(d => d.clubs.reduce((sum,c) => sum+c.rating,0) / d.clubs.length);
+    const top = means[0], base = means[4];
+    const fourth = base + Math.min(7, (top-base)/3);
+    const step = (top-fourth)/3;
+    const divisions = country.divisions.map((d,i) => {
+      if (d.tier === 1 || d.tier === tiers) return d;
+      const shift = Math.round(fourth + (4-d.tier)*step - means[i]);
+      return {...d, clubs:d.clubs.map(c => ({...c,rating:c.rating+shift}))};
+    });
+    return {...country, divisions};
+  }
+  const profiles = new Map();
   // Share the 78 foreign pyramids. Only the founding country's last AI
   // roster has a vacant place. The normal creation path fills it with USER.
   catalog.forCareer = function(state) {
     if (state?.pyramidVersion !== 1) return catalog.countries;
-    if (!full) full = catalog.countries.map(build);
+    const revised = state.leagueStrengthVersion === 1;
+    if (!profiles.has(revised)) {
+      const all = catalog.countries.map(build);
+      profiles.set(revised, {full:revised ? all.map(rebalance) : all, homes:new Map()});
+    }
+    const {full,homes} = profiles.get(revised);
     const code = state.country;
     if (!code) return full;
     if (!homes.has(code)) {

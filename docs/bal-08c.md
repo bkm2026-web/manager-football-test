@@ -1,6 +1,6 @@
 # BAL-08c · Primul sezon după promovare
 
-[Test · r25.10.36-bal08c](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal08c) · [Analiza anterioară](bal-08b.md) · [Roadmap MFW RPG](mfw-rpg-roadmap.md)
+[Test · r25.10.36-bal08c](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal08c) · [Analiza anterioară](bal-08b.md) · [Roadmap MFW RPG](mfw-rpg-roadmap.md) · [Continuare în BAL-08d](bal-08d.md)
 
 Într-o carieră nouă, după promovare, deschide **Acasă → Staff → Ce post întăresc după promovare?**. Recomandarea apare când un post are un deficit de cel puțin șase puncte față de noua divizie. O poți consulta și când alegi singur transferurile.
 

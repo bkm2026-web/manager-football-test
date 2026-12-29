@@ -1,5 +1,11 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-08d · Test · r25.10.36-bal08d
+
+[Forța ligilor](docs/bal-08d.md) aplică aceeași formulă în toate cele 79 de țări. D4 este mai puternică în 19 țări, mai slabă în 49 și neschimbată în 11. [Comparația interactivă](https://bkm2026-web.github.io/manager-football-test/docs/forta-ligilor.html) citește valorile din catalogul jocului.
+
+În 18 perechi de cariere, 10 cluburi au promovat în D3 până la finalul sezonului cinci, față de 8 anterior. Testele tehnice au trecut. Rămân de verificat avantajul formației 4-5-1, deficitul formației 3-5-2 și mentalitatea echilibrată în [raportul tactic](docs/bal-08d.md#tactici).
+
 ## BAL-08c · Test · r25.10.36-bal08c
 
 [Primul sezon după promovare](docs/bal-08c.md) leagă transferurile delegate de nevoile lotului și de calendarul investițiilor. În 48 de comparații am observat 11 punctaje mai mari, 36 identice și unul mai mic. Toate promovările din D4 în D3 au rămas în Gibraltar. Urmează evaluarea diferențelor dintre ligi și sesiuni manuale.

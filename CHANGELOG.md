@@ -1,3 +1,9 @@
+## BAL-08d · Test · r25.10.36-bal08d
+
+[Forța ligilor](docs/bal-08d.md) redistribuie valoarea de start a cluburilor din D2, D3 și D4. În Gibraltar, diferența medie dintre D5 și D4 crește de la 4 la 7 puncte de valoare, iar în România scade de la 8,85 la 6,85. D1, D5, sumele inițiale, numele și identitatea echipelor rămân neschimbate.
+
+Regula se aplică numai carierelor noi. Poate modifica jucătorii disponibili pe piață, costurile salariale și parcursul sportiv. Salvările anterioare păstrează distribuția lor, inclusiv după import sau repornire. Promovarea depinde în continuare de clasament.
+
 ## BAL-08c · Test · r25.10.36-bal08c
 
 În [primul sezon după promovare](docs/bal-08c.md), stafful poate prioritiza întăririle pe posturile deficitare. Investițiile delegate pot aștepta prima sosire sau sfârșitul ferestrei inițiale. În Acasă → Staff poți deschide explicația și poți prelua deciziile manual.

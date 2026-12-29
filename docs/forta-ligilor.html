@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forța ligilor · MFW</title>
+<style>
+:root{color-scheme:dark;--text:#f4faf4;--sub:#b1cfc3;--line:#335349;--a:#ffda82;--b:#76e9bc;--deep:#07221c}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 70% 0%,#104335 0%,transparent 55%),#061d19;min-height:100vh;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,100%);margin:auto;padding:0 clamp(14px,3vw,34px) 25px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:65px;border-bottom:1px solid var(--line);font-size:14px}
+header b{font-weight:900;color:var(--a);font-size:20px;letter-spacing:-.7px;display:flex;align-items:center;gap:9px}
+header svg{width:28px;height:34px}
+a{color:var(--b);text-underline-offset:4px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(35px,5vw,56px);letter-spacing:-.05em;line-height:1.04;margin:7px 0}
+h2{font-size:21px;letter-spacing:-.03em;line-height:1.2}
+p,small,footer,summary,label,.legend{color:var(--sub)}
+footer,small,label,summary,.legend{font-size:14px}
+.kicker{font-weight:750;color:var(--b);font-size:12px;text-transform:uppercase;letter-spacing:.14em}
+.intro{padding:27px 0 23px}
+nav{display:flex;background:#051a17;border-radius:12px;gap:2px;padding:4px}
+button,select{cursor:pointer;min-height:44px;background:#10362e;color:inherit;font:inherit;font-size:15px;font-weight:650;min-width:0;border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+nav button{background:transparent;border-color:transparent;flex:1}
+button:hover,select:hover{border-color:var(--b)}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+button[aria-pressed=true]{background:var(--a);color:var(--deep)}
+.picks,.grid,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.picks{margin-bottom:20px}
+select{display:block;width:100%;margin-top:5px;font-size:16px;color:var(--text)}
+.first{color:var(--a)}.second{color:var(--b)}
+label{font-weight:700}
+mark{background:currentColor;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;color:inherit}
+.grid{grid-template-columns:1.35fr 1fr}
+section{min-width:0;background:#0d3029;border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2.4vw,25px)}
+#graph{width:100%;height:auto;display:block;margin:18px 0 6px}
+#graph text{font:500 15px system-ui;fill:var(--sub)}
+#graph text.active{fill:var(--text);font-weight:bold}
+#graph .axis{stroke:var(--line)}
+#levels{margin:18px 0}
+#levels button{padding:6px 0;font-size:14px}
+.metrics{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:16px;gap:10px}
+.metrics b{display:block;font-size:30px;letter-spacing:-.04em}
+.metrics span{font-size:14px}
+.metrics p{font-size:13px}
+#diff{font-size:15px}
+details{border-top:1px solid var(--line);margin-top:18px}
+summary{cursor:pointer;padding:12px 0 0;min-height:44px;color:var(--a);font-weight:600}
+details p{font-size:14px;margin-top:8px}
+table{width:100%;font-size:14px;border-collapse:collapse;text-align:right}
+td,th{padding:10px 0;border-bottom:1px solid var(--line)}
+th{font-weight:570;color:var(--sub)}
+th:first-child{text-align:left}
+tbody tr:last-child>*{border-bottom:0}
+footer{padding-top:18px;flex-wrap:wrap}
+@media(max-width:850px){.grid{grid-template-columns:1fr}#graph{max-width:530px;margin:auto}.intro{align-items:flex-start;flex-direction:column}.intro nav{align-self:stretch}.picks{gap:9px}.intro{padding:17px 0 14px}header{height:55px}.intro p{font-size:14px}h2{font-size:19px}.grid{gap:12px}#levels{margin:13px 0}}
+@media(max-width:460px){#plot{padding:14px 6px}#plot h2,#plot small{display:block;margin:0 8px}#plot h2{margin-bottom:6px}select{font-size:14px;padding:6px}label{font-size:13px}#levels button{font-size:13px}#graph text{font-size:18px}#graph{margin:5px 0}footer{font-size:13px}}
+@media(max-width:360px){.picks{grid-template-columns:1fr}label{display:flex;align-items:center;gap:5px}select{width:0;flex:1;margin:0}#levels button{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><b><svg viewBox="0 0 36 42" aria-hidden="true"><path fill="currentColor" d="M18 1 34 7v14Q34 32 18 41 2 32 2 21V7Z"/><path fill="#0b3328" d="M7 25V11h4l7 8 7-8h4v14h-5v-6l-6 7-6-7v6Z"/></svg>MFW</b><a href="../?v=r25.10.36-bal08d">Deschide jocul →</a></header>
+<div class="intro row">
+<div><div class="kicker">BAL-08d · Test</div><h1>Forța ligilor</h1><p>79 de țări · 5 divizii · 20 de cluburi în fiecare</p></div>
+<nav aria-label="Versiunea catalogului" id="version"><button value="old">Înainte</button><button value="new">Acum</button></nav>
+</div>
+<div class="picks">
+<label class="first"><mark></mark>Prima țară<select id="first"></select></label>
+<label class="second"><mark></mark>A doua țară<select id="second"></select></label>
+</div>
+<div class="grid">
+<section id="plot"><h2>De la D5 la D1</h2>
+<svg id="graph" viewBox="0 0 500 252" aria-hidden="true"></svg>
+<small>Fiecare punct arată valoarea medie a cluburilor din catalog la începutul carierei.</small>
+</section>
+<section>
+<h2>Cât de mare este saltul?</h2>
+<nav aria-label="Promovarea urmărită" id="levels">
+<button value="5">D5 → D4</button><button value="4">D4 → D3</button><button value="3">D3 → D2</button><button value="2">D2 → D1</button>
+</nav>
+<div id="summary" aria-live="polite"></div>
+<details><summary>Ce înseamnă valorile?</summary>
+<p>Comparăm cele 20 de locuri din fiecare divizie înainte ca echipa managerului să ocupe un loc în D5. Valoarea unui club servește la generarea fotbaliștilor. Primul 11 poate avea altă valoare, în funcție de lot și de formația aleasă.</p>
+<p>Diferența dintre ligi este un reper pentru dificultatea promovării. Rezultatele depind și de transferuri, de tactică și de adversari. Nicio echipă nu primește automat puncte în clasament.</p>
+<p>„Acum” arată carierele fondate cu BAL-08d. „Înainte” arată distribuția inițială din BAL-08c. Salvările vechi păstrează regulile lor.</p>
+</details>
+</section></div>
+<details id="numbers"><summary>Toate valorile pe divizii</summary><div id="rows"></div></details>
+<footer><span>MFW · Raport de echilibrare</span><a href="promovari.html">Simulările anterioare din BAL-08b →</a></footer>
+<noscript>Activează JavaScript pentru a compara ligile.</noscript>
+</main>
+<script src="../js/r23-catalog.js?v=r25.10.36-bal08d"></script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('ro-RO',{maximumFractionDigits:2});
+const params=new URLSearchParams(location.search);
+const catalog=window.MFR23Catalog;
+const index=state=>new Map(catalog.forCareer(state).map(c=>[c.code,c.divisions.map(d=>d.clubs.reduce((s,t)=>s+t.rating,0)/d.clubs.length).reverse()]));
+const versions={old:index({pyramidVersion:1}),new:index({pyramidVersion:1,leagueStrengthVersion:1})};
+const countries=[...catalog.countries].sort((a,b)=>a.name.localeCompare(b.name,'ro'));
+for(const [id,defaultCode] of [['first','ROU'],['second','GIB']]){
+ const query=params.get(id);
+ for(const c of countries)el(id).add(new Option(c.name,c.code));
+ el(id).value=versions.new.has(query)?query:defaultCode;
+ el(id).onchange=render;
+}
+let version='new',tier=5;
+for(const group of ['version','levels']){
+ for(const button of el(group).children)button.onclick=()=>{
+  if(group==='version')version=button.value;
+  else tier=Number(button.value);
+  render();
+ };
+}
+function render(){
+ const sel=['first','second'].map(id=>el(id));
+ const names=sel.map(s=>s.selectedOptions[0].textContent);
+ const ratings=sel.map(s=>versions[version].get(s.value));
+ const start=5-tier;
+ for(const id of ['version','levels'])for(const b of el(id).children)
+   b.setAttribute('aria-pressed',String(b.value===(id==='version'?version:String(tier))));
+ const x=i=>48+104*i,y=n=>215-2.7*(n-20);
+ const colors=['var(--a)','var(--b)'];
+ const grid=[20,40,60,80].map(n=>'<path class="axis" d="M36 '+y(n)+'H480"/><text x="30" text-anchor="end" y="'+(y(n)+5)+'">'+n+'</text>').join('');
+ const paths=ratings.map((series,j)=>{
+  const points=series.map((n,i)=>x(i)+','+y(n)).join(' ');
+  return '<polyline fill="none" stroke="'+colors[j]+'" stroke-width="4" '+(j?'stroke-dasharray="8 6"':'')+' points="'+points+'"/>'+
+    series.map((n,i)=>'<circle cx="'+x(i)+'" cy="'+y(n)+'" r="'+(i===start||i===start+1?7:4)+'" fill="'+colors[j]+'" stroke="#0d3029" stroke-width="2"/>').join('');
+ }).join('');
+ const axis=ratings[0].map((n,i)=>'<text class="'+(i===start||i===start+1?'active':'')+'" x="'+x(i)+'" y="242" text-anchor="middle">D'+(5-i)+'</text>').join('');
+ el('graph').innerHTML='<rect rx="12" x="'+(x(start)-12)+'" y="12" width="128" height="210" fill="#ffffff0b"/>'+grid+paths+axis;
+ const gap=series=>series[start+1]-series[start];
+ const shifts=ratings.map(gap);
+ const delta=Math.abs(shifts[0]-shifts[1]);
+ const larger=shifts[0]>shifts[1]?0:1;
+ const description=delta<.001?'Saltul este egal în cele două selecții.':'În '+names[larger]+', diferența dintre ligi este cu '+fmt(delta)+' mai mare decât în '+names[1-larger]+'.';
+ el('summary').innerHTML='<div class="metrics">'+ratings.map((r,j)=>'<div class="'+(j?'second':'first')+'"><span>'+names[j]+'</span><b>+'+fmt(shifts[j])+'</b><p>'+fmt(r[start])+' → '+fmt(r[start+1])+'</p></div>').join('')+'</div><p id="diff">'+description+'</p>';
+ el('rows').innerHTML='<table><thead><tr><th>Ligă</th><th class="first">'+names[0]+'</th><th class="second">'+names[1]+'</th></tr></thead><tbody>'+ratings[0].map((v,i)=>'<tr><th>D'+(5-i)+'</th><td>'+fmt(v)+'</td><td>'+fmt(ratings[1][i])+'</td></tr>').join('')+'</tbody></table>';
+}
+render();
+</script>
+</body>
+</html>
