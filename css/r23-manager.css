@@ -2088,3 +2088,38 @@ html:root body.mf-manager-only #r23-panel #r24101-tools .mfw-dev02-actions butto
  #r23-panel .mfw-dev06 .dev06-grid{grid-template-columns:23% minmax(0,1fr)}
  #r23-panel .mfw-dev06 .dev07-margin{letter-spacing:-.1px}
 }
+
+/* DEV-08 · MFW RPG Dynasty */
+#r23-panel .mfw-jobs.dev08{grid-template-columns:clamp(116px,19%,220px) minmax(0,1fr);gap:6px;padding:6px;box-sizing:border-box}
+#r23-panel .dev08 header{flex-wrap:nowrap}
+#r23-panel .dev08 header b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:38%}
+#r23-panel .dev08 nav{display:flex;flex-direction:column;overflow:auto;gap:4px;min-height:0}
+#r23-panel .mfw-jobs.dev08 .r23-btn{min-height:44px!important;margin:0!important;padding:5px 8px!important;white-space:normal;overflow-wrap:anywhere}
+#r23-panel .dev08 nav [aria-pressed=true]{color:var(--mint)!important;background:#204e42!important;border-color:var(--mint)!important}
+#r23-panel .dev08 .dev08-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+#r23-panel .dev08-pair section{display:flex;flex-direction:column;position:relative;gap:9px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0;overflow-wrap:anywhere}
+#r23-panel .dev08-pair section>strong{color:var(--mint);font-size:1.04em}
+#r23-panel .dev08-pair section:has(.dev08-hint)>strong{padding-right:34px;min-height:34px}
+#r23-panel .dev08-pair label{display:grid;gap:4px;min-width:0}
+#r23-panel .dev08-pair :is(input,select){min-width:0;width:100%;height:44px;box-sizing:border-box;font:inherit;color:#f2f7f4;background:#0f3027;border:1px solid #58776d;border-radius:8px;padding:5px}
+#r23-panel .dev08 article{padding-top:7px;border-top:1px solid var(--line)}
+#r23-panel .dev08 p{margin:0;line-height:1.4}
+#r23-panel .dev08 article p{color:var(--muted);font-size:.94em}
+#r23-panel .dev08 summary{padding:9px 0;cursor:pointer}
+#r23-panel .dev08-hint:not([open]){height:0;margin-top:-9px}
+#r23-panel .dev08 .dev08-hint summary{position:absolute;top:5px;right:5px;display:grid;place-items:center;list-style:none;padding:0;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);color:var(--gold);font-weight:bold}
+@media(max-height:500px){
+ #r23-panel .mfw-jobs.dev08{font-size:13px;gap:4px;padding:3px}
+ #r23-panel .mfw-jobs.dev08>.r23-card{padding:5px!important}
+ #r23-panel .dev08 .dev08-pair{gap:5px}
+ #r23-panel .dev08-pair section{gap:6px;padding:8px}
+ #r23-panel .dev08-hint:not([open]){margin-top:-6px}
+}
+@media(max-width:579px){
+ #r23-panel .dev08 .dev08-pair{grid-template-columns:1fr}
+}
+@media(max-height:330px) and (min-width:580px){
+ #r23-panel .dev08[data-dev08=next] .dev08-pair section{gap:4px;padding-block:5px}
+ #r23-panel .dev08[data-dev08=next] .dev08-pair label{grid-template-columns:30% minmax(0,1fr);align-items:center}
+ #r23-panel .dev08[data-dev08=next] .dev08-hint:not([open]){margin-top:-4px}
+}

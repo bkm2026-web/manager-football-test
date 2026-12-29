@@ -2,7 +2,7 @@
 
 [Încearcă demonstrația pe site-ul de test](https://bkm2026-web.github.io/manager-football-test/docs/drumul-din-d5.html)
 
-**Specificație pentru Test și exemplu executabil.** [Roadmap](mfw-rpg-roadmap.md) · [Experimentul de promovare](bal-08.md). Succesiunea nu este activă în joc. Exemplul folosește date inventate și nu citește salvări.
+**Specificație pentru Test și exemplu executabil.** [Roadmap](mfw-rpg-roadmap.md) · [Experimentul de promovare](bal-08.md). Succesiunea este disponibilă în joc de la [DEV-08](dev-08.md). Regulile prototipului de mai jos descriu propunerea inițială. Exemplul folosește date inventate și nu citește salvări.
 
 ## Un sezon în care ai terminat pe locul trei
 
@@ -64,5 +64,5 @@ node --test tests/free-dev01.test.mjs
 
 - **DEV-02** preia prima recomandare a staffului. Trebuie să putem reproduce motivul, alternativele, decizia, autorul și rezultatul fără a condiționa promovarea de acceptare.
 - **DEV-03–07** leagă proiectele de registrele existente. Fiecare efect economic se contabilizează o singură dată. Urmărim separat efectul încasărilor și cel al performanței sportive.
-- **DEV-08** separă în [profilul existent](../js/r23-career.js) istoricul clubului, mandatele persoanei și schimbările de club ale aceleiași persoane. Testăm că un succesor nu primește reputația cumulată a predecesorilor. Stabilim atunci ce se întâmplă dacă un junior pleacă sau se accidentează înainte de termen și cum se atribuie responsabilitatea pentru un mandat parțial.
+- **DEV-08** separă în [profilul existent](../js/r23-career.js) istoricul clubului, mandatele persoanei și schimbările de club ale aceleiași persoane. [Regulile din joc](dev-08.md) explică reputația succesorului, transferul, accidentarea și responsabilitatea în cazul unui mandat parțial.
 - **Înainte de activare** verificăm salvarea, reluarea offline, exportul și importul, inclusiv o carieră veche. Fără marcaj nou, istoricul existent rămâne intact și nu inventăm promisiuni retroactive. Exemplul de aici nu stabilește formatul salvărilor.

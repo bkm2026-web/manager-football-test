@@ -1,3 +1,7 @@
+## DEV-08 · Test
+
+[Dynasty](docs/dev-08.md) folosește un jurnal opțional cu versiunea 1. Comenzile de promisiune, nominalizare și retragere verifică revizia. La schimbarea sezonului, închide angajamentele scadente înaintea predării. Separă istoricul persoanelor după sezonul de început, inclusiv în cupe și la calculul ofertelor. Schimbarea clubului în același mandat personal păstrează reputația. Acoperirea pe termen lung rămâne la DEV-11.
+
 ## DEV-07 · Test
 
 [Finanțarea](docs/dev-07.md) trece prin comanda existentă `club-invest` cu sursă și revizie doar pentru avans și credit. În jurnal, `funding` v1 precedă proiectul și în registru încasarea precedă plata. Păstrează formulele v1 pentru reconstituirea salvărilor. Scadențele se refac din zile absolute. Operațiunile includ rata și sponsorizările sunt nete de rețineri. În DEV-08 verifică și predarea clubului cu obligații încă active.

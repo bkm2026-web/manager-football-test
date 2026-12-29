@@ -1,3 +1,9 @@
+## DEV-08 · Test · r25.10.36-dev08
+
+[Dynasty](docs/dev-08.md) adaugă promisiuni personale și ale clubului, încrederea jucătorilor și academiei, presă locală și istoricul managerilor. Poți desemna un fost căpitan, un director sau un membru al familiei pentru sezonul următor.
+
+Carierele existente păstrează regulile actuale până la prima decizie explicită. După predare, noua persoană pornește cu 15/100 reputație și propriul palmares pentru ofertele de contract. Finanțarea, proiectele și angajamentele clubului continuă. Exportă o copie JSON înainte de activare. Versiunile anterioare nu gestionează succesiunea.
+
 ## DEV-07 · Test · r25.10.36-dev07
 
 În [Proiecte](docs/dev-07.md) compari plata din buget, avansul de la sponsor și creditul pe 12 scadențe. Vezi efectul asupra soldului, salariilor și întreținerii înainte de confirmare. Finanțele reflectă reținerile din sponsorizări și ratele, inclusiv după trecerea în alt sezon.

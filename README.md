@@ -1,5 +1,9 @@
 # Manager Football World · Test
 
+## DEV-08 · MFW RPG Dynasty
+
+În [jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-dev08), intră în **Acasă → Agenda managerului → Dynasty**. Fă o promisiune, vezi reacția presei sau alege cine preia clubul în sezonul următor. [Ghidul DEV-08](docs/dev-08.md) explică responsabilitățile și istoricul fiecărui manager.
+
 ## DEV-07 · MFW RPG Finanțarea proiectelor
 
 Pe [Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-dev07), deschide **Acasă → Campus și stadion → Proiecte → Plan și bilanț → Planificare**. Compară bugetul, avansul de la sponsor și creditul. Vezi soldul imediat și banii rămași după salarii la următoarea scadență. [Ghidul DEV-07](docs/dev-07.md) explică ratele și compatibilitatea salvărilor.

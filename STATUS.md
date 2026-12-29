@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## DEV-08 · Test · r25.10.36-dev08
+
+[Dynasty](docs/dev-08.md) leagă promisiunile de încredere, presă și memorie. Succesiunea opțională păstrează obligațiile clubului și separă rezultatele și reputația fiecărui manager. Evaluarea promovărilor BAL-08 rămâne deschisă. DEV-09 depinde de analiza premiilor externe din BAL-16.
+
 ## DEV-07 · Test · r25.10.36-dev07
 
 [Finanțarea proiectelor](docs/dev-07.md) adaugă avansul din contract și creditul opțional. Parametrii rămân în evaluare pe Test. Urmează DEV-08 pentru relații, presă, memorie și succesiune. Continuă verificările BAL-08.

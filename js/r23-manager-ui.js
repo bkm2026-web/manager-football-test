@@ -2882,6 +2882,12 @@ function immersionNews(s,growth=C.clubJourney(s)){
   const record=best?' · '+tr('Record sezoane încheiate','Completed-season best')+': '+(best.points/best.played).toFixed(2)+' '+tr('pct/meci','pts/match')+' (S'+best.season+')':'';
   items.push({kind:'milestone',group:'club',title:tr('Reperele clubului','Club milestones'),headline:growthMilestoneLabel(s,m),detail:tr('Promovări','Promotions')+' '+growth.promotions+' · '+tr('Titluri','Titles')+' '+growth.titles+' · '+tr('Cupe','Cups')+' '+growth.cups+record,source:m.kind,attrs:`data-news-season="${m.season}"`+(best?` data-news-best-season="${best.season}" data-news-best-points="${best.points}" data-news-best-played="${best.played}"`:''),link:contextLink('club-story',tr('Povestea clubului','Club story'))});
  }
+ if(s.dynasty){
+  const r=dynastyReports(C.dynastyView(s))[0];
+  if(r)items.push({kind:'dynasty',group:'club',title:tr('Presa locală','Local press')+' · S'+r.season,
+   headline:r.headline,detail:r.detail,source:'dynasty',attrs:'data-news-season="'+r.season+'"',
+   link:button('dynasty-open',tr('Memoria clubului','Club memory'),false,'data-section="memory"')});
+ }
  return items;
 }
 function immersionNewsPanel(s){
@@ -3231,7 +3237,7 @@ function compactInboxRail(main){
  if(!tools)return;
  const filters=tools.querySelector('.mfw-cx2-inbox-filters'),actions=tools.querySelector('[data-mfw-responsive-inbox-actions]');
  const entries=[...tools.querySelectorAll(':scope > button, :scope > .mfw-cx2-inbox-filters > button, :scope > [data-mfw-responsive-inbox-actions] > .r24112-launcher > button.r24112-open')];
- if(!filters||entries.length<3||entries.length>7)return;
+ if(!filters||entries.length<3||entries.length>8)return;
  main.dataset.mfwInboxCx='';tools.dataset.mfwInboxRail='';tools.style.setProperty('--mfw-inbox-count',String(entries.length));tools.setAttribute('role','navigation');tools.setAttribute('aria-label',tr('Secțiunile mesajelor','Inbox sections'));
  for(const b of entries){
   const launcher=b.closest('.r24112-launcher');
@@ -3368,6 +3374,8 @@ function compactLayout(){
   // dialogs and handlers, into the Inbox toolbar. Never clone their actions.
   const strip=screen.querySelector(':scope > .r24112-strip'),tools=main.querySelector(':scope > .mfw-cx2-inbox-tools');
   if(strip&&tools){strip.dataset.mfwResponsiveInboxActions='';tools.append(strip);}
+  if(tools&&current?.state?.globalEconomyVersion===1&&C.dynastyView(current.state))
+   tools.insertAdjacentHTML('beforeend',button('dynasty-open','Dynasty'));
   if(current?.state?.basicEdition===1)compactInboxRail(main);
  }
  if(page==='market'&&main){const tabs=main.querySelector('.r24104-market-tabs');if(tabs){const select=document.createElement('select');select.className='r24114-market-select';select.setAttribute('aria-label',tr('Secțiunea pieței','Market section'));for(const b of tabs.querySelectorAll('[data-r24-view]')){const option=document.createElement('option');option.value=b.dataset.r24View;option.textContent=b.textContent;option.selected=option.value===marketView;select.append(option);}select.addEventListener('change',()=>[...tabs.querySelectorAll('[data-r24-view]')].find(b=>b.dataset.r24View===select.value)?.click());main.append(select);}}
@@ -3994,7 +4002,8 @@ function renderPanel(){if(!active)return;stopSpatialPlayback();const activeFocus
   if(jobDraft?.state!==s)jobDraft=null;
   if(clubPage?.state!==s)clubPage=null;
   if(clubPage?.page==='offer'){panel.innerHTML=err+clubPage.html;return;}
-  if(clubPage?.page==='profile'){panel.innerHTML=managerProfilePanel(s);return;}
+  if(clubPage?.page==='dynasty'){panel.innerHTML=err+dynastyPanel(s,clubPage.section);return;}
+  if(clubPage?.page==='profile'){panel.innerHTML=managerProfilePanel(s,clubPage.person);return;}
   const activeJob=s.coaching?.current;
   const home=activeJob&&activeJob.club!==C.USER&&clubPage?.page!=='desk';
   panel.innerHTML=err+(jobDraft?jobRoster(jobDraft):home?clubHome(s,clubPage?.page):managerDesk(s));return;
@@ -4152,6 +4161,8 @@ function askDecision(title,question,acceptLabel){
 }
 root.MFWConfirmUpdate=message=>askDecision(tr('Actualizare MFW','MFW update'),message,tr('Actualizează','Update'));
 function decisionTitle(a){
+ if(a.type==='dynasty-promise')return tr('Confirmă promisiunea','Confirm promise');
+ if(a.type==='dynasty-nominate'||a.type==='dynasty-cancel')return tr('Succesiune','Succession');
  if(a.type==='manager-trade'&&a.direct)return a.buy?tr('Confirmă achiziția','Confirm purchase'):tr('Confirmă vânzarea','Confirm sale');
  if(a.type==='manager-trade')return tr('Confirmă schimbul','Confirm exchange');
  if(a.type==='manager-invest')return tr('Confirmă investiția','Confirm investment');
@@ -4193,7 +4204,11 @@ function decisionTerms(a,preview,fallback){
  if(a.type==='club-sponsor')return sponsorName(a.plan);
  return fallback;
 }
-async function commit(action,confirmation){if(storageBusy||decisionOpen)return false;try{assertWritable();let question=confirmation;if(action.type==='season'&&C.calendarUpgradeAvailable(current.state)){action={...action,calendarUpgrade:5};question=tr('Din sezonul următor se aplică noul calendar mondial. Istoricul rămâne neschimbat. Versiunile vechi ale jocului nu pot deschide noua salvare; exportă o copie înainte de continuare. Continui?','The next season adopts the synchronized world calendar. Your history stays unchanged. Older game versions cannot open the new save; export a backup before continuing. Continue?')+(question?'\n'+question:'');}const investmentAdvice=['club-invest','club-complete','club-sponsor'].includes(action.type)&&root.MFWClub.ruleOf3Boundary(current.state);if(current.state.finance&&['market-accept','market-buy','market-free','market-sell','market-loan','market-sign','market-confirm','club-invest','club-complete','club-sponsor','staff-contract','renew-contract','renew-expiring','academy-promote','scout-order'].includes(action.type)){const preview=C.command(current.state,action),f=C.finance(preview),before=C.finance(current.state);if(action.type==='market-accept'){const d=preview.marketBasic.deals.at(-1);question=d.kind==='sale'?tr('Confirmi vânzarea lui ','Confirm sale of ')+C.playerDisplayName(d.out.name)+' · +'+euro(d.amount)+' · '+d.clubName+'?':tr('Confirmi semnarea lui ','Confirm signing of ')+C.playerDisplayName(d.in.name)+' · '+euro(-d.amount)+' · '+euro(d.terms.wage)+'/30 '+tr('zile · 2 sezoane?','days · 2 seasons?');}const out=C.financeOutlook(preview,investmentAdvice),prior=C.financeOutlook(current.state,investmentAdvice);question=decisionTerms(action,preview,question);question=financialDecisionQuestion(question,f,before,out,prior,investmentAdvice);}if(action.type==='staff-contract'&&String(action.id).startsWith('physio:')&&!root.MFWCalendar.medicalEdition(current.state))question=tr('Primul contract medical extinde formatul salvării. Exportă o copie înainte de semnare; versiunile mai vechi nu pot deschide noua salvare.','The first medical contract extends the save format. Export a backup before signing; older versions cannot open the new save.')+'\n'+(question||'');if(action.type==='club-invest'&&!action.funding&&action.target==='services'&&!root.MFWClub.servicesEdition(current.state))question=tr('Prima investiție în servicii extinde formatul salvării. Exportă o copie înainte de comandă; versiunile mai vechi nu pot deschide noua salvare.','The first services investment extends the save format. Export a backup before ordering; older versions cannot open the new save.')+'\n'+(question||'');if(!action.funding&&['club-invest','club-downsize'].includes(action.type)&&['stadium','academy','training','medical'].includes(action.target)&&root.MFWClub.ruleOf3Boundary(current.state)&&!root.MFWClub.ruleOf3Edition(current.state))question=tr('Prima decizie Rule of 3 extinde formatul salvării. Exportă o copie înainte; versiunile vechi nu pot deschide noua salvare.','The first Rule of 3 decision extends the save format. Export a backup first; older versions cannot open the new save.')+'\n'+(question||'');if(action.type==='club-sponsor'&&action.plan==='attendance'&&!root.MFWClub.attendanceEdition(current.state))question=tr('Primul contract de audiență extinde formatul salvării. Exportă o copie înainte de semnare; versiunile vechi nu pot deschide noua salvare.','The first attendance contract extends the save format. Export a backup before signing; older versions cannot open the new save.')+'\n'+(question||'');
+async function commit(action,confirmation){if(storageBusy||decisionOpen)return false;try{assertWritable();let question=confirmation;if(action.type==='season'&&C.calendarUpgradeAvailable(current.state)){action={...action,calendarUpgrade:5};question=tr('Din sezonul următor se aplică noul calendar mondial. Istoricul rămâne neschimbat. Versiunile vechi ale jocului nu pot deschide noua salvare; exportă o copie înainte de continuare. Continui?','The next season adopts the synchronized world calendar. Your history stays unchanged. Older game versions cannot open the new save; export a backup before continuing. Continue?')+(question?'\n'+question:'');}if(action.type==='season'&&current.state.dynasty?.pending){
+ const p=current.state.dynasty.pending;
+ question=(question?question+'\n':'')+p.name+' · '+dynastyRole(p.role)+tr(' preia clubul în S',' takes charge in S')+(C.seasonNumber(current.state)+1)+tr('. Confirmi predarea?','. Confirm handover?');
+}
+const investmentAdvice=['club-invest','club-complete','club-sponsor'].includes(action.type)&&root.MFWClub.ruleOf3Boundary(current.state);if(current.state.finance&&['market-accept','market-buy','market-free','market-sell','market-loan','market-sign','market-confirm','club-invest','club-complete','club-sponsor','staff-contract','renew-contract','renew-expiring','academy-promote','scout-order'].includes(action.type)){const preview=C.command(current.state,action),f=C.finance(preview),before=C.finance(current.state);if(action.type==='market-accept'){const d=preview.marketBasic.deals.at(-1);question=d.kind==='sale'?tr('Confirmi vânzarea lui ','Confirm sale of ')+C.playerDisplayName(d.out.name)+' · +'+euro(d.amount)+' · '+d.clubName+'?':tr('Confirmi semnarea lui ','Confirm signing of ')+C.playerDisplayName(d.in.name)+' · '+euro(-d.amount)+' · '+euro(d.terms.wage)+'/30 '+tr('zile · 2 sezoane?','days · 2 seasons?');}const out=C.financeOutlook(preview,investmentAdvice),prior=C.financeOutlook(current.state,investmentAdvice);question=decisionTerms(action,preview,question);question=financialDecisionQuestion(question,f,before,out,prior,investmentAdvice);}if(action.type==='staff-contract'&&String(action.id).startsWith('physio:')&&!root.MFWCalendar.medicalEdition(current.state))question=tr('Primul contract medical extinde formatul salvării. Exportă o copie înainte de semnare; versiunile mai vechi nu pot deschide noua salvare.','The first medical contract extends the save format. Export a backup before signing; older versions cannot open the new save.')+'\n'+(question||'');if(action.type==='club-invest'&&!action.funding&&action.target==='services'&&!root.MFWClub.servicesEdition(current.state))question=tr('Prima investiție în servicii extinde formatul salvării. Exportă o copie înainte de comandă; versiunile mai vechi nu pot deschide noua salvare.','The first services investment extends the save format. Export a backup before ordering; older versions cannot open the new save.')+'\n'+(question||'');if(!action.funding&&['club-invest','club-downsize'].includes(action.type)&&['stadium','academy','training','medical'].includes(action.target)&&root.MFWClub.ruleOf3Boundary(current.state)&&!root.MFWClub.ruleOf3Edition(current.state))question=tr('Prima decizie Rule of 3 extinde formatul salvării. Exportă o copie înainte; versiunile vechi nu pot deschide noua salvare.','The first Rule of 3 decision extends the save format. Export a backup first; older versions cannot open the new save.')+'\n'+(question||'');if(action.type==='club-sponsor'&&action.plan==='attendance'&&!root.MFWClub.attendanceEdition(current.state))question=tr('Primul contract de audiență extinde formatul salvării. Exportă o copie înainte de semnare; versiunile vechi nu pot deschide noua salvare.','The first attendance contract extends the save format. Export a backup before signing; older versions cannot open the new save.')+'\n'+(question||'');
  if(question){
   const opened=session,expected=current.raw,source=store;
   if(!await askDecision(decisionTitle(action),question))return false;
@@ -4902,8 +4917,78 @@ function clubHome(s,page='home'){
  ];
  return '<section class="mfw-jobs mfw-club-home" data-home-club="'+esc(id)+'"><header>'+button('close',tr('← Meniu','← Menu'))+'<strong>'+title+'</strong>'+button('club-cups',tr('Cupe','Cups'))+button('club-desk',tr('Mandat','Career'))+(play?button('job-live-start','Live 2D',true):'')+(step?button('manager-step',play&&!v.host?tr('Simulează','Simulate'):tr('Continuă','Continue'),!play):'')+'</header><div class="r2482-screen" data-r2482-screen="home"><div class="r2482-dashboard mfw-cx2-home mfw-home-studio" data-r2482-dashboard data-mfw-cx2-home data-mfw-home-studio data-mfw-home-hierarchy data-mfw-ucx-home>'+cards.join('')+'</div></div></section>';
 }
-function managerProfilePanel(s){
- const p=C.managerProfile(s),record=x=>x.w+' / '+x.d+' / '+x.l;
+// DEV-08 · Render the same dated facts in the press and in the club archive.
+function dynastyRole(k){
+ return {founder:tr('Fondator','Founder'),captain:tr('Fost căpitan','Former captain'),
+  director:tr('Director','Director'),family:tr('Membru al familiei','Family member')}[k];
+}
+function dynastyReports(v){
+ const reports=[];
+ for(const [id,p] of v.people.entries()){
+  if(id)reports.push({season:p.season,headline:p.name+tr(' preia clubul',' takes over the club'),detail:dynastyRole(p.role)+' · '+tr('După mandatul lui ','Following ')+v.people[id-1].name});
+ }
+ for(const p of v.promises){
+  const personal=p.kind==='minutes',subject=personal?C.playerDisplayName(p.name):tr('Academie','Academy');
+  const label={open:tr('În curs','In progress'),kept:tr('Promisiune respectată','Promise kept'),missed:tr('Promisiune ratată','Promise missed'),
+   transfer:tr('Încheiată la transfer','Closed on transfer'),injury:tr('Încheiată la accidentare','Closed due to injury'),
+   departure:tr('Încheiată la plecare','Closed on departure'),unknown:tr('Date incomplete','Incomplete records')}[p.status];
+  const progress=(p.actual??'—')+' / '+p.target+' '+(personal?tr('min. în campionat','league min.'):tr('junior promovat','academy call-up'));
+  const responsible=p.responsible==null?tr('Club','Club'):v.people[p.responsible].name;
+  reports.push({season:p.status==='open'?p.season:p.due,headline:subject+' · '+label,
+   detail:progress+' · '+tr('Termen S','Due S')+p.due+' · '+tr('Autor ','By ')+v.people[p.author].name+
+    (personal?'':' · '+tr('Răspunde ','Responsible ')+responsible),promise:p});
+ }
+ if(v.pending)reports.push({season:v.season,headline:tr('Succesor desemnat','Successor named')+' · '+v.pending.name,detail:dynastyRole(v.pending.role)+' · '+tr('Preia în S','Takes over in S')+(v.season+1)});
+ return reports.reverse().sort((a,b)=>b.season-a.season);
+}
+function dynastyPanel(s,section){
+ const v=C.dynastyView(s),year=v.season;
+ const links={trust:tr('Relații','Relationships'),next:tr('Succesiune','Succession'),memory:tr('Memorie','Memory')};
+ const nav=Object.keys(links).map(key=>button('dynasty-open',links[key],false,'data-section="'+key+'" aria-pressed="'+(key===section)+'"')).join('');
+ const text=t=>'<p>'+esc(t)+'</p>';
+ const hint=t=>'<details class="dev08-hint"><summary aria-label="'+tr('Cum funcționează','How it works')+'">?</summary>'+text(t)+'</details>';
+ const report=r=>'<article><b>S'+r.season+' · '+esc(r.headline)+'</b>'+text(r.detail)+'</article>';
+ const reports=dynastyReports(v);
+ const disabled=!v.canManage?text(tr('Poți decide între meciuri, când conduci clubul fondat.','Make decisions between fixtures while managing your founding club.')):'';
+ let body='';
+ if(section==='trust'){
+  const personal=v.promises.some(p=>p.season===year&&p.kind==='minutes');
+  const club=v.promises.some(p=>p.season===year&&p.kind==='academy');
+  const level=k=>{
+   const x=v.trust[k];
+   return '<strong>'+esc(k==='academy'?tr('Academie','Academy'):tr('Jucători','Players'))+' · '+
+    esc([tr('Încredere scăzută','Low trust'),tr('Neutru','Neutral'),tr('Încredere ridicată','High trust')][1+x.level])+'</strong>';
+  };
+  const form=personal||!v.canManage?'':!v.minutes?text(tr('Ai nevoie de un jucător de cel mult 21 de ani și de o etapă rămasă.','You need a player aged 21 or under and a league fixture remaining.')):
+   '<label>'+tr('Încă 90 de minute în campionat până la finalul S','90 more league minutes by the end of S')+year+
+   '<select data-dev08-player>'+v.players.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' · '+p.role+' · '+p.age+'</option>').join('')+'</select></label>'+
+   button('dynasty-promise',tr('Promit minute','Promise minutes'),true,'data-kind="minutes"');
+  const action=club||!v.canManage?'':!v.academy?text(tr('Activează academia pentru a putea lua un angajament.','Enable the academy to make a commitment.')):
+   text(tr('Promovează un junior în prima echipă în S','Promote an academy player to the senior squad in S')+(year+1)+'.')+
+   button('dynasty-promise',tr('Angajez clubul','Commit the club'),!v.minutes,'data-kind="academy"');
+  const active=k=>reports.filter(r=>r.promise?.kind===k&&r.promise.due>=year).map(report).join('');
+  body=disabled+'<div class="dev08-pair"><section>'+level('minutes')+hint(tr('Se numără doar minutele de campionat de după confirmare. Plecarea ta, transferul sau o accidentare încă activă la închiderea sezonului închid promisiunea neîndeplinită fără penalizare.','Only league minutes after confirmation count. Departure, transfer or injury at season close ends an unmet promise without penalty.'))+active('minutes')+form+
+   '</section><section>'+level('academy')+hint(tr('Clubul păstrează promisiunea la schimbarea managerului. La finalul sezonului scadent răspunde managerul de atunci.','The club keeps the commitment after succession. The manager at the end of the due season is responsible.'))+active('academy')+action+'</section></div>'+
+   '<details><summary>'+tr('Cum se schimbă încrederea?','How does trust change?')+'</summary>'+text(tr('Mai multe promisiuni respectate decât ratate înseamnă încredere ridicată. La egalitate relația este neutră. Istoricul este personal.','More kept than missed means high trust. Equal counts are neutral. Each manager has a separate record.'))+'</details>';
+ }else if(section==='next'){
+  const f=C.finance(s),work=s.clubBasic?root.MFWClub.view(s).advanced.projects.length:0;
+  const form=v.pending?'<b>'+esc(v.pending.name)+' · '+dynastyRole(v.pending.role)+'</b>'+text(tr('Preia la începutul S','Takes over at the start of S')+(year+1))+ (v.canManage?button('dynasty-cancel',tr('Retrag desemnarea','Withdraw nomination')):''):
+   disabled||'<label>'+tr('Rol','Role')+'<select data-dev08-role>'+['captain','director','family'].map(k=>'<option value="'+k+'">'+dynastyRole(k)+'</option>').join('')+'</select></label>'+
+   '<label>'+tr('Numele succesorului','Successor name')+'<input data-dev08-name maxlength="40" required autocomplete="off"></label>'+button('dynasty-nominate',tr('Desemnez pentru S','Nominate for S')+(year+1),true);
+  body='<div class="dev08-pair"><section><strong>'+tr('Succesor','Successor')+'</strong>'+hint(tr('Creezi un personaj. Nu retragi un jucător din lot. Poți retrage alegerea înainte de sezonul următor. Dacă pleci, desemnarea se anulează.','Create a character without retiring a player. You may withdraw before the next season. Leaving cancels the nomination.'))+form+
+   '</section><section><strong>'+tr('Rămân la club','Stay at the club')+'</strong>'+text(tr('Sold ','Cash ')+euro(f.balance)+' · '+work+(work===1?tr(' proiect în lucru',' ongoing project'):tr(' proiecte în lucru',' ongoing projects')))+
+   text(tr('Restanțe ','Arrears ')+euro((f.operationsArrears||0)+(f.wageArrears||0)))+
+   (f.creditDue?text(tr('Următoarea rată ','Next instalment ')+euro(f.creditDue)):'')+(f.sponsorDeduction?text(tr('Reținere sponsor ','Sponsor deduction ')+euro(f.sponsorDeduction)):'')+
+   text(tr('Lotul, contractele și promisiunile clubului continuă. Noul manager începe cu reputația 15/100.','Squad, contracts and club promises continue. The new manager starts at 15/100 reputation.'))+'</section></div>';
+ }else{
+  const mandates=v.people.map((p,id)=>button('dynasty-profile','S'+p.season+' · '+p.name+' · '+dynastyRole(p.role),false,'data-person="'+id+'"')).reverse().join('');
+  body='<div class="dev08-pair"><section><strong>'+tr('Presa locală','Local press')+'</strong>'+(reports.map(report).join('')||text(tr('Aici apar promisiunile și schimbările de conducere.','Promises and changes of leadership will appear here.')))+'</section><section><strong>'+tr('Mandate și palmares','Managers and honours')+'</strong>'+mandates+'</section></div>';
+ }
+ return '<section class="mfw-jobs dev08" data-dev08="'+section+'"><header>'+button('dynasty-back',tr('← Înapoi','← Back'))+'<strong>MFW RPG · Dynasty</strong><b>'+esc(s.manager)+' · S'+year+'</b></header>'+
+  '<nav aria-label="Dynasty">'+nav+'</nav><div class="r23-card">'+body+'</div></section>';
+}
+function managerProfilePanel(s,person){
+ const p=C.managerProfile(s,person),record=x=>x.w+' / '+x.d+' / '+x.l;
  const line=(left,right)=>'<div class="job-row"><span>'+esc(left)+'</span><b>'+esc(right)+'</b></div>';
  const stat=(label,x)=>line(label+' · '+(x.w+x.d+x.l),record(x));
  const names=x=>'S'+x.year+' · '+x.name+' · '+x.code;
@@ -4918,7 +5003,7 @@ function managerProfilePanel(s){
   const period='S'+x.season+(x.end!==x.season?'–S'+x.end:'')+(x.active?' · '+tr('Activ','Active'):'');
   return '<div class="job-row"><span><b>'+esc(x.name)+'</b> · '+esc(x.code)+' · D'+x.tier+'<br><small>'+period+' · '+tr('Reputație','Reputation')+' '+x.before+' → '+x.after+'</small></span><b>'+record(x)+'</b></div>';
  }).join('');
- return '<section class="mfw-jobs"><header>'+button('manager-profile-back',tr('← Mandat','← Career'))+
+ return '<section class="mfw-jobs"><header>'+(person===undefined?button('manager-profile-back',tr('← Mandat','← Career')):button('dynasty-open',tr('← Memorie','← Memory'),false,'data-section="memory"'))+
   '<strong>'+esc(p.name)+' · '+p.clubs+' '+tr('cluburi','clubs')+'</strong><b>'+tr('Reputație','Reputation')+' '+p.reputation+'/100</b></header>'+
   '<div class="r23-card"><h3>'+tr('Meciuri · V / E / Î','Matches · W / D / L')+'</h3>'+
   stat(tr('Campionat','League'),p.totals)+stat(tr('Cupe','Cups'),p.cups)+
@@ -5025,7 +5110,7 @@ function managerDesk(s){
  const summary=job?esc(job.name)+' · '+(job.country??s.country)+' D'+(job.tier??s.tier)+' · '+(v.rows[standing]?.p?'#'+(standing+1):'—')+(job.through?tr(' · până în S',' · through S')+job.through:''):extension?esc(extension.name):tr('Fără contract','Free agent');
  const head='<header>'+button(v.external?'club-home':job?'manager-back':'close',v.external?tr('← Acasă','← Home'):job?tr('← Club','← Club'):tr('← Meniu','← Menu'))+'<div><b>'+esc(s.manager)+' · S'+C.seasonNumber(s)+'</b><br>'+summary+'</div><strong>'+tr('Reputație','Reputation')+' '+v.reputation+'/100</strong></header>';
  const resign=button('manager-resign',tr('Demisie','Resign'));
- const history=(job?directButton(s,id,fixture&&(fixture.home===id?fixture.away:fixture.home)):'')+button('manager-profile',tr('Profil și palmares','Profile & honours'),true)+'<h3>'+tr('Mandate · V / E / Î','Appointments · W / D / L')+'</h3>'+[...(job?[job]:[]),...v.history.slice().reverse()].map(r=>'<div class="job-row"><span>'+esc(r.name)+'<br><small>'+(r.country?r.country+' · D'+r.tier+' · ':'')+'S'+r.season+' · '+tr('Etapa','Round')+' '+(r.round+1)+(r===job?' · '+tr('Activ','Active'):' → S'+r.endSeason+' · '+r.endRound)+'</small></span><b>'+record(r)+'</b></div>').join('');
+ const history=(job?directButton(s,id,fixture&&(fixture.home===id?fixture.away:fixture.home)):'')+button('manager-profile',tr('Profil și palmares','Profile & honours'),true)+(C.dynastyView(s)?button('dynasty-open','Dynasty'):'')+'<h3>'+tr('Mandate · V / E / Î','Appointments · W / D / L')+'</h3>'+[...(job?[job]:[]),...v.history.slice().reverse()].map(r=>'<div class="job-row"><span>'+esc(r.name)+'<br><small>'+(r.country?r.country+' · D'+r.tier+' · ':'')+'S'+r.season+' · '+tr('Etapa','Round')+' '+(r.round+1)+(r===job?' · '+tr('Activ','Active'):' → S'+r.endSeason+' · '+r.endRound)+'</small></span><b>'+record(r)+'</b></div>').join('');
  const advance=()=>{
   const step=C.simulationStep(s);
   return step.stop==='season'?button('manager-season',tr('Începe sezonul următor','Start next season'),true):
@@ -5247,6 +5332,41 @@ panel.addEventListener('click',async e=>{const b=e.target.closest('[data-r23-act
   }
   return;
  }
+ if(a.startsWith('dynasty-')){
+  const s=current.state,v=C.dynastyView(s);
+  if(!v)return;
+  const back=clubPage?.back||(tab==='messages'?'messages':'manager');
+  const open=section=>{
+   compactOpen=null;tab='manager';
+   clubPage={state:current.state,page:'dynasty',section,back};render();
+  };
+  if(a==='dynasty-back'){tab=back;clubPage=null;render();return;}
+  if(a==='dynasty-open'){open(b.dataset.section||'trust');return;}
+  if(a==='dynasty-profile'){
+   const person=Number(b.dataset.person);
+   if(v.people[person]){clubPage={state:s,page:'profile',person,back};render();}
+   return;
+  }
+  const action={type:a,revision:s.rev};
+  let question;
+  if(a==='dynasty-nominate'){
+   const input=panel.querySelector('[data-dev08-name]');
+   action.name=input.value.trim();action.role=panel.querySelector('[data-dev08-role]').value;
+   if(!action.name){input.value='';input.reportValidity();return;}
+   question=action.name+' · '+dynastyRole(action.role)+' · S'+(v.season+1)+'\n'+tr('Clubul își păstrează obligațiile. Noul manager începe cu reputația 15/100. Poți retrage desemnarea până la schimbarea sezonului.','Club obligations continue. The new manager starts with 15/100 reputation. Withdraw before the season changes.');
+  }else if(a==='dynasty-cancel'){
+   question=tr('Retragi desemnarea pentru sezonul următor?','Withdraw the nomination for next season?');
+  }else if(a==='dynasty-promise'){
+   action.kind=b.dataset.kind;
+   if(action.kind==='minutes'){
+    action.player=panel.querySelector('[data-dev08-player]').value;
+    question=v.players.find(p=>p.id===action.player).name+tr(' · Promiți încă 90 de minute în campionat până la finalul S',' · Promise 90 more league minutes by the end of S')+v.season+'?';
+   }else question=tr('Clubul se angajează să promoveze un junior la seniori în S','The club commits to promoting an academy player in S')+(v.season+1)+tr('. Obligația rămâne și după predare.','. The commitment survives a handover.');
+  }else return;
+  if(!s.dynasty)question+='\n'+tr('Exportă o copie JSON înainte de prima decizie. Versiunile vechi nu pot gestiona succesiunea.','Export a JSON backup before your first decision. Older versions cannot manage succession.');
+  if(await commit(action,question))open(a==='dynasty-promise'?'trust':'next');
+  return;
+ }
  if(a==='manager-profile'||a==='manager-profile-back'){
   tab='manager';clubPage={state:current.state,page:a==='manager-profile'?'profile':'desk'};render();return;
  }
@@ -5281,7 +5401,11 @@ panel.addEventListener('click',async e=>{const b=e.target.closest('[data-r23-act
   if(a==='manager-sign'&&!offer)return;
   const question=offer?tr('Preiei până la finalul campionatului echipa ','Take charge until league end at ')+offer.name+'?':
    a==='manager-return'&&current.state.coaching?.extension?tr('Renunți la mandat și revii la clubul fondat?','Leave and return to your founding club?'):a==='manager-resign'?tr('Închei mandatul acum? Poți reveni la clubul fondat.','End this appointment now? You can return to your founding club.'):null;
-  if(await commit(offer?{type:a,club:offer.id}:{type:a},question)){
+  const leaving=current.state.dynasty&&C.dynastyView(current.state);
+  const warning=leaving&&a!=='manager-return'&&!C.managerJobs(current.state).external&&
+   (leaving.pending||leaving.promises.some(p=>p.kind==='minutes'&&p.status==='open'))?
+   '\n'+tr('Plecarea anulează desemnarea succesorului și închide promisiunile personale în curs.','Leaving cancels succession plans and ends open personal promises.'):'';
+  if(await commit(offer?{type:a,club:offer.id}:{type:a},warning?question+warning:question)){
    compactOpen=null;tab=a==='manager-return'?'home':'manager';render();
   }
   return;
