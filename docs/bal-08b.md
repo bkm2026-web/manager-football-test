@@ -44,6 +44,8 @@ Valorile din mijlocul tabelului sunt medii pentru primul sezon efectiv în D4. C
 
 ## Următoarea verificare
 
+[Rezultatele BAL-08c](bal-08c.md) acoperă prima campanie în D4. Raportul interactiv de mai sus păstrează rezultatele anterioare acestei schimbări.
+
 1. În BAL-08, comparăm lotul la promovare cu cel de la prima etapă din D4, pe posturi. Măsurăm minutele achizițiilor și diferența față de rivale. Separăm proiectele de angajări și includem sesiuni manuale reale.
 2. Pentru BAL-09, extindem numărul de țări și urmărim zece sezoane **după** intrarea în D1. Păstrăm distincte calificările externe prin cupă și campionat. Nicio promovare sau recompensă automată nu depinde de aceste repere.
 
@@ -60,7 +62,7 @@ Valorile din mijlocul tabelului sunt medii pentru primul sezon efectiv în D4. C
 Din rădăcina repository-ului de Test, după verificarea versiunii `r25.10.36-dev08`, rulează comenzile de mai jos. Rapoartele complete rămân în afara repository-ului.
 
 ```sh
-npm run bal:promotion -- --annual --countries ROU,ENG,BRA,GIB --seeds 1,2,3,7,11,42 --seasons 10 --modes staff,adaptive,projects --json ../bal-08b.json
+BAL_08B=1 npm run bal:promotion -- --annual --countries ROU,ENG,BRA,GIB --seeds 1,2,3,7,11,42 --seasons 10 --modes staff,adaptive,projects --json ../bal-08b.json
 node scripts/bal-progress-report.mjs docs/promovari.html ../bal-08b.json
 node --test tests/free-bal08.test.mjs tests/free-bal08b.test.mjs
 ```

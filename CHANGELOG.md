@@ -1,3 +1,9 @@
+## BAL-08c · Test · r25.10.36-bal08c
+
+În [primul sezon după promovare](docs/bal-08c.md), stafful poate prioritiza întăririle pe posturile deficitare. Investițiile delegate pot aștepta prima sosire sau sfârșitul ferestrei inițiale. În Acasă → Staff poți deschide explicația și poți prelua deciziile manual.
+
+Regula intră în vigoare pentru cariere noi. Salvările existente, inclusiv la repornire, păstrează regulile anterioare. Formatul de export și cheile de stocare rămân aceleași.
+
 ## BAL-08b · Test · Analiza promovărilor
 
 [Drumul spre D1](docs/bal-08b.md) extinde simulările la zece sezoane și adaugă delegarea investițiilor în campus și în personal. Raportul separă promovările în termen, întârzierile, retrogradările și perioadele încă deschise. Verificarea financiară include ordinele executate la schimbarea anului. Regulile de joc, salvările și versiunea `r25.10.36-dev08` rămân neschimbate.

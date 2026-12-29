@@ -1,3 +1,9 @@
+## BAL-08c · Test
+
+[Recrutarea după promovare](docs/bal-08c.md) se activează la fondare prin `promotionPlanVersion: 1`, dependent de `retentionVersion: 1`. Restartul păstrează marcajul inițial. `promotionNeeds` compară posturile numai în sezonul următor unei promovări confirmate. `promotionAdvice` citește aceeași evaluare. La deficit de cel puțin șase puncte, `investmentPlan` poate întoarce `reinforce` pentru prima fereastră de transferuri. Nu modifică bugetul și nu blochează investițiile manuale.
+
+Folosește `node scripts/bal-promoted.mjs` pentru perechile din D4 și `BAL_08B=1` pentru comparații cu vechiul profil. [Raportul interactiv BAL-08b](docs/promovari.html) rămâne referința de dinaintea schimbării.
+
 ## BAL-08b · Test
 
 [Analiza promovărilor](docs/bal-08b.md) folosește profilurile `staff,adaptive,projects`. Pentru acest lot, `bal-progress-report.mjs` compară starturile din `runs`. Câmpul istoric `pairs` rămâne rezervat comparației cu BAL-06. La schimbarea anului, scriptul citește poziția din registru înaintea primei comenzi, ca să includă o investiție făcută în timpul tranziției o singură dată. Raportul HTML se regenerează numai din loturi complete. Nu schimba regulile pe baza mediilor cumulate între țări.

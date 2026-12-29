@@ -1,5 +1,9 @@
 # Manager Football World · Test
 
+## BAL-08c · Primul sezon după promovare
+
+Într-o carieră nouă de pe [Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal08c), deschide **Acasă → Staff** după promovare. Când există un punct slab important, „Ce post întăresc după promovare?” compară postul cu rivalii noii ligi. [Cum funcționează și ce am măsurat](docs/bal-08c.md).
+
 ## BAL-08b · Drumul spre D1
 
 [Compară promovările pe Test](https://bkm2026-web.github.io/manager-football-test/docs/promovari.html) pentru România, Anglia, Brazilia și Gibraltar. Alege divizia și vezi cum evoluează același club cu staff, tactică adaptată sau investiții delegate. [Metodă și rezultate](docs/bal-08b.md).

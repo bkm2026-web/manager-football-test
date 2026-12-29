@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-08c · Test · r25.10.36-bal08c
+
+[Primul sezon după promovare](docs/bal-08c.md) leagă transferurile delegate de nevoile lotului și de calendarul investițiilor. În 48 de comparații am observat 11 punctaje mai mari, 36 identice și unul mai mic. Toate promovările din D4 în D3 au rămas în Gibraltar. Urmează evaluarea diferențelor dintre ligi și sesiuni manuale.
+
 ## BAL-08b · Test · Raport de echilibrare
 
 [Drumul spre D1](docs/bal-08b.md) compară primele promovări, investițiile și rezultatele pe țări. [Raportul interactiv](https://bkm2026-web.github.io/manager-football-test/docs/promovari.html) se deschide separat de joc. Versiunea jocului rămâne `r25.10.36-dev08`.
