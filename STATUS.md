@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## DEV-06 · Test · r25.10.36-dev06
+
+[Proiectele clubului](docs/dev-06.md) au un ecran comun pentru planificare, recepție și bilanț anual. Urmează DEV-07 pentru sursele de finanțare și impactul asupra bugetului. Evaluarea promovărilor BAL-08 rămâne deschisă.
+
 ## DEV-05 · Test · r25.10.36-dev05
 
 [Comunitatea](docs/dev-05.md) este disponibilă în campusul clubului fondat cu economie globală și proiecte active. Programele sunt opționale. Urmează DEV-06 pentru unificarea proiectelor, în paralel cu evaluarea promovărilor BAL-08.

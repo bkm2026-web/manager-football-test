@@ -1,3 +1,7 @@
+## DEV-06 · Test
+
+[Proiecte](docs/dev-06.md) reconstituie istoricul complet din evenimentele clubului. Păstrează ordinea evenimentelor din aceeași zi și separarea între încasările din servicii și totalul biletelor. Comenzile existente rămân singura cale de plată și recepție. DEV-07 va trata finanțarea.
+
 ## DEV-05 · Test
 
 [Comunitate](docs/dev-05.md) folosește `communityReport` și `partnerGate` pentru estimări și decontare. Comanda `club-community` verifică revizia și salvează doar alegerile. Asistența, fidelitatea și încasările se refac cronologic. Păstrează ordinea locurilor la modificările de stadion. DEV-06 va unifica proiectele și bilanțul lor.

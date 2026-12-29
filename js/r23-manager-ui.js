@@ -3676,6 +3676,24 @@ function campusImpact(s,v,campus,dialogs){
    if(compactOpen===id)mount();
    btn.onclick=()=>{mount();page._mfwOpen();};
   }
+  if(key!=='map'&&root.MFWProjects){
+   const btn=document.createElement('button'),target=document.createElement('div');
+   btn.type='button';btn.className='r23-btn';btn.dataset.dev06Open=key;
+   btn.textContent=key==='projects'?tr('Plan și bilanț','Plan & review'):tr('Proiecte','Projects');
+   btn.setAttribute('aria-haspopup','dialog');b.parentElement.append(btn);
+   target.className='mfw-dev06';target.dataset.mfwDensitySkip='';
+   const id='club:portfolio:'+key;
+   const page=compactDialog(id,tr('MFW RPG · Proiecte','MFW RPG · Projects'),[target],owner,btn,false);
+   page.classList.add('mfw-portfolio');
+   const mount=selection=>root.MFWProjects.mount(target,s,v,{tr,esc,euro,commit,sportingDate,tierText,
+    selection,remember:value=>compactTabs.set('dev06',value)});
+   if(compactOpen===id)mount(compactTabs.get('dev06'));
+   btn.onclick=()=>{
+    const project=v.advanced.projects.find(p=>p.target===key);
+    mount(project?{tab:'active',id:String(project.id)}:key==='projects'?null:{tab:'plans',id:key});
+    page._mfwOpen();
+   };
+  }
   b.addEventListener('click',()=>{
    origin={owner,b};
    impact.mount(host,impact.compare(s,v),key,{tr,esc,euro,tierText,open});

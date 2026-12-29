@@ -1,3 +1,7 @@
+## DEV-06 · Test · r25.10.36-dev06
+
+[Proiecte](docs/dev-06.md) reunește investițiile în campus și personal. Poți vedea responsabilul, costul, soldul după comandă, termenul, riscurile și rezultatele primelor 365 de zile de la recepție. Istoricul se afișează și în carierele compatibile deja începute. Regulile de joc și formatul salvărilor rămân neschimbate.
+
 ## DEV-05 · Test · r25.10.36-dev05
 
 [Comunitate](docs/dev-05.md) arată de unde vin suporterii și cum se schimbă asistența, fidelitatea și încasările când alegi abonamente, transport sau școli. Carierele existente păstrează regulile anterioare până la confirmare. După activare, programul se aplică meciurilor viitoare acasă, inclusiv în cupe. Oprirea păstrează istoricul, iar fidelitatea scade treptat. Exportă o copie JSON înainte de activare pentru a putea reveni la o versiune anterioară.

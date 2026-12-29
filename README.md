@@ -1,5 +1,9 @@
 # Manager Football World · Test
 
+## DEV-06 · MFW RPG Proiecte
+
+În [jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-dev06), deschide **Acasă → Campus și stadion → Proiecte**. Din registru, apasă **Plan și bilanț**. Compară ofertele, recepționează lucrările și urmărește rezultatele primului an. [Ghidul DEV-06](docs/dev-06.md) explică responsabilitățile și calculele.
+
 ## DEV-05 · MFW RPG Comunitate
 
 Pe [Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-dev05), deschide **Acasă → Campus și stadion → Comunitate**. Compară abonamentele, transportul din localitățile vecine și accesul gratuit pentru elevi. [Ghidul DEV-05](docs/dev-05.md) explică fidelitatea și încasările. Exportă o copie a carierei înainte de prima activare.
