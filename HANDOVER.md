@@ -1,3 +1,7 @@
+## DEV-04 · Test
+
+[Stadionul](docs/dev-04.md) folosește `stadiumTerms` pentru estimări și `partnerGate` pentru locuri și bilete. Comanda `club-partners` este opțională și verifică revizia. Jurnalul se reia în ordine, iar registrul financiar înregistrează o singură încasare din bilete pe meci acasă. În DEV-05 păstrează separat cererea publicului, locurile deja rezervate și asistența finală. Verifică și scenariile cu tribune pline, cupe și bonus de audiență.
+
 ## DEV-03 · Test
 
 [Impact în lot](docs/dev-03.md) pornește din harta campusului, clădire sau registrul de proiecte. Modulul `js/mfw-campus-impact.js` citește `facilityPreview`, lotul și agenda lucrărilor la deschidere. Navigarea refolosește dialogurile din `js/r23-manager-ui.js`. DEV-04 va extinde stadionul pornind de la capacitatea, serviciile, proiecția și întreținerea existente. Păstrează confirmarea unică pentru comenzi.

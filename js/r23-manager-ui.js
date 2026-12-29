@@ -2707,7 +2707,7 @@ function cpxOpenCampusFacility(campus,facility,key){
  if(!campus.open||!campus.getClientRects().length)return false;
  const marker=[...campus.querySelectorAll('[data-campus-launcher]')].find(b=>b.dataset.campusLauncher==='facility-'+key&&b.getClientRects().length&&!b.disabled);
  if(marker){marker.click();}else facility._mfwOpen?.();
- if(facility.open&&facility.getClientRects().length)return true;
+ if(facility.open&&facility.getClientRects().length){if(key==='stadium')facility._mfwStadium?.('expand');return true;}
  if(facility.open)facility.close();
  return false;
 }
@@ -3653,11 +3653,17 @@ function campusImpact(s,v,campus,dialogs){
  if(!impact?.supported(v))return;
  const label=tr('Impact în lot','Squad impact');
  let origin;
+ // Back is the single navigation control. Keep contextual actions together.
+ function headerAction(head,control){
+  const actions=document.createElement('span');
+  actions.className='mfw-campus-tools';actions.append(control);
+  head.querySelector('h2').after(actions);
+ }
  const makeButton=(owner,key)=>{
   const head=owner.querySelector(':scope > .r24112-dialog-head'),b=document.createElement('button');
   b.type='button';b.className='r23-btn';b.dataset.dev03Compare=key;b.textContent=label;
   b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','mfw-campus-impact');
-  head.querySelector('h2').after(b);
+  headerAction(head,b);
   b.addEventListener('click',()=>{
    origin={owner,b};
    impact.mount(host,impact.compare(s,v),key,{tr,esc,euro,tierText,open});
@@ -3671,7 +3677,7 @@ function campusImpact(s,v,campus,dialogs){
  dialog.id='mfw-campus-impact';
  const preview=document.createElement('button');
  preview.type='button';preview.className='r23-btn';preview.dataset.dev03Preview='';
- dialog.querySelector('header h2').after(preview);
+ headerAction(dialog.querySelector('header'),preview);
  for(const key of ['academy','training','medical','stadium','projects']){
   const owner=dialogs.get(key==='projects'?'club:r259:projects':'club:facility:'+key);
   if(owner)makeButton(owner,key);
@@ -3860,6 +3866,12 @@ function nativeDetails(screen,s){if(!s)return;if(screen.dataset.r2482Screen==='c
     if(trigger){const note=document.createElement('small');note.className='r259-campus-note';note.textContent=a.projects.length+'/2 '+tr('proiecte','projects')+' · '+a.projects.filter(p=>p.ready).length+' '+tr('gata','ready');trigger.append(note);}
    }
    for(const link of detailLinks)linkDialog(link.button,link.key,link.origin);
+   const arenaKey='club:facility:stadium',arena=nativeDialogs.get(arenaKey);
+   if(arena&&view.ticketBase!==undefined&&view.services){
+    root.MFWStadium.mount(arena,s,view,{tr,esc,euro,commit,
+     section:compactOpen===arenaKey?compactTabs.get('dev04'):null,
+     remember:k=>compactTabs.set('dev04',k)});
+   }
    if(s.basicEdition===1&&view.advanced.active){
     layout.dataset.mfwCampusCx='';side.dataset.mfwCampusRail='';
     const remaining=[...content.childNodes];
@@ -4122,6 +4134,7 @@ function decisionTitle(a){
  if(a.task==='contracts')return tr('Delegare contracte','Delegate contracts');
  if(a.type==='season')return tr('Începe sezonul ','Start season ')+(C.seasonNumber(current.state)+1);
  if(a.type==='club-invest')return tr('Investiție · ','Investment · ')+cpxFacilityName(a.target);
+ if(a.type==='club-partners')return tr('Locuri pentru parteneri','Partner seats');
  if(a.type==='club-sponsor')return tr('Contract de sponsorizare','Sponsorship contract');
  if(a.type==='club-complete')return tr('Finalizează proiectul','Complete project');
  if(a.type==='club-downsize')return tr('Reducere · ','Downsize · ')+cpxFacilityName(a.target);
@@ -4325,7 +4338,7 @@ function ax08ProjectDetail(s,v,p){
   const p=v.stadiumProjection;
   const price=v.ticketUnit.toLocaleString(lang()==='ro'?'ro-RO':'en-GB',{style:'currency',currency:'EUR'});
   const terms=tr('Bilet mediu','Average ticket')+' ≈ '+price;
-  const pricing=tr('Primele 500 de bilete au tarif întreg. Abonamentele și reducerile scad treptat prețul mediu peste acest prag.','The first 500 tickets are full price. Season passes and discounts gradually lower the average price above that threshold.');
+  const pricing=v.partnerRate?tr('Locurile rezervate sunt incluse la jumătate din tariful mediu anterior reducerii pentru parteneri.','Reserved seats are included at half the average fare before the partner discount.'):tr('Primele 500 de bilete au tarif întreg. Abonamentele și reducerile scad treptat prețul mediu peste acest prag.','The first 500 tickets are full price. Season passes and discounts gradually lower the average price above that threshold.');
   if(!p)return '<small>'+esc(terms)+' · '+esc(pricing)+'</small>';
   const net=tr('Bilete suplimentare minus întreținere','Extra tickets less upkeep');
   const payback=p.paybackSeasons===null?tr('Nu se amortizează la cererea actuală.','No payback at current demand.'):
@@ -4333,9 +4346,9 @@ function ax08ProjectDetail(s,v,p){
   return '<div class="r23-note" data-stadium-net="'+p.annualNet+'">'+esc(terms)+' · '+esc(net)+' <b>'+esc(euro(p.annualNet))+' / '+tr('sezon','season')+'</b><br>'+esc(payback)+'<br><small>'+esc(pricing)+'</small></div>';
  }
  function ax09StadiumAttendance(v){
-  const expected=Math.min(v.capacity,v.supporters),pct=Math.round(expected/v.capacity*100),last=v.lastAttendance;
+  const expected=v.commercial?.attendance??Math.min(v.capacity,v.supporters),pct=Math.round(expected/v.capacity*100),last=v.lastAttendance;
   const actual=last?'<small data-ax09-last="'+last.attendance+'" data-capacity="'+last.capacity+'">'+tr('Ultimul meci acasă','Last home match')+': '+last.attendance+'/'+last.capacity+' · '+Math.round(last.attendance/last.capacity*100)+'% · '+euro(last.income)+'</small>':'<small>'+tr('Niciun meci acasă înregistrat.','No home match recorded.')+'</small>';
-  return '<div class="mfw-ax09-occupancy" data-ax09-occupancy="'+pct+'"><span>'+tr('Ocupare estimată la cererea actuală','Estimated occupancy at current demand')+' <b>'+pct+'%</b></span><progress max="'+v.capacity+'" value="'+expected+'" aria-label="'+esc(tr('Ocupare estimată','Estimated occupancy'))+'"></progress><small>'+expected+'/'+v.capacity+' · '+tr('Cerere','Demand')+': '+v.supporters+'</small>'+actual+'</div>';
+  return '<div class="mfw-ax09-occupancy" data-ax09-occupancy="'+pct+'"><span>'+tr('Ocupare estimată la cererea actuală','Estimated occupancy at current demand')+' <b>'+pct+'%</b></span><progress max="'+v.capacity+'" value="'+expected+'" aria-label="'+esc(tr('Ocupare estimată','Estimated occupancy'))+'"></progress><small>'+expected+'/'+v.capacity+' · '+tr('Cerere','Demand')+': '+v.supporters+(v.partnerRate?' · '+tr('Parteneri','Partners')+' '+v.partnerRate+'%':'')+'</small>'+actual+'</div>';
  }
 
 function clubDevelopment(s,v){if(!v)return C.clubBasicBoundary(s)?`<section class="r23-card"><h2>${tr('Dezvoltarea clubului','Club development')}</h2>${notice(tr('Activează dezvoltarea clubului la începutul sezonului. Exportă mai întâi o copie.','Enable club development at the start of the season. Export a backup first.'))}${button('enable-club',tr('Activează dezvoltarea clubului','Enable club development'))}</section>`:'';
@@ -4354,7 +4367,7 @@ function clubDevelopment(s,v){if(!v)return C.clubBasicBoundary(s)?`<section clas
   const candidates=a.medicalCandidates.map(c=>{const q=ax08ContractCost(c,a.day,root.MFWFinance?.PERIOD||30);return `<div class="r246-invest-row" data-mfw-medical-candidate="${esc(c.id)}" data-ax08-candidate="${esc(c.id)}" data-dues="${q.dues}" data-total="${q.total}"><div><b>${esc(c.name)} · ${title(c)}</b>${cx3Facts([[tr('Beneficiu','Benefit'),benefit(c)],[tr('Taxă','Fee'),euro(c.fee)],[tr('Salariu / 30 zile','Wage / 30 days'),euro(c.wage)],[tr('Până la','Until'),sportingDate(c.endDay)],[tr('Cost total până la expirare','Total cost until expiry'),euro(q.total)],[tr('Sold după taxă','Cash after fee'),s.finance.balance<c.fee?tr('Sold insuficient','Insufficient cash'):euro(s.finance.balance-c.fee)]])}${cx3Info(tr('Exemplu de recuperare','Recovery example'),notice(example(c)))}</div>${button('staff-contract',tr('Semnează','Sign'),false,`data-mfw113-id="${esc(c.id)}" ${!a.canMedicalContract||s.finance.balance<c.fee?'disabled':''}`)}</div>`;}).join('');
   return `<div data-mfw-staff-medical><h3>${tr('Specialist recuperare medicală','Medical recovery specialist')}</h3>${a.medical?`<p data-mfw-medical-active><b>${esc(a.medical.name)}</b> · ${title(a.medical)} · ${benefit(a.medical)} · ${terms(a.medical)}</p>${notice(example(a.medical))}`:!v.levels.physio?notice(tr('Opțional: finalizează recrutarea fizioterapeutului pentru a alege un specialist. Poți continua să joci.','Optional: complete physiotherapist recruitment to choose a specialist. You can keep playing.')):(!a.canMedicalContract?notice(tr('Semnarea este disponibilă înaintea unei etape eligibile.','Signing is available before an eligible round.')):'')+candidates+(!root.MFWCalendar.medicalEdition(s)?notice(tr('Înainte de primul contract, exportă o copie. Salvarea cu noul contract necesită această versiune sau una mai nouă.','Export a backup before the first contract. A save containing it requires this version or newer.')):'')}${cx3Info(tr('Reguli contract medical','Medical contract rules'),notice(tr('Efect automat pentru accidentările noi, fără schimbarea celor existente. Un contract medical pe sezon, fără reînnoire automată; salariul intră în întreținere.','Automatic effect on new injuries, no change to existing injuries. One medical contract per season, no automatic renewal; wages are included in upkeep.')))}</div>`;};
  const staffPanel=()=>!a.active?'':`<div class="r259-panel" data-r259-staff><h3>${tr('Personalul clubului','Club staff')}</h3>${ax08StaffRegister(s,v,labels)}${s.worldEvolution?`<div data-mfw113-staff><h3>${tr('Specialist de pregătire','Training specialist')}</h3>${!a.specialist&&!a.canContract?notice(!v.levels.coach?tr('Mai întâi finalizează recrutarea antrenorului asistent. Poți continua să joci.','Complete the assistant coach recruitment first. You can keep playing.'):tr('Semnarea este disponibilă înaintea unei etape eligibile.','Signing is available before an eligible round.')):''}${a.specialist?`<p><b>${esc(a.specialist.name)}</b> · ${staffStyleHint(a.specialist.focus)} ${priorityNames[a.specialist.focus]} · +${a.specialist.skill*10}% · ${euro(a.specialist.wage)}/30 ${tr('zile','days')} · ${tr('Expiră','Expires')} ${sportingDate(a.specialist.endDay)}</p>`:a.candidates.map(c=>`<div class="r246-invest-row"><div><b>${esc(c.name)}</b><small>${staffStyleHint(c.focus)}</small>${staffCandidateNote(c)}</div>${button('staff-contract',tr('Semnează','Sign'),false,`data-mfw113-id="${c.id}" ${!a.canContract||s.finance.balance<c.fee?'disabled':''}`)}</div>`).join('')}${notice(tr('Contract până la finalul sezonului. Bonus la pregătirea grupei selectate; salariul intră în întreținere.','Contract until season end. Training bonus for selected group; wages included in upkeep.'))}</div>`:''}${medicalPanel()}<h3>${tr('Prioritatea antrenorului asistent','Assistant coach priority')} · ${priorityNames[a.priority]}</h3>${notice(tr('Echilibrat: bonusul de pregătire rămâne egal. Prioritatea mută 10 puncte procentuale către grupa aleasă și retrage 10 din bonusul celeilalte.','Balanced: equal training bonus. A priority shifts 10 percentage points to the chosen age group and removes 10 from the other group.'))}<div class="r259-priorities">${a.priorities.map(k=>button('staff-focus',priorityNames[k],false,`data-r259-priority="${k}" aria-pressed="${k===a.priority}" ${!a.canManage||!v.levels.coach||k===a.priority?'disabled':''}`)).join('')}</div>${notice(root.MFWClub.trainingPolicy(s)?tr('Antrenori · tineri / seniori · puncte în 10 zile consecutive de pregătire ','Coaches · youth / senior · points in 10 consecutive training days ')+root.MFWClub.coachRate(s,{age:23})+' / '+root.MFWClub.coachRate(s,{age:24}):tr('Bonus total tineri / seniori: ','Total youth / senior bonus: ')+(v.trainingBonus+(a.priority==='youth'?10:a.priority==='senior'?-10:0)+(a.specialist&&a.specialist.focus!=='senior'?a.specialist.skill*10:0))+'% / '+(v.trainingBonus+(a.priority==='senior'?10:a.priority==='youth'?-10:0)+(a.specialist&&a.specialist.focus!=='youth'?a.specialist.skill*10:0))+'%')}${!v.levels.coach?notice(tr('Angajează mai întâi un antrenor asistent.','Hire an assistant coach first.')):''}</div>`;
- const stadiumServices=()=>{const q=v.services;if(!q)return '';const p=q.pending,expected=Math.min(v.capacity,v.supporters),state=q.level?'active':p?'building':'available';
+ const stadiumServices=()=>{const q=v.services;if(!q)return '';const p=q.pending,expected=v.commercial?.attendance??Math.min(v.capacity,v.supporters),state=q.level?'active':p?'building':'available';
  const action=q.level?button('club-downsize',tr('Închide serviciile','Close services'),false,`data-r246-target="services" ${q.canClose?'':'disabled'}`):p?button('club-complete',tr('Finalizează','Complete'),false,`data-r259-id="${p.id}" ${p.ready&&v.canManage?'':'disabled'}`):button('club-invest',tr('Comandă','Order')+' · '+euro(q.cost),false,`data-r246-target="services" ${q.canOrder?'':'disabled'}`);
  const status=q.level?tr('Activ · venit la meciurile de acasă','Active · revenue from home matches'):p?p.ready?tr('Gata de finalizare','Ready to complete'):tr('În construcție · ','Building · ')+p.remaining+' '+tr('zile sportive','sporting days'):tr('Investiție opțională','Optional investment');
  const reason=!v.canManage?tr('Investițiile sunt blocate în această fază.','Investments are unavailable during this phase.'):!p&&!q.level&&q.busy?tr('Există deja un proiect de infrastructură.','A facility project is already pending.'):!p&&!q.level&&!q.affordable?tr('Sold insuficient.','Insufficient cash.'):'';

@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## DEV-04 · Test · r25.10.36-dev04
+
+[Tribune, extindere și servicii](docs/dev-04.md) sunt disponibile în stadionul clubului fondat cu economie globală și proiecte. Locurile pentru parteneri se activează opțional. Urmează DEV-05 pentru comunitate și suporteri. Evaluarea promovărilor BAL-08 rămâne deschisă.
+
 ## DEV-03 · Test · r25.10.36-dev03
 
 [MFW RPG Campus](docs/dev-03.md) compară efectele academiei, bazei de antrenament și centrului medical în carierele cu proiecte și trei niveluri vizibile. Urmează DEV-04 pentru stadion. Evaluarea promovărilor BAL-08 rămâne deschisă.

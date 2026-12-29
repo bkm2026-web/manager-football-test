@@ -2,7 +2,7 @@
 
 ## Direcția curentă · MFW RPG · Football Dynasty
 
-[Deschide roadmapul RPG](mfw-rpg-roadmap.md) pentru cele șase componente, dependențele dintre etape și criteriile de evaluare. Punctul de plecare este [BAL-07](bal-07.md). Vezi [prima evaluare BAL-08](bal-08.md) și [DEV-01 pentru progresul carierei și succesiune](dev-01.md). [DEV-02](dev-02.md) adaugă planurile tactice ale staffului în joc. [DEV-03](dev-03.md) adaugă comparația vizuală a proiectelor campusului. Urmează DEV-04 și continuarea măsurătorilor de promovare.
+[Deschide roadmapul RPG](mfw-rpg-roadmap.md) pentru cele șase componente, dependențele dintre etape și criteriile de evaluare. Punctul de plecare este [BAL-07](bal-07.md). Vezi [prima evaluare BAL-08](bal-08.md) și [DEV-01 pentru progresul carierei și succesiune](dev-01.md). [DEV-02](dev-02.md) adaugă planurile tactice ale staffului în joc. [DEV-03](dev-03.md) adaugă comparația vizuală a proiectelor campusului. [DEV-04](dev-04.md) adaugă stadionul și locurile pentru parteneri. Urmează DEV-05 și continuarea măsurătorilor de promovare.
 
 ## Istoric · R20 audit (8 decembrie 2026)
 

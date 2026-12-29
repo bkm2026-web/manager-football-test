@@ -134,7 +134,7 @@ function nextSeason(s,tier,clubs,raises=0){
  }
  // No unbuilt capacity or services, cup gates, sales, awards or unsigned sponsors.
  const attendance=Math.min(c.capacity,c.supporters);
- const tickets=H.ticketRevenue(s,attendance,H.leagueTicket(s,tier));
+ const tickets=H.partnerGate(s,attendance,c.capacity,H.leagueTicket(s,tier),c.partnerRate).income;
  const gate=(clubs-1)*(tickets+(c.services?.level?c.services.perHome:0));
  const central=dues*core.income,operating=dues*core.base,wages=dues*payroll;
  const income=central+gate,cost=operating+maintenance+wages;
@@ -155,7 +155,7 @@ function outlook(s,withPending=false){
  const f=view(s),c=H.view(s),clock=B.clock(s),end=clock.season*B.SEASON_DAYS,terms=periodTerms(s);
  const days=[];let receipts=0,costs=0,home=0,dues=0,pendingCosts=0;
  const attendance=Math.min(c.capacity,c.supporters);
- const gateEstimate=c.ticketBase===undefined?ECON.commercial(2*attendance,s):H.ticketRevenue(s,attendance,c.ticketBase);
+ const gateEstimate=c.ticketBase===undefined?ECON.commercial(2*attendance,s):H.partnerGate(s,attendance,c.capacity,c.ticketBase,c.partnerRate).income;
  const ticket=gateEstimate+(c.services?.level?c.services.perHome:0);
  for(const x of B.calendar(s))if(x.competition==='league'&&x.fixture?.home===s.clubId&&!x.result&&x.day>=clock.day&&x.day<=end){home++;receipts+=ticket;days.push({day:x.day,order:1,amount:ticket});}
  let arrears=f.operationsArrears+(f.wageArrears||0);

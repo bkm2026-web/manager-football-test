@@ -1,5 +1,9 @@
 # Manager Football World · Test
 
+## DEV-04 · MFW RPG Campus · Stadion
+
+În [jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-dev04), deschide **Acasă → Campus și stadion → Stadion**. Compară locurile rezervate partenerilor, o extindere sau serviciile pentru spectatori. [Ghidul stadionului și compatibilitatea salvărilor](docs/dev-04.md).
+
 ## DEV-03 · MFW RPG Campus
 
 În [jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-dev03), deschide **Acasă → Campus și stadion → Impact în lot**. Compară investițiile în academie, antrenament și recuperare. [Ghidul campusului](docs/dev-03.md).

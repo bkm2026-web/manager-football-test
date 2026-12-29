@@ -1,3 +1,7 @@
+## DEV-04 · Test · r25.10.36-dev04
+
+[Stadionul](docs/dev-04.md) arată ocuparea și efectul extinderilor și serviciilor asupra încasărilor și întreținerii. Rezervările pentru parteneri pornesc la 0%. După confirmare, partenerii cumpără până la 100 de locuri la jumătate din tariful mediu. La meciurile de acasă se pot schimba încasările din bilete, servicii și bonusul de audiență. Meciurile încheiate păstrează încasările originale. Carierele existente nu sunt convertite automat. Exportă o copie înainte de prima rezervare pentru a putea reveni la o versiune anterioară.
+
 ## DEV-03 · Test · r25.10.36-dev03
 
 [Impact în lot](docs/dev-03.md) arată cum se schimbă cele trei clădiri, care jucători pot progresa și cât durează recuperarea după o accidentare nouă. Poți deschide clădirea sau urmări proiectul deja plătit. Previzualizarea este gratuită. Regulile sportive, costurile și formatul salvărilor se păstrează.

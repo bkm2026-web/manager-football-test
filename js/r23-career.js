@@ -485,7 +485,7 @@ function matchCrowd(s,home,away,cup=null,appointment=false){
  const gate=own&&report?club.lastAttendance:null;
  const demand=own?H.matchAttendance(supporters,capacity,!!cup,x.boost):
   Math.min(capacity,Math.round(supporters*(.39+club.prestige/400)*(cup?1.25:1)*(1+x.boost/100)));
- const attendance=gate?.attendance??demand,seats=gate?.capacity??capacity;
+ const attendance=gate?.attendance??(own&&club.partnerRate?H.partnerGate(s,demand,capacity,club.ticketBase,club.partnerRate).attendance:demand),seats=gate?.capacity??capacity;
  const occupancy=attendance===seats?100:Math.min(99,Math.round(100*attendance/seats));
  return {...x,attendance,capacity:seats,occupancy,estimated:!own||!report,level:occupancy>=90?2:occupancy>=60?1:0};
 }
@@ -3076,7 +3076,7 @@ function runCommand(input,action,currentPolicy,decoded,actor='manager',record=fa
  else if(a.type==='enable-market'){T.enable(s);}
  else if(a.type==='enable-competition'){D.enable(s);}
  else if(a.type==='enable-club'){H.enable(s);}
- else if(['club-advanced-enable','club-invest','club-complete','club-downsize','staff-focus','staff-contract','club-sponsor'].includes(a.type)){H.command(s,a);}
+ else if(['club-advanced-enable','club-invest','club-complete','club-downsize','staff-focus','staff-contract','club-sponsor','club-partners'].includes(a.type)){H.command(s,a);}
  else if(['market-buy','market-sell','market-free','market-loan','market-watch','market-list-sale','market-decline'].includes(a.type)){T.command(s,a,actor);}
  else if(s.marketBasic&&['market-sign','recruit'].includes(a.type))throw Error('marketOffer');
  else if(['squad-training','player-training','team-intensity','player-intensity','training-week','training-preset','player-talk','renew-contract','renew-expiring'].includes(a.type)){if(s.marketBasic&&a.type==='renew-contract'&&T.activeLoan(s,a.id))throw Error('marketLoan');Q.command(s,a);}

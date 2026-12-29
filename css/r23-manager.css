@@ -1807,11 +1807,12 @@ html:root body.mf-manager-only #r23-panel #r24101-tools .mfw-dev02-actions butto
 }
 
 /* DEV-03 · Club project comparison. Scoped outside the normal campus rail. */
-#r23-panel .r24112-dialog-head>[data-dev03-compare]{
+#r23-panel .r24112-dialog-head>.mfw-campus-tools{margin-left:auto;display:inline-flex;flex:none}
+#r23-panel .r24112-dialog-head>.mfw-campus-tools [data-dev03-compare]{
   margin-left:auto!important;width:auto!important;min-height:44px!important;flex:none!important;
   padding:0 12px!important;color:var(--r2482-accent)!important;border:1px solid currentColor!important;
 }
-#r23-panel .r24112-dialog-head>[data-dev03-compare]+[data-mfw-brand]{display:none!important}
+#r23-panel .r24112-dialog-head>.mfw-campus-tools+[data-mfw-brand]{display:none!important}
 #r23-panel #mfw-campus-impact>.r24112-dialog-content{
   display:block!important;overflow:auto!important;padding:clamp(6px,1vw,18px)!important;
 }
@@ -1870,5 +1871,65 @@ html:root body.mf-manager-only #r23-panel #r24101-tools .mfw-dev02-actions butto
   padding:0 12px!important;border:1px solid currentColor!important;
 }
 #r23-panel #mfw-campus-impact [data-dev03-preview][aria-pressed=true]{color:#152e25!important;background:#f3ce7b!important}
-#r23-panel #mfw-campus-impact [data-dev03-preview]+[data-mfw-brand]{display:none!important}
 #r23-panel #mfw-campus-impact [data-dev03-preview][hidden]{display:none!important}
+
+/* DEV-04 · stadium and partner allocation */
+#r23-panel #mfw-campus-club-facility-stadium:has(.mfw-dev04)>.r24112-dialog-content{
+ display:block!important;overflow:auto!important;padding:clamp(6px,1vw,18px)!important;
+}
+#r23-panel .mfw-dev04{
+ --gold:#f3ce7b;--stroke:#39594e;
+ width:100%;max-width:1130px;margin:auto;color:#f0f7ef;
+ font:500 clamp(13px,1.08vw,17px)/1.35 system-ui,sans-serif;
+ font-variant-numeric:tabular-nums;
+}
+#r23-panel .mfw-dev04 :is(.dev04-nav,.dev04-rates,.dev04-stats){
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:stretch;
+}
+#r23-panel .mfw-dev04 :is([data-dev04-tab],[data-dev04-rate],[data-dev04-apply]){
+ background:#1b3b32!important;color:#f1f8f2!important;border:1px solid var(--stroke)!important;
+ border-radius:11px;cursor:pointer;min-height:44px;padding:4px 6px;
+ font:700 1em/1.2 system-ui,sans-serif;overflow-wrap:anywhere;width:100%;
+}
+#r23-panel .mfw-dev04 :is([data-dev04-tab],[data-dev04-rate])[aria-pressed=true]{
+ color:var(--gold)!important;box-shadow:inset 0 0 0 1px var(--gold);border-color:var(--gold)!important;
+}
+#r23-panel .mfw-dev04 .dev04-body{display:grid;grid-template-columns:1fr 1.16fr;gap:12px;margin:12px 0}
+#r23-panel .mfw-dev04 :is(.dev04-visual,.dev04-plan){
+ display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:clamp(10px,1.25vw,20px);padding:clamp(12px,1.4vw,25px);
+ min-width:0;background:#17342b;border-radius:16px;border:1px solid var(--stroke);
+}
+#r23-panel .mfw-dev04 .dev04-visual{
+ background:radial-gradient(ellipse at 50% 20%,#2d5a50,#102b23 90%);
+ align-content:space-between;text-align:center;
+}
+#r23-panel .mfw-dev04 .dev04-visual svg{display:block;width:100%;height:clamp(146px,30vh,310px);margin:auto}
+#r23-panel .mfw-dev04 :is(.dev04-heading,.dev04-net){display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#r23-panel .mfw-dev04 .dev04-heading strong{font-size:1.13em}
+#r23-panel .mfw-dev04 .dev04-stats>div{min-width:0;display:grid;align-content:space-between;gap:3px;overflow-wrap:anywhere}
+#r23-panel .mfw-dev04 .dev04-stats b{font-size:1.1em}
+#r23-panel .mfw-dev04 :is(.dev04-visual,.dev04-plan) small{display:block;color:#bfd6ca;font:500 .9em/1.3 system-ui,sans-serif}
+#r23-panel .mfw-dev04 .dev04-visual .dev04-stats>div:nth-child(2) b{color:var(--gold)}
+#r23-panel .mfw-dev04 .dev04-net{margin-top:8px;padding-top:8px;border-top:1px solid var(--stroke)}
+#r23-panel .mfw-dev04 .dev04-change{color:var(--gold);font-weight:bold}
+#r23-panel .mfw-dev04 .dev04-actions :is(.r25104-invest-actions,.mfw-stadium-services-action){display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+#r23-panel .mfw-dev04 .dev04-actions button{min-height:44px!important;width:auto!important;flex:1}
+#r23-panel .mfw-dev04 [data-dev04-apply]:disabled{cursor:default!important;color:#c5d5cf!important}
+#r23-panel .mfw-dev04 :is([data-dev04-apply],.dev04-actions:not([data-closing]) button:first-of-type):enabled{background:var(--gold)!important;color:#13271e!important;font-weight:750!important}
+#r23-panel .mfw-dev04 :is(button,summary):focus-visible{outline:2px solid white;outline-offset:2px}
+#r23-panel .mfw-dev04 .dev04-notes{background:#18352c;border-radius:12px;padding:0 12px}
+#r23-panel .mfw-dev04 .dev04-notes>summary{cursor:pointer;min-height:44px;line-height:44px;font-weight:bold}
+#r23-panel .mfw-dev04 .dev04-explain{padding:0 0 10px;color:#d4e5db;overflow-wrap:anywhere}
+#r23-panel .mfw-dev04 .dev04-explain p{margin:0 0 10px}
+#r23-panel .mfw-dev04 .dev04-existing [data-r24121-facility=stadium]{display:block!important}
+@media (max-height:530px){
+ #r23-panel .mfw-dev04 .dev04-body{gap:6px;margin:6px 0}
+ #r23-panel .mfw-dev04 :is(.dev04-visual,.dev04-plan){padding:8px;gap:6px}
+ #r23-panel .mfw-dev04 .dev04-visual svg{height:clamp(98px,31vh,156px)}
+ #r23-panel .mfw-dev04 .dev04-net{padding-top:4px;margin-top:3px}
+ #r23-panel .mfw-dev04 :is(.dev04-rates,.dev04-stats){gap:4px}
+ #r23-panel .mfw-dev04 [data-dev04-rate]{padding:4px 2px;font-size:.92em}
+}
+@media (max-width:620px){
+ #r23-panel .mfw-dev04 .dev04-body{grid-template-columns:1fr}
+}
