@@ -1,3 +1,7 @@
+## BAL-13 · Test
+
+Modulul `js/mfw-continental.js` citește istoricul și registrul financiar la deschiderea dialogului. Observatorul din `scripts/bal-annual.mjs` înregistrează separat titularii și accidentările în simulările QA. Pentru regenerarea raportului, [urmează pașii BAL-13](docs/bal-13.md) și verifică egalitatea cu BAL-09. BAL-14 va compara șansele campioanelor continentale la titlul mondial.
+
 ## BAL-12 · Test
 
 [Titulari](docs/bal-12.md) folosește marcajul opțional `starterTalksVersion`, dependent de BAL-07. În `js/r24-market.js`, `starterTargets` citește loturile la cerere, iar `arrivalOffer` recalculează eligibilitatea în negocierea standard. Regenerează `docs/titulari.csv` cu `npm run bal:starters -- docs/titulari.csv`. BAL-13 va urmări efectele cupelor continentale asupra veniturilor, accidentărilor, rotației și formei.

@@ -19,7 +19,7 @@ export function planFor(gap) {
   return gap > 2 ? 'defend' : gap < -2 ? 'attack' : 'base';
 }
 
-export function career({country, seed, mode, seasons, annual}, stopAfterSeason) {
+export function career({country, seed, mode, seasons, annual, onMatch}, stopAfterSeason) {
   const rows = [];
   try {
     let s = newCareer(seed, country, true, mode !== 'bal06');
@@ -31,7 +31,7 @@ export function career({country, seed, mode, seasons, annual}, stopAfterSeason) 
       const config = task === 'contracts' ? {mode:'auto'} : {enabled:true};
       s = C.commandCurrent(s, {type:'management-delegate', task, ...config});
     }
-    const play = annual ? annualEngine() : C.commandCurrent;
+    const play = annual ? annualEngine(onMatch) : C.commandCurrent;
     let start = accounts(s);
     for (let season = 1; season <= seasons; season++) {
       const tier = s.tier, opening = C.finance(s), eventCount = s.clubBasic.events.length;

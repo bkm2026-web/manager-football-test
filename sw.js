@@ -1,7 +1,7 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "r25.10.36-bal12";
-const SIGNATURE = "aba4f0167137c93b897877e39669aca6e273fd9e2308260983631204ae12c834";
+const RELEASE = "r25.10.36-bal13";
+const SIGNATURE = "73f5f44e684bd050332e1a80a4b7793a98f9c02b1a4b77978c0fe0ecd6ffcc87";
 const ASSET_HASHES = {
   "css/mfw-route-cx.css": "a6e753e892f3500166ea12f9ce6c7aa3875d491477365c907ff9ab12eb15ebf4",
   "assets/mfw-match-tunnel-3d.webp": "f2d4a7400e9898dd383853611c34749b4fe78998fdfe1a29a604ab60200f9aae",
@@ -49,11 +49,12 @@ const ASSET_HASHES = {
   "js/mfw-projects.js": "e06d4299c5dfa8b743c82d53707535fc4766a6336424c3ea12d1e24f05035b50",
   "js/mfw-rivalries.js": "898ce4f97fd75d8ae3f4f60ef4d8d194e2a3e4b20f4065ac6ef9fd00c5dfbeaa",
   "js/mfw-champions.js": "f7064381b34a051779748dcbffe1b438c2a3f2c5570279d900c9862eb92b9b14",
-  "js/r23-manager-ui.js": "e2212e7429a0a873661e9bbc2ab8c0b7d0ee3234721758c3aa57efd7fc4160f2",
+  "js/mfw-continental.js": "58aa4c453c216c4d4a074bade821a22627304b32a37ca20b6602d9e43cd3a874",
+  "js/r23-manager-ui.js": "e11cf3164517fa4b411a5ce23cd54b1390cc6e64c8eeead1830efa14b7d4f1d5",
   "privacy.html": "59256ec73fb083805c57ad5307431579d9a3503772eb20eeb4c30db8ac5be976",
   "terms.html": "aa69db8105f5eb6a1e1c97186fde718127a027d5b7c5eed16865614b406490cd",
-  "index.html": "b8a68cb59b2da81d37a3dbc019fd58d1cf1c0ffe3199f6963eaa6530e9c8492f",
-  "start.html": "b8a68cb59b2da81d37a3dbc019fd58d1cf1c0ffe3199f6963eaa6530e9c8492f",
+  "index.html": "27f89e13fd1a2528b5bafebae3a5efcc11b3861a6e923a403f789cc0f6c0476f",
+  "start.html": "27f89e13fd1a2528b5bafebae3a5efcc11b3861a6e923a403f789cc0f6c0476f",
   "js/mf-global-rankings.js": "8165d4ec9452e8be081122dbf00e167f527aa0b3d3342c26baea2d0a50911b81",
   "css/mf-global-rankings.css": "e535e6a22ff63b31ddf376d4890d40569f1746d190d200e166241a7fa0584b7b",
   "js/mf-legacy.js": "59649bb5f945d70c422039f4c1f424bf432b42c974638cc599eaf420f50c9973",
@@ -76,7 +77,7 @@ const ASSET_HASHES = {
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
   "js/stability.js": "1e0d393c4c61f2511b00e0a09df160d2990777def7df84dfe2d8bc3febdeb924",
   "js/cloud-save.js": "6d718c41feaa60d61533e8f97386b32a780e19342163f24d8e8b40743aace301",
-  "manifest.webmanifest": "df9848ab43187e7e8c9c88d87654f9874a347968e0d53547281d9e82a0a89fad",
+  "manifest.webmanifest": "d2fd260ad337e2f7a2192cd7eba0f0e58afd91f0c3303338dcccb72968dffc39",
   "icon-192.png": "7e18d49b97116e915858b417a520755b4e1c84962833197c4ba74ac81b13c488",
   "icon-512.png": "474cc61b02598128821586def73ff948badcfb29f970e4c844a4c790d4512156",
   "icon-maskable-512.png": "474cc61b02598128821586def73ff948badcfb29f970e4c844a4c790d4512156",

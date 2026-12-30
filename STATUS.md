@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-13 · Test · r25.10.36-bal13
+
+[Cupe continentale](docs/bal-13.md) este disponibil în Club → Palmares. [Raportul interactiv](https://bkm2026-web.github.io/manager-football-test/docs/cupe.html) separă rezultatele de după cupă de cele din etapele fără cupă. Urmează BAL-14, competițiile mondiale ale cluburilor.
+
 ## BAL-12 · Test · r25.10.36-bal12
 
 [Titulari](docs/bal-12.md) este disponibil în Transferuri → Cumpără. În 79 de piețe D5 am identificat 4.059 de titulari negociabili și 3.609 refuzuri sportive. Am încheiat câte un transfer în fiecare țară. [Compară ofertele pe Test](https://bkm2026-web.github.io/manager-football-test/docs/titulari.html). Urmează BAL-13 pentru impactul cupelor continentale.

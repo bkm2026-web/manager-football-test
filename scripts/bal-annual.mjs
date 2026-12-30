@@ -35,11 +35,15 @@ function copyCareer(s) {
   return result;
 }
 
-export function annualEngine() {
+export function annualEngine(onMatch) {
   const url = new URL('../js/r23-career.js', import.meta.url);
   let source = readFileSync(url, 'utf8');
   // Full validation is performed by the unmodified public engine every year.
   for (const [anchor, replacement] of [
+    ...(onMatch ? [
+      ['function settle(s,m){', 'function settle(s,m){if(m.home.id===USER||m.away.id===USER)onMatch(s,m,B.leagueDay(s),"league",s.round);'],
+      ['function cupResult(s,c,m,scheduledDay){', 'function cupResult(s,c,m,scheduledDay){if(m.home.id===USER||m.away.id===USER)onMatch(s,m,scheduledDay??B.cupDay(s,c),c.kind,c.rounds.length);']
+    ] : []),
     ['function validate(s){', 'function validate(s){return true;'],
     ['const copy=M.clone;', 'const copy=v=>v?.marketBasic&&v.journey?copyCareer(v):M.clone(v);']
   ]) {
@@ -47,6 +51,6 @@ export function annualEngine() {
     source = source.replace(anchor, replacement);
   }
   const module = {exports: {}};
-  new Function('module', 'require', 'copyCareer', source)(module, createRequire(url), copyCareer);
+  new Function('module', 'require', 'copyCareer', 'onMatch', source)(module, createRequire(url), copyCareer, onMatch);
   return module.exports.commandCurrent;
 }

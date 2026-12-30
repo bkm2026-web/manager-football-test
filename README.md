@@ -1,5 +1,9 @@
 # Manager Football World · Test
 
+## BAL-13 · Cupe continentale
+
+În [jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal13), deschide **Club → Palmares → Cupe continentale**. Alege o participare încheiată pentru a vedea scorurile, încasările și minutele jucătorilor. [Compară carierele simulate](https://bkm2026-web.github.io/manager-football-test/docs/cupe.html) · [Metodă și rezultate](docs/bal-13.md).
+
 ## BAL-12 · Titulari
 
 În [jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal12), fondează o carieră și intră în **Transferuri → Cumpără → Titulari**. Cere prețul unui jucător din liga ta, negociază în Activitate sau deschide alternativa de pe același post. [Compară țările](https://bkm2026-web.github.io/manager-football-test/docs/titulari.html) · [Reguli și rezultate](docs/bal-12.md).

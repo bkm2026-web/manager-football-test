@@ -4,10 +4,10 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {C,USER,args,list,parallel} from './bal-lib.mjs';
 import {career} from './bal-promotion.mjs';
 
-export function track({country,seed,mode,limit,annual},onComplete) {
+export function track({country,seed,mode,limit,annual,onMatch},onComplete) {
   const rows=[];
   let debut=null;
-  const run=career({country,seed,mode,annual,seasons:limit+10}, (s,row,clubs)=>{
+  const run=career({country,seed,mode,annual,onMatch,seasons:limit+10}, (s,row,clubs)=>{
     const {season,tier,rank,points,to,external}=row;
     if (tier===1 && debut===null) debut=season;
     const berths=C.continentalBerths(s,country,season+1);
