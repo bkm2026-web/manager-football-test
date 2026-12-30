@@ -10,6 +10,8 @@
 
 [Campioane D1](bal-11.md) măsoară surprizele, dinastiile, declinul și revenirile. [Compară sezoanele pe Test](https://bkm2026-web.github.io/manager-football-test/docs/campioane.html).
 
+[Titulari](bal-12.md) adaugă ofertele pentru titulari greu de înlocuit. [Compară piețele în 79 de țări](https://bkm2026-web.github.io/manager-football-test/docs/titulari.html).
+
 ## Istoric · R20 audit (8 decembrie 2026)
 
 R20 audit: comparații multianuale și instrumente de diagnostic; vezi [raportul R20](r20-audit.md). Nu se schimbă formulele înaintea validării. R19.1: corecții funcționale de raportare și navigare. R19: codec MF177 optimizat și sursă separată, benchmark comparativ și verificări țintite; profilarea pe dispozitive și modularizarea suplimentară rămân deschise ([fișa R19](r19-release.md)). R16–R16.4: implementate ca versiuni candidate, vezi changelog. R18 (onboarding și UX) a fost devansat la cererea proprietarului; implementarea și probele izolate sunt descrise în [fișa R18](r18-release.md). R17: instalarea PWA pe mobil, funcționarea pe mobil și sincronizarea Drive au fost confirmate de proprietar; actualizarea, offline, restaurarea și conflictul între dispozitive rămân deschise. Nu trata aceste confirmări drept aprobarea integrală a lansării.

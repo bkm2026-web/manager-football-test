@@ -1,5 +1,9 @@
 # Manager Football World · Test
 
+## BAL-12 · Titulari
+
+În [jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal12), fondează o carieră și intră în **Transferuri → Cumpără → Titulari**. Cere prețul unui jucător din liga ta, negociază în Activitate sau deschide alternativa de pe același post. [Compară țările](https://bkm2026-web.github.io/manager-football-test/docs/titulari.html) · [Reguli și rezultate](docs/bal-12.md).
+
 ## BAL-11 · Campioane D1
 
 În [jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal11) deschide **Club → Palmares → Campioane D1**. Alege un club pentru a vedea de pe ce loc a urcat la titlu și ce s-a întâmplat după aceea. [Compară cele 24 de cariere](https://bkm2026-web.github.io/manager-football-test/docs/campioane.html) sau [citește analiza](docs/bal-11.md).

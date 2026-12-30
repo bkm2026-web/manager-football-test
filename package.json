@@ -18,6 +18,7 @@
     "bal:d1": "node scripts/bal-d1.mjs",
     "bal:d1:report": "node scripts/bal-d1-report.mjs",
     "bal:champions": "node scripts/bal-champions-report.mjs",
+    "bal:starters": "node scripts/bal-starters.mjs",
     "bal:rivals": "node scripts/bal-rivalries.mjs",
     "bal:rivals:report": "node scripts/bal-rivals-report.mjs",
     "dev:succession": "node scripts/dev-01-succession.mjs",

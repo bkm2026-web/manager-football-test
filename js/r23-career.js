@@ -3079,6 +3079,7 @@ function prepareCurrent(input,bumpRevision=true){
  if(prepared!==input&&bumpRevision){prepared.rev=input.rev+1;validate(prepared);}return prepared;
 }
 function createCurrent(options){
+ if(options.starterTalksVersion!==undefined&&(options.starterTalksVersion!==1||options.retentionVersion!==1))throw Error('starterTalksVersion');
  if(options.promotionPlanVersion!==undefined&&(options.promotionPlanVersion!==1||options.retentionVersion!==1))throw Error('promotionPlanVersion');
  if(options.retentionVersion!==undefined&&(options.retentionVersion!==1||options.recruitmentVersion!==1))throw Error('retentionVersion');
  if(options.recruitmentVersion!==undefined&&(options.recruitmentVersion!==1||options.pyramidVersion!==1||
@@ -3094,6 +3095,7 @@ function createCurrent(options){
   s.worldChronologyFromSeason=1;
   if(options.recruitmentVersion===1)s.recruitmentVersion=1;
   if(options.retentionVersion===1)s.retentionVersion=1;
+  if(options.starterTalksVersion===1)s.starterTalksVersion=1;
   if(options.promotionPlanVersion===1)s.promotionPlanVersion=1;
   if(options.clubAppealVersion===1)s.worldEvolution.clubAppealVersion=1;
   // BAL-01b: tactical trade-offs for careers founded from the interface (see AGENTS §9).
@@ -3270,6 +3272,7 @@ function validate(s){const previous=validationScope;validationScope={state:s,val
 function validateState(s){
  if(s?.leagueStrengthVersion!==undefined&&(s.leagueStrengthVersion!==1||s.pyramidVersion!==1))bad();
  if(s?.promotionPlanVersion!==undefined&&(s.promotionPlanVersion!==1||s.retentionVersion!==1))bad();
+ if(s?.starterTalksVersion!==undefined&&(s.starterTalksVersion!==1||s.retentionVersion!==1))bad();
  if(s?.retentionVersion!==undefined&&(s.retentionVersion!==1||s.recruitmentVersion!==1))bad();
  if(s?.recruitmentVersion!==undefined&&(s.recruitmentVersion!==1||s.pyramidVersion!==1||
     s.inauguralWorldVersion!==1||s.followOnFromSeason!==1||s.globalEconomyVersion!==1))bad();

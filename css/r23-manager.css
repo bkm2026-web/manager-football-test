@@ -2149,3 +2149,15 @@ dialog.mfw-rivals::backdrop{background:#010e0bc9}
  .mfw-champions select{margin:0 0 4px}
  .mfw-champions section{padding:6px 0}
 }
+.mfw-starters .mfw-starter-picks,.mfw-starters .mfw-starter-bid{display:grid;grid-template-columns:1fr 2fr;gap:10px;align-items:end}
+.mfw-starters .mfw-starter-bid{grid-template-columns:minmax(0,1fr) auto}
+.mfw-starters label{min-width:0}
+.mfw-starters select{margin-bottom:0}
+.mfw-starters [data-starter-response]{margin-top:12px}
+.mfw-starters [data-starter-send]{color:#102f26;background:#ffda82}
+.mfw-starters [data-starter-alt]{display:block;width:100%;margin-top:8px;text-align:left;overflow-wrap:anywhere}
+@media(max-height:500px){
+ .mfw-starters header{padding:5px 0}
+ .mfw-starters section{padding:6px 0}
+ .mfw-starters [data-starter-response]{margin-top:6px}
+}

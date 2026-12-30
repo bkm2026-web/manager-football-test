@@ -1,3 +1,7 @@
+## BAL-12 · Test
+
+[Titulari](docs/bal-12.md) folosește marcajul opțional `starterTalksVersion`, dependent de BAL-07. În `js/r24-market.js`, `starterTargets` citește loturile la cerere, iar `arrivalOffer` recalculează eligibilitatea în negocierea standard. Regenerează `docs/titulari.csv` cu `npm run bal:starters -- docs/titulari.csv`. BAL-13 va urmări efectele cupelor continentale asupra veniturilor, accidentărilor, rotației și formei.
+
 ## BAL-11 · Test
 
 Modulul `js/mfw-champions.js` citește clasamentele din arhivă și folosește rivalitățile BAL-10 formate înainte de titlu. Pentru a regenera raportul, repetă `bal:rivals` cu scriptul actualizat care păstrează clasamentele complete, apoi rulează `bal:champions`. [Metoda și comenzile](docs/bal-11.md) separă D1 activă, D1 de fundal din țara fondatoare și campionatele externe. BAL-12 privește negocierile pentru titulari greu de înlocuit.

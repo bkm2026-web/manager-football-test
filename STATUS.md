@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-12 · Test · r25.10.36-bal12
+
+[Titulari](docs/bal-12.md) este disponibil în Transferuri → Cumpără. În 79 de piețe D5 am identificat 4.059 de titulari negociabili și 3.609 refuzuri sportive. Am încheiat câte un transfer în fiecare țară. [Compară ofertele pe Test](https://bkm2026-web.github.io/manager-football-test/docs/titulari.html). Urmează BAL-13 pentru impactul cupelor continentale.
+
 ## BAL-11 · Test · r25.10.36-bal11
 
 [Campioane D1](docs/bal-11.md) este disponibil în Club → Palmares. [Compară cele 24 de cariere](https://bkm2026-web.github.io/manager-football-test/docs/campioane.html). În 420 de sezoane comparabile, 160 de titluri au fost surprize de pe locurile 3–10 și 54 de pe 11–20. Frecvența diferă mult între D1 activă și simularea de fundal. Motorul rămâne neschimbat. Urmează BAL-12 pentru negocierile de transfer.

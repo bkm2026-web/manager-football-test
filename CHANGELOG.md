@@ -1,3 +1,7 @@
+## BAL-12 · Test · r25.10.36-bal12
+
+În carierele noi poți negocia [titulari din liga ta](docs/bal-12.md) la 95% sau 100% din preț, în funcție de înlocuitor. Refuzurile includ motivul și alternative disponibile. Carierele existente păstrează condițiile de transfer, inclusiv la import și repornire.
+
 ## BAL-11 · Test · r25.10.36-bal11
 
 [Campioane D1](docs/bal-11.md) în Club → Palmares arată titlurile, surprizele, dinastiile, retrogradările și revenirile fiecărui club. Istoricul se calculează la cerere, inclusiv offline și în carierele existente cu sezoane arhivate. Formatul salvărilor și rezultatele meciurilor rămân neschimbate.
