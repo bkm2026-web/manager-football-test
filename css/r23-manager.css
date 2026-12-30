@@ -2171,3 +2171,7 @@ dialog.mfw-rivals::backdrop{background:#010e0bc9}
 .mfw-world-titles td b{color:#ffda82}
 .mfw-world-titles details p{overflow-wrap:anywhere}
 @media(max-width:460px){.mfw-world-filters{grid-template-columns:1fr}.mfw-world-titles table{font-size:12px}}
+
+.mfw-continental [data-coefficients]{display:block;width:100%;margin-bottom:8px;color:#ffda82}
+.mfw-coefficients tr[aria-current]{background:#205742}
+.mfw-coefficients .mfw-rivals-stats span{overflow-wrap:anywhere;min-width:0}

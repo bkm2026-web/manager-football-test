@@ -1,3 +1,7 @@
+## BAL-15 · Test · r25.10.36-bal15
+
+[Coeficienții țărilor](docs/bal-15.md) afișează clasamentul continental pe cel mult cinci sezoane, calculul pe cluburi, locurile în cupe și media atractivității cluburilor AI din D1. Datele se citesc din carieră, inclusiv offline. Clasamentul este informativ. Cotele, regulile jocului și salvările rămân neschimbate.
+
 ## BAL-14 · Test · r25.10.36-bal14
 
 [Palmares → Titluri mondiale](docs/bal-14.md) separă Mondialul Cluburilor de Cupa Intercontinentală. Afișează finalele, rezultatele pe continente și campioanele rămase în afara cotelor. Funcționează offline cu edițiile arhivate. Regulile de calificare, rezultatele și formatul salvărilor rămân neschimbate.

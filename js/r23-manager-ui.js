@@ -1178,6 +1178,7 @@ function competitionCenter(s){const x=competitionContext(s),navigation=competiti
  const select=(x.level==='continental'?competitionSelect('region',tr('Continent','Continent'),competitionRegions.map(r=>[r,competitionRegionName(r)]),x.r):'')+(x.level!=='world'&&!x.youth?competitionSelect('country',tr('Asociație','Association'),x.countries.map(c=>[c.code,countryLabel(c)]),x.code):'')+(x.kind==='senior'?competitionSelect('tier',tr('Divizie','Division'),x.country.divisions.map(d=>[d.tier,'D'+d.tier]),x.tier):'')+competitionSelect('year',tr('Sezon','Season'),Array.from({length:x.now-x.first+1},(_,i)=>[x.now-i,'S'+(x.now-i)]),x.year);
  const leagueMatches=x.view==='matches'&&x.league?competitionLeagueMatches(v,x):null;
  let body=x.view==='matches'?(leagueMatches?leagueMatches.content:competitionCupRows(s,x,records,true)):x.view==='qual'?(x.league?competitionLeagueQualification(s,v,x):competitionCupQualification(s,x,records)):x.view==='more'?`<nav class="mfw129-more">${more.map(([id,n])=>competitionButton('more',id,n,x.more===id)).join('')}</nav>`+(x.more==='stats'?(x.planned?competitionRules(s,x):!v&&!records.length?competitionEmptyEdition(s,x):competitionStats(v,records)):x.more==='history'?competitionHistory(s,x):x.more==='rules'?competitionRules(s,x):competitionOverview(s,x,v,records)):(x.league?competitionStandings(v):competitionCupRows(s,x,records));
+ if(x.view==='qual'&&(x.level==='continental'||x.kind==='senior'&&x.tier===1))body=button('country-coefficients',tr('Coeficienții țărilor','Country coefficients'))+body;
  return `<section class="r23-card mfw129-center mfw-cc1-center mfw-cc1-browse" data-mfw129-center>${navigation}<div class="mfw129-toolbar"><button type="button" class="r23-btn mfw129-choose" data-mfw129-choose aria-label="${esc(tr('Alege competiția','Choose competition')+': '+name+' · '+context)}" aria-haspopup="dialog"><span class="mfw129-choice-face"><span class="mfw129-choice-label"><b>${esc(name)}</b><small>${esc(context)} · S${x.year}${x.planned?' · '+tr('Indisponibil în sezon','Unavailable this season'):''}</small></span><i aria-hidden="true">▾</i></span></button><nav class="mfw129-views" aria-label="${tr('Detalii competiție','Competition details')}">${views.map(([id,n])=>competitionButton('view',id,id==='more'?'⋯':n,x.view===id,id==='more'?`aria-label="${esc(n)}" title="${esc(n)}"`:'' )).join('')}</nav>${leagueMatches?.controls||''}</div><div data-mfw129-chooser-body class="mfw129-chooser-body"><div class="mfw129-chooser-kinds">${x.kinds.map(k=>competitionButton('kind',k,competitionLabel(k,x.r)+(competitionPlanned(s,k,x.year)?' · '+tr('istoric indisponibil','unavailable historically'):''),k===x.kind)).join('')}</div>${select}${competitionButton('apply','apply',tr('Vezi competiția','View competition'),true)}${competitionButton('level','explore',tr('Explorează cluburi','Explore clubs'),false,'data-mfw-cc1-explore')}</div><div class="mfw129-content" data-mfw129-content tabindex="0" role="region" aria-label="${tr('Conținut competiție','Competition content')}">${body}</div></section>`;
 }
 function competitionSetLevel(s,level){const old=competitionCenterState;if(level==='explore'&&['national','continental'].includes(old.level)){const previous=competitionContext(s);exploreCountry=previous.code;exploreSeason=previous.year;exploreTier=previous.league&&!previous.youth?previous.tier:1;}competitionCenterState={...competitionHome(),level,year:['season','calendar'].includes(level)?null:old.year,region:level==='continental'?C.competitionRegion(s.country):null,view:level==='calendar'?'calendar':'table'};}
@@ -5199,17 +5200,71 @@ function openWorldTitles(s){
  d.onclose=()=>d.remove();document.body.append(d);d.showModal();
 }
 
+function openCoefficients(s,preferred=s.country,season){
+ const H=root.MFWCoefficients,rows=H.history(s);
+ const d=document.createElement('dialog'),title=tr('Coeficienții țărilor','Country coefficients');
+ const names=new Map(cat.forCareer(s).map(c=>[c.code,countryLabel(c)]));
+ const fmt=new Intl.NumberFormat(lang()==='en'?'en-GB':'ro-RO',{minimumFractionDigits:1,maximumFractionDigits:1});
+ const value=n=>fmt.format(n/10);
+ d.className='mfw-rivals mfw-champions mfw-world-titles mfw-coefficients';
+ d.setAttribute('aria-label',title);
+ d.innerHTML='<header><strong>'+title+'</strong><button type="button">'+tr('Închide','Close')+'</button></header>'+
+  (rows.length?'<div class="mfw-world-filters"><label>'+tr('Țară','Country')+'<select data-country></select></label>'+
+   '<label>'+tr('Sezon','Season')+'<select data-season></select></label></div><div data-country-story aria-live="polite"></div>':
+   '<p>'+tr('Clasamentul apare după primul sezon complet cu rezultate continentale.','Rankings appear after the first full season with continental results.')+'</p>');
+ if(rows.length){
+  const country=d.querySelector('[data-country]'),year=d.querySelector('[data-season]'),story=d.querySelector('[data-country-story]');
+  const codes=[...new Set(rows.map(r=>r.code))].sort((a,b)=>names.get(a).localeCompare(names.get(b)));
+  for(const code of codes)country.add(new Option(names.get(code),code));
+  if(codes.includes(preferred))country.value=preferred;
+  function draw(){
+   const code=country.value,y=Number(year.value),r=rows.find(t=>t.code===code&&t.season===y);
+   const table=rows.filter(t=>t.season===y&&t.region===r.region);
+   const appeal=H.appeal(s,code,y);
+   const stats=[[competitionRegionName(r.region),'#'+r.rank+' / '+table.length],
+    [tr('Coeficient','Coefficient'),value(r.total)],[tr('Locuri în cupe','Cup places'),r.slots]];
+   story.innerHTML='<div class="mfw-rivals-stats">'+stats.map(([k,v])=>'<span>'+k+'<b>'+v+'</b></span>').join('')+'</div>'+
+    '<p>'+tr('Clasamentul este informativ. Numărul locurilor rămâne fix.','These rankings are for reference. The number of places is fixed.')+'</p>'+
+    '<details><summary>'+tr('Cum se calculează?','How is it calculated?')+'</summary>'+
+    '<p>'+tr('Victorie 2 · egal 1 · înfrângere 0. La penalty-uri se păstrează egalul. Fiecare fază jucată de la optimi adaugă 1 punct, trofeul încă 2.',
+    'Win 2 · draw 1 · loss 0. Shootouts count as draws. Each round played from the last 16 adds 1 point, the trophy another 2.')+'</p>'+
+    r.clubs.map(t=>'<p>'+esc(t.name)+' · '+t.results+(t.bonus?' + '+t.bonus+' bonus':'')+'</p>').join('')+
+    '<p><b>S'+y+' · '+r.points+' ÷ '+r.clubs.length+' ≈ '+value(r.window.at(-1))+'</b></p>'+
+    '<p>S'+(y-r.window.length+1)+'–S'+y+' · '+r.window.map(value).join(' + ')+' = '+value(r.total)+'</p></details>'+
+    (appeal?'<details><summary>'+tr('Atractivitatea cluburilor din D1','D1 club appeal')+'</summary><p><b>'+
+      fmt.format(appeal.before)+' → '+fmt.format(appeal.after)+' / 100</b> · '+appeal.count+tr(' cluburi AI',' AI clubs')+'</p><p>'+
+      tr('Media acelorași cluburi la începutul și la finalul sezonului. Contează prestigiul și suporterii. Coeficientul nu oferă bonus.',
+       'The same clubs at the start and end of the season. Prestige and supporters count. The coefficient gives no bonus.')+'</p></details>':'')+
+    '<table><caption>'+competitionRegionName(r.region)+' · S'+y+'</caption><thead><tr><th scope="col">'+tr('Țară','Country')+
+    '</th><th scope="col">S'+y+'</th><th scope="col">Total</th></tr></thead><tbody>'+
+    table.map(t=>'<tr'+(t.code===code?' aria-current="true"':'')+'><th scope="row">'+t.rank+'. '+esc(names.get(t.code))+'</th><td>'+
+      value(t.window.at(-1))+'</td><td><b>'+value(t.total)+'</b></td></tr>').join('')+'</tbody></table>';
+  }
+  function years(selected){
+   const list=rows.filter(r=>r.code===country.value).reverse();
+   year.replaceChildren(...list.map(r=>new Option('S'+r.season,String(r.season))));
+   if(list.some(r=>r.season===selected))year.value=String(selected);
+   draw();
+  }
+  country.onchange=()=>years(Number(year.value));year.onchange=draw;years(season);
+ }
+ d.querySelector('button').onclick=()=>d.close();
+ d.onclose=()=>d.remove();document.body.append(d);d.showModal();
+}
+
 function openContinentalHistory(s){
  const rows=root.MFWContinental.history(s),region=C.worldNavigation(s).region;
  const d=document.createElement('dialog'),title=tr('Cupe continentale','Continental cups');
  d.className='mfw-rivals mfw-champions mfw-continental';
  d.setAttribute('aria-label',title);
  d.innerHTML='<header><strong>'+title+'</strong><button type="button">'+tr('Închide','Close')+'</button></header>'+
+  '<button type="button" data-coefficients>'+tr('Coeficienții țărilor','Country coefficients')+'</button>'+
   (rows.length?'<label>'+tr('Participări','Campaigns')+'<select>'+
    rows.map((r,i)=>'<option value="'+i+'">S'+r.season+' · '+esc(cupName(r.kind,region))+'</option>').join('')+
    '</select></label><div data-cup-story aria-live="polite"></div>':
    '<p>'+tr('Aici vei vedea rezultatele și încasările după prima participare încheiată într-o cupă continentală.',
     'Your results and income will appear after your first completed continental campaign.')+'</p>');
+ d.querySelector('[data-coefficients]').onclick=()=>openCoefficients(s);
  const choice=d.querySelector('select');
  if(choice){
   const draw=()=>{
@@ -5643,6 +5698,7 @@ panel.addEventListener('click',async e=>{const b=e.target.closest('[data-r23-act
  if(a==='manager-open'||a==='manager-back'){
   compactOpen=null;tab=a==='manager-open'?'manager':'club';render();return;
  }
+ if(a==='country-coefficients'){const x=competitionContext(current.state);openCoefficients(current.state,x.code,x.year);return;}
  if(a==='club-world-titles'){openWorldTitles(current.state);return;}
  if(a==='club-continental'){openContinentalHistory(current.state);return;}
  if(a==='club-champions'){openChampions(current.state);return;}

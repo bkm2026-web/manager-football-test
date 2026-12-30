@@ -1,3 +1,7 @@
+## BAL-15 · Test
+
+Modulul `js/mfw-coefficients.js` citește edițiile încheiate și folosește `qualificationSlots` și `clubAppeal` din motorul curent. [Raportul](docs/bal-15.md) se regenerează cu `npm run bal:coefficients -- ../arhive` din arhivele BAL-11. BAL-16 va verifica premiile externe și diferențele de buget.
+
 ## BAL-14 · Test
 
 Modulul `js/mfw-world-titles.js` citește edițiile încheiate din arhiva managerului și din fundal. [Raportul BAL-14](docs/bal-14.md) se regenerează cu `npm run bal:world -- ../arhive` din arhivele BAL-11 și verifică fiecare calificare cu motorul. BAL-15 va urmări coeficienții, locurile și atractivitatea ligilor.

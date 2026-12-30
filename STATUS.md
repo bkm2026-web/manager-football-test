@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-15 · Test · r25.10.36-bal15
+
+[Coeficienții țărilor](docs/bal-15.md) sunt disponibili în Cupe continentale și Calificări. În [24 de cariere](https://bkm2026-web.github.io/manager-football-test/docs/coeficienti.html), 22.698 de poziții s-au schimbat între sezoane, iar cotele au rămas fixe. Urmează BAL-16.
+
 ## BAL-14 · Test · r25.10.36-bal14
 
 [Titluri mondiale](docs/bal-14.md) este disponibil în Club → Palmares. În [101 ediții ale Mondialului](https://bkm2026-web.github.io/manager-football-test/docs/mondial.html), 62 de câștigătoare aveau titlu continental în ciclul de calificare. Alte 39 s-au calificat prin clasament. Urmează BAL-15.
