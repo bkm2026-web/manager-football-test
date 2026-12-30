@@ -89,7 +89,7 @@ footer{padding-top:18px;flex-wrap:wrap}
 <p>După două sezoane consecutive se formează rivalitatea. La trei devine intensă, la cinci devine istorică. Un sezon fără duel înseamnă pauză. După doi ani rivalitatea se stinge. O finală comună sau o nouă serie de două sezoane o poate reaprinde.</p>
 <p>Startul identifică o simulare din BAL-09. Rezultatele sunt afișate din perspectiva clubului fondat. Poți vedea propriile dueluri în joc, în Club → Palmares → Rivalități.</p>
 </details>
-<footer><a id="storyLink" href="d1.html">Vezi parcursul în D1 →</a><a href="forta-ligilor.html">Compară ligile</a></footer>
+<footer><a id="storyLink" href="d1.html">Vezi parcursul în D1 →</a><a id="champions" href="campioane.html">Campioane D1</a><a href="forta-ligilor.html">Compară ligile</a></footer>
 <noscript>Activează JavaScript pentru a explora rivalitățile.</noscript>
 </main>
 <script src="rivalitati-data.js"></script>
@@ -129,6 +129,7 @@ function match([kind,a,b,x,y,p,q]){
 function render(){
  const c=career(),r=c.rivals.find(r=>r.id===el('other').value);
  const query=new URLSearchParams({tara:c.country,start:c.seed});
+ el('champions').href='campioane.html?'+query+'#archive';
  el('storyLink').href='d1.html?'+query+'#alege';
  if(r)query.set('rival',r.id);
  history.replaceState(null,'','?'+query);

@@ -5067,6 +5067,55 @@ function crowdLine(x){
   ['#86b6ce','#49d6aa','#ffbf56'][x.level]+';width:'+x.occupancy+'%"></div></div></div>';
 }
 
+function openChampions(s){
+ const rows=root.MFWChampions.history(s),stats=root.MFWChampions.summary(rows);
+ const clubs=new Map([...rows].reverse().map(r=>[r.id,r.name]));
+ const title=tr('Campioane D1','D1 champions');
+ const labels={unknown:tr('Fără clasare anterioară','No previous placing'),defence:tr('Titlu apărat','Title defended'),
+  runnerUp:tr('Fosta vicecampioană','Previous runner-up'),rival:tr('Rivală consacrată','Established rival'),
+  promoted:tr('Nou-promovată','Newly promoted'),moderate:tr('Surpriză','Surprise'),major:tr('Surpriză majoră','Major upset')};
+ const d=document.createElement('dialog');
+ d.className='mfw-rivals mfw-champions';
+ d.setAttribute('aria-label',title);
+ const place=p=>'D'+p.tier+tr(' · locul ',' · #')+p.rank;
+ d.innerHTML='<header><strong>'+title+'</strong><button type="button">'+tr('Închide','Close')+'</button></header>'+
+  (rows.length?'<div class="mfw-rivals-stats">'+
+    [[tr('Cluburi','Clubs'),clubs.size],[tr('Surprize','Surprises'),stats.moderate+stats.major],[tr('Dinastii','Dynasties'),stats.dynasties]]
+    .map(([k,v])=>'<span>'+k+'<b>'+v+'</b></span>').join('')+'</div>'+
+    '<label>'+tr('Istoric pe club','Club history')+'<select><option value="">'+tr('Toate campioanele','All champions')+'</option>'+
+    [...clubs].map(([id,name])=>'<option value="'+esc(id)+'">'+esc(name)+'</option>').join('')+'</select></label>':
+    '<p>'+tr('Prima campioană apare la finalul sezonului.','The first champion appears at the end of the season.')+'</p>')+
+  '<details><summary>'+tr('Ce înseamnă etichetele?','What do the labels mean?')+'</summary><p>'+
+  tr('O surpriză vine de pe locurile 3–10 din D1, una majoră de pe 11–20. Verificăm sezonul anterior. Nou-promovatele și rivalele consacrate sunt separate.',
+    'A surprise comes from places 3–10 in D1, a major upset from 11–20. We use last season’s table and list newly promoted teams and established rivals separately.')+
+  '</p><p>'+tr('O rivală consacrată avea deja o rivalitate activă cu deținătoarea titlului și cel puțin un podium comun în D1. Trei sau mai multe titluri consecutive formează o singură dinastie.',
+    'An established rival already had an active rivalry with the holder and at least one shared D1 podium. Three or more consecutive titles form one dynasty.')+
+  '</p></details><div data-title-story aria-live="polite"></div>';
+ const choice=d.querySelector('select');
+ if(choice){
+  const draw=()=>{
+   const club=choice.value;
+   d.querySelector('[data-title-story]').innerHTML=[...rows].reverse().map(r=>{
+    const lines=[];
+    if(!club||r.id===club){
+     lines.push('<b>S'+r.season+' · '+esc(r.name)+' · '+esc(r.pts)+tr(' pct.',' pts')+'</b>');
+     lines.push('<p>'+labels[r.type]+(r.prior?' · S'+(r.season-1)+' · '+place(r.prior):'')+'</p>');
+     if(r.streak>=3)lines.push('<strong>'+tr('Dinastie · ','Dynasty · ')+r.streak+tr(' titluri la rând',' straight titles')+'</strong>');
+     if(r.regained)lines.push('<p>'+tr('Ultimul titlu anterior în S','Previous title in S')+r.regained+'</p>');
+     if(r.next)lines.push('<p>'+tr('După titlu','After the title')+' · S'+(r.season+1)+' · '+place(r.next)+'</p>');
+    }
+    for(const [ids,label] of [[r.down,tr('A coborât în D2','Dropped to D2')],[r.up,tr('A revenit în D1','Returned to D1')]]){
+     for(const id of ids)if(!club||club===id)lines.push('<p>S'+r.season+' · '+esc(clubs.get(id))+' · '+label+'</p>');
+    }
+    return lines.length?'<section>'+lines.join('')+'</section>':'';
+   }).join('');
+  };
+  choice.onchange=draw;draw();
+ }
+ d.querySelector('button').onclick=()=>d.close();
+ d.onclose=()=>d.remove();document.body.append(d);d.showModal();
+}
+
 function openRivalries(s,id,preferred){
  const {until,rivals}=root.MFWRivalries.forClub(s,id);
  const d=document.createElement('dialog');
@@ -5250,7 +5299,7 @@ function ax13Setup(screen,s){
 }
 function clubPanel(s){const {overview:o,summary:r,development}=readView(s,'club'),growth=C.clubJourney(s),h=s.journey?.history||[],completed=s.phase==='complete'?[...h,r]:h,c=s.world?.current,records=[...(s.world?.history||[]),...(c?[{...c,entrants:c.teams,winner:c.status==='complete'?c.rounds.at(-1)?.[0]?.winner:null}]:[])],region=C.worldNavigation(s).region;
 
- return `${s.identity?`<section class="r23-card r2411-club-identity"><h2>${tr('Identitatea clubului','Club identity')}</h2>${identityPreview(C.user(s).name,s.color,s.identity)}${clubIdentityEditor(s)}</section>`:''}<section class="r23-card r241-club" data-r24106-story ${s.basicEdition===1?'data-mfw-center-current=""':''}><h2>${brandLabel('Clubul meu','My club')}</h2><div class="r24131-club-preview">${crest(C.user(s).name,s.color,true,s.identity)}<div><strong>${esc(C.user(s).name)}</strong><small>${esc(s.manager)} · ${esc(countryLabel(countryOf(s)))} · ${tr('Divizia','Division')} ${s.tier}</small></div></div>${cx3ClubSummary(development)}${cpxProgressClub(s,growth,cpxProgressTracks(o,growth))}<div class="r24106-league-summary"><div><b data-stat="seasons">${completed.length}</b><small>${tr('Campionate încheiate','Completed leagues')}</small></div><div><b data-stat="wins">${o.wins}</b><small>${tr('Victorii în campionat','League wins')}</small></div><div><b data-stat="promotions">${completed.filter(x=>x.to<x.tier).length}</b><small>${tr('Promovări','Promotions')}</small></div><div><b data-stat="titles">${completed.filter(x=>x.rank===1).length}</b><small>${tr('Titluri','League titles')}</small></div><div><b data-stat="cups">${records.filter(x=>x.winner===C.USER).length}</b><small>${tr('Cupe','Cups')}</small></div></div>${button('club-rivals',tr('Rivalități','Rivalries'))}${ax13LegacyPanel(s,r)}</section><section class="r23-card r2482-finance-link"><h2>${tr('Finanțe','Finances')}</h2>${dashLink('finance',tr('Vezi finanțele clubului','View club finances'))}</section>${clubDevelopment(s,development)}${s.basicEdition?academyPanel(s):''}`;
+ return `${s.identity?`<section class="r23-card r2411-club-identity"><h2>${tr('Identitatea clubului','Club identity')}</h2>${identityPreview(C.user(s).name,s.color,s.identity)}${clubIdentityEditor(s)}</section>`:''}<section class="r23-card r241-club" data-r24106-story ${s.basicEdition===1?'data-mfw-center-current=""':''}><h2>${brandLabel('Clubul meu','My club')}</h2><div class="r24131-club-preview">${crest(C.user(s).name,s.color,true,s.identity)}<div><strong>${esc(C.user(s).name)}</strong><small>${esc(s.manager)} · ${esc(countryLabel(countryOf(s)))} · ${tr('Divizia','Division')} ${s.tier}</small></div></div>${cx3ClubSummary(development)}${cpxProgressClub(s,growth,cpxProgressTracks(o,growth))}<div class="r24106-league-summary"><div><b data-stat="seasons">${completed.length}</b><small>${tr('Campionate încheiate','Completed leagues')}</small></div><div><b data-stat="wins">${o.wins}</b><small>${tr('Victorii în campionat','League wins')}</small></div><div><b data-stat="promotions">${completed.filter(x=>x.to<x.tier).length}</b><small>${tr('Promovări','Promotions')}</small></div><div><b data-stat="titles">${completed.filter(x=>x.rank===1).length}</b><small>${tr('Titluri','League titles')}</small></div><div><b data-stat="cups">${records.filter(x=>x.winner===C.USER).length}</b><small>${tr('Cupe','Cups')}</small></div></div>${button('club-rivals',tr('Rivalități','Rivalries'))}${button('club-champions',tr('Campioane D1','D1 champions'))}${ax13LegacyPanel(s,r)}</section><section class="r23-card r2482-finance-link"><h2>${tr('Finanțe','Finances')}</h2>${dashLink('finance',tr('Vezi finanțele clubului','View club finances'))}</section>${clubDevelopment(s,development)}${s.basicEdition?academyPanel(s):''}`;
 }
 function ax14CopyCheck(previous=false){
  const state=current?.state,has=!!vault?.hasBackup(slotId);
@@ -5425,6 +5474,7 @@ panel.addEventListener('click',async e=>{const b=e.target.closest('[data-r23-act
  if(a==='manager-open'||a==='manager-back'){
   compactOpen=null;tab=a==='manager-open'?'manager':'club';render();return;
  }
+ if(a==='club-champions'){openChampions(current.state);return;}
  if(a==='club-rivals'){openRivalries(current.state,C.USER);return;}
  if(a==='direct-record'){directDialog(current.state,b.dataset.other);return;}
  if(a==='offer-view'){

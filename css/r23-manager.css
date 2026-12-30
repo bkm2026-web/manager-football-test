@@ -2137,3 +2137,15 @@ dialog.mfw-rivals::backdrop{background:#010e0bc9}
 .mfw-rivals section,.mfw-rivals details{border-top:1px solid #366153;padding:10px 0}
 .mfw-rivals p{margin:4px 0}
 .mfw-rivals summary{color:#7eeac3;font-weight:650;cursor:pointer;padding:7px 0}
+.mfw-champions section{overflow-wrap:anywhere}
+.mfw-champions section strong{color:#ffda82}
+.mfw-champions summary{min-height:32px}
+[data-r23-act="club-champions"]{margin:0 0 6px 6px}
+@media(max-height:500px){
+ .mfw-champions .mfw-rivals-stats{margin-bottom:4px}
+ .mfw-champions .mfw-rivals-stats span{padding:5px}
+ .mfw-champions .mfw-rivals-stats b{display:inline;margin-left:5px}
+ .mfw-champions details{padding:0}
+ .mfw-champions select{margin:0 0 4px}
+ .mfw-champions section{padding:6px 0}
+}

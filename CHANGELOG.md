@@ -1,3 +1,7 @@
+## BAL-11 · Test · r25.10.36-bal11
+
+[Campioane D1](docs/bal-11.md) în Club → Palmares arată titlurile, surprizele, dinastiile, retrogradările și revenirile fiecărui club. Istoricul se calculează la cerere, inclusiv offline și în carierele existente cu sezoane arhivate. Formatul salvărilor și rezultatele meciurilor rămân neschimbate.
+
 ## BAL-10 · Test · r25.10.36-bal10
 
 În Club → Palmares → Rivalități și din Meciuri directe poți urmări podiumurile comune, meciurile eliminatorii, finalele și revenirile unei rivale. [Istoricul](docs/bal-10.md) folosește datele deja arhivate în carierele vechi și noi. Alegerea rivalului local, formatul salvărilor și regulile sportive și financiare rămân neschimbate.

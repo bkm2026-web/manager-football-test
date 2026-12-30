@@ -9,8 +9,12 @@ import {C,parallel} from './bal-lib.mjs';
 
 function replay({folder,country,seed,mode,limit,annual,demo}) {
   const key=country+'-'+seed;
-  let world,save;
+  let world,save,tables;
   const run=track({country,seed,mode,limit,annual},s=>{
+    // BAL-11 needs the previous rank, including clubs outside the podium.
+    tables=s.competitionBasic.seasons.map(({season,divisions})=>({season,
+      divisions:divisions.map(({tier,table})=>({tier,table:table.map(({id,name,pts})=>({id,name,pts}))}))
+    }));
     world={};
     for(const field of ['history','continentalRecords','globalRecords']){
       world[field]=(s.world[field]||[]).map(({season,kind,region,entrants,rounds})=>({
@@ -22,7 +26,7 @@ function replay({folder,country,seed,mode,limit,annual,demo}) {
   });
   if(run.error)throw Error(key+' '+run.error);
   if(save)writeFileSync(join(folder,key+'.json.gz'),save);
-  writeFileSync(join(folder,key+'.events.gz'),gzipSync(JSON.stringify({run,world})));
+  writeFileSync(join(folder,key+'.events.gz'),gzipSync(JSON.stringify({run,world,tables})));
   console.log(key,run.rows.length,'seasons');
   return run;
 }

@@ -1,5 +1,9 @@
 # Manager Football World · Test
 
+## BAL-11 · Campioane D1
+
+În [jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal11) deschide **Club → Palmares → Campioane D1**. Alege un club pentru a vedea de pe ce loc a urcat la titlu și ce s-a întâmplat după aceea. [Compară cele 24 de cariere](https://bkm2026-web.github.io/manager-football-test/docs/campioane.html) sau [citește analiza](docs/bal-11.md).
+
 ## BAL-10 · Rivalități
 
 În [jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal10), intră în **Club → Palmares → Rivalități**. Istoricul arată podiumurile comune, finalele și eliminările directe din sezoanele arhivate. [Explorează cele 24 de cariere](https://bkm2026-web.github.io/manager-football-test/docs/rivalitati.html) sau [citește regulile](docs/bal-10.md).

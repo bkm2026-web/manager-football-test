@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-11 · Test · r25.10.36-bal11
+
+[Campioane D1](docs/bal-11.md) este disponibil în Club → Palmares. [Compară cele 24 de cariere](https://bkm2026-web.github.io/manager-football-test/docs/campioane.html). În 420 de sezoane comparabile, 160 de titluri au fost surprize de pe locurile 3–10 și 54 de pe 11–20. Frecvența diferă mult între D1 activă și simularea de fundal. Motorul rămâne neschimbat. Urmează BAL-12 pentru negocierile de transfer.
+
 ## BAL-10 · Test · r25.10.36-bal10
 
 [Istoricul rivalităților](docs/bal-10.md) este disponibil în Club → Palmares. [Vezi carierele simulate](https://bkm2026-web.github.io/manager-football-test/docs/rivalitati.html). În 444 de sezoane, 17 din 24 de cluburi fondate au avut cel puțin o rivalitate. Au rezultat 85 de perechi distincte în carierele lor, 17 cu serii de cel puțin cinci sezoane. Urmează BAL-11 pentru surprize, dinastii și declin.
