@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-09 · Test · Primul deceniu în D1
+
+[Raportul](docs/bal-09.md) urmărește 24 de cariere și 444 de sezoane. Din 18 cluburi promovate, 16 au rezistat primii patru ani, iar 12 au câștigat cel puțin un titlu. Toate titlurile cluburilor fondate provin din patru țări. Urmează BAL-10 pentru rivalități. [Vezi parcursul din România](https://bkm2026-web.github.io/manager-football-test/docs/d1.html?tara=ROU&start=7#alege).
+
 ## BAL-08d · Test · r25.10.36-bal08d
 
 [Forța ligilor](docs/bal-08d.md) aplică aceeași formulă în toate cele 79 de țări. D4 este mai puternică în 19 țări, mai slabă în 49 și neschimbată în 11. [Comparația interactivă](https://bkm2026-web.github.io/manager-football-test/docs/forta-ligilor.html) citește valorile din catalogul jocului.

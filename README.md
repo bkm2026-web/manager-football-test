@@ -1,5 +1,9 @@
 # Manager Football World · Test
 
+## BAL-09 · Primul deceniu în D1
+
+[Explorează cele 24 de cariere](https://bkm2026-web.github.io/manager-football-test/docs/d1.html). Selectează țara și startul, apoi deschide un sezon pentru podium și calificări. Poți schimba distanța față de campioană pentru a vedea cum variază numărul de sezoane în lupta pentru titlu. [Metodă și rezultate](docs/bal-09.md).
+
 ## BAL-08d · Forța ligilor
 
 [Compară oricare două țări](https://bkm2026-web.github.io/manager-football-test/docs/forta-ligilor.html) înainte și după recalibrare. În [carierele noi de pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal08d), D2, D3 și D4 pornesc de la valori adaptate fiecărei țări. [Metodă și rezultate](docs/bal-08d.md).

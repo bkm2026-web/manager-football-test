@@ -1,3 +1,7 @@
+## BAL-09 · Test · Analiza primului deceniu în D1
+
+[Raportul interactiv](docs/d1.html) urmărește stabilizarea, podiumurile, titlurile și accesul în competițiile continentale în 24 de cariere simulate. Include și cluburile rămase în afara D1 la finalul celor 18 sezoane de ascensiune. Jocul păstrează versiunea BAL-08d, regulile sportive și salvările existente.
+
 ## BAL-08d · Test · r25.10.36-bal08d
 
 [Forța ligilor](docs/bal-08d.md) redistribuie valoarea de start a cluburilor din D2, D3 și D4. În Gibraltar, diferența medie dintre D5 și D4 crește de la 4 la 7 puncte de valoare, iar în România scade de la 8,85 la 6,85. D1, D5, sumele inițiale, numele și identitatea echipelor rămân neschimbate.

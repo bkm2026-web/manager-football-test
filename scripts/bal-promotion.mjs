@@ -19,7 +19,7 @@ export function planFor(gap) {
   return gap > 2 ? 'defend' : gap < -2 ? 'attack' : 'base';
 }
 
-export function career({country, seed, mode, seasons, annual}) {
+export function career({country, seed, mode, seasons, annual}, stopAfterSeason) {
   const rows = [];
   try {
     let s = newCareer(seed, country, true, mode !== 'bal06');
@@ -89,6 +89,7 @@ export function career({country, seed, mode, seasons, annual}) {
           .reduce((n,e)=>n+e.cost,0),
         signings:purchases.map(d=>d.in.ability),decisions,ai});
       start = next;
+      if (stopAfterSeason?.(s, rows.at(-1), clubs)) break;
     }
     return {country,seed,mode,rows};
   } catch (e) {

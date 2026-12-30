@@ -1,3 +1,9 @@
+## BAL-09 · Test
+
+[Metoda și comenzile](docs/bal-09.md) folosesc observatorul opțional de la finalul sezonului din `scripts/bal-promotion.mjs`. `npm run bal:d1` urmărește ascensiunea până în S18, apoi zece ani de la debutul în D1, inclusiv retrogradările. `npm run bal:d1:report` generează `docs/d1-data.js` pentru [raport](docs/d1.html) din rulările complete. Păstrează fișierele brute în afara Git.
+
+Pentru BAL-10, folosește identificatorii din `podium` din datele brute și urmărește clasările consecutive, adversarele și revenirea după întreruperi. Numele afișate în pagina publică pot coincide. Lipsa calificării prin campionat nu exclude accesul prin cupă.
+
 ## BAL-08d · Test
 
 [Recalibrarea](docs/bal-08d.md) se activează la fondare prin `leagueStrengthVersion: 1` și necesită `pyramidVersion: 1`. Catalogul păstrează separat cele două distribuții și varianta cu 19 cluburi automate în D5 pentru țara fondatoare. Modifică `scripts/catalog-pyramid.mjs` și regenerează catalogul cu `node scripts/catalog-pyramid.mjs`. Păstrează tabelele de capital și venituri ale PYR-01.

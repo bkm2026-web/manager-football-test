@@ -1,6 +1,6 @@
 # BAL-08d · Forța ligilor
 
-[Compară două țări](https://bkm2026-web.github.io/manager-football-test/docs/forta-ligilor.html) · [Jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal08d) · [Analiza precedentă](bal-08c.md)
+[Compară două țări](https://bkm2026-web.github.io/manager-football-test/docs/forta-ligilor.html) · [Jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal08d) · [Analiza precedentă](bal-08c.md) · [Primul deceniu în D1](bal-09.md)
 
 În [BAL-08b](bal-08b.md), toate cele 18 cluburi din Gibraltar au promovat din D4 la prima încercare. În România, Anglia și Brazilia, doar două din 50 au făcut același pas în primul sezon de D4. BAL-08d ajustează forța inițială a adversarilor. Clasamentul și rezultatele meciurilor continuă să decidă promovarea.
 
