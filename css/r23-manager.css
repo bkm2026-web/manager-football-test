@@ -2123,3 +2123,17 @@ html:root body.mf-manager-only #r23-panel #r24101-tools .mfw-dev02-actions butto
  #r23-panel .dev08[data-dev08=next] .dev08-pair label{grid-template-columns:30% minmax(0,1fr);align-items:center}
  #r23-panel .dev08[data-dev08=next] .dev08-hint:not([open]){margin-top:-4px}
 }
+
+/* BAL-10 · The rivalry archive only opens on request. */
+dialog.mfw-rivals{box-sizing:border-box;width:min(560px,94vw);max-height:90dvh;padding:0 16px 16px;overflow:auto;overscroll-behavior:contain;background:#0b3028;color:#f4faf4;border:1px solid #477663;border-radius:16px;font:16px/1.45 system-ui,sans-serif}
+dialog.mfw-rivals::backdrop{background:#010e0bc9}
+.mfw-rivals header{position:sticky;top:0;padding:10px 0;background:#0b3028;display:flex;align-items:center;justify-content:space-between;font-size:20px;z-index:1}
+.mfw-rivals button,.mfw-rivals select{box-sizing:border-box;min-height:44px;background:#184637;color:#fff;border:1px solid #598373;border-radius:10px;padding:8px;font:600 16px system-ui;cursor:pointer}
+.mfw-rivals select{width:100%;margin:5px 0 10px}
+.mfw-rivals label,.mfw-rivals p,.mfw-rivals-stats{color:#c6e1d6;font-size:14px}
+.mfw-rivals-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.mfw-rivals-stats span{padding:9px 5px;text-align:center;background:#164438;border-radius:10px}
+.mfw-rivals-stats b{display:block;color:#ffda82;font-size:16px}
+.mfw-rivals section,.mfw-rivals details{border-top:1px solid #366153;padding:10px 0}
+.mfw-rivals p{margin:4px 0}
+.mfw-rivals summary{color:#7eeac3;font-weight:650;cursor:pointer;padding:7px 0}

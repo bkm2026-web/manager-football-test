@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-10 · Test · r25.10.36-bal10
+
+[Istoricul rivalităților](docs/bal-10.md) este disponibil în Club → Palmares. [Vezi carierele simulate](https://bkm2026-web.github.io/manager-football-test/docs/rivalitati.html). În 444 de sezoane, 17 din 24 de cluburi fondate au avut cel puțin o rivalitate. Au rezultat 85 de perechi distincte în carierele lor, 17 cu serii de cel puțin cinci sezoane. Urmează BAL-11 pentru surprize, dinastii și declin.
+
 ## BAL-09 · Test · Primul deceniu în D1
 
 [Raportul](docs/bal-09.md) urmărește 24 de cariere și 444 de sezoane. Din 18 cluburi promovate, 16 au rezistat primii patru ani, iar 12 au câștigat cel puțin un titlu. Toate titlurile cluburilor fondate provin din patru țări. Urmează BAL-10 pentru rivalități. [Vezi parcursul din România](https://bkm2026-web.github.io/manager-football-test/docs/d1.html?tara=ROU&start=7#alege).

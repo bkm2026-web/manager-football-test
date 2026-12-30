@@ -141,7 +141,7 @@ footer{padding:22px 0;flex-wrap:wrap}
 <p>Locul final decide titlul inclusiv la egalitate de puncte. Prin „în cursă” înțelegem o clasare pe podium la cel mult distanța aleasă de campioană. Este o estimare după clasamentul final. O echipă poate ieși din luptă înainte de ultima etapă.</p>
 <p>Calificările prin campionat și prin cupă sunt atribuite de motor. Un club poate obține locul prin cupă inclusiv înainte de debutul în D1. Meciurile externe exclud cupa și supercupa națională.</p>
 </details>
-<footer><a href="forta-ligilor.html">Forța ligilor</a><a href="promovari.html">Drumul spre D1</a><span>MFW · Test</span></footer>
+<footer><a href="forta-ligilor.html">Forța ligilor</a><a href="promovari.html">Drumul spre D1</a><a id="rivalsLink" href="rivalitati.html">Rivalități →</a></footer>
 <noscript>Activează JavaScript pentru a explora carierele.</noscript>
 </main>
 <script src="d1-data.js"></script>
@@ -198,6 +198,7 @@ function seasonRow(r){
 function render(){
   const c=careers.find(c=>c.country===el('country').value&&c.seed===Number(el('seed').value));
   const params=new URLSearchParams({tara:c.country,start:c.seed,puncte:margin});
+  el('rivalsLink').href='rivalitati.html?tara='+c.country+'&start='+c.seed;
   history.replaceState(null,'','?'+params+location.hash);
   for(const b of el('margin').children)b.setAttribute('aria-pressed',String(Number(b.value)===margin));
   const years=decade(c),early=years.slice(0,4),late=years.slice(4),prior=c.path.filter(r=>!r.year);

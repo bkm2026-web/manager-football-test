@@ -2,6 +2,8 @@
 
 [Explorează carierele pe Test](https://bkm2026-web.github.io/manager-football-test/docs/d1.html) · [Forța ligilor](bal-08d.md) · [Roadmap MFW RPG](mfw-rpg-roadmap.md)
 
+[Continuare în BAL-10](bal-10.md) · [Vezi rivalele clubului din Gibraltar](https://bkm2026-web.github.io/manager-football-test/docs/rivalitati.html?tara=GIB&start=11)
+
 ## Rezultate
 
 **Cele 24 de cariere au parcurs 444 de sezoane.** Dintre cele 18 cluburi promovate, 16 au rămas în D1 în primii patru ani. Trei au retrogradat în cursul deceniului, unul dintre ele după stabilizare. Din cele 180 de sezoane observate după debut, 162 s-au jucat în D1 și 18 în ligile inferioare.

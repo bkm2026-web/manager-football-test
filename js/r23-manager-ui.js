@@ -5067,6 +5067,50 @@ function crowdLine(x){
   ['#86b6ce','#49d6aa','#ffbf56'][x.level]+';width:'+x.occupancy+'%"></div></div></div>';
 }
 
+function openRivalries(s,id,preferred){
+ const {until,rivals}=root.MFWRivalries.forClub(s,id);
+ const d=document.createElement('dialog');
+ d.className='mfw-rivals';
+ d.setAttribute('aria-label',tr('Rivalități','Rivalries'));
+ const help='<details><summary>'+tr('Cum se formează o rivalitate?','How do rivalries form?')+'</summary><p>'+
+  tr('Două sezoane consecutive pe același podium în D1 sau în dueluri eliminatorii formează o rivalitate. Fiecare sezon contează o dată. La trei sezoane devine intensă, la cinci devine istorică.',
+     'Two consecutive seasons sharing a top-three finish in D1 or meeting in knockout games form a rivalry. Each season counts once. Three make it intense, five make it historic.')+
+  '</p><p>'+tr('După un an fără duel, rivalitatea intră în pauză. După doi ani se stinge. O finală comună sau o nouă serie de două sezoane o poate reaprinde.',
+    'A year without a meeting puts the rivalry on hold. After two it fades. Another final or two consecutive seasons can bring it back.')+
+  '</p><p>'+tr('Folosim doar sezoane arhivate. Alegerea rivalului local și rezultatele meciurilor rămân independente.',
+    'Only archived seasons count. The local rival you choose and match results are independent.')+'</p></details>';
+ const status=r=>r.level?[null,tr('Rivalitate','Rivalry'),tr('Intensă','Intense'),tr('Istorică','Historic')][r.level]:
+  ({quiet:tr('În pauză','On hold'),dormant:tr('Stinsă','Dormant'),rebuilding:tr('În refacere','Rebuilding')})[r.status];
+ const eventText=e=>{
+  const first=e.a===id, own=first?0:1, other=1-own;
+  if(e.kind==='league')return tr('Podium D1 · locurile ','D1 podium · places ')+(first?e.first:e.second)+' / '+(first?e.second:e.first)+
+    ' · '+e.points[own]+' – '+e.points[other]+tr(' pct.',' pts');
+  const label=e.kind==='regional'?tr('Cupă continentală','Continental cup'):cupName(e.kind);
+  return label+' · '+(e.final?tr('Finală','Final'):tr('Eliminatoriu','Knockout'))+
+    ' · '+e.score[own]+' – '+e.score[other]+(e.pen?tr(' · penalty-uri ',' · shootout ')+(first?e.pen.h:e.pen.a)+' – '+(first?e.pen.a:e.pen.h):'')+
+    ' · '+(e.winner===id?tr('victorie','win'):tr('înfrângere','loss'));
+ };
+ d.innerHTML='<header><strong>'+tr('Rivalități','Rivalries')+'</strong><button type="button">'+tr('Închide','Close')+'</button></header>'+
+  (rivals.length?'<label>'+tr('Adversar','Opponent')+' · '+tr('până în S','through S')+until+
+   '<select>'+rivals.map((r,i)=>'<option value="'+i+'"'+(r.other===preferred?' selected':'')+'>'+esc(r.name)+' · '+status(r)+'</option>').join('')+'</select></label><div data-rival-story aria-live="polite"></div>':
+   '<p>'+tr('Încă nu ai rivalități în sezoanele arhivate. Urmărește cluburile cu care împarți podiumul în D1 sau pe care le întâlnești în cupe.',
+     'No rivalries in archived seasons yet. Watch for clubs that share the D1 podium with you or face you in cups.')+'</p>')+help;
+ const choice=d.querySelector('select');
+ if(choice){
+  const draw=()=>{
+   const r=rivals[Number(choice.value)];
+   const moments=new Map(r.milestones.map(m=>[m.season,({start:tr('Debut','Started'),return:tr('Reaprinsă','Revived'),strong:tr('Intensă','Intense'),historic:tr('Istorică','Historic')})[m.type]]));
+   d.querySelector('[data-rival-story]').innerHTML='<div class="mfw-rivals-stats">'+
+    [[tr('Debut','Since'),'S'+r.formed],[tr('Serie maximă','Longest run'),r.peak+tr(' sez.',' seasons')],[tr('Ultimul duel','Last clash'),'S'+r.last]]
+    .map(([label,value])=>'<span>'+label+'<b>'+value+'</b></span>').join('')+'</div>'+
+    [...r.seasons].reverse().map(({season,events})=>'<section><b>S'+season+(moments.has(season)?' · '+moments.get(season):'')+'</b>'+
+      events.map(e=>'<p>'+esc(eventText(e))+'</p>').join('')+'</section>').join('');
+  };
+  choice.onchange=draw;draw();
+ }
+ d.querySelector('button').onclick=()=>d.close();
+ d.onclose=()=>d.remove();document.body.append(d);d.showModal();
+}
 function rivalryLabel(r){
  return r.local?tr('Derby local','Local derby'):r.rivalry?tr('Rivalitate sportivă','Sporting rivalry'):tr('Meciuri directe','Head-to-head');
 }
@@ -5091,6 +5135,7 @@ function directDialog(s,other){
   d.innerHTML='<header style="display:flex;align-items:center;justify-content:space-between"><strong>'+esc(v.current?.name??C.user(s).name)+' · '+rivalryLabel(r)+'</strong>'+button('direct-close',tr('Închide','Close'))+'</header>'+
    '<select style="width:100%;padding:8px;margin:8px 0;background:#20384e;color:white" aria-label="'+tr('Adversar','Opponent')+'">'+[...teams].map(([key,name])=>'<option value="'+esc(key)+'" '+(key===k?'selected':'')+'>'+esc(name)+(id===C.USER&&key===s.journey?.localRival?' · '+tr('Rival local','Local rival'):'')+'</option>').join('')+'</select>'+
    '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px"><b>'+tr('V / E / Î','W / D / L')+' · '+r.w+' / '+r.d+' / '+r.l+'</b>'+
+   button('direct-rivals',tr('Toate rivalitățile','All rivalries'))+
    (can?button('direct-local',local?tr('Elimină rivalul local','Clear local rival'):s.journey.localRival?tr('Schimbă rivalul local','Replace local rival'):tr('Alege ca rival local','Set local rival')):'')+'</div>'+
    (r.games.length?r.games.map(g=>'<div style="display:flex;gap:12px;justify-content:space-between;padding:8px 0;border-bottom:1px solid #365064"><span>S'+g.year+' · '+(g.kind==='league'?tr('Campionat','League')+' · '+g.round:tr('Cupă','Cup'))+' · '+(g.home?tr('Acasă','Home'):tr('Deplasare','Away'))+'</span><b>'+g.gf+' – '+g.ga+(g.pen?' · '+(g.pen==='W'?tr('victorie la penalty-uri','shootout win'):tr('înfrângere la penalty-uri','shootout loss')):'')+'</b></div>').join(''):'<p>'+tr('Nicio confruntare înregistrată.','No recorded meetings.')+'</p>')+
    '<small>'+tr('Doar scoruri păstrate în carieră. Penalty-urile contează ca egal.','Recorded scores only. Shootouts count as draws.')+'</small>';
@@ -5098,6 +5143,7 @@ function directDialog(s,other){
   d.onclick=async e=>{
    const a=e.target.closest('button')?.dataset.r23Act;
    if(a==='direct-close')d.close();
+   if(a==='direct-rivals'){d.close();openRivalries(s,id,k);}
    if(a==='direct-local'&&can&&current.state===s){d.close();if(await commit({type:'club-rival',id:local?null:k}))render();}
   };
  };
@@ -5204,7 +5250,7 @@ function ax13Setup(screen,s){
 }
 function clubPanel(s){const {overview:o,summary:r,development}=readView(s,'club'),growth=C.clubJourney(s),h=s.journey?.history||[],completed=s.phase==='complete'?[...h,r]:h,c=s.world?.current,records=[...(s.world?.history||[]),...(c?[{...c,entrants:c.teams,winner:c.status==='complete'?c.rounds.at(-1)?.[0]?.winner:null}]:[])],region=C.worldNavigation(s).region;
 
- return `${s.identity?`<section class="r23-card r2411-club-identity"><h2>${tr('Identitatea clubului','Club identity')}</h2>${identityPreview(C.user(s).name,s.color,s.identity)}${clubIdentityEditor(s)}</section>`:''}<section class="r23-card r241-club" data-r24106-story ${s.basicEdition===1?'data-mfw-center-current=""':''}><h2>${brandLabel('Clubul meu','My club')}</h2><div class="r24131-club-preview">${crest(C.user(s).name,s.color,true,s.identity)}<div><strong>${esc(C.user(s).name)}</strong><small>${esc(s.manager)} · ${esc(countryLabel(countryOf(s)))} · ${tr('Divizia','Division')} ${s.tier}</small></div></div>${cx3ClubSummary(development)}${cpxProgressClub(s,growth,cpxProgressTracks(o,growth))}<div class="r24106-league-summary"><div><b data-stat="seasons">${completed.length}</b><small>${tr('Campionate încheiate','Completed leagues')}</small></div><div><b data-stat="wins">${o.wins}</b><small>${tr('Victorii în campionat','League wins')}</small></div><div><b data-stat="promotions">${completed.filter(x=>x.to<x.tier).length}</b><small>${tr('Promovări','Promotions')}</small></div><div><b data-stat="titles">${completed.filter(x=>x.rank===1).length}</b><small>${tr('Titluri','League titles')}</small></div><div><b data-stat="cups">${records.filter(x=>x.winner===C.USER).length}</b><small>${tr('Cupe','Cups')}</small></div></div>${ax13LegacyPanel(s,r)}</section><section class="r23-card r2482-finance-link"><h2>${tr('Finanțe','Finances')}</h2>${dashLink('finance',tr('Vezi finanțele clubului','View club finances'))}</section>${clubDevelopment(s,development)}${s.basicEdition?academyPanel(s):''}`;
+ return `${s.identity?`<section class="r23-card r2411-club-identity"><h2>${tr('Identitatea clubului','Club identity')}</h2>${identityPreview(C.user(s).name,s.color,s.identity)}${clubIdentityEditor(s)}</section>`:''}<section class="r23-card r241-club" data-r24106-story ${s.basicEdition===1?'data-mfw-center-current=""':''}><h2>${brandLabel('Clubul meu','My club')}</h2><div class="r24131-club-preview">${crest(C.user(s).name,s.color,true,s.identity)}<div><strong>${esc(C.user(s).name)}</strong><small>${esc(s.manager)} · ${esc(countryLabel(countryOf(s)))} · ${tr('Divizia','Division')} ${s.tier}</small></div></div>${cx3ClubSummary(development)}${cpxProgressClub(s,growth,cpxProgressTracks(o,growth))}<div class="r24106-league-summary"><div><b data-stat="seasons">${completed.length}</b><small>${tr('Campionate încheiate','Completed leagues')}</small></div><div><b data-stat="wins">${o.wins}</b><small>${tr('Victorii în campionat','League wins')}</small></div><div><b data-stat="promotions">${completed.filter(x=>x.to<x.tier).length}</b><small>${tr('Promovări','Promotions')}</small></div><div><b data-stat="titles">${completed.filter(x=>x.rank===1).length}</b><small>${tr('Titluri','League titles')}</small></div><div><b data-stat="cups">${records.filter(x=>x.winner===C.USER).length}</b><small>${tr('Cupe','Cups')}</small></div></div>${button('club-rivals',tr('Rivalități','Rivalries'))}${ax13LegacyPanel(s,r)}</section><section class="r23-card r2482-finance-link"><h2>${tr('Finanțe','Finances')}</h2>${dashLink('finance',tr('Vezi finanțele clubului','View club finances'))}</section>${clubDevelopment(s,development)}${s.basicEdition?academyPanel(s):''}`;
 }
 function ax14CopyCheck(previous=false){
  const state=current?.state,has=!!vault?.hasBackup(slotId);
@@ -5379,6 +5425,7 @@ panel.addEventListener('click',async e=>{const b=e.target.closest('[data-r23-act
  if(a==='manager-open'||a==='manager-back'){
   compactOpen=null;tab=a==='manager-open'?'manager':'club';render();return;
  }
+ if(a==='club-rivals'){openRivalries(current.state,C.USER);return;}
  if(a==='direct-record'){directDialog(current.state,b.dataset.other);return;}
  if(a==='offer-view'){
   const state=current.state,offer=C.managerJobs(state).offers.find(o=>o.id===b.dataset.club);

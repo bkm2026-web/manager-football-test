@@ -1,5 +1,9 @@
 # Manager Football World · Test
 
+## BAL-10 · Rivalități
+
+În [jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal10), intră în **Club → Palmares → Rivalități**. Istoricul arată podiumurile comune, finalele și eliminările directe din sezoanele arhivate. [Explorează cele 24 de cariere](https://bkm2026-web.github.io/manager-football-test/docs/rivalitati.html) sau [citește regulile](docs/bal-10.md).
+
 ## BAL-09 · Primul deceniu în D1
 
 [Explorează cele 24 de cariere](https://bkm2026-web.github.io/manager-football-test/docs/d1.html). Selectează țara și startul, apoi deschide un sezon pentru podium și calificări. Poți schimba distanța față de campioană pentru a vedea cum variază numărul de sezoane în lupta pentru titlu. [Metodă și rezultate](docs/bal-09.md).

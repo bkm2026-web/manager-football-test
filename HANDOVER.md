@@ -1,3 +1,9 @@
+## BAL-10 · Test
+
+În [Rivalități](docs/bal-10.md), `js/mfw-rivalries.js` calculează seriile la cerere. `collect` și `trace` sunt comune jocului și auditului. Istoricul citește exclusiv sezoanele încheiate. Păstrează separat funcția `directRecord` folosită de interesul spectatorilor.
+
+`npm run bal:rivals` reia starturile BAL-09 și verifică identitatea parcursurilor. `npm run bal:rivals:report` generează `docs/rivalitati-data.js` și CSV-ul. Pentru BAL-11, clasifică echipele după clasamentul anterior și rivalitățile formate până la acel moment. Evită folosirea rezultatelor viitoare. Pentru locurile 4–20 va fi necesar clasamentul integral, dincolo de podiumurile BAL-09.
+
 ## BAL-09 · Test
 
 [Metoda și comenzile](docs/bal-09.md) folosesc observatorul opțional de la finalul sezonului din `scripts/bal-promotion.mjs`. `npm run bal:d1` urmărește ascensiunea până în S18, apoi zece ani de la debutul în D1, inclusiv retrogradările. `npm run bal:d1:report` generează `docs/d1-data.js` pentru [raport](docs/d1.html) din rulările complete. Păstrează fișierele brute în afara Git.

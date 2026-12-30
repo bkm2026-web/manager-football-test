@@ -4,7 +4,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {C,USER,args,list,parallel} from './bal-lib.mjs';
 import {career} from './bal-promotion.mjs';
 
-export function track({country,seed,mode,limit,annual}) {
+export function track({country,seed,mode,limit,annual},onComplete) {
   const rows=[];
   let debut=null;
   const run=career({country,seed,mode,annual,seasons:limit+10}, (s,row,clubs)=>{
@@ -18,7 +18,9 @@ export function track({country,seed,mode,limit,annual}) {
     if (!cup || top.length!==3) throw Error('Arhivă incompletă');
     rows.push({season,tier,rank,points,to,external,via:ticket?.source??null,kind:ticket?.kind??null,
       cup:cup.winner===USER, podium:top.map(({id,name,pts})=>({id,name,pts}))});
-    return debut===null ? season>=limit && to!==1 : season-debut===9;
+    const done=debut===null ? season>=limit && to!==1 : season-debut===9;
+    if(done) onComplete?.(s);
+    return done;
   });
   return {country,seed,mode,rows,...(run.error?{error:run.error}:{})};
 }

@@ -1,3 +1,7 @@
+## BAL-10 · Test · r25.10.36-bal10
+
+În Club → Palmares → Rivalități și din Meciuri directe poți urmări podiumurile comune, meciurile eliminatorii, finalele și revenirile unei rivale. [Istoricul](docs/bal-10.md) folosește datele deja arhivate în carierele vechi și noi. Alegerea rivalului local, formatul salvărilor și regulile sportive și financiare rămân neschimbate.
+
 ## BAL-09 · Test · Analiza primului deceniu în D1
 
 [Raportul interactiv](docs/d1.html) urmărește stabilizarea, podiumurile, titlurile și accesul în competițiile continentale în 24 de cariere simulate. Include și cluburile rămase în afara D1 la finalul celor 18 sezoane de ascensiune. Jocul păstrează versiunea BAL-08d, regulile sportive și salvările existente.
