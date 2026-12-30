@@ -4258,7 +4258,7 @@ function financePanel(f,forecast=null,s=null){
   <div class="r24120-finance-summary"><h2>${brandLabel('Finanțe','Finance')}</h2><div class="r24121-cash mfw-uat12-cash" data-uat12-cash="${f.balance}"><div><small>${tr('Sold disponibil','Available cash')}</small><div class="r23-budget" data-r24-cash>${euro(f.balance)}</div></div>${forecast?`<div data-uat12-closing="${forecast.closing}"><small>${tr('Final de sezon · estimat','Season end · estimated')}</small><b>${forecast.closing<0?'−':''}${euro(Math.abs(forecast.closing))}</b></div>`:''}<div data-uat12-arrears="${arrears}"><small>${tr('Restanțe','Arrears')}</small><b>${euro(arrears)}</b></div></div>
    <section class="r24121-due" data-r24121-due data-uat12-due="${f.nextDueDay}" tabindex="-1"><div class="r24121-due-date"><b>${tr('Următoarea scadență','Next due date')}</b><span>${sportingDate(f.nextDueDay)}</span></div><div class="r24121-due-totals"><div data-uat12-income="${f.periodIncome}"><small>${tr('Venit periodic','Periodic income')}</small><strong>+${euro(f.periodIncome)}</strong></div><div data-uat12-expense="${f.reserve}"><small>${tr('De achitat','Total due')}</small><strong>−${euro(f.reserve)}</strong></div></div><details class="mfw-uat12-breakdown"><summary>${tr('Costuri și venituri recurente','Recurring costs and income')}</summary><dl class="r24131-due-breakdown"><div><dt>${tr('Costuri operaționale','Operating costs')}</dt><dd>${euro(operations)}</dd></div>${commitments}<div><dt>${tr('Salarii','Wages')}</dt><dd>${euro(wages)}</dd></div>${f.economyStartDay!==undefined?`<div><dt>${tr('Sponsor','Sponsor')}</dt><dd>${euro(f.sponsorIncome)}</dd></div><div><dt>${tr('Distribuție ligă','League distribution')}</dt><dd>${euro(f.centralIncome)}</dd></div>`:''}</dl></details><p class="r23-note${shortfall?' r24121-risk':''}" data-r24113-financial-risk data-mfw-financial-health="${health.state}" data-uat12-shortfall="${shortfall}"><b>${financialHealthLabel(health)}</b> · ${esc(dueStatus)}</p><p class="mfw-ax06-due-result" data-ax06-due-after="${Math.max(0,f.balance+f.periodIncome-f.reserve)}">${tr('Sold estimat după scadență','Estimated cash after due date')} <b>${euro(Math.max(0,f.balance+f.periodIncome-f.reserve))}</b></p></section>${forecast?`<div class="mfw-uat12-projection" data-uat12-projection><span>${tr('Venituri rămase (est.)','Remaining income (est.)')} <b data-uat12-receipts="${forecast.receipts}">${euro(forecast.receipts)}</b></span><span>${tr('Costuri rămase','Remaining costs')} <b data-uat12-costs="${forecast.costs}">${euro(forecast.costs)}</b></span><span>${tr('Deficit maxim (est.)','Peak shortfall (est.)')} <b data-uat12-peak="${forecast.shortfall}">${euro(forecast.shortfall)}</b></span></div><details class="mfw-uat12-breakdown" data-uat12-forecast><summary>${tr('Prognoză și riscuri','Forecast and risks')}</summary>${seasonOutlook(forecast,f.reserve,f)}</details>`:''}
   </div>
-  <div class="r24120-finance-ledger" data-ax06-ledger><h2>${tr('Registru financiar','Financial ledger')}</h2><div class="mfw-ax06-summary" data-ax06-summary><span>${tr('Încasări','Income')} <b data-ax06-total="income"></b></span><span>${tr('Plăți','Payments')} <b data-ax06-total="expense"></b></span><span>${tr('Net','Net')} <b data-ax06-total="net"></b></span></div><div class="mfw-ax06-toolbar" data-mfw-density-skip><label class="r23-field"><span class="mfw-ax06-visually-hidden">${tr('Perioadă','Period')}</span><select data-ax06-period aria-label="${tr('Sezon financiar','Financial season')}">${seasons.map(y=>`<option value="${y}" ${y===current?'selected':''}>S${y}${y===current?' · '+tr('Curent','Current'):''}</option>`).join('')}<option value="all">${tr('Toată cariera','All seasons')}</option></select></label><div class="mfw-cx3-ledger-tools" role="group" aria-label="${tr('Filtrează operațiunile','Filter transactions')}">${[['all',tr('Toate','All')],['income',tr('Încasări','Income')],['expense',tr('Plăți','Payments')]].map(([k,label])=>`<button type="button" class="r23-btn" data-mfw-cx3-ledger-filter="${k}" aria-pressed="${k==='all'}">${label}</button>`).join('')}</div><div class="mfw-ax06-pages"><button type="button" class="r23-btn" data-ax06-prev aria-label="${tr('Pagina precedentă','Previous page')}" disabled>‹</button><small data-mfw-cx3-ledger-count aria-live="polite"></small><button type="button" class="r23-btn" data-ax06-next aria-label="${tr('Pagina următoare','Next page')}" disabled>›</button></div></div><div class="r24120-ledger-list" tabindex="0" role="region" aria-label="${tr('Operațiuni în ordinea înregistrării, cele mai noi primele','Transactions in posting order, newest first')}">${ledger}</div></div>
+  <div class="r24120-finance-ledger" data-ax06-ledger><div class="mfw-ledger-title"><h2>${tr('Registru financiar','Financial ledger')}</h2>${button('cup-income',tr('Venituri internaționale','International income'))}</div><div class="mfw-ax06-summary" data-ax06-summary><span>${tr('Încasări','Income')} <b data-ax06-total="income"></b></span><span>${tr('Plăți','Payments')} <b data-ax06-total="expense"></b></span><span>${tr('Net','Net')} <b data-ax06-total="net"></b></span></div><div class="mfw-ax06-toolbar" data-mfw-density-skip><label class="r23-field"><span class="mfw-ax06-visually-hidden">${tr('Perioadă','Period')}</span><select data-ax06-period aria-label="${tr('Sezon financiar','Financial season')}">${seasons.map(y=>`<option value="${y}" ${y===current?'selected':''}>S${y}${y===current?' · '+tr('Curent','Current'):''}</option>`).join('')}<option value="all">${tr('Toată cariera','All seasons')}</option></select></label><div class="mfw-cx3-ledger-tools" role="group" aria-label="${tr('Filtrează operațiunile','Filter transactions')}">${[['all',tr('Toate','All')],['income',tr('Încasări','Income')],['expense',tr('Plăți','Payments')]].map(([k,label])=>`<button type="button" class="r23-btn" data-mfw-cx3-ledger-filter="${k}" aria-pressed="${k==='all'}">${label}</button>`).join('')}</div><div class="mfw-ax06-pages"><button type="button" class="r23-btn" data-ax06-prev aria-label="${tr('Pagina precedentă','Previous page')}" disabled>‹</button><small data-mfw-cx3-ledger-count aria-live="polite"></small><button type="button" class="r23-btn" data-ax06-next aria-label="${tr('Pagina următoare','Next page')}" disabled>›</button></div></div><div class="r24120-ledger-list" tabindex="0" role="region" aria-label="${tr('Operațiuni în ordinea înregistrării, cele mai noi primele','Transactions in posting order, newest first')}">${ledger}</div></div>
  </div><div class="r24121-finance-details"><h2>${tr('Ce se plătește la scadență','What is paid on the due date')}</h2><p>${sportingDate(f.nextDueDay)}</p><dl class="r24121-money-breakdown"><div><dt>${tr('Costuri operaționale / 30 zile','Operating costs / 30 days')}</dt><dd>${euro(operations)}</dd></div><div><dt>${tr('Salarii / 30 zile','Wages / 30 days')}</dt><dd>${euro(wages)}</dd></div><div><dt>${tr('Restanțe operaționale','Operating arrears')}</dt><dd>${euro(f.operationsArrears||0)}</dd></div><div><dt>${tr('Salarii restante','Unpaid wages')}</dt><dd>${euro(f.wageArrears||0)}</dd></div><div><dt><b>${tr('Total de achitat','Total due')}</b></dt><dd><b>${euro(f.periodExpense+arrears)}</b></dd></div></dl>
  ${f.economyStartDay!==undefined?`<h3>${tr('Structură periodică','Recurring breakdown')}</h3><dl class="r24121-money-breakdown" data-r25104-economy><div><dt>${tr('Distribuție ligă','League distribution')}</dt><dd>+${euro(f.centralIncome)}</dd></div><div><dt>${tr('Sponsor','Sponsor')}</dt><dd>+${euro(f.sponsorIncome)}</dd></div><div><dt>${tr('Operațiuni de bază','Base operations')}</dt><dd>−${euro(f.operatingBase)}</dd></div><div><dt>${tr('Întreținere facilități și staff','Facilities and staff upkeep')}</dt><dd>−${euro(f.upkeep)}</dd></div>${commitments}<div><dt>${tr('Net recurent, fără restanțe','Recurring net, excluding arrears')}</dt><dd>${f.periodNet<0?'−':'+'}${euro(Math.abs(f.periodNet))}</dd></div></dl>${fairPlayNote(f.fairPlay)}${annualBudgetNote(s)}${notice(tr('Distribuția ligii depinde de eșalon și de numărul meciurilor acasă. Costurile și veniturile după promovare/retrogradare sunt estimate până la stabilirea noului sezon.','League distribution depends on tier and home fixture count. Post-promotion/relegation amounts are estimates until the next season is set.'))}`:''}<h3>${tr('Rezerva recomandată este opțională','The recommended reserve is optional')}</h3>${notice(tr('Rezerva de ','The reserve of ')+euro(f.reserve)+tr(' acoperă următoarele costuri și restanțele. Banii nu sunt blocați și nu se scad din soldul disponibil.',' covers the next costs and arrears. This cash is not locked or deducted from the available balance.'))}${notice(tr('Cei '+euro(operations)+' sunt costul operațional la fiecare 30 de zile sportive. Salariile se adaugă separat.','The '+euro(operations)+' is the operating cost every 30 sporting days. Wages are added separately.'))}${notice(tr('La scadență intră venitul periodic, apoi se achită costurile operaționale și salariile, inclusiv restanțele. Ce nu poate fi plătit rămâne datorie.','On the due date, periodic income arrives first, followed by operating and wage payments, including arrears. Any unpaid amount remains a debt.'))}${notice(tr('Calculul folosește soldul și contractele actuale. Încasările viitoare din bilete sau transferuri nu sunt incluse.','This calculation uses current cash and contracts. Future ticket or transfer income is not included.'))}${f.economyStartDay!==undefined&&(arrears>0||f.periodNet<0)?notice(tr('Pentru redresare: semnează un sponsor stabil, compară salariile la transferuri gratuite și redu nivelurile costisitoare din Campus. Restanțele se achită din încasările viitoare; meciurile rămân disponibile.','For recovery: sign a stable sponsor, compare wages on free transfers and reduce costly Campus levels. Future receipts pay arrears; matches remain available.')):''}${button('tab',tr('Deschide piața','Open market'),false,'data-r23-tab="market"')}</div></section>`;
 }
@@ -5200,6 +5200,46 @@ function openWorldTitles(s){
  d.onclose=()=>d.remove();document.body.append(d);d.showModal();
 }
 
+function openCupIncome(s,preferred){
+ const H=root.MFWCupIncome,rows=H.history(s),d=document.createElement('dialog');
+ const title=tr('Venituri internaționale','International income'),region=C.worldNavigation(s).region;
+ d.className='mfw-rivals mfw-champions mfw-cup-income';
+ d.setAttribute('aria-label',title);
+ d.innerHTML='<header><strong>'+title+'</strong><button type="button">'+tr('Închide','Close')+'</button></header>'+
+  (rows?.length?'<label>'+tr('Sezoane cu participări sau investiții','Seasons with appearances or investments')+
+   '<select><option value="">'+tr('Toate','All')+'</option>'+
+   rows.map(r=>'<option value="'+r.season+'">S'+r.season+(r.season===C.seasonNumber(s)?tr(' · în curs',' · in progress'):'')+'</option>').join('')+
+   '</select></label><div data-income-story aria-live="polite"></div>':
+   '<p>'+tr('Aici apar încasările din cupele internaționale și plățile pentru dezvoltare înregistrate în carieră.',
+    'International cup income and development payments recorded during your career appear here.')+'</p>');
+ const choice=d.querySelector('select');
+ if(choice){
+  if(rows.some(r=>r.season===preferred))choice.value=String(preferred);
+  const line=(label,amount)=>'<p>'+label+' · <b>'+euro(amount)+'</b></p>';
+  const draw=()=>{
+   const selected=choice.value?rows.filter(r=>r.season===Number(choice.value)):rows;
+   const v=H.totals(selected),cups=new Map();
+   for(const r of selected)for(const [kind,n] of Object.entries(r.byCup))cups.set(kind,(cups.get(kind)??0)+n);
+   const ratio=v.own?new Intl.NumberFormat(lang()==='en'?'en-GB':'ro-RO',{style:'percent',maximumFractionDigits:1}).format(v.income/v.own):null;
+   d.querySelector('[data-income-story]').innerHTML='<section><strong>'+tr('Încasări din cupe','Cup income')+' · '+euro(v.income)+'</strong>'+
+    line(tr('Contribuție proprie la dezvoltare','Own development payments'),v.own)+
+    (ratio?'<p>'+tr('Încasările echivalează cu ','Income equals ')+ratio+tr(' din contribuția proprie.',' of your own payments.')+'</p>':'')+'</section>'+
+    '<details><summary>'+tr('De unde vin banii?','Where did the money come from?')+'</summary>'+
+    line(tr('Bilete','Tickets'),v.tickets)+line(tr('Servicii','Services'),v.services)+line(tr('Bonusuri de sponsor','Sponsor bonuses'),v.bonuses)+
+    '<p>'+tr('Nu se plătește un premiu separat pentru trofeul internațional. Premiul din campionat este exclus.',
+      'International trophies have no separate cash prize. Domestic league prizes are excluded.')+'</p>'+
+    [...cups].map(([k,n])=>line(cupName(k,region),n)).join('')+'</details>'+
+    '<details><summary>'+tr('Proiecte și contracte de staff','Projects and staff contracts')+'</summary>'+
+    line(tr('Cost la semnare','Cost at signing'),v.cost)+line(tr('Credit','Loan'),v.loan)+line(tr('Avans sponsor','Sponsor advance'),v.advance)+
+    '<p>'+tr('Contribuția proprie este costul minus finanțările primite la semnare. Ratele și întreținerea se plătesc separat. Banii din cupe intră în bugetul comun.',
+      'Own payments are the cost less funding received at signing. Repayments and upkeep are separate. Cup receipts go into the club budget.')+'</p></details>';
+  };
+  choice.onchange=draw;draw();
+ }
+ d.querySelector('button').onclick=()=>d.close();
+ d.onclose=()=>d.remove();document.body.append(d);d.showModal();
+}
+
 function openCoefficients(s,preferred=s.country,season){
  const H=root.MFWCoefficients,rows=H.history(s);
  const d=document.createElement('dialog'),title=tr('Coeficienții țărilor','Country coefficients');
@@ -5266,6 +5306,7 @@ function openContinentalHistory(s){
     'Your results and income will appear after your first completed continental campaign.')+'</p>');
  d.querySelector('[data-coefficients]').onclick=()=>openCoefficients(s);
  const choice=d.querySelector('select');
+ d.addEventListener('click',e=>{if(e.target.closest('[data-income-link]'))openCupIncome(s,rows[choice.selectedIndex].season);});
  if(choice){
   const draw=()=>{
    const {games,won,revenue,used,form}=rows[choice.selectedIndex];
@@ -5281,7 +5322,7 @@ function openContinentalHistory(s){
      ' · '+esc(m.opponent)+' · '+(m.home?tr('acasă','home'):tr('deplasare','away'))+'</p>').join('')+'</section>'+
     (revenue?'<details><summary>'+tr('Sursele încasărilor','Income breakdown')+'</summary><p>'+
      tr('Bilete','Tickets')+' · '+euro(revenue.gate)+'</p><p>'+tr('Servicii și bonusuri de meci','Services and match bonuses')+
-     ' · '+euro(revenue.extras)+'</p></details>':'')+
+     ' · '+euro(revenue.extras)+'</p><button type="button" data-income-link>'+tr('Venituri internaționale','International income')+'</button></details>':'')+
     (used?'<details><summary>'+tr('Minute jucate în cupă','Minutes in the cup')+'</summary>'+
      used.map(p=>'<p>'+esc(p.name)+' · '+p.minutes+' min</p>').join('')+'</details>':'');
   };
@@ -5698,6 +5739,7 @@ panel.addEventListener('click',async e=>{const b=e.target.closest('[data-r23-act
  if(a==='manager-open'||a==='manager-back'){
   compactOpen=null;tab=a==='manager-open'?'manager':'club';render();return;
  }
+ if(a==='cup-income'){openCupIncome(current.state);return;}
  if(a==='country-coefficients'){const x=competitionContext(current.state);openCoefficients(current.state,x.code,x.year);return;}
  if(a==='club-world-titles'){openWorldTitles(current.state);return;}
  if(a==='club-continental'){openContinentalHistory(current.state);return;}

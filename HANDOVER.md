@@ -1,3 +1,7 @@
+## BAL-16 · Test
+
+Modulul `js/mfw-cup-income.js` citește registrul și păstrează participările fără încasări din istoricul clubului. [Raportul](docs/bal-16.md) combină arhivele BAL-13 cu simulările pereche din `npm run bal:cup-economy`. Nu există premiu separat pentru trofeele externe. O eventuală schimbare cere verificări și la cluburile AI. BAL-17 va urmări academiile și convocările.
+
 ## BAL-15 · Test
 
 Modulul `js/mfw-coefficients.js` citește edițiile încheiate și folosește `qualificationSlots` și `clubAppeal` din motorul curent. [Raportul](docs/bal-15.md) se regenerează cu `npm run bal:coefficients -- ../arhive` din arhivele BAL-11. BAL-16 va verifica premiile externe și diferențele de buget.

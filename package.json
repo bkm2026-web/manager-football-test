@@ -17,6 +17,8 @@
     "bal:promotion": "node scripts/bal-promotion.mjs",
     "bal:world": "node scripts/bal-world-titles.mjs",
     "bal:coefficients": "node scripts/bal-coefficients.mjs",
+    "bal:cup-economy": "node scripts/bal-cup-economy.mjs",
+    "bal:cup-economy:report": "node scripts/bal-cup-economy-report.mjs",
     "bal:continental": "node scripts/bal-continental.mjs",
     "bal:continental:report": "node scripts/bal-continental-report.mjs",
     "bal:d1": "node scripts/bal-d1.mjs",

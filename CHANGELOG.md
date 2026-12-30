@@ -1,3 +1,7 @@
+## BAL-16 · Test · r25.10.36-bal16
+
+[Venituri internaționale](docs/bal-16.md) arată încasările pe sezon și competiție, contribuția proprie și finanțările primite la semnare. Detaliile se deschid din registrul financiar și din istoricul cupelor continentale, inclusiv offline. Soldul, premiile, rezultatele și salvările existente rămân neschimbate.
+
 ## BAL-15 · Test · r25.10.36-bal15
 
 [Coeficienții țărilor](docs/bal-15.md) afișează clasamentul continental pe cel mult cinci sezoane, calculul pe cluburi, locurile în cupe și media atractivității cluburilor AI din D1. Datele se citesc din carieră, inclusiv offline. Clasamentul este informativ. Cotele, regulile jocului și salvările rămân neschimbate.

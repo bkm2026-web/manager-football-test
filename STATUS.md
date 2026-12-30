@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-16 · Test · r25.10.36-bal16
+
+[Venituri internaționale](docs/bal-16.md) este disponibil în Finanțe și în Palmares. Cele 24 de cariere de referință au adus 252.588 € din biletele la 153 de meciuri internaționale acasă. [Compară dezvoltarea cluburilor în opt țări](https://bkm2026-web.github.io/manager-football-test/docs/finantare-cupe.html). Urmează BAL-17.
+
 ## BAL-15 · Test · r25.10.36-bal15
 
 [Coeficienții țărilor](docs/bal-15.md) sunt disponibili în Cupe continentale și Calificări. În [24 de cariere](https://bkm2026-web.github.io/manager-football-test/docs/coeficienti.html), 22.698 de poziții s-au schimbat între sezoane, iar cotele au rămas fixe. Urmează BAL-16.

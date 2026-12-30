@@ -2175,3 +2175,7 @@ dialog.mfw-rivals::backdrop{background:#010e0bc9}
 .mfw-continental [data-coefficients]{display:block;width:100%;margin-bottom:8px;color:#ffda82}
 .mfw-coefficients tr[aria-current]{background:#205742}
 .mfw-coefficients .mfw-rivals-stats span{overflow-wrap:anywhere;min-width:0}
+
+.mfw-ledger-title{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-shrink:0}
+#r23-panel .mfw-ledger-title .r23-btn{font-size:.82rem!important;line-height:1.15;min-height:36px;padding:4px 8px!important;white-space:normal}
+.mfw-cup-income p{overflow-wrap:anywhere}

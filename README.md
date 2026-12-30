@@ -1,5 +1,9 @@
 # Manager Football World · Test
 
+## BAL-16 · Venituri internaționale
+
+În [jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal16), deschide **Finanțe → Operațiuni → Venituri internaționale**. Vezi cât ai încasat din cupe și cât ai plătit din fonduri proprii pentru proiecte și contracte de staff. [Compară opt țări](https://bkm2026-web.github.io/manager-football-test/docs/finantare-cupe.html) · [Metodă și rezultate](docs/bal-16.md).
+
 ## BAL-15 · Coeficienții țărilor
 
 În [jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal15), deschide **Club → Palmares → Cupe continentale → Coeficienții țărilor**. Vezi clasamentul pe continent și contribuția fiecărui club. [Compară cele 79 de țări](https://bkm2026-web.github.io/manager-football-test/docs/coeficienti.html) · [Metodă și rezultate](docs/bal-15.md).
