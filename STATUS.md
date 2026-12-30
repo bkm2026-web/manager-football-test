@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-14 · Test · r25.10.36-bal14
+
+[Titluri mondiale](docs/bal-14.md) este disponibil în Club → Palmares. În [101 ediții ale Mondialului](https://bkm2026-web.github.io/manager-football-test/docs/mondial.html), 62 de câștigătoare aveau titlu continental în ciclul de calificare. Alte 39 s-au calificat prin clasament. Urmează BAL-15.
+
 ## BAL-13 · Test · r25.10.36-bal13
 
 [Cupe continentale](docs/bal-13.md) este disponibil în Club → Palmares. [Raportul interactiv](https://bkm2026-web.github.io/manager-football-test/docs/cupe.html) separă rezultatele de după cupă de cele din etapele fără cupă. Urmează BAL-14, competițiile mondiale ale cluburilor.

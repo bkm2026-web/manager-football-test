@@ -1,3 +1,7 @@
+## BAL-14 · Test
+
+Modulul `js/mfw-world-titles.js` citește edițiile încheiate din arhiva managerului și din fundal. [Raportul BAL-14](docs/bal-14.md) se regenerează cu `npm run bal:world -- ../arhive` din arhivele BAL-11 și verifică fiecare calificare cu motorul. BAL-15 va urmări coeficienții, locurile și atractivitatea ligilor.
+
 ## BAL-13 · Test
 
 Modulul `js/mfw-continental.js` citește istoricul și registrul financiar la deschiderea dialogului. Observatorul din `scripts/bal-annual.mjs` înregistrează separat titularii și accidentările în simulările QA. Pentru regenerarea raportului, [urmează pașii BAL-13](docs/bal-13.md) și verifică egalitatea cu BAL-09. BAL-14 va compara șansele campioanelor continentale la titlul mondial.

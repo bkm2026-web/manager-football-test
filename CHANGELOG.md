@@ -1,3 +1,7 @@
+## BAL-14 · Test · r25.10.36-bal14
+
+[Palmares → Titluri mondiale](docs/bal-14.md) separă Mondialul Cluburilor de Cupa Intercontinentală. Afișează finalele, rezultatele pe continente și campioanele rămase în afara cotelor. Funcționează offline cu edițiile arhivate. Regulile de calificare, rezultatele și formatul salvărilor rămân neschimbate.
+
 ## BAL-13 · Test · r25.10.36-bal13
 
 [Cupe continentale](docs/bal-13.md) în Club → Palmares arată încasările directe, jucătorii folosiți, scorurile și punctele din etapele imediat următoare. Funcționează offline inclusiv cu arhivele existente. Datele lipsă rămân indisponibile. Motorul, regulile financiare și formatul salvărilor rămân neschimbate.

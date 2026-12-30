@@ -2161,3 +2161,13 @@ dialog.mfw-rivals::backdrop{background:#010e0bc9}
  .mfw-starters section{padding:6px 0}
  .mfw-starters [data-starter-response]{margin-top:6px}
 }
+
+/* BAL-14 */
+.mfw-world-filters{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:10px}
+.mfw-world-titles table{width:100%;margin:8px 0;border-collapse:collapse;font-size:14px;color:inherit;background:transparent}
+.mfw-world-titles caption{text-align:left;color:#ffda82;font-weight:700;padding-bottom:6px}
+.mfw-world-titles th,.mfw-world-titles td{padding:6px 3px;text-align:right;border-top:1px solid #366153;white-space:normal}
+.mfw-world-titles th:first-child{text-align:left}
+.mfw-world-titles td b{color:#ffda82}
+.mfw-world-titles details p{overflow-wrap:anywhere}
+@media(max-width:460px){.mfw-world-filters{grid-template-columns:1fr}.mfw-world-titles table{font-size:12px}}

@@ -1,5 +1,9 @@
 # Manager Football World · Test
 
+## BAL-14 · Titluri mondiale
+
+În [jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal14), intră în **Club → Palmares → Titluri mondiale**. Alege competiția și ediția pentru a vedea finala și traseul cluburilor pe continente. [Compară rezultatele simulate](https://bkm2026-web.github.io/manager-football-test/docs/mondial.html) · [Metodă și rezultate](docs/bal-14.md).
+
 ## BAL-13 · Cupe continentale
 
 În [jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal13), deschide **Club → Palmares → Cupe continentale**. Alege o participare încheiată pentru a vedea scorurile, încasările și minutele jucătorilor. [Compară carierele simulate](https://bkm2026-web.github.io/manager-football-test/docs/cupe.html) · [Metodă și rezultate](docs/bal-13.md).

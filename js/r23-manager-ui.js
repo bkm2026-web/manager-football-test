@@ -5143,6 +5143,62 @@ function openStarterTalks(preferred){
  document.body.append(d);d.showModal();
 }
 
+function openWorldTitles(s){
+ const W=root.MFWWorldTitles,all=W.history(s),d=document.createElement('dialog');
+ const title=tr('Titluri mondiale','World titles');
+ const stage=[tr('Grupe','Group stage'),tr('Optimi','Round of 16'),tr('Sferturi','Quarter-finals'),tr('Semifinală','Semi-final'),tr('Finalistă','Runner-up'),tr('Campioană','Winner')];
+ const name=t=>esc(t.name)+' ('+esc(t.country)+')';
+ const source=t=>t.champion===null?'':t.champion?tr(' · campioană continentală',' · continental champion'):tr(' · prin clasament',' · via ranking');
+ d.className='mfw-rivals mfw-champions mfw-world-titles';
+ d.setAttribute('aria-label',title);
+ d.innerHTML='<header><strong>'+title+'</strong><button type="button">'+tr('Închide','Close')+'</button></header>'+
+  '<div class="mfw-world-filters"><label>'+tr('Competiție','Competition')+'<select data-event>'+
+  ['club-world','intercontinental'].map(k=>'<option value="'+k+'">'+esc(cupName(k))+'</option>').join('')+
+  '</select></label><label>'+tr('Ediție','Edition')+'<select data-year></select></label></div><div data-world-story aria-live="polite"></div>';
+ const event=d.querySelector('[data-event]'),year=d.querySelector('[data-year]'),story=d.querySelector('[data-world-story]');
+ function draw(){
+  const editions=all.filter(e=>e.kind===event.value),world=event.value==='club-world';
+  const info=world?tr('32 de cluburi la fiecare patru sezoane. Titlurile continentale au prioritate, în limita locurilor fiecărui continent.',
+   '32 clubs every four seasons. Continental titles take priority within each continent’s quota.'):
+   tr('Cele șase campioane continentale se întâlnesc anual.','The six continental champions meet every season.');
+  year.disabled=!editions.length;
+  if(!editions.length){
+   story.innerHTML='<p>'+info+'</p><p>'+tr('Nu există încă ediții încheiate.','No completed editions yet.')+'</p>';
+   return;
+  }
+  const edition=editions.find(e=>e.season===Number(year.value));
+  if(!edition){
+   const rows=W.summary(editions).sort((a,b)=>b.titles-a.titles||b.finals-a.finals);
+   story.innerHTML='<p>'+info+'</p><table><caption>'+tr('Ediții încheiate','Completed editions')+' · '+editions.length+'</caption>'+
+    '<thead><tr>'+[tr('Continent','Continent'),tr('Participări','Entries'),tr('Finale','Finals'),tr('Titluri','Titles')].map(k=>'<th scope="col">'+k+'</th>').join('')+'</tr></thead>'+
+    '<tbody>'+rows.map(r=>'<tr><th scope="row">'+competitionRegionName(r.region)+'</th><td>'+r.entries+'</td><td>'+r.finals+'</td><td><b>'+r.titles+'</b></td></tr>').join('')+'</tbody></table>'+
+    (world?'<details><summary>'+tr('Cum s-au descurcat campioanele continentale?','How did continental champions do?')+'</summary>'+
+     '<p>'+tr('Fiecare club contează o dată pe ciclu, chiar dacă a câștigat mai multe titluri.','Each club counts once per cycle, even with multiple titles.')+'</p>'+
+     rows.map(r=>'<section><b>'+competitionRegionName(r.region)+'</b><p>'+(r.missed===null?tr('Arhivă incompletă','Incomplete archive'):
+      tr('Calificate','Qualified')+' '+r.qualified+'/'+(r.qualified+r.missed)+' · '+tr('Titluri mondiale','World titles')+' '+r.championTitles)+'</p></section>').join('')+'</details>':'');
+   return;
+  }
+  const {final:f,entrants,byRegion}=edition,team=id=>entrants.find(t=>t.id===id);
+  const win=team(f.winner);
+  const line=t=>'<p>'+name(t)+' · <b>'+stage[t.stage]+'</b>'+(world?source(t):'')+'</p>';
+  story.innerHTML='<section><strong>'+tr('Trofeu · ','Trophy · ')+name(win)+'</strong><p>'+name(team(f.home))+' '+f.h+'–'+f.a+' '+name(team(f.away))+
+   (f.pen?' ('+f.pen.h+'–'+f.pen.a+tr(' la departajare',' on penalties')+')':'')+'</p>'+
+   (world?'<p>'+tr('Calificări','Qualifying cycle')+' · S'+edition.first+'–S'+edition.season+source(win)+'</p>':'')+
+   (team(C.USER)?line(team(C.USER)):'')+'</section>'+
+   byRegion.map(g=>'<details><summary>'+competitionRegionName(g.region)+' · '+g.teams.length+'</summary>'+
+    [...g.teams].sort((a,b)=>b.stage-a.stage).map(line).join('')+
+    (g.missed??[]).map(t=>'<p>'+name(t)+tr(' · campioană necalificată',' · champion outside the quota')+'</p>').join('')+'</details>').join('');
+ }
+ event.onchange=()=>{
+  year.replaceChildren(new Option(tr('Toate','All'),''));
+  for(const e of all)if(e.kind===event.value)year.add(new Option('S'+e.season,String(e.season)));
+  draw();
+ };
+ year.onchange=draw;event.onchange();
+ d.querySelector('button').onclick=()=>d.close();
+ d.onclose=()=>d.remove();document.body.append(d);d.showModal();
+}
+
 function openContinentalHistory(s){
  const rows=root.MFWContinental.history(s),region=C.worldNavigation(s).region;
  const d=document.createElement('dialog'),title=tr('Cupe continentale','Continental cups');
@@ -5412,7 +5468,7 @@ function ax13Setup(screen,s){
 }
 function clubPanel(s){const {overview:o,summary:r,development}=readView(s,'club'),growth=C.clubJourney(s),h=s.journey?.history||[],completed=s.phase==='complete'?[...h,r]:h,c=s.world?.current,records=[...(s.world?.history||[]),...(c?[{...c,entrants:c.teams,winner:c.status==='complete'?c.rounds.at(-1)?.[0]?.winner:null}]:[])],region=C.worldNavigation(s).region;
 
- return `${s.identity?`<section class="r23-card r2411-club-identity"><h2>${tr('Identitatea clubului','Club identity')}</h2>${identityPreview(C.user(s).name,s.color,s.identity)}${clubIdentityEditor(s)}</section>`:''}<section class="r23-card r241-club" data-r24106-story ${s.basicEdition===1?'data-mfw-center-current=""':''}><h2>${brandLabel('Clubul meu','My club')}</h2><div class="r24131-club-preview">${crest(C.user(s).name,s.color,true,s.identity)}<div><strong>${esc(C.user(s).name)}</strong><small>${esc(s.manager)} · ${esc(countryLabel(countryOf(s)))} · ${tr('Divizia','Division')} ${s.tier}</small></div></div>${cx3ClubSummary(development)}${cpxProgressClub(s,growth,cpxProgressTracks(o,growth))}<div class="r24106-league-summary"><div><b data-stat="seasons">${completed.length}</b><small>${tr('Campionate încheiate','Completed leagues')}</small></div><div><b data-stat="wins">${o.wins}</b><small>${tr('Victorii în campionat','League wins')}</small></div><div><b data-stat="promotions">${completed.filter(x=>x.to<x.tier).length}</b><small>${tr('Promovări','Promotions')}</small></div><div><b data-stat="titles">${completed.filter(x=>x.rank===1).length}</b><small>${tr('Titluri','League titles')}</small></div><div><b data-stat="cups">${records.filter(x=>x.winner===C.USER).length}</b><small>${tr('Cupe','Cups')}</small></div></div>${button('club-rivals',tr('Rivalități','Rivalries'))}${button('club-champions',tr('Campioane D1','D1 champions'))}${button('club-continental',tr('Cupe continentale','Continental cups'))}${ax13LegacyPanel(s,r)}</section><section class="r23-card r2482-finance-link"><h2>${tr('Finanțe','Finances')}</h2>${dashLink('finance',tr('Vezi finanțele clubului','View club finances'))}</section>${clubDevelopment(s,development)}${s.basicEdition?academyPanel(s):''}`;
+ return `${s.identity?`<section class="r23-card r2411-club-identity"><h2>${tr('Identitatea clubului','Club identity')}</h2>${identityPreview(C.user(s).name,s.color,s.identity)}${clubIdentityEditor(s)}</section>`:''}<section class="r23-card r241-club" data-r24106-story ${s.basicEdition===1?'data-mfw-center-current=""':''}><h2>${brandLabel('Clubul meu','My club')}</h2><div class="r24131-club-preview">${crest(C.user(s).name,s.color,true,s.identity)}<div><strong>${esc(C.user(s).name)}</strong><small>${esc(s.manager)} · ${esc(countryLabel(countryOf(s)))} · ${tr('Divizia','Division')} ${s.tier}</small></div></div>${cx3ClubSummary(development)}${cpxProgressClub(s,growth,cpxProgressTracks(o,growth))}<div class="r24106-league-summary"><div><b data-stat="seasons">${completed.length}</b><small>${tr('Campionate încheiate','Completed leagues')}</small></div><div><b data-stat="wins">${o.wins}</b><small>${tr('Victorii în campionat','League wins')}</small></div><div><b data-stat="promotions">${completed.filter(x=>x.to<x.tier).length}</b><small>${tr('Promovări','Promotions')}</small></div><div><b data-stat="titles">${completed.filter(x=>x.rank===1).length}</b><small>${tr('Titluri','League titles')}</small></div><div><b data-stat="cups">${records.filter(x=>x.winner===C.USER).length}</b><small>${tr('Cupe','Cups')}</small></div></div>${button('club-rivals',tr('Rivalități','Rivalries'))}${button('club-champions',tr('Campioane D1','D1 champions'))}${button('club-continental',tr('Cupe continentale','Continental cups'))}${button('club-world-titles',tr('Titluri mondiale','World titles'))}${ax13LegacyPanel(s,r)}</section><section class="r23-card r2482-finance-link"><h2>${tr('Finanțe','Finances')}</h2>${dashLink('finance',tr('Vezi finanțele clubului','View club finances'))}</section>${clubDevelopment(s,development)}${s.basicEdition?academyPanel(s):''}`;
 }
 function ax14CopyCheck(previous=false){
  const state=current?.state,has=!!vault?.hasBackup(slotId);
@@ -5587,6 +5643,7 @@ panel.addEventListener('click',async e=>{const b=e.target.closest('[data-r23-act
  if(a==='manager-open'||a==='manager-back'){
   compactOpen=null;tab=a==='manager-open'?'manager':'club';render();return;
  }
+ if(a==='club-world-titles'){openWorldTitles(current.state);return;}
  if(a==='club-continental'){openContinentalHistory(current.state);return;}
  if(a==='club-champions'){openChampions(current.state);return;}
  if(a==='club-rivals'){openRivalries(current.state,C.USER);return;}

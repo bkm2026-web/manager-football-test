@@ -14,6 +14,8 @@
 
 [Cupe continentale](bal-13.md) urmărește încasările clubului, rotația, accidentările și forma în campionat. [Compară carierele pe Test](https://bkm2026-web.github.io/manager-football-test/docs/cupe.html).
 
+[Titluri mondiale](bal-14.md) compară șansele campioanelor pe continente. [Vezi edițiile simulate](https://bkm2026-web.github.io/manager-football-test/docs/mondial.html).
+
 ## Istoric · R20 audit (8 decembrie 2026)
 
 R20 audit: comparații multianuale și instrumente de diagnostic; vezi [raportul R20](r20-audit.md). Nu se schimbă formulele înaintea validării. R19.1: corecții funcționale de raportare și navigare. R19: codec MF177 optimizat și sursă separată, benchmark comparativ și verificări țintite; profilarea pe dispozitive și modularizarea suplimentară rămân deschise ([fișa R19](r19-release.md)). R16–R16.4: implementate ca versiuni candidate, vezi changelog. R18 (onboarding și UX) a fost devansat la cererea proprietarului; implementarea și probele izolate sunt descrise în [fișa R18](r18-release.md). R17: instalarea PWA pe mobil, funcționarea pe mobil și sincronizarea Drive au fost confirmate de proprietar; actualizarea, offline, restaurarea și conflictul între dispozitive rămân deschise. Nu trata aceste confirmări drept aprobarea integrală a lansării.
