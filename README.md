@@ -1,5 +1,11 @@
 # Manager Football World · Test
 
+## OPT-03 · Export și recuperare
+
+[Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-opt03) · [Compară dimensiunile salvărilor](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#opt-03) · [Metodă și rezultate](docs/opt-03.md)
+
+Exportul dintr-un slot compact folosește mai puțină memorie în probele cu cariere lungi. În meniul carierelor, alege **Gestionează → Exportă** pentru a păstra progresul și istoricul într-un fișier JSON. Pentru a verifica fișierul, alege **Restaurează** într-un slot liber.
+
 ## OPT-02 · Simulare și salvare
 
 [Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-opt02) · [Compară sezoanele 8, 16 și 28](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#opt-02) · [Metodă și rezultate](docs/opt-02.md)

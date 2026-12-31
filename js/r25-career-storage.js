@@ -62,7 +62,7 @@ function create({local,idb,openDriver=nativeDriver,assertWriter=()=>{}}){
  async function readConfirmed(id){if(mode==='legacy')return {raw:local.getItem(S.key(id)),previous:null};if(mode!=='indexeddb')fail('storageUnavailable');const k=S.key(id);return driver.run([META,k],v=>{if(v.get(META)!==1)fail('storageDamaged');return {result:valid(v.get(k))};});}
  // Read-only export; recovery requires a separate explicit confirmation.
  async function inspectCopies(id,expected){const r=await readConfirmed(id);if(r.raw!==expected||mode==='indexeddb'&&r.raw!==cache.get(S.key(id)))fail('conflict');return {current:S.describeCopy(r.raw),previous:S.describeCopy(r.previous)};}
- async function backup(id,expected){const r=await readConfirmed(id);if(expected!==undefined&&r.raw!==expected)fail('conflict');if(typeof r.previous!=='string')fail('storageBackup');S.decode(r.previous);return S.portable(r.previous);}
+ async function backup(id,expected){const r=await readConfirmed(id);if(expected!==undefined&&r.raw!==expected)fail('conflict');if(typeof r.previous!=='string')fail('storageBackup');return S.validatedPortable(r.previous);}
  // FR04F: a user-facing recovery confirmation binds both exact copies.
  async function prepareRecovery(id,expected){
   if(inFlight)fail('storageBusy');assertWriter();if(mode!=='indexeddb')fail('storageUnavailable');

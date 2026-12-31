@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## OPT-03 · Test · r25.10.36-opt03
+
+[Raportul salvărilor](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#opt-03) compară șase stări din trei cariere. Exportul din slotul compact în S28 a folosit un maxim median de 138 MiB față de 170 MiB în OPT-02, în procese Node.js separate. [Verificări și limite](docs/opt-03.md). Urmează LOG-01 pentru concordanța informațiilor între ecrane.
+
 ## OPT-02 · Test · r25.10.36-opt02
 
 [54 de probe](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#opt-02) pe trei cariere. Cele nouă scenarii au produs salvări identice cu versiunea 1011b60. [Metoda și limitele măsurătorilor](docs/opt-02.md). Urmează OPT-03 pentru memorie și recuperare.

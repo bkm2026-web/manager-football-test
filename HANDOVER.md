@@ -1,3 +1,7 @@
+## OPT-03 · Test
+
+[Reproducere](docs/opt-03.md). Păstrează verificarea integrală la exportul copiei anterioare și cazul separat al exportului brut dintr-un slot deteriorat. În S28 starea temporară a meniului a ocupat circa 42 MiB până la expirare în Node.js. La QA-01 repetă proba pe telefon cu trei cariere mari. În LOG-01 compară locul meciului, soldul, disponibilitatea jucătorilor și clasamentul la aceeași revizie a salvării.
+
 ## OPT-02 · Test
 
 [Reproducere](docs/opt-02.md). În `r24-market.js`, datele pentru verificarea conturilor trăiesc doar în apelul `validate`. Atractivitatea se reia la schimbarea anului și proiecțiile se golesc la fiecare plată. Păstrează ordinea investițiilor și limita de timp din `r24-club.js`. În OPT-03 măsoară memoria și cu mai mult de 256 de cluburi tranzacționate. Verifică exportul, importul și recuperarea pe stările de dinainte și după `season`.

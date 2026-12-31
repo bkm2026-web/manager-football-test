@@ -20,7 +20,24 @@ function describeCopy(raw){
 function compactText(text){const value=Z.compress(text);if(Z.expand(value)!==text)throw Error('storageCodec');return value;}
 // Count UTF-8 bytes without allocating a second copy of a potentially large save.
 function utf8Length(text){if(!/[^\x00-\x7f]/.test(text))return text.length;const encoder=new TextEncoder(),buffer=new Uint8Array(32768);let i=0,n=0;while(i<text.length){let end=Math.min(text.length,i+buffer.length);if(end<text.length&&text.charCodeAt(end-1)>=0xd800&&text.charCodeAt(end-1)<=0xdbff&&text.charCodeAt(end)>=0xdc00&&text.charCodeAt(end)<=0xdfff)end--;const {read,written}=encoder.encodeInto(text.slice(i,end),buffer);i+=read;n+=written;}return n;}
-function importText(value){if(typeof value!=='string'||value.length>MAX_FILE_BYTES||utf8Length(value)>MAX_FILE_BYTES)throw Error('save');if(Z.isCompact(value)&&value.length>MAX_COMPACT_FILE_BYTES)throw Error('save');const text=portable(value);if(utf8Length(text)>MAX_PORTABLE_BYTES)throw Error('save');return text;}
+// OPT-03: keep text and its checked UTF-8 size together for one operation.
+// A backup also needs full career validation before its bytes can be offered.
+function portableInfo(raw){
+ if(typeof raw!=='string')throw Error('save');
+ return Z.isCompact(raw)?Z.expandInfo(raw):{text:raw,bytes:utf8Length(raw)};
+}
+function validatedPortable(raw){
+ const text=portable(raw);
+ parse(text);
+ return text;
+}
+function importText(value){
+ if(typeof value!=='string'||value.length>MAX_FILE_BYTES)throw Error('save');
+ if(Z.isCompact(value)&&(value.length>MAX_COMPACT_FILE_BYTES||utf8Length(value)>MAX_FILE_BYTES))throw Error('save');
+ const {text,bytes}=portableInfo(value);
+ if(bytes>MAX_PORTABLE_BYTES)throw Error('save');
+ return text;
+}
 // File names and MIME types are unreliable in mobile pickers. Detect gzip by
 // its bytes; only identify historical saves here, leaving their validation and
 // destination confirmation to the existing recovery importer. No storage writes.
@@ -192,5 +209,5 @@ function menuPreviews(adapter,env,project,accept,release,inspect){
  }
  return Object.freeze({warm,list,remember,take});
 }
-return Object.freeze({ids,key,forSlot,list,summaryList,menuPreviews,decode,portable,info,usage,describeCopy,readImportFile,isCompact:Z.isCompact,MAX_IMPORT_BYTES:MAX_FILE_BYTES,MAX_PORTABLE_BYTES,MAX_COMPACT_FILE_BYTES,MAX_LEGACY_IMPORT_BYTES});
+return Object.freeze({ids,key,forSlot,list,summaryList,menuPreviews,decode,portable,portableInfo,validatedPortable,info,usage,describeCopy,readImportFile,isCompact:Z.isCompact,MAX_IMPORT_BYTES:MAX_FILE_BYTES,MAX_PORTABLE_BYTES,MAX_COMPACT_FILE_BYTES,MAX_LEGACY_IMPORT_BYTES});
 });

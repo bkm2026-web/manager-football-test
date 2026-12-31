@@ -1,3 +1,7 @@
+## OPT-03 · Test · r25.10.36-opt03
+
+[Export și recuperare](docs/opt-03.md). Jocul decomprimă o singură dată salvarea compactă la exportul copiei curente sau anterioare. La import folosește dimensiunea UTF-8 deja verificată. Se păstrează validarea copiei anterioare, confirmarea restaurării, limitele de import și formatul JSON. Carierele existente își păstrează istoricul și regulile sportive.
+
 ## OPT-02 · Test · r25.10.36-opt02
 
 [Simularea și salvarea](docs/opt-02.md) refolosesc în cadrul aceleiași verificări calculele de atractivitate pe sezon și caută investițiile după club. Verificarea transferurilor externe păstrează o listă limitată de loturi. Pentru carierele noi și existente se păstrează aceleași reguli, rezultate sportive și chei de salvare.

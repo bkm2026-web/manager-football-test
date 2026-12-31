@@ -21,7 +21,7 @@ test('FR02D: standard JSON import remains possible beyond 16 MiB, compact limit 
 test('FR02D: compact growth beyond codec boundary saves standard, other compression errors still block',()=>{
  const src=readFileSync(new URL('../js/r23-slots.js',import.meta.url),'utf8');
  let code='storageLimit';
- const c={KEY:'test',pack:s=>s,unpack:s=>s},z={MAX_BYTES:8,isCompact:x=>typeof x==='string'&&x.startsWith('zip:'),expand:x=>x.slice(4),compress:()=>{throw Error(code);}};
+ const c={KEY:'test',pack:s=>s,unpack:s=>s},z={MAX_BYTES:8,isCompact:x=>typeof x==='string'&&x.startsWith('zip:'),expand:x=>x.slice(4),expandInfo:x=>({text:x.slice(4),bytes:Buffer.byteLength(x.slice(4))}),compress:()=>{throw Error(code);}};
  const api=new Function('module','require',src+';return module.exports;')({exports:{}},p=>p.includes('career')?c:z);
  const a=memory(),slot=api.forSlot(a,1);slot.restore('zip:1234');
  assert.equal(slot.commit('zip:1234','123456789').raw,'123456789');
