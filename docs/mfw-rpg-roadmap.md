@@ -1,12 +1,12 @@
 # MFW RPG · Football Dynasty
 
-**Roadmap de produs · Test · Ediția 2**
+**Roadmap de produs · Test · Ediția 3**
 
 Punct de plecare — [BAL-07](bal-07.md), versiunea `r25.10.36-bal07`.
 
 Pornești cu un club dintr-o comună, alegi oamenii în care ai încredere și hotărăști ce construiești cu primii bani. Peste generații, un junior format de tine poate conduce echipa într-o finală continentală sau poate reveni ca antrenor la academia care l-a lansat.
 
-[BAL-08](bal-08.md) măsoară prima promovare din D5. [DEV-01](dev-01.md) definește progresul managerului și predarea clubului. [DEV-02](dev-02.md) aduce recomandările staffului în carierele compatibile pe Test. [DEV-03](dev-03.md) compară investițiile campusului. [DEV-04](dev-04.md) leagă locurile pentru parteneri de încasările stadionului. [DEV-05](dev-05.md) introduce abonamentele și parteneriatele comunității. [DEV-06](dev-06.md) reunește proiectele și bilanțurile anuale. [DEV-07](dev-07.md) adaugă finanțarea proiectelor. [DEV-08](dev-08.md) adaugă relații, presă, memorie și succesiune. [BAL-08b](bal-08b.md) compară zece sezoane până la D1, inclusiv investițiile delegate. [BAL-08c](bal-08c.md) adaptează transferurile și investițiile delegate după promovare. [BAL-08d](bal-08d.md) recalibrează forța ligilor intermediare. [BAL-09](bal-09.md) urmărește [primul deceniu în D1](d1.html), podiumurile și calificările continentale. [BAL-10](bal-10.md) aduce istoricul rivalităților în Palmares. [BAL-11](bal-11.md) compară [campioanele D1](campioane.html), surprizele și dinastiile. [BAL-12](bal-12.md) permite negocieri pentru titularii din liga managerului. [BAL-13](bal-13.md) adaugă istoricul cupelor continentale și compară etapele de după cupă. [BAL-14](bal-14.md) urmărește [titlurile mondiale](mondial.html) pe continente. [BAL-15](bal-15.md) compară [coeficienții și locurile în cupe](coeficienti.html). [BAL-16](bal-16.md) compară [veniturile internaționale și investițiile cluburilor](finantare-cupe.html). [BAL-17](bal-17.md) compară [academiile și selecționatele U20](academii.html) în amicale simulate. [BAL-17b](bal-17b.md) leagă recrutarea de promovări și urmărește [drumul până la U20](recrutare-u20.html). Evaluarea DEV-09 depinde de BAL-16.
+[BAL-08](bal-08.md) măsoară prima promovare din D5. [DEV-01](dev-01.md) definește progresul managerului și predarea clubului. [DEV-02](dev-02.md) aduce recomandările staffului în carierele compatibile pe Test. [DEV-03](dev-03.md) compară investițiile campusului. [DEV-04](dev-04.md) leagă locurile pentru parteneri de încasările stadionului. [DEV-05](dev-05.md) introduce abonamentele și parteneriatele comunității. [DEV-06](dev-06.md) reunește proiectele și bilanțurile anuale. [DEV-07](dev-07.md) adaugă finanțarea proiectelor. [DEV-08](dev-08.md) adaugă relații, presă, memorie și succesiune. [BAL-08b](bal-08b.md) compară zece sezoane până la D1, inclusiv investițiile delegate. [BAL-08c](bal-08c.md) adaptează transferurile și investițiile delegate după promovare. [BAL-08d](bal-08d.md) recalibrează forța ligilor intermediare. [BAL-09](bal-09.md) urmărește [primul deceniu în D1](d1.html), podiumurile și calificările continentale. [BAL-10](bal-10.md) aduce istoricul rivalităților în Palmares. [BAL-11](bal-11.md) compară [campioanele D1](campioane.html), surprizele și dinastiile. [BAL-12](bal-12.md) permite negocieri pentru titularii din liga managerului. [BAL-13](bal-13.md) adaugă istoricul cupelor continentale și compară etapele de după cupă. [BAL-14](bal-14.md) urmărește [titlurile mondiale](mondial.html) pe continente. [BAL-15](bal-15.md) compară [coeficienții și locurile în cupe](coeficienti.html). [BAL-16](bal-16.md) compară [veniturile internaționale și investițiile cluburilor](finantare-cupe.html). [BAL-17](bal-17.md) compară [academiile și selecționatele U20](academii.html) în amicale simulate. [BAL-17b](bal-17b.md) leagă recrutarea de promovări și urmărește [drumul până la U20](recrutare-u20.html). [AUD-01](aud-01.md) deschide etapa de stabilizare. Urmează OPT-01.
 
 ## Cele șase componente
 
@@ -47,7 +47,34 @@ Dacă juniorul pleacă, procentul la revânzare produce venit doar când are loc
 | 1 · Punctul de plecare | BAL-08 și DEV-01 | Putem explica în ce situații o echipă rămâne în D5 și ce progres obține într-un sezon fără promovare. |
 | 2 · Prima decizie completă | DEV-02–08 | O recomandare a staffului duce la un proiect, o plată, o schimbare vizibilă și o consecință sportivă sau socială. |
 | 3 · Rivalități și competiții | BAL-09–17 | Aceleași reguli funcționează în țara activă și în simularea celorlalte campionate, cu diferențele documentate. |
-| 4 · Continuitate și economie | DEV-09–11 și BAL-18 | Succesiunea păstrează istoria. Măsurăm accesul gratuit și efectul oricărei accelerări propuse înainte de o decizie comercială. |
+| 4 · Stabilizare | AUD-01 → OPT → LOG → UX → BAL-19–21 → QA-01 | Putem relua rapid cariera, explica deciziile și verifica efectele pe mobil și desktop. |
+| 5 · Continuitate și economie | DEV-09–11 și BAL-18 | Succesiunea păstrează istoria. Măsurăm accesul gratuit și efectul oricărei accelerări propuse înainte de o decizie comercială. |
+
+### Stabilizare înainte de DEV-09
+
+[AUD-01 · Raport și măsurători](aud-01.md) · [Comparația interactivă](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html)
+
+Ordinea de mai jos este propusă pentru Test. AUD-01 documentează starea curentă. **Urmează OPT-01.** Păstrăm compatibilitatea cu salvările și accesul la funcțiile existente. MF Store rămâne în etapa de evaluare ulterioară.
+
+| Etapă | Ce verificăm pentru a o încheia | Depinde de |
+| --- | --- | --- |
+| AUD-01 | Timpi reproducibili, trasee offline, coerență și priorități documentate. | BAL-17b |
+| OPT-01 | Meniu și reluare. Țintă propusă sub 2,5 s pentru S16 cu un slot și CPU încetinit 4×. Comparăm și trei sloturi. | AUD-01 |
+| OPT-02 | Cronometrăm trecerea zilei, meciul și finalul sezonului. Comparăm rezultatele sportive pe aceleași salvări. | OPT-01 |
+| OPT-03 | Verificăm memoria, arhivele, exportul, importul și recuperarea fără pierdere de date. | OPT-01, OPT-02 |
+| LOG-01 | Locația meciului, soldul, disponibilitatea și clasamentul au aceleași valori în toate ecranele relevante. | AUD-01 |
+| LOG-02 | Prioritățile indică acțiunea disponibilă, motivul blocării și termenul. Verificăm starea după rezolvare. | LOG-01 |
+| LOG-03 | Separăm obiectivul sezonului de progresul personal, soldul de prognoze și detaliile de rezumat. | LOG-02 |
+| UX-01 | Fiecare alertă și card deschide informația sau acțiunea corectă. Păstrăm navigarea înapoi și explicațiile la cerere. | LOG-03 |
+| UX-02 | Pe Android verificăm butoane de 44 px, text complet, rotație și suprapunerile antetului. | UX-01 |
+| UX-03 | Pe desktop verificăm spațierea, ierarhia, tastatura și contrastul. | UX-01 |
+| UX-04 | Uniformizăm etichetele și explicațiile RO/EN pe ambele formate. | UX-02, UX-03 |
+| BAL-19 | Repetăm testele tactice înainte și după calibrare, inclusiv 4-5-1, 3-5-2, atac total și echilibru. | OPT-02, LOG-01 |
+| BAL-20 | Comparăm promovări, fonduri, întreținere, staff și academii în cariere delegate și manuale. | BAL-19, OPT-03 |
+| BAL-21 | Măsurăm rivalii, surprizele și competițiile continentale și mondiale, fără rezultate impuse. | BAL-20 |
+| QA-01 | Verificăm regresiile, salvări vechi și noi, modul offline, două dispozitive, accesibilitatea și timpii față de AUD-01. | OPT-03, UX-04, BAL-21 |
+
+După QA-01, DEV-09 evaluează propunerile comerciale. DEV-10 și DEV-11 preced simulările de 100 de sezoane din BAL-18. Numerotarea BAL-19–21 marchează noile verificări de calibrare.
 
 ### Dezvoltarea clubului și a carierei
 
@@ -61,7 +88,7 @@ Dacă juniorul pleacă, procentul la revânzare produce venit doar când are loc
 | [DEV-06](dev-06.md) | Unificăm proiectele existente. Fiecare are responsabil, cost, durată, condiții, risc, recepție și bilanț după primul sezon. | DEV-02–05 |
 | [DEV-07](dev-07.md) | Finanțăm proiectele din buget, sponsorizări sau credit. Afișăm impactul asupra salariilor și al întreținerii înainte de angajament. | DEV-06 |
 | [DEV-08](dev-08.md) | Legăm deciziile de relații, presă și memorie. Testăm predarea clubului către un fost căpitan, un director sau un membru al familiei. | DEV-01, DEV-07 |
-| DEV-09 | Evaluăm propunerile pentru MF Store și efectele lor asupra economiei și clasamentelor. | DEV-07, DEV-08, BAL-16 |
+| DEV-09 | Evaluăm propunerile pentru MF Store și efectele lor asupra economiei și clasamentelor. | DEV-07, DEV-08, BAL-16, QA-01 |
 | DEV-10 | Comparăm cariere gratuite și scenarii de accelerare pe condiții inițiale identice. | DEV-09, BAL-08 |
 | DEV-11 | Verificăm continuitatea pe termen lung, dimensiunea salvărilor, exportul, importul și recuperarea după actualizare. | DEV-08, DEV-10 |
 

@@ -1,5 +1,11 @@
 # Manager Football World · Test
 
+## AUD-01 · Stabilizarea jocului
+
+[Raport interactiv](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html) · [Metodă și priorități](docs/aud-01.md) · [Planul de lucru](docs/mfw-rpg-roadmap.md#stabilizare-înainte-de-dev-09)
+
+Poți compara timpii de reluare din sezoanele 8, 16 și 28 și dimensiunea butoanelor de pe 12 ecrane. Urmează OPT-01 pentru lista carierelor și reluarea salvării. Jocul rămâne pe BAL-17b.
+
 ## BAL-17b · Academia după promovare
 
 Într-o carieră nouă pe [Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal17b), deschide **Club → Palmares → Selecționata U20 → Generația următoare**. Vezi câte locuri estimează stafful și cum influențează divizia și investițiile baza de recrutare. [Compară sezoanele în opt țări](https://bkm2026-web.github.io/manager-football-test/docs/recrutare-u20.html) · [Metodă și rezultate](docs/bal-17b.md).

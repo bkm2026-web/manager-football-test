@@ -1,3 +1,7 @@
+## AUD-01 · Test
+
+Pentru OPT-01, pornește de la [probele de reluare](docs/aud-01.md) și repetă cele patru scenarii cu aceleași fișiere. Verifică separat costul listei în `summaryList` și al deschiderii în `inspect`. Protejează sloturile deteriorate, schimbarea limbii și scrierile din altă filă. Comenzile și limitele măsurătorilor sunt în raport. Capturile și exporturile rămân în afara Git.
+
 ## BAL-17b · Test
 
 `academyPathVersion: 1` activează `academyRecruitment` la crearea carierei. `academyFill` și `youthFillAI` folosesc aceeași regulă pentru locurile libere. La repornire se păstrează opțiunea originală. [Comenzile de reproducere](docs/bal-17b.md) folosesc separat datele BAL-17, comparația cu noul motor și carierele de 16 sezoane. Loturile de referință din amicale rămân cele publicate în BAL-17.

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MFW · Auditul carierei</title>
+<style>
+:root{color-scheme:light;--green:#123d32;--teal:#007562;--gold:#ffcc61;--line:#cbd9d0}
+*{box-sizing:border-box}
+body{margin:0;color:#142e26;background:#f3f5ef;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--green);color:white}
+main,nav,.hero,footer{max-width:1000px;margin:auto;padding:0 24px}
+nav,.line,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav{min-height:64px;border-bottom:1px solid #ffffff30}
+nav strong{font-size:23px;letter-spacing:-.04em;color:var(--gold)}
+a{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-weight:650;text-underline-offset:4px}
+nav a{color:white;font-size:14px}
+.hero{padding-block:36px 46px;position:relative;overflow:hidden}
+.hero:after{content:'';position:absolute;top:50%;right:0;width:235px;height:340px;transform:translate(24%,-50%) rotate(18deg);border:2px solid #ffffff25;background:radial-gradient(circle,transparent 35px,#ffffff25 35px 37px,transparent 37px),linear-gradient(transparent calc(50% - 1px),#ffffff25 calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
+.hero p{margin:0;max-width:600px;color:#d4ede1}
+small{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.hero small{color:var(--gold)}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.13;letter-spacing:-.035em}
+h1{font-size:clamp(35px,5.6vw,58px);margin:8px 0 16px}
+h2{font-size:clamp(24px,3vw,32px);margin:6px 0}
+h3{font-size:20px;margin-top:8px}
+section{margin-block:30px}
+article{background:white;border:1px solid var(--line);border-radius:16px;padding:22px}
+p{margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+select{font:inherit;background:white;border:1px solid var(--green);border-radius:9px;padding:8px;min-height:46px;color:var(--green)}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+#times{margin:22px 0;display:grid;gap:16px}
+.track{margin:6px 0;display:flex;background:#e6eeea;border-radius:4px;overflow:hidden;height:14px}
+.track i,.key i{background:var(--teal)}
+.track i+i,.key span+span i{background:#e2a21c}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px}
+.note,details{font-size:14px;color:#405b52}
+summary{cursor:pointer;min-height:44px;display:list-item;padding:12px 0;font-weight:700;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin-top:14px;text-align:right}
+td,th{padding:9px 3px;border-top:1px solid var(--line)}
+th{font-size:14px}td:first-child,th:first-child{text-align:left}
+footer{padding-block:16px 36px;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero:after{display:none}.cards{grid-template-columns:1fr}main,nav,.hero,footer{padding-inline:15px}article{padding:15px}table{font-size:14px}th{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+<nav><strong>MFW</strong><a href="../">Deschide jocul de Test →</a></nav>
+<div class="hero"><small>AUD-01 · Test · BAL-17b</small><h1>Auditul carierei</h1>
+<p>Unde aștepți cel mai mult, ce informații se contrazic și ce acțiuni sunt greu de folosit pe telefon.</p></div>
+</header>
+<main>
+<section><article>
+<div class="line"><div><small>01 · Performanță</small><h2>Cât durează reluarea?</h2></div>
+<label>Profil de test<select id="cpu"><option value="4">Încetinit de 4 ori</option><option value="1">Viteză normală</option></select></label></div>
+<p class="note">Chromium · 844 × 390 · fișiere locale cu memoria cache activă</p>
+<div id="times" aria-live="polite"></div>
+<div class="key"><span><i></i>Până la meniu</span><span><i></i>După „Continuă cariera”</span></div>
+<p id="compare"></p><p class="note">La deschiderea listei, jocul decodează fiecare salvare ocupată. La „Continuă cariera” o decodează din nou pe cea selectată.</p>
+<details><summary>Cum am măsurat?</summary>
+<p>Fiecare bară arată proba cu timpul total median din trei reîncărcări. Am însumat cele două intervale, fără pauza jucătorului. Prima instalare și descărcarea din rețea sunt excluse. Cifrele provin dintr-o simulare pe calculator. Pe un telefon real pot fi diferite.</p>
+<p>Primele trei scenarii au câte o carieră din România. În ultimul, redeschidem aceeași carieră S16 cu salvările S8 și S28 în celelalte sloturi. Comparația între sezoane include diferențe de istoric și reguli.</p></details>
+</article></section>
+<section>
+<small>02 · Deciziile managerului</small><h2>Ce trebuie clarificat</h2>
+<div class="cards">
+<article><small>Meci</small><h3>Unde se joacă semifinala?</h3><p>Pe ecranul principal apare „Cupa Națională · Acasă” și imediat sub ea „Teren neutru”. Pregătirea meciului confirmă terenul neutru. Toate ecranele trebuie să folosească aceeași locație.</p></article>
+<article><small>Lot</small><h3>Pot înscrie jucătorii acum?</h3><p>Vezi doi neînscriși la Priorități. Lista Cupei are deja 22 din 22 de locuri ocupate și este blocată. Propunem să afișăm motivul și următoarea ocazie de modificare direct în alertă.</p></article>
+<article><small>Clasament</small><h3>Ce înseamnă „V 132/200”?</h3><p>Sunt 132 de victorii acumulate în carieră, iar 200 este următorul reper personal. Propunem să mutăm reperul în Palmares, separat de obiectivul de clasament.</p></article>
+<article><small>Finanțe</small><h3>Care este soldul?</h3><p>Soldul de 25.425 EUR coincide în cele trei locuri verificate. După încasări de 1.904 EUR și plăți de 2.308 EUR, estimarea este 25.021 EUR. Recomandăm un singur sold la vedere și calculele la cerere.</p></article>
+</div></section>
+<section><article>
+<div class="line"><div><small>03 · Design</small><h2>Butoane mici</h2></div>
+<label>Dimensiune simulată<select id="width"><option value="844">844 × 390</option><option value="640">640 × 360</option><option value="1440">1440 × 900</option></select></label></div>
+<p id="count" aria-live="polite"></p>
+<table><thead><tr><th>Ecran</th><th>Butoane</th><th>Sub 44 px</th></tr></thead><tbody id="screens"></tbody></table>
+<p class="note">Am numărat butoanele active cu lățimea sau înălțimea sub 44 px. Antetul se repetă. Măsurarea semnalează zone de verificat, iar spațiul efectiv de atingere poate depăși dreptunghiul butonului.</p>
+</article></section>
+<section><small>Următorul pas · OPT-01</small><h2>Deschiderea carierei</h2><p>Primul obiectiv propus este reluarea carierei S16 cu un singur slot în mai puțin de 2,5 secunde pe profilul încetinit. Verificăm separat integritatea datelor după import, actualizare și folosirea mai multor file.</p></section>
+</main>
+<footer><a href="https://github.com/bkm2026-web/manager-football-test/blob/Test/docs/aud-01.md">Metodă și plan de lucru</a><a href="aud-01-rute.csv">Date despre ecrane · CSV</a><a href="aud-01-timpi.csv">Timpi · CSV</a></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const seconds=ms=>(ms/1000).toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2})+' s';
+const names={home:'Acasă',match:'Meci',league:'Clasament',squad:'Lot',finance:'Finanțe',market:'Transferuri',inbox:'Mesaje',campus:'Campus',academy:'Academie',staff:'Staff',registration:'Înscriere',contracts:'Contracte'};
+async function csv(file){
+ const r=await fetch(file);
+ if(!r.ok)throw Error(file);
+ const [header,...lines]=(await r.text()).trim().split(/\r?\n/);
+ const fields=header.split(',');
+ return lines.map(line=>Object.fromEntries(line.split(',').map((x,i)=>[fields[i],fields[i]==='key'?x:Number(x)])));
+}
+csv('aud-01-timpi.csv').then(rows=>{
+ const cpu=el('cpu');
+ function draw(){
+  const data=rows.filter(r=>r.cpu===+cpu.value);
+  const runs=[...new Set(data.map(r=>r.key))].map(k=>data.filter(r=>r.key===k).sort((a,b)=>a.total-b.total)[1]);
+  const max=Math.max(...runs.map(r=>r.total));
+  el('times').innerHTML=runs.map(r=>'<div><div class="line"><b>S'+r.season+(r.slots===3?' · 3 sloturi':'')+'</b><strong>'+seconds(r.total)+'</strong></div>'+
+   '<div class="track"><i style="width:'+100*r.menu/max+'%"></i><i style="width:'+100*r.open/max+'%"></i></div>'+
+   '<div class="note">Meniu '+seconds(r.menu)+' · Reluare '+seconds(r.open)+'</div></div>').join('');
+  const delta=runs[3].total-runs[1].total;
+  el('compare').textContent='Cu trei sloturi ocupate, reluarea aceleiași cariere S16 durează cu '+seconds(Math.abs(delta))+(delta>=0?' mai mult.':' mai puțin.');
+ }
+ cpu.onchange=draw;draw();
+}).catch(()=>el('times').textContent='Timpi indisponibili. Consultă fișierul CSV.');
+csv('aud-01-rute.csv').then(rows=>{
+ const width=el('width');
+ function draw(){
+  const data=rows.filter(r=>r.width===+width.value);
+  el('count').textContent='În '+data.filter(r=>r.small>0).length+' din cele '+data.length+' ecrane există cel puțin un buton sub dimensiunea recomandată.';
+  el('screens').innerHTML=data.map(r=>'<tr><td>'+names[r.key]+'</td><td>'+r.buttons+'</td><td>'+r.small+'</td></tr>').join('');
+ }
+ width.onchange=draw;draw();
+}).catch(()=>el('count').textContent='Date indisponibile. Consultă fișierul CSV.');
+</script>
+</body></html>

@@ -1,3 +1,7 @@
+## AUD-01 · Test · documentație și verificări
+
+Am publicat [auditul de performanță și interfață](docs/aud-01.md), datele măsurate și scripturile de reproducere. Am introdus etapa de stabilizare înainte de evaluarea MF Store. Versiunea jocului, salvările și regulile sportive rămân cele din BAL-17b.
+
 ## BAL-17b · Test · r25.10.36-bal17b
 
 În carierele noi, [academiile cluburilor promovate](docs/bal-17b.md) pot atrage juniori mai buni. Divizia și nivelul academiei la recrutare influențează generația care vine. La retrogradare, baza se recalculează. Estimarea este disponibilă în Selecționata U20 și în comparația proiectelor. Jucătorii existenți își păstrează atributele. Carierele vechi păstrează regulile anterioare, inclusiv după import sau repornire.

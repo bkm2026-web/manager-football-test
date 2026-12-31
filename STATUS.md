@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## AUD-01 · Test · audit pe r25.10.36-bal17b
+
+[Auditul](docs/aud-01.md) acoperă 24 de probe de reluare și 36 de observații de interfață. [Raport interactiv](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html). Prioritatea OPT-01 este timpul până la lista carierelor cu mai multe sloturi ocupate. Verificarea Android pe hardware real rămâne deschisă.
+
 ## BAL-17b · Test · r25.10.36-bal17b
 
 [Recrutarea după promovare](docs/bal-17b.md) se aplică managerului și rivalilor din campionatul intern în cariere noi. [Raportul pe Test](https://bkm2026-web.github.io/manager-football-test/docs/recrutare-u20.html) compară opt țări și urmărește patru academii pe 16 sezoane. E nevoie de mai multe cariere per țară pentru a estima frecvența convocărilor.
