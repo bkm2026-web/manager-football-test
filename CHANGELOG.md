@@ -1,3 +1,7 @@
+## LOG-01 · Test · r25.10.36-log01
+
+[Locul meciului](docs/log-01.md) apare consecvent în Acasă, la pregătire, în calendar și în istoricul confruntărilor. Meciurile de cupă indică terenul neutru. În campionat se păstrează stadionul gazdei. Suma de la recrutare este etichetată „Buget transferuri”. Corecțiile de afișare se aplică și în carierele existente, fără schimbări de scoruri, economie sau format al salvării.
+
 ## OPT-03 · Test · r25.10.36-opt03
 
 [Export și recuperare](docs/opt-03.md). Jocul decomprimă o singură dată salvarea compactă la exportul copiei curente sau anterioare. La import folosește dimensiunea UTF-8 deja verificată. Se păstrează validarea copiei anterioare, confirmarea restaurării, limitele de import și formatul JSON. Carierele existente își păstrează istoricul și regulile sportive.

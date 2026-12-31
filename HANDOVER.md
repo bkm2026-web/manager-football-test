@@ -1,3 +1,7 @@
+## LOG-01 · Test
+
+[Reproducere și rezultate](docs/log-01.md). În `js/r23-manager-ui.js`, `fixtureLocation` alege eticheta după competiție. Păstrează ordinea echipelor pentru scor și lovituri de departajare. În LOG-02 folosește cazul S8, ziua 237, cu doi neînscriși și lista de Cupă blocată la 22/22. Distinge filtrul pe post deschis din analiza lotului de filtrul jucătorilor neînscriși.
+
 ## OPT-03 · Test
 
 [Reproducere](docs/opt-03.md). Păstrează verificarea integrală la exportul copiei anterioare și cazul separat al exportului brut dintr-un slot deteriorat. În S28 starea temporară a meniului a ocupat circa 42 MiB până la expirare în Node.js. La QA-01 repetă proba pe telefon cu trei cariere mari. În LOG-01 compară locul meciului, soldul, disponibilitatea jucătorilor și clasamentul la aceeași revizie a salvării.

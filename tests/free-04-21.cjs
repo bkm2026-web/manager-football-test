@@ -47,7 +47,11 @@ for(const en of [false,true]){
  const select={},dialog={style:{},setAttribute(){},querySelector:()=>select,showModal(){},close(){}};
  const doc={createElement:()=>dialog,body:{append(){}}};
  let action;
- const render=Function('C','tr','esc','document','current','commit','render',ui.split('\n').find(l=>l.startsWith('const button='))+ui.slice(ui.indexOf('function rivalryLabel'),ui.indexOf('function managerDesk'))+';return directDialog')(C,(a,b)=>en?b:a,String,doc,{state:s},a=>{action=a},()=>{});
+ const render=Function('C','tr','esc','document','current','commit','render',ui.split('\n').find(l=>l.startsWith('const button='))+ui.slice(ui.indexOf('function fixtureLocation('),ui.indexOf('function matchVenue('))+ui.slice(ui.indexOf('function rivalryLabel'),ui.indexOf('function managerDesk'))+';return directDialog')(C,(a,b)=>en?b:a,String,doc,{state:s},a=>{action=a},()=>{});
+ render({...s,results:sample.results,world:{...s.world,history:[{kind:'national',season:1,entrants:s.teams.slice(0,8),rounds:[sample.coaching.cupLog]}]}},opponent);
+ assert.ok(dialog.innerHTML.includes(en?'Cup · Neutral venue':'Cupă · Teren neutru'));
+ assert.ok(dialog.innerHTML.includes(en?'League · 1 · Home':'Campionat · 1 · Acasă'));
+ assert.ok(dialog.innerHTML.includes(en?'League · 2 · Away':'Campionat · 2 · Deplasare'));
  render(s,opponent);
  assert.ok(dialog.innerHTML.includes(en?'Set local rival':'Alege ca rival local'));
  select.onchange({target:{value:s.teams[1].id}});

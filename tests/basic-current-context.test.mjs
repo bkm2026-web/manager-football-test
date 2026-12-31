@@ -23,7 +23,7 @@ function ui(language='ro',view=store){
  const sandbox=vm.createContext({C,M,root:{MFWCalendar:B},store:view,language,calendarAll:false});
  vm.runInContext(`const lang=()=>language;const tr=(ro,en)=>lang()==='en'?en:ro;`+
   ['esc','role','button','notice','euroFormats','euro','cupName','sportingDateTag'].map(constantSource).join('\n')+'\n'+
-  'let paintReads=null;\n'+['readView','sportingDate','contextLink','briefingContext','briefingLink','playerIdentity','dashLink','growthTrainingAdvice','managerBriefing','calendarDeadlines','calendarPanel','managerInbox','scoutingReports'].map(functionSource).join('\n')+'\n'+
+  'let paintReads=null;\n'+['fixtureLocation','readView','sportingDate','contextLink','briefingContext','briefingLink','playerIdentity','dashLink','growthTrainingAdvice','managerBriefing','calendarDeadlines','calendarPanel','managerInbox','scoutingReports'].map(functionSource).join('\n')+'\n'+
   'globalThis.ui={sportingDate,contextLink,briefingContext,briefingLink,managerBriefing,calendarPanel,managerInbox,scoutingReports};',sandbox);
  return sandbox.ui;
 }
@@ -204,4 +204,32 @@ test('Player display removes generated suffixes only from player names',()=>{
  assert.equal(sandbox.shortPlayerName(players[2],players),'A. Pop');
  assert.equal(sandbox.nameIn({home:{players}},'home','b'),'Ilie Stan');
  assert.equal(JSON.stringify(players),before);
+});
+
+test('LOG-01 · the competition determines the venue, the side determines the score',()=>{
+ const fixture=(id,competition,home)=>({
+  id,competition,kind:competition==='league'?undefined:competition,day:1,seasonDay:1,status:'played',round:1,
+  fixture:home?{home:C.USER,away:'other'}:{home:'other',away:C.USER},
+  result:{h:3,a:1,...(competition==='league'?{}:{pen:{h:4,a:2},h:1,a:1,winner:home?C.USER:'other'})}
+ });
+ const fixtures=[fixture('a','national',true),fixture('b','international',false),fixture('c','league',true),fixture('d','league',false),
+  {id:'e',competition:'national',kind:'national',day:2,seasonDay:2,status:'scheduled'},
+  {id:'f',competition:'league',day:3,seasonDay:3,status:'scheduled',round:2}];
+ const state={teams:[{id:'other',name:'FC Test'}]};
+ const engine={USER:C.USER,calendar:()=>fixtures,calendarClock:()=>({day:1}),competitionRegion:()=>'',seasonNumber:()=>1};
+ for(const en of [false,true]){
+  const sandbox=vm.createContext({C:engine,tr:(ro,eng)=>en?eng:ro,competitionLabel:k=>k});
+  vm.runInContext(['fixtureLocation','cc4CupFixtureKey','cc4CupRoundMap','cc2OwnEvents'].map(functionSource).join('\n'),sandbox);
+  const rows=sandbox.cc2OwnEvents(state);
+  assert.equal(rows.length,6);
+  assert.ok(rows[0].label.endsWith(en?'Neutral venue':'Teren neutru'));
+  assert.ok(rows[1].label.endsWith(en?'Neutral venue':'Teren neutru'));
+  assert.ok(rows[0].pen.endsWith('4–2'));
+  assert.ok(rows[1].pen.endsWith('2–4'));
+  assert.ok(rows[2].label.endsWith(en?'Home':'Acasă'));
+  assert.ok(rows[3].label.endsWith(en?'Away':'Deplasare'));
+  assert.equal(rows[2].score,'3–1');
+  assert.equal(rows[3].score,'1–3');
+  for(const row of rows.slice(4))assert.doesNotMatch(row.label,/Acasă|Home|Away|Deplasare|Teren neutru|Neutral venue/);
+ }
 });

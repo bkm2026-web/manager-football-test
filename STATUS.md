@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## LOG-01 · Test · r25.10.36-log01
+
+[Locul meciului, soldul, disponibilitatea și clasamentul](docs/log-01.md) au fost verificate pe carierele S8 și S28. Urmează LOG-02 pentru indicarea acțiunilor disponibile, a motivului blocării și a termenului în Priorități.
+
 ## OPT-03 · Test · r25.10.36-opt03
 
 [Raportul salvărilor](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#opt-03) compară șase stări din trei cariere. Exportul din slotul compact în S28 a folosit un maxim median de 138 MiB față de 170 MiB în OPT-02, în procese Node.js separate. [Verificări și limite](docs/opt-03.md). Urmează LOG-01 pentru concordanța informațiilor între ecrane.

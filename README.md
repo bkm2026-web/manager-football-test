@@ -1,5 +1,11 @@
 # Manager Football World · Test
 
+## LOG-01 · Locul meciului
+
+[Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-log01) · [Compară informațiile înainte și după meci](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#log-01) · [Verificări](docs/log-01.md)
+
+În Cupă vezi „Teren neutru” indiferent de ordinea echipelor. În campionat vezi dacă joci acasă sau în deplasare și pe ce stadion.
+
 ## OPT-03 · Export și recuperare
 
 [Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-opt03) · [Compară dimensiunile salvărilor](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#opt-03) · [Metodă și rezultate](docs/opt-03.md)

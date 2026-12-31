@@ -48,10 +48,20 @@ footer{padding-block:16px 36px;border-top:1px solid var(--line)}
 <body>
 <header>
 <nav><strong>MFW</strong><a href="../">Deschide jocul de Test →</a></nav>
-<div class="hero"><small>AUD-01 · Test · OPT-03</small><h1>Auditul carierei</h1>
+<div class="hero"><small>AUD-01 · Test · LOG-01</small><h1>Auditul carierei</h1>
 <p>Unde aștepți cel mai mult, ce informații se contrazic și ce acțiuni sunt greu de folosit pe telefon.</p></div>
 </header>
 <main>
+<section id="log-01"><article>
+<div class="line"><div><small>LOG-01 · Verificări</small><h2>Unde se joacă meciul?</h2></div>
+<label>Momentul carierei<select id="check-match">
+<option value="0">S8 · Înainte de semifinală</option><option value="1">S8 · După semifinală</option>
+<option value="2">S28 · Înainte de etapa 1</option><option value="3">S28 · După etapa 1</option>
+<option value="4">S28 · Înainte de etapa 2</option></select></label></div>
+<p id="check-venue" aria-live="polite"></p>
+<table><thead><tr><th>Verificare</th><th>Valoare în joc</th></tr></thead><tbody id="check-values"></tbody></table>
+<p class="note">Două cariere de test. Am comparat ecranul principal cu meciul, calendarul, clasamentul, lotul și finanțele la aceeași dată din fiecare salvare. Clasamentul se referă la campionat.</p>
+</article></section>
 <section id="opt-03"><article>
 <div class="line"><div><small>OPT-03 · Salvări</small><h2>Cât ocupă o carieră?</h2></div>
 <label>Schimbare de sezon<select id="save-season"><option value="8">8 → 9</option><option value="16">16 → 17</option><option value="28" selected>28 → 29</option></select></label></div>
@@ -103,7 +113,7 @@ footer{padding-block:16px 36px;border-top:1px solid var(--line)}
 <section>
 <small>02 · Deciziile managerului</small><h2>Ce trebuie clarificat</h2>
 <div class="cards">
-<article><small>Meci</small><h3>Unde se joacă semifinala?</h3><p>Pe ecranul principal apare „Cupa Națională · Acasă” și imediat sub ea „Teren neutru”. Pregătirea meciului confirmă terenul neutru. Toate ecranele trebuie să folosească aceeași locație.</p></article>
+<article><small>Meci</small><h3>Unde se joacă semifinala?</h3><p>În LOG-01, semifinala apare pe teren neutru. Ordinea de pe tabelă stabilește cum se citește scorul. În campionat, prima echipă joacă acasă.</p></article>
 <article><small>Lot</small><h3>Pot înscrie jucătorii acum?</h3><p>Vezi doi neînscriși la Priorități. Lista Cupei are deja 22 din 22 de locuri ocupate și este blocată. Propunem să afișăm motivul și următoarea ocazie de modificare direct în alertă.</p></article>
 <article><small>Clasament</small><h3>Ce înseamnă „V 132/200”?</h3><p>Sunt 132 de victorii acumulate în carieră, iar 200 este următorul reper personal. Propunem să mutăm reperul în Palmares, separat de obiectivul de clasament.</p></article>
 <article><small>Finanțe</small><h3>Care este soldul?</h3><p>Soldul de 25.425 EUR coincide în cele trei locuri verificate. După încasări de 1.904 EUR și plăți de 2.308 EUR, estimarea este 25.021 EUR. Recomandăm un singur sold la vedere și calculele la cerere.</p></article>
@@ -115,7 +125,7 @@ footer{padding-block:16px 36px;border-top:1px solid var(--line)}
 <table><thead><tr><th>Ecran</th><th>Butoane</th><th>Sub 44 px</th></tr></thead><tbody id="screens"></tbody></table>
 <p class="note">Am numărat butoanele active cu lățimea sau înălțimea sub 44 px. Antetul se repetă. Măsurarea semnalează zone de verificat, iar spațiul efectiv de atingere poate depăși dreptunghiul butonului.</p>
 </article></section>
-<section><small>Următorul pas · LOG-01</small><h2>Aceeași informație în toate ecranele</h2><p>Vom compara locul de disputare a meciului, soldul, disponibilitatea jucătorilor și clasamentul.</p></section>
+<section><small>Următorul pas · LOG-02</small><h2>Când pot rezolva o prioritate?</h2><p>Vom arăta în alertă ce poți face, motivul unui blocaj și următoarea ocazie de a interveni.</p></section>
 </main>
 <footer><a href="https://github.com/bkm2026-web/manager-football-test/blob/Test/docs/aud-01.md">Metodă și plan de lucru</a><a href="aud-01-rute.csv">Date despre ecrane · CSV</a><a href="aud-01-timpi.csv">Timpi · CSV</a></footer>
 <script>
@@ -130,6 +140,20 @@ async function csv(file){
  const fields=header.split(',');
  return lines.map(line=>Object.fromEntries(line.split(',').map((x,i)=>[fields[i],['key','phase'].includes(fields[i])?x:Number(x)])));
 }
+const checkpoints=[
+ ['Cupa Națională · Teren neutru','Înainte de meci','1/20 · 57 pct','22/24','25.425 EUR'],
+ ['Cupa Națională · Teren neutru','4–1','1/20 · 57 pct','22/24','26.751 EUR'],
+ ['Campionat · Acasă · BAL QA Arena','Înainte de meci','—/20 · 0 pct','22/22','29.258 EUR'],
+ ['Campionat · Acasă · BAL QA Arena','4–2','2/20 · 3 pct','21/22','30.982 EUR'],
+ ['Campionat · Deplasare · Fundata Arena','Înainte de meci','2/20 · 3 pct','22/23','9.232 EUR']
+];
+function showCheckpoint(){
+ const [venue,...values]=checkpoints[el('check-match').selectedIndex];
+ el('check-venue').textContent=venue;
+ el('check-values').innerHTML=['Scor','Clasament','Disponibili','Sold'].map((key,i)=>'<tr><td>'+key+'</td><td><b>'+values[i]+'</b></td></tr>').join('');
+}
+el('check-match').addEventListener('change',showCheckpoint);
+showCheckpoint();
 csv('opt-03-memorie.csv').then(rows=>{
  const season=el('save-season');
  const mb=n=>(n/1e6).toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2})+' MB';

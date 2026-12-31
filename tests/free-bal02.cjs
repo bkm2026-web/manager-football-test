@@ -21,6 +21,7 @@ function dialog(language){
   ${slice('const esc=v=>','const role=r=>')}
   ${slice('const optLabel=', 'const countryLabel=')}
   ${slice('const button=(action,','const notice=')}
+  ${slice('function fixtureLocation(', 'function matchVenue(')}
   ${slice('function ax02OpponentContext(', 'function ax02Readiness(')}
   return {scout,ax02Proposal,apply:async(s,b,commit)=>{
     const current={state:s},tab='match',a='ax02-apply';
