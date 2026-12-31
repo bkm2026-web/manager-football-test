@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-17 · Test · r25.10.36-bal17
+
+[Selecționata U20](docs/bal-17.md) este disponibilă în Palmares și în Promovări pentru carierele cu academii U20. [Comparația pe opt țări](https://bkm2026-web.github.io/manager-football-test/docs/academii.html) urmărește două variante de dezvoltare. Convocările sunt simulări la cerere. Naționalele de seniori și convocările oficiale rămân în afara calendarului curent.
+
 ## BAL-16 · Test · r25.10.36-bal16
 
 [Venituri internaționale](docs/bal-16.md) este disponibil în Finanțe și în Palmares. Cele 24 de cariere de referință au adus 252.588 € din biletele la 153 de meciuri internaționale acasă. [Compară dezvoltarea cluburilor în opt țări](https://bkm2026-web.github.io/manager-football-test/docs/finantare-cupe.html). Urmează BAL-17.

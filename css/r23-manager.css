@@ -2179,3 +2179,10 @@ dialog.mfw-rivals::backdrop{background:#010e0bc9}
 .mfw-ledger-title{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-shrink:0}
 #r23-panel .mfw-ledger-title .r23-btn{font-size:.82rem!important;line-height:1.15;min-height:36px;padding:4px 8px!important;white-space:normal}
 .mfw-cup-income p{overflow-wrap:anywhere}
+
+.mfw-u20{overflow-wrap:anywhere}
+.mfw-u20 section strong,.mfw-u20 [data-u20-result] strong{color:#ffda82}
+.mfw-u20-player{padding:7px 0;border-bottom:1px solid #335349}
+.mfw-u20-player[data-homegrown] b{color:#ffda82}
+.mfw-u20 [data-u20-play]{width:100%;background:#ffda82;color:#10271e}
+.mfw-u20 [data-u20-result]:not(:empty){padding:12px 0;font-size:18px;text-align:center}

@@ -1,3 +1,7 @@
+## BAL-17 · Test
+
+`js/mfw-academy-selection.js` citește loturile și promovările. [Regenerarea raportului](docs/bal-17.md) produce și loturile de referință pentru amicale în `js/mfw-u20-references.js`. Dacă se schimbă loturile, regenerează PWA. Pentru o competiție oficială ar mai trebui definite eligibilitatea internațională, calendarul și istoricul convocărilor.
+
 ## BAL-16 · Test
 
 Modulul `js/mfw-cup-income.js` citește registrul și păstrează participările fără încasări din istoricul clubului. [Raportul](docs/bal-16.md) combină arhivele BAL-13 cu simulările pereche din `npm run bal:cup-economy`. Nu există premiu separat pentru trofeele externe. O eventuală schimbare cere verificări și la cluburile AI. BAL-17 va urmări academiile și convocările.
