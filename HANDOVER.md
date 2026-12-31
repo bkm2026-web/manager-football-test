@@ -1,3 +1,7 @@
+## OPT-01 · Test
+
+[Reproducere și limite](docs/opt-01.md). `menuPreviews` păstrează în filă doar datele pentru cardurile meniului. Protejează calea alternativă când Web Crypto sau stocarea sunt indisponibile. `inspectForHome` și `openLocal` pregătesc prima afișare după validare. Pentru OPT-02 păstrează probele S8, S16, S28 și trei sloturi. Măsoară separat timpul de simulare față de scrierea în IndexedDB.
+
 ## AUD-01 · Test
 
 Pentru OPT-01, pornește de la [probele de reluare](docs/aud-01.md) și repetă cele patru scenarii cu aceleași fișiere. Verifică separat costul listei în `summaryList` și al deschiderii în `inspect`. Protejează sloturile deteriorate, schimbarea limbii și scrierile din altă filă. Comenzile și limitele măsurătorilor sunt în raport. Capturile și exporturile rămân în afara Git.

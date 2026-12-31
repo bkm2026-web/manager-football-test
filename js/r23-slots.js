@@ -112,5 +112,85 @@ function summaryList(adapter,variant,project){
     const summary=Object.freeze({...project(state)});cache.set(id,{raw,variant,project,summary});return {id,status:'occupied',summary:{...summary}};
   });
 }
-return Object.freeze({ids,key,forSlot,list,summaryList,decode,portable,info,usage,describeCopy,readImportFile,isCompact:Z.isCompact,MAX_IMPORT_BYTES:MAX_FILE_BYTES,MAX_PORTABLE_BYTES,MAX_COMPACT_FILE_BYTES,MAX_LEGACY_IMPORT_BYTES});
+// OPT-01. Small display-only hints for a reload in this tab. The confirmed
+// record and its backup are never written here. Hints never supply game state.
+function menuPreviews(adapter,env,project,accept,release,inspect){
+ // On a cache miss the first full validation can also serve the next open.
+ // Transfer ownership only once, for identical bytes, with a short lifetime.
+ let pending=null,timer;
+ function discard(){
+  pending=null;
+  if(timer!==undefined){env.clearTimeout(timer);timer=undefined;}
+ }
+ function take(id){
+  const found=pending;
+  discard();
+  if(found?.id!==id)return null;
+  try{return read(id)===found.raw?found:null;}catch{return null;}
+ }
+ const hints=new Map();
+ const storageKey=id=>'mfw.menu.preview.v1.'+id;
+ const read=id=>adapter.getItem(key(id));
+ const forget=id=>{
+  if(pending?.id===id)discard();
+  hints.delete(id);
+  try{env.sessionStorage.removeItem(storageKey(id));}catch{}
+ };
+ async function signature(raw,metadata){
+  // Avoid flattening a multi-megabyte string with a UTF-16 metadata prefix.
+  const encoder=new TextEncoder(),head=encoder.encode(metadata+'\n');
+  const bytes=await new Blob([head,raw]).arrayBuffer();
+  const digest=await env.crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+ }
+ async function remember(id,raw,variant,summary){
+  try{
+   if(typeof raw!=='string'||!accept(summary)||read(id)!==raw)return;
+   const hint={raw,variant,summary:{...summary}};
+   hints.set(id,hint);
+   const metadata=JSON.stringify({id,release,variant,summary});
+   if(metadata.length>4096||!env.crypto?.subtle)return;
+   const digest=await signature(raw,metadata);
+   if(hints.get(id)===hint&&read(id)===raw)
+    env.sessionStorage.setItem(storageKey(id),JSON.stringify({metadata,digest}));
+  }catch{} // Storage restriction, quota or crypto failure only loses the hint.
+ }
+ async function warm(variant){
+  for(const id of ids){
+   try{
+    const raw=read(id);
+    if(raw===null){forget(id);continue;}
+    const stored=env.sessionStorage.getItem(storageKey(id));
+    if(!stored)continue;
+    if(stored.length>10000){forget(id);continue;}
+    const {metadata,digest}=JSON.parse(stored);
+    const item=JSON.parse(metadata);
+    if(item.id!==id||item.release!==release||item.variant!==variant||
+       !accept(item.summary)||await signature(raw,metadata)!==digest){forget(id);continue;}
+    if(read(id)===raw)hints.set(id,{raw,variant,summary:item.summary});
+   }catch{forget(id);}
+  }
+ }
+ function list(variant){
+  return ids.map(id=>{
+   let raw;
+   try{raw=read(id);}catch{forget(id);return {id,status:'unavailable',summary:null};}
+   if(raw===null){forget(id);return {id,status:'empty',summary:null};}
+   const hint=hints.get(id);
+   if(hint?.raw===raw&&hint.variant===variant)return {id,status:'occupied',summary:{...hint.summary}};
+   forget(id);
+   const info=inspect(id);
+   if(!info.state||info.raw!==raw)return {id,status:info.state?'unavailable':info.status,summary:null};
+   const summary=project(info.state);
+   if(!pending&&env.setTimeout&&env.clearTimeout){
+    pending=info;
+    timer=env.setTimeout(discard,15000);
+   }
+   void remember(id,raw,variant,summary);
+   return {id,status:'occupied',summary};
+  });
+ }
+ return Object.freeze({warm,list,remember,take});
+}
+return Object.freeze({ids,key,forSlot,list,summaryList,menuPreviews,decode,portable,info,usage,describeCopy,readImportFile,isCompact:Z.isCompact,MAX_IMPORT_BYTES:MAX_FILE_BYTES,MAX_PORTABLE_BYTES,MAX_COMPACT_FILE_BYTES,MAX_LEGACY_IMPORT_BYTES});
 });

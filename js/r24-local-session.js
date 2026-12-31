@@ -44,9 +44,16 @@ function forSlot(adapter,id,{autoAdvanced=false,currentRules=false}={}){
     }
     return commitIntent(expectedRaw,i,state,step);
   }
+  function inspectForHome(){
+    try{
+      const raw=store.raw();
+      if(typeof raw==='string')return {id,status:'occupied',raw,...K.openLocal(S.portable(raw),worldId,context)};
+    }catch{} // Preserve existing recovery and older editions' inspection path.
+    return store.inspect();
+  }
   function view(state,name,params={}){return K.query(state,{...params,worldId,view:name},context);}
   function snapshotView(state){const reader=K.snapshotReader(state,context);return (name,params={})=>reader({...params,worldId,view:name});}
-  return Object.freeze({...store,worldId,context,submit,apply,view,snapshotView,
+  return Object.freeze({...store,worldId,context,inspectForHome,submit,apply,view,snapshotView,
     readView(name){const {state}=store.read();if(!state)throw Error('state');return view(state,name);},
     commit:reset(store.commit),restore:reset(store.restore),restart:reset((expected,advancedDefaults)=>store.restart(expected,advancedDefaults,currentRules)),reencode:reset(store.reencode),remove:reset(store.remove)});
 }

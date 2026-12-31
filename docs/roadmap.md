@@ -2,7 +2,7 @@
 
 ## Stabilizare după BAL-17b
 
-[AUD-01](aud-01.md) introduce verificări de performanță, navigare și integritate. [Raport interactiv](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html). În [planul de stabilizare](mfw-rpg-roadmap.md#stabilizare-înainte-de-dev-09), OPT-01 începe cu lista de cariere și reluarea jocului. Evaluarea MF Store urmează după verificările de regresie.
+[AUD-01](aud-01.md) introduce verificări de performanță, navigare și integritate. [Raport interactiv](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html). În [planul de stabilizare](mfw-rpg-roadmap.md#stabilizare-înainte-de-dev-09), [OPT-01](opt-01.md) reduce timpul de deschidere a carierei. Urmează OPT-02 pentru simularea meciurilor și a sezoanelor. Evaluarea MF Store urmează după verificările de regresie.
 
 ## Direcția curentă · MFW RPG · Football Dynasty
 

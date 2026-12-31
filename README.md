@@ -1,5 +1,11 @@
 # Manager Football World · Test
 
+## OPT-01 · Deschiderea carierei
+
+[Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-opt01) · [Compară timpii](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#opt-01) · [Metodă și compatibilitate](docs/opt-01.md)
+
+În aceeași filă, meniul poate refolosi rezumatele carierelor. În testul cu procesor încetinit, reluarea sezonului 16 a durat 2,47 s cu un slot și 2,74 s cu trei sloturi ocupate. Timpii variază în funcție de dispozitiv și de istoricul carierei.
+
 ## AUD-01 · Stabilizarea jocului
 
 [Raport interactiv](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html) · [Metodă și priorități](docs/aud-01.md) · [Planul de lucru](docs/mfw-rpg-roadmap.md#stabilizare-înainte-de-dev-09)

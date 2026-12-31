@@ -187,6 +187,15 @@ function briefing(s){
 }
 // Public and owner read models contain no live opponent plan or RNG. The old local
 // presentation still has the full save for its legacy match/detail components.
+// OPT-01. Only a fresh, fully validated local save can produce the first
+// briefing here. No caller-supplied state or reusable validation capability.
+function openLocal(text,worldId,context){
+ const state=C.unpack(text);
+ owner(state,worldId,context);
+ const initial=state.basicEdition&&!state.coaching&&!['live','half','report'].includes(state.phase)
+  ?queryValidated(state,{worldId,view:'briefing'},context):null;
+ return {state,initial};
+}
 function query(s,request,context){C.validate(s);return queryValidated(s,request,context);}
 // One owned snapshot for a synchronous group of reads. Never expose the
 // snapshot itself; every result is detached and authority checked as before.
@@ -213,5 +222,5 @@ function queryValidated(s,request,context){
   }
   return clone({worldId,revision:s.rev,rulesetVersion:s.registrationBasic?'r24.7d4-registration':s.managementBasic?'r24.7d-management':s.clubBasic?'r24.6-basic':s.competitionBasic?'r24.5-basic':s.marketBasic?'r24.4-basic':s.squad?'r24.3b-basic':s.finance?'r24.3a-basic':s.basic?'r24.2b-basic':'r24.1-legacy',...value});
 }
-return Object.freeze({RULES,PROTOCOL,FOUNDER,domains,commandDomain,ref,authority,legacyAuthority,clock,intent,fingerprint,execute,executeCurrent,executeSimulation,query,snapshotReader});
+return Object.freeze({RULES,PROTOCOL,FOUNDER,domains,commandDomain,ref,authority,legacyAuthority,clock,intent,fingerprint,execute,executeCurrent,executeSimulation,query,snapshotReader,openLocal});
 });

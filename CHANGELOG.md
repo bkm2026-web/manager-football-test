@@ -1,3 +1,7 @@
+## OPT-01 · Test · r25.10.36-opt01
+
+[Meniul și reluarea carierei](docs/opt-01.md) refolosesc date deja verificate. În aceeași filă, cardurile pot fi reconstruite din rezumate temporare păstrate în `sessionStorage`. Dacă acestea lipsesc, jocul citește salvările ca înainte. Funcționează și pentru carierele existente, fără conversie sau modificări ale regulilor sportive.
+
 ## AUD-01 · Test · documentație și verificări
 
 Am publicat [auditul de performanță și interfață](docs/aud-01.md), datele măsurate și scripturile de reproducere. Am introdus etapa de stabilizare înainte de evaluarea MF Store. Versiunea jocului, salvările și regulile sportive rămân cele din BAL-17b.
