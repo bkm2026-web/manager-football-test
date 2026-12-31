@@ -1,5 +1,9 @@
 # Manager Football World · Test
 
+## BAL-17b · Academia după promovare
+
+Într-o carieră nouă pe [Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal17b), deschide **Club → Palmares → Selecționata U20 → Generația următoare**. Vezi câte locuri estimează stafful și cum influențează divizia și investițiile baza de recrutare. [Compară sezoanele în opt țări](https://bkm2026-web.github.io/manager-football-test/docs/recrutare-u20.html) · [Metodă și rezultate](docs/bal-17b.md).
+
 ## BAL-17 · Selecționata U20
 
 În [jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal17), deschide **Club → Palmares → Selecționata U20**. Vezi cine s-ar califica astăzi, ce junior este cel mai aproape de lot și cum ar juca selecționata împotriva unui adversar de referință. [Compară academiile](https://bkm2026-web.github.io/manager-football-test/docs/academii.html) · [Metodă și rezultate](docs/bal-17.md).

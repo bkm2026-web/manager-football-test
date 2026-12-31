@@ -1,3 +1,7 @@
+## BAL-17b · Test
+
+`academyPathVersion: 1` activează `academyRecruitment` la crearea carierei. `academyFill` și `youthFillAI` folosesc aceeași regulă pentru locurile libere. La repornire se păstrează opțiunea originală. [Comenzile de reproducere](docs/bal-17b.md) folosesc separat datele BAL-17, comparația cu noul motor și carierele de 16 sezoane. Loturile de referință din amicale rămân cele publicate în BAL-17.
+
 ## BAL-17 · Test
 
 `js/mfw-academy-selection.js` citește loturile și promovările. [Regenerarea raportului](docs/bal-17.md) produce și loturile de referință pentru amicale în `js/mfw-u20-references.js`. Dacă se schimbă loturile, regenerează PWA. Pentru o competiție oficială ar mai trebui definite eligibilitatea internațională, calendarul și istoricul convocărilor.

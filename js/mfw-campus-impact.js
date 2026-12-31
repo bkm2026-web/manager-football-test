@@ -27,7 +27,7 @@ function compare(s,v){
   if(pending)item.progress=Math.min(100,Math.max(0,Math.floor(100*(v.advanced.day-pending.day)/Math.max(1,pending.dueDay-pending.day))));
   if(key==='academy'){
    const youth=C.academy(s);
-   return {...item,intake:C.academyIntake(s),juniors:youth.players.length,graduates:names(players.filter(p=>youth.promotions.some(g=>g.id===p.id)))};
+   return {...item,recruitment:C.academyRecruitment(s),intake:C.academyIntake(s),juniors:youth.players.length,graduates:names(players.filter(p=>youth.promotions.some(g=>g.id===p.id)))};
   }
   if(key==='training'){
    const eligible=players.filter(p=>{
@@ -76,12 +76,14 @@ function mount(host,rows,initial,{tr,esc,euro,tierText,open}){
  const metric=(label,format,r)=>`<div class="dev03-metric"><small>${esc(label)}</small><b>${esc(format(r.current))}${r.next?' <span>→ '+esc(format(r.next))+'</span>':''}</b></div>`;
  function facts(r){
   if(r.key==='academy'){
-   const intake=r.intake;
+   const intake=r.intake,path=r.recruitment;
+   const boost=path&&path.boost?' '+tr('Bază de recrutare în D','Recruitment base in D')+path.tier+' · '+(path.base+path.boost)+
+    (r.next&&path.next!==null?' → '+(path.base+path.next):'')+'.':'';
    return [
     metric(tr('Bonus la potențial','Potential bonus'),x=>'+'+x.intakePotential,r)+
     (r.current.youthXP===null?metric(tr('Atribute la selecție','Intake attributes'),x=>'+'+x.attributes,r):metric(tr('Bonus U20 / meci','U20 bonus / match'),x=>'+'+x.youthXP+' XP',r)),
     tr('Juniori','Youth players')+' · '+r.juniors+(intake?'  ·  '+tr('Locuri estimate în S','Expected places in S')+intake.season+' · '+intake.places:''),
-    tr('Potențialul crește doar pentru juniorii noi, până la 95. Locurile estimate presupun că nu mai promovezi juniori.','Only new players receive the potential bonus, capped at 95. Expected places assume no more promotions.'),
+    tr('Potențialul crește doar pentru juniorii noi, până la 95. Locurile estimate presupun că nu mai promovezi juniori.','Only new players receive the potential bonus, capped at 95. Expected places assume no more promotions.')+boost,
     tr('Promovați din academie în lotul actual','Academy graduates in the squad')+' · '+names(r.graduates)
    ];
   }

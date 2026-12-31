@@ -5218,7 +5218,13 @@ function openAcademySelection(s){
    tr('Verifică planul de dezvoltare și minutele în Academie → Jucători.',
     'Review the development plan and minutes under Academy → Players.');
   const player=p=>'<p><b>'+name(p)+'</b> · '+role(p.role)+' · '+p.age+tr(' ani',' yrs')+' · OVR '+p.ovr+'</p>';
-  const report=C.academyReport(s);
+  const report=C.academyReport(s),path=C.academyRecruitment(s),intake=C.academyIntake(s);
+  const future=path&&intake?'<details data-academy-path><summary>'+tr('Generația următoare','Next intake')+'</summary>'+
+   '<p>S'+intake.season+' · '+tr('Locuri estimate','Expected places')+' · '+intake.places+'</p>'+
+   '<p>'+tr('Recrutare în D','Recruitment in D')+path.tier+' · '+tr('Bază','Base')+' '+path.base+' → <b>'+(path.base+path.boost)+'</b></p>'+
+   (path.next!==null&&path.next>path.boost?'<p>'+tr('Cu următorul nivel al academiei','With the next academy level')+' · '+(path.base+path.next)+'</p>':'')+
+   notice(tr('După promovare, academia poate atrage juniori mai buni. Nivelul academiei și divizia de la sosire contează. Valoarea fiecărui junior variază. Estimarea presupune că rămâi în aceeași divizie și nu mai promovezi juniori între timp.',
+    'After promotion the academy can attract stronger recruits. Academy level and division at intake matter. Individual ratings vary. This estimate assumes the same division and no further senior call-ups.'))+'</details>':'';
   const countries=cat.forCareer(s),refs=Object.keys(root.MFWU20References).filter(code=>code!==s.country);
   const label=code=>esc(countryLabel(countries.find(c=>c.code===code)));
   const summary=clubs.length?clubs.map(p=>player(p)+'<p>'+tr('Rol','Role')+' · '+(p.starter?tr('Titular','Starter'):tr('Rezervă','Substitute'))+'</p>').join(''):
@@ -5236,7 +5242,7 @@ function openAcademySelection(s){
    '<details><summary>'+tr('Cum se face selecția?','How does selection work?')+'</summary><p>'+explanation+'</p>'+
     '<p>'+data.total+' '+tr('jucători eligibili','eligible players')+'</p>'+
     Object.entries(data.cut).map(([k,v])=>'<p>'+role(k)+' · '+H.places[k]+tr(' locuri',' spots')+' · OVR ≥ '+v+'</p>').join('')+'</details>'+
-   '<details><summary>'+tr('Generațiile academiei','Academy generations')+'</summary>'+
+   future+'<details><summary>'+tr('Generațiile academiei','Academy generations')+'</summary>'+
     (report?'<p>'+tr('Investiții în academie','Academy investment')+' · '+euro(report.works)+'</p>':'')+
     (history.length?history.map(h=>'<div class="mfw-u20-player"><b>S'+h.season+'</b> · '+h.count+tr(' juniori',' youth players')+' · '+h.promoted+tr(' promovați',' promoted')+
      (h.best?'<p>'+tr('Cel mai mare progres','Most improved')+' · '+name(h.best)+' · +'+h.best.gains+tr(' la atribute',' attribute points')+'</p>':'')+'</div>').join(''):
@@ -5695,7 +5701,7 @@ function fr02CloudBridge(){
  return Object.freeze({list,read,restore,canReplace,replace,close});
 }
 entry.addEventListener('click',e=>{const b=e.target.closest('[data-r23-act]');if(!b)return;if(b.dataset.r23Act==='google-connect'){root.MFWCurrentGoogle?.open(b,fr02CloudBridge());return;}if(b.dataset.r23Act==='open')open(Number(b.dataset.r23Slot));else if(b.dataset.r23Act==='manage'){open(Number(b.dataset.r23ManageSlot),'manage');}});
-panel.addEventListener('submit',async e=>{if(e.target.id!=='r23-found')return;if(storageBusy){e.preventDefault();return;}e.preventDefault();e.stopPropagation();readFounder();try{if(loadFailed||current?.raw!==null)throw Error('conflict');assertWritable();const seed=root.crypto.getRandomValues(new Uint32Array(1))[0]||1;const s=C.createCurrent({...founder,identity:founderIdentity(),seed,inauguralWorldVersion:1,nationalBlockVersion:5,globalCapitalVersion:1,globalEconomyVersion:1,clubAppealVersion:1,tacticDepthVersion:1,balanceCD:1,tacticalContextVersion:1,pyramidVersion:1,leagueStrengthVersion:1,recruitmentVersion:1,retentionVersion:1,starterTalksVersion:1,promotionPlanVersion:1,basic:true,finance:true,squad:true,marketBasic:true,competitionBasic:true,clubBasic:true,balanceVersion:1,managementVersion:1,rosterVersion:1,termsVersion:1,registrationVersion:1,basicEdition:1,advancedDefaults:true});current=await durable(()=>store.commit(null,s));error='';tab='home';render();root.scrollTo(0,0);}catch(err){error=()=>errorLabel(err);render();}});
+panel.addEventListener('submit',async e=>{if(e.target.id!=='r23-found')return;if(storageBusy){e.preventDefault();return;}e.preventDefault();e.stopPropagation();readFounder();try{if(loadFailed||current?.raw!==null)throw Error('conflict');assertWritable();const seed=root.crypto.getRandomValues(new Uint32Array(1))[0]||1;const s=C.createCurrent({...founder,identity:founderIdentity(),seed,inauguralWorldVersion:1,nationalBlockVersion:5,globalCapitalVersion:1,globalEconomyVersion:1,clubAppealVersion:1,tacticDepthVersion:1,balanceCD:1,tacticalContextVersion:1,pyramidVersion:1,leagueStrengthVersion:1,recruitmentVersion:1,retentionVersion:1,starterTalksVersion:1,promotionPlanVersion:1,academyPathVersion:1,basic:true,finance:true,squad:true,marketBasic:true,competitionBasic:true,clubBasic:true,balanceVersion:1,managementVersion:1,rosterVersion:1,termsVersion:1,registrationVersion:1,basicEdition:1,advancedDefaults:true});current=await durable(()=>store.commit(null,s));error='';tab='home';render();root.scrollTo(0,0);}catch(err){error=()=>errorLabel(err);render();}});
 function setFounderStep(step){if(step==='colors')step='badge';if(!['identity','badge','kits'].includes(step))return;founderStep=step;const f=panel.querySelector('#r23-found');if(!f)return;f.dataset.step=step;for(const b of f.querySelectorAll('[data-r2411-step]'))b.setAttribute('aria-pressed',String(b.dataset.r2411Step===step));const fields=f.querySelector('.r2411-fields');if(fields)fields.scrollTop=0;}
 function setKitEditor(side){if(!['home','away'].includes(side))return;kitEditor=side;const f=panel.querySelector('#r23-found');if(!f)return;f.dataset.kit=side;for(const b of f.querySelectorAll('[data-r2411-kit]'))b.setAttribute('aria-pressed',String(b.dataset.r2411Kit===side));}
 panel.addEventListener('click',e=>{const step=e.target.closest('[data-r2411-step]'),kit=e.target.closest('[data-r2411-kit]');if(step)setFounderStep(step.dataset.r2411Step);if(kit)setKitEditor(kit.dataset.r2411Kit);});

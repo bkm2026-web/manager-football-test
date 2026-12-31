@@ -1,3 +1,7 @@
+## BAL-17b · Test · r25.10.36-bal17b
+
+În carierele noi, [academiile cluburilor promovate](docs/bal-17b.md) pot atrage juniori mai buni. Divizia și nivelul academiei la recrutare influențează generația care vine. La retrogradare, baza se recalculează. Estimarea este disponibilă în Selecționata U20 și în comparația proiectelor. Jucătorii existenți își păstrează atributele. Carierele vechi păstrează regulile anterioare, inclusiv după import sau repornire.
+
 ## BAL-17 · Test · r25.10.36-bal17
 
 [Selecționata U20](docs/bal-17.md) compară jucătorii formați în țară, arată pragurile pe post și progresul generațiilor clubului. Amicalul opțional folosește un lot de referință din simulările BAL-17. Funcționează offline. Calendarul oficial, energia, regulile de creștere și salvările rămân neschimbate.

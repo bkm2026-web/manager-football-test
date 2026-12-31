@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-17b · Test · r25.10.36-bal17b
+
+[Recrutarea după promovare](docs/bal-17b.md) se aplică managerului și rivalilor din campionatul intern în cariere noi. [Raportul pe Test](https://bkm2026-web.github.io/manager-football-test/docs/recrutare-u20.html) compară opt țări și urmărește patru academii pe 16 sezoane. E nevoie de mai multe cariere per țară pentru a estima frecvența convocărilor.
+
 ## BAL-17 · Test · r25.10.36-bal17
 
 [Selecționata U20](docs/bal-17.md) este disponibilă în Palmares și în Promovări pentru carierele cu academii U20. [Comparația pe opt țări](https://bkm2026-web.github.io/manager-football-test/docs/academii.html) urmărește două variante de dezvoltare. Convocările sunt simulări la cerere. Naționalele de seniori și convocările oficiale rămân în afara calendarului curent.
