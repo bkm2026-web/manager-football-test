@@ -1,3 +1,7 @@
+## OPT-02 · Test · r25.10.36-opt02
+
+[Simularea și salvarea](docs/opt-02.md) refolosesc în cadrul aceleiași verificări calculele de atractivitate pe sezon și caută investițiile după club. Verificarea transferurilor externe păstrează o listă limitată de loturi. Pentru carierele noi și existente se păstrează aceleași reguli, rezultate sportive și chei de salvare.
+
 ## OPT-01 · Test · r25.10.36-opt01
 
 [Meniul și reluarea carierei](docs/opt-01.md) refolosesc date deja verificate. În aceeași filă, cardurile pot fi reconstruite din rezumate temporare păstrate în `sessionStorage`. Dacă acestea lipsesc, jocul citește salvările ca înainte. Funcționează și pentru carierele existente, fără conversie sau modificări ale regulilor sportive.

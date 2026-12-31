@@ -1,5 +1,11 @@
 # Manager Football World · Test
 
+## OPT-02 · Simulare și salvare
+
+[Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-opt02) · [Compară sezoanele 8, 16 și 28](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#opt-02) · [Metodă și rezultate](docs/opt-02.md)
+
+Jocul verifică mai repede istoricul cluburilor după meciuri și la trecerea între sezoane. Poți continua aceeași carieră. Nu ai nimic de activat.
+
 ## OPT-01 · Deschiderea carierei
 
 [Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-opt01) · [Compară timpii](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#opt-01) · [Metodă și compatibilitate](docs/opt-01.md)

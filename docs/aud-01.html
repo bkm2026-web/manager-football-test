@@ -48,10 +48,22 @@ footer{padding-block:16px 36px;border-top:1px solid var(--line)}
 <body>
 <header>
 <nav><strong>MFW</strong><a href="../">Deschide jocul de Test →</a></nav>
-<div class="hero"><small>AUD-01 · Test · BAL-17b</small><h1>Auditul carierei</h1>
+<div class="hero"><small>AUD-01 · Test · OPT-02</small><h1>Auditul carierei</h1>
 <p>Unde aștepți cel mai mult, ce informații se contrazic și ce acțiuni sunt greu de folosit pe telefon.</p></div>
 </header>
 <main>
+<section id="opt-02"><article>
+<div class="line"><div><small>OPT-02 · Simulare</small><h2>Cât durează o etapă?</h2></div>
+<label>Carieră<select id="sim-season"><option value="8">Sezonul 8</option><option value="16">Sezonul 16</option><option value="28" selected>Sezonul 28</option></select></label></div>
+<p id="sim-context" class="note"></p>
+<table><thead><tr><th>Acțiune</th><th>Înainte</th><th>Acum</th><th>Reducere</th></tr></thead><tbody id="sim-results"></tbody></table>
+<p id="sim-lead" aria-live="polite"></p>
+<p>Am verificat atât rezultatul sportiv, cât și salvarea completă. În toate cele nouă situații, conținutul a rămas identic pentru aceleași decizii.</p>
+<details><summary>Ce includ timpii?</summary>
+<p>Mediana din trei probe în Node.js. Acțiunile includ citirea și scrierea în memorie. Am cronometrat separat pregătirea salvării de după meci. Nu aduna acest timp la durata meciului. Afișarea și scrierea pe dispozitiv pot prelungi așteptarea.</p>
+<div id="sim-runs"></div>
+<a href="opt-02-timpi.csv">Descarcă cele 54 de probe · CSV</a></details>
+</article></section>
 <section id="opt-01"><article>
 <div class="line"><div><small>OPT-01 · Rezultate pe Test</small><h2>Cu cât se deschide mai repede?</h2></div>
 <label>Profil de comparație<select id="speed"><option value="4">Încetinit de 4 ori</option><option value="1">Viteză normală</option></select></label></div>
@@ -90,7 +102,7 @@ footer{padding-block:16px 36px;border-top:1px solid var(--line)}
 <table><thead><tr><th>Ecran</th><th>Butoane</th><th>Sub 44 px</th></tr></thead><tbody id="screens"></tbody></table>
 <p class="note">Am numărat butoanele active cu lățimea sau înălțimea sub 44 px. Antetul se repetă. Măsurarea semnalează zone de verificat, iar spațiul efectiv de atingere poate depăși dreptunghiul butonului.</p>
 </article></section>
-<section><small>Următorul pas · OPT-02</small><h2>Simularea meciurilor și a sezoanelor</h2><p>Vom măsura separat schimbarea zilei, meciul, salvarea și trecerea la sezonul următor. Vom compara aceleași decizii și rezultate sportive înainte și după optimizare.</p></section>
+<section><small>Următorul pas · OPT-03</small><h2>Memoria și recuperarea carierei</h2><p>Vom urmări creșterea arhivelor și vom verifica exportul, importul și recuperarea salvărilor.</p></section>
 </main>
 <footer><a href="https://github.com/bkm2026-web/manager-football-test/blob/Test/docs/aud-01.md">Metodă și plan de lucru</a><a href="aud-01-rute.csv">Date despre ecrane · CSV</a><a href="aud-01-timpi.csv">Timpi · CSV</a></footer>
 <script>
@@ -105,6 +117,27 @@ async function csv(file){
  const fields=header.split(',');
  return lines.map(line=>Object.fromEntries(line.split(',').map((x,i)=>[fields[i],['key','phase'].includes(fields[i])?x:Number(x)])));
 }
+csv('opt-02-timpi.csv').then(rows=>{
+ const season=el('sim-season');
+ function draw(){
+  const data=rows.filter(r=>r.season===Number(season.value));
+  const game=data.find(r=>r.key.endsWith('kickoff')).key;
+  const cup=game==='cup-kickoff';
+  el('sim-context').textContent=(cup?'Cupa Națională':'Campionat')+' · timpi în milisecunde · Node.js';
+  const actions=[['Meci',game,'apply'],['În calendar',cup?'cup-next':'next','apply'],['Salvare',game,'pack'],['Sezon nou','season','apply']];
+  const runs=actions.map(([name,key,metric])=>{
+   const times=phase=>data.filter(r=>r.key===key&&r.phase===phase).map(r=>r[metric]);
+   const median=a=>a.slice().sort((x,y)=>x-y)[1];
+   const before=times('before'),after=times('post');
+   return {name,before,after,start:median(before),end:median(after)};
+  });
+  el('sim-results').innerHTML=runs.map(r=>'<tr><td>'+r.name+'</td><td>'+r.start+'</td><td><b>'+r.end+'</b></td><td>'+Math.round((1-r.end/r.start)*100)+'%</td></tr>').join('');
+  const largest=runs.reduce((a,b)=>a.start-a.end>b.start-b.end?a:b);
+  el('sim-lead').textContent='În sezonul '+season.value+', cea mai mare economie de timp este la „'+largest.name+'” · '+seconds(largest.start-largest.end)+'.';
+  el('sim-runs').innerHTML=runs.map(r=>'<p><b>'+r.name+'</b><br>Înainte · '+r.before.join(' / ')+' ms<br>Acum · '+r.after.join(' / ')+' ms</p>').join('');
+ }
+ season.onchange=draw;draw();
+}).catch(()=>el('sim-lead').textContent='Timpi indisponibili. Consultă fișierul CSV.');
 csv('opt-01-timpi.csv').then(rows=>{
  const speed=el('speed');
  function draw(){

@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## OPT-02 · Test · r25.10.36-opt02
+
+[54 de probe](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#opt-02) pe trei cariere. Cele nouă scenarii au produs salvări identice cu versiunea 1011b60. [Metoda și limitele măsurătorilor](docs/opt-02.md). Urmează OPT-03 pentru memorie și recuperare.
+
 ## OPT-01 · Test · r25.10.36-opt01
 
 [Deschiderea carierei](docs/opt-01.md) a atins ținta de 2,5 s la mediană pentru S16 cu un slot pe profilul încetinit. O probă a depășit pragul, iar S28 a durat 4,78 s la mediană. [Compară timpii](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#opt-01). Urmează OPT-02 pentru simulare. Măsurătorile pe Android real rămân deschise.

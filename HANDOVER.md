@@ -1,3 +1,7 @@
+## OPT-02 · Test
+
+[Reproducere](docs/opt-02.md). În `r24-market.js`, datele pentru verificarea conturilor trăiesc doar în apelul `validate`. Atractivitatea se reia la schimbarea anului și proiecțiile se golesc la fiecare plată. Păstrează ordinea investițiilor și limita de timp din `r24-club.js`. În OPT-03 măsoară memoria și cu mai mult de 256 de cluburi tranzacționate. Verifică exportul, importul și recuperarea pe stările de dinainte și după `season`.
+
 ## OPT-01 · Test
 
 [Reproducere și limite](docs/opt-01.md). `menuPreviews` păstrează în filă doar datele pentru cardurile meniului. Protejează calea alternativă când Web Crypto sau stocarea sunt indisponibile. `inspectForHome` și `openLocal` pregătesc prima afișare după validare. Pentru OPT-02 păstrează probele S8, S16, S28 și trei sloturi. Măsoară separat timpul de simulare față de scrierea în IndexedDB.

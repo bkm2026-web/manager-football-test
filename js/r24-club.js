@@ -516,9 +516,10 @@ const group=k=>staffTargets.includes(k)?'staff':'facility';
 const projectDays=(k,l)=>group(k)==='staff'?14+7*l[k]:21+7*l[k];
 const advancedMedical=(k,to,s)=>k==='medical'&&to===5&&B.medicalPolicy(s);
 // Appointed managers share the club price table and recurring costs.
-function campusLevels(s,id,through=Infinity){
+function campusLevels(s,id,through=Infinity,eventsByClub){
+ const events=eventsByClub?eventsByClub.get(id)??[]:s.marketBasic?.campusEvents??[];
  const levels={coach:0,training:1};
- for(const e of s.marketBasic?.campusEvents||[])
+ for(const e of events)
   if(e.club===id&&e.day<=through&&e.target!=='academy')levels[e.target]=e.to;
  return levels;
 }
@@ -528,8 +529,8 @@ function campusQuote(s,target,from){
  return {target,from,to,cost:to?upgradeCost(target,from,to,s):0,
   upkeep:to?(to-from)*upkeepRate(target,s):0};
 }
-function campusUpkeep(s,id,through){
- const {coach,training}=campusLevels(s,id,through);
+function campusUpkeep(s,id,through,eventsByClub){
+ const {coach,training}=campusLevels(s,id,through,eventsByClub);
  return coach*upkeepRate('coach',s)+(training-1)*upkeepRate('training',s);
 }
 function upgradeCost(k,n,to,s,current=true){

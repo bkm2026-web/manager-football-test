@@ -288,8 +288,8 @@ function internationalRng(s,...parts){return {rng:parseInt(checksum(JSON.stringi
 function checksum(text){let n=2166136261;for(let i=0;i<text.length;i++)n=Math.imul(n^text.charCodeAt(i),16777619);return (n>>>0).toString(16).padStart(8,'0');}
 // MGMT-17. Replay both journals in sporting order. AI settles before the
 // manager enters the desk on the same day. Never mutate the cached roster.
-const projections=new Map();
-function projectedRoster(s,t,c,yearEnd=s.journey?.season||1){
+const projections=new Map(), projectionLimit=256;
+function projectedRoster(s,t,c,yearEnd=s.journey?.season||1,retain=true){
  const moves=(state(s)?.deals||[]).filter(d=>d.abroad&&d.clubId===t.id);
  for(const g of s.coaching?.promotions??[])if(!g.local&&g.club===t.id&&g.season<=yearEnd)moves.push({day:g.day,season:g.season,direct:true,ai:true,abroad:g.player});
  for(const d of s.rosterBasic?.aiDeals||[]){
@@ -327,8 +327,8 @@ function projectedRoster(s,t,c,yearEnd=s.journey?.season||1){
    else players[i]={...d.abroad};
   }
  }
- if(key){
-  if(projections.size>=256)projections.delete(projections.keys().next().value);
+ if(key&&retain){
+  if(projections.size>=projectionLimit)projections.delete(projections.keys().next().value);
   projections.set(key,players.map(p=>({...p})));
  }
  return players;
@@ -372,12 +372,12 @@ function watchedAbroad(s){
  return ids;
 }
 const domesticTeam=(s,id)=>s.teams.find(t=>t.id===id)||s.journey?.inactive?.find(t=>t.id===id);
-function resolveClub(s,id){
+function resolveClub(s,id,retain=true){
  if(!id)return null;
  if(!foreign(s,id))return domesticTeam(s,id);
  if(!wide(s))return null;
  const {country,team}=worldIndex(s).get(id);
- return {...team,players:projectedRoster(s,team,country)};
+ return {...team,players:projectedRoster(s,team,country,undefined,retain)};
 }
 function foreignFunds(s,id){
  const opening=globalOpeningCapital(worldIndex(s).get(id).country.code,id,s);
@@ -936,9 +936,14 @@ function clubAppeal(s,id,year=s.journey?.season||1){
  const x=aiClubIdentity(s,id,year);
  return x?.prestige ? .6*x.prestige/100+.4*Math.min(1,x.supporters/50000) : 0;
 }
-function sponsorTerms(s,id,year,terms){
+function sponsorTerms(s,id,year,terms,appeals){
  if(s.worldEvolution?.clubAppealVersion!==1)return terms;
- const bonus=Math.floor(Math.max(0,terms.sponsor)*.03*clubAppeal(s,id,year));
+ let appeal=appeals?.get(id);
+ if(appeal===undefined){
+  appeal=clubAppeal(s,id,year);
+  appeals?.set(id,appeal);
+ }
+ const bonus=Math.floor(Math.max(0,terms.sponsor)*.03*appeal);
  return {...terms,sponsorBonus:bonus,sponsor:terms.sponsor+bonus,receipts:terms.receipts+bonus,net:terms.net+bonus};
 }
 function hostProjection(s,id,tier,clubs,day,payroll){
@@ -1231,9 +1236,10 @@ function validateWorldEvolution(s){const e=s.worldEvolution;if(e===undefined)ret
 // For one historical payday the base projection is shared by clubs
 // in the same division with the same upkeep. Form, payroll, debt,
 // investments and every saved account row remain club-specific.
-function domesticTerms(s,t,day,membership,level=1,year=yearOf(day),projections){
+function domesticTerms(s,t,day,membership,level=1,year=yearOf(day),replay){
+ const projections=replay?.projections;
  const l=membership(year).get(t.id);if(!l)fail();
- const active=worldAt(s,day),upkeep=active?H.academyUpkeep(level,s)+H.campusUpkeep(s,t.id,day-1):0;
+ const active=worldAt(s,day),upkeep=active?H.academyUpkeep(level,s)+H.campusUpkeep(s,t.id,day-1,replay?.events):0;
  const key=projections&&[l.tier,l.clubs,upkeep].join(':');
  let terms=projections?.get(key);
  if(!terms){
@@ -1241,7 +1247,7 @@ function domesticTerms(s,t,day,membership,level=1,year=yearOf(day),projections){
   projections?.set(key,terms);
  }
  if(active&&year>yearOf(s.worldEvolution.openingDay)){const previous=membership(year-1).get(t.id);if(!previous)fail();const form=previous.clubs===1?0:Math.round(20*(1-2*(previous.rank-1)/(previous.clubs-1)));const sponsor=terms.sponsor+form;terms={...terms,sponsor,receipts:terms.income+sponsor+terms.gate,net:terms.net+form};}
- return sponsorTerms(s,t.id,year,terms);}
+ return sponsorTerms(s,t.id,year,terms,replay?.appeals);}
 function academyInvestment(s,t,day,billed,f,wageDebt,opDebt,levels,terms){const level=levels[t.id],seasonDay=(day-1)%B.SEASON_DAYS+1;if(seasonDay<61||seasonDay>90||level>=5||wageDebt[t.id]||opDebt[t.id]||terms.receipts<billed+terms.operating+H.academyUpkeep(level+1,s)-H.academyUpkeep(level,s))return 0;// R25.10.14: preserve the historical three-period reserve before the dated cutover.
  const cost=H.academyCost(level,s),expense=billed+terms.operating+H.academyUpkeep(level+1,s)-H.academyUpkeep(level,s),balanced=s.worldEvolution.balanceFromDay!==undefined&&day>s.worldEvolution.balanceFromDay,reserve=(balanced?6:3)*expense;
  // High tiers of infrastructure require a sustainable four-year surplus, not just accumulated cash.
@@ -1249,8 +1255,8 @@ function academyInvestment(s,t,day,billed,f,wageDebt,opDebt,levels,terms){const 
  // A mature wealthy club may fund capital from accumulated cash, with one year of expenses
  // plus a second capital-sized buffer remaining after the purchase.
  if(balanced&&cost>48*(terms.receipts-expense)&&f.balance<2*cost+12*expense)return 0;f.balance-=cost;levels[t.id]++;return cost;}
-function applyAccountMonth(s,t,day,billed,f,wageDebt,opDebt,membership,levels,projections,managed){if(!unifiedAt(s,day)){f.balance+=aiIncome(t);const wage=F.payObligation(f.balance,billed,wageDebt[t.id]);f.balance=wage.balance;wageDebt[t.id]=wage.arrears;return [billed,wage.paid];}
- const active=worldAt(s,day),terms=domesticTerms(s,t,day,membership,active?levels[t.id]:1,yearOf(day),projections);f.balance+=terms.receipts;const operations=F.payObligation(f.balance,terms.operating,opDebt[t.id]);f.balance=operations.balance;opDebt[t.id]=operations.arrears;const wage=F.payObligation(f.balance,billed,wageDebt[t.id]);f.balance=wage.balance;wageDebt[t.id]=wage.arrears;return [billed,wage.paid,operations.paid,...(active?[managed===t.id?0:academyInvestment(s,t,day,billed,f,wageDebt,opDebt,levels,terms)]:[])];}
+function applyAccountMonth(s,t,day,billed,f,wageDebt,opDebt,membership,levels,replay,managed){if(!unifiedAt(s,day)){f.balance+=aiIncome(t);const wage=F.payObligation(f.balance,billed,wageDebt[t.id]);f.balance=wage.balance;wageDebt[t.id]=wage.arrears;return [billed,wage.paid];}
+ const active=worldAt(s,day),terms=domesticTerms(s,t,day,membership,active?levels[t.id]:1,yearOf(day),replay);f.balance+=terms.receipts;const operations=F.payObligation(f.balance,terms.operating,opDebt[t.id]);f.balance=operations.balance;opDebt[t.id]=operations.arrears;const wage=F.payObligation(f.balance,billed,wageDebt[t.id]);f.balance=wage.balance;wageDebt[t.id]=wage.arrears;return [billed,wage.paid,operations.paid,...(active?[managed===t.id?0:academyInvestment(s,t,day,billed,f,wageDebt,opDebt,levels,terms)]:[])];}
 function applyAccountRollover(s,day,funds,membership){if(!unifiedAt(s,day)){for(const f of Object.values(funds))f.balance+=f.annualGrant;return;}const previous=membership(yearOf(day)-1);for(const [id,f] of Object.entries(funds)){const row=previous.get(id);if(!row)fail();f.balance+=F.prize(row,s);}}
 function settleAccounts(s,day,billed,membership){
  const a=state(s).aiAccounts,rows=[],id=s.coaching?.current?.club;
@@ -1476,10 +1482,17 @@ function validate(s,pids){if(!state(s))return;const x=state(s),now=season(s),day
    if(!c||c.clubId!==id||!inRange(c.signed,1,now)||!inRange(c.expires,now,c.signed+2)||!inRange(c.wage,10,48))fail();
   }
  }
+ // OPT-02. Local to this validation. Keep the event order and day cutoff,
+ // reuse only the annual appeal, and recompute each month's gate receipts.
+ const replay={events:new Map(),appeals:new Map(),projections:new Map(),year:null};
  validateAccounts(s);const cross=new Map(),funds=aiFunds(s);if(Object.keys(x.aiFunds).length!==Object.keys(funds).length)fail();let fundingYear=x.openingSeason,monthCursor=0;const debt=Object.fromEntries(Object.keys(funds).map(id=>[id,0])),opDebt={...debt},catalog=domesticCatalog(s),membership=domesticMembership(s),levels=initialAcademies(s);const fundThrough=day=>{const year=Math.floor((day-1)/B.SEASON_DAYS)+1;if(year<fundingYear)fail();if(!s.basicEdition){for(const f of Object.values(funds))f.balance+=(year-fundingYear)*f.annualGrant;fundingYear=year;return;}for(;;){const grantDay=fundingYear*B.SEASON_DAYS+1,m=x.aiAccounts.months[monthCursor],payDay=m?.day??Infinity,next=Math.min(grantDay,payDay);if(next>day)break;if(grantDay<=payDay){applyAccountRollover(s,grantDay,funds,membership);fundingYear++;}else{
-  const projections=new Map();
+  if(replay.year!==yearOf(payDay)){
+   replay.year=yearOf(payDay);
+   replay.appeals.clear();
+  }
+  replay.projections.clear();
   for(const [i,t] of catalog.entries()){
-   const f=funds[t.id],row=m.rows[i],expected=applyAccountMonth(s,t,payDay,row[0],f,debt,opDebt,membership,levels,projections,m.managed);
+   const f=funds[t.id],row=m.rows[i],expected=applyAccountMonth(s,t,payDay,row[0],f,debt,opDebt,membership,levels,replay,m.managed);
    if(row.length!==expected.length||row.some((v,j)=>v!==expected[j]))fail();
   }
   monthCursor++;
@@ -1590,6 +1603,8 @@ function validate(s,pids){if(!state(s))return;const x=state(s),now=season(s),day
      !inRange(e.day,events[i-1]?.day??s.worldEvolution.openingDay,day)||
      !inRange(e.afterDeals,events[i-1]?.afterDeals??0,aiDeals.length)||
      aiDeals[e.afterDeals-1]?.day>e.day||aiDeals[e.afterDeals]?.day<e.day)fail();
+  if(!replay.events.has(e.club))replay.events.set(e.club,[]);
+  replay.events.get(e.club).push(e);
  }
  const aiThrough=until=>{
   while(true){
@@ -1661,7 +1676,10 @@ function validate(s,pids){if(!state(s))return;const x=state(s),now=season(s),day
   if((hostDebt.get(id)??0)!==(b.arrears??0)||Math.floor((paidUntil.get(id)??b.opened)/F.PERIOD)!==Math.floor(day/F.PERIOD))fail();
  }
  const internationalIds=new Set();
- for(const id of cross.keys())for(const p of resolveClub(s,id).players){
+ // A sequential scan larger than the FIFO used to evict the entire previous
+ // scan. Still rebuild and check every miss, but admit only one cacheful.
+ let scanned=0;
+ for(const id of cross.keys())for(const p of resolveClub(s,id,scanned++<projectionLimit).players){
   if(pids.has(p.id)||free.has(p.id)||internationalIds.has(p.id))fail();
   internationalIds.add(p.id);
  }
