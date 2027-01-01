@@ -1,3 +1,7 @@
+## UX-01 · Test
+
+[Trasee și verificări](docs/ux-01.md). Acasă și Staff folosesc împreună `staffPositions`. Pentru scurtături, `shortcutDialog` asociază fereastra cu ultima intrare din istoricul interfeței. Păstrează navigarea obișnuită între Campus și Personal. La UX-02 repetă pe Android verificările de dimensiune, rotație și revenire din fișele celor trei posturi.
+
 ## LOG-03 · Test
 
 [Reproducere și valori de control](docs/log-03.md). Păstrează obiectivul din `clubJourney(s).goal` separat de victoriile cumulative din `overview(s).wins`. Pentru Finanțe, intrarea normală deschide rezumatul, iar linkul explicit către scadență deschide calculul. La UX-01 verifică traseul Acasă → Staff în S8. Cele 0/3 posturi ocupate și cele 4/7 responsabilități delegate descriu lucruri diferite. Verifică și revenirea la ecranul anterior.

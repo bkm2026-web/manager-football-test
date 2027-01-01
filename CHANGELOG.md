@@ -1,3 +1,7 @@
+## UX-01 · Test · r25.10.36-ux01
+
+[Scurtături din Acasă](docs/ux-01.md). Staff arată separat posturile ocupate și responsabilitățile delegate. Un post deschide fișa sau proiectul în curs. Agenda deschide mesajele necitite, iar Transferuri deschide lista de urmărire când ai salvat jucători. „Înapoi” te readuce la butonul de plecare. Regulile de joc și formatul salvărilor rămân aceleași.
+
 ## LOG-03 · Test · r25.10.36-log03
 
 [Obiectivul sezonului și soldul](docs/log-03.md). Acasă arată ținta din clasament și soldul curent al clubului. În Club → Palmares → Repere personale poți consulta victoriile din campionat, investițiile finalizate și juniorii promovați pe toată durata carierei. În Finanțe, calculul la scadență și prognoza de final de sezon se deschid separat. O alertă de plată deschide direct calculul. Modificările de afișare se aplică și în carierele existente. Regulile de joc, sumele, pragurile și formatul salvărilor rămân neschimbate.

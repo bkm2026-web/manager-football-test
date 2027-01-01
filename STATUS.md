@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## UX-01 · Test · r25.10.36-ux01
+
+[Staff și navigare contextuală](docs/ux-01.md). Cardurile deschid posturile, mesajele necitite și jucătorii urmăriți. Urmează UX-02 pentru ecranele tactile și rotația pe Android.
+
 ## LOG-03 · Test · r25.10.36-log03
 
 [Rezumat și detalii la cerere](docs/log-03.md). Obiectivul rămâne la Clasament, reperele personale se consultă în Palmares, iar estimările financiare sunt grupate după termen. Urmează UX-01 pentru accesul direct din carduri și alerte.

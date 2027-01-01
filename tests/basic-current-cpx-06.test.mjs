@@ -85,3 +85,36 @@ test('CPX-06E: remembered Academy selection reveals the real Club rail before na
  active=true;reveal({closest:()=>null,parentElement:null});assert.deepEqual(calls,[]);assert.ok(active);
  assert.ok(workspace.includes('revealClubRailAction(target);'));
 });
+
+const staffSource=ui.slice(ui.indexOf('function staffPositions('),ui.indexOf('function staffBoard('));
+const staffUI=new Function('tr','esc','dashLink',staffSource+';return {staffPositions,staffPositionsPanel}')(
+ ro=>ro,String,(_tab,label,anchor)=>label+' '+anchor);
+test('UX-01: staff counts filled jobs independently of delegation and pending hires',()=>{
+ const dev={levels:{coach:0,physio:2,scout:0},advanced:{active:true,projects:[{id:18,target:'coach'}]}};
+ const snapshot=structuredClone(dev);
+ const roles=staffUI.staffPositions(dev);
+ assert.deepEqual(roles.map(r=>[r.id,r.filled,r.state]),[
+  ['coach',false,'În recrutare'],['physio',true,'Ocupat'],['scout',false,'Vacant']
+ ]);
+ const html=staffUI.staffPositionsPanel(dev);
+ assert.match(html,/1\/3 posturi ocupate/);
+ assert.match(html,/data-staff-position="coach" data-r24121-context="campus" data-r24121-id="project:18"/);
+ for(const id of ['physio','scout'])assert.ok(html.includes(`data-staff-position="${id}" data-r24121-context="staff-role" data-r24121-id="${id}"`));
+ assert.match(html,/dev02-personal/);
+ assert.deepEqual(dev,snapshot);
+});
+test('UX-01: upgrades retain incumbents, completed projects still lead to confirmation',()=>{
+ const dev={levels:{coach:1,physio:0,scout:1},advanced:{projects:[{target:'coach',id:4},{target:'physio',id:5,ready:true}]}};
+ const html=staffUI.staffPositionsPanel(dev);
+ for(const label of ['2/3 posturi ocupate','În dezvoltare','Gata de finalizat','project:5'])assert.ok(html.includes(label));
+ assert.equal(staffUI.staffPositionsPanel(null),'');
+ assert.equal(staffUI.staffPositions({levels:{}}).length,3);
+});
+test('UX-01: only an open shortcut dialog takes ownership of its own history frame',()=>{
+ const frames=[{tab:'home'},{tab:'squad'}];
+ const shortcut=new Function('nativeHistory',src+';return shortcutDialog')(frames);
+ const d={open:false,dataset:{r24112Key:'club:r259:staff'}};
+ shortcut(d);assert.equal(frames[1].returnDialog,undefined);
+ d.open=true;shortcut(d);assert.equal(frames[1].returnDialog,'club:r259:staff');
+ assert.deepEqual(frames[0],{tab:'home'});
+});

@@ -2419,9 +2419,32 @@ function staffStyleHint(focus){
 function staffPickLabel(pick){
  return ({attack:tr('Atac','Attack'),hold:tr('Echilibru','Balanced'),defend:tr('Apărare','Defence')})[pick];
 }
+// UX-01: staff positions are separate from tasks the manager delegates.
+function staffPositions(dev){
+ if(!dev?.levels)return [];
+ const names={coach:tr('Antrenor asistent','Assistant coach'),physio:tr('Fizioterapeut','Physiotherapist'),scout:tr('Scouter','Scout')};
+ return Object.entries(names).map(([id,label])=>{
+  const filled=dev.levels[id]>0;
+  const project=dev.advanced?.projects?.find(p=>p.target===id);
+  const state=project?(project.ready?tr('Gata de finalizat','Ready to finish'):filled?tr('În dezvoltare','Upgrading'):tr('În recrutare','Hiring')):filled?tr('Ocupat','Filled'):tr('Vacant','Vacant');
+  return {id,label,filled,state,project};
+ });
+}
+function staffPositionsPanel(dev){
+ const roles=staffPositions(dev);
+ if(!roles.length)return '';
+ const count=roles.filter(r=>r.filled).length;
+ const controls=roles.map(r=>{
+  const kind=r.project?'campus':'staff-role',id=r.project?'project:'+r.project.id:r.id;
+  return `<button type="button" class="r23-btn" data-staff-position="${r.id}" data-r24121-context="${kind}" data-r24121-id="${esc(id)}"><b>${esc(r.label)}</b><span>${esc(r.state)} ›</span></button>`;
+ }).join('');
+ const register=dev.advanced?.active?dashLink('club',tr('Personal și contracte','Staff & contracts'),'dev02-personal'):'';
+ return `<div data-staff-positions><div><b>${count}/${roles.length} ${tr('posturi ocupate','staff roles filled')}</b>${register}</div><div>${controls}</div></div>`;
+}
 function staffBoard(s,q){
- if(!q.tacticalControl)return '';
- const a=C.clubBasic(s)?.advanced,duty=q.tacticalDuty,last=q.lastStaffPlan;
+ const dev=C.clubBasic(s),positions=staffPositionsPanel(dev);
+ if(!q.tacticalControl)return positions;
+ const a=dev?.advanced,duty=q.tacticalDuty,last=q.lastStaffPlan;
  const current=C.staffRecommendation(s),auto=duty?.mode==='auto',p=auto?current:duty||current;
  const status=mode=>({auto:tr('Delegat','Delegated'),approve:tr('Aprobat','Approved'),decline:tr('Refuzat','Declined')})[mode];
  const control=(mode,label)=>button('management-tactics',label,false,`data-staff-mode="${mode}" data-staff-rev="${s.rev}"`);
@@ -2455,9 +2478,8 @@ function staffBoard(s,q){
   recap=`<details class="mfw-dev02-recap"><summary>${tr('Etapa','Round')} ${last.round} · ${esc(C.team(s,last.rival).name)} · ${score}</summary><small>${byline(last)} · ${staffPickLabel(last.pick)} · ${status(last.mode)}</small></details>`;
  }
  const contract=a?.specialist;
- const staffLink=a?.active?dashLink('club',tr('Personal și contracte','Staff & contracts'),'dev02-personal'):'';
- return `<div class="mfw-dev02" data-dev02-staff="${duty?.mode||'review'}"><div class="mfw-dev02-title">MFW RPG · ${tr('Staff','Staff')}</div>${advice}${recap}
- ${contract?`<small>${esc(contract.name)} · ${euro(contract.wage)} / 30 ${tr('zile','days')} · ${tr('până la','until')} ${sportingDate(contract.endDay)}</small>`:''}${staffLink}</div>`;
+ return `<div class="mfw-dev02" data-dev02-staff="${duty?.mode||'review'}"><div class="mfw-dev02-title">MFW RPG · ${tr('Staff','Staff')}</div>${positions}${advice}${recap}
+ ${contract?`<small>${esc(contract.name)} · ${euro(contract.wage)} / 30 ${tr('zile','days')} · ${tr('până la','until')} ${sportingDate(contract.endDay)}</small>`:''}</div>`;
 }
 function managerTools(s){const q=readView(s,'management').management;if(!q){if(!s.clubBasic)return '';return `<section class="r23-card" id="r24101-tools" data-r247d-tools><h2>${tr('Instrumentele managerului','Manager tools')}</h2>${notice(tr('Activează opțional căpitanul, delegarea și istoricul informărilor. Exportă o copie înainte de activare. Regulile sportive/financiare alese rămân.','Optionally enable captain, delegation and message history. Export a backup before enabling. Your chosen sporting/financial rules remain.'))}${button('enable-management',tr('Activează instrumentele','Enable manager tools'),false,C.managementBoundary(s)?'':'disabled')}</section>`;}
  const disabled=q.canManage?'':'disabled',contracts=!!(s.marketAdvanced&&s.finance),delegation=ax12DelegationMode(q,contracts);
@@ -2465,7 +2487,7 @@ function managerTools(s){const q=readView(s,'management').management;if(!q){if(!
  // Legacy review never signed automatically. Only an explicit tap enables renewals.
  if(q.transferControl)tasks.push(['transfers',!!q.autoTransfers,tr('Transferuri','Transfers')]);
  if(contracts)tasks.push(['contracts',q.contractMode==='auto',tr('Contracte','Contracts')]);
- return `<section class="r23-card" id="r24101-tools" data-r247d-tools><h2>${tr('Instrumentele managerului','Manager tools')}</h2>${staffBoard(s,q)}<div class="mfw-ax12-delegation" data-ax12-mode="${delegation.mode}" data-delegated="${delegation.count}"><b>${esc(ax12DelegationLabel(delegation.mode))}</b><small>${delegation.count}/${delegation.total} · ${tr('Delegare automată','Automatic delegation')}</small></div><div class="mfw-uat08-delegation-tasks">${tasks.map(([task,on,label])=>`<div class="r23-event mfw-ax12-delegation-row" data-ax12-task="${task}" data-delegated="${on}"><p><b>${label}</b><small data-uat08-task-status>${task==='transfers'?(q.autoListing?tr('Listare automată','Auto-listing'):tr('Listezi tu','You list')):on?tr('Delegat','Delegated'):tr('Manual','Manual')}</small></p>${task==='transfers'?transferControl(q,disabled):button('management-delegate',on?tr('Preia manual','Take back control'):tr('Deleagă','Delegate'),false,`data-r247d-task="${task}" data-r247d-enabled="${!on}" ${disabled}`)}</div>`).join('')}</div>${investmentTools(s,q,disabled)}${!q.canManage?`<p class="mfw-uat08-lock" data-uat08-delegation-lock>${tr('Responsabilitățile și căpitanul nu pot fi modificate în etapa curentă.','Responsibilities and captain cannot be changed in the current stage.')}</p>`:''}<div class="mfw-uat08-captain"><label class="r23-field">${tr('Căpitan','Captain')}<select data-r247d-captain ${disabled}><option value="">${tr('Fără căpitan ales','No captain selected')}</option>${C.user(s).players.map(p=>`<option value="${esc(p.id)}"${q.captain===p.id?' selected':''}>${esc(C.playerDisplayName(p.name))} · ${role(p.role)}</option>`).join('')}</select></label>${cx3Info(tr('Ce rol are căpitanul?','What does the captain do?'),notice(tr('Căpitanul titular oferă un mic avantaj de pregătire la start (până la 0,5 puncte procentuale la factorul echipei, plafon 106%). Nu se cumulează și nu garantează un rezultat. Dacă pleacă, alegerea se eliberează.','A starting captain gives a small preparation advantage at kickoff (up to 0.5 percentage points to the team factor, capped at 106%). It does not stack or guarantee a result. The choice clears if the player leaves.')))}</div>${growthTrainingAdvice(s,C.trainingRecommendation(s),true)}${cx3Info(tr('Cum funcționează delegarea','How delegation works'),notice(tr('Asistentul alege la pregătirea următorului meci; planul colectiv urmează recomandarea de energie. Alegerea manuală a primului 11, formației sau planului colectiv oprește delegarea respectivă. Contractele se deleagă separat.','Assistant acts when preparing the next fixture; team training follows the energy recommendation. Manually choosing XI, formation or team training disables that delegation. Contract renewals are delegated separately.')))}</section>`;
+ return `<section class="r23-card" id="r24101-tools" data-r247d-tools><h2>${tr('Instrumentele managerului','Manager tools')}</h2>${staffBoard(s,q)}<div class="mfw-ax12-delegation" data-ax12-mode="${delegation.mode}" data-delegated="${delegation.count}"><b>${esc(ax12DelegationLabel(delegation.mode))}</b><small>${delegation.count}/${delegation.total} ${tr('responsabilități delegate','delegated tasks')}</small></div><div class="mfw-uat08-delegation-tasks">${tasks.map(([task,on,label])=>`<div class="r23-event mfw-ax12-delegation-row" data-ax12-task="${task}" data-delegated="${on}"><p><b>${label}</b><small data-uat08-task-status>${task==='transfers'?(q.autoListing?tr('Listare automată','Auto-listing'):tr('Listezi tu','You list')):on?tr('Delegat','Delegated'):tr('Manual','Manual')}</small></p>${task==='transfers'?transferControl(q,disabled):button('management-delegate',on?tr('Preia manual','Take back control'):tr('Deleagă','Delegate'),false,`data-r247d-task="${task}" data-r247d-enabled="${!on}" ${disabled}`)}</div>`).join('')}</div>${investmentTools(s,q,disabled)}${!q.canManage?`<p class="mfw-uat08-lock" data-uat08-delegation-lock>${tr('Responsabilitățile și căpitanul nu pot fi modificate în etapa curentă.','Responsibilities and captain cannot be changed in the current stage.')}</p>`:''}<div class="mfw-uat08-captain"><label class="r23-field">${tr('Căpitan','Captain')}<select data-r247d-captain ${disabled}><option value="">${tr('Fără căpitan ales','No captain selected')}</option>${C.user(s).players.map(p=>`<option value="${esc(p.id)}"${q.captain===p.id?' selected':''}>${esc(C.playerDisplayName(p.name))} · ${role(p.role)}</option>`).join('')}</select></label>${cx3Info(tr('Ce rol are căpitanul?','What does the captain do?'),notice(tr('Căpitanul titular oferă un mic avantaj de pregătire la start (până la 0,5 puncte procentuale la factorul echipei, plafon 106%). Nu se cumulează și nu garantează un rezultat. Dacă pleacă, alegerea se eliberează.','A starting captain gives a small preparation advantage at kickoff (up to 0.5 percentage points to the team factor, capped at 106%). It does not stack or guarantee a result. The choice clears if the player leaves.')))}</div>${growthTrainingAdvice(s,C.trainingRecommendation(s),true)}${cx3Info(tr('Cum funcționează delegarea','How delegation works'),notice(tr('Asistentul alege la pregătirea următorului meci; planul colectiv urmează recomandarea de energie. Alegerea manuală a primului 11, formației sau planului colectiv oprește delegarea respectivă. Contractele se deleagă separat.','Assistant acts when preparing the next fixture; team training follows the energy recommendation. Manually choosing XI, formation or team training disables that delegation. Contract renewals are delegated separately.')))}</section>`;
 }
 function managerInbox(s){
  const q=readView(s,'management').management;if(!q||!q.canRead)return '';
@@ -2661,7 +2683,7 @@ function careerHeader(s){const u=C.user(s),clock=C.calendarClock(s),f=C.finance(
 
 function jumpTo(id){if(id==='dev02-personal'){panel.querySelector('[data-r24112-key="club:r259:staff"]')?._mfwOpen?.();return;}if(tab==='table'&&competitionNavigateAnchor(current?.state,id))return;if(compactJump(id))return;const section=panel.querySelector('#'+id);if(!section)return;fr01RevealFocus(section);}
 function fr01ContextDestination(kind){
- return ({player:'squad',squad:'squad','squad-role':'squad',contracts:'squad',loans:'squad',captain:'squad',finance:'finance',registration:'table',competition:'table','foreign-league':'table','international-cup':'table',sponsor:'club',campus:'club','club-story':'club','academy-player':'club',market:'market','market-history':'market','ai-deal':'market',offer:'market',deal:'market',cup:'table'})[kind]||null;
+ return ({player:'squad',squad:'squad','squad-role':'squad',contracts:'squad',loans:'squad',captain:'squad',finance:'finance',registration:'table',competition:'table','foreign-league':'table','international-cup':'table',sponsor:'club','staff-role':'club',campus:'club','club-story':'club','academy-player':'club',market:'market','market-history':'market','ai-deal':'market',offer:'market',deal:'market',cup:'table'})[kind]||null;
 }
 function fr01RevealFocus(el){
  if(!el)return false;
@@ -2734,6 +2756,12 @@ function cpxRememberOrigin(source){
  const modal=compactOpen,dialog=modal?[...screen?.querySelectorAll('dialog[open]')||[]].find(d=>d.dataset.r24112Key===modal):null;
  cpxNavPush(nativeHistory,{tab,modal,sections,source:cpxNavSource(source),modalScroll:dialog?.querySelector(':scope > .r24112-dialog-content')?.scrollTop||0,recruitmentOpen:!!dialog?.querySelector('[data-cpx-recruitment][open]'),compact:[...compactTabs].filter(([k])=>k.startsWith(tab+':')),squadFilter,squadSort,marketView,marketFilter,marketSort,ax05Goal,scoutClub,scoutRole,calendarAll,exploreCountry,exploreSeason,exploreTier,competition:{...competitionCenterState}});
 }
+// Only dialogs opened directly by a shortcut own its return frame.
+// A dialog opened manually inside Campus keeps its normal parent.
+function shortcutDialog(d){
+ const frame=nativeHistory.at(-1);
+ if(d?.open&&frame&&typeof frame==='object')frame.returnDialog=d.dataset.r24112Key;
+}
 function cpxReturnOrigin(){
  const previous=nativeHistory.pop();compactOpen=null;
  if(!previous||typeof previous==='string'){tab=previous||'home';render();panel.querySelector('.r2482-screen')?.focus({preventScroll:true});return;}
@@ -2752,7 +2780,7 @@ function cpxReturnOrigin(){
  const activeModal=[...screen.querySelectorAll('dialog[open]')].find(d=>d.dataset.r24112Key===compactOpen);
  const scope=activeModal||screen;
  const source=previous.source&&[...scope.querySelectorAll('button')].find(b=>!b.disabled&&b.getClientRects().length&&!b.closest('dialog:not([open])')&&previous.source.every(([k,v])=>b.getAttribute(k)===v));
- if(source)source.focus({preventScroll:true});else if(!activeModal)screen.focus({preventScroll:true});
+ if(source){source.focus({preventScroll:true});cpxScrollWithinWorkspace(source);}else if(!activeModal)screen.focus({preventScroll:true});
 }
 // Never scroll the document, outer navigation or underlying modal to reveal
 // a contextual target. Only adjust real scroll owners inside its workspace.
@@ -2792,14 +2820,18 @@ function openContext(kind,options={}){
   else{squadFilter='all';if(['contracts','loans'].includes(kind))squadSort='contract';}
   if(kind==='squad'&&options.id==='unavailable')squadFilter='unavailable';
  }
- if(kind==='market'){marketView=s.basicEdition===1?'all':'club';marketFilter='all';ax05Goal='all';}
+ if(kind==='market'){marketView=options.origin?.dataset.mfwHomeTile==='market'&&s.marketBasic?.watch?.length?'watch':s.basicEdition===1?'all':'club';marketFilter='all';ax05Goal='all';}
  if(['market-history','deal','ai-deal'].includes(kind))marketView='history';
  if(kind==='offer'){const offer=C.market(s).offers.find(o=>o.player.id===options.id);marketView=offer?.clubId?'club':'free';marketFilter='all';ax05Goal='all';}
  if(kind==='player')compactTabs.set('squad:player:'+options.id,0);
  if(kind==='offer')compactTabs.set('market:'+marketView+':offer:player:'+options.id,0);
  compactOpen=null;tab=destination;render();
  const dialog=key=>[...panel.querySelectorAll('.r24112-dialog')].find(d=>d.dataset.r24112Key===key);
- const focus=fr01RevealFocus;
+ const focus=el=>{
+  const shown=fr01RevealFocus(el);
+  if(shown&&options.origin?.closest('[data-ax12-priority]'))shortcutDialog(el.closest('dialog'));
+  return shown;
+ };
  if(kind==='player'&&focus(dialog('squad:player:'+options.id)))return;
  if(kind==='offer'&&focus(dialog('market:'+marketView+':offer:player:'+options.id)))return;
  if(kind==='captain'&&focus(panel.querySelector('[data-r247d-captain]')||panel.querySelector('#r24101-tools')))return;
@@ -2807,6 +2839,14 @@ function openContext(kind,options={}){
  if(kind==='finance'&&focus(panel.querySelector('[data-r24121-due]')||panel.querySelector('[data-r24-finance] > h2')||panel.querySelector('[data-r24-finance]')))return;
  if(kind==='sponsor'&&focus(panel.querySelector('[data-r246-sponsor] > .r24112-dialog')||panel.querySelector('[data-r246-sponsor]')))return;
  if(kind==='academy-player'){const row=[...panel.querySelectorAll('[data-r252-player]')].find(el=>el.dataset.r252Player===options.id);if(focus(row?.querySelector('summary')||row||panel.querySelector('#r252-academy')))return;}
+ if(kind==='staff-role'){
+  const row=[...panel.querySelectorAll('[data-r24121-facility]')].find(el=>el.dataset.r24121Facility===options.id);
+  if(row&&focus(row)){
+   shortcutDialog(row.closest('dialog'));
+   return;
+  }
+  if(focus(dialog('club:r259:staff')||panel.querySelector('[data-r246-club]')))return;
+ }
  if(kind==='campus'){
   // CPX-06: use the existing exact facility or project destination, then
   // retain native modal Back and the normal Campus overview as fallback.
@@ -2818,7 +2858,10 @@ function openContext(kind,options={}){
   }
   if(id.startsWith('project:')){
    const project=[...panel.querySelectorAll('[data-r259-project]')].find(el=>el.dataset.r259Project===id.slice(8));
-   if(project&&focus(project))return;
+   if(project&&focus(project)){
+    if(options.origin?.hasAttribute('data-staff-position'))shortcutDialog(project.closest('dialog'));
+    return;
+   }
   }
   if(focus(panel.querySelector('[data-r246-club] > .r24112-dialog')||panel.querySelector('[data-r246-club]')))return;
  }
@@ -3127,7 +3170,7 @@ function dashboard(s){
  // Home Club Overview: nine data-first destinations, grouped by role, not nested menus.
  const academy=s.basicEdition?C.academy(s):null,market=C.marketStatus(s),levels=dev?.levels;
  const progress=dev?.advanced?.active&&dev.canManage&&f?cpxProgressAdvice(s,dev,f,C.financeOutlook(s,true)):null;
- const staff=levels?['coach','physio','scout'].filter(k=>levels[k]>0).length:null,projects=dev?.advanced?.active?dev.advanced.projects:null;
+ const staff=levels?staffPositions(dev).filter(r=>r.filled).length:null,projects=dev?.advanced?.active?dev.advanced.projects:null;
  const budget=f?.balance??C.market(s).budget,unread=management?.unread??0;
  const text=(x)=>esc(x??'—'),micro=(label,value)=>`<span class="mfw-home-micro"><span>${text(label)}</span><b>${text(value)}</b></span>`;
  const metric=(value,caption='')=>`<div class="mfw-home-metric"><strong>${text(value)}</strong>${caption?`<span>${text(caption)}</span>`:''}</div>`;
@@ -3192,7 +3235,9 @@ function compactDialog(key,title,nodes,host,trigger,bindTrigger=true){
  const back=document.createElement('button');back.type='button';back.className='r23-btn';back.textContent=tr('← Înapoi','← Back');head.append(back,h);const mark=document.createElement('span');mark.className='r251042-dialog-brand r251042-brand-mark';mark.dataset.mfwBrand='';mark.textContent='MFW';mark.title=BRAND;mark.setAttribute('aria-label',BRAND);head.append(mark);
  const content=document.createElement('div');content.className='r24112-dialog-content';content.append(...nodes);d.append(head,content);host.append(d);
  const show=()=>{if(d._mfwInlineReveal){d._mfwInlineReveal();return;}root.MFWWorkspace?.reveal(d);if(d.open)return;const chain=[];for(let parent=d.parentElement.closest('dialog');parent;parent=parent.parentElement.closest('dialog'))chain.unshift(parent);for(const parent of chain)if(!parent.open)parent.showModal();compactOpen=key;d.showModal();back.focus({preventScroll:true});root.MFWWorkspace?.resetDetailScroll(d);};d._mfwOpen=show;
- if(bindTrigger)trigger.addEventListener('click',()=>{if(!root.MFWAdaptive?.selectPlayer(trigger,d))show();});back.addEventListener('click',()=>d.close());d.addEventListener('close',()=>{if(compactOpen===key&&d.isConnected)compactOpen=d.parentElement.closest('.r24112-dialog[open]')?.dataset.r24112Key||null;if(trigger.isConnected)trigger.focus({preventScroll:true});});
+ if(bindTrigger)trigger.addEventListener('click',()=>{if(!root.MFWAdaptive?.selectPlayer(trigger,d))show();});back.addEventListener('click',()=>d.close());d.addEventListener('close',()=>{
+  if(d.isConnected&&!d.open&&nativeHistory.at(-1)?.returnDialog===key){cpxReturnOrigin();return;}
+  if(compactOpen===key&&d.isConnected)compactOpen=d.parentElement.closest('.r24112-dialog[open]')?.dataset.r24112Key||null;if(trigger.isConnected)trigger.focus({preventScroll:true});});
  return d;
 }
 function compactDialogTabs(d,groups){
@@ -5962,7 +6007,15 @@ panel.addEventListener('click',async e=>{const b=e.target.closest('[data-r23-act
   compactOpen=null;tab='market';marketView='negotiations';render();return;
  }
  if(['next','career-continue','start','kickoff','bye'].includes(a)&&C.marketTime(current.state)){openCareerFlow();return;}
- if(a==='career-flow'){if(!openCareerFlow())await advanceCareer();return;}if(a==='career-flow-close'){b.closest('dialog')?.close();return;}if(a==='career-flow-play'){b.closest('dialog')?.close();await advanceCareer();return;}if(a==='career-flow-sim'){const d=b.closest('[data-mfw-flow-dialog]'),n=b.dataset.mfwFlowCount==='many'?Number(d?.querySelector('[data-mfw-flow-count-select]:checked')?.value):Number(b.dataset.mfwFlowCount);if(d)await runCareerFlow(n,d);return;}if(a==='career-continue'||a==='bye'&&b.hasAttribute('data-mfw-progress-skip')){if(await advanceCareer())root.scrollTo(0,0);return;}if(a==='google-connect'){root.MFWCurrentGoogle?.open(b,fr02CloudBridge());return;}if(a==='training-preset'){const preset=b.dataset.mfwRule3Preset;const e=C.squad(current.state)?.trainingEvolution;if(e?.presets.includes(preset)&&e.canManage)commit({type:a,preset},e.preset===null?tr('Înlocuiești programul personalizat cu programul ales?','Replace your customized week with the selected programme?'):undefined);return;}if(a==='close'){close();return;}if(a==='export'){download();return;}if(a==='ax14-check-copies'){await ax14CheckCopies(b);return;}if(a==='backup-previous'||a==='recover-previous'){await previousAction(a==='recover-previous');return;}if(a==='storage-compact'||a==='storage-standard'){changeStorage(a==='storage-compact');return;}if(a==='delete'){deleteCareer();return;}if(a==='restart'){restartCareer();return;}if(a==='calendar-toggle'){calendarAll=!calendarAll;render();panel.querySelector('[data-r23-act=calendar-toggle]')?.focus({preventScroll:true});return;}if(a==='more'){const nav=b.closest('.r2482-nav');const open=nav.classList.toggle('r2482-expanded');b.setAttribute('aria-expanded',String(open));if(open)nav.querySelector('.r2482-nav-secondary button')?.focus();return;}if(a==='native-back'){cpxReturnOrigin();return;}if(a==='tab'){spatialFocus=false;if(tab!==b.dataset.r23Tab)cpxRememberOrigin(b);compactOpen=null;tab=b.dataset.r23Tab;const anchor=b.dataset.r24101Jump;if(anchor&&tab==='table'&&competitionNavigateAnchor(current?.state,anchor))return;render();if(tab==='finance'&&!anchor&&financeOverview())return;if(anchor)jumpTo(anchor);else{panel.querySelector('.r2482-screen')?.focus({preventScroll:true});root.scrollTo(0,0);}return;}if(a==='jump'){jumpTo(b.dataset.r24101Jump);return;}if(a==='ax02-apply'){const s=current?.state,c=s?cupActive(s):null;if(!s||tab!=='match'||(c?c.status!=='ready':s.phase!=='ready'))return;const x=ax02OpponentContext(s,!!c),p=x&&ax02Proposal(x.plan,x.prediction,x.gap);if(!p||b.dataset.ax02Key!==p.key||b.dataset.ax02Value!==p.value)return;await commit({type:c?'cup-plan':'plan',plan:{...x.plan,...(p.patch||{[p.key]:p.value})}},p.patch?undefined:tr('Aplici recomandarea în planul de joc?','Apply the suggestion to the game plan?'));return;}if(a==='prepare-shape'){if(compactJump('r24-formation'))return;panel.querySelector('#r24-formation')?.scrollIntoView({block:'start'});focusControl(panel.querySelector('[data-r23-formation]'));return;}if(a==='coach-panel'){if(spatialPlayback){spatialPlayback.chain=false;spatialPlayback.chainLabel?.();if(spatialPlayback.playing)spatialPlayback.play();}if(compactJump('r23-decisions'))return;panel.querySelector('#r23-decisions')?.scrollIntoView({block:'start'});focusControl(panel.querySelector('#r23-decisions select'));return;}if(!current?.state)return;if(a==='advanced-enable'){commit({type:a},tr('Activezi modulele disponibile în această carieră? Exportă înainte o copie. Specializarea individuală rămâne alegerea ta.','Enable the available modules in this career? Export a backup first. Individual specialization remains your choice.'));return;}if(a==='match-engine-enable'){commit({type:a},tr('Activezi motorul Advanced pentru meciurile viitoare? Exportă înainte o copie compatibilă cu R25.4.','Enable the Advanced engine for future matches? Export a backup compatible with R25.4 first.'));return;}if(a==='advanced-tactics'){const s=current.state,c=cupActive(s);commit({type:c?'cup-plan':'plan',plan:{...(c?.plan||s.tactics),...M.advancedDefaults}});return;}if(a==='academy-start'){commit({type:a},tr('Deschizi lotul academiei? Exportă înainte o copie compatibilă cu versiunea anterioară.','Start the academy squad? Export a backup compatible with the previous version first.'));return;}if(a==='academy-promote'){const id=b.dataset.r252Id,v=C.academy(current.state).players.find(v=>v.player.id===id);if(v)commit({type:a,id},tr(`Promovezi ${C.playerDisplayName(v.player.name)}? Salariu ${euro(v.wage)} / 30 zile, contract până la finalul S${v.expires}.`,`Promote ${C.playerDisplayName(v.player.name)}? Wage ${euro(v.wage)} / 30 days, contract through S${v.expires}.`));return;}if(a==='enable-registration'){if(root.confirm(tr('Ai exportat o copie compatibilă? Activezi înscrierea?','Have you exported a compatible backup? Enable registration?')))commit({type:a});return;}if(a==='registration-set'){const card=b.closest('[data-r247d4-list]'),selected=new Set([...card.querySelectorAll('[data-r247d4-player]:checked')].map(e=>e.dataset.r247d4Player)),ids=C.user(current.state).players.filter(p=>selected.has(p.id)).map(p=>p.id);commit({type:a,competition:card.dataset.r247d4List,ids});return;}if(a==='loan-out'){const card=b.closest('[data-r247d4-out]');commit({type:'market-loan',mode:'outbound',out:card.dataset.r247d4Out,clubId:card.dataset.r247d4Club,quote:card.dataset.r247d4Quote},tr('Confirmi împrumutul până la final de sezon?','Confirm loan through season end?'));return;}if(a==='enable-terms'){if(root.confirm(tr('Ai exportat o copie compatibilă? Activezi regulile R24.7D.3?','Have you exported a compatible backup? Enable R24.7D.3 rules?')))commit({type:a});return;}if(a==='enable-roster'){if(root.confirm(tr('Ai exportat o copie compatibilă? Activezi lotul variabil și schimburile AI R24.7D.2?','Have you exported a compatible backup? Enable R24.7D.2 flexible squads and AI exchanges?')))commit({type:a});return;}if(a==='enable-management'){if(root.confirm(tr('Ai exportat o copie compatibilă? Activezi instrumentele R24.7D fără a schimba regulile alese?','Have you exported a compatible backup? Enable R24.7D tools without changing your chosen rules?')))commit({type:a});return;}if(a==='apply-training-advice'){const advice=C.trainingRecommendation(current.state);if(advice&&!C.management(current.state)?.autoTraining)commit(advice.action);return;}if(a==='management-delegate'){
+ if(a==='career-flow'){if(!openCareerFlow())await advanceCareer();return;}if(a==='career-flow-close'){b.closest('dialog')?.close();return;}if(a==='career-flow-play'){b.closest('dialog')?.close();await advanceCareer();return;}if(a==='career-flow-sim'){const d=b.closest('[data-mfw-flow-dialog]'),n=b.dataset.mfwFlowCount==='many'?Number(d?.querySelector('[data-mfw-flow-count-select]:checked')?.value):Number(b.dataset.mfwFlowCount);if(d)await runCareerFlow(n,d);return;}if(a==='career-continue'||a==='bye'&&b.hasAttribute('data-mfw-progress-skip')){if(await advanceCareer())root.scrollTo(0,0);return;}if(a==='google-connect'){root.MFWCurrentGoogle?.open(b,fr02CloudBridge());return;}if(a==='training-preset'){const preset=b.dataset.mfwRule3Preset;const e=C.squad(current.state)?.trainingEvolution;if(e?.presets.includes(preset)&&e.canManage)commit({type:a,preset},e.preset===null?tr('Înlocuiești programul personalizat cu programul ales?','Replace your customized week with the selected programme?'):undefined);return;}if(a==='close'){close();return;}if(a==='export'){download();return;}if(a==='ax14-check-copies'){await ax14CheckCopies(b);return;}if(a==='backup-previous'||a==='recover-previous'){await previousAction(a==='recover-previous');return;}if(a==='storage-compact'||a==='storage-standard'){changeStorage(a==='storage-compact');return;}if(a==='delete'){deleteCareer();return;}if(a==='restart'){restartCareer();return;}if(a==='calendar-toggle'){calendarAll=!calendarAll;render();panel.querySelector('[data-r23-act=calendar-toggle]')?.focus({preventScroll:true});return;}if(a==='more'){const nav=b.closest('.r2482-nav');const open=nav.classList.toggle('r2482-expanded');b.setAttribute('aria-expanded',String(open));if(open)nav.querySelector('.r2482-nav-secondary button')?.focus();return;}if(a==='native-back'){cpxReturnOrigin();return;}if(a==='tab'){spatialFocus=false;if(tab!==b.dataset.r23Tab)cpxRememberOrigin(b);compactOpen=null;tab=b.dataset.r23Tab;const anchor=b.dataset.r24101Jump;
+ if(b.dataset.mfwHomeTile==='inbox')cx2InboxFilters.set(slotId,Number(b.dataset.homeUnread)>0?'unread':'all');
+ if(anchor&&tab==='table'&&competitionNavigateAnchor(current?.state,anchor))return;render();if(tab==='finance'&&!anchor&&financeOverview())return;if(anchor){
+  jumpTo(anchor);
+  if(b.dataset.mfwHomeTile==='staff'||anchor==='dev02-personal'){
+   const key=anchor==='dev02-personal'?'club:r259:staff':compactOpen;
+   shortcutDialog([...panel.querySelectorAll('dialog[open]')].find(d=>d.dataset.r24112Key===key));
+  }
+ }else{panel.querySelector('.r2482-screen')?.focus({preventScroll:true});root.scrollTo(0,0);}return;}if(a==='jump'){jumpTo(b.dataset.r24101Jump);return;}if(a==='ax02-apply'){const s=current?.state,c=s?cupActive(s):null;if(!s||tab!=='match'||(c?c.status!=='ready':s.phase!=='ready'))return;const x=ax02OpponentContext(s,!!c),p=x&&ax02Proposal(x.plan,x.prediction,x.gap);if(!p||b.dataset.ax02Key!==p.key||b.dataset.ax02Value!==p.value)return;await commit({type:c?'cup-plan':'plan',plan:{...x.plan,...(p.patch||{[p.key]:p.value})}},p.patch?undefined:tr('Aplici recomandarea în planul de joc?','Apply the suggestion to the game plan?'));return;}if(a==='prepare-shape'){if(compactJump('r24-formation'))return;panel.querySelector('#r24-formation')?.scrollIntoView({block:'start'});focusControl(panel.querySelector('[data-r23-formation]'));return;}if(a==='coach-panel'){if(spatialPlayback){spatialPlayback.chain=false;spatialPlayback.chainLabel?.();if(spatialPlayback.playing)spatialPlayback.play();}if(compactJump('r23-decisions'))return;panel.querySelector('#r23-decisions')?.scrollIntoView({block:'start'});focusControl(panel.querySelector('#r23-decisions select'));return;}if(!current?.state)return;if(a==='advanced-enable'){commit({type:a},tr('Activezi modulele disponibile în această carieră? Exportă înainte o copie. Specializarea individuală rămâne alegerea ta.','Enable the available modules in this career? Export a backup first. Individual specialization remains your choice.'));return;}if(a==='match-engine-enable'){commit({type:a},tr('Activezi motorul Advanced pentru meciurile viitoare? Exportă înainte o copie compatibilă cu R25.4.','Enable the Advanced engine for future matches? Export a backup compatible with R25.4 first.'));return;}if(a==='advanced-tactics'){const s=current.state,c=cupActive(s);commit({type:c?'cup-plan':'plan',plan:{...(c?.plan||s.tactics),...M.advancedDefaults}});return;}if(a==='academy-start'){commit({type:a},tr('Deschizi lotul academiei? Exportă înainte o copie compatibilă cu versiunea anterioară.','Start the academy squad? Export a backup compatible with the previous version first.'));return;}if(a==='academy-promote'){const id=b.dataset.r252Id,v=C.academy(current.state).players.find(v=>v.player.id===id);if(v)commit({type:a,id},tr(`Promovezi ${C.playerDisplayName(v.player.name)}? Salariu ${euro(v.wage)} / 30 zile, contract până la finalul S${v.expires}.`,`Promote ${C.playerDisplayName(v.player.name)}? Wage ${euro(v.wage)} / 30 days, contract through S${v.expires}.`));return;}if(a==='enable-registration'){if(root.confirm(tr('Ai exportat o copie compatibilă? Activezi înscrierea?','Have you exported a compatible backup? Enable registration?')))commit({type:a});return;}if(a==='registration-set'){const card=b.closest('[data-r247d4-list]'),selected=new Set([...card.querySelectorAll('[data-r247d4-player]:checked')].map(e=>e.dataset.r247d4Player)),ids=C.user(current.state).players.filter(p=>selected.has(p.id)).map(p=>p.id);commit({type:a,competition:card.dataset.r247d4List,ids});return;}if(a==='loan-out'){const card=b.closest('[data-r247d4-out]');commit({type:'market-loan',mode:'outbound',out:card.dataset.r247d4Out,clubId:card.dataset.r247d4Club,quote:card.dataset.r247d4Quote},tr('Confirmi împrumutul până la final de sezon?','Confirm loan through season end?'));return;}if(a==='enable-terms'){if(root.confirm(tr('Ai exportat o copie compatibilă? Activezi regulile R24.7D.3?','Have you exported a compatible backup? Enable R24.7D.3 rules?')))commit({type:a});return;}if(a==='enable-roster'){if(root.confirm(tr('Ai exportat o copie compatibilă? Activezi lotul variabil și schimburile AI R24.7D.2?','Have you exported a compatible backup? Enable R24.7D.2 flexible squads and AI exchanges?')))commit({type:a});return;}if(a==='enable-management'){if(root.confirm(tr('Ai exportat o copie compatibilă? Activezi instrumentele R24.7D fără a schimba regulile alese?','Have you exported a compatible backup? Enable R24.7D tools without changing your chosen rules?')))commit({type:a});return;}if(a==='apply-training-advice'){const advice=C.trainingRecommendation(current.state);if(advice&&!C.management(current.state)?.autoTraining)commit(advice.action);return;}if(a==='management-delegate'){
  const task=b.dataset.r247dTask,enabled=b.dataset.r247dEnabled==='true';
  if(enabled&&(task==='campus'||task==='staff')){
   const scope=task==='staff'?tr('Asistentul poate dezvolta personalul și semna contracte cu specialiști.','The assistant can upgrade staff and hire specialists.'):tr('Asistentul poate dezvolta facilitățile și serviciile stadionului.','The assistant can upgrade facilities and stadium services.');

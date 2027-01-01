@@ -4112,3 +4112,47 @@ html:root body.mf-manager-only #r23-panel [data-cpx-progress-track] dd {
  margin:0;
  font-variant-numeric:tabular-nums;
 }
+
+/* UX-01: staff roles and delegated tasks are separate destinations. */
+html:root body.mf-manager-only #r23-panel #r24101-tools [data-staff-positions] {
+ display:grid;
+ gap:6px;
+ min-width:0;
+}
+html:root body.mf-manager-only #r23-panel #r24101-tools [data-staff-positions] > div:first-child {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:4px;
+}
+html:root body.mf-manager-only #r23-panel #r24101-tools [data-staff-positions] > div:last-child {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));
+ gap:6px;
+}
+html:root body.mf-manager-only #r23-panel #r24101-tools [data-staff-positions] .r23-btn {
+ min-block-size:44px!important;
+ width:auto!important;
+ margin:0!important;
+ padding:5px 8px!important;
+ font-size:.8rem!important;
+ overflow-wrap:anywhere;
+ white-space:normal!important;
+}
+html:root body.mf-manager-only #r23-panel #r24101-tools [data-staff-position] {
+ display:grid!important;
+ gap:3px;
+ justify-items:start;
+ text-align:left;
+ border:1px solid var(--mfw-uds-edge)!important;
+}
+html:root body.mf-manager-only #r23-panel #r24101-tools [data-staff-position] span {
+ color:var(--mfw-uds-link);
+ font-weight:normal;
+}
+html:root body.mf-manager-only #r23-panel [data-r24121-facility]:focus,
+html:root body.mf-manager-only #r23-panel [data-r259-project]:focus {
+ outline:2px solid var(--r2482-accent);
+ outline-offset:-2px;
+}

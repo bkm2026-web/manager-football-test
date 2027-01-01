@@ -40,6 +40,12 @@ async function check(browser,url,file,width,height,scenario){
    await priority.locator('[data-r24121-context=player]').click();
    await capture('injury');
    assert.match(await page.locator('body').innerText(),/Vlad Crăciun[\s\S]*Accidentat · 24 zile/);
+   // UX-01: leaving a player opened from a priority goes back to that alert.
+   const close=visible('dialog[open]:not(:has(dialog[open])) > header > button');
+   if(await close.count())await close.click();
+   else await visible('[data-r23-act=native-back]').click();
+   await priority.waitFor();
+   assert.ok(await priority.locator('[data-r24121-context=player]').evaluate(el=>el===document.activeElement));
    assert.deepEqual(errors,[]);
    console.log(width,'injury offline OK');
    return;

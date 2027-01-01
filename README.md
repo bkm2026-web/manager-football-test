@@ -1,5 +1,11 @@
 # Manager Football World · Test
 
+## UX-01 · Posturile din Staff
+
+[Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-ux01) · [Exemplu din sezonul 8](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#ux-01) · [Verificări](docs/ux-01.md)
+
+În **Acasă → Staff** vezi cine ocupă cele trei posturi. Apasă pe post pentru a deschide fișa sau proiectul în curs. Sub posturi poți verifica ce responsabilități ai delegat. „Înapoi” te readuce la alegerea anterioară.
+
 ## LOG-03 · Obiectivul sezonului și soldul clubului
 
 [Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-log03) · [Exemplu din sezonul 8](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#log-03) · [Verificări](docs/log-03.md)
