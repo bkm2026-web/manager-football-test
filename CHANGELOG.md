@@ -1,3 +1,7 @@
+## LOG-02 · Test · r25.10.36-log02
+
+În [Priorități](docs/log-02.md) vezi competiția, locurile ocupate, numărul de jucători neînscriși și perioada de editare. Lista îi afișează întâi pe cei neînscriși și verifică numărul de selecții înainte de confirmare. Calendarul și înscrierile folosesc ferestrele carierei. Alertele de contracte, indisponibilitate și plată indică termenele relevante. Schimbările se aplică și în carierele existente. Regulile sportive, ordinea de salvare a jucătorilor și formatul salvărilor rămân aceleași.
+
 ## LOG-01 · Test · r25.10.36-log01
 
 [Locul meciului](docs/log-01.md) apare consecvent în Acasă, la pregătire, în calendar și în istoricul confruntărilor. Meciurile de cupă indică terenul neutru. În campionat se păstrează stadionul gazdei. Suma de la recrutare este etichetată „Buget transferuri”. Corecțiile de afișare se aplică și în carierele existente, fără schimbări de scoruri, economie sau format al salvării.

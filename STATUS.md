@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## LOG-02 · Test · r25.10.36-log02
+
+[Priorități și termene](docs/log-02.md). Verificarea offline acoperă lista blocată în S8 și rezolvarea unei alerte în S1, inclusiv după redeschiderea carierei. Urmează LOG-03 pentru obiectivele sezonului, reperele personale și soldul clubului.
+
 ## LOG-01 · Test · r25.10.36-log01
 
 [Locul meciului, soldul, disponibilitatea și clasamentul](docs/log-01.md) au fost verificate pe carierele S8 și S28. Urmează LOG-02 pentru indicarea acțiunilor disponibile, a motivului blocării și a termenului în Priorități.

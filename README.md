@@ -1,5 +1,11 @@
 # Manager Football World · Test
 
+## LOG-02 · Priorități
+
+[Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-log02) · [Exemple de înscriere](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#log-02) · [Verificări](docs/log-02.md)
+
+În **Acasă → Priorități**, „Lista” arată cine lipsește din competiție și când poți schimba selecția. Când apare „Editează”, poți bifa jucătorii și confirma lista. Dacă toți sunt eligibili, alerta dispare.
+
 ## LOG-01 · Locul meciului
 
 [Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-log01) · [Compară informațiile înainte și după meci](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#log-01) · [Verificări](docs/log-01.md)

@@ -1,3 +1,7 @@
+## LOG-02 · Test
+
+[Reproducere](docs/log-02.md). În Acasă, păstrează separarea dintre înscrierea în competiția curentă, filtrul de indisponibili și analiza pe post. Verifică S8 cu lista Cupei blocată și S1 după confirmarea înscrierii. La LOG-03 folosește aceeași zi din S8 pentru a separa reperul de 132/200 victorii de obiectivul sezonului și soldul de 25.425 EUR de estimarea de 25.021 EUR.
+
 ## LOG-01 · Test
 
 [Reproducere și rezultate](docs/log-01.md). În `js/r23-manager-ui.js`, `fixtureLocation` alege eticheta după competiție. Păstrează ordinea echipelor pentru scor și lovituri de departajare. În LOG-02 folosește cazul S8, ziua 237, cu doi neînscriși și lista de Cupă blocată la 22/22. Distinge filtrul pe post deschis din analiza lotului de filtrul jucătorilor neînscriși.

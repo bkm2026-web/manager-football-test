@@ -23,8 +23,8 @@ function ui(language='ro',view=store){
  const sandbox=vm.createContext({C,M,root:{MFWCalendar:B},store:view,language,calendarAll:false});
  vm.runInContext(`const lang=()=>language;const tr=(ro,en)=>lang()==='en'?en:ro;`+
   ['esc','role','button','notice','euroFormats','euro','cupName','sportingDateTag'].map(constantSource).join('\n')+'\n'+
-  'let paintReads=null;\n'+['fixtureLocation','readView','sportingDate','contextLink','briefingContext','briefingLink','playerIdentity','dashLink','growthTrainingAdvice','managerBriefing','calendarDeadlines','calendarPanel','managerInbox','scoutingReports'].map(functionSource).join('\n')+'\n'+
-  'globalThis.ui={sportingDate,contextLink,briefingContext,briefingLink,managerBriefing,calendarPanel,managerInbox,scoutingReports};',sandbox);
+  'let paintReads=null;\n'+['fixtureLocation','readView','sportingDate','contextLink','briefingContext','briefingLink','playerIdentity','dashLink','growthTrainingAdvice','managerBriefing','windowTiming','registrationLabels','registrationHint','registrationPanel','availabilityPriority','calendarDeadlines','calendarPanel','managerInbox','scoutingReports'].map(functionSource).join('\n')+'\n'+
+  'globalThis.ui={windowTiming,registrationPanel,registrationHint,availabilityPriority,sportingDate,contextLink,briefingContext,briefingLink,managerBriefing,calendarPanel,managerInbox,scoutingReports};',sandbox);
  return sandbox.ui;
 }
 
@@ -232,4 +232,58 @@ test('LOG-01 · the competition determines the venue, the side determines the sc
   assert.equal(rows[3].score,'1–3');
   for(const row of rows.slice(4))assert.doesNotMatch(row.label,/Acasă|Home|Away|Deplasare|Teren neutru|Neutral venue/);
  }
+});
+
+test('LOG-02 · missing players lead the right list and the alert clears after confirmation',()=>{
+ const s=make(),all=C.registration(s).lists.league;
+ const missing=state=>store.view(state,'briefing').messages.filter(m=>m.kind==='availability');
+ const view=ui();
+ for(const n of [1,2]){
+  const state=C.command(s,{type:'registration-set',competition:'league',ids:all.slice(0,-n)});
+  const before=C.pack(state),messages=missing(state);
+  assert.equal(messages.length,n);
+  const {label,detail,link}=view.availabilityPriority(state,messages);
+  assert.equal(label,'Campionat · '+(all.length-n)+'/24');
+  assert.match(detail,/până la E3/);
+  assert.ok(link.includes('data-r24121-id="'+messages[0].playerId+'"'));
+  assert.match(link,/data-r24121-competition="league".*Editează/);
+  const html=view.registrationPanel(state);
+  assert.equal(html.match(/data-r247d4-player="([^"]+)"/)[1],messages[0].playerId);
+  assert.match(html,/data-r23-act="registration-set"/);
+  assert.equal(C.pack(state),before);
+  assert.equal(missing(C.command(state,{type:'registration-set',competition:'league',ids:all})).length,0);
+ }
+ assert.match(view.registrationHint(12,20),/13/);
+ assert.match(view.registrationHint(20,20),/plină/);
+ assert.match(view.registrationHint(21,20),/1$/);
+});
+
+test('LOG-02 · deadlines follow the career schedule, temporary stops and rollover',()=>{
+ const s={...make(),schedule:Array(38),globalEconomyVersion:1},view=ui();
+ const at=(round,phase='ready',current=null)=>view.windowTiming({...s,round,phase,world:{current}});
+ assert.equal(at(0).ranges,'1–6 / 20–24');
+ assert.equal(at(5).end,'E6');
+ assert.equal(at(5,'half').start,'din E20');
+ assert.equal(at(6,'report').start,'din E20');
+ assert.equal(at(19,'report').start,'după raport');
+ assert.equal(at(19,'ready',{}).start,'după cupă');
+ assert.equal(at(19).end,'E24');
+ assert.equal(at(23,'live').start,'din S2');
+ assert.equal(at(30,'ready',{}).start,'din S2');
+ assert.equal(at(38,'complete').start,'din S2');
+ assert.equal(ui('en').windowTiming({...s,round:7}).start,'from R20');
+ assert.equal(view.windowTiming({...s,schedule:Array(4)}).ranges,'1–2 / 3–4');
+});
+
+test('LOG-02 · injuries and suspensions preserve player and filtered squad routes',()=>{
+ const s=make(),view=ui(),p=C.user(s).players[0];
+ const injury={kind:'availability',name:p.name,playerId:p.id,injuryDays:5,recoveryDay:367};
+ const single=view.availabilityPriority(s,[injury]);
+ assert.match(single.detail,/S2 · Ziua 2/);
+ assert.match(single.link,/context="player"/);
+ const group=view.availabilityPriority(s,[injury,{kind:'availability',suspended:true}]);
+ assert.match(group.detail,/Suspendare/);
+ assert.match(group.link,/context="squad".*id="unavailable"/);
+ const mixed=view.availabilityPriority(s,[injury,{kind:'availability',registered:false,playerId:'absent'}]);
+ assert.match(mixed.link,/context="registration".*id="absent".*context="squad"/);
 });
