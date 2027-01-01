@@ -1,3 +1,7 @@
+## UX-02 · Test
+
+[Reproducere](docs/ux-02.md). Păstrează culorile cardurilor în variabilele UDS. La Stadion, numai `.dev04-scroll` trebuie să deruleze conținutul de sub file. Nu aplica înălțimea `max-content` a vechiului panou pe `.mfw-dev04`. Verificarea pe un dispozitiv Android real rămâne deschisă. UX-03 urmărește navigarea cu tastatura și contrastul pe desktop.
+
 ## UX-01 · Test
 
 [Trasee și verificări](docs/ux-01.md). Acasă și Staff folosesc împreună `staffPositions`. Pentru scurtături, `shortcutDialog` asociază fereastra cu ultima intrare din istoricul interfeței. Păstrează navigarea obișnuită între Campus și Personal. La UX-02 repetă pe Android verificările de dimensiune, rotație și revenire din fișele celor trei posturi.

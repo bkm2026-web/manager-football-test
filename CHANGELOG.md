@@ -1,3 +1,7 @@
+## UX-02 · Test · r25.10.36-ux02
+
+[Temele și comenzile pe telefon](docs/ux-02.md). Campus, Stadion, Comunitate și Proiecte folosesc paleta aleasă la începutul jocului. În Stadion, filele rămân la vedere când derulezi detaliile. Pe ecranele tactile am mărit comenzile din antet, liste, meniuri și alerte. Motorul și salvările rămân neschimbate.
+
 ## UX-01 · Test · r25.10.36-ux01
 
 [Scurtături din Acasă](docs/ux-01.md). Staff arată separat posturile ocupate și responsabilitățile delegate. Un post deschide fișa sau proiectul în curs. Agenda deschide mesajele necitite, iar Transferuri deschide lista de urmărire când ai salvat jucători. „Înapoi” te readuce la butonul de plecare. Regulile de joc și formatul salvărilor rămân aceleași.

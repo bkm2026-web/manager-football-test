@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## UX-02 · Test · r25.10.36-ux02
+
+[Teme și ecrane tactile](docs/ux-02.md). Cele patru panouri folosesc tema activă. Rotația și comenzile tactile au fost verificate în Chromium. Rămâne proba pe telefon Android fizic. Urmează UX-03 pe desktop.
+
 ## UX-01 · Test · r25.10.36-ux01
 
 [Staff și navigare contextuală](docs/ux-01.md). Cardurile deschid posturile, mesajele necitite și jucătorii urmăriți. Urmează UX-02 pentru ecranele tactile și rotația pe Android.

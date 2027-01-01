@@ -8,7 +8,7 @@ function mount(host,s,v,{tr,esc,euro,commit}){
  const {current,options,local,national,international}=r;
  const fmt=n=>n.toLocaleString(tr('ro-RO','en-GB'));
  const labels={off:tr('Fără','None'),bus:tr('Transport','Bus'),school:tr('Școli','Schools')};
- const groups=[[local,t('Locali','Local'),'#78ddad'],[national,t('Naționali','National'),'#f4cb78'],[international,t('Internaționali','International'),'#8fc5ff']];
+ const groups=[[local,t('Locali','Local'),'var(--mfw-uds-link)'],[national,t('Naționali','National'),'var(--mfw-uds-text)'],[international,t('Internaționali','International'),'var(--mfw-uds-muted)']];
  let offset=0;
  const ring=groups.map(([n,,color])=>{
   const share=100*n/v.supporters;

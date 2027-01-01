@@ -51,10 +51,10 @@ function mount(dialog,s,v,{tr,esc,euro,commit,section,remember}){
  const title=dialog.querySelector('header h2');title.textContent=tr('MFW RPG · Stadion','MFW RPG · Stadium');
  const wrap=document.createElement('div');wrap.className='mfw-dev04';wrap.dataset.mfwDensitySkip='';
  wrap.innerHTML=`<div class="dev04-nav" role="group" aria-label="${text('Stadion','Stadium')}">${Object.entries(names).map(([k,name])=>`<button type="button" data-dev04-tab="${k}">${esc(name)}</button>`).join('')}</div>
-  <div class="dev04-body"><div class="dev04-visual"></div><div class="dev04-plan"></div></div>
-  <div><details class="dev04-notes"><summary>${text('Detalii și calcule','Details and calculations')}</summary><div class="dev04-explain"></div><div class="dev04-existing"></div></details></div>`;
+  <div class="dev04-scroll"><div class="dev04-body"><div class="dev04-visual"></div><div class="dev04-plan"></div></div>
+  <div><details class="dev04-notes"><summary>${text('Detalii și calcule','Details and calculations')}</summary><div class="dev04-explain"></div><div class="dev04-existing"></div></details></div></div>`;
  const get=sel=>wrap.querySelector(sel);
- const visual=get('.dev04-visual'),plan=get('.dev04-plan'),notes=get('.dev04-notes'),more=get('.dev04-existing');
+ const scroll=get('.dev04-scroll'),visual=get('.dev04-visual'),plan=get('.dev04-plan'),notes=get('.dev04-notes'),more=get('.dev04-existing');
  const expandActions=stadium.querySelector('.r25104-invest-actions'),serviceActions=services.querySelector('.mfw-stadium-services-action');
  const follow=stadium.querySelector('[data-campus-project] button');
  body.replaceChildren(wrap);
@@ -126,13 +126,13 @@ function mount(dialog,s,v,{tr,esc,euro,commit,section,remember}){
  function select(k){
   remember(k);
   for(const b of wrap.querySelectorAll('[data-dev04-tab]'))b.setAttribute('aria-pressed',String(b.dataset.dev04Tab===k));
-  notes.open=false;more.replaceChildren();body.scrollTop=0;
+  notes.open=false;more.replaceChildren();scroll.scrollTop=0;
   if(k==='stands')stands();else project(k==='services');
  }
  for(const b of wrap.querySelectorAll('[data-dev04-tab]'))b.onclick=()=>select(b.dataset.dev04Tab);
  notes.addEventListener('toggle',()=>{
-  if(notes.open)notes.scrollIntoView({block:'nearest'});
-  else body.scrollTop=0;
+  if(notes.open)scroll.scrollTop+=notes.getBoundingClientRect().top-scroll.getBoundingClientRect().top;
+  else scroll.scrollTop=0;
  });
  select(section||'stands');
  dialog._mfwStadium=select;

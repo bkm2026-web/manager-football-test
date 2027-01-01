@@ -1167,7 +1167,7 @@ html body.mf-manager-only #r23-panel dialog[open] :is(.mfw-cx3-investment,.mfw-c
 html body.mf-manager-only #r23-panel dialog[data-r24112-key="club:facility:stadium"][open]>.r24112-dialog-content{
  display:flex!important;flex-direction:column!important;gap:6px;overflow-y:auto!important;overflow-x:hidden!important;
 }
-html body.mf-manager-only #r23-panel dialog[data-r24112-key="club:facility:stadium"][open]>.r24112-dialog-content>*{
+html body.mf-manager-only #r23-panel dialog[data-r24112-key="club:facility:stadium"][open]>.r24112-dialog-content>:not(.mfw-dev04){
  flex:0 0 auto!important;min-height:max-content!important;max-height:none!important;
 }
 body.mf-manager-only .mfw-cx4-settings-launch{display:none!important}
@@ -4155,4 +4155,77 @@ html:root body.mf-manager-only #r23-panel [data-r24121-facility]:focus,
 html:root body.mf-manager-only #r23-panel [data-r259-project]:focus {
  outline:2px solid var(--r2482-accent);
  outline-offset:-2px;
+}
+
+/* UX-02 · Touch targets take precedence over the compact density rules.
+   Keep the table, toolbar and rail in separate scroll areas. */
+@layer mfw-touch {
+ @media (pointer:coarse) {
+  #r23-panel :is(
+   .r24120-header-tools>button,.mfw-home-active-priorities button,
+   .mfw-rule3-academy-head>button,.r251032-rail-item,.r251032-rail-toggle,
+   .mfw-sqx-nav button,.r24114-player-line,.r24114-message-line,
+   .mfw-inbox-heading button,.mfw-cx2-inbox-tools button,
+   .mfw-trx-primary>button,.mfw-trx-context,.mfw-trx-sort,
+   .mfw129-toolbar button,.r24114-match-controls button,.mfw-dev02 summary
+  ) {
+   min-block-size:44px!important;
+   min-inline-size:44px!important;
+   box-sizing:border-box!important;
+  }
+  #r23-panel :is(.mfw-trx-primary,.mfw-sqx-nav,.mfw-cx2-inbox-tools[data-mfw-inbox-rail],.r251032-page-nav:has(>.r251032-rail-item)){
+   grid-template-rows:none!important;
+   grid-auto-rows:minmax(44px,auto)!important;
+   align-content:start!important;
+   max-height:100%!important;
+   overflow-y:auto!important;
+   scrollbar-width:thin;
+  }
+  #r23-panel .r251032-market-rail{
+   overflow-y:auto!important;
+  }
+  #r23-panel .r251032-market-rail .mfw-trx-primary{
+   height:auto!important;max-height:none!important;
+   flex:none!important;overflow:visible!important;
+  }
+  #r23-panel :is(.r24114-player-line,.r24114-message-line,.mfw-home-active-priorities .r24121-priority){
+   height:auto!important;max-height:none!important;
+  }
+  #r23-panel .r24114-player-table[data-r24121-view=squad-general]{
+   --mfw-player-cols:minmax(96px,1.8fr) minmax(44px,.48fr) minmax(44px,.42fr) minmax(44px,.46fr) minmax(68px,.9fr) minmax(82px,1.12fr) 12px!important;
+  }
+  #r23-panel .r24114-player-table[data-r24121-view=squad-contracts]{
+   --mfw-player-cols:minmax(92px,1.65fr) minmax(44px,.42fr) minmax(44px,.42fr) minmax(44px,.45fr) minmax(50px,.66fr) minmax(73px,.9fr) minmax(70px,1.05fr) 12px!important;
+  }
+  /* Assign the sortable columns real space instead of overlapping adjacent headings. */
+  #r23-panel .mfw129-table-wrap table[data-mfw-comp-sorted] th{
+   padding:0!important;
+   width:44px!important;
+  }
+  #r23-panel .mfw129-table-wrap table[data-mfw-comp-sorted] th:has([data-mfw-comp-sort=name]){
+   width:auto!important;
+  }
+  #r23-panel .mfw129-table-wrap table[data-mfw-comp-sorted]{
+   min-width:480px!important;
+  }
+ }
+ @media (pointer:coarse) and (orientation:landscape) and (min-width:541px) and (max-height:500px){
+  #r23-panel [data-mfw-ucx-home]:has(.mfw-home-active-priorities:not([data-mfw-home-priority-count="1"])){
+   grid-template-rows:minmax(clamp(104px,40dvh,144px),1.35fr) minmax(52px,1fr) minmax(52px,.82fr)!important;
+  }
+  #r23-panel :is([data-mfw-home-tile=market],[data-mfw-home-tile=inbox],[data-mfw-home-tile=campus]) .mfw-home-tile-head b{
+   white-space:normal!important;
+   overflow-wrap:normal!important;
+   line-height:1.04!important;
+  }
+  #r23-panel [data-mfw-home-tile=campus] .mfw-home-note{
+   white-space:normal!important;line-height:1.06!important;
+  }
+ }
+ @media (pointer:coarse) and (orientation:landscape) and (max-height:320px){
+  /* The first day has no standings yet. Leave the season objective its own row. */
+  #r23-panel [data-mfw-home-tile=league] .mfw-home-note:has(+.mfw-home-note),
+  #r23-panel :is([data-mfw-home-tile=inbox],[data-mfw-home-tile=market]) .mfw-home-note{display:none!important}
+  #r23-panel [data-mfw-home-tile=market] .mfw-home-tile-data{gap:0!important}
+ }
 }

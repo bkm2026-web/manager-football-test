@@ -1,5 +1,11 @@
 # Manager Football World · Test
 
+## UX-02 · Tema clubului pe telefon
+
+[Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-ux02) · [Raport](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#ux-02) · [Verificări](docs/ux-02.md)
+
+Alege tema **Compact Manager** și deschide **Campus → Stadion**. Cardurile preiau fundalul bleumarin și accentul verde. Deschide **Detalii și calcule** și derulează. Poți comuta între Tribune, Extindere și Servicii fără să revii sus.
+
 ## UX-01 · Posturile din Staff
 
 [Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-ux01) · [Exemplu din sezonul 8](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#ux-01) · [Verificări](docs/ux-01.md)
