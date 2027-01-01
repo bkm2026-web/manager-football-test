@@ -3279,11 +3279,11 @@ html:root body.mf-manager-only #r23-panel .mfw-trx-quick>button{width:100%;min-h
 /* TRX-06: explicit same grid for heading + row, keep all transfer columns in
    the 732/812 landscape viewport where possible. No outer-page overflow. */
 html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted].r24114-player-table[data-r24121-view=market-gain]{
- --mfw-player-cols:minmax(90px,2fr) 44px 44px 44px 48px minmax(70px,.92fr) minmax(80px,1.22fr) 12px;
+ --mfw-player-cols:minmax(90px,2fr) 44px 44px 44px 48px minmax(96px,1.1fr) minmax(80px,1.22fr) 12px;
  --mfw-player-min:474px;
 }
 html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted].r24114-player-table[data-r24121-view=market-general]{
- --mfw-player-cols:minmax(90px,2fr) 44px 44px 44px minmax(72px,.92fr) minmax(80px,1.22fr) 12px;
+ --mfw-player-cols:minmax(90px,2fr) 44px 44px 44px minmax(96px,1.1fr) minmax(80px,1.22fr) 12px;
  --mfw-player-min:422px;
 }
 html:root body.mf-manager-only #r23-panel [data-mfw-trx-sorted].r24114-player-table :is(.r24114-list-heading,.r24114-player-line) [data-field=fee]{text-align:right!important;}
@@ -4157,17 +4157,105 @@ html:root body.mf-manager-only #r23-panel [data-r259-project]:focus {
  outline-offset:-2px;
 }
 
-/* UX-02 · Touch targets take precedence over the compact density rules.
-   Keep the table, toolbar and rail in separate scroll areas. */
+/* UX-04 · In short landscape, let the existing route-count grids share the rail.
+   Keep the main actions large and size only the repeated data controls to the viewport. */
+@layer mfw-compact {
+ #r23-panel .mfw-honours-links>.r23-btn{
+  margin:0!important;
+  flex:1 1 auto;
+  width:auto!important;
+  white-space:normal!important;
+  color:var(--mfw-uds-text)!important;
+  background:var(--mfw-uds-header)!important;
+  border:1px solid var(--mfw-uds-edge)!important;
+  border-radius:var(--mfw-uds-control-radius)!important;
+ }
+ #r23-panel .mfw-honours-links>.r23-btn:is(:focus-visible,:hover){
+  background:var(--mfw-uds-hover)!important;
+  border-color:var(--mfw-uds-link)!important;
+ }
+ #r23-panel .mfw-trx-context>span:first-of-type{display:block!important}
+ @media (orientation:landscape) and (max-height:500px){
+  #r23-panel{
+   --data-row:clamp(25px,8.2dvh,36px);
+   --data-head:clamp(24px,7.7dvh,32px);
+  }
+  #r23-panel :is(.r24114-player-line,.r24114-message-line){
+   min-block-size:var(--data-row)!important;
+   block-size:auto!important;
+   padding-block:1px!important;
+   box-sizing:border-box!important;
+  }
+  #r23-panel :is(.r24114-list-heading,.mfw-inbox-heading,.mfw-inbox-heading button,.r24114-list-heading .mfw-trx-sort,.mfw-comp-sort){
+   min-block-size:var(--data-head)!important;
+   block-size:auto!important;
+   padding-block:0!important;
+  }
+  #r23-panel .mfw129-center:has(table[data-mfw-comp-sorted]) .mfw129-toolbar button{
+   min-block-size:32px!important;
+   block-size:auto!important;
+   padding-block:0!important;
+  }
+  #r23-panel .mfw129-table-wrap table[data-mfw-comp-sorted] :is(th,td){
+   padding-block:0!important;
+   height:var(--data-head)!important;
+   font-size:clamp(11px,1.55vw,14px)!important;
+  }
+  #r23-panel .mfw129-center:has(table[data-mfw-comp-sorted]) .mfw129-toolbar{
+   grid-template-rows:auto!important;
+   padding-block:0!important;
+  }
+  #r23-panel .mfw129-table-wrap table[data-mfw-comp-sorted] .mfw-ax11-club-link{
+   min-block-size:var(--data-head)!important;
+   block-size:var(--data-head)!important;
+   padding-block:0!important;
+  }
+  #r23-panel :is(.mfw-honours-links>.r23-btn,.mfw-ax13-toolbar button,.mfw-ax13-toolbar select,[data-cpx-progress-tracks]>summary){
+   min-block-size:34px!important;
+   font-size:clamp(12px,1.55vw,14px)!important;
+   padding-block:3px!important;
+  }
+  #r23-panel .mfw-honours-links>.r23-btn{padding-inline:6px!important}
+  #r23-panel [data-cpx-progress-tracks]{margin-block:4px!important}
+  #r23-panel :is(.mfw-trx-primary>button,.mfw-trx-context,.mfw-cx2-inbox-tools button,.r251032-rail-item,.r251032-rail-toggle){
+   min-block-size:24px!important;
+  }
+  /* Live decisions: reserve the whole Apply button, including the draft controls. */
+  #r23-panel dialog[data-mfw-live-decisions]:has(.mfw-lb){
+   --lb-control:44px!important;
+  }
+  #r23-panel .mfw-lb-pitch button.mfw-lb-player{
+   min-block-size:24px!important;
+  }
+  #r23-panel .mfw-lb-list .mfw-lb-row{
+   grid-template-columns:minmax(0,1fr) 3.5em 3em 4em!important;
+  }
+  #r23-panel .mfw-lb-head button[data-lb-sort]{
+   min-inline-size:24px!important;
+   min-block-size:26px!important;
+   padding-inline:0!important;
+   font:inherit!important;
+  }
+  #r23-panel .mfw-prep-horizontal-pitch [data-r24120-xi]{
+   flex:0 1 44px!important;
+   min-block-size:24px!important;
+   max-block-size:44px!important;
+  }
+ }
+}
 @layer mfw-touch {
  @media (pointer:coarse) {
+  #r23-panel :is(.r24120-header-tools>button,.mfw-home-active-priorities button,.mfw-rule3-academy-head>button,.r24114-match-controls button,.mfw-dev02 summary){
+   min-block-size:44px!important;min-inline-size:44px!important;box-sizing:border-box!important;
+  }
+ }
+ @media (pointer:coarse) and (min-height:501px), (pointer:coarse) and (orientation:portrait) {
   #r23-panel :is(
-   .r24120-header-tools>button,.mfw-home-active-priorities button,
-   .mfw-rule3-academy-head>button,.r251032-rail-item,.r251032-rail-toggle,
+   .r251032-rail-item,.r251032-rail-toggle,
    .mfw-sqx-nav button,.r24114-player-line,.r24114-message-line,
    .mfw-inbox-heading button,.mfw-cx2-inbox-tools button,
    .mfw-trx-primary>button,.mfw-trx-context,.mfw-trx-sort,
-   .mfw129-toolbar button,.r24114-match-controls button,.mfw-dev02 summary
+   .mfw129-toolbar button
   ) {
    min-block-size:44px!important;
    min-inline-size:44px!important;
@@ -4188,6 +4276,8 @@ html:root body.mf-manager-only #r23-panel [data-r259-project]:focus {
    height:auto!important;max-height:none!important;
    flex:none!important;overflow:visible!important;
   }
+ }
+ @media (pointer:coarse) {
   #r23-panel :is(.r24114-player-line,.r24114-message-line,.mfw-home-active-priorities .r24121-priority){
    height:auto!important;max-height:none!important;
   }

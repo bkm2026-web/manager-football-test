@@ -1,3 +1,7 @@
+## UX-04 · Test · r25.10.36-ux04
+
+Pe telefon în poziție orizontală, Lot, Transferuri, Mesaje și Clasament afișează mai multe rânduri. În Primul 11, marcajele se adaptează vertical la spațiul terenului. În timpul meciului, butonul „Aplică și continuă” încape integral în bara de acțiuni. Ferestrele din Palmares, inclusiv coeficienții țărilor, preiau tema carierei. Am uniformizat denumirile din Acasă și meniuri în română și engleză. Regulile de joc și salvările rămân neschimbate.
+
 ## UX-03b · Test · r25.10.36-ux03b
 
 Am eliminat secțiunea R22 din meniul de salvări și legătura spre importul istoric din „Restaurează o carieră”. La alegerea unui fișier incompatibil, jocul explică ce copie poți folosi. Salvările existente, exportul, importul JSON și gzip pentru carierele actuale și Google Drive rămân neschimbate.

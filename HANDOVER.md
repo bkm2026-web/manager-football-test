@@ -1,3 +1,7 @@
+## UX-04 · Test · r25.10.36-ux04
+
+[Verificări UX-04](docs/ux-04.md). Verifică primul și ultimul rând după sortare, apoi schimbă tema cu Palmares deschis. În modul orizontal scurt, comenzile repetate din liste și barele laterale au dimensiuni adaptive. Păstrează spațiul pentru acțiunile principale și verifică separat grilele de pe desktop.
+
 ## UX-03b · Test · r25.10.36-ux03b
 
 În meniul de salvări verifică opțiunile de actualizare și stocare în română și engleză. Într-un slot liber verifică respingerea unei copii istorice, apoi importul unei copii actuale. Păstrează datele istorice și accesul prin adrese deja salvate. Interfața curentă nu oferă legături spre recuperarea R22.

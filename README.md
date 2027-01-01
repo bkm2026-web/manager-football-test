@@ -1,5 +1,11 @@
 # Manager Football World · Test
 
+## UX-04 · Liste și Palmares
+
+[Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-ux04) · [Ce am verificat](docs/ux-04.md)
+
+Pe telefon în poziție orizontală vezi mai mulți jucători și mai multe echipe. Ferestrele din Palmares preiau tema carierei.
+
 ## UX-03b · Salvări și restaurare
 
 [Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-ux03b)

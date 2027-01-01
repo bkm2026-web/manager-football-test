@@ -1254,7 +1254,9 @@ body.mf-manager-only #r23-panel .r24120-drawer .r2482-more{display:none!importan
 }
 /* Compact Manager carries a restrained navy/green stadium identity. Keep the
    eight free themes' existing tokens; the other palettes are not recolored. */
-:root[data-mf-interface=compact] #r23-panel.r2482-career{--bg:#0b1520;--surface:#142332;--ink:#f2f7f8;--muted:#b0c1cb;--line:#304756;--chip:#203a46;background:radial-gradient(ellipse at 75% -35%,#244d4e 0,transparent 58%),linear-gradient(145deg,#09121b,#101f29);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0}
+:root[data-mf-interface=compact] dialog.mfw-rivals,
+:root[data-mf-interface=compact] #r23-panel.r2482-career{--bg:#0b1520;--surface:#142332;--ink:#f2f7f8;--muted:#b0c1cb;--line:#304756;--chip:#203a46}
+:root[data-mf-interface=compact] #r23-panel.r2482-career{background:radial-gradient(ellipse at 75% -35%,#244d4e 0,transparent 58%),linear-gradient(145deg,#09121b,#101f29);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0}
 :root[data-mf-interface=compact] #r23-panel.r2482-career :is(h1,h2,h3){font-family:inherit;font-weight:720;letter-spacing:-.02em}
 :root[data-mf-interface=compact] #r23-panel .r24130-shell .r23-card{background:linear-gradient(145deg,#152838,#11202c);border-color:#35505b}
 :root[data-mf-interface=compact] #r23-panel .r24130-shell .r2482-next{background:linear-gradient(155deg,#173b39,#11252c)!important;border-color:#487e69!important}
@@ -2156,22 +2158,22 @@ html:root body.mf-manager-only #r23-panel #r24101-tools .mfw-dev02-actions butto
 }
 
 /* BAL-10 · The rivalry archive only opens on request. */
-dialog.mfw-rivals{box-sizing:border-box;width:min(560px,94vw);max-height:90dvh;padding:0 16px 16px;overflow:auto;overscroll-behavior:contain;background:#0b3028;color:#f4faf4;border:1px solid #477663;border-radius:16px;font:16px/1.45 system-ui,sans-serif}
-dialog.mfw-rivals::backdrop{background:#010e0bc9}
-.mfw-rivals header{position:sticky;top:0;padding:10px 0;background:#0b3028;display:flex;align-items:center;justify-content:space-between;font-size:20px;z-index:1}
-.mfw-rivals button,.mfw-rivals select{box-sizing:border-box;min-height:44px;background:#184637;color:#fff;border:1px solid #598373;border-radius:10px;padding:8px;font:600 16px system-ui;cursor:pointer}
+dialog.mfw-rivals{box-sizing:border-box;width:min(560px,94vw);max-height:90dvh;padding:0 16px 16px;overflow:auto;overscroll-behavior:contain;background:var(--mfw-uds-surface);color:var(--mfw-uds-text);border:1px solid var(--mfw-uds-edge);border-radius:var(--mfw-uds-dialog-radius);font:inherit;font-size:15px;line-height:1.4}
+dialog.mfw-rivals::backdrop{background:rgb(0 0 0 / 60%)}
+.mfw-rivals header{position:sticky;top:0;padding:10px 0;background:var(--mfw-uds-surface);display:flex;align-items:center;justify-content:space-between;font-size:20px;z-index:1}
+.mfw-rivals button,.mfw-rivals select{box-sizing:border-box;min-height:44px;background:var(--mfw-uds-header);color:var(--mfw-uds-text);border:1px solid var(--mfw-uds-edge);border-radius:var(--mfw-uds-control-radius);padding:8px;font:inherit;font-weight:650;cursor:pointer}
 .mfw-rivals select{width:100%;margin:5px 0 10px}
-.mfw-rivals label,.mfw-rivals p,.mfw-rivals-stats{color:#c6e1d6;font-size:14px}
+.mfw-rivals label,.mfw-rivals p,.mfw-rivals-stats{color:var(--mfw-uds-text);font-size:14px}
 .mfw-rivals-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
-.mfw-rivals-stats span{padding:9px 5px;text-align:center;background:#164438;border-radius:10px}
-.mfw-rivals-stats b{display:block;color:#ffda82;font-size:16px}
-.mfw-rivals section,.mfw-rivals details{border-top:1px solid #366153;padding:10px 0}
+.mfw-rivals-stats span{padding:9px 5px;text-align:center;background:var(--mfw-uds-header);border-radius:var(--mfw-uds-control-radius)}
+.mfw-rivals-stats b{display:block;color:var(--mfw-uds-link);font-size:16px}
+.mfw-rivals section,.mfw-rivals details{border-top:1px solid var(--mfw-uds-divider);padding:10px 0}
 .mfw-rivals p{margin:4px 0}
-.mfw-rivals summary{color:#7eeac3;font-weight:650;cursor:pointer;padding:7px 0}
+.mfw-rivals summary{color:var(--mfw-uds-link);font-weight:650;cursor:pointer;padding:7px 0}
 .mfw-champions section{overflow-wrap:anywhere}
-.mfw-champions section strong{color:#ffda82}
+.mfw-champions section strong{color:var(--mfw-uds-link)}
 .mfw-champions summary{min-height:32px}
-[data-r23-act="club-champions"]{margin:0 0 6px 6px}
+
 @media(max-height:500px){
  .mfw-champions .mfw-rivals-stats{margin-bottom:4px}
  .mfw-champions .mfw-rivals-stats span{padding:5px}
@@ -2185,7 +2187,7 @@ dialog.mfw-rivals::backdrop{background:#010e0bc9}
 .mfw-starters label{min-width:0}
 .mfw-starters select{margin-bottom:0}
 .mfw-starters [data-starter-response]{margin-top:12px}
-.mfw-starters [data-starter-send]{color:#102f26;background:#ffda82}
+.mfw-starters [data-starter-send]{color:var(--mf-accent-ink);background:var(--mf-accent)}
 .mfw-starters [data-starter-alt]{display:block;width:100%;margin-top:8px;text-align:left;overflow-wrap:anywhere}
 @media(max-height:500px){
  .mfw-starters header{padding:5px 0}
@@ -2196,15 +2198,15 @@ dialog.mfw-rivals::backdrop{background:#010e0bc9}
 /* BAL-14 */
 .mfw-world-filters{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:10px}
 .mfw-world-titles table{width:100%;margin:8px 0;border-collapse:collapse;font-size:14px;color:inherit;background:transparent}
-.mfw-world-titles caption{text-align:left;color:#ffda82;font-weight:700;padding-bottom:6px}
-.mfw-world-titles th,.mfw-world-titles td{padding:6px 3px;text-align:right;border-top:1px solid #366153;white-space:normal}
+.mfw-world-titles caption{text-align:left;color:var(--mfw-uds-link);font-weight:700;padding-bottom:6px}
+.mfw-world-titles th,.mfw-world-titles td{padding:6px 3px;text-align:right;border-top:1px solid var(--mfw-uds-divider);white-space:normal}
 .mfw-world-titles th:first-child{text-align:left}
-.mfw-world-titles td b{color:#ffda82}
+.mfw-world-titles td b{color:var(--mfw-uds-link)}
 .mfw-world-titles details p{overflow-wrap:anywhere}
 @media(max-width:460px){.mfw-world-filters{grid-template-columns:1fr}.mfw-world-titles table{font-size:12px}}
 
-.mfw-continental [data-coefficients]{display:block;width:100%;margin-bottom:8px;color:#ffda82}
-.mfw-coefficients tr[aria-current]{background:#205742}
+.mfw-continental [data-coefficients]{display:block;width:100%;margin-bottom:8px;color:var(--mfw-uds-link)}
+.mfw-coefficients tr[aria-current]{background:var(--mfw-uds-hover)}
 .mfw-coefficients .mfw-rivals-stats span{overflow-wrap:anywhere;min-width:0}
 
 .mfw-ledger-title{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-shrink:0}
@@ -2212,8 +2214,18 @@ dialog.mfw-rivals::backdrop{background:#010e0bc9}
 .mfw-cup-income p{overflow-wrap:anywhere}
 
 .mfw-u20{overflow-wrap:anywhere}
-.mfw-u20 section strong,.mfw-u20 [data-u20-result] strong{color:#ffda82}
-.mfw-u20-player{padding:7px 0;border-bottom:1px solid #335349}
-.mfw-u20-player[data-homegrown] b{color:#ffda82}
-.mfw-u20 [data-u20-play]{width:100%;background:#ffda82;color:#10271e}
+.mfw-u20 section strong,.mfw-u20 [data-u20-result] strong{color:var(--mfw-uds-link)}
+.mfw-u20-player{padding:7px 0;border-bottom:1px solid var(--mfw-uds-divider)}
+.mfw-u20-player[data-homegrown] b{color:var(--mfw-uds-link)}
+.mfw-u20 [data-u20-play]{width:100%;background:var(--mf-accent);color:var(--mf-accent-ink)}
 .mfw-u20 [data-u20-result]:not(:empty){padding:12px 0;font-size:18px;text-align:center}
+.mfw-rivals header{gap:10px;border-bottom:1px solid var(--mfw-uds-divider);margin-bottom:8px}
+.mfw-rivals :is(button,select,summary):focus-visible{outline:2px solid var(--mfw-uds-focus);outline-offset:-2px}
+.mfw-rivals button:hover{border-color:var(--mfw-uds-link)}
+.mfw-rivals :is(select,option){color:var(--mfw-uds-text);background:var(--mfw-uds-header)}
+.mfw-honours-links{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-height:500px){
+ .mfw-rivals header{font-size:17px;padding-block:4px;margin-bottom:4px}
+ .mfw-rivals section,.mfw-rivals details{padding-block:5px}
+ .mfw-rivals summary{min-height:0}
+}

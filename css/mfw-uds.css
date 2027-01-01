@@ -2,6 +2,8 @@
  * Loaded last. Scope: management workspaces only; no match layout, pitch,
  * simulation, game state, sizing, navigation routing or save mutations.
  * The selected interface/premium theme remains authoritative. */
+/* Archive dialogs are mounted on body, outside the panel. */
+body.mf-manager-only dialog.mfw-rivals,
 body.mf-manager-only #r23-panel {
   --mfw-uds-bg: var(--bg);
   --mfw-uds-surface: var(--surface);

@@ -54,7 +54,9 @@ def run_sort_journeys(browser, root, h, report, ok):
              const rect=e=>e.getBoundingClientRect(),issues=[];
              for(const f of fields){
               const cell=h.querySelector('[data-field="'+f+'"]'),q=rect(cell),button=rect(cell.querySelector('button'));
-              if(q.width<=0||button.height<43.9)issues.push([f,'header',q.width,button.height]);
+              // UX-04: short landscape has compact data headers. Keep the desktop target.
+              const compact=matchMedia('(orientation:landscape) and (max-height:500px)').matches;
+              if(button.width<24||button.height<(compact?24:43.9))issues.push([f,'header',q.width,button.height]);
               for(const row of [rows[0],rows.at(-1)].filter(Boolean)){
                const el=row.querySelector('[data-field="'+f+'"]'),r=el&&rect(el);
                if(!r||r.width<=0||Math.abs(r.left-q.left)>2||Math.abs(r.right-q.right)>2)issues.push([f,'alignment',q.left,r?.left,q.right,r?.right]);

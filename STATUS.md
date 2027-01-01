@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## UX-04 · Test · r25.10.36-ux04
+
+În Chromium la 768 × 308 încap 8 jucători în Lot și Transferuri și 6 cluburi în Clasament. Palmares folosește tema selectată. Urmează BAL-19, verificarea opțiunilor tactice.
+
 ## UX-03b · Test · r25.10.36-ux03b
 
 Meniurile de salvare și restaurare afișează opțiunile pentru carierele actuale. Formatul salvărilor și cheile de stocare sunt aceleași.
