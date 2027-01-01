@@ -4229,3 +4229,67 @@ html:root body.mf-manager-only #r23-panel [data-r259-project]:focus {
   #r23-panel [data-mfw-home-tile=market] .mfw-home-tile-data{gap:0!important}
  }
 }
+
+/* UX-03 · Desktop lists, rails and keyboard focus. Keep the compact phone layout independent. */
+@layer mfw-desktop-controls {
+ :root:is([data-mfw-layout=desktop],[data-mfw-layout=desktop-wide]) #r23-panel {
+  & :is(
+   .mfw-cx2-home-heading>button,.mfw-rule3-academy-head>button,.r24114-match-controls button,
+   .r251032-rail-item,.r251032-rail-toggle,.mfw-sqx-nav button,.mfw-cx2-inbox-tools button,
+   .mfw-trx-primary>button,.mfw-trx-context,.mfw-trx-sort,
+   .r24114-player-line,.r24114-message-line
+  ){
+   box-sizing:border-box!important;
+   min-block-size:44px!important;
+   min-inline-size:44px!important;
+  }
+  & :is(.r24114-player-line,.r24114-message-line,.r24114-list-row,.r24112-message-row,.mfw-inbox-heading,.r24114-list-heading){
+   height:auto!important;
+   max-height:none!important;
+  }
+  & :is(.mfw-trx-primary,.mfw-sqx-nav,.mfw-cx2-inbox-tools[data-mfw-inbox-rail],.r251032-page-nav:has(>.r251032-rail-item)){
+   grid-template-rows:none!important;
+   grid-auto-rows:minmax(44px,auto)!important;
+   align-content:start!important;
+   max-height:100%!important;
+   overflow-y:auto!important;
+   scrollbar-width:thin;
+  }
+  & .r251032-market-rail{overflow-y:auto!important}
+  & .r251032-market-rail .mfw-trx-primary{
+   height:auto!important;max-height:none!important;
+   flex:none!important;overflow:visible!important;
+  }
+  & :is(button,a,summary,select,input,textarea,[tabindex]):focus-visible{
+   outline:3px solid currentColor!important;
+   outline-offset:-3px!important;
+  }
+  & :is(.r24114-player-line,.r24114-message-line,[data-staff-position]){
+   padding-inline:10px!important;
+   background-color:var(--mfw-uds-surface)!important;
+   color:var(--mfw-uds-text)!important;
+  }
+  & :is(.r24114-list-row,.r24112-message-row):nth-of-type(even)>:is(.r24114-player-line,.r24114-message-line){
+   background-color:color-mix(in srgb,var(--mfw-uds-text) 4%,var(--mfw-uds-surface))!important;
+  }
+  & :is(.r24114-player-line,.r24114-message-line,[data-staff-position]):is(:hover,:focus-visible,[aria-pressed=true]){
+   background-color:var(--mfw-uds-hover)!important;
+  }
+  & .r24114-player-line[aria-pressed=true]{
+   box-shadow:inset 0 0 0 2px var(--mfw-uds-link)!important;
+  }
+  & :is(.r24114-player-line,.r24114-message-line)>[aria-hidden=true],
+  & .r24114-player-line:not([data-eligible=false]) [data-field=status],
+  & :is(.r24114-player-line,.r24114-message-line) :is([data-field=fee],[data-field=club],[data-field=date]){
+   color:color-mix(in srgb,var(--mfw-uds-text) 35%,var(--mfw-uds-muted))!important;
+  }
+  & :is(.r24114-player-line [data-field=gain],[data-ax12-task][data-delegated=true] [data-uat08-task-status], [data-ax12-task=transfers] [data-uat08-task-status]){
+   color:var(--mfw-uds-link)!important;
+  }
+  & [data-staff-positions]>div:last-child{gap:10px!important}
+  & [data-staff-position]{min-block-size:60px!important;max-height:none!important;gap:4px!important}
+  & [data-staff-position] b{font-size:15px!important}
+  & .mfw-uat08-delegation-tasks{gap:10px!important}
+  & .mfw-ax12-delegation-row{padding:10px!important}
+ }
+}

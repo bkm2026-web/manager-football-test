@@ -1,3 +1,7 @@
+## UX-03 · Test · r25.10.36-ux03
+
+[Desktop](docs/ux-03.md). Am mărit comenzile și am separat vizual rândurile din liste. Săgețile, Home și End mută cursorul între jucători, mesaje și posturile din Staff. Conturul arată unde va acționa Enter. Am ajustat contrastul diferenței de valoare, al prețurilor și al stării delegării în tema Retro. Regulile de joc și salvările rămân neschimbate.
+
 ## UX-02 · Test · r25.10.36-ux02
 
 [Temele și comenzile pe telefon](docs/ux-02.md). Campus, Stadion, Comunitate și Proiecte folosesc paleta aleasă la începutul jocului. În Stadion, filele rămân la vedere când derulezi detaliile. Pe ecranele tactile am mărit comenzile din antet, liste, meniuri și alerte. Motorul și salvările rămân neschimbate.

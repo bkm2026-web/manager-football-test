@@ -115,6 +115,8 @@
   }
   function keyboard(nav) {
     nav.addEventListener('keydown',e=>{
+      // A launcher can own an open dialog. Its controls are not rail items.
+      if(e.defaultPrevented||e.target.closest('dialog')!==nav.closest('dialog'))return;
       if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
       const buttons=[...nav.querySelectorAll('button:not(:disabled)')].filter(b=>b.getClientRects().length);
       const i=buttons.indexOf(document.activeElement);if(i<0||!buttons.length)return;

@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## UX-03 · Test · r25.10.36-ux03
+
+[Tastatură și contrast pe desktop](docs/ux-03.md). Am mărit rândurile din Lot, Transferuri și Mesaje și am separat posturile din Staff. Urmează UX-04 pentru terminologia RO/EN. Proba UX-02 pe telefon Android fizic rămâne deschisă.
+
 ## UX-02 · Test · r25.10.36-ux02
 
 [Teme și ecrane tactile](docs/ux-02.md). Cele patru panouri folosesc tema activă. Rotația și comenzile tactile au fost verificate în Chromium. Rămâne proba pe telefon Android fizic. Urmează UX-03 pe desktop.

@@ -1,5 +1,11 @@
 # Manager Football World · Test
 
+## UX-03 · Navigarea pe desktop
+
+[Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-ux03) · [Raport](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#ux-03) · [Verificări](docs/ux-03.md)
+
+În **Transferuri**, ajungi cu Tab pe un jucător. Folosești ↑ și ↓ pentru a compara rândurile și Enter pentru a selecta. Când vezi profilul în dreapta, apasă → de pe jucătorul selectat și Enter pentru fișa completă. În **Staff**, folosește ← și → între posturi.
+
 ## UX-02 · Tema clubului pe telefon
 
 [Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-ux02) · [Raport](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#ux-02) · [Verificări](docs/ux-02.md)
