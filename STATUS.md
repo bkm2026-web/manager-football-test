@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-20 · Test · Joc manual și delegare
+
+[Raportul pe cinci sezoane](docs/bal-20.md) acoperă 18 starturi și trei strategii. Prima promovare a venit în maximum trei sezoane în 53 din 54 de cariere. Rămân de verificat prioritatea academiei în investițiile delegate și viteza promovărilor în San Marino. Urmează BAL-21 pentru rivalități, surprize și cupe internaționale.
+
 ## BAL-19 · Test · r25.10.36-bal19
 
 [Calibrarea tacticilor](docs/bal-19.md) se aplică doar carierelor noi de pe Test. RPG-01 rămâne activ. Sunt atinse 3 din 5 ținte. Mai verificăm 5-3-2 și atacul total pe un eșantion mai mare. BAL-20 compară promovările și dezvoltarea clubului la joc manual și delegat.

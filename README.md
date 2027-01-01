@@ -1,5 +1,11 @@
 # Manager Football World · Test
 
+## BAL-20 · Manual sau delegat?
+
+[Compară strategiile pe Test](https://bkm2026-web.github.io/manager-football-test/docs/bal-20.html) · [Metodă și rezultate](docs/bal-20.md)
+
+Alege țara și compară promovările, banii rămași și juniorii ajunși la seniori pe parcursul a cinci sezoane. Acesta este un raport separat de joc. Carierele și regulile din BAL-19 rămân neschimbate.
+
 ## BAL-19 · Tactici
 
 Într-o carieră nouă pe [Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-bal19), intră înaintea meciului în **Adversar și plan**. Încearcă 4-5-1 cu un mijlocaș ofensiv sau 3-5-2 cu protecție pe flancuri. [Cum se schimbă ocaziile și ce arată simulările](docs/bal-19.md).

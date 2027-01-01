@@ -1,3 +1,7 @@
+## BAL-20 · Test · Comparația pe cinci sezoane
+
+[Raport](docs/bal-20.md) și [comparație interactivă](docs/bal-20.html). Comenzile `npm run bal:20` și `npm run bal:20:report` folosesc numai starturi generate. Păstrează inițializările 2, 7, 11 pentru comparații și folosește un eșantion independent înainte de a regla motorul. Verifică primul sezon pe toate profilurile cu `--strict` când se schimbă codul de simulare rapidă. Raportul este independent de cache-ul jocului. Urmează BAL-21 pentru rivalități, surprize și parcursul extern.
+
 ## BAL-19 · Test · r25.10.36-bal19
 
 [Metodă și rezultate](docs/bal-19.md). La fondare, interfața setează `tacticalShapeVersion: 1` împreună cu `tacticalContextVersion: 1`. Verifică reluarea în ligă, cupă și mandatele interne și externe. Compară `BAL_17B=1 npm run bal:depth:quick` cu `npm run bal:depth:quick`, apoi `node scripts/bal-19-paired.mjs 20` pentru partide cu loturi identice. Testele specifice sunt în `tests/free-bal19.test.mjs`.

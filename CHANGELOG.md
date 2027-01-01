@@ -1,3 +1,7 @@
+## BAL-20 · Test · Joc manual și delegare
+
+[BAL-20](docs/bal-20.md) adaugă un [raport interactiv](https://bkm2026-web.github.io/manager-football-test/docs/bal-20.html) pentru șase țări și trei strategii. Compară prima promovare, divizia atinsă, soldul, costurile recurente, personalul și juniorii în 270 de sezoane. Raportul rulează separat de joc. Motorul, interfața jocului și salvările rămân pe BAL-19.
+
 ## BAL-19 · Test · r25.10.36-bal19
 
 [Tactici și sprijin în atac](docs/bal-19.md). În carierele noi, un vârf marcat de doi fundași beneficiază de sprijinul unui mijlocaș ofensiv. În 3-5-2, mijlocașii pot proteja flancurile. Linia defensivă și mentalitatea influențează împreună riscul de contraatac. În **Adversar și plan**, indiciul se adaptează tacticii. Carierele existente își păstrează regulile și rezultatele. Repornirea din slot păstrează regulile inițiale de meci, atractivitatea clubului și activarea RPG, cu progresul reluat de la început.

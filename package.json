@@ -15,6 +15,8 @@
     "bal:history": "node scripts/bal-history.mjs",
     "bal:economy": "node scripts/bal-economy.mjs",
     "bal:promotion": "node scripts/bal-promotion.mjs",
+    "bal:20": "node scripts/bal-20.mjs",
+    "bal:20:report": "node scripts/bal-20-report.mjs",
     "bal:world": "node scripts/bal-world-titles.mjs",
     "bal:coefficients": "node scripts/bal-coefficients.mjs",
     "bal:academies": "node scripts/bal-academies.mjs",

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MFW · Cine conduce clubul?</title>
+<style>
+:root{--ink:#132f29;--green:#00694f;--lime:#d7f477;--paper:#f2f4ee;--rule:#d8e1da;--soft:#51665f;--navy:#163e38;--accent:#17654d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#0b302b;color:white}
+main,.inner,footer{max-width:1060px;margin:auto;padding:0 24px}
+nav,.heading,.filters,.row,.keys{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{min-height:64px;border-bottom:1px solid #ffffff36}
+.brand{font-weight:850;font-size:21px;letter-spacing:-.04em}
+.brand span,nav a{color:var(--lime)}
+a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;color:var(--green);font-weight:650}
+.heading{padding:42px 0 78px}
+.heading>div{max-width:650px}
+.kicker{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--green)}
+header .kicker{color:var(--lime)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.055em;line-height:1.04;margin:12px 0 18px}
+h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.035em;line-height:1.15;margin:6px 0 10px}
+header p{color:#d7e8df}
+.pitch{width:24%;transform:rotate(-5deg);color:#689289}
+main{margin-top:-43px}
+section,.filters,details{background:white;border:1px solid var(--rule);border-radius:18px;margin-bottom:16px;padding:24px}
+.filters{box-shadow:0 9px 24px #123e3110;padding:16px 24px}
+label,summary{font-weight:720}
+select,button{font:inherit;font-weight:650;cursor:pointer;min-height:44px;border-radius:10px;padding:8px 14px;border:1px solid #aec4bb;background:#fff;color:var(--ink)}
+select{margin-left:10px}
+button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+:focus-visible{outline:3px solid #cd7624;outline-offset:3px}
+.sub,small,.explain,details p{color:var(--soft);font-size:14px}
+.names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.profile{padding:17px;border-radius:14px;border:1px solid var(--rule);background:#fafbf8}
+.profile b{display:block;border-top:4px solid var(--accent);padding-top:10px}
+.profile strong{font-size:38px;letter-spacing:-.05em;line-height:1.25}
+.profile span{font-size:18px;color:var(--soft)}
+.profile p{font-size:14px;margin-top:8px}
+.track{display:flex;height:12px;overflow:hidden;border-radius:6px;background:#d6e0d9;margin-top:10px}
+.track i{background:var(--accent)}
+.profile:nth-child(2){--accent:#49649b}
+.profile:nth-child(3){--accent:#a26311}
+.keys{justify-content:flex-start;gap:6px;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;border-bottom:1px solid var(--rule);padding:12px 8px;width:19%}
+th:first-child{text-align:left;width:43%;padding-left:0;font-weight:550}
+th:last-child,td:last-child{padding-right:0}
+thead th{font-size:13px;color:var(--soft)}
+td{font-weight:700}
+.sub{margin-top:12px}
+#pairs{background:#173f37;color:white}
+#pairs .kicker{color:var(--lime)}
+#pairs p{margin:10px 0;color:#e3eee8}
+#pairs strong{color:var(--lime)}
+summary{cursor:pointer;min-height:44px;padding:10px 0}
+details p{margin-top:10px}
+details{padding-block:10px}
+footer{padding-block:0 36px}
+@media(max-width:720px){
+ .pitch{display:none}.heading{padding:28px 0 68px}
+ main,.inner,footer{padding-inline:13px}
+ section,.filters,details{padding:16px}
+ .names{grid-template-columns:1fr;gap:10px;margin-top:14px}
+ .profile{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px;border-left:5px solid var(--accent)}
+ .profile b{border:0;padding:0}.profile strong{font-size:26px}
+ .profile p,.track{grid-column:1/-1}
+ .track{height:8px;margin-top:5px}
+ label{width:100%;display:flex;align-items:center;justify-content:space-between}
+ select{min-width:0;max-width:76%}
+ th,td{font-size:13px;padding:10px 3px;width:21%}
+ thead th{font-size:12px}
+ th:first-child{width:37%;overflow-wrap:anywhere}
+ .keys button{font-size:14px;flex:auto;padding-inline:8px}
+}
+@media(max-width:400px){section{padding:13px 10px}th,td{font-size:12px}nav a{font-size:14px}.brand{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="inner">
+<nav><div class="brand"><span>MFW</span> / BAL-20</div><a href="./aud-01.html">Auditul carierei</a></nav>
+<div class="heading"><div>
+<div class="kicker">Manager Football World · Test</div>
+<h1>Cine conduce clubul?</h1>
+<p>Același lot, același buget de pornire. Urmărește ce se întâmplă cu promovarea și banii clubului când alegi tu sau delegi deciziile.</p></div>
+<svg class="pitch" viewBox="0 0 240 158" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+<rect x="3" y="3" width="234" height="152" rx="4"/><path d="M120 3v152M3 41h36v76H3M237 41h-36v76h36M3 62h13v34H3M237 62h-13v34h13"/>
+<circle cx="120" cy="79" r="24"/><path d="M30 90l49 29 38-70 41 33 46-45m-16 0h16v16" stroke="#d7f477" stroke-width="2.5" stroke-linejoin="round"/>
+<g fill="#d7f477" stroke="#0b302b" stroke-width="3"><circle cx="30" cy="90" r="6"/><circle cx="79" cy="119" r="6"/><circle cx="117" cy="49" r="6"/><circle cx="158" cy="82" r="6"/></g></svg>
+</div></div></header>
+<main>
+<div class="filters"><label>Țară<select id="country"></select></label><span id="scope" role="status"></span></div>
+<section>
+<div class="kicker">Primul pas · D5 → D4</div>
+<h2>Promovare în cel mult trei sezoane</h2>
+<p class="explain">Fiecare club pornește din ultima divizie. O retrogradare ulterioară nu anulează prima promovare.</p>
+<div id="cards" class="names"></div>
+</section>
+<section>
+<div class="kicker">Comparație</div>
+<h2 id="title">Parcursul clubului</h2>
+<div class="keys" id="buttons" role="group" aria-label="Indicatori">
+<button aria-pressed="true">Promovări</button><button aria-pressed="false">Finanțe</button><button aria-pressed="false">Staff și academie</button>
+</div>
+<table aria-labelledby="title"><thead><tr><th scope="col">Indicator</th><th scope="col">Manual</th><th scope="col">Sportiv</th><th scope="col">Extins</th></tr></thead><tbody id="stats"></tbody></table>
+<p class="sub" id="note"></p>
+</section>
+<section id="pairs"><div class="kicker">Perechi cu același start</div><h2>În ce divizie ajunge fiecare?</h2><div id="matched"></div></section>
+<details><summary>Cum citim rezultatele?</summary>
+<p>Profilul manual urmează o strategie simulată. Managerul acceptă recomandări pentru titulari, contracte și juniori, adaptează tactica și alege proiecte cu o rezervă de bani. Sportiv deleagă titularii, antrenamentul, contractele, transferurile și academia. Extins deleagă în plus investițiile în campus și staff.</p>
+<p>Soldul final include trecerea la noul sezon. Întreținerea include costurile recurente ale dotărilor și posturilor permanente. Plata specialiștilor temporari este separată. Investițiile includ taxele de angajare. Sumele afișate sunt rotunjite la euro.</p>
+<p>Acestea sunt cariere simulate în Test. Eșantionul este prea mic pentru a prezice parcursul unei cariere reale.</p>
+<a href="https://github.com/bkm2026-web/manager-football-test/blob/Test/docs/bal-20.md">Metodă și rezultate complete</a>
+</details>
+</main>
+<footer class="row"><small>MFW · Studiu de echilibru · BAL-20</small><a href="../">Deschide jocul de Test →</a></footer>
+<script type="application/json" id="results">{"seasons":5,"seeds":[2,7,11],"groups":[{"country":"all","profiles":[{"n":18,"divisions":[{"tier":5,"entered":18,"onTime":18,"late":0,"down":0,"open":0,"active":{"up":32,"total":475},"background":{"up":130,"total":1300}},{"tier":4,"entered":18,"onTime":10,"late":0,"down":0,"open":8,"active":{"up":78,"total":836},"background":{"up":92,"total":920}},{"tier":3,"entered":9,"onTime":4,"late":0,"down":0,"open":5,"active":{"up":26,"total":285},"background":{"up":150,"total":1500}},{"tier":2,"entered":3,"onTime":2,"late":0,"down":0,"open":1,"active":{"up":6,"total":76},"background":{"up":172,"total":1720}}],"first":[12,5,1],"late":0,"open":0,"reached":[18,10,4,2],"relegations":0,"points":64.2,"direct":4.7,"balance":46556,"available":46556,"low":3314,"arrears":0,"upkeep":6239,"specialists":1874,"wages":27679,"outlay":33424,"fees":21781,"hires":84,"academy":18,"coach":18,"projects":90,"graduates":67,"minutes":181090,"xi":52.9,"signed":41,"quality":51.9},{"n":18,"divisions":[{"tier":5,"entered":18,"onTime":18,"late":0,"down":0,"open":0,"active":{"up":37,"total":532},"background":{"up":124,"total":1240}},{"tier":4,"entered":18,"onTime":15,"late":0,"down":2,"open":1,"active":{"up":72,"total":836},"background":{"up":92,"total":920}},{"tier":3,"entered":8,"onTime":5,"late":0,"down":0,"open":3,"active":{"up":19,"total":228},"background":{"up":156,"total":1560}},{"tier":2,"entered":4,"onTime":3,"late":0,"down":0,"open":1,"active":{"up":5,"total":76},"background":{"up":172,"total":1720}}],"first":[11,5,2],"late":0,"open":0,"reached":[18,16,5,3],"relegations":2,"points":66.7,"direct":4.9,"balance":30258,"available":30258,"low":4030,"arrears":0,"upkeep":0,"specialists":0,"wages":29239,"outlay":0,"fees":76911,"hires":0,"academy":0,"coach":0,"projects":0,"graduates":87,"minutes":211715,"xi":58.8,"signed":94,"quality":62},{"n":18,"divisions":[{"tier":5,"entered":18,"onTime":17,"late":1,"down":0,"open":0,"active":{"up":38,"total":551},"background":{"up":122,"total":1220}},{"tier":4,"entered":18,"onTime":11,"late":0,"down":2,"open":5,"active":{"up":70,"total":779},"background":{"up":98,"total":980}},{"tier":3,"entered":9,"onTime":3,"late":0,"down":1,"open":5,"active":{"up":27,"total":285},"background":{"up":150,"total":1500}},{"tier":2,"entered":3,"onTime":2,"late":0,"down":0,"open":1,"active":{"up":6,"total":76},"background":{"up":172,"total":1720}}],"first":[12,5,0],"late":1,"open":0,"reached":[18,11,3,2],"relegations":3,"points":64.5,"direct":5,"balance":24899,"available":24899,"low":3632,"arrears":0,"upkeep":4583,"specialists":1571,"wages":28597,"outlay":22621,"fees":62575,"hires":134,"academy":1,"coach":18,"projects":122,"graduates":83,"minutes":199350,"xi":56.6,"signed":87,"quality":57}],"manual":{"higher":2,"same":13,"lower":3,"cash":21657},"projects":{"higher":2,"same":7,"lower":9,"cash":-5360}},{"country":"ROU","profiles":[{"n":3,"divisions":[{"tier":5,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":3,"total":57},"background":{"up":24,"total":240}},{"tier":4,"entered":3,"onTime":1,"late":0,"down":0,"open":2,"active":{"up":19,"total":190},"background":{"up":10,"total":100}},{"tier":3,"entered":1,"onTime":0,"late":0,"down":0,"open":1,"active":{"up":4,"total":38},"background":{"up":26,"total":260}},{"tier":2,"entered":0,"onTime":0,"late":0,"down":0,"open":0,"active":{"up":0,"total":0},"background":{"up":30,"total":300}}],"first":[3,0,0],"late":0,"open":0,"reached":[3,1,0,0],"relegations":0,"points":56.7,"direct":4.1,"balance":48399,"available":48399,"low":5700,"arrears":0,"upkeep":6887,"specialists":2042,"wages":24812,"outlay":33569,"fees":13217,"hires":15,"academy":3,"coach":3,"projects":15,"graduates":13,"minutes":38515,"xi":50.1,"signed":5,"quality":49},{"n":3,"divisions":[{"tier":5,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":8,"total":114},"background":{"up":18,"total":180}},{"tier":4,"entered":3,"onTime":1,"late":0,"down":2,"open":0,"active":{"up":16,"total":171},"background":{"up":12,"total":120}},{"tier":3,"entered":0,"onTime":0,"late":0,"down":0,"open":0,"active":{"up":0,"total":0},"background":{"up":30,"total":300}},{"tier":2,"entered":0,"onTime":0,"late":0,"down":0,"open":0,"active":{"up":0,"total":0},"background":{"up":30,"total":300}}],"first":[2,0,1],"late":0,"open":0,"reached":[3,2,0,0],"relegations":2,"points":61.6,"direct":4.1,"balance":25291,"available":25291,"low":4122,"arrears":0,"upkeep":0,"specialists":0,"wages":26450,"outlay":0,"fees":72917,"hires":0,"academy":0,"coach":0,"projects":0,"graduates":15,"minutes":37915,"xi":54.3,"signed":17,"quality":56.9},{"n":3,"divisions":[{"tier":5,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":6,"total":95},"background":{"up":20,"total":200}},{"tier":4,"entered":3,"onTime":2,"late":0,"down":1,"open":0,"active":{"up":15,"total":171},"background":{"up":12,"total":120}},{"tier":3,"entered":1,"onTime":0,"late":0,"down":1,"open":0,"active":{"up":2,"total":19},"background":{"up":28,"total":280}},{"tier":2,"entered":0,"onTime":0,"late":0,"down":0,"open":0,"active":{"up":0,"total":0},"background":{"up":30,"total":300}}],"first":[2,1,0],"late":0,"open":0,"reached":[3,2,0,0],"relegations":2,"points":59.8,"direct":3.9,"balance":20447,"available":20447,"low":4162,"arrears":0,"upkeep":3953,"specialists":1570,"wages":26072,"outlay":19681,"fees":62983,"hires":20,"academy":0,"coach":3,"projects":19,"graduates":13,"minutes":34430,"xi":52.4,"signed":16,"quality":52}],"manual":{"higher":0,"same":2,"lower":1,"cash":27952},"projects":{"higher":1,"same":1,"lower":1,"cash":-4844}},{"country":"ENG","profiles":[{"n":3,"divisions":[{"tier":5,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":7,"total":95},"background":{"up":20,"total":200}},{"tier":4,"entered":3,"onTime":1,"late":0,"down":0,"open":2,"active":{"up":15,"total":152},"background":{"up":14,"total":140}},{"tier":3,"entered":1,"onTime":0,"late":0,"down":0,"open":1,"active":{"up":4,"total":38},"background":{"up":26,"total":260}},{"tier":2,"entered":0,"onTime":0,"late":0,"down":0,"open":0,"active":{"up":0,"total":0},"background":{"up":30,"total":300}}],"first":[1,2,0],"late":0,"open":0,"reached":[3,1,0,0],"relegations":0,"points":58.6,"direct":4.1,"balance":57414,"available":57414,"low":4964,"arrears":0,"upkeep":7075,"specialists":1932,"wages":36291,"outlay":33975,"fees":29367,"hires":14,"academy":3,"coach":3,"projects":15,"graduates":12,"minutes":30025,"xi":64,"signed":6,"quality":63.2},{"n":3,"divisions":[{"tier":5,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":9,"total":114},"background":{"up":18,"total":180}},{"tier":4,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":15,"total":171},"background":{"up":12,"total":120}},{"tier":3,"entered":0,"onTime":0,"late":0,"down":0,"open":0,"active":{"up":0,"total":0},"background":{"up":30,"total":300}},{"tier":2,"entered":0,"onTime":0,"late":0,"down":0,"open":0,"active":{"up":0,"total":0},"background":{"up":30,"total":300}}],"first":[0,3,0],"late":0,"open":0,"reached":[3,3,0,0],"relegations":0,"points":64.1,"direct":3.9,"balance":29957,"available":29957,"low":6018,"arrears":0,"upkeep":0,"specialists":0,"wages":37337,"outlay":0,"fees":88467,"hires":0,"academy":0,"coach":0,"projects":0,"graduates":15,"minutes":34700,"xi":65.1,"signed":13,"quality":67.6},{"n":3,"divisions":[{"tier":5,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":12,"total":152},"background":{"up":14,"total":140}},{"tier":4,"entered":3,"onTime":0,"late":0,"down":1,"open":2,"active":{"up":14,"total":133},"background":{"up":16,"total":160}},{"tier":3,"entered":0,"onTime":0,"late":0,"down":0,"open":0,"active":{"up":0,"total":0},"background":{"up":30,"total":300}},{"tier":2,"entered":0,"onTime":0,"late":0,"down":0,"open":0,"active":{"up":0,"total":0},"background":{"up":30,"total":300}}],"first":[0,3,0],"late":0,"open":0,"reached":[3,0,0,0],"relegations":1,"points":60.2,"direct":5.5,"balance":29369,"available":29369,"low":5259,"arrears":0,"upkeep":6398,"specialists":1915,"wages":36142,"outlay":29994,"fees":57233,"hires":29,"academy":1,"coach":3,"projects":23,"graduates":15,"minutes":32715,"xi":62.5,"signed":10,"quality":62.8}],"manual":{"higher":1,"same":2,"lower":0,"cash":28045},"projects":{"higher":0,"same":0,"lower":3,"cash":-587}},{"country":"BRA","profiles":[{"n":3,"divisions":[{"tier":5,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":9,"total":114},"background":{"up":18,"total":180}},{"tier":4,"entered":3,"onTime":1,"late":0,"down":0,"open":2,"active":{"up":13,"total":133},"background":{"up":16,"total":160}},{"tier":3,"entered":1,"onTime":0,"late":0,"down":0,"open":1,"active":{"up":4,"total":38},"background":{"up":26,"total":260}},{"tier":2,"entered":0,"onTime":0,"late":0,"down":0,"open":0,"active":{"up":0,"total":0},"background":{"up":30,"total":300}}],"first":[1,1,1],"late":0,"open":0,"reached":[3,1,0,0],"relegations":0,"points":62.8,"direct":4.2,"balance":41350,"available":41350,"low":5650,"arrears":0,"upkeep":5986,"specialists":1892,"wages":28409,"outlay":31441,"fees":18167,"hires":15,"academy":3,"coach":3,"projects":15,"graduates":12,"minutes":35120,"xi":57.1,"signed":6,"quality":53},{"n":3,"divisions":[{"tier":5,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":7,"total":95},"background":{"up":20,"total":200}},{"tier":4,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":13,"total":152},"background":{"up":14,"total":140}},{"tier":3,"entered":1,"onTime":0,"late":0,"down":0,"open":1,"active":{"up":4,"total":38},"background":{"up":26,"total":260}},{"tier":2,"entered":0,"onTime":0,"late":0,"down":0,"open":0,"active":{"up":0,"total":0},"background":{"up":30,"total":300}}],"first":[1,2,0],"late":0,"open":0,"reached":[3,3,0,0],"relegations":0,"points":67.2,"direct":4.5,"balance":26573,"available":26573,"low":4372,"arrears":0,"upkeep":0,"specialists":0,"wages":29672,"outlay":0,"fees":75667,"hires":0,"academy":0,"coach":0,"projects":0,"graduates":15,"minutes":36925,"xi":61.3,"signed":15,"quality":63.9},{"n":3,"divisions":[{"tier":5,"entered":3,"onTime":2,"late":1,"down":0,"open":0,"active":{"up":11,"total":133},"background":{"up":16,"total":160}},{"tier":4,"entered":3,"onTime":1,"late":0,"down":0,"open":2,"active":{"up":11,"total":114},"background":{"up":18,"total":180}},{"tier":3,"entered":1,"onTime":0,"late":0,"down":0,"open":1,"active":{"up":4,"total":38},"background":{"up":26,"total":260}},{"tier":2,"entered":0,"onTime":0,"late":0,"down":0,"open":0,"active":{"up":0,"total":0},"background":{"up":30,"total":300}}],"first":[1,1,0],"late":1,"open":0,"reached":[3,1,0,0],"relegations":0,"points":63.8,"direct":3.3,"balance":22951,"available":22951,"low":4627,"arrears":0,"upkeep":5670,"specialists":1738,"wages":28552,"outlay":25919,"fees":50933,"hires":27,"academy":0,"coach":3,"projects":23,"graduates":14,"minutes":34525,"xi":58.5,"signed":11,"quality":61.9}],"manual":{"higher":0,"same":3,"lower":0,"cash":18399},"projects":{"higher":0,"same":1,"lower":2,"cash":-3622}},{"country":"CAN","profiles":[{"n":3,"divisions":[{"tier":5,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":7,"total":95},"background":{"up":20,"total":200}},{"tier":4,"entered":3,"onTime":1,"late":0,"down":0,"open":2,"active":{"up":15,"total":152},"background":{"up":14,"total":140}},{"tier":3,"entered":1,"onTime":0,"late":0,"down":0,"open":1,"active":{"up":4,"total":38},"background":{"up":26,"total":260}},{"tier":2,"entered":0,"onTime":0,"late":0,"down":0,"open":0,"active":{"up":0,"total":0},"background":{"up":30,"total":300}}],"first":[1,2,0],"late":0,"open":0,"reached":[3,1,0,0],"relegations":0,"points":64.3,"direct":4.3,"balance":42376,"available":42376,"low":4482,"arrears":0,"upkeep":6276,"specialists":2052,"wages":24639,"outlay":34428,"fees":20550,"hires":15,"academy":3,"coach":3,"projects":15,"graduates":11,"minutes":30185,"xi":47.8,"signed":7,"quality":45.7},{"n":3,"divisions":[{"tier":5,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":7,"total":95},"background":{"up":20,"total":200}},{"tier":4,"entered":3,"onTime":2,"late":0,"down":0,"open":1,"active":{"up":16,"total":171},"background":{"up":12,"total":120}},{"tier":3,"entered":1,"onTime":0,"late":0,"down":0,"open":1,"active":{"up":2,"total":19},"background":{"up":28,"total":280}},{"tier":2,"entered":0,"onTime":0,"late":0,"down":0,"open":0,"active":{"up":0,"total":0},"background":{"up":30,"total":300}}],"first":[2,0,1],"late":0,"open":0,"reached":[3,2,0,0],"relegations":0,"points":63.9,"direct":4.7,"balance":28486,"available":28486,"low":4459,"arrears":0,"upkeep":0,"specialists":0,"wages":26723,"outlay":0,"fees":69717,"hires":0,"academy":0,"coach":0,"projects":0,"graduates":15,"minutes":38495,"xi":54.5,"signed":15,"quality":57.9},{"n":3,"divisions":[{"tier":5,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":3,"total":57},"background":{"up":24,"total":240}},{"tier":4,"entered":3,"onTime":2,"late":0,"down":0,"open":1,"active":{"up":18,"total":190},"background":{"up":10,"total":100}},{"tier":3,"entered":1,"onTime":0,"late":0,"down":0,"open":1,"active":{"up":4,"total":38},"background":{"up":26,"total":260}},{"tier":2,"entered":0,"onTime":0,"late":0,"down":0,"open":0,"active":{"up":0,"total":0},"background":{"up":30,"total":300}}],"first":[3,0,0],"late":0,"open":0,"reached":[3,2,0,0],"relegations":0,"points":63,"direct":4.3,"balance":24224,"available":24224,"low":3937,"arrears":0,"upkeep":3470,"specialists":1217,"wages":26674,"outlay":18391,"fees":68533,"hires":16,"academy":0,"coach":3,"projects":18,"graduates":14,"minutes":35320,"xi":54.2,"signed":15,"quality":56.1}],"manual":{"higher":0,"same":2,"lower":1,"cash":18152},"projects":{"higher":1,"same":1,"lower":1,"cash":-4262}},{"country":"GIB","profiles":[{"n":3,"divisions":[{"tier":5,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":3,"total":57},"background":{"up":24,"total":240}},{"tier":4,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":13,"total":152},"background":{"up":14,"total":140}},{"tier":3,"entered":2,"onTime":1,"late":0,"down":0,"open":1,"active":{"up":7,"total":76},"background":{"up":22,"total":220}},{"tier":2,"entered":0,"onTime":0,"late":0,"down":0,"open":0,"active":{"up":0,"total":0},"background":{"up":30,"total":300}}],"first":[3,0,0],"late":0,"open":0,"reached":[3,3,1,0],"relegations":0,"points":67,"direct":5.7,"balance":32217,"available":32217,"low":3314,"arrears":0,"upkeep":5328,"specialists":1563,"wages":25168,"outlay":32700,"fees":22300,"hires":12,"academy":3,"coach":3,"projects":15,"graduates":10,"minutes":26095,"xi":49.2,"signed":8,"quality":50.3},{"n":3,"divisions":[{"tier":5,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":3,"total":57},"background":{"up":24,"total":240}},{"tier":4,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":9,"total":114},"background":{"up":18,"total":180}},{"tier":3,"entered":3,"onTime":2,"late":0,"down":0,"open":1,"active":{"up":8,"total":95},"background":{"up":20,"total":200}},{"tier":2,"entered":1,"onTime":0,"late":0,"down":0,"open":1,"active":{"up":2,"total":19},"background":{"up":28,"total":280}}],"first":[3,0,0],"late":0,"open":0,"reached":[3,3,2,0],"relegations":0,"points":69.1,"direct":5.3,"balance":30681,"available":30681,"low":4030,"arrears":0,"upkeep":0,"specialists":0,"wages":26840,"outlay":0,"fees":70017,"hires":0,"academy":0,"coach":0,"projects":0,"graduates":14,"minutes":32850,"xi":57.2,"signed":16,"quality":61.5},{"n":3,"divisions":[{"tier":5,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":3,"total":57},"background":{"up":24,"total":240}},{"tier":4,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":9,"total":114},"background":{"up":18,"total":180}},{"tier":3,"entered":3,"onTime":1,"late":0,"down":0,"open":2,"active":{"up":9,"total":95},"background":{"up":20,"total":200}},{"tier":2,"entered":1,"onTime":0,"late":0,"down":0,"open":1,"active":{"up":2,"total":19},"background":{"up":28,"total":280}}],"first":[3,0,0],"late":0,"open":0,"reached":[3,3,1,0],"relegations":0,"points":70.6,"direct":5.7,"balance":22781,"available":22781,"low":3632,"arrears":0,"upkeep":4112,"specialists":1498,"wages":26366,"outlay":21550,"fees":61117,"hires":23,"academy":0,"coach":3,"projects":20,"graduates":14,"minutes":31120,"xi":54.6,"signed":17,"quality":54}],"manual":{"higher":0,"same":3,"lower":0,"cash":9436},"projects":{"higher":0,"same":2,"lower":1,"cash":-7900}},{"country":"SMR","profiles":[{"n":3,"divisions":[{"tier":5,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":3,"total":57},"background":{"up":24,"total":240}},{"tier":4,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":3,"total":57},"background":{"up":24,"total":240}},{"tier":3,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":3,"total":57},"background":{"up":24,"total":240}},{"tier":2,"entered":3,"onTime":2,"late":0,"down":0,"open":1,"active":{"up":6,"total":76},"background":{"up":22,"total":220}}],"first":[3,0,0],"late":0,"open":0,"reached":[3,3,3,2],"relegations":0,"points":75.7,"direct":5.8,"balance":57579,"available":57579,"low":3765,"arrears":0,"upkeep":5881,"specialists":1764,"wages":26757,"outlay":34431,"fees":27083,"hires":13,"academy":3,"coach":3,"projects":15,"graduates":9,"minutes":21150,"xi":49.3,"signed":9,"quality":51.6},{"n":3,"divisions":[{"tier":5,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":3,"total":57},"background":{"up":24,"total":240}},{"tier":4,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":3,"total":57},"background":{"up":24,"total":240}},{"tier":3,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":5,"total":76},"background":{"up":22,"total":220}},{"tier":2,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":3,"total":57},"background":{"up":24,"total":240}}],"first":[3,0,0],"late":0,"open":0,"reached":[3,3,3,3],"relegations":0,"points":74.1,"direct":6.9,"balance":40563,"available":40563,"low":4316,"arrears":0,"upkeep":0,"specialists":0,"wages":28412,"outlay":0,"fees":84683,"hires":0,"academy":0,"coach":0,"projects":0,"graduates":13,"minutes":30830,"xi":60.5,"signed":18,"quality":65},{"n":3,"divisions":[{"tier":5,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":3,"total":57},"background":{"up":24,"total":240}},{"tier":4,"entered":3,"onTime":3,"late":0,"down":0,"open":0,"active":{"up":3,"total":57},"background":{"up":24,"total":240}},{"tier":3,"entered":3,"onTime":2,"late":0,"down":0,"open":1,"active":{"up":8,"total":95},"background":{"up":20,"total":200}},{"tier":2,"entered":2,"onTime":2,"late":0,"down":0,"open":0,"active":{"up":4,"total":57},"background":{"up":24,"total":240}}],"first":[3,0,0],"late":0,"open":0,"reached":[3,3,2,2],"relegations":0,"points":69.8,"direct":7.1,"balance":29618,"available":29618,"low":3772,"arrears":0,"upkeep":3896,"specialists":1489,"wages":27777,"outlay":20191,"fees":74650,"hires":19,"academy":0,"coach":3,"projects":19,"graduates":13,"minutes":31240,"xi":57.1,"signed":18,"quality":58.7}],"manual":{"higher":1,"same":1,"lower":1,"cash":27961},"projects":{"higher":0,"same":2,"lower":1,"cash":-10944}}]}</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el('results').textContent);
+const names=['Manual','Sportiv','Extins'];
+const descriptions=['Managerul decide și adaptează tactica.','Stafful gestionează lotul, fără proiecte.','Stafful gestionează și investițiile.'];
+const labels={all:'Toate țările',ROU:'România',ENG:'Anglia',BRA:'Brazilia',GIB:'Gibraltar',SMR:'San Marino',CAN:'Canada'};
+const num=v=>v==null?'—':v.toLocaleString('ro-RO');
+const money=v=>num(v)+' €';
+const sum3=p=>p.first.reduce((a,b)=>a+b,0);
+const views=[
+ ['Parcursul clubului',[
+  ['Prima urcare în S1',p=>p.first[0]],['În S2',p=>p.first[1]],['În S3',p=>p.first[2]],['După S3','late'],['Fără urcare¹','open'],
+  ...[3,2,1].map((t,i)=>['Au ajuns în D'+t,p=>p.reached[i+1]]),['Retrogradări','relegations'],['Puncte / sezon','points'],['Cu primele două rivale','direct']
+ ],'¹ Cluburi care nu au promovat deloc. Retrogradările sunt evenimente. Punctele sunt medii pe sezon, inclusiv cele din cele patru meciuri cu cele mai bine clasate rivale.'],
+ ['Banii clubului',[
+  ['Sold final','balance'],['Sold minim observat','low'],['Transferuri','fees'],['Investiții','outlay'],['Întreținere','upkeep'],['Specialiști','specialists'],['Salarii lot','wages'],['Cluburi cu restanțe','arrears']
+ ],'Sume medii pe club pentru întreaga perioadă. Soldul minim este cea mai mică valoare observată în registru. Restanțele sunt verificate la schimbarea sezonului.'],
+ ['Staff, academie și lot',[
+  ['Proiecte începute','projects'],['Contracte staff','hires'],['Post antrenor ≥ 2','coach'],['Academie ≥ 2','academy'],['Juniori promovați','graduates'],['Minute juniori','minutes'],['Jucători aduși','signed'],['Nivelul achizițiilor','quality'],['Forța lotului','xi']
+ ],'Totaluri pentru selecția curentă. Nivelurile indică numărul de cluburi la final. Minutele sunt ale juniorilor în sezonul promovării lor. Ultimele două valori sunt medii, iar forța lotului folosește cei mai buni 11 jucători.']
+];
+let tab=0;
+const buttons=Array.from(el('buttons').children);
+function render(){
+ const g=data.groups[Number(el('country').value)],p=g.profiles,n=p[0].n;
+ el('scope').textContent=n+' starturi × 3 strategii × '+data.seasons+' sezoane';
+ el('cards').innerHTML=p.map((r,i)=>'<div class="profile"><b>'+names[i]+'</b><div><strong>'+sum3(r)+'</strong><span> / '+n+'</span></div><div class="track"><i style="width:'+100*sum3(r)/n+'%"></i></div><p>'+descriptions[i]+'</p></div>').join('');
+ const [title,rows,note]=views[tab];
+ el('title').textContent=title;
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===tab)));
+ el('stats').innerHTML=rows.map(([label,key])=>'<tr><th scope="row">'+label+'</th>'+p.map(r=>{
+  const value=typeof key==='function'?key(r):r[key];
+  return '<td>'+(tab===1&&key!=='arrears'?money(value):num(value))+'</td>';
+ }).join('')+'</tr>').join('');
+ el('note').textContent=note;
+ el('matched').innerHTML=[[g.manual,'Manual','Extins'],[g.projects,'Extins','Sportiv']].map(([q,l,r])=>'<p><strong>'+l+' față de '+r+'</strong> · Mai sus în '+q.higher+' cazuri, la egalitate în '+q.same+', mai jos în '+q.lower+'. Diferența medie de sold este de '+(q.cash>0?'+':'')+money(q.cash)+'.</p>').join('');
+}
+data.groups.forEach((g,i)=>el('country').add(new Option(labels[g.country]||g.country,i)));
+el('country').onchange=render;
+buttons.forEach((b,i)=>b.onclick=()=>{tab=i;render()});
+render();
+</script>
+</body>
+</html>
