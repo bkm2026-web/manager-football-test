@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## UX-03b · Test · r25.10.36-ux03b
+
+Meniurile de salvare și restaurare afișează opțiunile pentru carierele actuale. Formatul salvărilor și cheile de stocare sunt aceleași.
+
 ## UX-03 · Test · r25.10.36-ux03a
 
 [Tastatură și contrast pe desktop](docs/ux-03.md). Am mărit rândurile din Lot, Transferuri și Mesaje și am separat posturile din Staff. Urmează UX-04 pentru terminologia RO/EN. Proba UX-02 pe telefon Android fizic rămâne deschisă.

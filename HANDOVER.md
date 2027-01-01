@@ -1,3 +1,7 @@
+## UX-03b · Test · r25.10.36-ux03b
+
+În meniul de salvări verifică opțiunile de actualizare și stocare în română și engleză. Într-un slot liber verifică respingerea unei copii istorice, apoi importul unei copii actuale. Păstrează datele istorice și accesul prin adrese deja salvate. Interfața curentă nu oferă legături spre recuperarea R22.
+
 ## UX-03 · Test
 
 [Reproducere](docs/ux-03.md). UX-03a păstrează marginile comune ale coloanelor. Verifică alinierea inclusiv la 1366 × 768. În `desktopListKey`, navigarea respectă ordinea curentă din listă și ignoră rândurile ascunse. La schimbarea focusului, măsoară antetul fix și derulează numai lista. Profilul lateral folosește selecția din `MFWAdaptive`. Păstrează Enter și Spațiu pe acțiunile native. UX-04 va verifica etichetele și explicațiile în română și engleză.

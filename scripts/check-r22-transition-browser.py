@@ -141,7 +141,11 @@ try:
         ready_current(p)
         assert current_db(p)==saved_current and legacy_db(p)==old_db and legacy_local(p)==old_local
         p.locator('#r23-entry .r24112-entry-help').click()
-        p.locator('dialog[open] [data-mfw-r22-open]').click()
+        # UX-03b: existing bookmarks remain separate from the current menus.
+        help_dialog=p.locator('#r23-entry dialog.r24112-menu-dialog[open]')
+        assert help_dialog.is_visible() and 'R22' not in help_dialog.inner_text()
+        assert help_dialog.locator('[data-mfw-r22-open],a[href*="recovery=1"]').count()==0
+        p.goto(origin+'/index.html?recovery=1',wait_until='domcontentloaded')
         ready_old(p,current)
         assert p.evaluate("()=>new URLSearchParams(location.search).get('recovery')")== '1'
         assert fingerprint(p)==expected
@@ -211,9 +215,8 @@ try:
         p.locator('#r23-entry [data-r23-manage-slot="2"]').click()
         restore=p.locator('#r23-panel')
         restore.locator('[data-r23-import]').wait_for(state='visible')
-        recovery_link=restore.locator('a[data-mfw-r22-import]')
-        recovery_link.wait_for(state='visible')
-        assert recovery_link.get_attribute('href')=='./index.html?recovery=1&transfer=import'
+        recovery_link=restore.locator('a[data-mfw-r22-import],a[href*="recovery=1"]')
+        assert recovery_link.count()==0 and 'R22' not in restore.inner_text()
         file_accept=restore.locator('[data-r23-import]').get_attribute('accept') or ''
         assert not file_accept or '.gz' in file_accept or 'application/gzip' in file_accept,file_accept
         for name,mime,contents in [('r22-career.json','application/json',raw.encode('utf-8')),
@@ -221,15 +224,15 @@ try:
             restore.locator('[data-r23-import]').set_input_files({'name':name,'mimeType':mime,'buffer':contents})
             p.wait_for_function("""()=>{
              const input=document.querySelector('#r23-panel [data-r23-import]');
-             return input && !input.value && document.querySelector('#r23-panel .r23-error')?.textContent.includes('R22');
+             return input && !input.value && /nu poate fi importată|cannot be imported/.test(document.querySelector('#r23-panel .r23-error')?.textContent);
             }""")
             assert current_db(p)==saved_current
             assert legacy_db(p)==import_guard_db and legacy_local(p)==import_guard_local
-            assert recovery_link.is_visible()
-        ok('Current restore recognises real R22 JSON and gzip, explains the R22 route, and writes neither career store')
-        # The link opens the existing legacy import preview once. Previewing an
+            assert recovery_link.count()==0
+        ok('Current restore recognises real R22 JSON and gzip, explains incompatibility, and writes neither career store')
+        # A historical bookmark opens the legacy import preview once. Previewing an
         # occupied destination still requires its separate explicit confirmation.
-        recovery_link.click()
+        p.goto(origin+'/index.html?recovery=1&transfer=import',wait_until='domcontentloaded')
         ready_old(p,current)
         dialog=p.locator('#mfTransfer2912[open]')
         dialog.wait_for(state='visible')
@@ -255,7 +258,7 @@ try:
         p.set_viewport_size({'width':1280,'height':720})
         p.evaluate('()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))')
         assert p.locator('#mfTransfer2912').count()==0
-        ok('Current-to-R22 import link opens one preview; occupied-slot replacement stays explicit and cancellable without writes')
+        ok('Historical import bookmark opens one preview; occupied-slot replacement stays explicit and cancellable without writes')
         # Import through the visible recovery header into a genuinely free old
         # slot. Existing old records and every confirmed current record survive.
         p.locator('#top:not([hidden]) > button[data-mfw-r22-import]').click()

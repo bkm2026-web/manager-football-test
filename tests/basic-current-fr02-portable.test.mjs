@@ -40,7 +40,7 @@ test('file import detects gzip by bytes and preserves current JSON, representati
  assert.throws(()=>first.restore(b.raw,true),/conflict/);
  assert.equal(first.raw(),raw);assert.equal(S.portable(second.raw()),raw);assert.equal(third.raw(),raw);
 });
-test('historical JSON and gzip are identified for R22 recovery without a current-slot payload or write',async()=>{
+test('historical JSON and gzip are identified without a current-slot payload or write',async()=>{
  const data={season:60,week:40,teams:[{id:0,name:'Historical QA'}],squad:[],club:{}};
  const raw=JSON.stringify({format:'MF177',nation:'ROU',data}),adapter=memory();
  adapter.setItem(S.key(1),'existing-current-copy');adapter.setItem('manager-fotbal-v1','existing-historical-copy');
@@ -65,4 +65,16 @@ test('file import enforces both current JSON and historical gzip expansion limit
  await assert.rejects(S.readImportFile(new Blob([gzipSync(tooLarge)])),/importCurrentTooLarge/);
  const oversizedGzip=gzipSync(Buffer.alloc(S.MAX_LEGACY_IMPORT_BYTES+1,32));
  await assert.rejects(S.readImportFile(new Blob([oversizedGzip])),/importFileTooLarge/);
+});
+
+// UX-03b: current menus no longer offer the historical importer.
+test('saves and restore expose only current backup actions',()=>{
+ const start=readFileSync(new URL('../js/r25-start-workspace.js',import.meta.url),'utf8');
+ const ui=readFileSync(new URL('../js/r23-manager-ui.js',import.meta.url),'utf8');
+ const restore=ui.slice(ui.indexOf('function restoreView()')).split('\n')[0];
+ assert.doesNotMatch(start,/mfwR22Recovery|mfwR22Open|legacyRecoveryControls|recovery=1/);
+ assert.doesNotMatch(restore,/R22|recovery=1/i);
+ assert.match(restore,/data-r23-import/);
+ assert.match(restore,/data-fr02-google-launch/);
+ assert.match(start,/deviceControls\(body\);/);
 });

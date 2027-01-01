@@ -1,3 +1,7 @@
+## UX-03b · Test · r25.10.36-ux03b
+
+Am eliminat secțiunea R22 din meniul de salvări și legătura spre importul istoric din „Restaurează o carieră”. La alegerea unui fișier incompatibil, jocul explică ce copie poți folosi. Salvările existente, exportul, importul JSON și gzip pentru carierele actuale și Google Drive rămân neschimbate.
+
 ## UX-03 · Test · r25.10.36-ux03a
 
 [Desktop](docs/ux-03.md). Am mărit comenzile și am separat vizual rândurile din liste. Săgețile, Home și End mută cursorul între jucători, mesaje și posturile din Staff. Conturul arată unde va acționa Enter. UX-03a realiniază rândurile cu antetul coloanelor. Am ajustat contrastul diferenței de valoare, al prețurilor și al stării delegării în tema Retro. Regulile de joc și salvările rămân neschimbate.

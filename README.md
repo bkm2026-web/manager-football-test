@@ -1,5 +1,11 @@
 # Manager Football World · Test
 
+## UX-03b · Salvări și restaurare
+
+[Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-ux03b)
+
+Am eliminat trimiterile la R22 din meniurile jocului. Poți restaura o copie MFW actuală în format JSON sau JSON comprimat (.json.gz).
+
 ## UX-03 · Navigarea pe desktop
 
 [Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-ux03a) · [Raport](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#ux-03) · [Verificări](docs/ux-03.md)
