@@ -1,3 +1,7 @@
+## BAL-19 · Test · r25.10.36-bal19
+
+[Tactici și sprijin în atac](docs/bal-19.md). În carierele noi, un vârf marcat de doi fundași beneficiază de sprijinul unui mijlocaș ofensiv. În 3-5-2, mijlocașii pot proteja flancurile. Linia defensivă și mentalitatea influențează împreună riscul de contraatac. În **Adversar și plan**, indiciul se adaptează tacticii. Carierele existente își păstrează regulile și rezultatele. Repornirea din slot păstrează regulile inițiale de meci, atractivitatea clubului și activarea RPG, cu progresul reluat de la început.
+
 ## RPG-01 · Test · r25.10.36-rpg01
 
 [Progresia vizibilă](docs/rpg-01.md). În carierele noi, Acasă → Priorități are banda **Progres**. Jucătorii urcă în nivel din minute, meciuri și goluri și deblochează trăsături la nivelurile 3, 6, 10 și 15. Clubul și managerul au niveluri proprii, iar managerul are un rang, de la „Antrenor de sat” la „Legendă a fotbalului”. Fiecare sezon are trei misiuni, verificate la final. **Carierele existente nu se schimbă:** stratul se activează prin marcajul `rpgVersion:1` doar la fondarea unei cariere noi. Meciurile, finanțele și transferurile dau aceleași rezultate ca înainte (verificat pe un sezon complet, cu și fără RPG). Curățenie: am scos din `docs/` dovezile QA pe care nu le folosește niciun test, script sau workflow (lista STAB-01, 351 MB → 144 MB). Ele rămân în istoricul git.

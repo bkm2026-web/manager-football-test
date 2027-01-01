@@ -67,6 +67,10 @@ if(engine?.tacticalContextVersion!==undefined){
  if(engine.tacticalContextVersion!==1||m.balanceCD!==1||engine.unified!==1||m.aiSides.length!==1)throw Error('tacticalContextVersion');
  m.tacticalContextVersion=1;
 }
+if(engine?.tacticalShapeVersion!==undefined){
+ if(engine.tacticalShapeVersion!==1||m.tacticalContextVersion!==1)throw Error('tacticalShapeVersion');
+ m.tacticalShapeVersion=1;
+}
 if(engine?.unified===1)m.unifiedMatchVersion=1;if(engine?.spatial===1){if(m.home.plan.advancedVersion!==1||m.away.plan.advancedVersion!==1)throw Error('matchEngine');spatialInit(m);}return m;}
 function on(s){return s.xi.filter(id=>!s.inactive?.includes(id)).map(id=>s.players.find(p=>p.id===id));}
 function effective(p,k){const base=p[k]*(0.7+0.3*p.energy/100)*(k==='energy'?1:(p.conditionFactor??1)),x=p.preparation;if(!x||k==='energy')return base;const skill=k==='pass'?(x.technique+x.decisions)/2:k==='defend'?x.decisions:k==='finish'||k==='save'?x.composure:k==='pace'?x.technique:50;return base*clamp(1+(skill-50)/420+(x.sharpness-70)/600-Math.max(0,x.load-45)/420,.80,1.18);}
@@ -300,11 +304,42 @@ function coordinatedEdge(plan,opponent,d){
   return clamp((-d-1)/5,0,1)*.055*(opponent.line==='low'?.35:opponent.line==='high'?1:.75);
  return 0;
 }
-function tacticEdge(m,k){
+// BAL-19. Apply the same final-third rules to either side. Use active roles
+// so a substitution, dismissal or change of formation takes effect immediately.
+function shapeEdge(plan,opponent,d,attack,defence,carrier){
+ let edge=0;
+ const backs=defence.filter(p=>p.role==='DEF');
+ if(carrier.role==='FWD'&&attack.filter(p=>p.role==='FWD').length===1&&
+    backs.filter(p=>distance(p.at,carrier.at)<155).length>=2){
+  // Spare defenders can double up on a lone target. A runner from
+  // midfield or space behind the line makes that harder.
+  const runner=attack.some(p=>p.role==='MID'&&p.duty==='attack');
+  edge-=.032*(runner?.5:1)*(opponent.line==='high'?.5:1);
+ }
+ if(backs.length===3&&shapeRoles(shapeOf(opponent)).filter(r=>r==='DEF').length===3&&
+    defence.filter(p=>p.role==='MID'&&p.duty!=='attack').length>=5){
+  // Wide midfield cover behind the ball, less effective in a high block.
+  edge-=opponent.line==='high'?.014:.032;
+ }
+ // Retreating without dropping the line leaves fewer passing options.
+ if(plan.mentality==='defensive'&&plan.line!=='low')edge-=.014;
+ if(plan.mentality==='attacking'&&plan.line==='high'){
+  // Rushing play with no clear XI advantage costs shot quality.
+  edge-=.022*clamp(1-Math.abs(d)/4,0,1);
+ }
+ if(opponent.mentality==='attacking'&&opponent.line==='high'){
+  // An exposed high line and an attacking mentality share the same space.
+  // Limit double counting against a superior XI, keeping counterplay risky.
+  edge-=.05*clamp((d-2)/4,0,1);
+ }
+ return clamp(edge,-.075,0);
+}
+function tacticEdge(m,k,attack,defence,carrier){
  const op=otherSide(k),d=xiStrength(m,k)-xiStrength(m,op),f=([a,b,lo,hi],x)=>clamp(a+b*x,lo,hi),own=m[k].plan.mentality,their=m[op].plan.mentality;
  const line=m[op].plan.line;
  const coordination=m.tacticalContextVersion===1?coordinatedEdge(m[k].plan,m[op].plan,d):0;
- return coordination+(own==='attacking'?f(TD.atk,d):own==='defensive'?-f(TD.own,d):0)+(their==='attacking'?f(TD.exp,d):their==='defensive'?-f(TD.blk,d):0)+(line==='high'?f(TD.hiExp,d):line==='low'?-f(TD.loBlk,d):0);
+ const shape=m.tacticalShapeVersion===1?shapeEdge(m[k].plan,m[op].plan,d,attack,defence,carrier):0;
+ return shape+coordination+(own==='attacking'?f(TD.atk,d):own==='defensive'?-f(TD.own,d):0)+(their==='attacking'?f(TD.exp,d):their==='defensive'?-f(TD.blk,d):0)+(line==='high'?f(TD.hiExp,d):line==='low'?-f(TD.loBlk,d):0);
 }
 // Contextual outlet selection. Existing RNG chooses a candidate first; only
 // override when the geometry/estimated execution offers a clear advantage.
@@ -348,7 +383,7 @@ function spatialPossession(m,t){
   if(i||carrier.id!==m.flow.player)own=teamPositions(m,s,k,ball,carrier.id,true);
   const opposition=teamPositions(m,opp,op,ball,null,false);carrier=own.find(p=>p.id===carrier.id);const actor=spatialPlayer(s,carrier.id,carrier.slot),p=progress(k,ball[0]),nearest=spatialNearest(opposition,ball),def=spatialPlayer(opp,nearest.id,nearest.slot),gap=distance(nearest.at,ball),goalPoint=toWorld(k,988,300);
   // The actual shot location, angle, pressure and goalkeeper quality govern xG.
-  const edge=m.tacticDepthVersion===1&&p>725?tacticEdge(m,k):0;
+  const edge=m.tacticDepthVersion===1&&p>725?tacticEdge(m,k,own,opposition,carrier):0;
   const shotProb=p>725?clamp(.075+(p-725)/760+(effective(actor,'finish')-50)/520+(m.tacticDepthVersion===1?edge:s.plan.mentality==='attacking'?.045:s.plan.mentality==='defensive'?-.025:0),.045,.56):p>660?.012:0;
   if(carrier.role!=='GK'&&rand(m)<shotProb){
    const keeper=opposition.find(x=>x.role==='GK')||opposition[0],gk=spatialPlayer(opp,keeper.id,keeper.slot),cover=opposition.filter(x=>x.role==='DEF'&&distance(x.at,ball)<170).length;
@@ -488,6 +523,7 @@ function validateSpatial(m){
  if(m.chanceQualityVersion!==undefined&&(m.chanceQualityVersion!==1||m.realismVersion!==1||(m.venue!=='league'&&m.unifiedMatchVersion!==1)))bad();
  if(m.progressionVersion!==undefined&&(m.progressionVersion!==1||m.realismVersion!==1||(m.venue!=='league'&&m.unifiedMatchVersion!==1)))bad();
  if(m.teamShapeVersion!==undefined&&(m.teamShapeVersion!==1||m.progressionVersion!==1||m.realismVersion!==1||(m.venue!=='league'&&m.unifiedMatchVersion!==1)))bad();
+ if(m.tacticalShapeVersion!==undefined&&(m.tacticalShapeVersion!==1||m.tacticalContextVersion!==1))bad();
  if(m.tacticalContextVersion!==undefined&&(m.tacticalContextVersion!==1||m.balanceCD!==1||m.unifiedMatchVersion!==1||m.aiSides.length!==1))bad();
  if(m.balanceCD!==undefined&&(m.balanceCD!==1||m.tacticDepthVersion!==1))bad();
  if(m.tacticDepthVersion!==undefined&&(m.tacticDepthVersion!==1||m.spatialVersion!==1))bad();
@@ -498,7 +534,7 @@ function validateSpatial(m){
  const teams={},o=m.origin.sides;for(const k of ['home','away']){const s=m[k],z=o?.[k];if(!s||!Array.isArray(s.players)||!z||!Array.isArray(z.energy)||!Array.isArray(z.minutes)||z.energy.length!==s.players.length||z.minutes.length!==s.players.length||z.energy.some(v=>!Number.isFinite(v)||v<0||v>100)||z.minutes.some(v=>!Number.isSafeInteger(v)||v<0)||!Array.isArray(z.restricted)||!Array.isArray(s.blocked)||s.players.some(p=>p.conditionFactor!==undefined&&(!Number.isFinite(p.conditionFactor)||p.conditionFactor<.94||p.conditionFactor>1.06)))bad();const ids=new Set(s.players.map(p=>p.id));if(ids.size!==s.players.length||new Set(z.restricted).size!==z.restricted.length||new Set(s.blocked).size!==s.blocked.length||z.restricted.some(id=>!ids.has(id))||s.blocked.some(id=>!ids.has(id)||!z.restricted.includes(id)))bad();teams[k]={id:s.id,name:s.name,players:s.players.map((p,i)=>({...p,energy:z.energy[i],minutes:z.minutes[i]}))};}
  const managed=['home','away'].find(k=>!m.aiSides.includes(k));if(m.assistantMode!==undefined&&(!managed||!['auto','semi'].includes(m.assistantMode)))bad();const basic=Object.fromEntries(['home','away'].map(k=>[k,{blocked:m[k].blocked,restricted:o[k].restricted,absentRoles:m[k].absentRoles}]));
  if(t===90&&completedReplay&&sameReplay(completedReplay.match,m))return completedReplay.minutes.slice();
- const r=create(teams.home,teams.away,o.home.xi,o.away.xi,o.home.plan,o.away.plan,m.origin.rng,basic,2,{version:1,calibration:1,spatial:1,managedId:managed?m[managed].id:'__ai__',...(m.assistantMode?{assistantMode:m.assistantMode}:{}),...(m.realismVersion===1?{realism:1,venue:m.venue}:{}),...(m.unifiedMatchVersion===1?{unified:1}:{...(m.chanceQualityVersion===1?{chanceQuality:1}:{}),...(m.progressionVersion===1?{progression:1}:{}),...(m.teamShapeVersion===1?{teamShape:1}:{}),...(m.keeperSupportVersion===1?{keeperSupport:1}:{})}),...(m.tacticDepthVersion===1?{tacticDepth:1,...(m.balanceCD===1?{balanceCD:1}:{}),...(m.tacticalContextVersion===1?{tacticalContextVersion:1}:{})}:{})});
+ const r=create(teams.home,teams.away,o.home.xi,o.away.xi,o.home.plan,o.away.plan,m.origin.rng,basic,2,{version:1,calibration:1,spatial:1,managedId:managed?m[managed].id:'__ai__',...(m.assistantMode?{assistantMode:m.assistantMode}:{}),...(m.realismVersion===1?{realism:1,venue:m.venue}:{}),...(m.unifiedMatchVersion===1?{unified:1}:{...(m.chanceQualityVersion===1?{chanceQuality:1}:{}),...(m.progressionVersion===1?{progression:1}:{}),...(m.teamShapeVersion===1?{teamShape:1}:{}),...(m.keeperSupportVersion===1?{keeperSupport:1}:{})}),...(m.tacticDepthVersion===1?{tacticDepth:1,...(m.balanceCD===1?{balanceCD:1}:{}),...(m.tacticalContextVersion===1?{tacticalContextVersion:1}:{}),...(m.tacticalShapeVersion===1?{tacticalShapeVersion:1}:{})}:{})});
  // Pre-FREE-03.2B journals must replay with their original incident rules.
  if(m.flexKeeperVersion===undefined)delete r.flexKeeperVersion;
  let last=0;for(const order of m.orders){if(!managed||order.side!==managed||!Number.isInteger(order.minute)||order.minute<=last||order.minute>t||order.minute%5)bad();spatialRun(r,order.minute,true);spatialCoach(r,order.side,order.plan,order.changes,order.duties);r.orders.push(clone(order));last=order.minute;}

@@ -1,3 +1,7 @@
+## BAL-19 · Test · r25.10.36-bal19
+
+[Metodă și rezultate](docs/bal-19.md). La fondare, interfața setează `tacticalShapeVersion: 1` împreună cu `tacticalContextVersion: 1`. Verifică reluarea în ligă, cupă și mandatele interne și externe. Compară `BAL_17B=1 npm run bal:depth:quick` cu `npm run bal:depth:quick`, apoi `node scripts/bal-19-paired.mjs 20` pentru partide cu loturi identice. Testele specifice sunt în `tests/free-bal19.test.mjs`.
+
 ## RPG-01 · Test · r25.10.36-rpg01
 
 [Detalii](docs/rpg-01.md). Reguli în `js/mfw-rpg.js` (pure, fără RNG), afișare în `js/mfw-rpg-ui.js`. Punctul unic de actualizare: `rpgObserve` în `commandCurrent` și în `openSimulation().run` din `js/r23-career.js`. Marcaj `rpgVersion:1` trimis de interfață la fondare. Test: `tests/basic-current-rpg01.test.mjs`. Dovezile QA din lista `tools/stab01-curata-dovezi-qa.sh` au fost scoase din arbore.

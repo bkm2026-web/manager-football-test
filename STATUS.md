@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-19 · Test · r25.10.36-bal19
+
+[Calibrarea tacticilor](docs/bal-19.md) se aplică doar carierelor noi de pe Test. RPG-01 rămâne activ. Sunt atinse 3 din 5 ținte. Mai verificăm 5-3-2 și atacul total pe un eșantion mai mare. BAL-20 compară promovările și dezvoltarea clubului la joc manual și delegat.
+
 ## RPG-01 · Test · r25.10.36-rpg01
 
 [Progresia vizibilă](docs/rpg-01.md): niveluri pentru jucători, club și manager, trăsături și trei misiuni pe sezon, numai în carierele noi. Simularea a rămas neschimbată. Urmează RPG-02, efectele trăsăturilor, după măsurătorile BAL.
