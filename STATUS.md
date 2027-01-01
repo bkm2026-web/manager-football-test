@@ -1,5 +1,10 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## RPG-01 · Test · r25.10.36-rpg01
+
+[Progresia vizibilă](docs/rpg-01.md): niveluri pentru jucători, club și manager, trăsături și trei misiuni pe sezon, numai în carierele noi. Simularea a rămas neschimbată. Urmează RPG-02, efectele trăsăturilor, după măsurătorile BAL.
+
+
 ## UX-04 · Test · r25.10.36-ux04
 
 În Chromium la 768 × 308 încap 8 jucători în Lot și Transferuri și 6 cluburi în Clasament. Palmares folosește tema selectată. Urmează BAL-19, verificarea opțiunilor tactice.

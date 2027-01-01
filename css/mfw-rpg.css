@@ -1,0 +1,37 @@
+/* MFW RPG-01 · cardul Progres și fereastra de detalii. Folosește culorile temei active (UDS). */
+.mfw-rpg-bar{display:block;height:6px;border-radius:6px;overflow:hidden;background:var(--mfw-uds-track,color-mix(in srgb,currentColor 15%,transparent));margin:.3rem 0}
+.mfw-rpg-bar>i{display:block;height:100%;border-radius:6px;background:var(--mfw-uds-accent,#2f9e62);transition:width .4s ease}
+.mfw-rpg-strip{display:flex;align-items:center;gap:.6rem;width:100%;min-height:48px;margin:.5rem 0;padding:.5rem .65rem;text-align:left;border:1px solid var(--mfw-uds-accent,#2f9e62);border-radius:var(--mfw-uds-control-radius,8px);background:color-mix(in srgb,var(--mfw-uds-accent,#2f9e62) 10%,transparent);color:inherit;cursor:pointer}
+.mfw-rpg-strip-level{flex:0 0 2rem;height:2rem;display:grid;place-items:center;border-radius:50%;font-weight:800;background:var(--mfw-uds-accent,#2f9e62);color:var(--mfw-uds-on-accent,#fff)}
+.mfw-rpg-strip-text{display:flex;flex-direction:column;flex:1;min-width:0}
+.mfw-rpg-strip-text small{color:var(--mfw-uds-muted,#5b6b62);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mfw-rpg-strip .mfw-rpg-bar{height:4px;margin:.25rem 0 0}
+.mfw-rpg-dialog{width:min(720px,calc(100vw - 1.5rem));max-height:calc(100dvh - 1.5rem);padding:0;border:1px solid var(--mfw-uds-edge,#cbd5cf);border-radius:var(--mfw-uds-dialog-radius,14px);background:var(--mfw-uds-surface,#fff);color:var(--mfw-uds-text,#14211b);overflow:auto}
+.mfw-rpg-dialog::backdrop{background:rgba(8,14,11,.55)}
+.mfw-rpg-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem 1rem;background:var(--mfw-uds-surface,#fff);border-bottom:1px solid var(--mfw-uds-divider,#e2e8e4)}
+.mfw-rpg-head h2{margin:0;font-size:1.05rem}
+.mfw-rpg-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.75rem;padding:1rem}
+.mfw-rpg-card{display:flex;flex-direction:column;gap:.15rem;padding:.75rem;border:1px solid var(--mfw-uds-divider,#e2e8e4);border-radius:var(--mfw-uds-panel-radius,10px)}
+.mfw-rpg-card>small,.mfw-rpg-note,.mfw-rpg-xp,.mfw-rpg-player-name small{color:var(--mfw-uds-muted,#5b6b62)}
+.mfw-rpg-card strong{font-size:1.35rem}
+.mfw-rpg-section{padding:0 1rem 1rem}
+.mfw-rpg-section h3{margin:.25rem 0 .5rem;font-size:.95rem}
+.mfw-rpg-missions,.mfw-rpg-players,.mfw-rpg-history{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.mfw-rpg-mission{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem .65rem;border:1px solid var(--mfw-uds-divider,#e2e8e4);border-radius:var(--mfw-uds-control-radius,8px)}
+.mfw-rpg-mission[data-done="true"]{border-color:var(--mfw-uds-good,#2f9e62)}
+.mfw-rpg-check{font-weight:700;min-width:1.2rem;text-align:center}
+.mfw-rpg-mission[data-done="true"] .mfw-rpg-check{color:var(--mfw-uds-good,#2f9e62)}
+.mfw-rpg-mission-text{display:flex;flex-direction:column;flex:1;min-width:0}
+.mfw-rpg-player{padding:.55rem .65rem;border:1px solid var(--mfw-uds-divider,#e2e8e4);border-radius:var(--mfw-uds-control-radius,8px)}
+.mfw-rpg-player-head{display:flex;align-items:center;gap:.6rem}
+.mfw-rpg-level{flex:0 0 2.1rem;height:2.1rem;display:grid;place-items:center;border-radius:50%;font-weight:800;background:var(--mfw-uds-accent,#2f9e62);color:var(--mfw-uds-on-accent,#fff)}
+.mfw-rpg-player-name{display:flex;flex-direction:column;flex:1;min-width:0}
+.mfw-rpg-player-name b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mfw-rpg-player-name em{font-style:normal;color:var(--mfw-uds-good,#2f9e62);font-weight:700}
+.mfw-rpg-traits{display:flex;flex-wrap:wrap;gap:.3rem}
+.mfw-rpg-trait{font-size:.78rem;padding:.15rem .5rem;border-radius:999px;border:1px solid var(--mfw-uds-accent,#2f9e62)}
+.mfw-rpg-trait[data-unlocked="false"]{border-style:dashed;border-color:var(--mfw-uds-divider,#cbd5cf);color:var(--mfw-uds-muted,#5b6b62)}
+.mfw-rpg-more{margin-top:.5rem}.mfw-rpg-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.mfw-rpg-more>.mfw-rpg-players{margin-top:.5rem}
+.mfw-rpg-note{font-size:.82rem;margin:.5rem 0 0}
+@media (max-height:480px) and (orientation:landscape){.mfw-rpg-levels{grid-template-columns:1fr 1fr;padding:.6rem}.mfw-rpg-card strong{font-size:1.1rem}}

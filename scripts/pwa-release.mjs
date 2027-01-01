@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 
 export const pwaAssets = [
   'css/mfw-route-cx.css',
+  'js/mfw-rpg.js', 'js/mfw-rpg-ui.js', 'css/mfw-rpg.css',
   'assets/mfw-match-tunnel-3d.webp',
   'css/mfw-desktop-cx.css', 'css/mfw-career-cx.css', 'css/mfw-home-cx.css', 'css/mfw-uds.css', 'css/mfw-cx-live.css', 'js/mfw-cx-live.js',
   'ui-patch/mfw-ui-density-pass3.css', 'ui-patch/mfw-ui-density-pass3.js',

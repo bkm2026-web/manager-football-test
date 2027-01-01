@@ -1,3 +1,7 @@
+## RPG-01 · Test · r25.10.36-rpg01
+
+[Detalii](docs/rpg-01.md). Reguli în `js/mfw-rpg.js` (pure, fără RNG), afișare în `js/mfw-rpg-ui.js`. Punctul unic de actualizare: `rpgObserve` în `commandCurrent` și în `openSimulation().run` din `js/r23-career.js`. Marcaj `rpgVersion:1` trimis de interfață la fondare. Test: `tests/basic-current-rpg01.test.mjs`. Dovezile QA din lista `tools/stab01-curata-dovezi-qa.sh` au fost scoase din arbore.
+
 ## UX-04 · Test · r25.10.36-ux04
 
 [Verificări UX-04](docs/ux-04.md). Verifică primul și ultimul rând după sortare, apoi schimbă tema cu Palmares deschis. În modul orizontal scurt, comenzile repetate din liste și barele laterale au dimensiuni adaptive. Păstrează spațiul pentru acțiunile principale și verifică separat grilele de pe desktop.

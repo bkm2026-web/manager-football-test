@@ -1,5 +1,10 @@
 # Manager Football World · Test
 
+
+## RPG-01 · Progresia vizibilă
+
+Fondează o carieră nouă în [jocul de Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-rpg01), apoi apasă **Acasă → Priorități → Progres**. Vezi nivelul jucătorilor și trăsăturile lor, nivelul clubului, rangul managerului și cele trei misiuni ale sezonului. [Ghidul RPG-01](docs/rpg-01.md).
+
 ## UX-04 · Liste și Palmares
 
 [Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-ux04) · [Ce am verificat](docs/ux-04.md)

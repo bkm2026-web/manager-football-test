@@ -1,7 +1,0 @@
-PROGRESS {"completed":0,"requested":1,"season":1,"week":4,"total":14,"matches":4,"aiMatches":10745}
-PROGRESS {"completed":0,"requested":1,"season":1,"week":7,"total":14,"matches":8,"aiMatches":19957}
-PROGRESS {"completed":0,"requested":1,"season":1,"week":10,"total":14,"matches":12,"aiMatches":27934}
-PROGRESS {"completed":0,"requested":1,"season":1,"week":14,"total":14,"matches":16,"aiMatches":39990}
-PROGRESS {"completed":1,"requested":1,"season":1,"week":14,"total":14,"matches":16,"aiMatches":39990}
-SEASON_CHECKPOINT {"seed":2917,"country":"Canada","season":1,"completed":1,"active":true,"matches":16,"aiMatches":39990,"errors":{},"warnings":{},"stop":"Test încheiat","seasonOver":true,"fired":false}
-RESULT {"next":{"season":2,"active":true,"codec":true,"advanced":true,"freeAgents":2195},"seed":2917,"country":"Canada","profile":"master","active":true,"completed":1,"matches":16,"aiMatches":39990,"errors":{},"warnings":{},"stop":"Test încheiat","elapsedMs":56543,"operating":{"clubs":2589,"net":794282210700,"totals":{"domestic":2422044679900,"parachute":0,"pay":794530750000,"ops":657641486500,"tax":175590232700}},"feiCountries":79,"spiCountries":74}

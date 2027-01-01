@@ -3125,8 +3125,10 @@ function createCurrent(options){
   if(options.tacticDepthVersion!==undefined){if(options.tacticDepthVersion!==1)throw Error('tacticDepthVersion');s.tacticDepthVersion=1;}
   if(options.tacticalContextVersion!==undefined){if(options.tacticalContextVersion!==1||options.balanceCD!==1)throw Error('tacticalContextVersion');s.tacticalContextVersion=1;}
   if(options.balanceCD!==undefined){if(options.balanceCD!==1||s.tacticDepthVersion!==1)throw Error('balanceCD');s.balanceCD=1;}
+  if(options.rpgVersion!==undefined){if(options.rpgVersion!==1)throw Error('rpgVersion');s.rpgVersion=1;}
   if(options.nationalBlockVersion!==undefined){if(![1,2,3,4,5].includes(options.nationalBlockVersion))throw Error('nationalBlockVersion');s.nationalBlockFromSeason=1;if(options.nationalBlockVersion>=2)s.nationalInterleaveFromSeason=1;if(options.nationalBlockVersion>=3)s.continentalInterleaveFromSeason=1;if(options.nationalBlockVersion>=4)s.continentalAIFromSeason=1;if(options.nationalBlockVersion===5)s.followOnFromSeason=1;}
   validate(s);
+  if(s.rpgVersion===1)rpgObserve(null,s);
  }
  return s;
 }
@@ -3157,7 +3159,7 @@ function openSimulation(raw,batch){
   consumed=true;
   const a=copy(action);
   if(!simulationAction(a.type))throw Error('command');
-  const next=runCurrent(before,a,decoded);
+  const next=rpgObserve(before,runCurrent(before,a,decoded));
   // command validates the result. Encode it here, before any references
   // are returned. No state object is shared with the next transaction.
   const payload=JSON.stringify(next),text=encodeValidated(next,payload);
@@ -3165,7 +3167,11 @@ function openSimulation(raw,batch){
   return {before,next,text};
  }});
 }
-function commandCurrent(input,action){return runCurrent(input,action);}
+// RPG-01: progresia vizibilă (js/mfw-rpg.js). Doar carierele cu rpgVersion:1; regulile jocului rămân aceleași.
+const rpgApi={seasonNumber,seasonPlayers,user,summary,finance:s=>F.view(s),managerProfile};
+function rpgLayer(){return globalThis.MFWRPG||(typeof require==='function'?require('./mfw-rpg.js'):null);}
+function rpgObserve(before,after){if(after?.rpgVersion!==1)return after;const R=rpgLayer();return R?R.observe(rpgApi,before,after):after;}
+function commandCurrent(input,action){return rpgObserve(input,runCurrent(input,action));}
 function runCurrent(input,action,decoded,record=false){
  if(action?.type==='manager-calendar'){
   if(input.coaching?.live)throw Error('clock');

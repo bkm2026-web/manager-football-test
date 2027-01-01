@@ -1,3 +1,7 @@
+## RPG-01 · Test · r25.10.36-rpg01
+
+[Progresia vizibilă](docs/rpg-01.md). În carierele noi, Acasă → Priorități are banda **Progres**. Jucătorii urcă în nivel din minute, meciuri și goluri și deblochează trăsături la nivelurile 3, 6, 10 și 15. Clubul și managerul au niveluri proprii, iar managerul are un rang, de la „Antrenor de sat” la „Legendă a fotbalului”. Fiecare sezon are trei misiuni, verificate la final. **Carierele existente nu se schimbă:** stratul se activează prin marcajul `rpgVersion:1` doar la fondarea unei cariere noi. Meciurile, finanțele și transferurile dau aceleași rezultate ca înainte (verificat pe un sezon complet, cu și fără RPG). Curățenie: am scos din `docs/` dovezile QA pe care nu le folosește niciun test, script sau workflow (lista STAB-01, 351 MB → 144 MB). Ele rămân în istoricul git.
+
 ## UX-04 · Test · r25.10.36-ux04
 
 Pe telefon în poziție orizontală, Lot, Transferuri, Mesaje și Clasament afișează mai multe rânduri. În Primul 11, marcajele se adaptează vertical la spațiul terenului. În timpul meciului, butonul „Aplică și continuă” încape integral în bara de acțiuni. Ferestrele din Palmares, inclusiv coeficienții țărilor, preiau tema carierei. Am uniformizat denumirile din Acasă și meniuri în română și engleză. Regulile de joc și salvările rămân neschimbate.
