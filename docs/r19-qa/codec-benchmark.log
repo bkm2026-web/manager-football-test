@@ -1,2 +1,0 @@
-{"profile":"original","medianMs":{"baselinePack":1215.41,"candidatePack":987.7,"baselineUnpack":1362.82,"candidateUnpack":1212.66},"exactPackedAndExpandedBytes":true}
-{"profile":"master","medianMs":{"baselinePack":1087.57,"candidatePack":889.03,"baselineUnpack":1242.57,"candidateUnpack":987.07},"exactPackedAndExpandedBytes":true}

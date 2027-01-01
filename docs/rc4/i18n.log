@@ -1,6 +1,0 @@
-{
-  "markedStaticNodes": 628,
-  "untranslatedCandidates": 0,
-  "limitations": "Heuristic only: excludes dynamic strings, split markup and Romanian text without diacritics.",
-  "candidates": []
-}
