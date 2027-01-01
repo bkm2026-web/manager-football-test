@@ -4071,3 +4071,44 @@ html:root body.mf-manager-only #r23-panel .r24112-screen[data-r2482-screen=match
 html:root body.mf-manager-only #r23-panel .r24112-screen[data-r2482-screen=match]>.r24114-match-layout.r24102-match-room[data-r24102-state=ready] .r24114-match-controls>.mfw-attendance{grid-column:1!important;align-self:center;min-width:0}
 html:root body.mf-manager-only #r23-panel .r24112-screen[data-r2482-screen=match]>.r24114-match-layout.r24102-match-room[data-r24102-state=ready] .r24114-match-controls>[data-r23-act=direct-record]{grid-column:2!important;align-self:center;width:auto!important;min-width:0;min-height:36px!important;padding:4px 14px!important;white-space:nowrap}
 html:root body.mf-manager-only #r23-panel dialog.mfw-cx1-menu>header>.mfw-cx1-version{margin-left:auto;padding:0 6px;font-size:.66rem;line-height:1.2;font-weight:500;color:var(--muted,#9fb3ad);white-space:nowrap;font-variant-numeric:tabular-nums;opacity:.85}
+
+/* LOG-03: current cash first, calculations available on demand. */
+html:root body.mf-manager-only #r23-panel [data-finance-overview] > [data-uat12-forecast] {
+ grid-column:1/-1;
+}
+html:root body.mf-manager-only #r23-panel [data-finance-overview] > .r24121-due {
+ grid-row:2;
+}
+html:root body.mf-manager-only #r23-panel [data-finance-overview] .r23-budget {
+ font-size:clamp(1.25rem,2.4vw,2rem)!important;
+ line-height:1.2;
+}
+html:root body.mf-manager-only #r23-panel [data-finance-overview] [data-ax06-due-after] {
+ padding-block:8px;
+ border-bottom:1px solid var(--line);
+}
+html:root body.mf-manager-only #r23-panel [data-cpx-progress-tracks] {
+ font-size:.82rem;
+ margin-block:6px;
+ border-block:1px solid var(--line);
+}
+html:root body.mf-manager-only #r23-panel [data-cpx-progress-tracks] > summary {
+ min-height:44px;
+ align-content:center;
+ cursor:pointer;
+ font-weight:700;
+}
+html:root body.mf-manager-only #r23-panel [data-cpx-progress-tracks] dl {
+ margin:6px 0;
+}
+html:root body.mf-manager-only #r23-panel [data-cpx-progress-track] {
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:space-between;
+ gap:3px 12px;
+ padding-block:6px;
+}
+html:root body.mf-manager-only #r23-panel [data-cpx-progress-track] dd {
+ margin:0;
+ font-variant-numeric:tabular-nums;
+}

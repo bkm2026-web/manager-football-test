@@ -172,12 +172,13 @@ test('CX-FLOW-03: archive context scrolls the Market body, never its ancestors',
 test('CX-FLOW-05: explicit Finance deadline selects the overview even when both panes are visible',()=>{
  const from=ui.indexOf('function financeOverview('),to=ui.indexOf('function openContext(',from);
  assert.ok(from>=0&&to>from);
- const calls=[],due={hidden:false},summary={hidden:false,querySelector:q=>q==='[data-r24121-due]'?due:null};
+ const calls=[],calculation={open:false},due={hidden:false,querySelector:q=>q==='[data-due-calculation]'?calculation:null},summary={hidden:false,querySelector:q=>q==='[data-r24121-due]'?due:null};
  const layout={_mfwSelectPage:id=>calls.push(['select',id])};
  const screen={querySelector:q=>q==='.r24120-finance-summary'?summary:layout};
  const go=new Function('panel','root','fr01RevealFocus',ui.slice(from,to)+';return financeOverview;')({querySelector:()=>screen},{MFWWorkspace:{reveal:x=>calls.push(['reveal',x===summary])}},x=>{calls.push(['focusDue',x===due]);return true;});
  assert.equal(go(true),true);
  assert.deepEqual(calls,[['select','0'],['reveal',true],['focusDue',true]]);
+ assert.equal(calculation.open,true,'LOG-03 opens the calculation for an explicit due-date alert');
  assert.match(ui,/if\(kind==='finance'&&financeOverview\(options.id!=='summary'\)\)return;/);
 });
 

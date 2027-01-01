@@ -831,12 +831,9 @@ try:
        advice=p.locator('[data-mfw-home-tile][data-cpx-advice]')
        assert advice.count()<=1,'More than one growth recommendation'
        assert p.locator('[data-mfw-home-tile]').count()==9,'Home destinations changed'
-       win=p.locator('[data-cpx-progress-wins]:visible')
-       assert win.count()==1
-       counts=p.evaluate('k=>MFR23Career.overview(MFR23Career.unpack(localStorage.getItem(k))).wins',h.SLOT_KEYS[0])
-       assert int(win.get_attribute('data-cpx-progress-wins'))==counts
-       assert int(win.get_attribute('data-cpx-progress-next'))>counts
-       case['cpx05HomeWins']=counts
+       # LOG-03: Home shows the season goal. Cumulative wins moved to Honours.
+       assert not p.locator('[data-cpx-progress-wins]').count()
+       assert p.locator('[data-mfw-home-tile=league] .mfw-home-note:visible').count()
        if advice.count():
         tile=advice.get_attribute('data-mfw-home-tile')
         assert tile in ('finance','campus'),tile
@@ -876,10 +873,19 @@ try:
         assert raw(p)==before,'Growth recommendation or Back changed career'
         case['cpx01Route']=tile+':'+route
       if key=='club':
+       # LOG-03: the disclosure is in Honours, outside the overview.
+       story=p.locator('[data-mfw-cx1-option="club:story"]:visible').first
+       getattr(story,method)()
+       disclosure=p.locator('[data-cpx-progress-tracks] > summary:visible')
+       getattr(disclosure,method)()
        tracks=p.locator('[data-cpx-progress-track]:visible')
        assert tracks.count()==3
        assert tracks.evaluate_all("es=>es.every(e=>Number(e.dataset.next)>Number(e.dataset.count))")
        case['cpx05ClubTracks']=tracks.evaluate_all("es=>es.map(e=>[e.dataset.cpxProgressTrack,Number(e.dataset.count),Number(e.dataset.next)])")
+       counts=p.evaluate('k=>MFR23Career.overview(MFR23Career.unpack(localStorage.getItem(k))).wins',h.SLOT_KEYS[0])
+       assert int(p.locator('[data-cpx-progress-track=wins]').get_attribute('data-count'))==counts
+       getattr(disclosure,method)()
+       getattr(p.locator('[data-mfw-cx1-option=overview]:visible').first,method)()
       if 'desktopUsefulShare' in metrics:
        print('DESKTOP CONTENT',theme,lang,f'{w}x{he}',key,'listPct',round(100*metrics['list']['areaRatio'],1),'listAndProfilePct',round(100*metrics['desktopUsefulShare'],1),flush=True)
       if kind=='desktop' or (kind=='mobile' and key in ['home','match','squad','market'] and theme in ['classic','compact']):

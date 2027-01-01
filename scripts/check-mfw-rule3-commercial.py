@@ -75,15 +75,19 @@ try:
     section(p,host.locator('[data-r251032-page-button]').first,'tap')
     overview=p.locator('[data-r24-finance]')
     model=p.evaluate("""k=>{const C=MFR23Career,s=C.unpack(localStorage.getItem(k)),f=C.finance(s),q=C.financeOutlook(s);return {'cash':f.balance,'closing':q.closing,'arrears':(f.operationsArrears||0)+(f.wageArrears||0),'due':f.nextDueDay,'income':f.periodIncome,'expense':f.reserve,'shortfall':Math.max(0,f.reserve-f.balance-f.periodIncome),'receipts':q.receipts,'costs':q.costs,'peak':q.shortfall};}""",h.SLOT_KEYS[0])
-    for key,value in model.items():
-     attr='data-uat12-'+key
-     metric=overview.locator(f'[{attr}]')
-     assert metric.is_visible() and int(metric.get_attribute(attr))==value
+    # LOG-03: current cash stays visible. Check each estimate inside its disclosure.
+    due=overview.locator('[data-due-calculation]')
     forecast=overview.locator('[data-uat12-forecast]')
-    assert forecast.get_attribute('open') is None
-    forecast.locator(':scope > summary').tap()
-    assert forecast.locator('[data-r2510-outlook]').is_visible()
-    forecast.locator(':scope > summary').tap()
+    for scope,keys in [(None,('cash','due','shortfall')),(due,('income','expense','arrears')),(forecast,('closing','receipts','costs','peak'))]:
+     if scope is not None:
+      assert scope.get_attribute('open') is None
+      assert not overview.locator('[data-uat12-'+keys[0]+']').is_visible()
+      scope.locator(':scope > summary').tap()
+     for key in keys:
+      attr='data-uat12-'+key
+      metric=overview.locator(f'[{attr}]')
+      assert metric.is_visible() and int(metric.get_attribute(attr))==model[key]
+     if scope is not None:scope.locator(':scope > summary').tap()
     assert raw(p)==saved
     section(p,host.locator('[data-r251032-page-button]').nth(1),'tap')
     ledger=p.locator('[data-ax06-ledger]:visible');ledger.wait_for()

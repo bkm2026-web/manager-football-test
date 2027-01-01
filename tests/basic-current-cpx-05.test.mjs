@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import C from '../js/r23-career.js';
 const ui=readFileSync(new URL('../js/r23-manager-ui.js',import.meta.url),'utf8');
 const src=ui.slice(ui.indexOf('// CPX-05: cumulative personal milestones'),ui.indexOf('function growthProgressRow('));
-const api=new Function('tr','esc','growthMilestoneLabel',src+';return {cpxProgressTracks,cpxProgressHomeNote,cpxProgressClub};')((a,b)=>a,String,()=> 'Real');
+const api=new Function('tr','esc','growthMilestoneLabel',src+';return {cpxProgressTracks,careerMilestones,cpxProgressClub};')((a,b)=>a,String,()=> 'Real');
 const tracks=api.cpxProgressTracks;
 const opts=country=>({country,manager:'QA',name:'CPX QA',seed:42,color:'#15803d',globalCapitalVersion:1,globalEconomyVersion:1});
 function read(s){
@@ -31,7 +31,14 @@ test('CPX-05: deterministic personal thresholds, long careers, three tracks, exi
  assert.deepEqual(t.map(x=>[x.last,x.next]),[[5,10],[3,5],[1,3]]);
  assert.deepEqual(v.map(x=>[x.last,x.next]),[[100,200],[40,60],[10,20]]);
  assert.deepEqual(tracks({wins:NaN},{projectsCompleted:-1,youthPromoted:1.5}),[]);
- assert.ok(api.cpxProgressHomeNote('Obiectiv: loc 2',t).includes('Obiectiv: loc 2 · V 5/10'));
- assert.equal(api.cpxProgressClub({}, {milestone:null},t).split('data-cpx-progress-track=').length,4);
- assert.ok(ui.includes('leagueFeed+cpxProgressHomeNote(objective,careerTracks)+formLine'));
+ // LOG-03: cumulative progress belongs in Honours, apart from the season target.
+ const html=api.careerMilestones(t);
+ assert.equal(html.split('data-cpx-progress-track=').length,4);
+ assert.match(html,/Repere personale · Toată cariera/);
+ assert.match(html,/Victorii în campionat.*<b>5<\/b>.*Următorul reper 10/);
+ assert.doesNotMatch(html,/title=|<details open/);
+ assert.equal(api.careerMilestones([]),'');
+ assert.doesNotMatch(api.cpxProgressClub({}, {milestone:null}),/data-cpx-progress-track/);
+ assert.ok(ui.includes('leagueFeed+note(objective)+formLine'));
+ assert.ok(ui.includes('careerMilestones(cpxProgressTracks(o,growth))'));
 });

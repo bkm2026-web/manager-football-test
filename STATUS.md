@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## LOG-03 · Test · r25.10.36-log03
+
+[Rezumat și detalii la cerere](docs/log-03.md). Obiectivul rămâne la Clasament, reperele personale se consultă în Palmares, iar estimările financiare sunt grupate după termen. Urmează UX-01 pentru accesul direct din carduri și alerte.
+
 ## LOG-02 · Test · r25.10.36-log02
 
 [Priorități și termene](docs/log-02.md). Verificarea offline acoperă lista blocată în S8 și rezolvarea unei alerte în S1, inclusiv după redeschiderea carierei. Urmează LOG-03 pentru obiectivele sezonului, reperele personale și soldul clubului.

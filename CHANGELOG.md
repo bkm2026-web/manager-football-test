@@ -1,3 +1,7 @@
+## LOG-03 · Test · r25.10.36-log03
+
+[Obiectivul sezonului și soldul](docs/log-03.md). Acasă arată ținta din clasament și soldul curent al clubului. În Club → Palmares → Repere personale poți consulta victoriile din campionat, investițiile finalizate și juniorii promovați pe toată durata carierei. În Finanțe, calculul la scadență și prognoza de final de sezon se deschid separat. O alertă de plată deschide direct calculul. Modificările de afișare se aplică și în carierele existente. Regulile de joc, sumele, pragurile și formatul salvărilor rămân neschimbate.
+
 ## LOG-02 · Test · r25.10.36-log02
 
 În [Priorități](docs/log-02.md) vezi competiția, locurile ocupate, numărul de jucători neînscriși și perioada de editare. Lista îi afișează întâi pe cei neînscriși și verifică numărul de selecții înainte de confirmare. Calendarul și înscrierile folosesc ferestrele carierei. Alertele de contracte, indisponibilitate și plată indică termenele relevante. Schimbările se aplică și în carierele existente. Regulile sportive, ordinea de salvare a jucătorilor și formatul salvărilor rămân aceleași.

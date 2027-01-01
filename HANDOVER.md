@@ -1,3 +1,7 @@
+## LOG-03 · Test
+
+[Reproducere și valori de control](docs/log-03.md). Păstrează obiectivul din `clubJourney(s).goal` separat de victoriile cumulative din `overview(s).wins`. Pentru Finanțe, intrarea normală deschide rezumatul, iar linkul explicit către scadență deschide calculul. La UX-01 verifică traseul Acasă → Staff în S8. Cele 0/3 posturi ocupate și cele 4/7 responsabilități delegate descriu lucruri diferite. Verifică și revenirea la ecranul anterior.
+
 ## LOG-02 · Test
 
 [Reproducere](docs/log-02.md). În Acasă, păstrează separarea dintre înscrierea în competiția curentă, filtrul de indisponibili și analiza pe post. Verifică S8 cu lista Cupei blocată și S1 după confirmarea înscrierii. La LOG-03 folosește aceeași zi din S8 pentru a separa reperul de 132/200 victorii de obiectivul sezonului și soldul de 25.425 EUR de estimarea de 25.021 EUR.

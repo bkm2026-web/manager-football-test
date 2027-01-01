@@ -1,5 +1,11 @@
 # Manager Football World · Test
 
+## LOG-03 · Obiectivul sezonului și soldul clubului
+
+[Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-log03) · [Exemplu din sezonul 8](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#log-03) · [Verificări](docs/log-03.md)
+
+Pe Acasă vezi poziția urmărită în acest sezon și banii pe care îi ai acum. Deschide **Club → Palmares → Repere personale** pentru totalurile din carieră. În **Finanțe → Sold** poți verifica separat următoarea plată și prognoza până la finalul sezonului.
+
 ## LOG-02 · Priorități
 
 [Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/?v=r25.10.36-log02) · [Exemple de înscriere](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#log-02) · [Verificări](docs/log-02.md)
