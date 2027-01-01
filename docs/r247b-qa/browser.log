@@ -1,0 +1,12 @@
+PASS New career remains standard; exactly five tabs
+PASS Storage controls only in Manage career; cancel preserves original bytes
+PASS Explicit compression; simulated quota failure then successful retry
+PASS Compact storage controls fit mobile viewport
+PASS Export action emits exact compatible JSON, not the local compact envelope
+PASS Compact save resumes exact live match at minute 15, then advances once to 30
+PASS Failed rollback retains compact bytes; successful rollback restores portable bytes
+PASS Restore portable backup directly as compact, second slot independent
+PASS Actual browser codec round-trip of 25-season career
+PASS Long career displayed in independent third slot
+PASS Romanian storage controls; changing preferences preserves save
+Chromium isolated: 11 PASS, 0 page errors

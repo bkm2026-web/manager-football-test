@@ -1,0 +1,243 @@
+{
+  "scope": "synthetic DOM fixture only; not original game, actual themes, Android or native PWA",
+  "cases": 12,
+  "passed": 12,
+  "page_errors": [],
+  "checks": [
+    "recognition of Sections panel",
+    "min 44px geometry",
+    "row height reduction",
+    "no unrelated form button change",
+    "no root horizontal overflow",
+    "click listener and active update",
+    "dynamic hidden menu",
+    "disable and re-enable",
+    "clickable table row min 44px"
+  ],
+  "results": [
+    {
+      "viewport": [
+        732,
+        292
+      ],
+      "language": "en",
+      "menu": "Club",
+      "theme_tokens": true,
+      "before_px": 64,
+      "after_px": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "marked": 6,
+      "pass": true
+    },
+    {
+      "viewport": [
+        732,
+        292
+      ],
+      "language": "en",
+      "menu": "Finances",
+      "theme_tokens": true,
+      "before_px": 64,
+      "after_px": [
+        44,
+        45.875,
+        44
+      ],
+      "marked": 3,
+      "pass": true
+    },
+    {
+      "viewport": [
+        732,
+        292
+      ],
+      "language": "en",
+      "menu": "Transfers",
+      "theme_tokens": true,
+      "before_px": 64,
+      "after_px": [
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "marked": 5,
+      "pass": true
+    },
+    {
+      "viewport": [
+        732,
+        292
+      ],
+      "language": "ro",
+      "menu": "Club",
+      "theme_tokens": false,
+      "before_px": 64,
+      "after_px": [
+        44,
+        45.875,
+        44,
+        44,
+        44,
+        44
+      ],
+      "marked": 6,
+      "pass": true
+    },
+    {
+      "viewport": [
+        732,
+        292
+      ],
+      "language": "ro",
+      "menu": "Finances",
+      "theme_tokens": false,
+      "before_px": 64,
+      "after_px": [
+        44,
+        45.875,
+        44
+      ],
+      "marked": 3,
+      "pass": true
+    },
+    {
+      "viewport": [
+        732,
+        292
+      ],
+      "language": "ro",
+      "menu": "Transfers",
+      "theme_tokens": false,
+      "before_px": 64,
+      "after_px": [
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "marked": 5,
+      "pass": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "language": "en",
+      "menu": "Club",
+      "theme_tokens": true,
+      "before_px": 64,
+      "after_px": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "marked": 6,
+      "pass": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "language": "en",
+      "menu": "Finances",
+      "theme_tokens": true,
+      "before_px": 64,
+      "after_px": [
+        44,
+        44,
+        44
+      ],
+      "marked": 3,
+      "pass": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "language": "en",
+      "menu": "Transfers",
+      "theme_tokens": true,
+      "before_px": 64,
+      "after_px": [
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "marked": 5,
+      "pass": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "language": "ro",
+      "menu": "Club",
+      "theme_tokens": false,
+      "before_px": 64,
+      "after_px": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "marked": 6,
+      "pass": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "language": "ro",
+      "menu": "Finances",
+      "theme_tokens": false,
+      "before_px": 64,
+      "after_px": [
+        44,
+        44,
+        44
+      ],
+      "marked": 3,
+      "pass": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "language": "ro",
+      "menu": "Transfers",
+      "theme_tokens": false,
+      "before_px": 64,
+      "after_px": [
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "marked": 5,
+      "pass": true
+    }
+  ]
+}

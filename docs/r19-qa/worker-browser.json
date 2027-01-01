@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "browser": "144.0.7559.96",
+  "data": {
+    "constructed": 1,
+    "received": 1,
+    "terminated": 1,
+    "elapsedMs": 2845,
+    "rawBytes": 27245749,
+    "compactBytes": 11835796,
+    "gzipBytes": 1619751,
+    "clubs": 2590,
+    "exactCompact": true,
+    "roundTrip": true
+  },
+  "errors": []
+}

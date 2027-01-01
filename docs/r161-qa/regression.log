@@ -1,0 +1,250 @@
+TAP version 13
+# Subtest: expanded national ceilings decline by tier; Romania unchanged
+ok 1 - expanded national ceilings decline by tier; Romania unchanged
+  ---
+  duration_ms: 3.811678
+  type: 'test'
+  ...
+# Subtest: opening budget and stadium shrink with tier
+ok 2 - opening budget and stadium shrink with tier
+  ---
+  duration_ms: 4.106107
+  type: 'test'
+  ...
+# Subtest: locale preference and browser defaults
+ok 3 - locale preference and browser defaults
+  ---
+  duration_ms: 8.761077
+  type: 'test'
+  ...
+# Subtest: language changes are separate from save storage
+ok 4 - language changes are separate from save storage
+  ---
+  duration_ms: 2.850551
+  type: 'test'
+  ...
+# Subtest: catalog labels available without changing country identifiers
+ok 5 - catalog labels available without changing country identifiers
+  ---
+  duration_ms: 91.914548
+  type: 'test'
+  ...
+# Subtest: Beta 2 static gameplay and editor labels translate without modifying unknown names
+ok 6 - Beta 2 static gameplay and editor labels translate without modifying unknown names
+  ---
+  duration_ms: 13.13205
+  type: 'test'
+  ...
+# Subtest: Beta 2 marks only literal text, not dynamic club or player names
+ok 7 - Beta 2 marks only literal text, not dynamic club or player names
+  ---
+  duration_ms: 35.811172
+  type: 'test'
+  ...
+# Subtest: legacy match commentary localizes known event patterns without changing names or scores
+ok 8 - legacy match commentary localizes known event patterns without changing names or scores
+  ---
+  duration_ms: 4.539523
+  type: 'test'
+  ...
+# Subtest: Beta 2B translates all 20 challenge descriptions and goals without mutating their definitions
+ok 9 - Beta 2B translates all 20 challenge descriptions and goals without mutating their definitions
+  ---
+  duration_ms: 7.044503
+  type: 'test'
+  ...
+# Subtest: Beta 2C static audit has no remaining diacritic candidates in scanned elements
+ok 10 - Beta 2C static audit has no remaining diacritic candidates in scanned elements
+  ---
+  duration_ms: 16.821984
+  type: 'test'
+  ...
+# Subtest: RC2 live events and knockout summaries preserve names and Romanian originals
+ok 11 - RC2 live events and knockout summaries preserve names and Romanian originals
+  ---
+  duration_ms: 1.37658
+  type: 'test'
+  ...
+# Subtest: RC6 actual live shot and opposition decisions preserve names and Romanian source
+ok 12 - RC6 actual live shot and opposition decisions preserve names and Romanian source
+  ---
+  duration_ms: 1.618318
+  type: 'test'
+  ...
+# Subtest: Final Build save transfer messages preserve slots, filenames and club names
+ok 13 - Final Build save transfer messages preserve slots, filenames and club names
+  ---
+  duration_ms: 1.183564
+  type: 'test'
+  ...
+# Subtest: R15.1 native language selection survives unrelated DOM mutations and reloads
+ok 14 - R15.1 native language selection survives unrelated DOM mutations and reloads
+  ---
+  duration_ms: 9.053216
+  type: 'test'
+  ...
+# Subtest: R15.1 newly covered labels and dynamic match controls are translated without changing names
+ok 15 - R15.1 newly covered labels and dynamic match controls are translated without changing names
+  ---
+  duration_ms: 1.881389
+  type: 'test'
+  ...
+# Subtest: R15.2 cloud statuses, empty lists and dynamic editor labels round trip
+ok 16 - R15.2 cloud statuses, empty lists and dynamic editor labels round trip
+  ---
+  duration_ms: 1.379792
+  type: 'test'
+  ...
+# Subtest: R15.2 cloud presentation nodes react to mutations and restore Romanian
+ok 17 - R15.2 cloud presentation nodes react to mutations and restore Romanian
+  ---
+  duration_ms: 2.236733
+  type: 'test'
+  ...
+# Subtest: R15.3 current live goals and set pieces preserve names, score and source
+ok 18 - R15.3 current live goals and set pieces preserve names, score and source
+  ---
+  duration_ms: 2.60213
+  type: 'test'
+  ...
+# Subtest: R15.3 financial and inbox templates retain amounts and user names
+ok 19 - R15.3 financial and inbox templates retain amounts and user names
+  ---
+  duration_ms: 3.023946
+  type: 'test'
+  ...
+# Subtest: R15.3 message DOM nodes localize on update and restore original on switch
+ok 20 - R15.3 message DOM nodes localize on update and restore original on switch
+  ---
+  duration_ms: 1.431537
+  type: 'test'
+  ...
+# Subtest: R15.4 form labels and explicit attribute markers restore RO and do not touch input values
+ok 21 - R15.4 form labels and explicit attribute markers restore RO and do not touch input values
+  ---
+  duration_ms: 3.433512
+  type: 'test'
+  ...
+# Subtest: R15.4 reviewed form and accessibility literals have English translations
+ok 22 - R15.4 reviewed form and accessibility literals have English translations
+  ---
+  duration_ms: 14.399024
+  type: 'test'
+  ...
+# Subtest: R15.7 overlapping static and message selectors write once and stabilize
+ok 23 - R15.7 overlapping static and message selectors write once and stabilize
+  ---
+  duration_ms: 2.92001
+  type: 'test'
+  ...
+# Subtest: R15.8 observer skips stable translation records but scans external changes and new nodes
+ok 24 - R15.8 observer skips stable translation records but scans external changes and new nodes
+  ---
+  duration_ms: 25.545678
+  type: 'test'
+  ...
+# Subtest: lower pyramid 3 tiers: balanced, adjacent, unique
+ok 25 - lower pyramid 3 tiers: balanced, adjacent, unique
+  ---
+  duration_ms: 10.225217
+  type: 'test'
+  ...
+# Subtest: lower pyramid 4 tiers: balanced, adjacent, unique
+ok 26 - lower pyramid 4 tiers: balanced, adjacent, unique
+  ---
+  duration_ms: 0.704354
+  type: 'test'
+  ...
+# Subtest: lower pyramid 6 tiers: balanced, adjacent, unique
+ok 27 - lower pyramid 6 tiers: balanced, adjacent, unique
+  ---
+  duration_ms: 5.064187
+  type: 'test'
+  ...
+# Subtest: two tiers remain unchanged
+ok 28 - two tiers remain unchanged
+  ---
+  duration_ms: 0.249645
+  type: 'test'
+  ...
+# Subtest: non-contiguous tiers rejected
+ok 29 - non-contiguous tiers rejected
+  ---
+  duration_ms: 8.618297
+  type: 'test'
+  ...
+# Subtest: RC2 repeated lower pyramid exchanges keep club counts and membership stable
+ok 30 - RC2 repeated lower pyramid exchanges keep club counts and membership stable
+  ---
+  duration_ms: 7.591414
+  type: 'test'
+  ...
+# Subtest: demo edition and permanent products survive new VM; consumables not exported
+ok 31 - demo edition and permanent products survive new VM; consumables not exported
+  ---
+  duration_ms: 219.039112
+  type: 'test'
+  ...
+# Subtest: economic policy defaults to original, caps delegated expenses and survives codec
+ok 32 - economic policy defaults to original, caps delegated expenses and survives codec
+  ---
+  duration_ms: 19302.414991
+  type: 'test'
+  ...
+# Subtest: changing economy and protected reserve saves without pressing mandate button
+ok 33 - changing economy and protected reserve saves without pressing mandate button
+  ---
+  duration_ms: 12136.197778
+  type: 'test'
+  ...
+# Subtest: R16 archive suite includes cloud, offline, Master; strict unit retains historical migrations
+ok 34 - R16 archive suite includes cloud, offline, Master; strict unit retains historical migrations
+  ---
+  duration_ms: 1.566909
+  type: 'test'
+  ...
+# Subtest: R16 first steps and saving/help manual lessons are translated without mutating source text
+ok 35 - R16 first steps and saving/help manual lessons are translated without mutating source text
+  ---
+  duration_ms: 17.404768
+  type: 'test'
+  ...
+# Subtest: R16 current docs distinguish export from suspended activation and restoration
+ok 36 - R16 current docs distinguish export from suspended activation and restoration
+  ---
+  duration_ms: 1.124566
+  type: 'test'
+  ...
+# Subtest: number formatting is locale-aware and does not change original value
+ok 37 - number formatting is locale-aware and does not change original value
+  ---
+  duration_ms: 2.917478
+  type: 'test'
+  ...
+# Subtest: regional brackets retain club identities
+ok 38 - regional brackets retain club identities
+  ---
+  duration_ms: 0.440162
+  type: 'test'
+  ...
+# Subtest: new coefficient uses documented seasons only, not legacy points
+ok 39 - new coefficient uses documented seasons only, not legacy points
+  ---
+  duration_ms: 5.108575
+  type: 'test'
+  ...
+# Subtest: season ledger records played results once and does not fabricate earlier seasons
+ok 40 - season ledger records played results once and does not fabricate earlier seasons
+  ---
+  duration_ms: 8604.4134
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 32381.182355

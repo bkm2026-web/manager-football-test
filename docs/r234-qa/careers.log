@@ -1,0 +1,48 @@
+{
+  "opening": {
+    "cases": 237,
+    "offers": 1896,
+    "minAffordable": 6
+  },
+  "cases": [
+    {
+      "country": "AND",
+      "seed": 2026,
+      "paritySeasons": 2,
+      "compared": 106,
+      "parityMatches": 32,
+      "marketSeasons": 3,
+      "signs": 6,
+      "midSigns": 3,
+      "userMatches": 48,
+      "fixtures": 216,
+      "restores": 246
+    },
+    {
+      "country": "ROU",
+      "seed": 42,
+      "paritySeasons": 2,
+      "compared": 154,
+      "parityMatches": 48,
+      "marketSeasons": 3,
+      "signs": 5,
+      "midSigns": 2,
+      "userMatches": 72,
+      "fixtures": 468,
+      "restores": 365
+    },
+    {
+      "country": "CAN",
+      "seed": 2917,
+      "paritySeasons": 2,
+      "compared": 106,
+      "parityMatches": 32,
+      "marketSeasons": 3,
+      "signs": 6,
+      "midSigns": 3,
+      "userMatches": 48,
+      "fixtures": 216,
+      "restores": 246
+    }
+  ]
+}

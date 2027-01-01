@@ -1,0 +1,20 @@
+PASS Normal home shows only three current slots, even with archived career data
+PASS Two new careers and archived data remain isolated
+PASS Settings available on home, hidden during career creation; closing leaves empty slot untouched
+PASS Settings hidden in all five career tabs at four viewport widths; home settings restored with both saves unchanged
+PASS Club in RO and EN keeps identity only in the common header, with club record and budget; no management or journey block; four widths
+PASS Your journey belongs only to Match; no career management controls in the five sporting tabs
+PASS Manage career from main menu is a dedicated view, with exact export and no sporting tabs
+PASS Main menu changes RO/RON/mobile; resumes exact minute-15 match and applies new presentation, without changing save bytes
+PASS Preferences persist across isolated browser reinitialization and exact match restoration
+PASS Cancelled restart during a match leaves save byte-identical
+PASS Cancelled deletion leaves save byte-identical
+PASS Restart respects writer lock
+PASS Restart fails safely on simulated quota failure
+PASS Confirmed restart recreates exact founding state, including formation reset, without touching other slots
+PASS Confirmed deletion frees only selected slot
+PASS Exported pre-restart career can be restored into deleted slot
+PASS Cross-tab change prevents both destructive actions
+PASS Completed-season Match has only the season review, no repeated journey or history
+PASS Season 2 preserves actual season history in Competition only; Club and Match do not duplicate it
+PASS Completed international results and scorers are kept once, in Competition, without changing save bytes

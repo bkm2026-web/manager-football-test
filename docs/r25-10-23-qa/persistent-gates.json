@@ -1,0 +1,40 @@
+[
+  {
+    "phase": "persistent",
+    "context": 0,
+    "variant": "compact",
+    "matchesEach": 1354,
+    "checks": {
+      "draw": true,
+      "zero": true,
+      "goals": true,
+      "transition": true,
+      "entries": true,
+      "firstScorerLoss": true,
+      "halfLeaderLoss": true,
+      "cover": true,
+      "compactDefMid": true,
+      "compactMidFwd": true
+    },
+    "pass": true
+  },
+  {
+    "phase": "persistent",
+    "context": 1,
+    "variant": "compact",
+    "matchesEach": 350,
+    "checks": {
+      "draw": true,
+      "zero": true,
+      "goals": true,
+      "transition": true,
+      "entries": true,
+      "firstScorerLoss": true,
+      "halfLeaderLoss": true,
+      "cover": true,
+      "compactDefMid": true,
+      "compactMidFwd": true
+    },
+    "pass": true
+  }
+]

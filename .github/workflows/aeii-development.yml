@@ -1,0 +1,214 @@
+name: Test - Advanced development
+on:
+  push:
+    branches: [Test]
+    paths:
+      - 'js/**'
+      - 'css/**'
+      - 'index.html'
+      - 'start.html'
+      - 'manifest.webmanifest'
+      - 'sw.js'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'package.json'
+      - '.github/workflows/aeii-development.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mfw-advanced-development
+  cancel-in-progress: false
+jobs:
+  regression:
+    name: FR01 full current-career regression and PWA inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Full current-career regression (all basic-current tests)
+        shell: bash
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee "$RUNNER_TEMP/mfw-fr01-full.log"
+      - name: Additional retained legacy club regressions
+        if: success() || failure()
+        run: node --test tests/r246-club-basic.test.mjs tests/mf-living-club.test.mjs
+      - name: AX15 long-career read-only performance evidence
+        run: node scripts/check-ax15-performance.mjs "$RUNNER_TEMP/ax15-performance.json"
+      - name: FR02D long-career portable and Drive size audit
+        run: node scripts/check-fr02-portable.mjs "$RUNNER_TEMP/fr02-portable.json"
+      - name: Official regeneration and local allowlist
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run pwa:generate
+          git diff --exit-code -- sw.js
+          node scripts/build-r25-10-27-staging.mjs . "$RUNNER_TEMP/mfw-advanced-stage" | tee "$RUNNER_TEMP/mfw-advanced-stage.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: advanced-staging-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/mfw-advanced-stage.json
+            ${{ runner.temp }}/ax15-performance.json
+            ${{ runner.temp }}/fr02-portable.json
+            ${{ runner.temp }}/mfw-fr01-full.log
+          if-no-files-found: warn
+  practical:
+    name: Club growth practical UI
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare focused browser test
+        run: |
+          python -m py_compile scripts/check-aeii-growth-ui.py scripts/check-mfw-short-dialogs.py scripts/check-mfw-scouting-rows.py scripts/check-mfw-medical-staff.py scripts/check-mfw-stadium-services.py scripts/check-mfw-rule-of-3.py scripts/check-mfw-rule3-sport.py scripts/check-mfw-rule3-commercial.py scripts/check-mfw-rule3-landscape.py scripts/check-mfw-cx-final.py scripts/check-campus2-browser.py
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          echo "MF_CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
+      - name: FR02A Google account connection (mocked OAuth and Drive, actual UI)
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth/google-auth"
+          python scripts/check-fr02-google-browser.py . "$RUNNER_TEMP/mfw-growth/google-auth/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/google-auth/ui.log"
+      - name: FR02D transfer between independent browser profiles
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth/google-transfer"
+          python scripts/check-fr02-transfer-browser.py . "$RUNNER_TEMP/mfw-growth/google-transfer/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/google-transfer/ui.log"
+      - name: FR03A installation and persistent storage controls
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth/device"
+          python scripts/check-fr03-device-browser.py . "$RUNNER_TEMP/mfw-growth/device/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/device/ui.log"
+      - name: FR03B actual service worker offline and update gate
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth/pwa-update"
+          python scripts/check-fr03-pwa-browser.py . "$RUNNER_TEMP/mfw-growth/pwa-update/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/pwa-update/ui.log"
+      - name: U07 exact R22 transition and rollback on isolated origin
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/r22-prod" "$RUNNER_TEMP/mfw-growth/r22-transition"
+          git -C "$RUNNER_TEMP/r22-prod" init -q
+          git -C "$RUNNER_TEMP/r22-prod" fetch --no-tags --depth=1 https://github.com/bkm2026-web/manager-football.git da8f736fca4125d401db1f95a6c726768f345ab2
+          git -C "$RUNNER_TEMP/r22-prod" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/r22-prod" rev-parse HEAD)" = da8f736fca4125d401db1f95a6c726768f345ab2
+          node scripts/build-r25-10-27-staging.mjs . "$RUNNER_TEMP/r22-stage" > "$RUNNER_TEMP/mfw-growth/r22-transition/staging.json"
+          python -m py_compile scripts/check-r22-transition-browser.py
+          python scripts/check-r22-transition-browser.py "$RUNNER_TEMP/r22-prod" "$RUNNER_TEMP/r22-stage" "$RUNNER_TEMP/mfw-growth/r22-transition/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/r22-transition/ui.log"
+      - name: FR03C long-career mobile and desktop performance gate
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth/performance"
+          python scripts/check-fr03-performance-browser.py . "$RUNNER_TEMP/mfw-growth/performance/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/performance/ui.log"
+      - name: Campus2 building controls and live project states
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth/campus2"
+          python scripts/check-campus2-browser.py . "$RUNNER_TEMP/mfw-growth/campus2/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/campus2/ui.log"
+      - name: Upload Campus2 browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: campus2-${{ github.run_id }}
+          path: ${{ runner.temp }}/mfw-growth/campus2/
+          if-no-files-found: warn
+      - name: Reported short dialogs and actual actions
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth/dialogs"
+          python scripts/check-mfw-short-dialogs.py . "$RUNNER_TEMP/mfw-growth/dialogs/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/dialogs/ui.log"
+      - name: New and progressed career in real UI
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth"
+          python scripts/check-aeii-growth-ui.py . "$RUNNER_TEMP/mfw-growth/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/ui.log"
+      - name: Scouting row heights and actual Market actions
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth/scouting"
+          python scripts/check-mfw-scouting-rows.py . "$RUNNER_TEMP/mfw-growth/scouting/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/scouting/ui.log"
+      - name: Individual medical specialist
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth/medical"
+          python scripts/check-mfw-medical-staff.py . "$RUNNER_TEMP/mfw-growth/medical/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/medical/ui.log"
+      - name: Stadium matchday services
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth/stadium"
+          python scripts/check-mfw-stadium-services.py . "$RUNNER_TEMP/mfw-growth/stadium/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/stadium/ui.log"
+      - name: Rule of 3 campus tiers
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth/rule3"
+          python scripts/check-mfw-rule-of-3.py . "$RUNNER_TEMP/mfw-growth/rule3/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/rule3/ui.log"
+      - name: Rule of 3 sporting management
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth/rule3-sport"
+          python scripts/check-mfw-rule3-sport.py . "$RUNNER_TEMP/mfw-growth/rule3-sport/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/rule3-sport/ui.log"
+      - name: Rule of 3 commercial management
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth/rule3-commercial"
+          python scripts/check-mfw-rule3-commercial.py . "$RUNNER_TEMP/mfw-growth/rule3-commercial/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/rule3-commercial/ui.log"
+      - name: Owner landscape screenshots — match and academy
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth/landscape"
+          python scripts/check-mfw-rule3-landscape.py . "$RUNNER_TEMP/mfw-growth/landscape/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/landscape/ui.log"
+      - name: CX5 bounded cross-theme and device smoke audit
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/mfw-growth/cx-final"
+          python scripts/check-mfw-cx-final.py . "$RUNNER_TEMP/mfw-growth/cx-final/report.json" 2>&1 | tee "$RUNNER_TEMP/mfw-growth/cx-final/ui.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: advanced-growth-${{ github.run_id }}
+          path: ${{ runner.temp }}/mfw-growth/
+          if-no-files-found: warn

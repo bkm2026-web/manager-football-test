@@ -1,0 +1,53 @@
+{
+  "baseArchive": "MF-Football-World-R24.8.2-Candidat.zip",
+  "baseSha256": "3d17385400791763429b6563f749ef6f57e85ca508491b02802124e2c821612f",
+  "build": "3.1-seven-worlds-rc8-master-integration-r11-3-r24.8.3",
+  "format": "mf-r24.8.3",
+  "comparisons": [
+    {
+      "scenario": "Andorra, activ, 5 sezoane",
+      "control": 116485,
+      "new": 47829,
+      "reduction": 58.94
+    },
+    {
+      "scenario": "Gibraltar, revânzări, 5 sezoane",
+      "control": 136599,
+      "new": 75076,
+      "reduction": 45.04
+    },
+    {
+      "scenario": "Canada, pasiv, 5 sezoane",
+      "control": 92530,
+      "new": 44502,
+      "reduction": 51.91
+    },
+    {
+      "scenario": "Andorra, activ, 25 sezoane",
+      "control": 479110,
+      "new": 97045,
+      "reduction": 79.74
+    },
+    {
+      "scenario": "Canada, pasiv, 15 sezoane",
+      "control": 232015,
+      "new": 55039,
+      "reduction": 76.28
+    }
+  ],
+  "distinctNewSeasons": 55,
+  "distinctControlSeasons": 45,
+  "executedSeasonsIncludingRepeatedPrefixes": 120,
+  "newCommands": 5072,
+  "controlCommands": 3936,
+  "newMinuteRestores": 982,
+  "newCompactChecks": 110,
+  "domesticWagesPaid": 7453204,
+  "static": 419,
+  "regression": 333,
+  "newUnit": 11,
+  "browser": 7,
+  "pageErrors": 0,
+  "compatCommands": 195,
+  "compatPaths": 39
+}

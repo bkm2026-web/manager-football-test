@@ -1,0 +1,13 @@
+PASS New career has Competition Basic and exactly five main tabs
+PASS National Cup is visible in the calendar from season opening; browse does not save
+PASS Foreign association and club profile show stable projected players without RNG or revision change
+PASS Domestic pyramid explorer fits 390px mobile viewport without duplicating active table
+PASS Completed league requires National Cup and cannot skip directly to next season
+PASS National Cup draw by actual button gives identical Node and Chromium save bytes
+PASS Cup match resumes exactly after menu exit at minute 15
+PASS Failed cup write leaves match unchanged; retry advances exactly once
+PASS All seven bracket results finalized and no replay after completion
+PASS New season archives actual domestic standings and all 78 foreign top leagues
+PASS Historical foreign table is read-only and no invented historical squad is shown
+PASS Opt-in migration cancel and confirm; original other slot unchanged
+Chromium isolated: 12 PASS, 0 page errors

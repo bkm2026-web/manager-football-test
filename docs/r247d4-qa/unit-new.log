@@ -1,0 +1,80 @@
+
+> test:r247d4
+> node --test tests/r247d4-registration.test.mjs
+
+TAP version 13
+# Subtest: opt-in only at clean season start, neutral except edition and revision; restart and compact restore preserve it
+ok 1 - opt-in only at clean season start, neutral except edition and revision; restart and compact restore preserve it
+  ---
+  duration_ms: 137.083905
+  type: 'test'
+  ...
+# Subtest: three distinct caps, registration list query is detached; changes to one list do not mutate ownership or RNG
+ok 2 - three distinct caps, registration list query is detached; changes to one list do not mutate ownership or RNG
+  ---
+  duration_ms: 71.217523
+  type: 'test'
+  ...
+# Subtest: unregistered players cannot start or substitute; match roster, minutes, pack and resume are consistent
+ok 3 - unregistered players cannot start or substitute; match roster, minutes, pack and resume are consistent
+  ---
+  duration_ms: 46.605681
+  type: 'test'
+  ...
+# Subtest: window lock, mid-season edit and rollover reset do not rewrite history
+ok 4 - window lock, mid-season edit and rollover reset do not rewrite history
+  ---
+  duration_ms: 455.07084
+  type: 'test'
+  ...
+# Subtest: national cup uses its separate match roster and keeps zero-minute excluded players in archive
+ok 5 - national cup uses its separate match roster and keeps zero-minute excluded players in archive
+  ---
+  duration_ms: 406.970206
+  type: 'test'
+  ...
+# Subtest: restriction on excluded player still counts against one-incident-per-role budget; malformed live snapshot rejected
+ok 6 - restriction on excluded player still counts against one-incident-per-role budget; malformed live snapshot rejected
+  ---
+  duration_ms: 33.674874
+  type: 'test'
+  ...
+# Subtest: outbound loan reserves capacity and preserves identity, AI reserve, original wage and contract; reconciles transfer funds
+ok 7 - outbound loan reserves capacity and preserves identity, AI reserve, original wage and contract; reconciles transfer funds
+  ---
+  duration_ms: 417.721417
+  type: 'test'
+  ...
+# Subtest: no outbound offer below permanent positional minimum; invalid quote and old version rejected
+ok 8 - no outbound offer below permanent positional minimum; invalid quote and old version rejected
+  ---
+  duration_ms: 12.475284
+  type: 'test'
+  ...
+# Subtest: loan return preserves league sanctions; overlapping bans are queued and served in successive league appearances
+ok 9 - loan return preserves league sanctions; overlapping bans are queued and served in successive league appearances
+  ---
+  duration_ms: 371.814367
+  type: 'test'
+  ...
+# Subtest: inbound loan return keeps real player sanction at original club rather than resetting it
+ok 10 - inbound loan return keeps real player sanction at original club rather than resetting it
+  ---
+  duration_ms: 318.910147
+  type: 'test'
+  ...
+# Subtest: invalid registration, reserve or contract tampering rejected; compact command commit retries exactly once
+ok 11 - invalid registration, reserve or contract tampering rejected; compact command commit retries exactly once
+  ---
+  duration_ms: 61.949327
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2443.987327

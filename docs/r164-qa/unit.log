@@ -1,0 +1,276 @@
+TAP version 13
+# Subtest: locale preference and browser defaults
+ok 1 - locale preference and browser defaults
+  ---
+  duration_ms: 16.562796
+  type: 'test'
+  ...
+# Subtest: language changes are separate from save storage
+ok 2 - language changes are separate from save storage
+  ---
+  duration_ms: 9.347784
+  type: 'test'
+  ...
+# Subtest: catalog labels available without changing country identifiers
+ok 3 - catalog labels available without changing country identifiers
+  ---
+  duration_ms: 44.273114
+  type: 'test'
+  ...
+# Subtest: Beta 2 static gameplay and editor labels translate without modifying unknown names
+ok 4 - Beta 2 static gameplay and editor labels translate without modifying unknown names
+  ---
+  duration_ms: 2.208957
+  type: 'test'
+  ...
+# Subtest: Beta 2 marks only literal text, not dynamic club or player names
+ok 5 - Beta 2 marks only literal text, not dynamic club or player names
+  ---
+  duration_ms: 14.074752
+  type: 'test'
+  ...
+# Subtest: legacy match commentary localizes known event patterns without changing names or scores
+ok 6 - legacy match commentary localizes known event patterns without changing names or scores
+  ---
+  duration_ms: 3.115507
+  type: 'test'
+  ...
+# Subtest: Beta 2B translates all 20 challenge descriptions and goals without mutating their definitions
+ok 7 - Beta 2B translates all 20 challenge descriptions and goals without mutating their definitions
+  ---
+  duration_ms: 16.607787
+  type: 'test'
+  ...
+# Subtest: Beta 2C static audit has no remaining diacritic candidates in scanned elements
+ok 8 - Beta 2C static audit has no remaining diacritic candidates in scanned elements
+  ---
+  duration_ms: 10.471117
+  type: 'test'
+  ...
+# Subtest: RC2 live events and knockout summaries preserve names and Romanian originals
+ok 9 - RC2 live events and knockout summaries preserve names and Romanian originals
+  ---
+  duration_ms: 2.046321
+  type: 'test'
+  ...
+# Subtest: RC6 actual live shot and opposition decisions preserve names and Romanian source
+ok 10 - RC6 actual live shot and opposition decisions preserve names and Romanian source
+  ---
+  duration_ms: 1.733078
+  type: 'test'
+  ...
+# Subtest: Final Build save transfer messages preserve slots, filenames and club names
+ok 11 - Final Build save transfer messages preserve slots, filenames and club names
+  ---
+  duration_ms: 2.079
+  type: 'test'
+  ...
+# Subtest: R15.1 native language selection survives unrelated DOM mutations and reloads
+ok 12 - R15.1 native language selection survives unrelated DOM mutations and reloads
+  ---
+  duration_ms: 13.695098
+  type: 'test'
+  ...
+# Subtest: R15.1 newly covered labels and dynamic match controls are translated without changing names
+ok 13 - R15.1 newly covered labels and dynamic match controls are translated without changing names
+  ---
+  duration_ms: 2.169287
+  type: 'test'
+  ...
+# Subtest: R15.2 cloud statuses, empty lists and dynamic editor labels round trip
+ok 14 - R15.2 cloud statuses, empty lists and dynamic editor labels round trip
+  ---
+  duration_ms: 1.729402
+  type: 'test'
+  ...
+# Subtest: R15.2 cloud presentation nodes react to mutations and restore Romanian
+ok 15 - R15.2 cloud presentation nodes react to mutations and restore Romanian
+  ---
+  duration_ms: 2.230299
+  type: 'test'
+  ...
+# Subtest: R15.3 current live goals and set pieces preserve names, score and source
+ok 16 - R15.3 current live goals and set pieces preserve names, score and source
+  ---
+  duration_ms: 1.565315
+  type: 'test'
+  ...
+# Subtest: R15.3 financial and inbox templates retain amounts and user names
+ok 17 - R15.3 financial and inbox templates retain amounts and user names
+  ---
+  duration_ms: 5.006443
+  type: 'test'
+  ...
+# Subtest: R15.3 message DOM nodes localize on update and restore original on switch
+ok 18 - R15.3 message DOM nodes localize on update and restore original on switch
+  ---
+  duration_ms: 1.756774
+  type: 'test'
+  ...
+# Subtest: R15.4 form labels and explicit attribute markers restore RO and do not touch input values
+ok 19 - R15.4 form labels and explicit attribute markers restore RO and do not touch input values
+  ---
+  duration_ms: 1.583562
+  type: 'test'
+  ...
+# Subtest: R15.4 reviewed form and accessibility literals have English translations
+ok 20 - R15.4 reviewed form and accessibility literals have English translations
+  ---
+  duration_ms: 12.47212
+  type: 'test'
+  ...
+# Subtest: R15.7 overlapping static and message selectors write once and stabilize
+ok 21 - R15.7 overlapping static and message selectors write once and stabilize
+  ---
+  duration_ms: 2.452826
+  type: 'test'
+  ...
+# Subtest: R15.8 observer skips stable translation records but scans external changes and new nodes
+ok 22 - R15.8 observer skips stable translation records but scans external changes and new nodes
+  ---
+  duration_ms: 2.102445
+  type: 'test'
+  ...
+# Subtest: verified installation and offline navigation and versioned assets
+ok 23 - verified installation and offline navigation and versioned assets
+  ---
+  duration_ms: 97.44172
+  type: 'test'
+  ...
+# Subtest: bad resource rejects installation without deleting preceding cache
+ok 24 - bad resource rejects installation without deleting preceding cache
+  ---
+  duration_ms: 25.387069
+  type: 'test'
+  ...
+# Subtest: missing asset repaired online; offline missing asset returns recovery message
+ok 25 - missing asset repaired online; offline missing asset returns recovery message
+  ---
+  duration_ms: 48.629253
+  type: 'test'
+  ...
+# Subtest: previous complete release remains available during offline recovery
+ok 26 - previous complete release remains available during offline recovery
+  ---
+  duration_ms: 43.411886
+  type: 'test'
+  ...
+# Subtest: legal pages are available offline from the verified release
+ok 27 - legal pages are available offline from the verified release
+  ---
+  duration_ms: 27.750549
+  type: 'test'
+  ...
+# Subtest: old version requests never receive current engine bytes
+ok 28 - old version requests never receive current engine bytes
+  ---
+  duration_ms: 32.141792
+  type: 'test'
+  ...
+# Subtest: R14.2 distinct release installs over R11.3 cached signature without deleting old cache
+ok 29 - R14.2 distinct release installs over R11.3 cached signature without deleting old cache
+  ---
+  duration_ms: 28.00908
+  type: 'test'
+  ...
+# Subtest: same release with different signature is rejected without deleting its cache
+ok 30 - same release with different signature is rejected without deleting its cache
+  ---
+  duration_ms: 1.66804
+  type: 'test'
+  ...
+# Subtest: seven approved themes and default
+ok 31 - seven approved themes and default
+  ---
+  duration_ms: 2.269629
+  type: 'test'
+  ...
+# Subtest: each theme persists only its own preference, independently of saves
+ok 32 - each theme persists only its own preference, independently of saves
+  ---
+  duration_ms: 4.481652
+  type: 'test'
+  ...
+# Subtest: invalid saved or requested theme falls back to modern
+ok 33 - invalid saved or requested theme falls back to modern
+  ---
+  duration_ms: 0.54229
+  type: 'test'
+  ...
+# Subtest: storage failure keeps selection in memory
+ok 34 - storage failure keeps selection in memory
+  ---
+  duration_ms: 1.950828
+  type: 'test'
+  ...
+# Subtest: both assets are offline and loaded by both active pages
+ok 35 - both assets are offline and loaded by both active pages
+  ---
+  duration_ms: 0.469319
+  type: 'test'
+  ...
+# Subtest: Screenshot regression: dynamic and literal RO/EN strings, including non-diacritic Romanian
+ok 36 - Screenshot regression: dynamic and literal RO/EN strings, including non-diacritic Romanian
+  ---
+  duration_ms: 43.326807
+  type: 'test'
+  ...
+# Subtest: Currency presentation only, including compact amounts, negative values and language roundtrip
+ok 37 - Currency presentation only, including compact amounts, negative values and language roundtrip
+  ---
+  duration_ms: 42.426118
+  type: 'test'
+  ...
+# Subtest: Names are not translated by generic unknown-text rules; language is a preference
+ok 38 - Names are not translated by generic unknown-text rules; language is a preference
+  ---
+  duration_ms: 4.83273
+  type: 'test'
+  ...
+# MANUAL 83 lessons, 398 fields
+# TACTICS 108 translatable fields
+# Subtest: Every manual lesson definition including conditional developer lessons has English text
+ok 39 - Every manual lesson definition including conditional developer lessons has English text
+  ---
+  duration_ms: 7.592449
+  type: 'test'
+  ...
+# Subtest: All tactical instruction labels, options, explanations and role labels are localizable
+ok 40 - All tactical instruction labels, options, explanations and role labels are localizable
+  ---
+  duration_ms: 53.371371
+  type: 'test'
+  ...
+# Subtest: League rule paragraphs preserve values and translate separate clauses
+ok 41 - League rule paragraphs preserve values and translate separate clauses
+  ---
+  duration_ms: 4.255268
+  type: 'test'
+  ...
+# Subtest: Dynamic achievement, tactical, competition and decision labels retain names and numbers
+ok 42 - Dynamic achievement, tactical, competition and decision labels retain names and numbers
+  ---
+  duration_ms: 10.161159
+  type: 'test'
+  ...
+# Subtest: Slot metadata translation is reversible and does not change club names or identifiers
+ok 43 - Slot metadata translation is reversible and does not change club names or identifiers
+  ---
+  duration_ms: 14.57031
+  type: 'test'
+  ...
+# Subtest: Slot and full-width navigation controls have scoped responsive constraints
+ok 44 - Slot and full-width navigation controls have scoped responsive constraints
+  ---
+  duration_ms: 1.209492
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 395.831476

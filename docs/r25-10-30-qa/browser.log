@@ -1,0 +1,28 @@
+PASS ro compact 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS ro domestic opening super cup, actual participants, no write
+PASS ro archived national cup route
+PASS ro archived D1 qualifying berths
+PASS ro actual kickoff and archive: exact authoritative saves, league day 6
+PASS en compact 667x280: 10 primary controls, chooser, no horizontal overflow
+PASS en domestic opening super cup, actual participants, no write
+PASS en archived national cup route
+PASS en archived D1 qualifying berths
+PASS en actual kickoff and archive: exact authoritative saves, league day 6
+PASS ro classic 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en classic 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro modern 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en modern 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro mobile 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en mobile 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro elite 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en elite 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro minimal 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en minimal 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro retro 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en retro 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro stadium 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en stadium 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro compact 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS en compact 844x390: 10 primary controls, chooser, no horizontal overflow
+PASS ro compact 1366x768: 10 primary controls, chooser, no horizontal overflow
+PASS AI-only national super cup archived, foreign record not invented

@@ -1,0 +1,4 @@
+
+> pwa:generate
+> node scripts/pwa-release.mjs
+

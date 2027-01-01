@@ -1,0 +1,89 @@
+TAP version 13
+# { matches: 240, red: 58, injury: 91, pieces: 1132, goals: 109 }
+# Subtest: new save is explicitly versioned; existing career can enable only at a safe boundary
+ok 1 - new save is explicitly versioned; existing career can enable only at a safe boundary
+  ---
+  duration_ms: 39.100636
+  type: 'test'
+  ...
+# Subtest: all 79 associations: season-day calendar, fixture IDs, no overlap, valid starting squad
+ok 2 - all 79 associations: season-day calendar, fixture IDs, no overlap, valid starting squad
+  ---
+  duration_ms: 473.073854
+  type: 'test'
+  ...
+# Subtest: fast, 15-minute and period play yield identical events, score, minutes, availability and RNG
+ok 3 - fast, 15-minute and period play yield identical events, score, minutes, availability and RNG
+  ---
+  duration_ms: 655.694252
+  type: 'test'
+  ...
+# Subtest: deterministic incidents affect active players; no post-red shot, replacement or reentry; set pieces score through shot journal
+ok 4 - deterministic incidents affect active players; no post-red shot, replacement or reentry; set pieces score through shot journal
+  ---
+  duration_ms: 338.353931
+  type: 'test'
+  ...
+# Subtest: ineligible XI rejected without mutation; assistant selects a replacement across all formations
+ok 5 - ineligible XI rejected without mutation; assistant selects a replacement across all formations
+  ---
+  duration_ms: 15.406326
+  type: 'test'
+  ...
+# Subtest: real generated red/medical event persists in career and next eligible selection; calendar does not consume ban on bye
+ok 6 - real generated red/medical event persists in career and next eligible selection; calendar does not consume ban on bye
+  ---
+  duration_ms: 104.681654
+  type: 'test'
+  ...
+# Subtest: competition-specific bans and injury dates are distinct; a bye cannot clear a ban; return at exact day
+ok 7 - competition-specific bans and injury dates are distinct; a bye cannot clear a ban; return at exact day
+  ---
+  duration_ms: 1.112107
+  type: 'test'
+  ...
+# Subtest: cup calendar continues after league, cup step/period parity, actual player minutes reconcile, new season preserves old history
+ok 8 - cup calendar continues after league, cup step/period parity, actual player minutes reconcile, new season preserves old history
+  ---
+  duration_ms: 284.831175
+  type: 'test'
+  ...
+# Subtest: injury affects cup selection, league-only suspension does not; cup suspension survives cup opening and clears after actual match
+ok 9 - injury affects cup selection, league-only suspension does not; cup suspension survives cup opening and clears after actual match
+  ---
+  duration_ms: 30.08471
+  type: 'test'
+  ...
+# Subtest: core projections, command protocol, repeated commit and restart retain Basic rules without mutating other slots
+ok 10 - core projections, command protocol, repeated commit and restart retain Basic rules without mutating other slots
+  ---
+  duration_ms: 16.293968
+  type: 'test'
+  ...
+# Subtest: corrupt incident journal or fabricated result minutes are refused
+ok 11 - corrupt incident journal or fabricated result minutes are refused
+  ---
+  duration_ms: 43.534408
+  type: 'test'
+  ...
+# Subtest: all 174 divisions including worst-case catalog sizes fit season with international cup reserve
+ok 12 - all 174 divisions including worst-case catalog sizes fit season with international cup reserve
+  ---
+  duration_ms: 0.409362
+  type: 'test'
+  ...
+# Subtest: continental, super and world cup dates continue without collision, history and availability survive multi-cup progression
+ok 13 - continental, super and world cup dates continue without collision, history and availability survive multi-cup progression
+  ---
+  duration_ms: 294.089311
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2424.702087

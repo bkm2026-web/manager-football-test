@@ -1,0 +1,652 @@
+{
+  "schema": 1,
+  "baselineSha256": "58cc43007fdde03af6d90921bb9b45fb0e0adef9079ccef50a25c5f863e69dae",
+  "candidateSha256": "7f024f32b330b956db2f01e13ab869bdcc8d4a9f4112c85970af16366c5c700c",
+  "node": "v22.16.0",
+  "scope": "synthetic takeover/foundation, profiles selected after initial career creation as in economic harness; actual packed codec both directions; not historical migration suite",
+  "catalog": {
+    "schema": 1,
+    "runtimeSha256": "7f024f32b330b956db2f01e13ab869bdcc8d4a9f4112c85970af16366c5c700c",
+    "engineSha256": "58cc43007fdde03af6d90921bb9b45fb0e0adef9079ccef50a25c5f863e69dae",
+    "prototypeSha256": "7f024f32b330b956db2f01e13ab869bdcc8d4a9f4112c85970af16366c5c700c",
+    "clubs": 2590,
+    "associations": 79,
+    "divisions": 174,
+    "unchanged": 2516,
+    "changed": 74,
+    "groups": {
+      "WAL|1": 12,
+      "WAL|2": 1,
+      "GIB|1": 10,
+      "AND|1": 10,
+      "AND|2": 3,
+      "SMR|1": 16,
+      "SOL|1": 12,
+      "PNG|1": 10
+    },
+    "changes": [
+      {
+        "code": "WAL",
+        "division": 1,
+        "name": "Beddgelert FC",
+        "str": 60,
+        "budget": 0,
+        "prototype": 49000
+      },
+      {
+        "code": "WAL",
+        "division": 1,
+        "name": "Betws-y-Coed FC",
+        "str": 57,
+        "budget": 0,
+        "prototype": 49000
+      },
+      {
+        "code": "WAL",
+        "division": 1,
+        "name": "Portmeirion FC",
+        "str": 55,
+        "budget": 0,
+        "prototype": 49000
+      },
+      {
+        "code": "WAL",
+        "division": 1,
+        "name": "Llanberis FC",
+        "str": 53,
+        "budget": 0,
+        "prototype": 49000
+      },
+      {
+        "code": "WAL",
+        "division": 1,
+        "name": "Llangrannog FC",
+        "str": 51,
+        "budget": 0,
+        "prototype": 49000
+      },
+      {
+        "code": "WAL",
+        "division": 1,
+        "name": "Aberdaron FC",
+        "str": 49,
+        "budget": 0,
+        "prototype": 49000
+      },
+      {
+        "code": "WAL",
+        "division": 1,
+        "name": "Solva FC",
+        "str": 48,
+        "budget": 0,
+        "prototype": 49000
+      },
+      {
+        "code": "WAL",
+        "division": 1,
+        "name": "Rhayader FC",
+        "str": 46,
+        "budget": 0,
+        "prototype": 49000
+      },
+      {
+        "code": "WAL",
+        "division": 1,
+        "name": "Alderhaven WAL FC",
+        "str": 44,
+        "budget": 0,
+        "prototype": 49000
+      },
+      {
+        "code": "WAL",
+        "division": 1,
+        "name": "Brinhaven WAL FC",
+        "str": 43,
+        "budget": 0,
+        "prototype": 49000
+      },
+      {
+        "code": "WAL",
+        "division": 1,
+        "name": "Cavorhaven WAL FC",
+        "str": 41,
+        "budget": 0,
+        "prototype": 49000
+      },
+      {
+        "code": "WAL",
+        "division": 1,
+        "name": "Dalenhaven WAL FC",
+        "str": 40,
+        "budget": 0,
+        "prototype": 49000
+      },
+      {
+        "code": "WAL",
+        "division": 2,
+        "name": "Tavorhaven WAL FC",
+        "str": 32,
+        "budget": 0,
+        "prototype": 47000
+      },
+      {
+        "code": "GIB",
+        "division": 1,
+        "name": "FC Catalan Bay",
+        "str": 58,
+        "budget": 0,
+        "prototype": 36000
+      },
+      {
+        "code": "GIB",
+        "division": 1,
+        "name": "FC Alderpark GIB",
+        "str": 55,
+        "budget": 0,
+        "prototype": 36000
+      },
+      {
+        "code": "GIB",
+        "division": 1,
+        "name": "FC Brinpark GIB",
+        "str": 52,
+        "budget": 0,
+        "prototype": 36000
+      },
+      {
+        "code": "GIB",
+        "division": 1,
+        "name": "FC Cavorpark GIB",
+        "str": 50,
+        "budget": 0,
+        "prototype": 36000
+      },
+      {
+        "code": "GIB",
+        "division": 1,
+        "name": "FC Dalenpark GIB",
+        "str": 48,
+        "budget": 0,
+        "prototype": 36000
+      },
+      {
+        "code": "GIB",
+        "division": 1,
+        "name": "FC Eldpark GIB",
+        "str": 46,
+        "budget": 0,
+        "prototype": 36000
+      },
+      {
+        "code": "GIB",
+        "division": 1,
+        "name": "FC Faronpark GIB",
+        "str": 44,
+        "budget": 0,
+        "prototype": 36000
+      },
+      {
+        "code": "GIB",
+        "division": 1,
+        "name": "FC Galenpark GIB",
+        "str": 42,
+        "budget": 0,
+        "prototype": 36000
+      },
+      {
+        "code": "GIB",
+        "division": 1,
+        "name": "FC Havenpark GIB",
+        "str": 40,
+        "budget": 0,
+        "prototype": 36000
+      },
+      {
+        "code": "GIB",
+        "division": 1,
+        "name": "FC Iverpark GIB",
+        "str": 38,
+        "budget": 0,
+        "prototype": 36000
+      },
+      {
+        "code": "AND",
+        "division": 1,
+        "name": "FC Ordino",
+        "str": 54,
+        "budget": 0,
+        "prototype": 22000
+      },
+      {
+        "code": "AND",
+        "division": 1,
+        "name": "FC Pal",
+        "str": 51,
+        "budget": 0,
+        "prototype": 22000
+      },
+      {
+        "code": "AND",
+        "division": 1,
+        "name": "FC Arinsal",
+        "str": 49,
+        "budget": 0,
+        "prototype": 22000
+      },
+      {
+        "code": "AND",
+        "division": 1,
+        "name": "FC Llorts",
+        "str": 47,
+        "budget": 0,
+        "prototype": 22000
+      },
+      {
+        "code": "AND",
+        "division": 1,
+        "name": "FC El Serrat",
+        "str": 45,
+        "budget": 0,
+        "prototype": 22000
+      },
+      {
+        "code": "AND",
+        "division": 1,
+        "name": "FC Anyós",
+        "str": 43,
+        "budget": 0,
+        "prototype": 22000
+      },
+      {
+        "code": "AND",
+        "division": 1,
+        "name": "FC Sispony",
+        "str": 41,
+        "budget": 0,
+        "prototype": 22000
+      },
+      {
+        "code": "AND",
+        "division": 1,
+        "name": "FC Xixerella",
+        "str": 39,
+        "budget": 0,
+        "prototype": 22000
+      },
+      {
+        "code": "AND",
+        "division": 1,
+        "name": "FC Nagol",
+        "str": 38,
+        "budget": 0,
+        "prototype": 22000
+      },
+      {
+        "code": "AND",
+        "division": 1,
+        "name": "FC Aixovall",
+        "str": 36,
+        "budget": 0,
+        "prototype": 22000
+      },
+      {
+        "code": "AND",
+        "division": 2,
+        "name": "FC Soldeu",
+        "str": 32,
+        "budget": 0,
+        "prototype": 45000
+      },
+      {
+        "code": "AND",
+        "division": 2,
+        "name": "FC El Tarter",
+        "str": 31,
+        "budget": 0,
+        "prototype": 40000
+      },
+      {
+        "code": "AND",
+        "division": 2,
+        "name": "FC Canillo",
+        "str": 30,
+        "budget": 0,
+        "prototype": 35000
+      },
+      {
+        "code": "SMR",
+        "division": 1,
+        "name": "AC Acquaviva",
+        "str": 50,
+        "budget": 0,
+        "prototype": 14000
+      },
+      {
+        "code": "SMR",
+        "division": 1,
+        "name": "AC Borgo Maggiore",
+        "str": 48,
+        "budget": 0,
+        "prototype": 14000
+      },
+      {
+        "code": "SMR",
+        "division": 1,
+        "name": "AC Chiesanuova",
+        "str": 47,
+        "budget": 0,
+        "prototype": 14000
+      },
+      {
+        "code": "SMR",
+        "division": 1,
+        "name": "AC Domagnano",
+        "str": 46,
+        "budget": 0,
+        "prototype": 14000
+      },
+      {
+        "code": "SMR",
+        "division": 1,
+        "name": "AC Faetano",
+        "str": 44,
+        "budget": 0,
+        "prototype": 14000
+      },
+      {
+        "code": "SMR",
+        "division": 1,
+        "name": "AC Fiorentino",
+        "str": 43,
+        "budget": 0,
+        "prototype": 14000
+      },
+      {
+        "code": "SMR",
+        "division": 1,
+        "name": "AC Montegiardino",
+        "str": 42,
+        "budget": 0,
+        "prototype": 14000
+      },
+      {
+        "code": "SMR",
+        "division": 1,
+        "name": "AC Serravalle",
+        "str": 41,
+        "budget": 0,
+        "prototype": 14000
+      },
+      {
+        "code": "SMR",
+        "division": 1,
+        "name": "AC Dogana",
+        "str": 40,
+        "budget": 0,
+        "prototype": 14000
+      },
+      {
+        "code": "SMR",
+        "division": 1,
+        "name": "AC Falciano",
+        "str": 39,
+        "budget": 0,
+        "prototype": 14000
+      },
+      {
+        "code": "SMR",
+        "division": 1,
+        "name": "AC Cailungo",
+        "str": 38,
+        "budget": 0,
+        "prototype": 14000
+      },
+      {
+        "code": "SMR",
+        "division": 1,
+        "name": "AC Murata",
+        "str": 38,
+        "budget": 0,
+        "prototype": 14000
+      },
+      {
+        "code": "SMR",
+        "division": 1,
+        "name": "AC Fiorina",
+        "str": 37,
+        "budget": 0,
+        "prototype": 14000
+      },
+      {
+        "code": "SMR",
+        "division": 1,
+        "name": "AC Torraccia",
+        "str": 36,
+        "budget": 0,
+        "prototype": 14000
+      },
+      {
+        "code": "SMR",
+        "division": 1,
+        "name": "AC Gualdicciolo",
+        "str": 35,
+        "budget": 0,
+        "prototype": 14000
+      },
+      {
+        "code": "SMR",
+        "division": 1,
+        "name": "AC Galazzano",
+        "str": 34,
+        "budget": 0,
+        "prototype": 14000
+      },
+      {
+        "code": "SOL",
+        "division": 1,
+        "name": "FC Auki",
+        "str": 57,
+        "budget": 0,
+        "prototype": 66150
+      },
+      {
+        "code": "SOL",
+        "division": 1,
+        "name": "FC Gizo",
+        "str": 55,
+        "budget": 0,
+        "prototype": 66150
+      },
+      {
+        "code": "SOL",
+        "division": 1,
+        "name": "FC Munda",
+        "str": 53,
+        "budget": 0,
+        "prototype": 66150
+      },
+      {
+        "code": "SOL",
+        "division": 1,
+        "name": "FC Noro",
+        "str": 52,
+        "budget": 0,
+        "prototype": 66150
+      },
+      {
+        "code": "SOL",
+        "division": 1,
+        "name": "FC Tulagi",
+        "str": 50,
+        "budget": 0,
+        "prototype": 66150
+      },
+      {
+        "code": "SOL",
+        "division": 1,
+        "name": "FC Buala",
+        "str": 49,
+        "budget": 0,
+        "prototype": 66150
+      },
+      {
+        "code": "SOL",
+        "division": 1,
+        "name": "FC Alderview SOL",
+        "str": 48,
+        "budget": 0,
+        "prototype": 66150
+      },
+      {
+        "code": "SOL",
+        "division": 1,
+        "name": "FC Brinview SOL",
+        "str": 47,
+        "budget": 0,
+        "prototype": 66150
+      },
+      {
+        "code": "SOL",
+        "division": 1,
+        "name": "FC Cavorview SOL",
+        "str": 45,
+        "budget": 0,
+        "prototype": 66150
+      },
+      {
+        "code": "SOL",
+        "division": 1,
+        "name": "FC Dalenview SOL",
+        "str": 44,
+        "budget": 0,
+        "prototype": 66150
+      },
+      {
+        "code": "SOL",
+        "division": 1,
+        "name": "FC Eldview SOL",
+        "str": 43,
+        "budget": 0,
+        "prototype": 66150
+      },
+      {
+        "code": "SOL",
+        "division": 1,
+        "name": "FC Faronview SOL",
+        "str": 42,
+        "budget": 0,
+        "prototype": 66150
+      },
+      {
+        "code": "PNG",
+        "division": 1,
+        "name": "FC Kokoda",
+        "str": 55,
+        "budget": 0,
+        "prototype": 48600
+      },
+      {
+        "code": "PNG",
+        "division": 1,
+        "name": "FC Kundiawa",
+        "str": 52,
+        "budget": 0,
+        "prototype": 48600
+      },
+      {
+        "code": "PNG",
+        "division": 1,
+        "name": "FC Goroka",
+        "str": 50,
+        "budget": 0,
+        "prototype": 48600
+      },
+      {
+        "code": "PNG",
+        "division": 1,
+        "name": "FC Wabag",
+        "str": 49,
+        "budget": 0,
+        "prototype": 48600
+      },
+      {
+        "code": "PNG",
+        "division": 1,
+        "name": "FC Tari",
+        "str": 47,
+        "budget": 0,
+        "prototype": 48600
+      },
+      {
+        "code": "PNG",
+        "division": 1,
+        "name": "FC Lufa",
+        "str": 46,
+        "budget": 0,
+        "prototype": 48600
+      },
+      {
+        "code": "PNG",
+        "division": 1,
+        "name": "FC Aldercrest PNG",
+        "str": 44,
+        "budget": 0,
+        "prototype": 48600
+      },
+      {
+        "code": "PNG",
+        "division": 1,
+        "name": "FC Brincrest PNG",
+        "str": 43,
+        "budget": 0,
+        "prototype": 48600
+      },
+      {
+        "code": "PNG",
+        "division": 1,
+        "name": "FC Cavorcrest PNG",
+        "str": 41,
+        "budget": 0,
+        "prototype": 48600
+      },
+      {
+        "code": "PNG",
+        "division": 1,
+        "name": "FC Dalencrest PNG",
+        "str": 40,
+        "budget": 0,
+        "prototype": 48600
+      }
+    ]
+  },
+  "rows": [
+    {
+      "code": "AND",
+      "name": "FC Opening QA",
+      "takeover": false,
+      "profile": "original",
+      "oldBudget": 0,
+      "newBudget": 21000,
+      "localAICorrected": 12,
+      "foreignAllocationUnchanged": 2572,
+      "finalLocalChanged": 12,
+      "finalForeignChanged": 0,
+      "initialBudget": 30000,
+      "exactCrossRead": true
+    },
+    {
+      "code": "AND",
+      "name": "FC Opening QA",
+      "takeover": false,
+      "profile": "master",
+      "oldBudget": 0,
+      "newBudget": 21000,
+      "localAICorrected": 12,
+      "foreignAllocationUnchanged": 2572,
+      "finalLocalChanged": 12,
+      "finalForeignChanged": 0,
+      "initialBudget": 30000,
+      "exactCrossRead": true
+    }
+  ]
+}

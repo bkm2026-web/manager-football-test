@@ -1,0 +1,9 @@
+PASS Ready state appears inside existing saves/help dialog
+PASS Offline update check does not send network request
+PASS Failed check is visible while confirmed save is intact
+PASS Waiting update changes existing help button and action, without new cards
+PASS Cancelled update never activates worker or locks the writer
+PASS Save flush failure blocks activation and preserves writer
+PASS RO labels and 24 theme/viewport combinations fit without horizontal overflow
+PASS Confirmed update posts exactly once after successful flush and prevents further writes
+PASS Confirmed career bytes unchanged throughout all update scenarios

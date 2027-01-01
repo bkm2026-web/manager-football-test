@@ -1,0 +1,739 @@
+{
+  "node": "v22.16.0",
+  "scope": "Natural simulated title paths with scripted recruitment and XI recommendation; not human retention or real-world calibration",
+  "cases": [
+    {
+      "country": "CAN",
+      "seed": 2026,
+      "rows": [
+        {
+          "season": 1,
+          "tier": 1,
+          "rank": 5,
+          "clubs": 9,
+          "played": 16,
+          "points": 16,
+          "wins": 3,
+          "draws": 7,
+          "losses": 6,
+          "gf": 22,
+          "ga": 31,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 2,
+          "tier": 1,
+          "rank": 7,
+          "clubs": 9,
+          "played": 16,
+          "points": 18,
+          "wins": 5,
+          "draws": 3,
+          "losses": 8,
+          "gf": 21,
+          "ga": 27,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 3,
+          "tier": 1,
+          "rank": 5,
+          "clubs": 9,
+          "played": 16,
+          "points": 22,
+          "wins": 7,
+          "draws": 1,
+          "losses": 8,
+          "gf": 30,
+          "ga": 27,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 4,
+          "tier": 1,
+          "rank": 2,
+          "clubs": 9,
+          "played": 16,
+          "points": 36,
+          "wins": 11,
+          "draws": 3,
+          "losses": 2,
+          "gf": 25,
+          "ga": 10,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 5,
+          "tier": 1,
+          "rank": 1,
+          "clubs": 9,
+          "played": 16,
+          "points": 40,
+          "wins": 13,
+          "draws": 1,
+          "losses": 2,
+          "gf": 35,
+          "ga": 15,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        }
+      ],
+      "domesticMatches": 360,
+      "managerMatches": 80,
+      "signs": 9,
+      "restores": 7,
+      "cupMatches": 1,
+      "entrants": [
+        {
+          "id": "KOR:1:4",
+          "name": "Nogok FC",
+          "country": "KOR",
+          "rating": 70
+        },
+        {
+          "id": "BRA:1:1",
+          "name": "Amarantina FC",
+          "country": "BRA",
+          "rating": 83
+        },
+        {
+          "id": "NZL:1:1",
+          "name": "Ōkārito AFC",
+          "country": "NZL",
+          "rating": 66
+        },
+        {
+          "id": "BEL:1:11",
+          "name": "FC Kalenholm BEL",
+          "country": "BEL",
+          "rating": 67
+        },
+        {
+          "id": "RSA:1:2",
+          "name": "Hogsback FC",
+          "country": "RSA",
+          "rating": 70
+        },
+        {
+          "id": "r23:club",
+          "name": "FC Visul Meu",
+          "country": "CAN",
+          "rating": 54
+        },
+        {
+          "id": "SOL:1:2",
+          "name": "FC Gizo",
+          "country": "SOL",
+          "rating": 55
+        },
+        {
+          "id": "FIJ:1:1",
+          "name": "FC Navala",
+          "country": "FIJ",
+          "rating": 60
+        }
+      ],
+      "rounds": [
+        [
+          {
+            "home": "KOR:1:4",
+            "away": "BRA:1:1",
+            "h": 0,
+            "a": 3,
+            "pen": null,
+            "winner": "BRA:1:1"
+          },
+          {
+            "home": "NZL:1:1",
+            "away": "BEL:1:11",
+            "h": 0,
+            "a": 3,
+            "pen": null,
+            "winner": "BEL:1:11"
+          },
+          {
+            "home": "RSA:1:2",
+            "away": "r23:club",
+            "h": 2,
+            "a": 1,
+            "pen": null,
+            "winner": "RSA:1:2"
+          },
+          {
+            "home": "SOL:1:2",
+            "away": "FIJ:1:1",
+            "h": 0,
+            "a": 0,
+            "pen": {
+              "h": 6,
+              "a": 5,
+              "kicks": 7
+            },
+            "winner": "SOL:1:2"
+          }
+        ],
+        [
+          {
+            "home": "BRA:1:1",
+            "away": "BEL:1:11",
+            "h": 2,
+            "a": 0,
+            "pen": null,
+            "winner": "BRA:1:1"
+          },
+          {
+            "home": "RSA:1:2",
+            "away": "SOL:1:2",
+            "h": 5,
+            "a": 1,
+            "pen": null,
+            "winner": "RSA:1:2"
+          }
+        ],
+        [
+          {
+            "home": "BRA:1:1",
+            "away": "RSA:1:2",
+            "h": 2,
+            "a": 2,
+            "pen": {
+              "h": 2,
+              "a": 3,
+              "kicks": 5
+            },
+            "winner": "RSA:1:2"
+          }
+        ]
+      ],
+      "winner": "RSA:1:2",
+      "archiveAndNextSeason": true
+    },
+    {
+      "country": "GIB",
+      "seed": 2026,
+      "rows": [
+        {
+          "season": 1,
+          "tier": 1,
+          "rank": 8,
+          "clubs": 11,
+          "played": 20,
+          "points": 16,
+          "wins": 5,
+          "draws": 1,
+          "losses": 14,
+          "gf": 23,
+          "ga": 36,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 2,
+          "tier": 1,
+          "rank": 6,
+          "clubs": 11,
+          "played": 20,
+          "points": 26,
+          "wins": 8,
+          "draws": 2,
+          "losses": 10,
+          "gf": 22,
+          "ga": 24,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 3,
+          "tier": 1,
+          "rank": 4,
+          "clubs": 11,
+          "played": 20,
+          "points": 31,
+          "wins": 9,
+          "draws": 4,
+          "losses": 7,
+          "gf": 39,
+          "ga": 32,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 4,
+          "tier": 1,
+          "rank": 3,
+          "clubs": 11,
+          "played": 20,
+          "points": 39,
+          "wins": 12,
+          "draws": 3,
+          "losses": 5,
+          "gf": 36,
+          "ga": 15,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 5,
+          "tier": 1,
+          "rank": 3,
+          "clubs": 11,
+          "played": 20,
+          "points": 42,
+          "wins": 12,
+          "draws": 6,
+          "losses": 2,
+          "gf": 44,
+          "ga": 12,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 6,
+          "tier": 1,
+          "rank": 2,
+          "clubs": 11,
+          "played": 20,
+          "points": 44,
+          "wins": 14,
+          "draws": 2,
+          "losses": 4,
+          "gf": 68,
+          "ga": 20,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 7,
+          "tier": 1,
+          "rank": 2,
+          "clubs": 11,
+          "played": 20,
+          "points": 51,
+          "wins": 16,
+          "draws": 3,
+          "losses": 1,
+          "gf": 65,
+          "ga": 12,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 8,
+          "tier": 1,
+          "rank": 1,
+          "clubs": 11,
+          "played": 20,
+          "points": 53,
+          "wins": 17,
+          "draws": 2,
+          "losses": 1,
+          "gf": 70,
+          "ga": 11,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 0
+        }
+      ],
+      "domesticMatches": 880,
+      "managerMatches": 160,
+      "signs": 16,
+      "restores": 7,
+      "cupMatches": 1,
+      "entrants": [
+        {
+          "id": "CZE:1:1",
+          "name": "SK Alderpark CZE",
+          "country": "CZE",
+          "rating": 77
+        },
+        {
+          "id": "r23:club",
+          "name": "FC Visul Meu",
+          "country": "GIB",
+          "rating": 38
+        },
+        {
+          "id": "USA:1:13",
+          "name": "South Kirby SC",
+          "country": "USA",
+          "rating": 70
+        },
+        {
+          "id": "EGY:1:6",
+          "name": "Abu Junshu SC",
+          "country": "EGY",
+          "rating": 69
+        },
+        {
+          "id": "FIJ:1:4",
+          "name": "FC Namosi",
+          "country": "FIJ",
+          "rating": 53
+        },
+        {
+          "id": "BRA:1:7",
+          "name": "Miguel Burnier FC",
+          "country": "BRA",
+          "rating": 75
+        },
+        {
+          "id": "WAL:1:2",
+          "name": "Betws-y-Coed FC",
+          "country": "WAL",
+          "rating": 57
+        },
+        {
+          "id": "JPN:1:2",
+          "name": "FC Shinshinotsu",
+          "country": "JPN",
+          "rating": 75
+        }
+      ],
+      "rounds": [
+        [
+          {
+            "home": "CZE:1:1",
+            "away": "r23:club",
+            "h": 2,
+            "a": 2,
+            "pen": {
+              "h": 7,
+              "a": 6,
+              "kicks": 8
+            },
+            "winner": "CZE:1:1"
+          },
+          {
+            "home": "USA:1:13",
+            "away": "EGY:1:6",
+            "h": 1,
+            "a": 3,
+            "pen": null,
+            "winner": "EGY:1:6"
+          },
+          {
+            "home": "FIJ:1:4",
+            "away": "BRA:1:7",
+            "h": 0,
+            "a": 1,
+            "pen": null,
+            "winner": "BRA:1:7"
+          },
+          {
+            "home": "WAL:1:2",
+            "away": "JPN:1:2",
+            "h": 0,
+            "a": 1,
+            "pen": null,
+            "winner": "JPN:1:2"
+          }
+        ],
+        [
+          {
+            "home": "CZE:1:1",
+            "away": "EGY:1:6",
+            "h": 2,
+            "a": 2,
+            "pen": {
+              "h": 5,
+              "a": 4,
+              "kicks": 5
+            },
+            "winner": "CZE:1:1"
+          },
+          {
+            "home": "BRA:1:7",
+            "away": "JPN:1:2",
+            "h": 1,
+            "a": 1,
+            "pen": {
+              "h": 4,
+              "a": 3,
+              "kicks": 5
+            },
+            "winner": "BRA:1:7"
+          }
+        ],
+        [
+          {
+            "home": "CZE:1:1",
+            "away": "BRA:1:7",
+            "h": 1,
+            "a": 2,
+            "pen": null,
+            "winner": "BRA:1:7"
+          }
+        ]
+      ],
+      "winner": "BRA:1:7",
+      "archiveAndNextSeason": true
+    },
+    {
+      "country": "AND",
+      "seed": 2026,
+      "rows": [
+        {
+          "season": 1,
+          "tier": 2,
+          "rank": 5,
+          "clubs": 9,
+          "played": 16,
+          "points": 18,
+          "wins": 4,
+          "draws": 6,
+          "losses": 6,
+          "gf": 19,
+          "ga": 23,
+          "to": 2,
+          "promotionPlaces": 2,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 2,
+          "tier": 2,
+          "rank": 5,
+          "clubs": 9,
+          "played": 16,
+          "points": 23,
+          "wins": 6,
+          "draws": 5,
+          "losses": 5,
+          "gf": 17,
+          "ga": 27,
+          "to": 2,
+          "promotionPlaces": 2,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 3,
+          "tier": 2,
+          "rank": 4,
+          "clubs": 9,
+          "played": 16,
+          "points": 25,
+          "wins": 7,
+          "draws": 4,
+          "losses": 5,
+          "gf": 26,
+          "ga": 16,
+          "to": 2,
+          "promotionPlaces": 2,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 4,
+          "tier": 2,
+          "rank": 4,
+          "clubs": 9,
+          "played": 16,
+          "points": 28,
+          "wins": 8,
+          "draws": 4,
+          "losses": 4,
+          "gf": 27,
+          "ga": 14,
+          "to": 2,
+          "promotionPlaces": 2,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 5,
+          "tier": 2,
+          "rank": 1,
+          "clubs": 9,
+          "played": 16,
+          "points": 33,
+          "wins": 10,
+          "draws": 3,
+          "losses": 3,
+          "gf": 33,
+          "ga": 11,
+          "to": 1,
+          "promotionPlaces": 2,
+          "relegationPlaces": 0
+        },
+        {
+          "season": 6,
+          "tier": 1,
+          "rank": 3,
+          "clubs": 10,
+          "played": 18,
+          "points": 36,
+          "wins": 10,
+          "draws": 6,
+          "losses": 2,
+          "gf": 32,
+          "ga": 13,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 2
+        },
+        {
+          "season": 7,
+          "tier": 1,
+          "rank": 1,
+          "clubs": 10,
+          "played": 18,
+          "points": 43,
+          "wins": 13,
+          "draws": 4,
+          "losses": 1,
+          "gf": 49,
+          "ga": 10,
+          "to": 1,
+          "promotionPlaces": 0,
+          "relegationPlaces": 2
+        }
+      ],
+      "domesticMatches": 540,
+      "managerMatches": 116,
+      "signs": 16,
+      "restores": 7,
+      "cupMatches": 1,
+      "entrants": [
+        {
+          "id": "MEX:1:2",
+          "name": "Suytunchén CF",
+          "country": "MEX",
+          "rating": 76
+        },
+        {
+          "id": "AUS:1:12",
+          "name": "Delegate FC",
+          "country": "AUS",
+          "rating": 58
+        },
+        {
+          "id": "KSA:1:13",
+          "name": "FC Marinlane KSA",
+          "country": "KSA",
+          "rating": 65
+        },
+        {
+          "id": "r23:club",
+          "name": "FC Visul Meu",
+          "country": "AND",
+          "rating": 30
+        },
+        {
+          "id": "CHI:1:1",
+          "name": "FC Pomaire",
+          "country": "CHI",
+          "rating": 75
+        },
+        {
+          "id": "ALG:1:2",
+          "name": "AS Brinholm ALG",
+          "country": "ALG",
+          "rating": 72
+        },
+        {
+          "id": "MDA:1:1",
+          "name": "FC Butuceni",
+          "country": "MDA",
+          "rating": 70
+        },
+        {
+          "id": "CRC:1:3",
+          "name": "Cavormoor CRC FC",
+          "country": "CRC",
+          "rating": 66
+        }
+      ],
+      "rounds": [
+        [
+          {
+            "home": "MEX:1:2",
+            "away": "AUS:1:12",
+            "h": 2,
+            "a": 0,
+            "pen": null,
+            "winner": "MEX:1:2"
+          },
+          {
+            "home": "KSA:1:13",
+            "away": "r23:club",
+            "h": 3,
+            "a": 1,
+            "pen": null,
+            "winner": "KSA:1:13"
+          },
+          {
+            "home": "CHI:1:1",
+            "away": "ALG:1:2",
+            "h": 3,
+            "a": 4,
+            "pen": null,
+            "winner": "ALG:1:2"
+          },
+          {
+            "home": "MDA:1:1",
+            "away": "CRC:1:3",
+            "h": 1,
+            "a": 1,
+            "pen": {
+              "h": 3,
+              "a": 5,
+              "kicks": 5
+            },
+            "winner": "CRC:1:3"
+          }
+        ],
+        [
+          {
+            "home": "MEX:1:2",
+            "away": "KSA:1:13",
+            "h": 3,
+            "a": 0,
+            "pen": null,
+            "winner": "MEX:1:2"
+          },
+          {
+            "home": "ALG:1:2",
+            "away": "CRC:1:3",
+            "h": 1,
+            "a": 0,
+            "pen": null,
+            "winner": "ALG:1:2"
+          }
+        ],
+        [
+          {
+            "home": "MEX:1:2",
+            "away": "ALG:1:2",
+            "h": 2,
+            "a": 2,
+            "pen": {
+              "h": 3,
+              "a": 5,
+              "kicks": 5
+            },
+            "winner": "ALG:1:2"
+          }
+        ]
+      ],
+      "winner": "ALG:1:2",
+      "archiveAndNextSeason": true
+    }
+  ],
+  "parity": {
+    "seasons": 20,
+    "states": 845
+  }
+}

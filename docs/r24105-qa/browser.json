@@ -1,0 +1,16 @@
+{
+  "browser": "Chromium, injected runtime assets; actual DOM clicks and computed layout",
+  "checks": [
+    "Roster count, OVR, position filter, order, exact attributes, no browse writes, individual training preserves expanded profile",
+    "Market header first, offers counted, cost sort and need filter, true OVR gain, upfront fee, wage, loan fee and available balance; no browsing writes",
+    "Draft contract survives comparison/watch rerender, dated report exact, watchlist and duplicate-report guard",
+    "Confirmed free addition uses displayed three-season contract and exact engine command; resale protection and outgoing loans accessible; slots independent",
+    "All eight themes on squad and market at 390px, 320px narrow layout and English light desktop, no browse writes",
+    "Stadium cost projection shown in club panel, current demand only; no career write"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ]
+}

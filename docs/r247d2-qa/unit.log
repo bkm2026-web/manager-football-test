@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: opt-in is explicit and neutral, keeps both selected rule editions, rejects duplicate or live activation
+ok 1 - opt-in is explicit and neutral, keeps both selected rule editions, rejects duplicate or live activation
+  ---
+  duration_ms: 63.329859
+  type: 'test'
+  ...
+# Subtest: free expansion preserves existing IDs and XI, adds contract and wage, no cash or RNG consumed
+ok 2 - free expansion preserves existing IDs and XI, adds contract and wage, no cash or RNG consumed
+  ---
+  duration_ms: 11.923419
+  type: 'test'
+  ...
+# Subtest: paid expansion has one debit and one counterparty credit, preserves selling club coverage
+ok 3 - paid expansion has one debit and one counterparty credit, preserves selling club coverage
+  ---
+  duration_ms: 20.020853
+  type: 'test'
+  ...
+# Subtest: maximum 24, no sale below positional minimum or without eligible seller; queries do not mutate
+ok 4 - maximum 24, no sale below positional minimum or without eligible seller; queries do not mutate
+  ---
+  duration_ms: 36.481435
+  type: 'test'
+  ...
+# Subtest: surplus sale next season transfers one player, clears captain if sold, preserves all formations and ledger
+ok 5 - surplus sale next season transfers one player, clears captain if sold, preserves all formations and ledger
+  ---
+  duration_ms: 1123.483082
+  type: 'test'
+  ...
+# Subtest: AI exchanges are deterministic, at most one per window, preserve identities, minutes and total transfer funds
+ok 6 - AI exchanges are deterministic, at most one per window, preserve identities, minutes and total transfer funds
+  ---
+  duration_ms: 131.214141
+  type: 'test'
+  ...
+# Subtest: expanded squad supports reciprocal loans, cup histories, salary periods and rollover without roster contraction
+ok 7 - expanded squad supports reciprocal loans, cup histories, salary periods and rollover without roster contraction
+  ---
+  duration_ms: 295.692994
+  type: 'test'
+  ...
+# Subtest: segmented and rapid match are equivalent with extra players; compact restore mid-match and restart preserve opt-in
+ok 8 - segmented and rapid match are equivalent with extra players; compact restore mid-match and restart preserve opt-in
+  ---
+  duration_ms: 70.813854
+  type: 'test'
+  ...
+# Subtest: corrupt roster, unknown mode, incorrect AI amount and owner, duplicate records rejected
+ok 9 - corrupt roster, unknown mode, incorrect AI amount and owner, duplicate records rejected
+  ---
+  duration_ms: 34.350281
+  type: 'test'
+  ...
+# Subtest: failed compact commit and retry are atomic; read models detached, no repeated transfer on receipt replay
+ok 10 - failed compact commit and retry are atomic; read models detached, no repeated transfer on receipt replay
+  ---
+  duration_ms: 38.004793
+  type: 'test'
+  ...
+# Subtest: late activation after a full R24.7D season preserves earlier cup and market archives, no automatic conversion
+ok 11 - late activation after a full R24.7D season preserves earlier cup and market archives, no automatic conversion
+  ---
+  duration_ms: 712.879479
+  type: 'test'
+  ...
+# Subtest: surplus does not allow sale of a suspended player; eligible replacement keeps every shape selectable
+ok 12 - surplus does not allow sale of a suspended player; eligible replacement keeps every shape selectable
+  ---
+  duration_ms: 299.861021
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2996.497067

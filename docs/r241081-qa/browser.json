@@ -1,0 +1,17 @@
+{
+  "browser": "Chromium, injected runtime assets; actual DOM clicks and computed layout",
+  "checks": [
+    "All three selectors remain visible regardless of classic header hidden attribute",
+    "48 theme/language/width combinations, selectors accessible; local preferences work without career writes",
+    "Founding, saved-career resume and management return restore preferences; unchanged career bytes"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ],
+  "legacyHeaderFalse": {
+    "computedBarDisplay": "grid",
+    "computedHeaderDisplay": "none"
+  }
+}

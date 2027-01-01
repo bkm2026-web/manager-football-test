@@ -1,0 +1,62 @@
+[
+  {
+    "country": "AND",
+    "seasons": 5,
+    "positions": [
+      8,
+      5,
+      3,
+      1,
+      5
+    ],
+    "tiers": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "signings": 12,
+    "activeDivisionMatches": 378
+  },
+  {
+    "country": "ROU",
+    "seasons": 5,
+    "positions": [
+      11,
+      13,
+      6,
+      5,
+      3
+    ],
+    "tiers": [
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "signings": 5,
+    "activeDivisionMatches": 780
+  },
+  {
+    "country": "CAN",
+    "seasons": 5,
+    "positions": [
+      8,
+      7,
+      6,
+      5,
+      3
+    ],
+    "tiers": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "signings": 7,
+    "activeDivisionMatches": 360
+  }
+]

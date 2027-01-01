@@ -1,0 +1,5 @@
+{"year":6,"country":"AND","tier":2,"commands":40,"league":72,"cupMatches":327,"minGap":4,"standard":1312272,"compact":562255,"durationMs":7648,"medianCommandMs":117,"maxCommandMs":3104,"rss":196681728}
+{"year":7,"country":"AND","tier":2,"commands":40,"league":72,"cupMatches":327,"minGap":4,"standard":1491362,"compact":644783,"durationMs":7378,"medianCommandMs":115,"maxCommandMs":3004,"rss":211550208}
+{"year":8,"country":"AND","tier":2,"commands":42,"league":72,"cupMatches":327,"minGap":4,"standard":1671506,"compact":726967,"durationMs":7816,"medianCommandMs":99,"maxCommandMs":3008,"rss":221102080}
+{"year":9,"country":"AND","tier":2,"commands":40,"league":72,"cupMatches":390,"minGap":4,"standard":1860995,"compact":811007,"durationMs":8595,"medianCommandMs":127,"maxCommandMs":3274,"rss":225468416}
+{"year":10,"country":"AND","tier":2,"commands":40,"league":72,"cupMatches":327,"minGap":4,"standard":2039239,"compact":892543,"durationMs":8410,"medianCommandMs":138,"maxCommandMs":2918,"rss":256208896}

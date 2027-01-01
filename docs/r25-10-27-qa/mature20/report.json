@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "source": "docs/r25-10-3-qa/fixture-AND-20.json",
+  "country": "AND",
+  "seed": 0,
+  "historical": true,
+  "opening": 21,
+  "years": 1,
+  "nextSeason": 22,
+  "commands": 75,
+  "comparisons": 1,
+  "semiAccepted": 2,
+  "manualOrders": 1,
+  "league": 16,
+  "cups": 1,
+  "seniorMatches": 72,
+  "youthMatches": 72,
+  "restores": 2,
+  "purchases": 0,
+  "staff": 0,
+  "promotions": 0,
+  "commandMedianMs": 145.09777399999984,
+  "commandP95Ms": 398.1489110000002,
+  "commandMaxMs": 1900.7091519999994,
+  "seasons": [
+    {
+      "year": 21,
+      "tier": 2,
+      "rank": 8,
+      "nextTier": 2,
+      "league": 16,
+      "cups": 1,
+      "seniorMatches": 72,
+      "youthMatches": 72,
+      "standardBytes": 2206898,
+      "compactBytes": 1156055,
+      "hash": "b6f37b8e0fe0fcd04cc77e23ca33f243be75df2157813cb0f0cb4ddb482a2146",
+      "ms": 19543
+    }
+  ]
+}

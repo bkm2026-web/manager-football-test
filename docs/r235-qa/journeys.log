@@ -1,0 +1,64 @@
+CAN 1 tier 1 rank 5 pts 16
+CAN 2 tier 1 rank 7 pts 18
+CAN 3 tier 1 rank 5 pts 22
+CAN 4 tier 1 rank 2 pts 36
+CAN 5 tier 1 rank 1 pts 40
+GIB 1 tier 1 rank 8 pts 16
+GIB 2 tier 1 rank 6 pts 26
+GIB 3 tier 1 rank 4 pts 31
+GIB 4 tier 1 rank 3 pts 39
+GIB 5 tier 1 rank 3 pts 42
+GIB 6 tier 1 rank 2 pts 44
+GIB 7 tier 1 rank 2 pts 51
+GIB 8 tier 1 rank 1 pts 53
+AND 1 tier 2 rank 5 pts 18
+AND 2 tier 2 rank 5 pts 23
+AND 3 tier 2 rank 4 pts 25
+AND 4 tier 2 rank 4 pts 28
+AND 5 tier 2 rank 1 pts 33
+AND 6 tier 1 rank 3 pts 36
+AND 7 tier 1 rank 1 pts 43
+{
+  "parity": {
+    "seasons": 20,
+    "states": 845
+  },
+  "cases": [
+    {
+      "country": "CAN",
+      "seed": 2026,
+      "domesticMatches": 360,
+      "managerMatches": 80,
+      "signs": 9,
+      "restores": 7,
+      "cupMatches": 1,
+      "winner": "RSA:1:2",
+      "archiveAndNextSeason": true,
+      "seasons": 5
+    },
+    {
+      "country": "GIB",
+      "seed": 2026,
+      "domesticMatches": 880,
+      "managerMatches": 160,
+      "signs": 16,
+      "restores": 7,
+      "cupMatches": 1,
+      "winner": "BRA:1:7",
+      "archiveAndNextSeason": true,
+      "seasons": 8
+    },
+    {
+      "country": "AND",
+      "seed": 2026,
+      "domesticMatches": 540,
+      "managerMatches": 116,
+      "signs": 16,
+      "restores": 7,
+      "cupMatches": 1,
+      "winner": "ALG:1:2",
+      "archiveAndNextSeason": true,
+      "seasons": 7
+    }
+  ]
+}

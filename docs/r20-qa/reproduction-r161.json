@@ -1,0 +1,48 @@
+{
+  "original": [
+    {
+      "season": 1,
+      "sameRows": true,
+      "sameCoverage": true,
+      "sameUser": true,
+      "sha256": "e7f7075817fe95f32388098e5d08e3e94020f2284da98c5a9b31894c5a120230"
+    },
+    {
+      "season": 2,
+      "sameRows": true,
+      "sameCoverage": true,
+      "sameUser": true,
+      "sha256": "56ea6eab3d4c8e5658a27bc0bfd8df24db67dfdab0b4ce0d1ff2c780de67d8ab"
+    },
+    {
+      "season": 3,
+      "sameRows": true,
+      "sameCoverage": true,
+      "sameUser": true,
+      "sha256": "f8788c20ca63908d62c25c67b32704cd95d1d79ec0f7408aca3371a0e8809078"
+    }
+  ],
+  "master": [
+    {
+      "season": 1,
+      "sameRows": true,
+      "sameCoverage": true,
+      "sameUser": true,
+      "sha256": "bb98f8aeade0933fbb3d97f7a29e3bb44a924f8e5658479748b47836a4025f82"
+    },
+    {
+      "season": 2,
+      "sameRows": true,
+      "sameCoverage": true,
+      "sameUser": true,
+      "sha256": "321bbe8baeeec19e86732e65d9b8b2c38a6279fbcd2f8463b314544f4a5b168f"
+    },
+    {
+      "season": 3,
+      "sameRows": true,
+      "sameCoverage": true,
+      "sameUser": true,
+      "sha256": "8414309fd7eeb9116536ddfc34fba47d16d90eee0ca6eed28f6a08cf93f88d1b"
+    }
+  ]
+}

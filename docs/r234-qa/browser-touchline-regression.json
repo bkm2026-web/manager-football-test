@@ -1,0 +1,22 @@
+{
+  "browser": "Chromium injected local assets, actual clicks, simulated storage",
+  "checks": [
+    "Manager identity, next opponent, and journey context visible; deterministic seed 2026",
+    "Kickoff reaches 15 minutes without committing round",
+    "Close and reopen at 15 minutes retains exact saved bytes, clock and state",
+    "Draft tactic and substitution remain uncommitted and survive RO/EN switch",
+    "Jump to decisions and apply from bottom control: intervention at 15 affects only future play, with observed before/after feedback",
+    "Half-time and current match tactic retained without reapplying pre-match plan",
+    "At 60 minutes use rapid advance to final with tactic change; exactly one settlement and unchanged next-match plan",
+    "Full-time report shows named contributions from actual match journal",
+    "Report, squad and competition views fit 320/390/768/1440 CSS pixels",
+    "Next round shows last result and target without rewriting manager selection",
+    "R23.3 native export and empty-slot restoration preserve exact bytes"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "HTTP navigation blocked by browser policy; CSP removed for injected fixture",
+    "Stability/cloud/Drive modules excluded; localStorage and legacy cache simulated",
+    "No PWA upgrade, actual storage, phone or user-retention validation"
+  ]
+}

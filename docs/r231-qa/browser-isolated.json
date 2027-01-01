@@ -1,0 +1,21 @@
+{
+  "browser": "Chromium injected local assets, actual clicks, simulated storage",
+  "checks": [
+    "Synthetic R22 career in slot cache; integrated preview entry visible on start page",
+    "Foundation through UI; country change preserves names; user input escaped; manager identity retained",
+    "Manager controls XI and tactics; expanding lineup survives edits",
+    "First half is calculated with manager selection and saved",
+    "Fresh DOM and restored simulated storage preserve score, lineup, RNG, journal and saved bytes",
+    "RO/EN switch keeps pending managerial intervention; second half logs tactic and substitution",
+    "Report, table and squad at widths 320/390/768/1440 without page horizontal overflow",
+    "Next round keeps same players, results and progress",
+    "Native JSON download equals locally simulated saved career bytes",
+    "Legacy R22 career opens with exact synthetic slot cache bytes after R23 play"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "HTTP navigation blocked by browser policy; CSP removed for injected fixture",
+    "Stability/cloud/Drive modules excluded; localStorage and legacy cache simulated",
+    "No PWA upgrade, actual storage, phone or user-retention validation"
+  ]
+}

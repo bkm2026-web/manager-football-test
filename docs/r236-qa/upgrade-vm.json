@@ -1,0 +1,21 @@
+{
+  "scope": "Node VM with mocked CacheStorage/fetch/events; actual worker code and asset bytes from both releases",
+  "previous": "3.1-seven-worlds-rc8-master-integration-r11-3-r23.5.1",
+  "release": "3.1-seven-worlds-rc8-master-integration-r11-3-r23.6",
+  "oldAssetCount": 49,
+  "newAssetCount": 50,
+  "checks": [
+    "Installed exact R23.5.1 inventory, every asset hash verified",
+    "Corrupt new slot module rejects update and retains all old cached bytes",
+    "Complete candidate staged; old worker still serves the old home before activation",
+    "Explicit activation of a verified candidate retains the actual previous release",
+    "Offline navigation, aliases and every new-release asset served with exact bytes",
+    "Old tab receives exact preceding assets; unknown versions and new-only asset rejected",
+    "Missing new asset while offline falls back to actual preceding HTML and script",
+    "Reconnection repairs verified missing resource and restores new release"
+  ],
+  "limits": [
+    "Not a real service worker registration, CSP, browser cache, IndexedDB, PWA installation or phone test",
+    "No cloud services or live repository touched"
+  ]
+}

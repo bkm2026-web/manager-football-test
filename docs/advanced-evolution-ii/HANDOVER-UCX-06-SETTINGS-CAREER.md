@@ -1,0 +1,8 @@
+# UCX-06 — Settings and Career Management
+Date: 2026-12-15. Test only. Base bceb821410172d7bf660108bc21ccf42c1d4fdb7.
+
+## User experience
+Existing Settings retains three actual preferences: language, currency and theme. Common theme-aware visual treatment of preference dialog, picker, entry cards and Drive. Three existing career slots and entry Google connection unchanged. Career management exposes four native actions: JSON export, Google Drive, restart and delete. Local storage remains a left-rail page; previous copy only appears when available. At most three pages: Backups, Storage, Previous copy. Damaged-save guards retained. Storage transfer instructions still available. One active manage page on desktop too; other paired sections unchanged. Compact 2x2 action register, 44px main controls. Detailed storage/recovery/Drive comparison stays scrollable when necessary rather than hiding records. No changes to Match Preparation, Match 2D, engine, save schema, authentication or manual synchronization. No automatic transfer.
+
+## Evidence and gate
+Checked parent PWA asset hashes and signature, JS syntax, actual healthy/damaged/no-previous-copy render variants, action routes, new inventory signature and entry parity. Added Node tests and practical checks for action and rail geometry, direct Drive launch and return without career mutation. Full CI and physical device/live Drive validation pending. UCX-05 practical CI was still running when beginning; do not treat Home, Campus or Academy as verified. No production promotion. Next UDS-03: review CI for both releases, fix measured defects and validate eight themes and Android/Desktop. Then CX-FINAL.

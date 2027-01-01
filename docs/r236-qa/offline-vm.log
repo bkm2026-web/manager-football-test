@@ -1,0 +1,62 @@
+
+> test:offline
+> node --test tests/global-offline.test.mjs
+
+TAP version 13
+# Subtest: verified installation and offline navigation and versioned assets
+ok 1 - verified installation and offline navigation and versioned assets
+  ---
+  duration_ms: 106.424856
+  type: 'test'
+  ...
+# Subtest: bad resource rejects installation without deleting preceding cache
+ok 2 - bad resource rejects installation without deleting preceding cache
+  ---
+  duration_ms: 24.398745
+  type: 'test'
+  ...
+# Subtest: missing asset repaired online; offline missing asset returns recovery message
+ok 3 - missing asset repaired online; offline missing asset returns recovery message
+  ---
+  duration_ms: 49.726576
+  type: 'test'
+  ...
+# Subtest: previous complete release remains available during offline recovery
+ok 4 - previous complete release remains available during offline recovery
+  ---
+  duration_ms: 31.343082
+  type: 'test'
+  ...
+# Subtest: legal pages are available offline from the verified release
+ok 5 - legal pages are available offline from the verified release
+  ---
+  duration_ms: 37.758877
+  type: 'test'
+  ...
+# Subtest: old version requests never receive current engine bytes
+ok 6 - old version requests never receive current engine bytes
+  ---
+  duration_ms: 42.965583
+  type: 'test'
+  ...
+# Subtest: R14.2 distinct release installs over R11.3 cached signature without deleting old cache
+ok 7 - R14.2 distinct release installs over R11.3 cached signature without deleting old cache
+  ---
+  duration_ms: 36.948937
+  type: 'test'
+  ...
+# Subtest: same release with different signature is rejected without deleting its cache
+ok 8 - same release with different signature is rejected without deleting its cache
+  ---
+  duration_ms: 1.595014
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 427.172415

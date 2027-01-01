@@ -1,0 +1,45 @@
+{
+  "base_archive_sha256": "17d7e00649d82e3f4bbd4ee3cf04e51e78c8f48d28160858336b3f51a417fcab",
+  "r22_archive_sha256": "d7a0b3c944292752d06cb3512bf4a6da358e85af9774a5c3deaf6a69cbfd044f",
+  "protected": {
+    "js/engine.js": {
+      "sha256": "53cd9d639a3bde28c4b920513f4f8a90aa06ef6cd5542ee761fae585b87c658b",
+      "same_r22": true,
+      "same_r2361": true
+    },
+    "js/drive-config.js": {
+      "sha256": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
+      "same_r22": true,
+      "same_r2361": true
+    },
+    "js/cloud-save.js": {
+      "sha256": "c41d85e14da35c4e501457d6667df2de0880c796f0441dcfd76d3d1795b971a7",
+      "same_r22": true,
+      "same_r2361": true
+    },
+    "index1.0.html": {
+      "sha256": "7e8d418cb7c0428c98e22aeb7aa1085811cb0c7f8e8cf1fb7d8cef7efaa66521",
+      "same_r22": true,
+      "same_r2361": true
+    },
+    "js/stability.js": {
+      "sha256": "e83f126f6f7ec705e1803987fdf0656d6688e2077a59ed9c7da985a9983e341a",
+      "same_r22": true,
+      "same_r2361": true
+    },
+    "src/engine/save-codec.js": {
+      "sha256": "80babf213dc51eaafc6c3b0520fdbc4993401e98041f176cef6e37ec0eee6e0b",
+      "same_r22": true,
+      "same_r2361": true
+    }
+  },
+  "unchanged_runtime_source_files": 42,
+  "release_assets_changed": [
+    "index.html",
+    "start.html",
+    "manifest.webmanifest",
+    "sw.js"
+  ],
+  "save_format": "unchanged from R23.6.1",
+  "live_repository": "not accessed or changed"
+}

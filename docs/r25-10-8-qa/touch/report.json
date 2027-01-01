@@ -1,0 +1,194 @@
+{
+  "status": "PASS",
+  "checks": [
+    "All eight theme options in the compact selector",
+    "Technical Advanced modules removed; 3 management pages remain",
+    "Touch reaches both ends: Market player list",
+    "Touch reaches both ends: Market navigation",
+    "Market commands in left rail; independent toggle reallocates table space",
+    "All Market views remain reachable",
+    "Touch reaches both ends: Squad player list",
+    "Squad filters in compact toolbar; actual filtering does not write save",
+    "Touch reaches both ends: League table",
+    "Touch reaches both ends: Main navigation",
+    "Club workspace: 5 working pages",
+    "Campus full-screen artwork retained",
+    "Analysis & preparation: 5 working pages",
+    "League calendar & competitions: 7 working pages",
+    "Squad team actions: 2 working pages",
+    "en 732x292: all tested theme layouts"
+  ],
+  "geometry": [
+    {
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 466,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 113.234375,
+        "right": 714,
+        "bottom": 278,
+        "width": 572,
+        "height": 164.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 512
+      }
+    },
+    {
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 103.234375,
+        "right": 713,
+        "bottom": 275,
+        "width": 570,
+        "height": 171.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 239
+      }
+    },
+    {
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    }
+  ],
+  "gestures": [
+    {
+      "name": "Market player list",
+      "first": 159,
+      "end": 470,
+      "limit": 471,
+      "backToTop": 0
+    },
+    {
+      "name": "Market navigation",
+      "first": 250,
+      "end": 250,
+      "limit": 250,
+      "backToTop": 0
+    },
+    {
+      "name": "Squad player list",
+      "first": 160,
+      "end": 512,
+      "limit": 512,
+      "backToTop": 0
+    },
+    {
+      "name": "League table",
+      "first": 171,
+      "end": 239,
+      "limit": 239,
+      "backToTop": 0
+    },
+    {
+      "name": "Main navigation",
+      "first": 167,
+      "end": 167,
+      "limit": 167,
+      "backToTop": 0
+    }
+  ],
+  "errors": [],
+  "browser": "144.0.7559.96"
+}

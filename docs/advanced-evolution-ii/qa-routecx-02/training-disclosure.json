@@ -1,0 +1,959 @@
+{
+  "errors": [],
+  "responsiveObservations": [
+    {
+      "label": "observed",
+      "route": "entry:returning",
+      "selected": [],
+      "editing": false,
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "compact",
+      "language": "en",
+      "profile": "desktop",
+      "touch": false,
+      "surface": {
+        "left": 0,
+        "top": 55,
+        "right": 1366,
+        "bottom": 768,
+        "width": 1366,
+        "height": 713,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "content": {
+        "left": 0,
+        "top": 55,
+        "right": 1366,
+        "bottom": 768,
+        "width": 1366,
+        "height": 713,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "header": null,
+      "available": null,
+      "controls": 10,
+      "scrollManaged": 0,
+      "scrollOwners": [],
+      "clipping": [],
+      "issues": [],
+      "hiddenDialogs": []
+    },
+    {
+      "label": "observed",
+      "route": "screen:home",
+      "selected": [],
+      "editing": false,
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "compact",
+      "language": "en",
+      "profile": "desktop",
+      "touch": false,
+      "surface": {
+        "left": 177.3,
+        "top": 80,
+        "right": 1338.7,
+        "bottom": 758,
+        "width": 1161.4,
+        "height": 678,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "content": {
+        "left": 177.3,
+        "top": 80,
+        "right": 1338.7,
+        "bottom": 758,
+        "width": 1161.4,
+        "height": 678,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "header": null,
+      "available": {
+        "width": 1169.4,
+        "height": 686,
+        "widthShare": 99.3,
+        "heightShare": 98.8
+      },
+      "controls": 11,
+      "scrollManaged": 0,
+      "scrollOwners": [],
+      "clipping": [],
+      "issues": [],
+      "hiddenDialogs": []
+    },
+    {
+      "label": "observed",
+      "route": "screen:squad",
+      "selected": [],
+      "editing": false,
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "compact",
+      "language": "en",
+      "profile": "desktop",
+      "touch": false,
+      "surface": {
+        "left": 177.3,
+        "top": 80,
+        "right": 1338.7,
+        "bottom": 758,
+        "width": 1161.4,
+        "height": 678,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "content": {
+        "left": 177.3,
+        "top": 80,
+        "right": 1338.7,
+        "bottom": 758,
+        "width": 1161.4,
+        "height": 678,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "header": null,
+      "available": {
+        "width": 1169.4,
+        "height": 686,
+        "widthShare": 99.3,
+        "heightShare": 98.8
+      },
+      "controls": 30,
+      "scrollManaged": 2,
+      "scrollOwners": [
+        {
+          "node": "r23-player-list r24104-squad-list r24114-player-table",
+          "x": false,
+          "y": true,
+          "width": 852,
+          "height": 668
+        }
+      ],
+      "clipping": [],
+      "issues": [],
+      "hiddenDialogs": []
+    },
+    {
+      "label": "observed",
+      "route": "dialog:squad:team-actions",
+      "selected": [
+        "squad:section:r24101-training"
+      ],
+      "editing": false,
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "compact",
+      "language": "en",
+      "profile": "desktop",
+      "touch": false,
+      "surface": {
+        "left": 0,
+        "top": 0,
+        "right": 1366,
+        "bottom": 768,
+        "width": 1366,
+        "height": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "content": {
+        "left": 13,
+        "top": 75,
+        "right": 1353,
+        "bottom": 759,
+        "width": 1340,
+        "height": 684,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "header": {
+        "left": 13,
+        "top": 9,
+        "right": 1353,
+        "bottom": 67,
+        "width": 1340,
+        "height": 58,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "available": null,
+      "controls": 39,
+      "scrollManaged": 0,
+      "scrollOwners": [],
+      "clipping": [
+        {
+          "label": "Cristian Sava",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Gabriel Marin",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ionuț Nistor",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Florin Marin",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Cosmin Moldovan",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ionuț Rusu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ștefan Lazăr",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ștefan Petrescu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Denis Popescu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Tudor Moldovan",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Andrei Ene",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Radu Ene",
+          "x": false,
+          "y": true
+        }
+      ],
+      "issues": [
+        "clipped-control-candidates"
+      ],
+      "hiddenDialogs": []
+    },
+    {
+      "label": "focused-collapsed",
+      "route": "dialog:squad:team-actions",
+      "selected": [
+        "squad:section:r24101-training"
+      ],
+      "editing": false,
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "compact",
+      "language": "en",
+      "profile": "desktop",
+      "touch": false,
+      "surface": {
+        "left": 0,
+        "top": 0,
+        "right": 1366,
+        "bottom": 768,
+        "width": 1366,
+        "height": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "content": {
+        "left": 13,
+        "top": 75,
+        "right": 1353,
+        "bottom": 759,
+        "width": 1340,
+        "height": 684,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "header": {
+        "left": 13,
+        "top": 9,
+        "right": 1353,
+        "bottom": 67,
+        "width": 1340,
+        "height": 58,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "available": null,
+      "controls": 39,
+      "scrollManaged": 0,
+      "scrollOwners": [],
+      "clipping": [
+        {
+          "label": "Cristian Sava",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Gabriel Marin",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ionuț Nistor",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Florin Marin",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Cosmin Moldovan",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ionuț Rusu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ștefan Lazăr",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ștefan Petrescu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Denis Popescu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Tudor Moldovan",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Andrei Ene",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Radu Ene",
+          "x": false,
+          "y": true
+        }
+      ],
+      "issues": [
+        "clipped-control-candidates"
+      ],
+      "hiddenDialogs": []
+    },
+    {
+      "label": "focused-expanded",
+      "route": "dialog:squad:team-actions",
+      "selected": [
+        "squad:section:r24101-training"
+      ],
+      "editing": false,
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "compact",
+      "language": "en",
+      "profile": "desktop",
+      "touch": false,
+      "surface": {
+        "left": 0,
+        "top": 0,
+        "right": 1366,
+        "bottom": 768,
+        "width": 1366,
+        "height": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "content": {
+        "left": 13,
+        "top": 75,
+        "right": 1353,
+        "bottom": 759,
+        "width": 1340,
+        "height": 684,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "header": {
+        "left": 13,
+        "top": 9,
+        "right": 1353,
+        "bottom": 67,
+        "width": 1340,
+        "height": 58,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "available": null,
+      "controls": 39,
+      "scrollManaged": 18,
+      "scrollOwners": [
+        {
+          "node": "r251032-pages-body",
+          "x": false,
+          "y": true,
+          "width": 1173,
+          "height": 682
+        }
+      ],
+      "clipping": [],
+      "issues": [],
+      "hiddenDialogs": []
+    },
+    {
+      "label": "observed",
+      "route": "dialog:squad:player:r23:club:p9",
+      "selected": [
+        "0"
+      ],
+      "editing": false,
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "compact",
+      "language": "en",
+      "profile": "desktop",
+      "touch": false,
+      "surface": {
+        "left": 0,
+        "top": 0,
+        "right": 1366,
+        "bottom": 768,
+        "width": 1366,
+        "height": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "content": {
+        "left": 13,
+        "top": 75,
+        "right": 1353,
+        "bottom": 759,
+        "width": 1340,
+        "height": 684,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "header": {
+        "left": 13,
+        "top": 9,
+        "right": 1353,
+        "bottom": 67,
+        "width": 1340,
+        "height": 58,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "available": null,
+      "controls": 5,
+      "scrollManaged": 0,
+      "scrollOwners": [],
+      "clipping": [],
+      "issues": [],
+      "hiddenDialogs": []
+    }
+  ],
+  "responsiveObserverErrors": [],
+  "before": {
+    "open": false,
+    "summary": "Progress & recovery · 0 to review",
+    "rows": 18,
+    "buttons": [
+      {
+        "text": "Vlad Stan",
+        "rects": 1,
+        "checkVisibility": false,
+        "checkVisibilityAll": false,
+        "detailsOpen": false
+      },
+      {
+        "text": "Darius Lazăr",
+        "rects": 1,
+        "checkVisibility": false,
+        "checkVisibilityAll": false,
+        "detailsOpen": false
+      },
+      {
+        "text": "Cristian Sava",
+        "rects": 1,
+        "checkVisibility": false,
+        "checkVisibilityAll": false,
+        "detailsOpen": false
+      },
+      {
+        "text": "Gabriel Marin",
+        "rects": 1,
+        "checkVisibility": false,
+        "checkVisibilityAll": false,
+        "detailsOpen": false
+      },
+      {
+        "text": "Ionuț Nistor",
+        "rects": 1,
+        "checkVisibility": false,
+        "checkVisibilityAll": false,
+        "detailsOpen": false
+      },
+      {
+        "text": "Florin Marin",
+        "rects": 1,
+        "checkVisibility": false,
+        "checkVisibilityAll": false,
+        "detailsOpen": false
+      },
+      {
+        "text": "Cosmin Moldovan",
+        "rects": 1,
+        "checkVisibility": false,
+        "checkVisibilityAll": false,
+        "detailsOpen": false
+      },
+      {
+        "text": "Ionuț Rusu",
+        "rects": 1,
+        "checkVisibility": false,
+        "checkVisibilityAll": false,
+        "detailsOpen": false
+      },
+      {
+        "text": "Ștefan Lazăr",
+        "rects": 1,
+        "checkVisibility": false,
+        "checkVisibilityAll": false,
+        "detailsOpen": false
+      },
+      {
+        "text": "Ștefan Petrescu",
+        "rects": 1,
+        "checkVisibility": false,
+        "checkVisibilityAll": false,
+        "detailsOpen": false
+      },
+      {
+        "text": "Denis Popescu",
+        "rects": 1,
+        "checkVisibility": false,
+        "checkVisibilityAll": false,
+        "detailsOpen": false
+      },
+      {
+        "text": "Tudor Moldovan",
+        "rects": 1,
+        "checkVisibility": false,
+        "checkVisibilityAll": false,
+        "detailsOpen": false
+      },
+      {
+        "text": "Andrei Ene",
+        "rects": 1,
+        "checkVisibility": false,
+        "checkVisibilityAll": false,
+        "detailsOpen": false
+      },
+      {
+        "text": "Radu Ene",
+        "rects": 1,
+        "checkVisibility": false,
+        "checkVisibilityAll": false,
+        "detailsOpen": false
+      },
+      {
+        "text": "Andrei Mocanu",
+        "rects": 1,
+        "checkVisibility": false,
+        "checkVisibilityAll": false,
+        "detailsOpen": false
+      },
+      {
+        "text": "Alexandru Popescu",
+        "rects": 1,
+        "checkVisibility": false,
+        "checkVisibilityAll": false,
+        "detailsOpen": false
+      },
+      {
+        "text": "Claudiu Oprea",
+        "rects": 1,
+        "checkVisibility": false,
+        "checkVisibilityAll": false,
+        "detailsOpen": false
+      },
+      {
+        "text": "Andrei Rusu",
+        "rects": 1,
+        "checkVisibility": false,
+        "checkVisibilityAll": false,
+        "detailsOpen": false
+      }
+    ]
+  },
+  "observerBefore": {
+    "label": "focused-collapsed",
+    "route": "dialog:squad:team-actions",
+    "selected": [
+      "squad:section:r24101-training"
+    ],
+    "editing": false,
+    "viewport": [
+      1366,
+      768
+    ],
+    "theme": "compact",
+    "language": "en",
+    "profile": "desktop",
+    "touch": false,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "right": 1366,
+      "bottom": 768,
+      "width": 1366,
+      "height": 768,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    "content": {
+      "left": 13,
+      "top": 75,
+      "right": 1353,
+      "bottom": 759,
+      "width": 1340,
+      "height": 684,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    "header": {
+      "left": 13,
+      "top": 9,
+      "right": 1353,
+      "bottom": 67,
+      "width": 1340,
+      "height": 58,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    "available": null,
+    "controls": 39,
+    "scrollManaged": 0,
+    "scrollOwners": [],
+    "clipping": [
+      {
+        "label": "Cristian Sava",
+        "x": false,
+        "y": true
+      },
+      {
+        "label": "Gabriel Marin",
+        "x": false,
+        "y": true
+      },
+      {
+        "label": "Ionuț Nistor",
+        "x": false,
+        "y": true
+      },
+      {
+        "label": "Florin Marin",
+        "x": false,
+        "y": true
+      },
+      {
+        "label": "Cosmin Moldovan",
+        "x": false,
+        "y": true
+      },
+      {
+        "label": "Ionuț Rusu",
+        "x": false,
+        "y": true
+      },
+      {
+        "label": "Ștefan Lazăr",
+        "x": false,
+        "y": true
+      },
+      {
+        "label": "Ștefan Petrescu",
+        "x": false,
+        "y": true
+      },
+      {
+        "label": "Denis Popescu",
+        "x": false,
+        "y": true
+      },
+      {
+        "label": "Tudor Moldovan",
+        "x": false,
+        "y": true
+      },
+      {
+        "label": "Andrei Ene",
+        "x": false,
+        "y": true
+      },
+      {
+        "label": "Radu Ene",
+        "x": false,
+        "y": true
+      }
+    ],
+    "issues": [
+      "clipped-control-candidates"
+    ],
+    "hiddenDialogs": []
+  },
+  "observerExpanded": {
+    "label": "focused-expanded",
+    "route": "dialog:squad:team-actions",
+    "selected": [
+      "squad:section:r24101-training"
+    ],
+    "editing": false,
+    "viewport": [
+      1366,
+      768
+    ],
+    "theme": "compact",
+    "language": "en",
+    "profile": "desktop",
+    "touch": false,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "right": 1366,
+      "bottom": 768,
+      "width": 1366,
+      "height": 768,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    "content": {
+      "left": 13,
+      "top": 75,
+      "right": 1353,
+      "bottom": 759,
+      "width": 1340,
+      "height": 684,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    "header": {
+      "left": 13,
+      "top": 9,
+      "right": 1353,
+      "bottom": 67,
+      "width": 1340,
+      "height": 58,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    "available": null,
+    "controls": 39,
+    "scrollManaged": 18,
+    "scrollOwners": [
+      {
+        "node": "r251032-pages-body",
+        "x": false,
+        "y": true,
+        "width": 1173,
+        "height": 682
+      }
+    ],
+    "clipping": [],
+    "issues": [],
+    "hiddenDialogs": []
+  },
+  "expandedLast": {
+    "text": "Andrei Rusu",
+    "visible": true,
+    "rect": {
+      "x": 198.078125,
+      "y": 1729.53125,
+      "width": 99.078125,
+      "height": 44
+    },
+    "clipped": {
+      "left": 198.078125,
+      "top": 1729.53125,
+      "right": 297.15625,
+      "bottom": 758
+    },
+    "fullyInClip": false,
+    "hit": false,
+    "scroll": [
+      {
+        "tag": "DIV",
+        "id": "",
+        "className": "r251032-pages-body",
+        "overflowY": "auto",
+        "scrollTop": 0,
+        "clientHeight": 682,
+        "scrollHeight": 1852
+      }
+    ]
+  },
+  "scrolls": [
+    {
+      "text": "Andrei Rusu",
+      "visible": true,
+      "rect": {
+        "x": 198.078125,
+        "y": 1229.53125,
+        "width": 99.078125,
+        "height": 44
+      },
+      "clipped": {
+        "left": 198.078125,
+        "top": 1229.53125,
+        "right": 297.15625,
+        "bottom": 758
+      },
+      "fullyInClip": false,
+      "hit": false,
+      "scroll": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "r251032-pages-body",
+          "overflowY": "auto",
+          "scrollTop": 500,
+          "clientHeight": 682,
+          "scrollHeight": 1852
+        }
+      ]
+    },
+    {
+      "text": "Andrei Rusu",
+      "visible": true,
+      "rect": {
+        "x": 198.078125,
+        "y": 729.53125,
+        "width": 99.078125,
+        "height": 44
+      },
+      "clipped": {
+        "left": 198.078125,
+        "top": 729.53125,
+        "right": 297.15625,
+        "bottom": 758
+      },
+      "fullyInClip": false,
+      "hit": true,
+      "scroll": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "r251032-pages-body",
+          "overflowY": "auto",
+          "scrollTop": 1000,
+          "clientHeight": 682,
+          "scrollHeight": 1852
+        }
+      ]
+    },
+    {
+      "text": "Andrei Rusu",
+      "visible": true,
+      "rect": {
+        "x": 198.078125,
+        "y": 559.53125,
+        "width": 99.078125,
+        "height": 44
+      },
+      "clipped": {
+        "left": 198.078125,
+        "top": 559.53125,
+        "right": 297.15625,
+        "bottom": 603.53125
+      },
+      "fullyInClip": true,
+      "hit": true,
+      "scroll": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "r251032-pages-body",
+          "overflowY": "auto",
+          "scrollTop": 1170,
+          "clientHeight": 682,
+          "scrollHeight": 1852
+        }
+      ]
+    }
+  ],
+  "lastAfterScroll": {
+    "text": "Andrei Rusu",
+    "visible": true,
+    "rect": {
+      "x": 198.078125,
+      "y": 559.53125,
+      "width": 99.078125,
+      "height": 44
+    },
+    "clipped": {
+      "left": 198.078125,
+      "top": 559.53125,
+      "right": 297.15625,
+      "bottom": 603.53125
+    },
+    "fullyInClip": true,
+    "hit": true,
+    "scroll": [
+      {
+        "tag": "DIV",
+        "id": "",
+        "className": "r251032-pages-body",
+        "overflowY": "auto",
+        "scrollTop": 1170,
+        "clientHeight": 682,
+        "scrollHeight": 1852
+      }
+    ]
+  },
+  "openedLastPlayer": {
+    "dialog": "squad:player:r23:club:p9",
+    "heading": "← Back\nAndrei Rusu\nMFW - Manager Football World"
+  },
+  "careerBytesUnchanged": true,
+  "status": "PASS"
+}

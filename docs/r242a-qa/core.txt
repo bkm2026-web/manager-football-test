@@ -1,0 +1,96 @@
+TAP version 13
+# Domestic parity transitions: 132
+# Cup parity transitions: 10 unique results: 7
+# Subtest: all 79 founding associations: stable scoped IDs, detached reads, five domain views
+ok 1 - all 79 founding associations: stable scoped IDs, detached reads, five domain views
+  ---
+  duration_ms: 672.910058
+  type: 'test'
+  ...
+# Subtest: scoped worlds and mandates distinguish managers, clubs and identical local entity IDs
+ok 2 - scoped worlds and mandates distinguish managers, clubs and identical local entity IDs
+  ---
+  duration_ms: 3.682359
+  type: 'test'
+  ...
+# Subtest: canonical commands and all rejected actions preserve bytes, RNG and revision
+ok 3 - canonical commands and all rejected actions preserve bytes, RNG and revision
+  ---
+  duration_ms: 8.588927
+  type: 'test'
+  ...
+# Subtest: all five domain queries are detached and only public projection is accessible to other actors
+ok 4 - all five domain queries are detached and only public projection is accessible to other actors
+  ---
+  duration_ms: 23.272662
+  type: 'test'
+  ...
+# Subtest: domestic fixtures have stable IDs through preparation, minutes, official results and review
+ok 5 - domestic fixtures have stable IDs through preparation, minutes, official results and review
+  ---
+  duration_ms: 50.280313
+  type: 'test'
+  ...
+# Subtest: two independent match plans are supported by the unchanged headless kernel
+ok 6 - two independent match plans are supported by the unchanged headless kernel
+  ---
+  duration_ms: 4.230606
+  type: 'test'
+  ...
+# Subtest: local session commits exactly once; immediate retry returns same receipt; conflicting/stale IDs fail
+ok 7 - local session commits exactly once; immediate retry returns same receipt; conflicting/stale IDs fail
+  ---
+  duration_ms: 14.807228
+  type: 'test'
+  ...
+# Subtest: quota failure, ignored write, stale bytes and invalid commands do not acknowledge a transition
+ok 8 - quota failure, ignored write, stale bytes and invalid commands do not acknowledge a transition
+  ---
+  duration_ms: 16.873684
+  type: 'test'
+  ...
+# Subtest: actual slot lifecycle is compatible: restart, restore, export bytes, two worlds and old save keys
+ok 9 - actual slot lifecycle is compatible: restart, restore, export bytes, two worlds and old save keys
+  ---
+  duration_ms: 16.708703
+  type: 'test'
+  ...
+# Subtest: legacy API parity across two domestic seasons including recruitment, substitutions and both match modes
+ok 10 - legacy API parity across two domestic seasons including recruitment, substitutions and both match modes
+  ---
+  duration_ms: 1296.234236
+  type: 'test'
+  ...
+# Subtest: international commands and result facts retain byte parity; all fixture IDs unique
+ok 11 - international commands and result facts retain byte parity; all fixture IDs unique
+  ---
+  duration_ms: 186.775165
+  type: 'test'
+  ...
+# Subtest: Node and browser-global UMD branch produce exact same command, facts and read models
+ok 12 - Node and browser-global UMD branch produce exact same command, facts and read models
+  ---
+  duration_ms: 57.436363
+  type: 'test'
+  ...
+# Subtest: bye report does not relabel next-round fixture as a completed match
+ok 13 - bye report does not relabel next-round fixture as a completed match
+  ---
+  duration_ms: 59.990472
+  type: 'test'
+  ...
+# Subtest: old preseason recruitment and current window expose consistent scoped facts without changing save format
+ok 14 - old preseason recruitment and current window expose consistent scoped facts without changing save format
+  ---
+  duration_ms: 23.776113
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2612.099962

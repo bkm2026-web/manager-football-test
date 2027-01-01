@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: IndexedDB migration preserves 10/25/50-year snapshots exactly, including mixed standard/compact, reload and old-reader guard
+ok 1 - IndexedDB migration preserves 10/25/50-year snapshots exactly, including mixed standard/compact, reload and old-reader guard
+  ---
+  duration_ms: 1995.94869
+  type: 'test'
+  ...
+# Subtest: Aborted initial migration retains every legacy byte; interrupted pointer cleanup resumes without duplicate or lost slots
+ok 2 - Aborted initial migration retains every legacy byte; interrupted pointer cleanup resumes without duplicate or lost slots
+  ---
+  duration_ms: 109.28302
+  type: 'test'
+  ...
+# Subtest: Confirmed transaction gates real career commands; abort, failed readback and retry preserve prior revision and other slots
+ok 3 - Confirmed transaction gates real career commands; abort, failed readback and retry preserve prior revision and other slots
+  ---
+  duration_ms: 1470.561903
+  type: 'test'
+  ...
+# Subtest: Concurrent vault writers: transactional CAS rejects stale second writer, no overwrite or stale fallback
+ok 4 - Concurrent vault writers: transactional CAS rejects stale second writer, no overwrite or stale fallback
+  ---
+  duration_ms: 256.499736
+  type: 'test'
+  ...
+# Subtest: Explicit recovery of prior validated copy after corrupt latest, deletion removes both copies, damaged migration remains exportable
+ok 5 - Explicit recovery of prior validated copy after corrupt latest, deletion removes both copies, damaged migration remains exportable
+  ---
+  duration_ms: 545.756337
+  type: 'test'
+  ...
+# Subtest: Unavailable or missing DB after migration fails closed; no old local bytes overwritten, unsupported browser legacy path explicit
+ok 6 - Unavailable or missing DB after migration fails closed; no old local bytes overwritten, unsupported browser legacy path explicit
+  ---
+  duration_ms: 31.475597
+  type: 'test'
+  ...
+# Subtest: Migration never discards unexpected local changes; writer loss aborts transaction without confirmed mutation
+ok 7 - Migration never discards unexpected local changes; writer loss aborts transaction without confirmed mutation
+  ---
+  duration_ms: 164.43085
+  type: 'test'
+  ...
+# Subtest: Founding, restart, live match and subsequent recovery retain confirmed portable state, corrupt previous is never adopted
+ok 8 - Founding, restart, live match and subsequent recovery retain confirmed portable state, corrupt previous is never adopted
+  ---
+  duration_ms: 335.210595
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5843.648292

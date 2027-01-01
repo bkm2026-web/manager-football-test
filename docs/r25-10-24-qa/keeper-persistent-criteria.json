@@ -1,0 +1,44 @@
+{
+  "baseline": ".22 and .23 enabled, .18 independent",
+  "candidateOrder": [
+    "keeper-micro"
+  ],
+  "selection": "Supplementary GK-only persistent confirmation after Attack-lane HOLD. Frozen original numeric thresholds; new independent initial seed, no tuning, no joint activation.",
+  "holdoutSeeds": [
+    24002,
+    24003
+  ],
+  "persistentSeed": 24006,
+  "gates": {
+    "drawIncreasePp": 2.5,
+    "zeroIncreasePp": 2.5,
+    "goalsAbsoluteChange": 0.35,
+    "transitionShotDecreasePp": 1.5,
+    "entriesDecreasePerMatch": 2.5,
+    "firstScorerLossDecreasePp": 4,
+    "htLeaderLossDecreasePp": 4,
+    "localCoverDecrease": 0.15,
+    "threeGoalMarginIncreasePp": 4
+  },
+  "attackComponent": {
+    "finalForwardIncreaseMin": 2,
+    "finalBlockedIncreasePp": 4,
+    "overallBlockedIncreasePp": 3,
+    "finalCompletionDecreasePp": 2,
+    "finalShotsDecreasePerMatch": 1
+  },
+  "laneComponent": {
+    "finalBlockedReductionMinPp": 0.3,
+    "finalForwardDecreasePerMatch": 1,
+    "finalCompletionDecreasePp": 1,
+    "finalShotsDecreasePerMatch": 1
+  },
+  "keeperComponent": {
+    "gkShortMinPct": 3,
+    "gkMediumMinPct": 15,
+    "gkPassImprovementPp": 3,
+    "finalForwardDecreasePerMatch": 2,
+    "finalShotsDecreasePerMatch": 1
+  },
+  "scope": "Both contexts must pass aggregate holdout and persistent guardrails; opt-in only. Per-cohort regressions reported; not statistical equivalence. Zone for final-third-specific metrics is p>=610, an early attacking-zone threshold; entries retain existing p>=667 definition."
+}

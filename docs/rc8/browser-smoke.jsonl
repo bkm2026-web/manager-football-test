@@ -1,0 +1,2 @@
+{"viewport": {"width": 390, "height": 844}, "blocked_or_failed": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:41085/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:41085/index.html\", waiting until \"load\"\n", "errors": []}
+{"viewport": {"width": 1280, "height": 800}, "blocked_or_failed": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:41085/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:41085/index.html\", waiting until \"load\"\n", "errors": []}

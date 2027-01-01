@@ -1,0 +1,77 @@
+
+> test:master
+> node --test tests/master-imp01.test.mjs tests/master-unified.test.mjs tests/master-completion.test.mjs tests/master-operating.test.mjs tests/master-r3.test.mjs tests/master-r4.test.mjs tests/master-r5.test.mjs tests/master-r6.test.mjs tests/master-r7.test.mjs tests/master-r8.test.mjs tests/master-r16-staff.test.mjs
+
+TAP version 13
+# Subtest: Master opt-in and original isolation
+ok 1 - Master opt-in and original isolation
+  ---
+  duration_ms: 1.39775
+  type: 'test'
+  ...
+# Subtest: cash settlement exact cents and rejects invalid journal before balance changes
+ok 2 - cash settlement exact cents and rejects invalid journal before balance changes
+  ---
+  duration_ms: 1.199266
+  type: 'test'
+  ...
+# Subtest: renewal offer must meet both market and previous wage floor
+ok 3 - renewal offer must meet both market and previous wage floor
+  ---
+  duration_ms: 0.382655
+  type: 'test'
+  ...
+# Subtest: AI strategies differentiated by owner, assets, reputation and arrears
+ok 4 - AI strategies differentiated by owner, assets, reputation and arrears
+  ---
+  duration_ms: 0.438432
+  type: 'test'
+  ...
+# Subtest: asset spend stops at cap and respects reserve
+ok 5 - asset spend stops at cap and respects reserve
+  ---
+  duration_ms: 0.501186
+  type: 'test'
+  ...
+# Subtest: Master country measurements persist while unavailable indices retain source values
+ok 6 - Master country measurements persist while unavailable indices retain source values
+  ---
+  duration_ms: 2.29048
+  type: 'test'
+  ...
+# Subtest: Master profile, journal and measured country rows survive actual RC8 codec
+ok 7 - Master profile, journal and measured country rows survive actual RC8 codec
+  ---
+  duration_ms: 13155.3574
+  type: 'test'
+  ...
+# Subtest: safe cents and RC8 fee rounding
+ok 8 - safe cents and RC8 fee rounding
+  ---
+  duration_ms: 1.178478
+  type: 'test'
+  ...
+# Subtest: atomic immutable commit, exact conservation
+ok 9 - atomic immutable commit, exact conservation
+  ---
+  duration_ms: 0.330632
+  type: 'test'
+  ...
+# Subtest: reject duplicate, stale revision, consent, reserve and invalid values without changes
+ok 10 - reject duplicate, stale revision, consent, reserve and invalid values without changes
+  ---
+  duration_ms: 0.430257
+  type: 'test'
+  ...
+# Subtest: Original profile remains unchanged and cannot enable audit
+ok 11 - Original profile remains unchanged and cannot enable audit
+  ---
+  duration_ms: 0.324156
+  type: 'test'
+  ...
+# Subtest: modern profile opt-in observes legacy debit without changing it
+ok 12 - modern profile opt-in observes legacy debit without changing it
+  ---
+  duration_ms: 0.389192
+  type: 'test'
+  ...

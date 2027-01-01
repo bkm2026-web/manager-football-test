@@ -1,0 +1,11 @@
+PASS en: automatic default, three distinct modes
+PASS en: picker in all eight themes; browsing does not save
+PASS en: default full simulation equals authoritative Auto command
+PASS en: semi proposal read-only, real accept records exactly one validated order
+PASS en: explicit Manual fast-forward retains legacy policy and format
+PASS ro: automatic default, three distinct modes
+PASS ro: picker in all eight themes; browsing does not save
+PASS ro: default full simulation equals authoritative Auto command
+PASS ro: semi proposal read-only, real accept records exactly one validated order
+PASS ro: explicit Manual fast-forward retains legacy policy and format
+PASS National cup: real quick action uses default assistant and settles correctly

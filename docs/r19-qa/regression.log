@@ -1,0 +1,310 @@
+TAP version 13
+# Subtest: accepts a valid synthetic career
+ok 1 - accepts a valid synthetic career
+  ---
+  duration_ms: 6669.165924
+  type: 'test'
+  ...
+# Subtest: rejects duplicate player identifiers
+ok 2 - rejects duplicate player identifiers
+  ---
+  duration_ms: 585.847396
+  type: 'test'
+  ...
+# Subtest: rejects an invalid age and allows a points deduction
+ok 3 - rejects an invalid age and allows a points deduction
+  ---
+  duration_ms: 1885.108962
+  type: 'test'
+  ...
+# Subtest: schedules both legs for an odd number of clubs without fake fixtures
+ok 4 - schedules both legs for an odd number of clubs without fake fixtures
+  ---
+  duration_ms: 2.173035
+  type: 'test'
+  ...
+# Subtest: sets up both Romanian splits, preserving point and match rules for each tier
+ok 5 - sets up both Romanian splits, preserving point and match rules for each tier
+  ---
+  duration_ms: 8.006394
+  type: 'test'
+  ...
+# Subtest: keeps exchanges closed and applies both Romanian promotion ties
+ok 6 - keeps exchanges closed and applies both Romanian promotion ties
+  ---
+  duration_ms: 3.395635
+  type: 'test'
+  ...
+# Subtest: starting budgets retain affordable wages and charge surplus only above reserves
+ok 7 - starting budgets retain affordable wages and charge surplus only above reserves
+  ---
+  duration_ms: 1.91879
+  type: 'test'
+  ...
+# Subtest: AI recruitment distinguishes starters, depth and prospects without releasing its best young reserve
+ok 8 - AI recruitment distinguishes starters, depth and prospects without releasing its best young reserve
+  ---
+  duration_ms: 2.906175
+  type: 'test'
+  ...
+# Subtest: AI transfer keeps an uncovered starter and preserves binding contracts on an affordable deal
+ok 9 - AI transfer keeps an uncovered starter and preserves binding contracts on an affordable deal
+  ---
+  duration_ms: 5.957301
+  type: 'test'
+  ...
+# Subtest: accrues development from minutes, conserves progress and caps it at potential
+ok 10 - accrues development from minutes, conserves progress and caps it at potential
+  ---
+  duration_ms: 2694.919042
+  type: 'test'
+  ...
+# Subtest: old and new confederations are versioned and World Cup places cover all regions
+ok 11 - old and new confederations are versioned and World Cup places cover all regions
+  ---
+  duration_ms: 3.433729
+  type: 'test'
+  ...
+# Subtest: attempting to close a completed season again cannot pay prize money again
+ok 12 - attempting to close a completed season again cannot pay prize money again
+  ---
+  duration_ms: 3.18992
+  type: 'test'
+  ...
+# Subtest: season tickets are charged once and retain the sold seats
+ok 13 - season tickets are charged once and retain the sold seats
+  ---
+  duration_ms: 1.798112
+  type: 'test'
+  ...
+# Subtest: over-indebted AI clubs restructure once without receiving cash
+ok 14 - over-indebted AI clubs restructure once without receiving cash
+  ---
+  duration_ms: 1.29197
+  type: 'test'
+  ...
+# Subtest: season summary includes the club’s Supercup from the current season only
+ok 15 - season summary includes the club’s Supercup from the current season only
+  ---
+  duration_ms: 2.59695
+  type: 'test'
+  ...
+# Subtest: ignores a match start when no career is open
+ok 16 - ignores a match start when no career is open
+  ---
+  duration_ms: 1.142299
+  type: 'test'
+  ...
+# Subtest: pre-match rows reflect sponsorship, contracts, injuries, suspensions and offers
+ok 17 - pre-match rows reflect sponsorship, contracts, injuries, suspensions and offers
+  ---
+  duration_ms: 1.368514
+  type: 'test'
+  ...
+# Subtest: standings display direct promotion zones from the league exchange rules
+ok 18 - standings display direct promotion zones from the league exchange rules
+  ---
+  duration_ms: 2.32656
+  type: 'test'
+  ...
+# Subtest: verified installation and offline navigation and versioned assets
+ok 19 - verified installation and offline navigation and versioned assets
+  ---
+  duration_ms: 188.712591
+  type: 'test'
+  ...
+# Subtest: bad resource rejects installation without deleting preceding cache
+ok 20 - bad resource rejects installation without deleting preceding cache
+  ---
+  duration_ms: 23.27125
+  type: 'test'
+  ...
+# Subtest: missing asset repaired online; offline missing asset returns recovery message
+ok 21 - missing asset repaired online; offline missing asset returns recovery message
+  ---
+  duration_ms: 107.172021
+  type: 'test'
+  ...
+# Subtest: previous complete release remains available during offline recovery
+ok 22 - previous complete release remains available during offline recovery
+  ---
+  duration_ms: 72.643301
+  type: 'test'
+  ...
+# Subtest: legal pages are available offline from the verified release
+ok 23 - legal pages are available offline from the verified release
+  ---
+  duration_ms: 41.792113
+  type: 'test'
+  ...
+# Subtest: old version requests never receive current engine bytes
+ok 24 - old version requests never receive current engine bytes
+  ---
+  duration_ms: 138.905375
+  type: 'test'
+  ...
+# Subtest: R14.2 distinct release installs over R11.3 cached signature without deleting old cache
+ok 25 - R14.2 distinct release installs over R11.3 cached signature without deleting old cache
+  ---
+  duration_ms: 61.251712
+  type: 'test'
+  ...
+# Subtest: same release with different signature is rejected without deleting its cache
+ok 26 - same release with different signature is rejected without deleting its cache
+  ---
+  duration_ms: 1.849189
+  type: 'test'
+  ...
+# Subtest: R16 affordable specialist renews at expiry and adds a different role
+ok 27 - R16 affordable specialist renews at expiry and adds a different role
+  ---
+  duration_ms: 72.242847
+  type: 'test'
+  ...
+# Subtest: R16 a cash-starved club retains unexpired terms and releases unaffordable expiry
+ok 28 - R16 a cash-starved club retains unexpired terms and releases unaffordable expiry
+  ---
+  duration_ms: 10.042427
+  type: 'test'
+  ...
+# Subtest: R16 retiring specialist is not renewed or returned to the free market
+ok 29 - R16 retiring specialist is not renewed or returned to the free market
+  ---
+  duration_ms: 7.480951
+  type: 'test'
+  ...
+# Subtest: R16 renewed terms are compatible with existing market schema and codec
+ok 30 - R16 renewed terms are compatible with existing market schema and codec
+  ---
+  duration_ms: 7182.581737
+  type: 'test'
+  ...
+# Subtest: demo edition and permanent products survive new VM; consumables not exported
+ok 31 - demo edition and permanent products survive new VM; consumables not exported
+  ---
+  duration_ms: 109.368844
+  type: 'test'
+  ...
+# Subtest: economic policy defaults to original, caps delegated expenses and survives codec
+ok 32 - economic policy defaults to original, caps delegated expenses and survives codec
+  ---
+  duration_ms: 9983.732729
+  type: 'test'
+  ...
+# Subtest: changing economy and protected reserve saves without pressing mandate button
+ok 33 - changing economy and protected reserve saves without pressing mandate button
+  ---
+  duration_ms: 8175.008577
+  type: 'test'
+  ...
+# Subtest: offline and expired token never reach transport
+ok 34 - offline and expired token never reach transport
+  ---
+  duration_ms: 44.515298
+  type: 'test'
+  ...
+# Subtest: 401 clears active session
+ok 35 - 401 clears active session
+  ---
+  duration_ms: 6.143682
+  type: 'test'
+  ...
+# Subtest: backoff HTTP 429
+ok 36 - backoff HTTP 429
+  ---
+  duration_ms: 3.472919
+  type: 'test'
+  ...
+# Subtest: backoff HTTP 503
+ok 37 - backoff HTTP 503
+  ---
+  duration_ms: 1.935545
+  type: 'test'
+  ...
+# Subtest: backoff HTTP 403
+ok 38 - backoff HTTP 403
+  ---
+  duration_ms: 3.675458
+  type: 'test'
+  ...
+# Subtest: incomplete listing rejected
+ok 39 - incomplete listing rejected
+  ---
+  duration_ms: 2.891553
+  type: 'test'
+  ...
+# Subtest: malformed metadata rejected
+ok 40 - malformed metadata rejected
+  ---
+  duration_ms: 1.899429
+  type: 'test'
+  ...
+# Subtest: OAuth missing required scope rejects before Drive request
+ok 41 - OAuth missing required scope rejects before Drive request
+  ---
+  duration_ms: 2.080766
+  type: 'test'
+  ...
+# Subtest: R16 archive suite includes cloud, offline, Master; strict unit retains historical migrations
+ok 42 - R16 archive suite includes cloud, offline, Master; strict unit retains historical migrations
+  ---
+  duration_ms: 1.219411
+  type: 'test'
+  ...
+# Subtest: R16 first steps and saving/help manual lessons are translated without mutating source text
+ok 43 - R16 first steps and saving/help manual lessons are translated without mutating source text
+  ---
+  duration_ms: 36.215543
+  type: 'test'
+  ...
+# Subtest: R16 current docs distinguish export from suspended activation and restoration
+ok 44 - R16 current docs distinguish export from suspended activation and restoration
+  ---
+  duration_ms: 6.900106
+  type: 'test'
+  ...
+# Subtest: expanded universe scope matches every actual division, without changing economy policies
+ok 45 - expanded universe scope matches every actual division, without changing economy policies
+  ---
+  duration_ms: 9960.580513
+  type: 'test'
+  ...
+# Subtest: paid transfers use buyer association and division, exclude loans and invalid prices
+ok 46 - paid transfers use buyer association and division, exclude loans and invalid prices
+  ---
+  duration_ms: 27.928692
+  type: 'test'
+  ...
+# Subtest: upgraded midseason rows do not pollute transaction trend; legacy complete observations survive
+ok 47 - upgraded midseason rows do not pollute transaction trend; legacy complete observations survive
+  ---
+  duration_ms: 24.956133
+  type: 'test'
+  ...
+# Subtest: financial and age samples distinguish unavailable from zero, include recovery debt and user club
+ok 48 - financial and age samples distinguish unavailable from zero, include recovery debt and user club
+  ---
+  duration_ms: 13.400951
+  type: 'test'
+  ...
+# Subtest: legacy universe only exposes present association/division pairs; missing periods stay missing
+ok 49 - legacy universe only exposes present association/division pairs; missing periods stay missing
+  ---
+  duration_ms: 27.940294
+  type: 'test'
+  ...
+# Subtest: actual UI filter handles new association and sixth division; rejects unavailable division
+ok 50 - actual UI filter handles new association and sixth division; rejects unavailable division
+  ---
+  duration_ms: 34.231594
+  type: 'test'
+  ...
+1..50
+# tests 50
+# suites 0
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26522.712556

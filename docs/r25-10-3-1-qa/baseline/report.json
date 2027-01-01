@@ -1,0 +1,45 @@
+{
+  "release": "R25.10.2 baseline",
+  "status": "PASS",
+  "checks": [],
+  "layout": [
+    {
+      "kind": "standings",
+      "width": 732,
+      "height": 292,
+      "clientHeight": 228,
+      "scrollHeight": 228,
+      "minGap": -127.109375,
+      "tableGap": 0,
+      "tableToFollowingHeading": -127.109375,
+      "display": "grid",
+      "gridRows": "44px 39.8281px 22.9531px 25.2656px 22.9531px 33px",
+      "overflow": "auto",
+      "tableHeight": 174.9375,
+      "wrapperHeight": 174.9375
+    },
+    {
+      "kind": "squad",
+      "width": 732,
+      "height": 292,
+      "clientHeight": 228,
+      "scrollHeight": 303,
+      "minGap": 8,
+      "tableGap": null,
+      "tableToFollowingHeading": null,
+      "display": "grid",
+      "gridRows": "44px 30.9375px 57px 57px 57px 17.2656px",
+      "overflow": "auto",
+      "tableHeight": null,
+      "wrapperHeight": null
+    }
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, local assets injected, CSP removed, network blocked.",
+    "Stability, Drive and cloud-save scripts excluded; no HTTP/PWA/device claim.",
+    "Geometry is not a usability, accessibility conformance or long-career benchmark.",
+    "Checks home modal overflow, scroll reachability, custom selectors, real founding and automatic activation."
+  ],
+  "browser": "144.0.7559.96"
+}

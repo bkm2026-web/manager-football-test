@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: R16 affordable specialist renews at expiry and adds a different role
+ok 1 - R16 affordable specialist renews at expiry and adds a different role
+  ---
+  duration_ms: 72.209328
+  type: 'test'
+  ...
+# Subtest: R16 a cash-starved club retains unexpired terms and releases unaffordable expiry
+ok 2 - R16 a cash-starved club retains unexpired terms and releases unaffordable expiry
+  ---
+  duration_ms: 9.889343
+  type: 'test'
+  ...
+# Subtest: R16 retiring specialist is not renewed or returned to the free market
+ok 3 - R16 retiring specialist is not renewed or returned to the free market
+  ---
+  duration_ms: 9.904319
+  type: 'test'
+  ...
+# Subtest: R16 renewed terms are compatible with existing market schema and codec
+ok 4 - R16 renewed terms are compatible with existing market schema and codec
+  ---
+  duration_ms: 9713.888789
+  type: 'test'
+  ...
+# Subtest: R16 archive suite includes cloud, offline, Master; strict unit retains historical migrations
+ok 5 - R16 archive suite includes cloud, offline, Master; strict unit retains historical migrations
+  ---
+  duration_ms: 2.485382
+  type: 'test'
+  ...
+# Subtest: R16 first steps and saving/help manual lessons are translated without mutating source text
+ok 6 - R16 first steps and saving/help manual lessons are translated without mutating source text
+  ---
+  duration_ms: 14.053614
+  type: 'test'
+  ...
+# Subtest: R16 current docs distinguish export from suspended activation and restoration
+ok 7 - R16 current docs distinguish export from suspended activation and restoration
+  ---
+  duration_ms: 1.150564
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9988.347529

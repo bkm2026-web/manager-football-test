@@ -1,0 +1,5123 @@
+{
+  "status": "PASS",
+  "checks": [
+    "en 640x280 mobile-compact: tested theme/layout matrix",
+    "en 732x292 mobile-compact: tested theme/layout matrix",
+    "en 844x390 mobile-extended: tested theme/layout matrix",
+    "en 932x430 mobile-extended: tested theme/layout matrix",
+    "en 1024x600 tablet: tested theme/layout matrix",
+    "en 1280x800 tablet: tested theme/layout matrix"
+  ],
+  "geometry": [
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 640,
+        "bottom": 280,
+        "width": 640,
+        "height": 237,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 215.078125,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 215.078125,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 215.078125,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 640,
+        "bottom": 280,
+        "width": 640,
+        "height": 237,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 215.078125,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 215.078125,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 215.078125,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 640,
+        "bottom": 280,
+        "width": 640,
+        "height": 237,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 215.078125,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 215.078125,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 215.078125,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 640,
+        "bottom": 280,
+        "width": 640,
+        "height": 237,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 215.078125,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 215.078125,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 215.078125,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 640,
+        "bottom": 280,
+        "width": 640,
+        "height": 237,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 215.078125,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 215.078125,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 215.078125,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 640,
+        "bottom": 280,
+        "width": 640,
+        "height": 237,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 59.5625,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 214.4375,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 59.5625,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 214.4375,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 59.5625,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 214.4375,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 640,
+        "bottom": 280,
+        "width": 640,
+        "height": 237,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 215.078125,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 215.078125,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 215.078125,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 640,
+        "bottom": 280,
+        "width": 640,
+        "height": 237,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "home",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 214.765625,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 214.765625,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 214.765625,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "table",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 214.765625,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "club",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 214.765625,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 214.765625,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "match",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 214.765625,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        640,
+        280
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "messages",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 632,
+        "bottom": 274,
+        "width": 578,
+        "height": 214.765625,
+        "viewportWidth": 640,
+        "viewportHeight": 280,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 732,
+        "bottom": 292,
+        "width": 732,
+        "height": 249,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 732,
+        "bottom": 292,
+        "width": 732,
+        "height": 249,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 732,
+        "bottom": 292,
+        "width": 732,
+        "height": 249,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 732,
+        "bottom": 292,
+        "width": 732,
+        "height": 249,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 732,
+        "bottom": 292,
+        "width": 732,
+        "height": 249,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 732,
+        "bottom": 292,
+        "width": 732,
+        "height": 249,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 59.5625,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 59.5625,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 59.5625,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 732,
+        "bottom": 292,
+        "width": 732,
+        "height": 249,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 732,
+        "bottom": 292,
+        "width": 732,
+        "height": 249,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "home",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "table",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "club",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "match",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-compact",
+      "touch": true,
+      "viewport": [
+        732,
+        292
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "messages",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 670,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 844,
+        "bottom": 390,
+        "width": 844,
+        "height": 347,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 844,
+        "bottom": 390,
+        "width": 844,
+        "height": 347,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 844,
+        "bottom": 390,
+        "width": 844,
+        "height": 347,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 844,
+        "bottom": 390,
+        "width": 844,
+        "height": 347,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 844,
+        "bottom": 390,
+        "width": 844,
+        "height": 347,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 844,
+        "bottom": 390,
+        "width": 844,
+        "height": 347,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 59.5625,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 324.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 59.5625,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 324.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 59.5625,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 324.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 844,
+        "bottom": 390,
+        "width": 844,
+        "height": 347,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 844,
+        "bottom": 390,
+        "width": 844,
+        "height": 347,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "home",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 324.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 324.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 324.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "table",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 324.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "club",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 324.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 324.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "match",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 324.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "messages",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 836,
+        "bottom": 384,
+        "width": 782,
+        "height": 324.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 932,
+        "bottom": 430,
+        "width": 932,
+        "height": 387,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 365.078125,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 365.078125,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 365.078125,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 932,
+        "bottom": 430,
+        "width": 932,
+        "height": 387,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 365.078125,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 365.078125,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 365.078125,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 932,
+        "bottom": 430,
+        "width": 932,
+        "height": 387,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 365.078125,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 365.078125,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 365.078125,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 932,
+        "bottom": 430,
+        "width": 932,
+        "height": 387,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 365.078125,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 365.078125,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 365.078125,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 932,
+        "bottom": 430,
+        "width": 932,
+        "height": 387,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 365.078125,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 365.078125,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 365.078125,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 932,
+        "bottom": 430,
+        "width": 932,
+        "height": 387,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 59.5625,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 364.4375,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 59.5625,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 364.4375,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 59.5625,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 364.4375,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 932,
+        "bottom": 430,
+        "width": 932,
+        "height": 387,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 365.078125,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 365.078125,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 58.921875,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 365.078125,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 43,
+        "right": 932,
+        "bottom": 430,
+        "width": 932,
+        "height": 387,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "home",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 364.765625,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "squad",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 364.765625,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "market",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 364.765625,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "table",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 364.765625,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "club",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 364.765625,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "finance",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 364.765625,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "match",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 364.765625,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "mobile-extended",
+      "touch": true,
+      "viewport": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "messages",
+      "bounds": {
+        "left": 54,
+        "top": 59.234375,
+        "right": 924,
+        "bottom": 424,
+        "width": 870,
+        "height": 364.765625,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 55,
+        "right": 1024,
+        "bottom": 600,
+        "width": 1024,
+        "height": 545,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "squad",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "market",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "finance",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 55,
+        "right": 1024,
+        "bottom": 600,
+        "width": 1024,
+        "height": 545,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "squad",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "market",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "finance",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 55,
+        "right": 1024,
+        "bottom": 600,
+        "width": 1024,
+        "height": 545,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "squad",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "market",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "finance",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 55,
+        "right": 1024,
+        "bottom": 600,
+        "width": 1024,
+        "height": 545,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "squad",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "market",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "finance",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 55,
+        "right": 1024,
+        "bottom": 600,
+        "width": 1024,
+        "height": 545,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "squad",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "market",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "finance",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 55,
+        "right": 1024,
+        "bottom": 600,
+        "width": 1024,
+        "height": 545,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "squad",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "market",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "finance",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 55,
+        "right": 1024,
+        "bottom": 600,
+        "width": 1024,
+        "height": 545,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "squad",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "market",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "finance",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 55,
+        "right": 1024,
+        "bottom": 600,
+        "width": 1024,
+        "height": 545,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "home",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "squad",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "market",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "table",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "club",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "finance",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "match",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1024,
+        600
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "messages",
+      "bounds": {
+        "left": 158.46875,
+        "top": 78,
+        "right": 1003.53125,
+        "bottom": 590,
+        "width": 845.0625,
+        "height": 512,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 55,
+        "right": 1280,
+        "bottom": 800,
+        "width": 1280,
+        "height": 745,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "squad",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "market",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "classic",
+      "screen": "finance",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 55,
+        "right": 1280,
+        "bottom": 800,
+        "width": 1280,
+        "height": 745,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "squad",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "market",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "modern",
+      "screen": "finance",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 55,
+        "right": 1280,
+        "bottom": 800,
+        "width": 1280,
+        "height": 745,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "squad",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "market",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "mobile",
+      "screen": "finance",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 55,
+        "right": 1280,
+        "bottom": 800,
+        "width": 1280,
+        "height": 745,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "squad",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "market",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "elite",
+      "screen": "finance",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 55,
+        "right": 1280,
+        "bottom": 800,
+        "width": 1280,
+        "height": 745,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "squad",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "market",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "minimal",
+      "screen": "finance",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 55,
+        "right": 1280,
+        "bottom": 800,
+        "width": 1280,
+        "height": 745,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "squad",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "market",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "retro",
+      "screen": "finance",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 55,
+        "right": 1280,
+        "bottom": 800,
+        "width": 1280,
+        "height": 745,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "squad",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "market",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "stadium",
+      "screen": "finance",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "start",
+      "bounds": {
+        "left": 0,
+        "top": 55,
+        "right": 1280,
+        "bottom": 800,
+        "width": 1280,
+        "height": 745,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "home",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "squad",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "market",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "table",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "club",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "finance",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "match",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "device": "tablet",
+      "touch": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "lang": "en",
+      "theme": "compact",
+      "screen": "messages",
+      "bounds": {
+        "left": 163.59375,
+        "top": 78,
+        "right": 1254.40625,
+        "bottom": 790,
+        "width": 1090.8125,
+        "height": 712,
+        "viewportWidth": 1280,
+        "viewportHeight": 800,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    }
+  ],
+  "interaction": [],
+  "errors": [],
+  "limits": "Local runtime injection, synthetic storage, Chromium mouse and touch emulation. No HTTP, real PWA installation or physical hardware.",
+  "browser": "144.0.7559.96"
+}

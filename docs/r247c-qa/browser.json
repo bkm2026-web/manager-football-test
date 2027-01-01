@@ -1,0 +1,20 @@
+{
+  "browser": "Chromium, injected runtime assets; Node parity plus actual DOM clicks",
+  "checks": [
+    "Default founding remains Standard Basic",
+    "Experimental edition explicitly selected, five tabs unchanged",
+    "Club financial forecast in actual browser; 390px layout",
+    "Rule-version downgrade warning, opt-in compression and write failure protection",
+    "Exact Node/browser parity for calibrated kickoff, compact local state",
+    "Resume minute 15 and advance once to 30 without altering old slot",
+    "Portable export retains new rules; reverting storage is not a rules downgrade",
+    "New-edition restore into independent compact slot",
+    "Restart preserves rules edition and exact founding",
+    "RO edition and compatibility warning, preferences do not rewrite careers"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ]
+}

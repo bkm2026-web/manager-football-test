@@ -1,0 +1,114 @@
+#!/usr/bin/env bash
+# STAB-01 — opțional: scoate din arborele curent dovezile QA pe care nu le folosește
+# niciun test, script sau workflow (~207 MB). Rămân în istoricul git; recuperare:
+#   git checkout <commit-dinainte> -- docs/<folder>
+# Rulează din rădăcina repo-ului, pe branch-ul Test. Nu face commit singur.
+set -euo pipefail
+[ -f AGENTS.md ] && [ -d docs ] || { echo "Rulează din rădăcina repo-ului."; exit 1; }
+dirs=(
+  docs/r25-10-22-qa
+  docs/r25-10-21-qa
+  docs/r25-10-19-qa
+  docs/r20c1-qa
+  docs/r25-10-20-qa
+  docs/r25-10-16-qa
+  docs/r20b-qa
+  docs/r25-10-26-qa
+  docs/r25-10-25-qa
+  docs/r24-12-qa
+  docs/r25-10-14-qa
+  docs/r25-10-3-1-qa
+  docs/r25-10-18-qa
+  docs/r25-10-30-qa
+  docs/r25-10-7-qa
+  docs/r25-10-8-qa
+  docs/r24-13-1-qa
+  docs/r25-10-28-qa
+  docs/r24-11-4-qa
+  docs/r25-10-9-qa
+  docs/r25-10-36-qa
+  docs/r25-10-4-2-qa
+  docs/r25-9-qa
+  docs/r24-13-2-qa
+  docs/r25-10-2-qa
+  docs/r24-11-2-qa
+  docs/r24-13-qa
+  docs/r25-10-6-qa
+  docs/r25-10-29-qa
+  docs/r25-10-4-1-qa
+  docs/r25-5-qa
+  docs/r25-7-qa
+  docs/r161-qa
+  docs/r25-10-15-qa
+  docs/r25-10-1-qa
+  docs/r25-10-11-qa
+  docs/r25-10-4-qa
+  docs/r25-2-qa
+  docs/r25-4-qa
+  docs/r25-10-qa
+  docs/r25-6-qa
+  docs/r2482-qa
+  docs/r24-11-qa
+  docs/r236-qa
+  docs/r25-10-35-qa
+  docs/r2351-qa
+  docs/r25-3-qa
+  docs/r24-11-1-qa
+  docs/r235-qa
+  docs/r25-8-qa
+  docs/r18-qa
+  docs/r24103-qa
+  docs/r25-10-10-qa
+  docs/r25-10-34-qa
+  docs/r2361-qa
+  docs/r24102-qa
+  docs/r25-1-qa
+  docs/r249-qa
+  docs/r162-qa
+  docs/r233-qa
+  docs/r24104-qa
+  docs/r234-qa
+  docs/r25-10-13-qa
+  docs/r24101-qa
+  docs/r2413-qa
+  docs/r241081-qa
+  docs/r248-qa
+  docs/r243b-qa
+  docs/r25-10-12-qa
+  docs/r245-qa
+  docs/r247c-qa
+  docs/r164-qa
+  docs/r2412-qa
+  docs/r24106-qa
+  docs/r24105-qa
+  docs/r163-qa
+  docs/r244-qa
+  docs/r247d-qa
+  docs/r2483-qa
+  docs/r246-qa
+  docs/r24108-qa
+  docs/r247-qa
+  docs/r247b-qa
+  docs/r2411-qa
+  docs/r237-qa
+  docs/r243a-qa
+  docs/r242b-qa
+  docs/r247d3-qa
+  docs/r247d2-qa
+  docs/r241-qa
+  docs/r231-qa
+  docs/r247d4-qa
+  docs/r16-qa
+  docs/r24-11-3-qa
+  docs/r242a-qa
+  docs/r19-qa
+  docs/r24107-qa
+  docs/r191-qa
+  docs/r24-12-1-qa
+  docs/r23-qa
+)
+removed=0
+for d in "${dirs[@]}"; do
+  if [ -e "$d" ]; then git rm -r -q -- "$d"; removed=$((removed+1)); fi
+done
+echo "Foldere scoase: $removed. Verifică cu: npm test  — apoi fă commit."

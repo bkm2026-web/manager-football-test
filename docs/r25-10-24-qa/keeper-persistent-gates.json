@@ -1,0 +1,48 @@
+[
+  {
+    "phase": "keeper-persistent",
+    "context": 0,
+    "variant": "keeper-micro",
+    "matchesEach": 1354,
+    "checks": {
+      "draw": true,
+      "zero": true,
+      "goals": true,
+      "transition": true,
+      "entries": true,
+      "firstScorerLoss": true,
+      "halfLeaderLoss": true,
+      "cover": true,
+      "margin": true,
+      "short": true,
+      "medium": true,
+      "gkPass": true,
+      "forward": true,
+      "finalShots": true
+    },
+    "pass": true
+  },
+  {
+    "phase": "keeper-persistent",
+    "context": 1,
+    "variant": "keeper-micro",
+    "matchesEach": 350,
+    "checks": {
+      "draw": true,
+      "zero": true,
+      "goals": true,
+      "transition": true,
+      "entries": true,
+      "firstScorerLoss": true,
+      "halfLeaderLoss": true,
+      "cover": true,
+      "margin": true,
+      "short": true,
+      "medium": true,
+      "gkPass": true,
+      "forward": true,
+      "finalShots": true
+    },
+    "pass": true
+  }
+]

@@ -1,0 +1,177 @@
+{
+  "baseRuntimeJsFilesVerified": 35,
+  "annualSaves": [
+    {
+      "season": 1,
+      "sha256": "b26f77b7032bf3aaf7c344f80efaf4516b0a5192d8204938257883cd84c745ff",
+      "identical": true,
+      "commands": 69
+    },
+    {
+      "season": 2,
+      "sha256": "33ddd502b32762c647d2d98e60cd9669770394f13a7ec54a2fcfe958b3c0f126",
+      "identical": true,
+      "commands": 132
+    },
+    {
+      "season": 3,
+      "sha256": "4fe5e7025388f2f6191ca97b5a6bb01d4a451a72e3aa68e4764c003e81415158",
+      "identical": true,
+      "commands": 191
+    },
+    {
+      "season": 4,
+      "sha256": "7dd0687c2dd30950bd7d08e9ee21b7689ddcd82b8d59ede6b30347b3d4e0a408",
+      "identical": true,
+      "commands": 254
+    },
+    {
+      "season": 5,
+      "sha256": "398685f1224910c7b978ae00bf226b5666f0acec2b8d35eaf046f26655976cab",
+      "identical": true,
+      "commands": 313
+    },
+    {
+      "season": 6,
+      "sha256": "95fec66bf1ddd3a65bf2d5a9186488f931f8cc7550a90bb865fae4106e811a71",
+      "identical": true,
+      "commands": 372
+    },
+    {
+      "season": 7,
+      "sha256": "fe999ab7ebc6286dca477bc4f0591e3c045080963cebae4f2997da0677d59f3f",
+      "identical": true,
+      "commands": 431
+    },
+    {
+      "season": 8,
+      "sha256": "6de04786e62e57a24ab941c5c7ec44a1b482eea63c54e1219133bb2831f10185",
+      "identical": true,
+      "commands": 498
+    },
+    {
+      "season": 9,
+      "sha256": "2986fe7fe4c6bcb8a6074eca2af93da113bfdd0df21ceebc8f2261df50c9ebf2",
+      "identical": true,
+      "commands": 565
+    },
+    {
+      "season": 10,
+      "sha256": "67c45749d657f818c5584eadc70f6a064b996ae79c3c6e3d67d9820b1aad7f0e",
+      "identical": true,
+      "commands": 624
+    },
+    {
+      "season": 11,
+      "sha256": "da3cb97e63d755db1759dbda7bea12e1c8ca2da5cf50bf65d5887beab89c982c",
+      "identical": true,
+      "commands": 691
+    },
+    {
+      "season": 12,
+      "sha256": "a32e7771ed1cd3911797537ce7467caf8345936cd721467605721686c0b8f7c2",
+      "identical": true,
+      "commands": 750
+    },
+    {
+      "season": 13,
+      "sha256": "065c40c1ec7aaa05cb170079e8b8831b537738fbe80694ae6cf04857217ca076",
+      "identical": true,
+      "commands": 809
+    },
+    {
+      "season": 14,
+      "sha256": "b4455c4841e6d3e8e08463781c5213c7f751fe0273d8fb0de147dc570fa9a70e",
+      "identical": true,
+      "commands": 868
+    },
+    {
+      "season": 15,
+      "sha256": "43522227b23fcff2479b61e1bc26bf51d2be0c45867324f07061ba9446229723",
+      "identical": true,
+      "commands": 927
+    },
+    {
+      "season": 16,
+      "sha256": "5def85bedd6520b4ba02261e49b6414befc9bb2811966ed08f667814a93f49d8",
+      "identical": true,
+      "commands": 986
+    },
+    {
+      "season": 17,
+      "sha256": "b6db8b1a83a100af34550f0d6e38f2e847da28d696f9c1ffd29c9a6763154a8f",
+      "identical": true,
+      "commands": 1045
+    },
+    {
+      "season": 18,
+      "sha256": "b3095a260463787755759c3333a0164c42b1171de86a12ea959f24343dd7b0d4",
+      "identical": true,
+      "commands": 1104
+    },
+    {
+      "season": 19,
+      "sha256": "a0313fa4f9a45737ec729f863bc9f58b1abd574f009262211030bc41dd425e10",
+      "identical": true,
+      "commands": 1167
+    },
+    {
+      "season": 20,
+      "sha256": "283ef07f2f35aad24265caf0175d7f65fbd590f83fcd1e46578e37d359df7b5e",
+      "identical": true,
+      "commands": 1226
+    }
+  ],
+  "snapshots": [
+    {
+      "name": "AND-1.compact.json",
+      "sha256": "c53c69a3a61440e2fde26b073310c1172047a333bf545f19b06cd570d7a238ee",
+      "identical": true
+    },
+    {
+      "name": "AND-1.json",
+      "sha256": "b26f77b7032bf3aaf7c344f80efaf4516b0a5192d8204938257883cd84c745ff",
+      "identical": true
+    },
+    {
+      "name": "AND-10.compact.json",
+      "sha256": "1448943173480fafd145696384c33ad619703d6788d66cb1f3e417285febc327",
+      "identical": true
+    },
+    {
+      "name": "AND-10.json",
+      "sha256": "67c45749d657f818c5584eadc70f6a064b996ae79c3c6e3d67d9820b1aad7f0e",
+      "identical": true
+    },
+    {
+      "name": "AND-15.compact.json",
+      "sha256": "02af2bd77e84853edc02cd71e9954baedf7ddefab2ffe3d73f6520d8ab2ca909",
+      "identical": true
+    },
+    {
+      "name": "AND-15.json",
+      "sha256": "43522227b23fcff2479b61e1bc26bf51d2be0c45867324f07061ba9446229723",
+      "identical": true
+    },
+    {
+      "name": "AND-20.compact.json",
+      "sha256": "e15fe5c9061710670f89da2ba08e2888a5a695843512a3187594c7f7c6adba9d",
+      "identical": true
+    },
+    {
+      "name": "AND-20.json",
+      "sha256": "283ef07f2f35aad24265caf0175d7f65fbd590f83fcd1e46578e37d359df7b5e",
+      "identical": true
+    },
+    {
+      "name": "AND-5.compact.json",
+      "sha256": "bd57f5921110a95f5c8cecdc5cedec76e8d17a531d8590a36d6db9b86f6ee70e",
+      "identical": true
+    },
+    {
+      "name": "AND-5.json",
+      "sha256": "398685f1224910c7b978ae00bf226b5666f0acec2b8d35eaf046f26655976cab",
+      "identical": true
+    }
+  ]
+}

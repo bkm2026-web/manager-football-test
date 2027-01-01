@@ -1,0 +1,14 @@
+{
+  "browser": "Chromium, injected runtime assets; actual DOM clicks and computed layout",
+  "checks": [
+    "Financial warning first on dashboard; all individual absences retained in briefing; no browsing writes",
+    "Actual sale click synchronizes registration and first XI; suspension remains and other slots untouched",
+    "Same captain and team-training selection cause no save write",
+    "Eight themes, English desktop, changed storage and corrupt slot reflected in menu without destructive writes"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ]
+}

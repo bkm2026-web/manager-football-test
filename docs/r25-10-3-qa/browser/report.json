@@ -1,0 +1,555 @@
+{
+  "release": "R25.10.3",
+  "status": "PASS",
+  "checks": [
+    "baseline isolated browser close sample",
+    "simulated 5 Mi code-unit quota: standard and three compact 20-season saves; exact portable bytes",
+    "close releases hidden career DOM; slot bytes preserved",
+    "ro: all eight themes, two sizes; exact aggregate, read-only",
+    "en: all eight themes, two sizes; exact aggregate, read-only",
+    "simulated quota rejection preserves all three confirmed saves",
+    "real UI command after reopening mature compact save; other slots unchanged"
+  ],
+  "layout": [
+    {
+      "language": "ro",
+      "theme": "classic",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 23,
+      "right": 709,
+      "width": 732,
+      "clientWidth": 686,
+      "scrollWidth": 686,
+      "minRowGap": 511.734375
+    },
+    {
+      "language": "ro",
+      "theme": "modern",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 23,
+      "right": 709,
+      "width": 732,
+      "clientWidth": 686,
+      "scrollWidth": 686,
+      "minRowGap": 511.734375
+    },
+    {
+      "language": "ro",
+      "theme": "mobile",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 23,
+      "right": 709,
+      "width": 732,
+      "clientWidth": 686,
+      "scrollWidth": 686,
+      "minRowGap": 511.734375
+    },
+    {
+      "language": "ro",
+      "theme": "elite",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 23,
+      "right": 709,
+      "width": 732,
+      "clientWidth": 686,
+      "scrollWidth": 686,
+      "minRowGap": 511.734375
+    },
+    {
+      "language": "ro",
+      "theme": "minimal",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 23,
+      "right": 709,
+      "width": 732,
+      "clientWidth": 686,
+      "scrollWidth": 686,
+      "minRowGap": 511.734375
+    },
+    {
+      "language": "ro",
+      "theme": "retro",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 23,
+      "right": 709,
+      "width": 732,
+      "clientWidth": 686,
+      "scrollWidth": 686,
+      "minRowGap": 443.40625
+    },
+    {
+      "language": "ro",
+      "theme": "stadium",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 23,
+      "right": 709,
+      "width": 732,
+      "clientWidth": 686,
+      "scrollWidth": 686,
+      "minRowGap": 511.734375
+    },
+    {
+      "language": "ro",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 23,
+      "right": 709,
+      "width": 732,
+      "clientWidth": 686,
+      "scrollWidth": 686,
+      "minRowGap": 511.734375
+    },
+    {
+      "language": "ro",
+      "theme": "classic",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 256,
+      "right": 1110,
+      "width": 1366,
+      "clientWidth": 854,
+      "scrollWidth": 854,
+      "minRowGap": 679.734375
+    },
+    {
+      "language": "ro",
+      "theme": "modern",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 256,
+      "right": 1110,
+      "width": 1366,
+      "clientWidth": 854,
+      "scrollWidth": 854,
+      "minRowGap": 679.734375
+    },
+    {
+      "language": "ro",
+      "theme": "mobile",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 256,
+      "right": 1110,
+      "width": 1366,
+      "clientWidth": 854,
+      "scrollWidth": 854,
+      "minRowGap": 679.734375
+    },
+    {
+      "language": "ro",
+      "theme": "elite",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 256,
+      "right": 1110,
+      "width": 1366,
+      "clientWidth": 854,
+      "scrollWidth": 854,
+      "minRowGap": 679.734375
+    },
+    {
+      "language": "ro",
+      "theme": "minimal",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 256,
+      "right": 1110,
+      "width": 1366,
+      "clientWidth": 854,
+      "scrollWidth": 854,
+      "minRowGap": 679.734375
+    },
+    {
+      "language": "ro",
+      "theme": "retro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 256,
+      "right": 1110,
+      "width": 1366,
+      "clientWidth": 854,
+      "scrollWidth": 854,
+      "minRowGap": 611.40625
+    },
+    {
+      "language": "ro",
+      "theme": "stadium",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 256,
+      "right": 1110,
+      "width": 1366,
+      "clientWidth": 854,
+      "scrollWidth": 854,
+      "minRowGap": 679.734375
+    },
+    {
+      "language": "ro",
+      "theme": "compact",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 256,
+      "right": 1110,
+      "width": 1366,
+      "clientWidth": 854,
+      "scrollWidth": 854,
+      "minRowGap": 679.734375
+    },
+    {
+      "language": "en",
+      "theme": "classic",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 23,
+      "right": 709,
+      "width": 732,
+      "clientWidth": 686,
+      "scrollWidth": 686,
+      "minRowGap": 508.28125
+    },
+    {
+      "language": "en",
+      "theme": "modern",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 23,
+      "right": 709,
+      "width": 732,
+      "clientWidth": 686,
+      "scrollWidth": 686,
+      "minRowGap": 508.28125
+    },
+    {
+      "language": "en",
+      "theme": "mobile",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 23,
+      "right": 709,
+      "width": 732,
+      "clientWidth": 686,
+      "scrollWidth": 686,
+      "minRowGap": 508.28125
+    },
+    {
+      "language": "en",
+      "theme": "elite",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 23,
+      "right": 709,
+      "width": 732,
+      "clientWidth": 686,
+      "scrollWidth": 686,
+      "minRowGap": 508.28125
+    },
+    {
+      "language": "en",
+      "theme": "minimal",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 23,
+      "right": 709,
+      "width": 732,
+      "clientWidth": 686,
+      "scrollWidth": 686,
+      "minRowGap": 508.28125
+    },
+    {
+      "language": "en",
+      "theme": "retro",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 23,
+      "right": 709,
+      "width": 732,
+      "clientWidth": 686,
+      "scrollWidth": 686,
+      "minRowGap": 443.40625
+    },
+    {
+      "language": "en",
+      "theme": "stadium",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 23,
+      "right": 709,
+      "width": 732,
+      "clientWidth": 686,
+      "scrollWidth": 686,
+      "minRowGap": 508.28125
+    },
+    {
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 23,
+      "right": 709,
+      "width": 732,
+      "clientWidth": 686,
+      "scrollWidth": 686,
+      "minRowGap": 508.28125
+    },
+    {
+      "language": "en",
+      "theme": "classic",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 256,
+      "right": 1110,
+      "width": 1366,
+      "clientWidth": 854,
+      "scrollWidth": 854,
+      "minRowGap": 676.28125
+    },
+    {
+      "language": "en",
+      "theme": "modern",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 256,
+      "right": 1110,
+      "width": 1366,
+      "clientWidth": 854,
+      "scrollWidth": 854,
+      "minRowGap": 676.28125
+    },
+    {
+      "language": "en",
+      "theme": "mobile",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 256,
+      "right": 1110,
+      "width": 1366,
+      "clientWidth": 854,
+      "scrollWidth": 854,
+      "minRowGap": 676.28125
+    },
+    {
+      "language": "en",
+      "theme": "elite",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 256,
+      "right": 1110,
+      "width": 1366,
+      "clientWidth": 854,
+      "scrollWidth": 854,
+      "minRowGap": 676.28125
+    },
+    {
+      "language": "en",
+      "theme": "minimal",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 256,
+      "right": 1110,
+      "width": 1366,
+      "clientWidth": 854,
+      "scrollWidth": 854,
+      "minRowGap": 676.28125
+    },
+    {
+      "language": "en",
+      "theme": "retro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 256,
+      "right": 1110,
+      "width": 1366,
+      "clientWidth": 854,
+      "scrollWidth": 854,
+      "minRowGap": 611.40625
+    },
+    {
+      "language": "en",
+      "theme": "stadium",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 256,
+      "right": 1110,
+      "width": 1366,
+      "clientWidth": 854,
+      "scrollWidth": 854,
+      "minRowGap": 676.28125
+    },
+    {
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 256,
+      "right": 1110,
+      "width": 1366,
+      "clientWidth": 854,
+      "scrollWidth": 854,
+      "minRowGap": 676.28125
+    }
+  ],
+  "pageErrors": [],
+  "memory": [
+    {
+      "label": "baseline menu",
+      "usedSize": 5797608,
+      "totalSize": 6881280,
+      "documents": 2,
+      "nodes": 894,
+      "panelNodes": 0
+    },
+    {
+      "label": "baseline open",
+      "usedSize": 9756660,
+      "totalSize": 10072064,
+      "documents": 2,
+      "nodes": 1006,
+      "panelNodes": 66
+    },
+    {
+      "label": "baseline closed",
+      "usedSize": 8742596,
+      "totalSize": 9523200,
+      "documents": 2,
+      "nodes": 1006,
+      "panelNodes": 66
+    },
+    {
+      "label": "candidate menu",
+      "usedSize": 6880616,
+      "totalSize": 8478720,
+      "documents": 2,
+      "nodes": 894,
+      "panelNodes": 0
+    },
+    {
+      "label": "candidate open",
+      "usedSize": 10845184,
+      "totalSize": 11665408,
+      "documents": 2,
+      "nodes": 1031,
+      "panelNodes": 81
+    },
+    {
+      "label": "candidate closed",
+      "usedSize": 6630108,
+      "totalSize": 7708672,
+      "documents": 2,
+      "nodes": 1017,
+      "panelNodes": 0
+    }
+  ],
+  "limits": [
+    "Headless desktop Chromium, local resources injected, network blocked, no service worker, actual quota, physical device or Drive account.",
+    "JS heap after forced garbage collection is diagnostic, not total browser/device memory.",
+    "Synthetic shared storage quota: 5 Mi UTF-16 code units, including keys; not a claim of browser capacity."
+  ],
+  "browser": "144.0.7559.96",
+  "standardQuota": {
+    "results": [
+      "ok",
+      "ok",
+      "QuotaExceededError"
+    ],
+    "keys": [
+      1963904,
+      1963904,
+      0
+    ],
+    "standardUnits": 1963904,
+    "compactUnits": 1072771,
+    "season": 21
+  },
+  "compactQuota": {
+    "results": [
+      "ok",
+      "ok",
+      "ok"
+    ],
+    "keys": [
+      1072771,
+      1072771,
+      1072771
+    ],
+    "standardUnits": 1963904,
+    "compactUnits": 1072771,
+    "season": 21
+  },
+  "quotaFailure": {
+    "error": "QuotaExceededError",
+    "intact": true,
+    "filled": 15
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "baseArchiveSha256": "48106f1d664358538bd545f82121bf7ec6549345f23f9da7af849bca0cf4353d",
+  "protectedIdenticalSha256": {
+    "js/r23-career.js": "c616423382004e8c6081289ca7969eb53e9041b13f6a2082608cdc3353676c6d",
+    "js/r23-match.js": "bc5d16f347cffce6f18c74510319677a6b7ad6ba852b82eaf6d0d68301f41e07",
+    "js/r23-catalog.js": "044619deda60febe58f06cce515915bcfda2cefcac771502ee9fba36c14b751e",
+    "js/r23-slots.js": "296bc74623a9db92de91a12273cd935e08260684259bc565443fc24ced8a86e1",
+    "js/engine.js": "53cd9d639a3bde28c4b920513f4f8a90aa06ef6cd5542ee761fae585b87c658b",
+    "src/engine/save-codec.js": "80babf213dc51eaafc6c3b0520fdbc4993401e98041f176cef6e37ec0eee6e0b",
+    "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
+    "js/cloud-save.js": "c41d85e14da35c4e501457d6667df2de0880c796f0441dcfd76d3d1795b971a7",
+    "js/stability.js": "964e903a84e6eb899df2deeae6ae86512ba1665315d97506b77fe21fd4f7e358",
+    "index1.0.html": "7e8d418cb7c0428c98e22aeb7aa1085811cb0c7f8e8cf1fb7d8cef7efaa66521",
+    "CNAME": "d9c9360ff874a481a18a843d9e0df165e246ab658b8588ff723c704d9232de2b"
+  },
+  "architectureDocumentsExact": 6,
+  "saveSchemaChanged": false
+}

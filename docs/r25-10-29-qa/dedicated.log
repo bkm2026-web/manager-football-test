@@ -1,0 +1,41 @@
+TAP version 13
+# { divisions: 174, projections: 171, participants: 3 }
+# {
+#   cups: [ 'national', 'elite', 'super', 'world' ],
+#   recorded: 22,
+#   qualifierSources: 6
+# }
+# { foreignReplayDivisions: 19 }
+# Subtest: Competition Center: active senior and U20 standings exactly recomputed from all recorded matches; future scores not disclosed
+ok 1 - Competition Center: active senior and U20 standings exactly recomputed from all recorded matches; future scores not disclosed
+  ---
+  duration_ms: 3292.839149
+  type: 'test'
+  ...
+# Subtest: Competition Center: every current catalog division, actual synchronized foreign round scores and no invented domestic inactive score
+ok 2 - Competition Center: every current catalog division, actual synchronized foreign round scores and no invented domestic inactive score
+  ---
+  duration_ms: 513.129968
+  type: 'test'
+  ...
+# Subtest: Competition Center: full national and international cup draws, rounds and archived qualifier sources, distinct competition IDs
+ok 3 - Competition Center: full national and international cup draws, rounds and archived qualifier sources, distinct competition IDs
+  ---
+  duration_ms: 36.467206
+  type: 'test'
+  ...
+# Subtest: Competition Center: foreign archive deterministic replay only when complete standings agree, U20 historical rounds persisted, senior archive scores not fabricated
+ok 4 - Competition Center: foreign archive deterministic replay only when complete standings agree, U20 historical rounds persisted, senior archive scores not fabricated
+  ---
+  duration_ms: 89.591592
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4041.753576

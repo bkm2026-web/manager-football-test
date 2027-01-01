@@ -1,0 +1,6 @@
+PASS Explicit activation, no cash or RNG change
+PASS Real stadium and coach orders, two queues, cash deducted once, early completion disabled
+PASS Real calendar advancement, both completions and youth coaching priority; no second payment
+PASS Three screen sizes, project/staff/facility geometry and no save writes
+PASS en: all eight themes at 732x292 and 1366x768; no save writes
+PASS Close/reopen, club projects and coaching priority retained; no JavaScript errors

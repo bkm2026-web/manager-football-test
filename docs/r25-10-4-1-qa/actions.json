@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Cancel relocated sponsor action leaves exact save bytes",
+    "Confirm relocated sponsor action commits once and stays on selected page",
+    "Relocated Market Budget & rules opens and closes without changing save",
+    "Relocated Market Analysis opens and closes without changing save",
+    "Starting XI opens original tactics tool from new left menu"
+  ],
+  "errors": []
+}

@@ -1,0 +1,16 @@
+ro/classic: 64 samples
+ro/modern: 128 samples
+ro/mobile: 192 samples
+ro/elite: 256 samples
+ro/minimal: 320 samples
+ro/retro: 384 samples
+ro/stadium: 448 samples
+ro/compact: 512 samples
+en/classic: 576 samples
+en/modern: 640 samples
+en/mobile: 704 samples
+en/elite: 768 samples
+en/minimal: 832 samples
+en/retro: 896 samples
+en/stadium: 960 samples
+en/compact: 1024 samples

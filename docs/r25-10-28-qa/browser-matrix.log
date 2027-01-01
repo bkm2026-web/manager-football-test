@@ -1,0 +1,16 @@
+PASS ro classic 732x292: 4 compact entry points, menus, targets, cancel/focus, three exact saves
+PASS en classic 844x390: 4 compact entry points, menus, targets, cancel/focus, three exact saves
+PASS ro modern 732x292: 4 compact entry points, menus, targets, cancel/focus, three exact saves
+PASS en modern 844x390: 4 compact entry points, menus, targets, cancel/focus, three exact saves
+PASS ro mobile 732x292: 4 compact entry points, menus, targets, cancel/focus, three exact saves
+PASS en mobile 844x390: 4 compact entry points, menus, targets, cancel/focus, three exact saves
+PASS ro elite 732x292: 4 compact entry points, menus, targets, cancel/focus, three exact saves
+PASS en elite 844x390: 4 compact entry points, menus, targets, cancel/focus, three exact saves
+PASS ro minimal 732x292: 4 compact entry points, menus, targets, cancel/focus, three exact saves
+PASS en minimal 844x390: 4 compact entry points, menus, targets, cancel/focus, three exact saves
+PASS ro retro 732x292: 4 compact entry points, menus, targets, cancel/focus, three exact saves
+PASS en retro 844x390: 4 compact entry points, menus, targets, cancel/focus, three exact saves
+PASS ro stadium 732x292: 4 compact entry points, menus, targets, cancel/focus, three exact saves
+PASS en stadium 844x390: 4 compact entry points, menus, targets, cancel/focus, three exact saves
+PASS ro compact 732x292: 4 compact entry points, menus, targets, cancel/focus, three exact saves
+PASS en compact 844x390: 4 compact entry points, menus, targets, cancel/focus, three exact saves

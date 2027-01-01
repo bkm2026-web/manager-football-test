@@ -1,0 +1,36 @@
+{
+  "base": "MF-Football-World-R23.6.1-Candidat.zip",
+  "modified": [
+    "CHANGELOG.md",
+    "HANDOVER.md",
+    "README.md",
+    "index.html",
+    "manifest.webmanifest",
+    "start.html",
+    "sw.js",
+    "tests/browser.test.mjs",
+    "tests/pwa.test.mjs"
+  ],
+  "added": [
+    "docs/r237-qa/baseline-static.log",
+    "docs/r237-qa/browser-slots.json",
+    "docs/r237-qa/browser-slots.log",
+    "docs/r237-qa/http-smoke.json",
+    "docs/r237-qa/integrity.json",
+    "docs/r237-qa/offline-vm.log",
+    "docs/r237-qa/r23-tests.log",
+    "docs/r237-qa/r236-home-mobile.png",
+    "docs/r237-qa/staging.json",
+    "docs/r237-qa/static.log",
+    "docs/r237-qa/unit-archive-summary.json",
+    "docs/r237-qa/unit-archive.log",
+    "docs/r237-qa/upgrade-r22.json",
+    "docs/r237-qa/upgrade-r2361.json",
+    "docs/r237-release.md",
+    "docs/r237-staging-checklist.md",
+    "scripts/check-r237-upgrade.mjs",
+    "scripts/prepare-r237-staging.mjs",
+    "docs/r237-qa/source-diff.json"
+  ],
+  "removed": []
+}

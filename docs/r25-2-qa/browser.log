@@ -1,0 +1,4 @@
+PASS Explicit activation, 8 youth, attribute read no write, real promotion to senior roster and contract; archive persisted
+PASS Three landscape and desktop layouts; no horizontal clipping or navigation writes
+PASS ro: academy roster in eight themes at 732x292 and 1366x768, persistence unchanged
+PASS en: academy roster in eight themes at 732x292 and 1366x768, persistence unchanged

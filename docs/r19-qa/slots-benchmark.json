@@ -1,0 +1,61 @@
+{
+  "node": "v22.16.0",
+  "fixture": "Identical compact synthetic Canadian career cloned across occupied slots; in-memory localStorage, no IndexedDB or phone",
+  "samplesPerCase": 1,
+  "compactBytes": 11835709,
+  "baselineEngineSha256": "fecf00f8bb711361d452678dea4ecde389b57e8a32a0aa6daf24ac17c808af25",
+  "candidateEngineSha256": "c0be1f84c751874f19dcdd89a151217712cf1511f0ae4e22de2e59fc846416d2",
+  "result": [
+    {
+      "slots": 1,
+      "rows": [
+        {
+          "source": "R18",
+          "ms": 2456.56,
+          "summary20Ms": 1.25,
+          "fingerprint": "21a3f7cbac3b2650c610eac5527eb08cd715c8cc943c307f19db09e337e56215"
+        },
+        {
+          "source": "R19",
+          "ms": 2372.9,
+          "summary20Ms": 1.21,
+          "fingerprint": "21a3f7cbac3b2650c610eac5527eb08cd715c8cc943c307f19db09e337e56215"
+        }
+      ]
+    },
+    {
+      "slots": 3,
+      "rows": [
+        {
+          "source": "R18",
+          "ms": 6087.79,
+          "summary20Ms": 1.11,
+          "fingerprint": "21a3f7cbac3b2650c610eac5527eb08cd715c8cc943c307f19db09e337e56215"
+        },
+        {
+          "source": "R19",
+          "ms": 5453.48,
+          "summary20Ms": 1.01,
+          "fingerprint": "21a3f7cbac3b2650c610eac5527eb08cd715c8cc943c307f19db09e337e56215"
+        }
+      ]
+    },
+    {
+      "slots": 6,
+      "rows": [
+        {
+          "source": "R18",
+          "ms": 11201.49,
+          "summary20Ms": 2.74,
+          "fingerprint": "21a3f7cbac3b2650c610eac5527eb08cd715c8cc943c307f19db09e337e56215"
+        },
+        {
+          "source": "R19",
+          "ms": 10313.04,
+          "summary20Ms": 0.72,
+          "fingerprint": "21a3f7cbac3b2650c610eac5527eb08cd715c8cc943c307f19db09e337e56215"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "Saved career first, all three slot cards and secondary catalog",
+    "Delete confirmation does not delete; Continue opens the exact synthetic career",
+    "Original custom path and cancellation remain available without touching saved slots",
+    "Explicit quick setup preselects only career/difficulty; country required; focus and progress correct",
+    "Back, custom difficulty, founding and RO/EN retain draft; no career created before confirmation",
+    "Real final confirmation creates selected career; first-match guidance and original controls",
+    "All three optional first-match routes lead to real pages",
+    "First match simulated through real control without tutorial; guide strip retires; other slot unchanged"
+  ],
+  "errors": [],
+  "seed": 2917,
+  "viewport": [
+    390,
+    844
+  ],
+  "synthetic": true
+}

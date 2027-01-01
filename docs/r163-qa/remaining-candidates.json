@@ -1,0 +1,739 @@
+[
+  {
+    "text": "FC Ambiția",
+    "dictionary_changes": false,
+    "scenarios": [
+      "club-bilete",
+      "club-cariera",
+      "club-conducere",
+      "club-facilitati",
+      "club-finante",
+      "club-finante-detaliate",
+      "club-home",
+      "club-istoric",
+      "club-patrimoniu",
+      "club-profil-global",
+      "club-provocari",
+      "club-realizari",
+      "club-redresare",
+      "club-responsabilitati",
+      "club-setari",
+      "club-sponsor",
+      "club-staff",
+      "context-help",
+      "ghid-cautare",
+      "ghid-diagnostic",
+      "ghid-home",
+      "ghid-primii-pasi",
+      "ghid-reguli",
+      "joc-afisare",
+      "joc-cont",
+      "joc-despre",
+      "joc-editor",
+      "joc-home",
+      "joc-instrumente-pro",
+      "joc-magazin",
+      "joc-profil-global",
+      "joc-salvari",
+      "liga-1",
+      "liga-2",
+      "liga-3",
+      "liga-4",
+      "liga-cup",
+      "liga-eu",
+      "liga-ext",
+      "liga-home",
+      "liga-national296",
+      "liga-statistici",
+      "liga-world",
+      "live-0",
+      "live-15",
+      "live-analysis",
+      "live-halftime",
+      "live-substitutions",
+      "lot-academie",
+      "lot-antrenament",
+      "lot-contracte",
+      "lot-home",
+      "lot-imprumuturi",
+      "lot-jucatori",
+      "lot-vestiar",
+      "master-club-facilitati",
+      "master-club-finante",
+      "master-club-finante-detaliate",
+      "master-club-redresare",
+      "master-club-responsabilitati",
+      "master-club-staff",
+      "master-liga-world",
+      "master-lot-contracte",
+      "master-piata-oferte",
+      "master-start",
+      "meci-adversar",
+      "meci-analiza",
+      "meci-calendar",
+      "meci-home",
+      "meci-raport",
+      "meci-rezultate",
+      "meci-schimbari",
+      "meci-simulare",
+      "meci-tactica",
+      "mesaje-actiuni",
+      "mesaje-home",
+      "mesaje-istoric",
+      "mesaje-presa",
+      "piata-home",
+      "piata-oferte",
+      "piata-primite",
+      "piata-stiri",
+      "post-match",
+      "tactics-defence",
+      "tactics-plan",
+      "tactics-possession",
+      "tactics-setpieces",
+      "tactics-transition",
+      "tactics-xi"
+    ]
+  },
+  {
+    "text": "MF – Football World\nFC Ambiția | Romania\nSeason 1 · D4\nMatches / wins / promotions / trophies: 0 / 0 / 0 / 0\nCareer\nSelf-reported · Not verified",
+    "dictionary_changes": false,
+    "scenarios": [
+      "club-cariera",
+      "club-istoric"
+    ]
+  },
+  {
+    "text": ", Banca Cetății",
+    "dictionary_changes": false,
+    "scenarios": [
+      "club-sponsor"
+    ]
+  },
+  {
+    "text": "AFC Ciocănești",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-1",
+      "liga-eu",
+      "liga-national296",
+      "liga-world",
+      "master-liga-world"
+    ]
+  },
+  {
+    "text": "ȘIR",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-1",
+      "liga-national296",
+      "liga-world",
+      "master-liga-world"
+    ]
+  },
+  {
+    "text": "FC Șirnea",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-1",
+      "liga-eu",
+      "liga-national296",
+      "liga-world",
+      "master-liga-world"
+    ]
+  },
+  {
+    "text": "PEȘ",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-1",
+      "liga-national296",
+      "liga-world",
+      "master-liga-world"
+    ]
+  },
+  {
+    "text": "FC Peștera",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-1",
+      "liga-national296",
+      "liga-world",
+      "master-liga-world"
+    ]
+  },
+  {
+    "text": "MĂG",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-1",
+      "liga-national296",
+      "liga-world",
+      "master-liga-world"
+    ]
+  },
+  {
+    "text": "FC Măgura",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-1",
+      "liga-national296",
+      "liga-world",
+      "master-liga-world"
+    ]
+  },
+  {
+    "text": "GĂR",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-1",
+      "master-liga-world"
+    ]
+  },
+  {
+    "text": "FC Gărâna",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-1",
+      "master-liga-world"
+    ]
+  },
+  {
+    "text": "SÂN",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-1"
+    ]
+  },
+  {
+    "text": "AFC Sânpetru",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-1"
+    ]
+  },
+  {
+    "text": "FC Poiana Mărului",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-1"
+    ]
+  },
+  {
+    "text": "FC Micloșoara",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-1"
+    ]
+  },
+  {
+    "text": "SCĂ",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-2"
+    ]
+  },
+  {
+    "text": "FC Scărișoara",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-2"
+    ]
+  },
+  {
+    "text": "MÂN",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-2"
+    ]
+  },
+  {
+    "text": "FC Mânăstireni",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-2"
+    ]
+  },
+  {
+    "text": "ROȘ",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-2"
+    ]
+  },
+  {
+    "text": "FC Roșia",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-2"
+    ]
+  },
+  {
+    "text": "SĂC",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-2"
+    ]
+  },
+  {
+    "text": "FC Săcel",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-2"
+    ]
+  },
+  {
+    "text": "FC Nucșoara",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-2"
+    ]
+  },
+  {
+    "text": "FC Rucăr",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-2"
+    ]
+  },
+  {
+    "text": "DÂM",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-2"
+    ]
+  },
+  {
+    "text": "FC Dâmbovicioara",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-2"
+    ]
+  },
+  {
+    "text": "FC Moldovița",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-3"
+    ]
+  },
+  {
+    "text": "FC Pojorâta",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-3"
+    ]
+  },
+  {
+    "text": "FC Sfântu Gheorghe",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-3",
+      "liga-cup"
+    ]
+  },
+  {
+    "text": "FC Crișan",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-3"
+    ]
+  },
+  {
+    "text": "FC Dunavățu de Jos",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-3"
+    ]
+  },
+  {
+    "text": "SȘ",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-4"
+    ]
+  },
+  {
+    "text": "FC Sat-Șugatag",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-4",
+      "liga-cup"
+    ]
+  },
+  {
+    "text": "FC Rucăreni",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-4",
+      "liga-cup",
+      "meci-calendar"
+    ]
+  },
+  {
+    "text": "FC Ciocănari",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-4",
+      "liga-cup",
+      "meci-calendar"
+    ]
+  },
+  {
+    "text": "FC Cosmeștii-Vale",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-4",
+      "liga-cup",
+      "meci-calendar"
+    ]
+  },
+  {
+    "text": "VÂN",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-4",
+      "meci-calendar",
+      "post-match"
+    ]
+  },
+  {
+    "text": "FC Vânători",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-4",
+      "liga-cup",
+      "meci-calendar",
+      "post-match"
+    ]
+  },
+  {
+    "text": "FC Așağı Küngüt",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-eu"
+    ]
+  },
+  {
+    "text": "Ionuț Ciobanu",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-national296",
+      "liga-world"
+    ]
+  },
+  {
+    "text": "Răzvan Sava",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-national296",
+      "liga-world"
+    ]
+  },
+  {
+    "text": "Lucian Lazăr",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-national296",
+      "liga-world"
+    ]
+  },
+  {
+    "text": "Rareș Barbu",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-national296",
+      "liga-world"
+    ]
+  },
+  {
+    "text": "Dragoș Badea",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-national296",
+      "liga-world"
+    ]
+  },
+  {
+    "text": "Ionuț Neagu",
+    "dictionary_changes": false,
+    "scenarios": [
+      "liga-national296",
+      "liga-world"
+    ]
+  },
+  {
+    "text": "0′ FC Ambiția – FC Valea Borcutului. The teams are ready.",
+    "dictionary_changes": false,
+    "scenarios": [
+      "live-0",
+      "live-15",
+      "live-halftime",
+      "post-match"
+    ]
+  },
+  {
+    "text": "15′ Goal for FC Valea Borcutului, Rareș Ene. 0–1",
+    "dictionary_changes": false,
+    "scenarios": [
+      "live-15",
+      "live-halftime",
+      "post-match"
+    ]
+  },
+  {
+    "text": "GOAL · Rareș Ene",
+    "dictionary_changes": false,
+    "scenarios": [
+      "live-15"
+    ]
+  },
+  {
+    "text": "Goal for FC Valea Borcutului, Rareș Ene. 0–1",
+    "dictionary_changes": false,
+    "scenarios": [
+      "live-15"
+    ]
+  },
+  {
+    "text": "FC Ambiția – FC Valea Borcutului · 0–1 · all paired statistics: you–them.",
+    "dictionary_changes": false,
+    "scenarios": [
+      "live-analysis"
+    ]
+  },
+  {
+    "text": "Ștefan Dumitru",
+    "dictionary_changes": false,
+    "scenarios": [
+      "live-analysis",
+      "live-substitutions",
+      "lot-antrenament",
+      "lot-jucatori"
+    ]
+  },
+  {
+    "text": "44′ Corner: FC Ambiția.",
+    "dictionary_changes": false,
+    "scenarios": [
+      "live-halftime",
+      "post-match"
+    ]
+  },
+  {
+    "text": "Corner: FC Ambiția.",
+    "dictionary_changes": false,
+    "scenarios": [
+      "live-halftime",
+      "post-match"
+    ]
+  },
+  {
+    "text": "Chance: Ștefan Dumitru shoots on target, no goal.",
+    "dictionary_changes": false,
+    "scenarios": [
+      "live-halftime"
+    ]
+  },
+  {
+    "text": "30′ Chance: Ștefan Dumitru shoots on target, no goal.",
+    "dictionary_changes": false,
+    "scenarios": [
+      "live-halftime",
+      "post-match"
+    ]
+  },
+  {
+    "text": "34′ Corner: FC Ambiția.",
+    "dictionary_changes": false,
+    "scenarios": [
+      "live-halftime",
+      "post-match"
+    ]
+  },
+  {
+    "text": "Ionuț Oprea · F",
+    "dictionary_changes": false,
+    "scenarios": [
+      "live-substitutions"
+    ]
+  },
+  {
+    "text": "Rareș Stan · M",
+    "dictionary_changes": false,
+    "scenarios": [
+      "live-substitutions"
+    ]
+  },
+  {
+    "text": "Răzvan Ene · A",
+    "dictionary_changes": false,
+    "scenarios": [
+      "live-substitutions"
+    ]
+  },
+  {
+    "text": "Rareș Stan",
+    "dictionary_changes": false,
+    "scenarios": [
+      "lot-antrenament",
+      "lot-jucatori"
+    ]
+  },
+  {
+    "text": "Răzvan Ene",
+    "dictionary_changes": false,
+    "scenarios": [
+      "lot-antrenament",
+      "lot-jucatori"
+    ]
+  },
+  {
+    "text": "Ionuț Oprea",
+    "dictionary_changes": false,
+    "scenarios": [
+      "lot-antrenament",
+      "lot-jucatori"
+    ]
+  },
+  {
+    "text": "Ionuț Oprea (F)",
+    "dictionary_changes": false,
+    "scenarios": [
+      "lot-home"
+    ]
+  },
+  {
+    "text": "Rareș Stan (M)",
+    "dictionary_changes": false,
+    "scenarios": [
+      "lot-home"
+    ]
+  },
+  {
+    "text": "Răzvan Ene (A)",
+    "dictionary_changes": false,
+    "scenarios": [
+      "lot-home"
+    ]
+  },
+  {
+    "text": "Ștefan Dumitru (A)",
+    "dictionary_changes": false,
+    "scenarios": [
+      "lot-home"
+    ]
+  },
+  {
+    "text": "Ionuț Stan",
+    "dictionary_changes": false,
+    "scenarios": [
+      "master-liga-world"
+    ]
+  },
+  {
+    "text": "Ștefan Stan",
+    "dictionary_changes": false,
+    "scenarios": [
+      "master-liga-world"
+    ]
+  },
+  {
+    "text": "Adrian Lazăr",
+    "dictionary_changes": false,
+    "scenarios": [
+      "master-liga-world"
+    ]
+  },
+  {
+    "text": "Sebastian Crăciun",
+    "dictionary_changes": false,
+    "scenarios": [
+      "master-liga-world"
+    ]
+  },
+  {
+    "text": "Ștefan Tudose",
+    "dictionary_changes": false,
+    "scenarios": [
+      "master-liga-world"
+    ]
+  },
+  {
+    "text": "Ștefan Marin",
+    "dictionary_changes": false,
+    "scenarios": [
+      "master-liga-world"
+    ]
+  },
+  {
+    "text": "Răzvan Zamfir",
+    "dictionary_changes": false,
+    "scenarios": [
+      "master-liga-world"
+    ]
+  },
+  {
+    "text": "Sorin Crăciun",
+    "dictionary_changes": false,
+    "scenarios": [
+      "master-piata-oferte"
+    ]
+  },
+  {
+    "text": "FC Ambiția · Season 1",
+    "dictionary_changes": false,
+    "scenarios": [
+      "master-start",
+      "meci-home"
+    ]
+  },
+  {
+    "text": "Rareș Ene · A",
+    "dictionary_changes": false,
+    "scenarios": [
+      "meci-adversar"
+    ]
+  },
+  {
+    "text": "FC Ambiția in the spotlight",
+    "dictionary_changes": false,
+    "scenarios": [
+      "mesaje-presa"
+    ]
+  },
+  {
+    "text": "Rareș Tudose",
+    "dictionary_changes": false,
+    "scenarios": [
+      "piata-oferte"
+    ]
+  },
+  {
+    "text": "15′ Rareș Ene",
+    "dictionary_changes": false,
+    "scenarios": [
+      "post-match"
+    ]
+  },
+  {
+    "text": "71′ Corner: FC Ambiția.",
+    "dictionary_changes": false,
+    "scenarios": [
+      "post-match"
+    ]
+  },
+  {
+    "text": "76′ Opponent: Bogdan Stan → Bogdan Lazăr: Protect the booked player.",
+    "dictionary_changes": false,
+    "scenarios": [
+      "post-match"
+    ]
+  },
+  {
+    "text": "Target: Ștefan Dumitru",
+    "dictionary_changes": false,
+    "scenarios": [
+      "tactics-setpieces"
+    ]
+  }
+]

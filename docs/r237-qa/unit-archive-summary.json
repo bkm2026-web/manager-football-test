@@ -1,0 +1,53 @@
+{
+  "scope": "npm run test:unit:archive on input release R23.6.1; application runtime is unchanged in R23.7",
+  "overall": "INCOMPLETE - execution time limit, terminated in test:mon04; later suites not run",
+  "completed": [
+    {
+      "suite": "test:unit:archive",
+      "tests": 303,
+      "pass": 303,
+      "fail": 0,
+      "complete": true
+    },
+    {
+      "suite": "test:lw32",
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "complete": true
+    },
+    {
+      "suite": "test:hq",
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "complete": true
+    },
+    {
+      "suite": "test:studio",
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "complete": true
+    },
+    {
+      "suite": "test:launch",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "complete": true
+    },
+    {
+      "suite": "test:mon04",
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "complete": false
+    }
+  ],
+  "not_run": [
+    "test:mon07",
+    "test:master",
+    "test:offline within this command (run separately)"
+  ]
+}

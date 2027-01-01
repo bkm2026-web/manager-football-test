@@ -1,0 +1,18 @@
+CHECKPOINT {"season":1,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":34,"debtClubs":78,"negativeCash":0,"rosterSample":56984,"paidTransfers":1057,"paidFees":585604000,"divisionsWithPaidSample":157,"compactBytes":25240252},"errors":{},"warnings":{},"fired":false}
+CHECKPOINT {"season":2,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":35,"debtClubs":133,"negativeCash":0,"rosterSample":60285,"paidTransfers":1075,"paidFees":1207397000,"divisionsWithPaidSample":155,"compactBytes":30019227},"errors":{},"warnings":{},"fired":false}
+CHECKPOINT {"season":3,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":47,"debtClubs":170,"negativeCash":0,"rosterSample":58269,"paidTransfers":1171,"paidFees":1919690000,"divisionsWithPaidSample":162,"compactBytes":30411324},"errors":{},"warnings":{},"fired":false}
+{
+  "status": "PASS",
+  "stop": null,
+  "config": {
+    "country": "AND",
+    "profile": "master",
+    "start": "lowest",
+    "difficulty": "realist",
+    "seed": 2026,
+    "seasons": 3,
+    "timeoutMs": 180000
+  },
+  "completed": 3,
+  "report": "/mnt/data/r20b/Manager-Football-World-v1.0-Beta-R20-Audit-Candidat/docs/r20b-qa/and-master-2026-baseline.json"
+}

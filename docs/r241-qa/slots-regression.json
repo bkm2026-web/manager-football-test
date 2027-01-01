@@ -1,0 +1,27 @@
+{
+  "browser": "Chromium injected local assets, actual clicks, simulated storage",
+  "checks": [
+    "New careers precede clearly labelled classic R22 careers; legacy Continue is present",
+    "Classic shortcut jumps to and focuses the preserved classic career list",
+    "Two independent careers founded by clicks; exact R22 and first-slot bytes unchanged",
+    "Combined home fits 320/390/768/1440; RO/EN changes presentation only",
+    "Currency selector displays approximate game conversion, without changing EUR budget or saved state",
+    "Mid-match return card shows real minute; the other slot stays unchanged",
+    "Reopening preserves exact in-match save and native export bytes",
+    "Restore into the third empty slot preserves bytes, clock and both other slots",
+    "Advancing the copied career changes only its own slot",
+    "Cancel deletion is harmless; explicit confirmation removes only the selected slot",
+    "Invalid or legacy format cannot overwrite or create a new-engine career",
+    "Damaged slot is blocked, but its original raw bytes can be exported",
+    "A storage-change notification freezes writes until the career is reopened",
+    "Update/writer lock blocks a manager action without changing bytes",
+    "Simulated quota failure is visible and preserves the previous confirmed career",
+    "Classic R22 career remains playable; new-engine slots are untouched"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "HTTP navigation blocked by administrator; CSP removed for injected fixture",
+    "Stability/cloud/Drive modules excluded; localStorage and legacy cache simulated",
+    "No PWA upgrade, actual storage, phone or user-retention validation"
+  ]
+}

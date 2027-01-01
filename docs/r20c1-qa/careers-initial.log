@@ -1,0 +1,21 @@
+PASS {"code":"AND","name":"FC Ordino","takeover":true,"profile":"original","expected":22000,"oldBudget":0,"newBudget":22000,"localAICorrected":12,"foreignUnchanged":2572,"exactCrossRead":true}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+50000 !== 64000
+
+    at file:///mnt/data/r20c1/Manager-Football-World-v1.0-Beta-R20-C-Audit-Candidat/scripts/check-r20c1-opening.mjs:29:172
+    at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 50000,
+  expected: 64000,
+  operator: 'strictEqual'
+}
+
+Node.js v22.16.0

@@ -1,0 +1,15 @@
+{
+  "browser": "Chromium, injected runtime assets; actual DOM clicks and computed layout",
+  "checks": [
+    "Unified founding, compact header, contextual CTA, one club crest",
+    "All eight themes on phone; 320px compact smoke; same crest in main menu and career; no save writes",
+    "Direct section shortcuts, accessible focus and More menu; no save writes",
+    "Desktop EN: all eight sections and light theme, no overflow or save writes",
+    "Contextual match CTA, resume at 15 and advance to 30; other slots remain empty"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ]
+}

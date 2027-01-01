@@ -1,0 +1,29 @@
+{
+  "node": "v22.16.0",
+  "scope": "Natural simulated careers, synthetic players, no injected wins; parity compares previous archive-extracted code",
+  "reports": [
+    {
+      "country": "ARG",
+      "seed": 41,
+      "years": 1,
+      "finance": true,
+      "commands": 78,
+      "results": 156,
+      "home": 12,
+      "signings": 1,
+      "cups": 0,
+      "parity": 0,
+      "elapsedMs": 1368,
+      "checkpoints": [
+        {
+          "year": 1,
+          "balance": 27000,
+          "entries": 38,
+          "bytes": 80565,
+          "commands": 78,
+          "results": 156
+        }
+      ]
+    }
+  ]
+}

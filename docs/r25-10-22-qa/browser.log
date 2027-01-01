@@ -1,0 +1,7 @@
+PASS en: progression rules explicitly off by default
+PASS en: default full simulation preserves .16 rules
+PASS en: explicit activation equals authoritative command, new version persists
+PASS ro: progression rules explicitly off by default
+PASS ro: default full simulation preserves .16 rules
+PASS ro: explicit activation equals authoritative command, new version persists
+PASS Cup: progression selection not offered

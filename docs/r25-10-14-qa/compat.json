@@ -1,0 +1,630 @@
+{
+  "status": "PASS",
+  "archives": [
+    "25.10.11",
+    "25.10.12",
+    "25.10.13"
+  ],
+  "cases": [
+    {
+      "version": "25.10.11",
+      "country": "AND",
+      "label": "opening",
+      "format": "mf-r25.10.11",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 1
+    },
+    {
+      "version": "25.10.11",
+      "country": "AND",
+      "label": "league-live",
+      "format": "mf-r25.10.11",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 1
+    },
+    {
+      "version": "25.10.11",
+      "country": "AND",
+      "label": "league-report",
+      "format": "mf-r25.10.11",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 1
+    },
+    {
+      "version": "25.10.11",
+      "country": "AND",
+      "label": "next-ready",
+      "format": "mf-r25.10.11",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 8
+    },
+    {
+      "version": "25.10.11",
+      "country": "AND",
+      "label": "mid-season",
+      "format": "mf-r25.10.11",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 64
+    },
+    {
+      "version": "25.10.11",
+      "country": "AND",
+      "label": "league-complete",
+      "format": "mf-r25.10.11",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 120
+    },
+    {
+      "version": "25.10.11",
+      "country": "AND",
+      "label": "cup-ready",
+      "format": "mf-r25.10.11",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 125
+    },
+    {
+      "version": "25.10.11",
+      "country": "AND",
+      "label": "cup-live",
+      "format": "mf-r25.10.11",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 125
+    },
+    {
+      "version": "25.10.11",
+      "country": "AND",
+      "label": "cup-report",
+      "format": "mf-r25.10.11",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 125
+    },
+    {
+      "version": "25.10.11",
+      "country": "AND",
+      "label": "second-season-opening",
+      "format": "mf-r25.10.11",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 366
+    },
+    {
+      "version": "25.10.11",
+      "country": "ROU",
+      "label": "opening",
+      "format": "mf-r25.10.11",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 1
+    },
+    {
+      "version": "25.10.11",
+      "country": "ROU",
+      "label": "league-live",
+      "format": "mf-r25.10.11",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 1
+    },
+    {
+      "version": "25.10.11",
+      "country": "ROU",
+      "label": "league-report",
+      "format": "mf-r25.10.11",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 1
+    },
+    {
+      "version": "25.10.11",
+      "country": "ROU",
+      "label": "next-ready",
+      "format": "mf-r25.10.11",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 8
+    },
+    {
+      "version": "25.10.11",
+      "country": "ROU",
+      "label": "mid-season",
+      "format": "mf-r25.10.11",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 92
+    },
+    {
+      "version": "25.10.11",
+      "country": "ROU",
+      "label": "league-complete",
+      "format": "mf-r25.10.11",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 176
+    },
+    {
+      "version": "25.10.11",
+      "country": "ROU",
+      "label": "cup-ready",
+      "format": "mf-r25.10.11",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 181
+    },
+    {
+      "version": "25.10.11",
+      "country": "ROU",
+      "label": "cup-live",
+      "format": "mf-r25.10.11",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 181
+    },
+    {
+      "version": "25.10.11",
+      "country": "ROU",
+      "label": "cup-report",
+      "format": "mf-r25.10.11",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 181
+    },
+    {
+      "version": "25.10.11",
+      "country": "ROU",
+      "label": "second-season-opening",
+      "format": "mf-r25.10.11",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 366
+    },
+    {
+      "version": "25.10.12",
+      "country": "AND",
+      "label": "opening",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 1
+    },
+    {
+      "version": "25.10.12",
+      "country": "AND",
+      "label": "league-live",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 1
+    },
+    {
+      "version": "25.10.12",
+      "country": "AND",
+      "label": "league-report",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 1
+    },
+    {
+      "version": "25.10.12",
+      "country": "AND",
+      "label": "next-ready",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 8
+    },
+    {
+      "version": "25.10.12",
+      "country": "AND",
+      "label": "mid-season",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 64
+    },
+    {
+      "version": "25.10.12",
+      "country": "AND",
+      "label": "league-complete",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 120
+    },
+    {
+      "version": "25.10.12",
+      "country": "AND",
+      "label": "cup-ready",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 125
+    },
+    {
+      "version": "25.10.12",
+      "country": "AND",
+      "label": "cup-live",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 125
+    },
+    {
+      "version": "25.10.12",
+      "country": "AND",
+      "label": "cup-report",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 125
+    },
+    {
+      "version": "25.10.12",
+      "country": "AND",
+      "label": "second-season-opening",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 366
+    },
+    {
+      "version": "25.10.12",
+      "country": "ROU",
+      "label": "opening",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 1
+    },
+    {
+      "version": "25.10.12",
+      "country": "ROU",
+      "label": "league-live",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 1
+    },
+    {
+      "version": "25.10.12",
+      "country": "ROU",
+      "label": "league-report",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 1
+    },
+    {
+      "version": "25.10.12",
+      "country": "ROU",
+      "label": "next-ready",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 8
+    },
+    {
+      "version": "25.10.12",
+      "country": "ROU",
+      "label": "mid-season",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 92
+    },
+    {
+      "version": "25.10.12",
+      "country": "ROU",
+      "label": "league-complete",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 176
+    },
+    {
+      "version": "25.10.12",
+      "country": "ROU",
+      "label": "cup-ready",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 181
+    },
+    {
+      "version": "25.10.12",
+      "country": "ROU",
+      "label": "cup-live",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 181
+    },
+    {
+      "version": "25.10.12",
+      "country": "ROU",
+      "label": "cup-report",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 181
+    },
+    {
+      "version": "25.10.12",
+      "country": "ROU",
+      "label": "second-season-opening",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 366
+    },
+    {
+      "version": "25.10.13",
+      "country": "AND",
+      "label": "opening",
+      "format": "mf-r25.10.13",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 1
+    },
+    {
+      "version": "25.10.13",
+      "country": "AND",
+      "label": "league-live",
+      "format": "mf-r25.10.13",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 1
+    },
+    {
+      "version": "25.10.13",
+      "country": "AND",
+      "label": "league-report",
+      "format": "mf-r25.10.13",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 1
+    },
+    {
+      "version": "25.10.13",
+      "country": "AND",
+      "label": "next-ready",
+      "format": "mf-r25.10.13",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 8
+    },
+    {
+      "version": "25.10.13",
+      "country": "AND",
+      "label": "mid-season",
+      "format": "mf-r25.10.13",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 64
+    },
+    {
+      "version": "25.10.13",
+      "country": "AND",
+      "label": "league-complete",
+      "format": "mf-r25.10.13",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 120
+    },
+    {
+      "version": "25.10.13",
+      "country": "AND",
+      "label": "cup-ready",
+      "format": "mf-r25.10.13",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 125
+    },
+    {
+      "version": "25.10.13",
+      "country": "AND",
+      "label": "cup-live",
+      "format": "mf-r25.10.13",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 125
+    },
+    {
+      "version": "25.10.13",
+      "country": "AND",
+      "label": "cup-report",
+      "format": "mf-r25.10.13",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 125
+    },
+    {
+      "version": "25.10.13",
+      "country": "AND",
+      "label": "second-season-opening",
+      "format": "mf-r25.10.13",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 366
+    },
+    {
+      "version": "25.10.13",
+      "country": "ROU",
+      "label": "opening",
+      "format": "mf-r25.10.13",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 1
+    },
+    {
+      "version": "25.10.13",
+      "country": "ROU",
+      "label": "league-live",
+      "format": "mf-r25.10.13",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 1
+    },
+    {
+      "version": "25.10.13",
+      "country": "ROU",
+      "label": "league-report",
+      "format": "mf-r25.10.13",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 1
+    },
+    {
+      "version": "25.10.13",
+      "country": "ROU",
+      "label": "next-ready",
+      "format": "mf-r25.10.13",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 8
+    },
+    {
+      "version": "25.10.13",
+      "country": "ROU",
+      "label": "mid-season",
+      "format": "mf-r25.10.13",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 92
+    },
+    {
+      "version": "25.10.13",
+      "country": "ROU",
+      "label": "league-complete",
+      "format": "mf-r25.10.13",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 176
+    },
+    {
+      "version": "25.10.13",
+      "country": "ROU",
+      "label": "cup-ready",
+      "format": "mf-r25.10.13",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 181
+    },
+    {
+      "version": "25.10.13",
+      "country": "ROU",
+      "label": "cup-live",
+      "format": "mf-r25.10.13",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 181
+    },
+    {
+      "version": "25.10.13",
+      "country": "ROU",
+      "label": "cup-report",
+      "format": "mf-r25.10.13",
+      "standard": true,
+      "compact": true,
+      "eligible": false,
+      "day": 181
+    },
+    {
+      "version": "25.10.13",
+      "country": "ROU",
+      "label": "second-season-opening",
+      "format": "mf-r25.10.13",
+      "standard": true,
+      "compact": true,
+      "eligible": true,
+      "day": 366
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "docs/r25-10-3-qa/fixture-AND-20.json",
+      "format": "mf-r25.9",
+      "season": 21,
+      "standard": true,
+      "compact": true
+    },
+    {
+      "path": "docs/r25-10-5-qa/fixtures/and-50-input.json",
+      "format": "mf-r25.10.4",
+      "season": 51,
+      "standard": true,
+      "compact": true
+    }
+  ],
+  "restores": 124,
+  "migrations": 24,
+  "deferred": 36,
+  "liveComparisons": 12
+}

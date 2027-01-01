@@ -1,0 +1,54 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {createEngineContext} from '../scripts/engine-harness.mjs';
+const source=fs.readFileSync(new URL('../js/engine.js',import.meta.url),'utf8');
+test('RC7 governance, recruitment, medical, progress and mandate',()=>{
+ const c=createEngineContext(source);c.assert=assert;
+ vm.runInContext(`startSyntheticCareer({name:'FC Test',country:'Romania',difficulty:'accesibil',seed:2917,takeover:false});
+ const d=delegation241();setDelegMode241('auto');d.economyMF31='aggressive';
+ assert.ok(STAFF.general&&STAFF.fizio&&STAFF.medic);
+ assert.ok(staffPool294(d).includes('medic'));assert.ok(staffPool294(d).includes('general'));
+ assert.ok(governHireScore7('medic',0,1)>governHireScore7('media',0,1));
+ assert.equal(governDecision7({task:'hire',args:{key:'media'}}).ok,false);
+ assert.equal(governDecision7({task:'projects',args:{key:'vip'}}).ok,false);
+ assert.ok(governProjectScore7({key:'training',level:1})>governProjectScore7({key:'vip',level:1}));
+ const p=state.squad.filter(x=>x.pos==='P').sort((a,b)=>b.ovr-a.ovr)[0];assert.ok(governNeededPlayer7(p));assert.equal(governDecision7({task:'loan',args:{id:p.id}}).ok,false);
+ for(const k of ['general','fizio']){assert.ok(staffWage(5,k)>staffWage(1,k));assert.notEqual(staffEffectsRC5(k,5),staffEffectsRC5(k,1));}
+ assert.ok(staffEffectsRC5('fizio',5).includes('10'));
+ const m=governMetrics7();assert.ok(Number.isFinite(m.squadRating));assert.ok(Number.isFinite(m.capital));assert.ok(Number.isFinite(m.infrastructure));
+ governSnapshot7();governSnapshot7();assert.equal(state.club.governHistory7.length,1);assert.ok(governHTML7().includes('Progresul clubului'));
+ d.modes.hire='manual';assert.equal(staffPool294(d).includes('general'),false);
+ d.economyMF31='original';assert.equal(staffModernRC5(),false);
+ `,c,{timeout:60000});
+});
+test('expanded project envelope is conditional, bounded, and does not override the reserve',()=>{
+ const c=createEngineContext(source);c.assert=assert;
+ vm.runInContext(`startSyntheticCareer({name:'FC Test',country:'Romania',difficulty:'accesibil',seed:2917,takeover:false});
+ const d=delegation241();setDelegMode241('auto');d.dynamic26=true;d.economyMF31='aggressive';
+ const base={projectBudget:100000},policy={annual:600000,head:4000000};
+ assert.equal(governProjectEnvelope7(d,base,policy),432000);
+ assert.equal(governCapitalProject7('vip',d),false);assert.equal(governCapitalProject7('training',d),true);
+ assert.equal(governDecision7({task:'projects',args:{key:'training'},cost:100}).ok,false);
+ d.modes.projects='approval';assert.equal(governProjectEnvelope7(d,base,policy),100000);d.modes.projects='auto';d.dynamic26=false;assert.equal(governProjectEnvelope7(d,base,policy),100000);d.dynamic26=true;
+ d.protectedCapitalMF31=state.club.budget;assert.equal(staffSpend241(1,0,'projects','training'),false);assert.equal(governProjectStress7(1,0),false);
+ d.economyMF31='original';assert.equal(governProjectEnvelope7(d,base,policy),100000);
+ `,c,{timeout:60000});
+});
+test('director and medical levels have real effects; automated rejection and manual authority remain separate',()=>{
+ const c=createEngineContext(source);c.assert=assert;
+ vm.runInContext(`startSyntheticCareer({name:'FC Test',country:'Romania',difficulty:'accesibil',seed:2917,takeover:false});
+ setDelegMode241('auto');const d=delegation241();d.economyMF31='aggressive';
+ state.club.staff.medic=1;state.club.staff.fizio=1;assert.equal(governMedicalRecovery7(),3);
+ state.club.staff.medic=5;state.club.staff.fizio=5;assert.equal(governMedicalRecovery7(),30);
+ state.club.staff.general=1;assert.equal(governHorizon7(),1);const p={pos:'P',age:20,ovr:60,pot:80,scouted:true},risks={P:1},w={P:62};const low=governSuccessionWeight7(p,risks,w);assert.equal(governProspect7(p,risks,w,60),false);
+ state.club.staff.general=5;assert.equal(governHorizon7(),3);assert.ok(governSuccessionWeight7(p,risks,w)>low);assert.equal(governProspect7(p,risks,w,60),true);
+ state.club.staff.medic=0;const q={task:'hire',args:{key:'media',level:1},text:'Hire media',role:'tehnic',step:state.stepN,minute:null,cost:0,wage:0};
+ const real=staffCandidate241,realAppoint=appointStaff26;staffCandidate241=()=>q;let hired=0;appointStaff26=()=>{hired++;return true;};
+ assert.equal(executeStaff241(q),false);assert.equal(hired,0);assert.equal(d.log.at(-1).status,'Amânat');executeStaff241(q);assert.equal(d.log.at(-1).count,2);
+ d.modes.hire='manual';assert.equal(executeStaff241(q),false);assert.equal(hired,0);
+ d.modes.hire='approval';assert.equal(executeStaff241(q),true);assert.equal(hired,1);staffCandidate241=real;appointStaff26=realAppoint;
+ const m=governMetrics7();assert.ok(m.index>=0&&m.index<=100);assert.ok(m.domains>=7&&m.domains<=8);governSnapshot7();const packed=JSON.stringify(packState177(state,nationFor177(state)));state=parseCareer177(packed);validateSave(state);assert.equal(state.club.governHistory7.length,1);assert.equal(state.club.staff.general,5);
+ `,c,{timeout:60000});
+});

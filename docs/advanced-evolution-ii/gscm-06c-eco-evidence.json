@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-14",
+  "base": "63cee824847590dc043450f42c7d04c5b4da34cb",
+  "scope": "versioned recurring policy, runtime vs prior isolated candidate",
+  "reserve": {
+    "founders": 79,
+    "clubs": 2590,
+    "minFounderHeadroom": 6966,
+    "minAIHeadroom": 7966,
+    "lowestFounder": "FIJ",
+    "lowestAI": "FIJ:2:8"
+  },
+  "pilots": [
+    {
+      "country": "AND",
+      "opening": 20000,
+      "monthlyIncome": 1590,
+      "monthlyExpense": 2091,
+      "reserve6": 12546,
+      "headroom": 7454,
+      "legacyParity": "PASS",
+      "capitalOnlyParity": "PASS",
+      "candidateParity": "PASS"
+    },
+    {
+      "country": "ROU",
+      "opening": 20500,
+      "monthlyIncome": 1318,
+      "monthlyExpense": 1856,
+      "reserve6": 11136,
+      "headroom": 9364,
+      "legacyParity": "PASS",
+      "capitalOnlyParity": "PASS",
+      "candidateParity": "PASS"
+    },
+    {
+      "country": "CAN",
+      "opening": 30000,
+      "monthlyIncome": 2045,
+      "monthlyExpense": 2438,
+      "reserve6": 14628,
+      "headroom": 15372,
+      "legacyParity": "PASS",
+      "capitalOnlyParity": "PASS",
+      "candidateParity": "PASS"
+    },
+    {
+      "country": "NGA",
+      "opening": 22000,
+      "monthlyIncome": 1485,
+      "monthlyExpense": 2010,
+      "reserve6": 12060,
+      "headroom": 9940,
+      "legacyParity": "PASS",
+      "capitalOnlyParity": "PASS",
+      "candidateParity": "PASS"
+    },
+    {
+      "country": "ENG",
+      "opening": 22500,
+      "monthlyIncome": 1391,
+      "monthlyExpense": 1874,
+      "reserve6": 11244,
+      "headroom": 11256,
+      "legacyParity": "PASS",
+      "capitalOnlyParity": "PASS",
+      "candidateParity": "PASS"
+    }
+  ],
+  "periods": [
+    {
+      "country": "AND",
+      "day": 36,
+      "cash": 11447,
+      "buys": 0,
+      "projects": 2,
+      "arrears": 0,
+      "aiArrears": 0
+    },
+    {
+      "country": "ROU",
+      "day": 36,
+      "cash": 6477,
+      "buys": 1,
+      "projects": 2,
+      "arrears": 0,
+      "aiArrears": 0
+    },
+    {
+      "country": "CAN",
+      "day": 36,
+      "cash": 13140,
+      "buys": 1,
+      "projects": 2,
+      "arrears": 0,
+      "aiArrears": 0
+    }
+  ],
+  "legacyGolden": {
+    "AND": {
+      "legacy": "f1cafface009654aab6ed7aece9c14ebcffb8d92228ec0b874f9a386eac701a7",
+      "capital": "36f9ca0933883b8b491868f8390985c0de85705f2214394bf52af346f9f39470"
+    },
+    "ROU": {
+      "legacy": "6315917e5d8b7985a83cc9f5f5fde4c099267f378d6153946331ba2df390d443",
+      "capital": "2f847d8edbcca7c44aed2965dbd6d75dba29f79cd795cddb3edf23c7dd33319d"
+    },
+    "CAN": {
+      "legacy": "9931fe11c85842f97fece8f485d834bc91a08ab311be68a7816114bdb843a26a",
+      "capital": "8821773b07dbca7cb5031f16f358b1e238e91d1f7d60a1088bb41cdaffc34494"
+    }
+  },
+  "limits": "Actual headless engine, first match and three first-period prudent runs; no browser, full CI, complete season or physical-device certification for this patch."
+}

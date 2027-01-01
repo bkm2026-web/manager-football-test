@@ -1,0 +1,57 @@
+{
+  "version": "R25.10.16",
+  "count": 2000,
+  "validated": 2000,
+  "cohorts": [
+    [
+      "equal",
+      1000
+    ],
+    [
+      "gap5",
+      1000
+    ],
+    [
+      "gap10",
+      1000
+    ],
+    [
+      "gap20",
+      1000
+    ],
+    [
+      "tactics",
+      2000
+    ],
+    [
+      "fatigue",
+      1000
+    ],
+    [
+      "AND",
+      1500
+    ],
+    [
+      "ROU",
+      1500
+    ]
+  ],
+  "uniqueSeeds": true,
+  "hashes": {
+    "r23-match.js": "7e13d2632ec7a8e0aa3e2d0fb132912e9b1b46c58ab694ca83bc92f1f80342d7",
+    "r23-career.js": "1a59a822b585325b79d786fca75ce71d15f594e0595add0b9dbebdc3f9a2dd6d"
+  },
+  "seconds": 16.683,
+  "rosterSeeds": [
+    83,
+    119,
+    331,
+    619,
+    997
+  ],
+  "mode": "auto",
+  "venue": "league",
+  "pilot": false,
+  "holdout": true,
+  "workers": 2
+}

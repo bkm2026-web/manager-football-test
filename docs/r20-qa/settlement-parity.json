@@ -1,0 +1,19 @@
+{
+  "and2026": {
+    "status": "PASS",
+    "sameRows": true,
+    "sameCoverage": true,
+    "sameUser": true,
+    "sameSport": true,
+    "settledAIClubs": 2589,
+    "reconciled": 2589
+  },
+  "can42": {
+    "status": "PASS",
+    "sameRows": true,
+    "sameCoverage": true,
+    "sameUser": true,
+    "settledAIClubs": 2589,
+    "reconciled": 2589
+  }
+}

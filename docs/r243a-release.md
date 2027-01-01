@@ -1,0 +1,41 @@
+# R24.3A - Financial Core Basic
+
+**Complete management. Simple gameplay. Endless ambition.**
+
+9 decembrie 2026. Candidat local, nepublicat. Baza exacta `MF-Football-World-R24.2B-Candidat.zip`, SHA-256 `5f41fc2285975da59de884828fc8307ecb0aee86cca9ce512bf8ba74639a667e`. Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.3a`. Standard Basic 1.2 pastrat. Acest increment nu este Basic complet si nu adauga multiplayer functional.
+
+## Experienta managerului
+
+- Club: sold unic, suma disponibila pentru recrutare, rezerva operationala, venituri si cheltuieli ale sezonului, urmatoarea scadenta, ultimele opt tranzactii. Nu exista un al doilea portofel. Market arata disponibilul derivat si regula de reportare a banilor.
+- Soldul initial provine din alocarea existenta (sau soldul ei nefolosit la activare), fara creditarea retroactiva a meciurilor. Banii se reporteaza intre sezoane; nu sunt resetati si nu se adauga vechea alocare sezoniera.
+- Se incaseaza bilete o singura data la finalizarea unui meci al clubului marcat acasa; deplasarile si etapele libere nu incaseaza bilete. Se acorda premiul de clasament la inchiderea sezonului (comanda season). Recrutarea scade costul din acelasi sold, doar dupa validarea comenzii. Citirea interfeței, importul sau redeschiderea nu genereaza bani.
+- Veniturile si costurile periodice se aplica o singura data la fiecare multiplu de 30 zile absolute simulate, inclusiv in pauza dintre sezoane. Scadenta afisata in UI indica sezonul si ziua lui. Moneda din meniul principal este doar pentru afisare; nu schimba suma interna.
+- Cele cinci taburi raman, fara controale de cariera sau setari duplicate si fara Classic/R22 in interfata standard.
+
+## Reguli Basic provizorii
+
+Toate sumele sunt EUR intregi. La fondare se foloseste vechea alocare specifica diviziei. Venit periodic 2.000 EUR / 30 zile; cost operational 1.500 EUR / 30 zile; rezerva tinta 1.500 EUR; disponibil = max(0, sold - rezerva). Bilete interne = 600 + 200 * max(0, 6 - tier); bilete internationale = 2.000 EUR pentru meciul etichetat acasa in turneul existent (nu model de stadion neutru). Premiu la rollover = 1.000 + 500 * (numar cluburi - loc final). Nicio cheltuiala discretionara fara acoperire; clubul cu sold zero poate juca si primi venituri periodice. Nu exista credite, dobanzi, taxe, contracte de sponsorizare, salarii individuale, costuri de infrastructura, venit din vanzari ori economii simulate pentru cluburile AI in acest increment. Acestea sunt etapele ulterioare, nu elemente decorative. Parametrii sunt propuneri de design, nu cifre reale sau echilibru economic validat. Incasarile din cupe nu reprezinta un fond de premii separat.
+
+## Contract tehnic
+
+`js/r24-finance.js` headless (CommonJS/browser-global); `enable`, `advance`, `validate`, `view`, `available`. Registru unic `finance:{version,openingDay,openingCash,balance,throughDay,entries}`; fiecare intrare are ID de eveniment, zi absoluta, categorie si valoare semnata. Soldul se reconciliaza cu deschiderea si suma intrarilor. Validarea respinge solduri discordante, ID-uri repetate, sume invalide, date in viitor, scadente lipsa, intrari neconforme cu premii/recrutari moderne si meciuri acasa din sezonul curent. Istoricul vechi nu contine toate rezultatele de liga pe etape: nu pretindem audit complet al fiecarei incasari istorice si nu pretindem protectie impotriva editarii intentionate a salvarilor locale. Checksumul nu este o semnatura.
+
+`C.command` lucreaza pe copie; `F.advance` este apelat in aceeasi tranzitie, nu de UI. Registrul are ID-uri deterministe `gate:<calendarId>`, `support:<day>`, `operations:<day>`, `prize:<season>`, `recruit:<playerId>`. Scadentele se declanseaza prin calendarul sportiv. In starea financiara noua `market.budget` si `journey.budget` devin 0; `market.initial` este folosit strict pentru reconcilierea istoricului costurilor de recrutare, egal cu suma transferurilor din acel sezon, nu ca bani sau limita. `C.market().budget` si `C.finance().available` deriva din acelasi sold. Nu se schimba regulile sau RNG-ul motorului de meci. Recrutarile pot deveni diferite intentionat prin disponibilul financiar. `MFWCore` protocol 1, autoritate locala `r24.3a-core`, read models owner `club.finance`, `market.finance`; fapte `finance.enabled` si `finance.posted`. Contextul public nu expune finantele. Modulul este pregatit pentru alte categorii de fluxuri in etapele urmatoare, dar inca nu este sistem de tranzactii multi-club pe server. Deduplicarea comenzilor din sesiunea locala ramane ca in R24.2A; jurnalul financiar persista in salvare.
+
+## Salvare
+
+- UI creeaza `C.create({basic:true,finance:true,...})`. API implicit ramane compatibil cu testele si regulile istorice. Carierele R24.2B continua byte-identic daca nu activeaza finantele. In Club, activare confirmata numai cu Basic sportiv deja activ, la ready/complete si fara turneu activ. Rezultatele vechi si lotul nu sunt rescrise. Se converteste exact alocarea necheltuita si se deschide registrul fara intrari retroactive. Premiile platite la rollover raman evenimente viitoare. Pentru cariere si mai vechi, se activeaza intai Match Basic. Exportati o copie inainte de activare: `mf-r24.3a` nu poate fi citit de versiunile precedente. Restartul pastreaza regulile activate, reface fondarea si soldul initial, nu progresul. Aceleasi trei chei de slot.
+- Nu s-au modificat codul clasic si configuratiile externe, ruta de recuperare, Google OAuth/Drive/analytics sau CNAME. Nu a fost atins repository-ul live. Nu exista Drive sync pentru carierele noi. Nu se publica fara acceptanta proprietarului.
+
+## Verificari efectuate
+
+Node 22.16.0. Static 379/379. R23/R24 105/105 + Core 14/14 + Match Basic 13/13 + Finance 12/12 + offline/localizare/codec 16/16 = 160/160 teste distincte rulate. Testul VM vechi a fost actualizat sa incarce noua dependinta finance, fara relaxarea asertiunilor. Chromium izolat 17/17, zero erori de pagina; stocare sintetica, CSP eliminat, retea blocata, stability/Drive/cloud neincarcate. Click real de recrutare, read models, deducere exacta, restart, export/import, retry la scriere esuata, schimbare preferinte si confirmare activare. Capturi in `docs/r243a-qa/`. Upgrade VM 8/8 (53 -> 54 resurse reale din arhive), cache/fetch simulate; respingere resursa finance corupta, activare explicita, fallback si reparare. Nu este test SW real.
+
+- 79 asociatii la fondare; teste de disponibil insuficient, sold zero cu redresare, meci acasa/deplasare/repaus, scadente si rollover, rapid/detaliat identic financiar, validare tranzactii si izolare sloturi. 12 turnee internationale controlate, nu calificari naturale.
+- 11 sezoane naturale cu finante: AND seed 2026 (5, 274 comenzi, 360 rezultate, 9 recrutari, sold 11.000 EUR la checkpoint), GIB seed 17 (5, 333, 550, 8, sold 32.500 EUR), ARG seed 41 (1, 78, 156, 1, sold 27.000 EUR). Total 685 comenzi, 1.066 rezultate domestice, 102 meciuri proprii acasa, 18 recrutari. Toate comenzile reconciliate; nu au existat calificari naturale in aceste trei trasee. Checkpoint = inceputul sezonului urmator. Niciun rezultat injectat in simularea naturala; turneele controlate sunt teste separate. Salvare AND dupa 5 sezoane 107.559 bytes, 174 intrari; retentia istoricului si scalarea pe cariere foarte lungi necesita masuratori suplimentare.
+- Compatibilitate byte: AND seed 2026, 2 sezoane Basic sportiv fara activarea finantelor, 110 comenzi, 144 rezultate identice cu codul extras din arhiva R24.2B. Nu pretindem paritate pentru noul ruleset financiar.
+- B09/B13/B14 progres partial: recrutare si sold comun, fara salarii, vanzari, investitii sau tranzactii multi-club inca. B16 partial prin premiul de sezon; B17/B18/B19 scenarii locale verificate; B20 si B21 in intregime, B22/B39/B40 si cele 12 criterii online raman de validat. CI integral, Node 24, PWA reala HTTP/HTTPS, telefon fizic si Drive nu au fost testate. Nu declara produsul Basic complet.
+
+## Urmatorul increment
+
+R24.3B - Squad Basic: contracte si salarii legate de calendar si soldul comun, antrenament, forma, moral si potential. Refoloseste registrul financiar, nu introduce un buget paralel. Apoi Market Basic, Competition Basic, Club Basic si integrarea generala. Pastreaza principiul dezvoltarii echilibrate la Basic si compatibilitatea salvarilor.

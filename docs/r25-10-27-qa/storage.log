@@ -1,0 +1,10 @@
+PASS Three distinct mature and new current careers coexist in compact representation
+PASS Failed expansion cannot alter any of three slots
+PASS Occupied destination refuses restore
+PASS Authoritative current command persists in compact slot
+PASS Second session using stale snapshot cannot overwrite confirmed commit
+PASS Other slots remain byte-identical after command and conflict
+PASS Damaged import rejected; portable backup restores exact bytes
+PASS Near-quota failed write leaves every confirmed slot intact
+PASS All confirmed exports validate after adversarial operations
+{"status":"PASS","checks":9,"details":["Three distinct mature and new current careers coexist in compact representation","Failed expansion cannot alter any of three slots","Occupied destination refuses restore","Authoritative current command persists in compact slot","Second session using stale snapshot cannot overwrite confirmed commit","Other slots remain byte-identical after command and conflict","Damaged import rejected; portable backup restores exact bytes","Near-quota failed write leaves every confirmed slot intact","All confirmed exports validate after adversarial operations"],"limit":5242880,"usedCodeUnits":4167842,"slots":[{"slot":1,"restoreVerifyMs":575.2656109999999,"standardBytes":4916616,"compactBytes":2665543,"completed":51},{"slot":2,"restoreVerifyMs":271.67968600000006,"standardBytes":2206898,"compactBytes":1156055,"completed":21},{"slot":3,"restoreVerifyMs":170.94682999999998,"standardBytes":1087382,"compactBytes":340583,"completed":2}],"commandMs":352.4868349999999,"scope":"Synthetic adapter, sequential stale-writer conflict; no physical quota or cross-tab Web Locks claim"}

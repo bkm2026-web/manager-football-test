@@ -1,0 +1,83 @@
+const assert=require('node:assert/strict'),C=require('../js/r23-career'),L=require('../js/r24-local-session');
+const db=new Map(),storage={getItem:k=>db.get(k)??null,setItem:(k,v)=>db.set(k,v),removeItem:k=>db.delete(k)};
+const slot=()=>L.forCurrentSlot(storage,1);
+const store=slot();
+const initial=C.createCurrent({country:'ROU',manager:'Test',name:'Test Club',color:'#114433',seed:42,inauguralWorldVersion:1,nationalBlockVersion:5,globalCapitalVersion:1,globalEconomyVersion:1});
+let v=store.commit(null,initial);
+function apply(type,payload={}){v=store.apply(v.raw,{type,...payload});return v.state}
+const s=apply('management-read-all');
+assert.equal(C.management(s).unread,0);
+const jobs=()=>C.managerJobs(v.state);
+const ui=require('node:fs').readFileSync(__dirname+'/../js/r23-manager-ui.js','utf8');
+const desk=Function('C','tr','button','esc','notice',ui.slice(ui.indexOf('let abroadOffers'),ui.indexOf('function managerPath'))+';abroadOffers=true;return managerDesk')(C,(a,b)=>b,a=>a,String,String);
+const step=()=>{const {action,stop}=C.simulationStep(v.state);if(stop)return stop;apply(action.type,action);};
+const offers=jobs().offers.filter(r=>r.country);
+assert.equal(new Set(offers.map(o=>o.country)).size,3);
+assert.equal(jobs().offers.filter(o=>!o.country).length,3);
+const offer=offers[0],club=offer.id;
+assert.match(desk(s),/jobs-abroad/);
+assert.ok(desk(s).includes(offer.name));
+assert.throws(()=>apply('manager-sign',{club:'FAKE'}));
+apply('manager-sign',{club});
+const view=()=>C.managerMarket(v.state),campus=()=>C.managerCampus(v.state);
+console.log(view().balance,view().direct.length,campus().options);
+const renew=view().contracts.find(c=>c.renew);
+apply('manager-renew',{club,player:renew.id,expires:renew.renew});
+for(const buy of [false,true]){
+ const o=view().direct.find(r=>r.buy===buy&&r.international===buy&&r.player.id!==renew.id);
+ assert.ok(o);
+ const before=view();
+ const data={club,direct:true,buy,other:o.other,player:o.player.id,fee:o.fee};
+ assert.throws(()=>apply('manager-trade',{...data,fee:0}));
+ apply('manager-trade',data);
+ v=slot().read();
+ assert.equal(view().balance,before.balance+(buy?-o.fee:o.fee));
+ assert.equal(view().contracts.some(c=>c.id===o.player.id),buy);
+}
+for(const target of ['coach','training','academy']){
+ const q=campus().options.find(q=>q.target===target);
+ if(q.cost<=campus().balance)apply('manager-invest',{club,target,to:q.to,cost:q.cost});
+}
+assert.equal(view().contracts.find(c=>c.id===renew.id).expires,renew.renew);
+for(let n=0;n<80;n++)if(step())break;
+apply('season');
+console.log(C.seasonNumber(slot().read().state));
+const account=()=>C.clubView(v.state,offer.country,club).economy;
+assert.equal(account().source,'hostAccount');
+assert.ok(v.state.marketBasic.campusEvents.some(e=>e.target==='operations'));
+const bad=structuredClone(v.state);
+bad.marketBasic.campusEvents.find(e=>e.target==='operations').cost++;
+assert.throws(()=>C.validate(bad));
+db.clear();v=slot().commit(null,s);
+apply('manager-sign',{club});
+const start=view().balance;
+let spent=0;
+for(const q of campus().options){
+ apply('manager-invest',{club,target:q.target,to:q.to,cost:q.cost});
+ spent+=q.cost;
+}
+assert.equal(account().balance,start-spent);
+apply('manager-resign');
+apply('manager-return');
+v=slot().read();
+assert.equal(account().balance,start-spent);
+assert.equal(v.state.marketBasic.campusEvents.filter(e=>e.club===club).length,3);
+for(let n=0;n<12;n++)step();
+const bills=v.state.marketBasic.campusEvents.filter(e=>e.target==='operations');
+assert.ok(bills.length);
+assert.equal(account().balance,start-spent-bills.reduce((sum,e)=>sum+e.cost,0));
+console.log('FREE-04.10: foreign accounts, renewal, transfers, investment, resignation and rollover OK');
+db.clear();v=slot().commit(null,s);
+apply('manager-sign',{club});
+const sq=C.managerSquad(v.state);
+apply('manager-lineup',{club,shape:sq.shape,xi:sq.xi});
+const sold=view().direct.find(o=>!o.buy&&o.country===s.country&&sq.xi.includes(o.player.id));
+assert.ok(sold?.international);
+apply('manager-trade',{club,direct:true,buy:false,other:sold.other,player:sold.player.id,fee:sold.fee});
+assert.ok(!C.managerSquad(v.state).xi.includes(sold.player.id));
+for(const q of campus().options)apply('manager-invest',{club,target:q.target,to:q.to,cost:q.cost});
+apply('manager-live',{step:'start'});
+v=slot().read();
+apply('manager-live',{step:'full',minute:5});
+apply('manager-live',{step:'record'});
+assert.equal(jobs().current.cursor,1);

@@ -1,0 +1,263 @@
+TAP version 13
+# Subtest: expanded national ceilings decline by tier; Romania unchanged
+ok 1 - expanded national ceilings decline by tier; Romania unchanged
+  ---
+  duration_ms: 2.962406
+  type: 'test'
+  ...
+# Subtest: opening budget and stadium shrink with tier
+ok 2 - opening budget and stadium shrink with tier
+  ---
+  duration_ms: 4.301147
+  type: 'test'
+  ...
+# Subtest: expanded universe scope matches every actual division, without changing economy policies
+ok 3 - expanded universe scope matches every actual division, without changing economy policies
+  ---
+  duration_ms: 8338.066957
+  type: 'test'
+  ...
+# Subtest: paid transfers use buyer association and division, exclude loans and invalid prices
+ok 4 - paid transfers use buyer association and division, exclude loans and invalid prices
+  ---
+  duration_ms: 9.146355
+  type: 'test'
+  ...
+# Subtest: upgraded midseason rows do not pollute transaction trend; legacy complete observations survive
+ok 5 - upgraded midseason rows do not pollute transaction trend; legacy complete observations survive
+  ---
+  duration_ms: 7.987819
+  type: 'test'
+  ...
+# Subtest: financial and age samples distinguish unavailable from zero, include recovery debt and user club
+ok 6 - financial and age samples distinguish unavailable from zero, include recovery debt and user club
+  ---
+  duration_ms: 7.943436
+  type: 'test'
+  ...
+# Subtest: legacy universe only exposes present association/division pairs; missing periods stay missing
+ok 7 - legacy universe only exposes present association/division pairs; missing periods stay missing
+  ---
+  duration_ms: 7.552421
+  type: 'test'
+  ...
+# Subtest: actual UI filter handles new association and sixth division; rejects unavailable division
+ok 8 - actual UI filter handles new association and sixth division; rejects unavailable division
+  ---
+  duration_ms: 10.947928
+  type: 'test'
+  ...
+# Subtest: matches profiles and seeds at common completed horizon, not unequal latest seasons
+ok 9 - matches profiles and seeds at common completed horizon, not unequal latest seasons
+  ---
+  duration_ms: 29.190023
+  type: 'test'
+  ...
+# Subtest: rejects mixed engine and duplicate trajectory even if requested horizon differs
+ok 10 - rejects mixed engine and duplicate trajectory even if requested horizon differs
+  ---
+  duration_ms: 5.732831
+  type: 'test'
+  ...
+# Subtest: rejects forged PASS, gaps and missing division data
+ok 11 - rejects forged PASS, gaps and missing division data
+  ---
+  duration_ms: 4.828997
+  type: 'test'
+  ...
+# Subtest: missing payroll samples stay unavailable and do not produce a recurrent division flag
+ok 12 - missing payroll samples stay unavailable and do not produce a recurrent division flag
+  ---
+  duration_ms: 6.570579
+  type: 'test'
+  ...
+# Subtest: distinguishes blocked, dismissal and structural failures; warnings do not count as errors
+ok 13 - distinguishes blocked, dismissal and structural failures; warnings do not count as errors
+  ---
+  duration_ms: 4.388407
+  type: 'test'
+  ...
+# Subtest: checks count invariants and distinguishes divisions with fewer than three transfers
+ok 14 - checks count invariants and distinguishes divisions with fewer than three transfers
+  ---
+  duration_ms: 5.945808
+  type: 'test'
+  ...
+# Subtest: does not equate one 25-season trajectory with a representative calibration gate
+ok 15 - does not equate one 25-season trajectory with a representative calibration gate
+  ---
+  duration_ms: 178.895436
+  type: 'test'
+  ...
+# Subtest: closed season details observe exact age bands and distinguish annual expenses from current contracts
+ok 16 - closed season details observe exact age bands and distinguish annual expenses from current contracts
+  ---
+  duration_ms: 41.457736
+  type: 'test'
+  ...
+# Subtest: settlement split counts staff threshold crossings only with reconciled booked payroll
+ok 17 - settlement split counts staff threshold crossings only with reconciled booked payroll
+  ---
+  duration_ms: 1.412352
+  type: 'test'
+  ...
+# Subtest: requires identical division universe across reports even if counts match
+ok 18 - requires identical division universe across reports even if counts match
+  ---
+  duration_ms: 3.814912
+  type: 'test'
+  ...
+# Subtest: R20-B quote is monotonic by skill, rounded, positive, and never above the old scale
+ok 19 - R20-B quote is monotonic by skill, rounded, positive, and never above the old scale
+  ---
+  duration_ms: 75.391177
+  type: 'test'
+  ...
+# Subtest: R20-B forecast excludes European guarantees, parachute and cash; quote has no career-state effects
+ok 20 - R20-B forecast excludes European guarantees, parachute and cash; quote has no career-state effects
+  ---
+  duration_ms: 33.922461
+  type: 'test'
+  ...
+# Subtest: R20-B leaves explicit and implicit unexpired coach salary intact
+ok 21 - R20-B leaves explicit and implicit unexpired coach salary intact
+  ---
+  duration_ms: 16.139811
+  type: 'test'
+  ...
+# Subtest: R20-B renewal applies the new quote only on expiry, retains identity and is idempotent
+ok 22 - R20-B renewal applies the new quote only on expiry, retains identity and is idempotent
+  ---
+  duration_ms: 16.029413
+  type: 'test'
+  ...
+# Subtest: R20-B replacement from free market reprices the expired contract, not identity
+ok 23 - R20-B replacement from free market reprices the expired contract, not identity
+  ---
+  duration_ms: 15.629242
+  type: 'test'
+  ...
+# Subtest: R20-B fresh replacement without a free coach gets new quote; Original excludes all coach pay
+ok 24 - R20-B fresh replacement without a free coach gets new quote; Original excludes all coach pay
+  ---
+  duration_ms: 19.459254
+  type: 'test'
+  ...
+# Subtest: R20-B real synthetic world quote sweep across every club and all five levels
+ok 25 - R20-B real synthetic world quote sweep across every club and all five levels
+  ---
+  duration_ms: 5197.625417
+  type: 'test'
+  ...
+# {"total":{"clubs":2589,"quotes":12945,"reduced":1690,"unchanged":11255,"floor":168,"floorOverShare":0,"invalidForecast":0},"groups":{"AND|1":{"clubs":10,"reduced":50,"unchanged":0,"floor":0},"AND|2":{"clubs":8,"reduced":40,"unchanged":0,"floor":8},"SMR|1":{"clubs":16,"reduced":80,"unchanged":0,"floor":0},"ENG|1":{"clubs":20,"reduced":0,"unchanged":100,"floor":0},"ESP|1":{"clubs":20,"reduced":0,"unchanged":100,"floor":0},"GER|1":{"clubs":18,"reduced":0,"unchanged":90,"floor":0},"ITA|1":{"clubs":20,"reduced":0,"unchanged":100,"floor":0},"FRA|1":{"clubs":18,"reduced":0,"unchanged":90,"floor":0}}}
+# Subtest: A/B comparator accepts complete equal-scope reports and retains absent settlement fields
+ok 26 - A/B comparator accepts complete equal-scope reports and retains absent settlement fields
+  ---
+  duration_ms: 36.314094
+  type: 'test'
+  ...
+# Subtest: A/B comparator rejects wrong engine and incomplete report
+ok 27 - A/B comparator rejects wrong engine and incomplete report
+  ---
+  duration_ms: 9.276536
+  type: 'test'
+  ...
+# Subtest: A/B comparator rejects scenario and universe mismatch
+ok 28 - A/B comparator rejects scenario and universe mismatch
+  ---
+  duration_ms: 9.76312
+  type: 'test'
+  ...
+# Subtest: A/B comparator rejects Original divergence rather than silently pooling
+ok 29 - A/B comparator rejects Original divergence rather than silently pooling
+  ---
+  duration_ms: 11.350172
+  type: 'test'
+  ...
+# Subtest: Stadium principal and unpaid instalments are not additional liabilities; snapshot is pure
+ok 30 - Stadium principal and unpaid instalments are not additional liabilities; snapshot is pure
+  ---
+  duration_ms: 1.645531
+  type: 'test'
+  ...
+# Subtest: Reject impossible credit balances, negative and nonfinite numbers
+ok 31 - Reject impossible credit balances, negative and nonfinite numbers
+  ---
+  duration_ms: 0.557816
+  type: 'test'
+  ...
+# Subtest: Reconciles deficits, capitalised interest, cash repayments and writeoffs without counting conversions
+ok 32 - Reconciles deficits, capitalised interest, cash repayments and writeoffs without counting conversions
+  ---
+  duration_ms: 1.663641
+  type: 'test'
+  ...
+# Subtest: Separates refinance scheduling from a principal write-off
+ok 33 - Separates refinance scheduling from a principal write-off
+  ---
+  duration_ms: 0.660107
+  type: 'test'
+  ...
+# Subtest: Missing or duplicated settlements are rejected
+ok 34 - Missing or duplicated settlements are rejected
+  ---
+  duration_ms: 0.353424
+  type: 'test'
+  ...
+# Subtest: Detects unexplained liability changes and changes outside settlement
+ok 35 - Detects unexplained liability changes and changes outside settlement
+  ---
+  duration_ms: 0.384648
+  type: 'test'
+  ...
+# Subtest: Instrumentation requires exact unique hooks and compiles without editing runtime
+ok 36 - Instrumentation requires exact unique hooks and compiles without editing runtime
+  ---
+  duration_ms: 118.503256
+  type: 'test'
+  ...
+# Subtest: Opening cash prototype only repairs rounding to zero, never changes positive legacy budgets
+ok 37 - Opening cash prototype only repairs rounding to zero, never changes positive legacy budgets
+  ---
+  duration_ms: 0.695585
+  type: 'test'
+  ...
+# Subtest: Opening cash prototype covers all clubs/divisions and changes zero cases only
+ok 38 - Opening cash prototype covers all clubs/divisions and changes zero cases only
+  ---
+  duration_ms: 604.389453
+  type: 'test'
+  ...
+# Subtest: Summary accepts matched complete report, rejects incomplete, wrong hash and duplicate trajectory
+ok 39 - Summary accepts matched complete report, rejects incomplete, wrong hash and duplicate trajectory
+  ---
+  duration_ms: 6.319334
+  type: 'test'
+  ...
+# Subtest: Summary rejects mismatched baseline data and altered debt totals
+ok 40 - Summary rejects mismatched baseline data and altered debt totals
+  ---
+  duration_ms: 1.245661
+  type: 'test'
+  ...
+# Subtest: Completed opening-cash experiment compares only the explicitly matched variant
+ok 41 - Completed opening-cash experiment compares only the explicitly matched variant
+  ---
+  duration_ms: 113.455361
+  type: 'test'
+  ...
+# Subtest: Opening-cash comparator rejects incorrect engine provenance and incomplete/mismatched experiments
+ok 42 - Opening-cash comparator rejects incorrect engine provenance and incomplete/mismatched experiments
+  ---
+  duration_ms: 178.532743
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8532.463985

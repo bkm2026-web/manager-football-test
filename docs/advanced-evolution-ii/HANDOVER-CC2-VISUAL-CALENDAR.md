@@ -1,0 +1,12 @@
+# MFW — CC2 Visual Calendar
+Test only; parent a97cffe14ee73632469cebf2fa2d132a018314d7. Production HOLD.
+## Scope
+Second approved stage after CC1. No new calendar engine, saves, dates or competition rules.
+- Three calendar destinations: Club schedule, Global calendar and Deadlines. Existing registration remains reachable within Deadlines and from the original registration deep link. Original transfer/finance/contracts/loans logic shared with legacy calendar.
+- Actual season length, 30-sporting-day windows, previous/next, Today, full-season toggle, proportional seasonal track and event count. Own view is explicitly current senior season. Global view retains archived-year controls and opens historical years in full-season mode. No new wall-clock dates.
+- Compact chronology: recorded scores, live (only when real match exists), confirmed schedule, rest, possible cup window, unavailable historical information. Future draw windows do not show scores or opponents. Eliminated/completed own cups cannot project additional participation. Historical senior rounds do not claim individual match counts or scores; recorded U20 and cup results retain the engine data. Global scope is the career leagues and international cups the engine actually exposes, not every world league.
+- Calendar rows open existing competition matches views (with recorded region/year and round when known); no implicit advance or mutation. Landscape uses one constrained list scroll area with fixed period controls; desktop uses spare width without a duplicate calendar.
+## Validation
+Exact-source changed JS parsed. Verified five modified precache assets against parent hashes; generated new release 3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6-fa2-aeii1-dialogfix1-scoutfix1-aeii2a-aeii2b-rule3a-rule3b-rule3c-rule3d-risk1-landscape1-u20scroll1-cc1-cc2 signature f0115442debdeb6f21706b5e9dc80229c99e3cd075ae65cb44a0bcfe533e8455. Real browser test extended for period filtering, Today, full season, exact fixture IDs, reserved windows, deadlines, registration, scroll and unchanged slots. Older global calendar test routes updated separately. Browser/physical Android verification remains pending until CI and device test. CC1 static/PWA workflow passed; CC1 UI workflow was still in progress at start. No new branch, no production merge.
+## Next
+CC3 Competition Experience: visual brackets, group tables, qualifications and league details. Preserve historical-data availability and source labels.

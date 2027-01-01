@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: Global governance: cycle is anchored in canonical continental editions; exact quotas and no double entry
+ok 1 - Global governance: cycle is anchored in canonical continental editions; exact quotas and no double entry
+  ---
+  duration_ms: 734.236404
+  type: 'test'
+  ...
+# Subtest: Global calendar: every catalog division fits all 21 post-league windows in one season
+ok 2 - Global calendar: every catalog division fits all 21 post-league windows in one season
+  ---
+  duration_ms: 0.465766
+  type: 'test'
+  ...
+# Subtest: Global archives: annual 6-champion cup, 32-club groups and round-of-16 draw, all results canonical
+ok 3 - Global archives: annual 6-champion cup, 32-club groups and round-of-16 draw, all results canonical
+  ---
+  duration_ms: 4.942188
+  type: 'test'
+  ...
+# Subtest: Global match: live and fast use the same engine, group loss does not eliminate early
+ok 4 - Global match: live and fast use the same engine, group loss does not eliminate early
+  ---
+  duration_ms: 1649.594517
+  type: 'test'
+  ...
+# Subtest: Global validation rejects missing AI edition, foreign draw alteration, group shootout and false qualifier
+ok 5 - Global validation rejects missing AI edition, foreign draw alteration, group shootout and false qualifier
+  ---
+  duration_ms: 71.926082
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2593.191792

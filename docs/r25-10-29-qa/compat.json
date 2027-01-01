@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "commands": 73,
+  "identicalStates": 75,
+  "restores": 150,
+  "seniorMatches": 122,
+  "youthMatches": 122,
+  "cupMatches": 22,
+  "cups": [
+    {
+      "kind": "national",
+      "matches": 7
+    },
+    {
+      "kind": "elite",
+      "matches": 7
+    },
+    {
+      "kind": "super",
+      "matches": 1
+    },
+    {
+      "kind": "world",
+      "matches": 7
+    }
+  ],
+  "cases": [
+    {
+      "country": "ROU",
+      "rounds": 2,
+      "season": 1,
+      "phase": "ready"
+    },
+    {
+      "country": "GIB",
+      "rounds": 22,
+      "season": 2,
+      "phase": "ready"
+    }
+  ]
+}

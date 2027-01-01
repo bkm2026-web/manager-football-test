@@ -1,0 +1,31 @@
+{
+  "node": "v22.16.0",
+  "scope": "Natural careers, synthetic players, no injected wins. Legacy run uses actual previous archive source. Cups played whenever qualified in Basic runs; controlled cup tests separate.",
+  "reports": [
+    {
+      "country": "ARG",
+      "seed": 41,
+      "years": 1,
+      "basic": true,
+      "transitions": 79,
+      "leagueResults": 156,
+      "cupResults": 0,
+      "cups": 0,
+      "redCardsInUserMatches": 4,
+      "injuriesInUserMatches": 14,
+      "setPieceGoalsInUserMatches": 11,
+      "legacyParity": 0,
+      "elapsedMs": 1185,
+      "checkpoints": [
+        {
+          "year": 1,
+          "bytes": 77551,
+          "day": 366,
+          "transitions": 79,
+          "leagueResults": 156,
+          "cupResults": 0
+        }
+      ]
+    }
+  ]
+}

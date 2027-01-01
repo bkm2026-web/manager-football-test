@@ -1,0 +1,36 @@
+name: GSCM paired economic calibration
+on:
+  push:
+    branches: [Test]
+    paths:
+      - 'scripts/gscm-*.cjs'
+      - 'scripts/check-gscm-long.mjs'
+      - 'scripts/check-gscm-ecosystem.mjs'
+      - '.github/workflows/gscm-calibration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        country: [AND, ROU, CAN]
+        policy: [steady, prudent]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run GSCM-03 opening-only vs recurring economics, 10 seasons
+        run: node --max-old-space-size=6144 scripts/check-gscm-ecosystem.mjs ${{ matrix.country }} 42 ${{ matrix.policy }} 10 evidence/gscm/paired.json
+      - name: Upload paired season evidence (including partial failures)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gscm-${{ matrix.country }}-${{ matrix.policy }}
+          path: evidence/gscm/paired.json
+          if-no-files-found: warn

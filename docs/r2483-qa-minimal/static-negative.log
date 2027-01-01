@@ -1,0 +1,5 @@
+PASS missing startup module rejected
+PASS missing runtime resource rejected
+PASS invalid JavaScript rejected
+PASS stale cache digest rejected
+PASS runtime restored; positive check passed again

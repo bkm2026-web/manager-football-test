@@ -1,0 +1,149 @@
+{
+  "scope": "synthetic fixtures only; two layouts, one demonstration palette, no actual game/phone/native storage",
+  "configurations": [
+    {
+      "view": "squad",
+      "lang": "ro",
+      "viewport": [
+        360,
+        800
+      ],
+      "status": "PASS",
+      "minTargetHeight": 44,
+      "maxFaceHeight": 41.03125
+    },
+    {
+      "view": "match",
+      "lang": "ro",
+      "viewport": [
+        360,
+        800
+      ],
+      "status": "PASS",
+      "minTargetHeight": 44,
+      "maxFaceHeight": 41.03125
+    },
+    {
+      "view": "squad",
+      "lang": "en",
+      "viewport": [
+        360,
+        800
+      ],
+      "status": "PASS",
+      "minTargetHeight": 44,
+      "maxFaceHeight": 41.03125
+    },
+    {
+      "view": "match",
+      "lang": "en",
+      "viewport": [
+        360,
+        800
+      ],
+      "status": "PASS",
+      "minTargetHeight": 44,
+      "maxFaceHeight": 41.03125
+    },
+    {
+      "view": "squad",
+      "lang": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "status": "PASS",
+      "minTargetHeight": 44,
+      "maxFaceHeight": 41.03125
+    },
+    {
+      "view": "match",
+      "lang": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "status": "PASS",
+      "minTargetHeight": 44,
+      "maxFaceHeight": 41.03125
+    },
+    {
+      "view": "squad",
+      "lang": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "status": "PASS",
+      "minTargetHeight": 44,
+      "maxFaceHeight": 41.03125
+    },
+    {
+      "view": "match",
+      "lang": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "status": "PASS",
+      "minTargetHeight": 44,
+      "maxFaceHeight": 41.03125
+    },
+    {
+      "view": "squad",
+      "lang": "ro",
+      "viewport": [
+        844,
+        390
+      ],
+      "status": "PASS",
+      "minTargetHeight": 44,
+      "maxFaceHeight": 41.03125
+    },
+    {
+      "view": "match",
+      "lang": "ro",
+      "viewport": [
+        844,
+        390
+      ],
+      "status": "PASS",
+      "minTargetHeight": 44,
+      "maxFaceHeight": 41.03125
+    },
+    {
+      "view": "squad",
+      "lang": "en",
+      "viewport": [
+        844,
+        390
+      ],
+      "status": "PASS",
+      "minTargetHeight": 44,
+      "maxFaceHeight": 41.03125
+    },
+    {
+      "view": "match",
+      "lang": "en",
+      "viewport": [
+        844,
+        390
+      ],
+      "status": "PASS",
+      "minTargetHeight": 44,
+      "maxFaceHeight": 41.03125
+    }
+  ],
+  "passed": 12,
+  "negative_test": {
+    "status": "PASS",
+    "detected": [
+      "DOCUMENT_OVERFLOW_X",
+      "FULL_BRAND_NOT_VISIBLE",
+      "NO_VISIBLE_TITLE",
+      "SMALL_TARGET",
+      "UNLABELED_CONTROL",
+      "UNMAPPED_VIEW"
+    ]
+  }
+}

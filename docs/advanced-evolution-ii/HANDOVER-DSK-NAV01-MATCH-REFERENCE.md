@@ -1,0 +1,6 @@
+# DSK-NAV01 — Match is the approved main-navigation reference
+Date: 2026-12-15. Test only. Base 8ab5709a31cd8fcfbb439f0823912efaff10dc88.
+
+Owner supplied a desktop photo of the selected Match button: tinted surface, normal readable text/icon, rounded accent ring and lower accent. Apply that selection to Home, Squad, Transfers, Finances, Competitions, Club and Inbox, not the reverse. Exactly one existing rule in the desktop-only stylesheet changes. Copy the original Soft Studio Match background, ink, inset ring and selected weight. Reuse the already shared ::before lower accent. Unselected items, secondary menus, card styles, header, dimensions, routes, actual Match CSS, Match Preparation, 2D and mobile/tablet stay unchanged. Theme colors remain dynamic. No new engine, JavaScript or save change.
+
+Verified source reference, one-rule replacement (reversing it reproduces the previous file byte-for-byte), previous asset hashes/signature and new PWA inventory. Added source assertion and actual browser comparisons of all eight selected main navigation faces, text/icon, ring and lower pseudo-element against the unchanged Match reference in each desktop profile. Continue full desktop visual QA from DSK-01. CI/browser and physical screenshot verification pending; no production promotion.

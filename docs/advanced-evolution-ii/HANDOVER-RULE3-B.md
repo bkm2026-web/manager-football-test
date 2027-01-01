@@ -1,0 +1,20 @@
+# MFW — Rule of 3 B: Sporting management
+
+Test only. Parent 4867b0cfa4dd3c428984379637308c13df33c91f. Production HOLD. No new branches.
+
+## Real player benefit
+Squad → Team preparation: three optional weekly programmes, applied atomically with one decision. Basic has 3 active training days / 4 recovery or rest days; Medium (unchanged default) 4/3; Advanced 5/2. Current programme is derived from the exact seven saved sessions. Customized is a state, not a fourth preset. Optional daily editor expands separately; existing six session categories and all manual choices remain. Team and player intensity remain independent, mapped Basic/light, Medium/normal, Advanced/intense; following the team is inheritance, not a fourth intensity. The shortcut does not automatically alter intensity, delegate team focus, spend money, advance time, award progress or consume RNG. Existing workload/recovery and injury logic remains authoritative. Basic is viable; advanced is not intrinsically better.
+
+Match assistant uses Basic/automatic, Medium/semi-automatic, Advanced/manual, retaining all original behaviours and choice. Tactics: existing three essential instructions and three optional detailed instructions, each exactly three choices; no fake intermediate tier. Formations, positional duties, attributes, session types and player roles are different tactical alternatives, not progression ladders. Scout: Basic public profile (no report fee, POT unknown), Medium observation (existing EUR 200), Advanced detailed report (existing EUR 450 after observation). The completed report level is dated; pending remains a status. Staff existing 1–3 levels remain; zero is vacant, not an extra level. No new paid scout product, staff or opponent-analysis mechanics; scouting geography and further global surfaces remain for audit. No match engine edits.
+
+## Compatibility
+New command training-preset uses existing week array, existing schema and format. No new persistent marker, no automatic changes to old weeks, previous reader can read saved preset results. Same-preset local command is no-op; actual change writes one revision. Custom day edits remain available. Existing finance, slot and PWA storage unchanged.
+
+## Evidence at commit
+Isolated V8 with exact GitHub parent sources: JS syntax parsed; all 3 preset commands equivalent to seven prior individual edits apart from revision, old reader accepted result, exact fresh save parity, invalid fourth rejected, custom state derived, core facts, no unrelated money/team/RNG changes. Actual sporting-day progress exercised; no claims of broad balance or performance. Added Node focused tests including storage no-op and isolation, actual RO/EN compact browser check, existing assistant check extended and historical training script adapted for collapsed customization. Exact CI/Pages PASS (evidence below). Reconstructed PWA block using verified parent hashes, 8 changed runtime asset hashes; official regeneration in CI required. Release 3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6-fa2-aeii1-dialogfix1-scoutfix1-aeii2a-aeii2b-rule3a-rule3b; signature e4c0d086d830af3c9ff9ea28f0220dfb14907cdcee63491f5eed255d2703e068.
+
+NEXT: exact CI/Pages and concrete corrections if necessary; physical Android remains pending. Stage C commercial/UX: at most 3 real sponsor alternatives, proportional economics, no fabricated fans, simplify remaining navigation and audit legacy surfaces; no global compliance certification yet. Preserve full .34 chain, A01–A12, Android/HTTPS and owner GO before production.
+
+## Exact verification — 12.12.2026
+
+Runtime commit 017c305e6c56380cac017c7fef7698596d4a5985. [Test CI](https://github.com/bkm2026-web/manager-football-test/actions/runs/49030632242) SUCCESS at 21:51:14 UTC, both jobs including Rule of 3 sport and official PWA regeneration. [Pages](https://github.com/bkm2026-web/manager-football-test/actions/runs/49030630825) SUCCESS at 21:50:42 UTC. Physical Android remains pending. Stage C follows in HANDOVER-RULE3-C.md.

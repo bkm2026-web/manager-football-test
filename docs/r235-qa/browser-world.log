@@ -1,0 +1,9 @@
+PASS Actual simulated national title unlocks the tournament; reading keeps the previous format and bytes
+PASS World cup entry shows opponent and eight champions without altering domestic results or players
+PASS Manager controls cup XI and plan separately from the league
+PASS Mid-match restore preserves the exact cup state, score, clock and RNG
+PASS RO/EN draft retained; real touchline controls produce logged substitution and tactical intervention
+PASS Match and competition at 320/390/768/1440 CSS px without horizontal page overflow
+PASS Knockout ends with all seven results and an actual tournament winner; domestic state unchanged
+PASS Next season retains completed cup history and club identity
+PASS Native export restores in empty simulated storage, including world history

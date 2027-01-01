@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {createEngineContext} from '../scripts/engine-harness.mjs';
+const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const c=createEngineContext(read('js/engine.js'));c.assert=assert;
+test('number formatting is locale-aware and does not change original value',()=>{vm.runInContext(`const original=83.55661515151516;assert.equal(displayNumberRC8(original,1,'ro'),'83,6');assert.equal(displayNumberRC8(original,1,'en'),'83.6');assert.equal(displayNumberRC8(100,1,'ro'),'100');assert.equal(displayNumberRC8(NaN),'–');assert.equal(displayLongDecimalsRC8('Forma 83.55661515151516%','ro'),'Forma 83,56%');assert.equal(original,83.55661515151516);`,c);});
+test('regional brackets retain club identities',()=>{vm.runInContext(`const b=bracket([{id:1,name:'A',str:80},{id:2,name:'B',str:80}],123);const m=b.rounds[0][0];assert.equal(m.clubA,1);assert.equal(m.clubB,2);assert.equal(m.clubWinner,m.win==='A'?1:2);`,c);});
+test('new coefficient uses documented seasons only, not legacy points',()=>{const window={};vm.runInNewContext(read('js/mf-global-rankings.js'),{window});const S={season:3,teams:[{id:0,name:'A',clubKey176:'a'},{id:1,name:'B',clubKey176:'b'}],internationalRC8:{seasons:{2:{coverage:['euro:CL'],points:{a:12,b:5}}}}};const d=window.MFGlobalRankings.snapshot(S);assert.equal(d.rows[0].coef,12);assert.equal(d.rows[1].coef,5);assert.equal(d.modernYears.join(','),'2');});
+test('season ledger records played results once and does not fabricate earlier seasons',()=>{vm.runInContext(`startSyntheticCareer({name:'RC8',country:'Romania',difficulty:'accesibil',seed:2917,takeover:false});const comp=state.euro.comps.CL;const h=comp.teams[0],a=comp.teams[1];comp.results=[{h,a,gh:2,ga:1}];comp.winner=h;comp.f={h,a,w:h};const d=internationalLedgerRC8();assert.equal(d.points[teamKey176(T(h))],12);assert.equal(d.points[teamKey176(T(a))],6);assert.equal(internationalLedgerRC8(),d);assert.equal(Object.keys(state.internationalRC8.seasons).length,1);`,c,{timeout:30000});});

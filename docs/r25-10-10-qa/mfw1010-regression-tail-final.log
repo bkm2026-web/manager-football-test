@@ -1,0 +1,393 @@
+TAP version 13
+# R25.7 natural AND { matches: 16, cups: 1, season: 2, paidAssignments: 13 }
+# Subtest: R25.7 explicit activation, legacy format and free dated report unchanged; compact restore
+ok 1 - R25.7 explicit activation, legacy format and free dated report unchanged; compact restore
+  ---
+  duration_ms: 321.553364
+  type: 'test'
+  ...
+# Subtest: R25.7 discovery exposes more real eligible targets, watchlist makes a legal market offer
+ok 2 - R25.7 discovery exposes more real eligible targets, watchlist makes a legal market offer
+  ---
+  duration_ms: 97.288727
+  type: 'test'
+  ...
+# Subtest: R25.7 paid assignment and completion by sporting day, precise dated range and no query mutation
+ok 3 - R25.7 paid assignment and completion by sporting day, precise dated range and no query mutation
+  ---
+  duration_ms: 512.764652
+  type: 'test'
+  ...
+# Subtest: R25.7 existing specialist levels increase capacity and reduce duration, independent fees; rejects tampering
+ok 4 - R25.7 existing specialist levels increase capacity and reduce duration, independent fees; rejects tampering
+  ---
+  duration_ms: 178.756643
+  type: 'test'
+  ...
+# Subtest: R25.7 insufficient cash and live match reject atomically; purchase is independent of scouting
+ok 5 - R25.7 insufficient cash and live match reject atomically; purchase is independent of scouting
+  ---
+  duration_ms: 121.451464
+  type: 'test'
+  ...
+# Subtest: R25.7 cumulative match engine, cup and rollover preserve scouting ledger, completed reports and seasonal cap
+ok 6 - R25.7 cumulative match engine, cup and rollover preserve scouting ledger, completed reports and seasonal cap
+  ---
+  duration_ms: 1794.682035
+  type: 'test'
+  ...
+# Subtest: R25.7 paid report survives purchase while pending, remains a dated snapshot and fee is verified
+ok 7 - R25.7 paid report survives purchase while pending, remains a dated snapshot and fee is verified
+  ---
+  duration_ms: 177.618766
+  type: 'test'
+  ...
+# Subtest: R25.7 scouting uses no match randomness and does not change results on otherwise identical funded careers
+ok 8 - R25.7 scouting uses no match randomness and does not change results on otherwise identical funded careers
+  ---
+  duration_ms: 198.83794
+  type: 'test'
+  ...
+# Subtest: Spatial engine: 32 seeds, full / 5 minute / half views share identical journal, result and RNG
+ok 9 - Spatial engine: 32 seeds, full / 5 minute / half views share identical journal, result and RNG
+  ---
+  duration_ms: 3752.270341
+  type: 'test'
+  ...
+# Subtest: Spatial live tactical changes use actual positions and replay validates complete event journal
+ok 10 - Spatial live tactical changes use actual positions and replay validates complete event journal
+  ---
+  duration_ms: 163.315503
+  type: 'test'
+  ...
+# Subtest: Production league: instant full, interval continuation and compact restore settle identically
+ok 11 - Production league: instant full, interval continuation and compact restore settle identically
+  ---
+  duration_ms: 1634.756193
+  type: 'test'
+  ...
+# Subtest: Production season and national cup: full and segmented settlement, promotion rollover and portable saves
+ok 12 - Production season and national cup: full and segmented settlement, promotion rollover and portable saves
+  ---
+  duration_ms: 4909.185363
+  type: 'test'
+  ...
+# Subtest: AI preparation uses five existing shapes, eligible players and no mutation or RNG draw
+ok 13 - AI preparation uses five existing shapes, eligible players and no mutation or RNG draw
+  ---
+  duration_ms: 254.44368
+  type: 'test'
+  ...
+# Subtest: AI chooses defence-heavy available squad and rests pressing when tired
+ok 14 - AI chooses defence-heavy available squad and rests pressing when tired
+  ---
+  duration_ms: 72.730819
+  type: 'test'
+  ...
+# Subtest: Refined rules preserve real energy costs and strengthen attacking presence trade-off
+ok 15 - Refined rules preserve real energy costs and strengthen attacking presence trade-off
+  ---
+  duration_ms: 49.103049
+  type: 'test'
+  ...
+# Subtest: A match already in progress under previous rules completes under its saved match revision; next match uses refined rules
+ok 16 - A match already in progress under previous rules completes under its saved match revision; next match uses refined rules
+  ---
+  duration_ms: 196.805171
+  type: 'test'
+  ...
+# Subtest: National cup forecasts the actual selected formation and preserves match version on restore
+ok 17 - National cup forecasts the actual selected formation and preserves match version on restore
+  ---
+  duration_ms: 1367.049755
+  type: 'test'
+  ...
+# R25.4 isolated 64-seed samples: {
+#   defensive: { shots: 718, xg: 51.050000000000004 },
+#   attacking: { shots: 744, xg: 67.59 },
+#   quick: { shots: 770, xg: 56.55 },
+#   slow: { shots: 700, xg: 62.420000000000016 },
+#   narrow: { shots: 744, xg: 60.30000000000001 },
+#   wide: { shots: 722, xg: 64.14000000000001 }
+# }
+# R25.4 natural AND: league, 1 cup competition(s), S2 rollover
+# Subtest: R25.4 old formats and read-only previews remain byte-stable; explicit activation and compact restore
+ok 18 - R25.4 old formats and read-only previews remain byte-stable; explicit activation and compact restore
+  ---
+  duration_ms: 597.227196
+  type: 'test'
+  ...
+# Subtest: R25.4 plan/marker boundaries reject invalid instructions, downgrade and mid-match activation
+ok 19 - R25.4 plan/marker boundaries reject invalid instructions, downgrade and mid-match activation
+  ---
+  duration_ms: 80.367464
+  type: 'test'
+  ...
+# Subtest: R25.4 actual secondary XI uses assigned position and a 10% adaptation factor; natural role and attributes remain unchanged
+ok 20 - R25.4 actual secondary XI uses assigned position and a 10% adaptation factor; natural role and attributes remain unchanged
+  ---
+  duration_ms: 115.552792
+  type: 'test'
+  ...
+# Subtest: R25.4 neutral natural-position match is identical to old rules; tempo actually trades energy and chances
+ok 21 - R25.4 neutral natural-position match is identical to old rules; tempo actually trades energy and chances
+  ---
+  duration_ms: 921.525021
+  type: 'test'
+  ...
+# Subtest: R25.4 live instructions and secondary substitutions are journaled and restored; no retroactive result
+ok 22 - R25.4 live instructions and secondary substitutions are journaled and restored; no retroactive result
+  ---
+  duration_ms: 159.929519
+  type: 'test'
+  ...
+# Subtest: R25.4 eligibility and repair preserve unaffected secondary slots; registration limits still use natural positions
+ok 23 - R25.4 eligibility and repair preserve unaffected secondary slots; registration limits still use natural positions
+  ---
+  duration_ms: 42.330577
+  type: 'test'
+  ...
+# Subtest: R25.4 cumulative natural season, national cup and rollover retain advanced tactics and earlier systems
+ok 24 - R25.4 cumulative natural season, national cup and rollover retain advanced tactics and earlier systems
+  ---
+  duration_ms: 1766.821271
+  type: 'test'
+  ...
+# Subtest: Training evolution: automatic safe migration, unchanged old data, no RNG or financial charge; invalid state rejected
+ok 25 - Training evolution: automatic safe migration, unchanged old data, no RNG or financial charge; invalid state rejected
+  ---
+  duration_ms: 327.111444
+  type: 'test'
+  ...
+# Subtest: Training evolution: distinct weekly programmes, no progress without sporting time; injury, overload and rest
+ok 26 - Training evolution: distinct weekly programmes, no progress without sporting time; injury, overload and rest
+  ---
+  duration_ms: 1494.631305
+  type: 'test'
+  ...
+# Subtest: Training evolution: meaningful age limits, skills evolve independently, individual talks cannot be repeated
+ok 27 - Training evolution: meaningful age limits, skills evolve independently, individual talks cannot be repeated
+  ---
+  duration_ms: 1725.731804
+  type: 'test'
+  ...
+# Subtest: Training evolution: same spatial snapshot in all match modes; no edits during live match; replay rejects malformed preparation
+ok 28 - Training evolution: same spatial snapshot in all match modes; no edits during live match; replay rejects malformed preparation
+  ---
+  duration_ms: 1247.711136
+  type: 'test'
+  ...
+# Subtest: Training evolution: season, cup sporting days and annual reset; contracted wages preserved, new profiles valid
+ok 29 - Training evolution: season, cup sporting days and annual reset; contracted wages preserved, new profiles valid
+  ---
+  duration_ms: 2941.179261
+  type: 'test'
+  ...
+# Subtest: Training evolution: local Core commands, facts, compact storage, repeated selection and rejected talk are atomic
+ok 30 - Training evolution: local Core commands, facts, compact storage, repeated selection and rejected talk are atomic
+  ---
+  duration_ms: 107.552765
+  type: 'test'
+  ...
+# Subtest: Unified domestic AI monthly settlement: same terms for every tier, explicit operations before payroll, exact cash and debt
+ok 31 - Unified domestic AI monthly settlement: same terms for every tier, explicit operations before payroll, exact cash and debt
+  ---
+  duration_ms: 1250.955382
+  type: 'test'
+  ...
+# Subtest: Legacy months and balances remain unchanged on safe migration; next months use the unified rules
+ok 32 - Legacy months and balances remain unchanged on safe migration; next months use the unified rules
+  ---
+  duration_ms: 1062.855532
+  type: 'test'
+  ...
+# Subtest: Rollover uses actual rank prize in each division instead of annual grant, and promotion changes the future terms
+ok 33 - Rollover uses actual rank prize in each division instead of annual grant, and promotion changes the future terms
+  ---
+  duration_ms: 3388.558828
+  type: 'test'
+  ...
+# Subtest: Domestic accounts are actual, external clubs use the same read-only projection without fictitious cash
+ok 34 - Domestic accounts are actual, external clubs use the same read-only projection without fictitious cash
+  ---
+  duration_ms: 26.296805
+  type: 'test'
+  ...
+# R25.8 season 1 {
+#   externalDivisions: 172,
+#   promotions: 188,
+#   relegations: 188,
+#   saveBytes: 203899
+# }
+# R25.8 season 2 {
+#   externalDivisions: 172,
+#   promotions: 188,
+#   relegations: 188,
+#   saveBytes: 297363
+# }
+# R25.8 elite entrants { foreign: 7, promoted: 1 }
+# Subtest: R25.8 explicit season-start activation, legacy save unchanged, no RNG or financial impact and compact restore
+ok 35 - R25.8 explicit season-start activation, legacy save unchanged, no RNG or financial impact and compact restore
+  ---
+  duration_ms: 491.49849
+  type: 'test'
+  ...
+# Subtest: R25.8 complete catalog coverage and detached profiles without hidden potential or writes
+ok 36 - R25.8 complete catalog coverage and detached profiles without hidden potential or writes
+  ---
+  duration_ms: 39.522342
+  type: 'test'
+  ...
+# Subtest: R25.8 two natural season rollovers, exact pyramids and movement conservation across every foreign association
+ok 37 - R25.8 two natural season rollovers, exact pyramids and movement conservation across every foreign association
+  ---
+  duration_ms: 4446.940459
+  type: 'test'
+  ...
+# Subtest: R25.8 promoted club identity, projected players and league history persist, top-tier ranking uses new membership
+ok 38 - R25.8 promoted club identity, projected players and league history persist, top-tier ranking uses new membership
+  ---
+  duration_ms: 5.122992
+  type: 'test'
+  ...
+# Subtest: R25.8 malformed version, wrong archive membership and tampered results rejected
+ok 39 - R25.8 malformed version, wrong archive membership and tampered results rejected
+  ---
+  duration_ms: 123.111989
+  type: 'test'
+  ...
+# Subtest: R25.8 opt-in in season 2 keeps Basic archives and first-tier results; no invented lower league history
+ok 40 - R25.8 opt-in in season 2 keeps Basic archives and first-tier results; no invented lower league history
+  ---
+  duration_ms: 2208.680309
+  type: 'test'
+  ...
+# Subtest: R25.8 first-season opt-in leaves domestic sporting RNG and first-tier foreign results unchanged
+ok 41 - R25.8 first-season opt-in leaves domestic sporting RNG and first-tier foreign results unchanged
+  ---
+  duration_ms: 1056.367485
+  type: 'test'
+  ...
+# Subtest: R25.8 actual international entrants use the promoted top-tier membership and archived ranking
+ok 42 - R25.8 actual international entrants use the promoted top-tier membership and archived ranking
+  ---
+  duration_ms: 3047.523712
+  type: 'test'
+  ...
+# Subtest: EUR unchanged and other currencies explicitly approximate
+ok 43 - EUR unchanged and other currencies explicitly approximate
+  ---
+  duration_ms: 19.581419
+  type: 'test'
+  ...
+# Subtest: invalid preferences fall back and negative balances preserve sign
+ok 44 - invalid preferences fall back and negative balances preserve sign
+  ---
+  duration_ms: 0.259112
+  type: 'test'
+  ...
+# Subtest: eight themes retain all seven approved IDs and default
+ok 45 - eight themes retain all seven approved IDs and default
+  ---
+  duration_ms: 3.636806
+  type: 'test'
+  ...
+# Subtest: each theme persists only its own preference, independently of saves
+ok 46 - each theme persists only its own preference, independently of saves
+  ---
+  duration_ms: 11.006349
+  type: 'test'
+  ...
+# Subtest: invalid saved or requested theme falls back to modern
+ok 47 - invalid saved or requested theme falls back to modern
+  ---
+  duration_ms: 3.589098
+  type: 'test'
+  ...
+# Subtest: storage failure keeps selection in memory
+ok 48 - storage failure keeps selection in memory
+  ---
+  duration_ms: 1.100164
+  type: 'test'
+  ...
+# Subtest: both assets are offline and loaded by both active pages
+ok 49 - both assets are offline and loaded by both active pages
+  ---
+  duration_ms: 3.688433
+  type: 'test'
+  ...
+# Subtest: Unified founding includes all Basic extensions, with no rules picker in the ordinary UI
+ok 50 - Unified founding includes all Basic extensions, with no rules picker in the ordinary UI
+  ---
+  duration_ms: 181.344725
+  type: 'test'
+  ...
+# Subtest: 79 associations found the unified edition and every domestic club has exactly 18 real contracts before any transfer
+ok 51 - 79 associations found the unified edition and every domestic club has exactly 18 real contracts before any transfer
+  ---
+  duration_ms: 2017.395521
+  type: 'test'
+  ...
+# Subtest: New sponsor, prize, ticket and sale/loan terms are consistent; old edition remains available for existing saves
+ok 52 - New sponsor, prize, ticket and sale/loan terms are consistent; old edition remains available for existing saves
+  ---
+  duration_ms: 108.235994
+  type: 'test'
+  ...
+# Subtest: Ordinary periodic revenue does not rescue cash shortage; unpaid operations and wages remain due
+ok 53 - Ordinary periodic revenue does not rescue cash shortage; unpaid operations and wages remain due
+  ---
+  duration_ms: 8.714069
+  type: 'test'
+  ...
+# Subtest: Every 30-day AI payroll posts actual contracted wages once and reconciles every club cash, including inactive divisions
+ok 54 - Every 30-day AI payroll posts actual contracted wages once and reconciles every club cash, including inactive divisions
+  ---
+  duration_ms: 203.147007
+  type: 'test'
+  ...
+# Subtest: Incoming loan preserves AI ownership and excludes the original AI salary from its payroll until return; outgoing loan charges borrower
+ok 55 - Incoming loan preserves AI ownership and excludes the original AI salary from its payroll until return; outgoing loan charges borrower
+  ---
+  duration_ms: 799.000219
+  type: 'test'
+  ...
+# Subtest: Active contracts keep signed wages and expiry through a rollover, expiring contracts renew, AI trades change employer
+ok 56 - Active contracts keep signed wages and expiry through a rollover, expiring contracts renew, AI trades change employer
+  ---
+  duration_ms: 2388.774133
+  type: 'test'
+  ...
+# Subtest: A national ban cannot block a league ban on the same position; activate only current competition and keep queue
+ok 57 - A national ban cannot block a league ban on the same position; activate only current competition and keep queue
+  ---
+  duration_ms: 46.631604
+  type: 'test'
+  ...
+# Subtest: Active league suspension is served by an actual club match even if player is unregistered; bye never serves it
+ok 58 - Active league suspension is served by an actual club match even if player is unregistered; bye never serves it
+  ---
+  duration_ms: 174.906649
+  type: 'test'
+  ...
+# Subtest: Loan return preserves both same-position suspensions and serves them in successive league appearances
+ok 59 - Loan return preserves both same-position suspensions and serves them in successive league appearances
+  ---
+  duration_ms: 617.669246
+  type: 'test'
+  ...
+# Subtest: New standard and compact saves round-trip, restart retains unified rules; old saved edition remains unchanged
+ok 60 - New standard and compact saves round-trip, restart retains unified rules; old saved edition remains unchanged
+  ---
+  duration_ms: 86.359704
+  type: 'test'
+  ...
+1..60
+# tests 60
+# suites 0
+# pass 60
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17203.157412

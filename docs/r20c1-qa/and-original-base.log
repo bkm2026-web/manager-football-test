@@ -1,0 +1,18 @@
+CHECKPOINT {"season":1,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":0,"debtClubs":78,"negativeCash":0,"rosterSample":56988,"paidTransfers":1222,"paidFees":777255000,"divisionsWithPaidSample":161,"compactBytes":24421629},"errors":{},"warnings":{},"fired":false}
+CHECKPOINT {"season":2,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":0,"debtClubs":148,"negativeCash":0,"rosterSample":60386,"paidTransfers":1308,"paidFees":2066537000,"divisionsWithPaidSample":169,"compactBytes":28521809},"errors":{},"warnings":{},"fired":false}
+CHECKPOINT {"season":3,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":3,"debtClubs":190,"negativeCash":0,"rosterSample":58437,"paidTransfers":1316,"paidFees":2639063000,"divisionsWithPaidSample":169,"compactBytes":28487059},"errors":{},"warnings":{},"fired":false}
+{
+  "status": "PASS",
+  "stop": null,
+  "config": {
+    "country": "AND",
+    "profile": "original",
+    "start": "lowest",
+    "difficulty": "realist",
+    "seed": 2026,
+    "seasons": 3,
+    "timeoutMs": 180000
+  },
+  "completed": 3,
+  "report": "docs/r20c1-qa/and-original-base.json"
+}

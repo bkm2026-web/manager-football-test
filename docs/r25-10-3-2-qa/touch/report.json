@@ -1,0 +1,757 @@
+{
+  "release": "R25.10.3.2",
+  "status": "PASS",
+  "checks": [
+    "Global language, currency and theme pickers: actual selection, option inventory, Escape, focus and save isolation",
+    "Management section navigation and cancellation of restart/delete preserve all slot bytes",
+    "Main rail collapse changes content width and survives section render without career writes",
+    "All eight career sections reachable with the side rail; no viewport clipping or horizontal overflow",
+    "Player profile pages support clicking and arrow-key navigation through the shared section rail without save writes",
+    "Offer replacement picker redraws and restores the open profile and active section with unchanged career bytes",
+    "Scouting navigation retains original discovery and network content",
+    "Campus illustration, retractable section rail, facility and staff nested dialogs remain reachable without save writes",
+    "Finance summary and transactions are readable through the section rail without horizontal overflow",
+    "Actual touch taps expand/collapse the rail and open/navigate/close the player profile; save bytes unchanged",
+    "Actual touch taps select a global currency without changing a career",
+    "Sidebar preference restored on fresh document boot independently of career saves"
+  ],
+  "layout": [
+    {
+      "kind": "home",
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 156,
+      "top": 59.234375,
+      "right": 724,
+      "bottom": 286,
+      "width": 568,
+      "height": 226.765625,
+      "viewportWidth": 732,
+      "viewportHeight": 292,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "kind": "squad",
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 156,
+      "top": 59.234375,
+      "right": 724,
+      "bottom": 286,
+      "width": 568,
+      "height": 226.765625,
+      "viewportWidth": 732,
+      "viewportHeight": 292,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "kind": "market",
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 156,
+      "top": 59.234375,
+      "right": 724,
+      "bottom": 286,
+      "width": 568,
+      "height": 226.765625,
+      "viewportWidth": 732,
+      "viewportHeight": 292,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "kind": "finance",
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 156,
+      "top": 59.234375,
+      "right": 724,
+      "bottom": 286,
+      "width": 568,
+      "height": 226.765625,
+      "viewportWidth": 732,
+      "viewportHeight": 292,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "kind": "table",
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 156,
+      "top": 59.234375,
+      "right": 724,
+      "bottom": 286,
+      "width": 568,
+      "height": 226.765625,
+      "viewportWidth": 732,
+      "viewportHeight": 292,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "kind": "club",
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 156,
+      "top": 59.234375,
+      "right": 724,
+      "bottom": 286,
+      "width": 568,
+      "height": 226.765625,
+      "viewportWidth": 732,
+      "viewportHeight": 292,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "kind": "messages",
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 156,
+      "top": 59.234375,
+      "right": 724,
+      "bottom": 286,
+      "width": 568,
+      "height": 226.765625,
+      "viewportWidth": 732,
+      "viewportHeight": 292,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "kind": "match",
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 156,
+      "top": 59.234375,
+      "right": 724,
+      "bottom": 286,
+      "width": 568,
+      "height": 226.765625,
+      "viewportWidth": 732,
+      "viewportHeight": 292,
+      "overflowX": 0,
+      "overflowY": 0
+    }
+  ],
+  "navigationFrames": [
+    {
+      "section": "squad",
+      "frames": [
+        {
+          "phase": "after-click",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "first-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "second-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        }
+      ]
+    },
+    {
+      "section": "market",
+      "frames": [
+        {
+          "phase": "after-click",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "first-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "second-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "frames": [
+        {
+          "phase": "after-click",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "first-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "second-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "frames": [
+        {
+          "phase": "after-click",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "first-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "second-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        }
+      ]
+    },
+    {
+      "section": "market",
+      "frames": [
+        {
+          "phase": "after-click",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "first-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "second-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "frames": [
+        {
+          "phase": "after-click",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "first-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "second-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        }
+      ]
+    },
+    {
+      "section": "table",
+      "frames": [
+        {
+          "phase": "after-click",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "first-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "second-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        }
+      ]
+    },
+    {
+      "section": "club",
+      "frames": [
+        {
+          "phase": "after-click",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "first-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "second-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        }
+      ]
+    },
+    {
+      "section": "messages",
+      "frames": [
+        {
+          "phase": "after-click",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "first-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "second-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        }
+      ]
+    },
+    {
+      "section": "match",
+      "frames": [
+        {
+          "phase": "after-click",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "first-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "second-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "frames": [
+        {
+          "phase": "after-click",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "first-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "second-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        }
+      ]
+    },
+    {
+      "section": "market",
+      "frames": [
+        {
+          "phase": "after-click",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "first-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "second-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        }
+      ]
+    },
+    {
+      "section": "club",
+      "frames": [
+        {
+          "phase": "after-click",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "first-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "second-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "frames": [
+        {
+          "phase": "after-click",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "first-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "second-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "frames": [
+        {
+          "phase": "after-click",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "first-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        },
+        {
+          "phase": "second-frame",
+          "scrollElement": "HTML",
+          "scrollTop": 0,
+          "scrollHeight": 292,
+          "clientHeight": 292,
+          "bodyScrollTop": 0,
+          "viewportHeight": 292,
+          "headerTop": 6,
+          "headerBottom": 55.234375
+        }
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Isolated HTML/CSS and local assets, synthetic localStorage; all network blocked.",
+    "CSP removed for injection; stability, Drive and cloud-save excluded.",
+    "No HTTP/PWA/offline installation, physical device, real storage quota or accessibility-conformance claim.",
+    "Only presentation/navigation and cancellation of existing destructive commands are exercised."
+  ],
+  "browser": "156.0.8078.129",
+  "touchContext": true,
+  "campusRailWidths": {
+    "expanded": 118,
+    "collapsed": 44
+  }
+}

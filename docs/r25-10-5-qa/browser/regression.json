@@ -1,0 +1,6403 @@
+{
+  "status": "PASS",
+  "checks": [
+    "All eight theme options in the compact selector",
+    "Technical Advanced modules removed; 3 management pages remain",
+    "Touch reaches both ends: Market player list",
+    "Touch reaches both ends: Market navigation",
+    "Market commands in left rail; independent toggle reallocates table space",
+    "All Market views remain reachable",
+    "Touch reaches both ends: Squad player list",
+    "Squad filters in compact toolbar; actual filtering does not write save",
+    "Touch reaches both ends: League table",
+    "Touch reaches both ends: Main navigation",
+    "Club workspace: 5 working pages",
+    "Campus full-screen artwork retained",
+    "Analysis & preparation: 5 working pages",
+    "League calendar & competitions: 7 working pages",
+    "Squad team actions: 2 working pages",
+    "ro 732x292: all tested theme layouts",
+    "ro 844x390: all tested theme layouts",
+    "ro 1366x768: all tested theme layouts",
+    "en 732x292: all tested theme layouts",
+    "en 844x390: all tested theme layouts",
+    "en 1366x768: all tested theme layouts"
+  ],
+  "geometry": [
+    {
+      "language": "ro",
+      "theme": "classic",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 466,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "classic",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 714,
+        "bottom": 278,
+        "width": 572,
+        "height": 165.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 512
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "classic",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 102.921875,
+        "right": 713,
+        "bottom": 275,
+        "width": 570,
+        "height": 172.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 239
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "classic",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "modern",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 466,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "modern",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 714,
+        "bottom": 278,
+        "width": 572,
+        "height": 165.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 512
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "modern",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 102.921875,
+        "right": 713,
+        "bottom": 275,
+        "width": 570,
+        "height": 172.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 239
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "modern",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "mobile",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 466,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "mobile",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 714,
+        "bottom": 278,
+        "width": 572,
+        "height": 165.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 512
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "mobile",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 102.921875,
+        "right": 713,
+        "bottom": 275,
+        "width": 570,
+        "height": 172.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 239
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "mobile",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "elite",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 466,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "elite",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 714,
+        "bottom": 278,
+        "width": 572,
+        "height": 165.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 512
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "elite",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 102.921875,
+        "right": 713,
+        "bottom": 275,
+        "width": 570,
+        "height": 172.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 239
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "elite",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "minimal",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 466,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "minimal",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 714,
+        "bottom": 278,
+        "width": 572,
+        "height": 165.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 512
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "minimal",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 102.921875,
+        "right": 713,
+        "bottom": 275,
+        "width": 570,
+        "height": 172.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 239
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "minimal",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "retro",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 59.5625,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 59.5625,
+        "right": 724,
+        "bottom": 286,
+        "width": 466,
+        "height": 226.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "retro",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 59.5625,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 113.5625,
+        "right": 714,
+        "bottom": 278,
+        "width": 572,
+        "height": 164.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 513
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "retro",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 59.5625,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 103.5625,
+        "right": 713,
+        "bottom": 275,
+        "width": 570,
+        "height": 171.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 240
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "retro",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 59.5625,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 59.5625,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "stadium",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 466,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "stadium",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 714,
+        "bottom": 278,
+        "width": 572,
+        "height": 165.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 512
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "stadium",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 102.921875,
+        "right": 713,
+        "bottom": 275,
+        "width": 570,
+        "height": 172.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 239
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "stadium",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 466,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 113.234375,
+        "right": 714,
+        "bottom": 278,
+        "width": 572,
+        "height": 164.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 512
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 103.234375,
+        "right": 713,
+        "bottom": 275,
+        "width": 570,
+        "height": 171.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 239
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "classic",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 578,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "classic",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 826,
+        "bottom": 376,
+        "width": 684,
+        "height": 263.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 414
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "classic",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 104.921875,
+        "right": 825,
+        "bottom": 373,
+        "width": 682,
+        "height": 268.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 143
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "classic",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "modern",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 578,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "modern",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 826,
+        "bottom": 376,
+        "width": 684,
+        "height": 263.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 414
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "modern",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 104.921875,
+        "right": 825,
+        "bottom": 373,
+        "width": 682,
+        "height": 268.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 143
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "modern",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "mobile",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 578,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "mobile",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 826,
+        "bottom": 376,
+        "width": 684,
+        "height": 263.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 414
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "mobile",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 104.921875,
+        "right": 825,
+        "bottom": 373,
+        "width": 682,
+        "height": 268.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 143
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "mobile",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "elite",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 578,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "elite",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 826,
+        "bottom": 376,
+        "width": 684,
+        "height": 263.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 414
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "elite",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 104.921875,
+        "right": 825,
+        "bottom": 373,
+        "width": 682,
+        "height": 268.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 143
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "elite",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "minimal",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 578,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "minimal",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 826,
+        "bottom": 376,
+        "width": 684,
+        "height": 263.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 414
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "minimal",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 104.921875,
+        "right": 825,
+        "bottom": 373,
+        "width": 682,
+        "height": 268.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 143
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "minimal",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "retro",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 59.5625,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 324.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 59.5625,
+        "right": 836,
+        "bottom": 384,
+        "width": 578,
+        "height": 324.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "retro",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 59.5625,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 324.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 113.5625,
+        "right": 826,
+        "bottom": 376,
+        "width": 684,
+        "height": 262.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 415
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "retro",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 59.5625,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 324.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 105.5625,
+        "right": 825,
+        "bottom": 373,
+        "width": 682,
+        "height": 267.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 144
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "retro",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 59.5625,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 324.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 59.5625,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 324.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "stadium",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 578,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "stadium",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 826,
+        "bottom": 376,
+        "width": 684,
+        "height": 263.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 414
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "stadium",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 104.921875,
+        "right": 825,
+        "bottom": 373,
+        "width": 682,
+        "height": 268.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 143
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "stadium",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "compact",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 324.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 59.234375,
+        "right": 836,
+        "bottom": 384,
+        "width": 578,
+        "height": 324.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "compact",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 324.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 113.234375,
+        "right": 826,
+        "bottom": 376,
+        "width": 684,
+        "height": 262.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 414
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "compact",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 324.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 105.234375,
+        "right": 825,
+        "bottom": 373,
+        "width": 682,
+        "height": 267.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 143
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "compact",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 324.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 324.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "classic",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 373.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 965.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "classic",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 207.3125,
+        "top": 132,
+        "right": 1328.6875,
+        "bottom": 750,
+        "width": 1121.375,
+        "height": 618,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 142
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "classic",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 208.3125,
+        "top": 124,
+        "right": 1327.6875,
+        "bottom": 747,
+        "width": 1119.375,
+        "height": 623,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "classic",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "modern",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 373.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 965.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "modern",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 207.3125,
+        "top": 132,
+        "right": 1328.6875,
+        "bottom": 750,
+        "width": 1121.375,
+        "height": 618,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 142
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "modern",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 208.3125,
+        "top": 124,
+        "right": 1327.6875,
+        "bottom": 747,
+        "width": 1119.375,
+        "height": 623,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "modern",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "mobile",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 373.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 965.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "mobile",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 207.3125,
+        "top": 132,
+        "right": 1328.6875,
+        "bottom": 750,
+        "width": 1121.375,
+        "height": 618,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 142
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "mobile",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 208.3125,
+        "top": 124,
+        "right": 1327.6875,
+        "bottom": 747,
+        "width": 1119.375,
+        "height": 623,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "mobile",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "elite",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 373.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 965.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "elite",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 207.3125,
+        "top": 132,
+        "right": 1328.6875,
+        "bottom": 750,
+        "width": 1121.375,
+        "height": 618,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 142
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "elite",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 208.3125,
+        "top": 124,
+        "right": 1327.6875,
+        "bottom": 747,
+        "width": 1119.375,
+        "height": 623,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "elite",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "minimal",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 373.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 965.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "minimal",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 207.3125,
+        "top": 132,
+        "right": 1328.6875,
+        "bottom": 750,
+        "width": 1121.375,
+        "height": 618,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 142
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "minimal",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 208.3125,
+        "top": 124,
+        "right": 1327.6875,
+        "bottom": 747,
+        "width": 1119.375,
+        "height": 623,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "minimal",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "retro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 373.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 965.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "retro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 207.3125,
+        "top": 132,
+        "right": 1328.6875,
+        "bottom": 750,
+        "width": 1121.375,
+        "height": 618,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 142
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "retro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 208.3125,
+        "top": 124,
+        "right": 1327.6875,
+        "bottom": 747,
+        "width": 1119.375,
+        "height": 623,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "retro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "stadium",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 373.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 965.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "stadium",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 207.3125,
+        "top": 132,
+        "right": 1328.6875,
+        "bottom": 750,
+        "width": 1121.375,
+        "height": 618,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 142
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "stadium",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 208.3125,
+        "top": 124,
+        "right": 1327.6875,
+        "bottom": 747,
+        "width": 1119.375,
+        "height": 623,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "stadium",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "compact",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 373.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 965.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "compact",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 207.3125,
+        "top": 132,
+        "right": 1328.6875,
+        "bottom": 750,
+        "width": 1121.375,
+        "height": 618,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 142
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "compact",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 208.3125,
+        "top": 124,
+        "right": 1327.6875,
+        "bottom": 747,
+        "width": 1119.375,
+        "height": 623,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "ro",
+      "theme": "compact",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "classic",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 466,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "classic",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 714,
+        "bottom": 278,
+        "width": 572,
+        "height": 165.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 512
+      }
+    },
+    {
+      "language": "en",
+      "theme": "classic",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 102.921875,
+        "right": 713,
+        "bottom": 275,
+        "width": 570,
+        "height": 172.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 239
+      }
+    },
+    {
+      "language": "en",
+      "theme": "classic",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "modern",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 466,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "modern",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 714,
+        "bottom": 278,
+        "width": 572,
+        "height": 165.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 512
+      }
+    },
+    {
+      "language": "en",
+      "theme": "modern",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 102.921875,
+        "right": 713,
+        "bottom": 275,
+        "width": 570,
+        "height": 172.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 239
+      }
+    },
+    {
+      "language": "en",
+      "theme": "modern",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "mobile",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 466,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "mobile",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 714,
+        "bottom": 278,
+        "width": 572,
+        "height": 165.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 512
+      }
+    },
+    {
+      "language": "en",
+      "theme": "mobile",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 102.921875,
+        "right": 713,
+        "bottom": 275,
+        "width": 570,
+        "height": 172.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 239
+      }
+    },
+    {
+      "language": "en",
+      "theme": "mobile",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "elite",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 466,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "elite",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 714,
+        "bottom": 278,
+        "width": 572,
+        "height": 165.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 512
+      }
+    },
+    {
+      "language": "en",
+      "theme": "elite",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 102.921875,
+        "right": 713,
+        "bottom": 275,
+        "width": 570,
+        "height": 172.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 239
+      }
+    },
+    {
+      "language": "en",
+      "theme": "elite",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "minimal",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 466,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "minimal",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 714,
+        "bottom": 278,
+        "width": 572,
+        "height": 165.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 512
+      }
+    },
+    {
+      "language": "en",
+      "theme": "minimal",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 102.921875,
+        "right": 713,
+        "bottom": 275,
+        "width": 570,
+        "height": 172.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 239
+      }
+    },
+    {
+      "language": "en",
+      "theme": "minimal",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "retro",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 59.5625,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 59.5625,
+        "right": 724,
+        "bottom": 286,
+        "width": 466,
+        "height": 226.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "retro",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 59.5625,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 113.5625,
+        "right": 714,
+        "bottom": 278,
+        "width": 572,
+        "height": 164.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 513
+      }
+    },
+    {
+      "language": "en",
+      "theme": "retro",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 59.5625,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 103.5625,
+        "right": 713,
+        "bottom": 275,
+        "width": 570,
+        "height": 171.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 240
+      }
+    },
+    {
+      "language": "en",
+      "theme": "retro",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 59.5625,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 59.5625,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "stadium",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 466,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "stadium",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 714,
+        "bottom": 278,
+        "width": 572,
+        "height": 165.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 512
+      }
+    },
+    {
+      "language": "en",
+      "theme": "stadium",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 102.921875,
+        "right": 713,
+        "bottom": 275,
+        "width": 570,
+        "height": 172.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 239
+      }
+    },
+    {
+      "language": "en",
+      "theme": "stadium",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 227.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 466,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 113.234375,
+        "right": 714,
+        "bottom": 278,
+        "width": 572,
+        "height": 164.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 512
+      }
+    },
+    {
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 103.234375,
+        "right": 713,
+        "bottom": 275,
+        "width": 570,
+        "height": 171.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 239
+      }
+    },
+    {
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 592,
+        "height": 226.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "classic",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 578,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "classic",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 826,
+        "bottom": 376,
+        "width": 684,
+        "height": 263.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 414
+      }
+    },
+    {
+      "language": "en",
+      "theme": "classic",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 104.921875,
+        "right": 825,
+        "bottom": 373,
+        "width": 682,
+        "height": 268.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 143
+      }
+    },
+    {
+      "language": "en",
+      "theme": "classic",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "modern",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 578,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "modern",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 826,
+        "bottom": 376,
+        "width": 684,
+        "height": 263.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 414
+      }
+    },
+    {
+      "language": "en",
+      "theme": "modern",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 104.921875,
+        "right": 825,
+        "bottom": 373,
+        "width": 682,
+        "height": 268.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 143
+      }
+    },
+    {
+      "language": "en",
+      "theme": "modern",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "mobile",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 578,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "mobile",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 826,
+        "bottom": 376,
+        "width": 684,
+        "height": 263.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 414
+      }
+    },
+    {
+      "language": "en",
+      "theme": "mobile",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 104.921875,
+        "right": 825,
+        "bottom": 373,
+        "width": 682,
+        "height": 268.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 143
+      }
+    },
+    {
+      "language": "en",
+      "theme": "mobile",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "elite",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 578,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "elite",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 826,
+        "bottom": 376,
+        "width": 684,
+        "height": 263.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 414
+      }
+    },
+    {
+      "language": "en",
+      "theme": "elite",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 104.921875,
+        "right": 825,
+        "bottom": 373,
+        "width": 682,
+        "height": 268.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 143
+      }
+    },
+    {
+      "language": "en",
+      "theme": "elite",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "minimal",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 578,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "minimal",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 826,
+        "bottom": 376,
+        "width": 684,
+        "height": 263.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 414
+      }
+    },
+    {
+      "language": "en",
+      "theme": "minimal",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 104.921875,
+        "right": 825,
+        "bottom": 373,
+        "width": 682,
+        "height": 268.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 143
+      }
+    },
+    {
+      "language": "en",
+      "theme": "minimal",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "retro",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 59.5625,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 324.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 59.5625,
+        "right": 836,
+        "bottom": 384,
+        "width": 578,
+        "height": 324.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "retro",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 59.5625,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 324.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 113.5625,
+        "right": 826,
+        "bottom": 376,
+        "width": 684,
+        "height": 262.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 415
+      }
+    },
+    {
+      "language": "en",
+      "theme": "retro",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 59.5625,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 324.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 105.5625,
+        "right": 825,
+        "bottom": 373,
+        "width": 682,
+        "height": 267.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 144
+      }
+    },
+    {
+      "language": "en",
+      "theme": "retro",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 59.5625,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 324.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 59.5625,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 324.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "stadium",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 578,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "stadium",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 112.921875,
+        "right": 826,
+        "bottom": 376,
+        "width": 684,
+        "height": 263.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 414
+      }
+    },
+    {
+      "language": "en",
+      "theme": "stadium",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 104.921875,
+        "right": 825,
+        "bottom": 373,
+        "width": 682,
+        "height": 268.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 143
+      }
+    },
+    {
+      "language": "en",
+      "theme": "stadium",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 58.921875,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 325.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 324.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 258,
+        "top": 59.234375,
+        "right": 836,
+        "bottom": 384,
+        "width": 578,
+        "height": 324.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 324.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 142,
+        "top": 113.234375,
+        "right": 826,
+        "bottom": 376,
+        "width": 684,
+        "height": 262.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 414
+      }
+    },
+    {
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 324.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 143,
+        "top": 105.234375,
+        "right": 825,
+        "bottom": 373,
+        "width": 682,
+        "height": 267.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 143
+      }
+    },
+    {
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 324.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 132,
+        "top": 59.234375,
+        "right": 836,
+        "bottom": 384,
+        "width": 704,
+        "height": 324.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "classic",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 373.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 965.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "classic",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 207.3125,
+        "top": 132,
+        "right": 1328.6875,
+        "bottom": 750,
+        "width": 1121.375,
+        "height": 618,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 142
+      }
+    },
+    {
+      "language": "en",
+      "theme": "classic",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 208.3125,
+        "top": 124,
+        "right": 1327.6875,
+        "bottom": 747,
+        "width": 1119.375,
+        "height": 623,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "classic",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "modern",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 373.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 965.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "modern",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 207.3125,
+        "top": 132,
+        "right": 1328.6875,
+        "bottom": 750,
+        "width": 1121.375,
+        "height": 618,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 142
+      }
+    },
+    {
+      "language": "en",
+      "theme": "modern",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 208.3125,
+        "top": 124,
+        "right": 1327.6875,
+        "bottom": 747,
+        "width": 1119.375,
+        "height": 623,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "modern",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "mobile",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 373.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 965.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "mobile",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 207.3125,
+        "top": 132,
+        "right": 1328.6875,
+        "bottom": 750,
+        "width": 1121.375,
+        "height": 618,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 142
+      }
+    },
+    {
+      "language": "en",
+      "theme": "mobile",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 208.3125,
+        "top": 124,
+        "right": 1327.6875,
+        "bottom": 747,
+        "width": 1119.375,
+        "height": 623,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "mobile",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "elite",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 373.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 965.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "elite",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 207.3125,
+        "top": 132,
+        "right": 1328.6875,
+        "bottom": 750,
+        "width": 1121.375,
+        "height": 618,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 142
+      }
+    },
+    {
+      "language": "en",
+      "theme": "elite",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 208.3125,
+        "top": 124,
+        "right": 1327.6875,
+        "bottom": 747,
+        "width": 1119.375,
+        "height": 623,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "elite",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "minimal",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 373.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 965.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "minimal",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 207.3125,
+        "top": 132,
+        "right": 1328.6875,
+        "bottom": 750,
+        "width": 1121.375,
+        "height": 618,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 142
+      }
+    },
+    {
+      "language": "en",
+      "theme": "minimal",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 208.3125,
+        "top": 124,
+        "right": 1327.6875,
+        "bottom": 747,
+        "width": 1119.375,
+        "height": 623,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "minimal",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "retro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 373.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 965.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "retro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 207.3125,
+        "top": 132,
+        "right": 1328.6875,
+        "bottom": 750,
+        "width": 1121.375,
+        "height": 618,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 142
+      }
+    },
+    {
+      "language": "en",
+      "theme": "retro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 208.3125,
+        "top": 124,
+        "right": 1327.6875,
+        "bottom": 747,
+        "width": 1119.375,
+        "height": 623,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "retro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "stadium",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 373.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 965.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "stadium",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 207.3125,
+        "top": 132,
+        "right": 1328.6875,
+        "bottom": 750,
+        "width": 1121.375,
+        "height": 618,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 142
+      }
+    },
+    {
+      "language": "en",
+      "theme": "stadium",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 208.3125,
+        "top": 124,
+        "right": 1327.6875,
+        "bottom": 747,
+        "width": 1119.375,
+        "height": 623,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "stadium",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "market",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 373.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 965.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "squad",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 207.3125,
+        "top": 132,
+        "right": 1328.6875,
+        "bottom": 750,
+        "width": 1121.375,
+        "height": 618,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 142
+      }
+    },
+    {
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "table",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 208.3125,
+        "top": 124,
+        "right": 1327.6875,
+        "bottom": 747,
+        "width": 1119.375,
+        "height": 623,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "language": "en",
+      "theme": "compact",
+      "viewport": [
+        1366,
+        768
+      ],
+      "tab": "club",
+      "screen": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "body": {
+        "left": 197.3125,
+        "top": 78,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 1141.375,
+        "height": 680,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    }
+  ],
+  "gestures": [
+    {
+      "name": "Market player list",
+      "first": 128,
+      "end": 470,
+      "limit": 471,
+      "backToTop": 0
+    },
+    {
+      "name": "Market navigation",
+      "first": 188,
+      "end": 230,
+      "limit": 230,
+      "backToTop": 0
+    },
+    {
+      "name": "Squad player list",
+      "first": 126,
+      "end": 512,
+      "limit": 512,
+      "backToTop": 0
+    },
+    {
+      "name": "League table",
+      "first": 175,
+      "end": 239,
+      "limit": 239,
+      "backToTop": 0
+    },
+    {
+      "name": "Main navigation",
+      "first": 147,
+      "end": 147,
+      "limit": 147,
+      "backToTop": 0
+    }
+  ],
+  "errors": [],
+  "browser": "144.0.7559.96"
+}

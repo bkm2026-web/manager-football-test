@@ -1,0 +1,9 @@
+{
+  "baseline_archive": "MF-Football-World-R25.10.16-Repo-Complet.zip",
+  "baseline_sha256": "09b202b38df739504623abb8b1a66a2f5fba2b4aafe5e18d88d542ff4a6774ab",
+  "baseline_files": 2389,
+  "runtime_files_compared": 71,
+  "runtime_files_different": 0,
+  "missing_original_files": 0,
+  "runtime_match_sha256": "7e13d2632ec7a8e0aa3e2d0fb132912e9b1b46c58ab694ca83bc92f1f80342d7"
+}

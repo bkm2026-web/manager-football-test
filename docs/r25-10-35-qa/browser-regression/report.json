@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "checks": [
+    "ro: automatic migration of existing career; three pointer keys; exact bytes",
+    "ro: storage details identify IndexedDB backend",
+    "ro: quota-aborted transaction never publishes compact copy",
+    "ro: successful retry after quota failure, exact codec roundtrip",
+    "ro: previous confirmed copy exported as exact portable JSON",
+    "ro: explicit restore swaps confirmed copy, leaves other slots intact",
+    "ro: invalid import rejected, mature 25-season backup restored via actual file input",
+    "ro: real sporting bye command commits exact state; previous revision retained",
+    "ro: explicit delete clears active and previous copies only in chosen slot",
+    "en: automatic migration of existing career; three pointer keys; exact bytes",
+    "en: storage details identify IndexedDB backend",
+    "en: quota-aborted transaction never publishes compact copy",
+    "en: successful retry after quota failure, exact codec roundtrip",
+    "en: previous confirmed copy exported as exact portable JSON",
+    "en: explicit restore swaps confirmed copy, leaves other slots intact",
+    "en: invalid import rejected, mature 25-season backup restored via actual file input",
+    "en: real sporting bye command commits exact state; previous revision retained",
+    "en: explicit delete clears active and previous copies only in chosen slot"
+  ],
+  "errors": [],
+  "limits": "Chromium DOM; injected resources, synthetic localStorage and IndexedDB API model; writer stub; no native IndexedDB or PWA or physical device.",
+  "browser": "144.0.7559.96"
+}

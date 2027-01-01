@@ -1,0 +1,81 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import C from '../js/r23-career.js';
+import T from '../js/r24-market.js';
+import codec from '../js/r24-save-codec.js';
+
+const make=(seed=42)=>C.createCurrent({country:'ROU',manager:'QA',name:'Campus QA',seed,color:'#15803d',globalCapitalVersion:1,globalEconomyVersion:1,inauguralWorldVersion:1,nationalBlockVersion:5});
+const delegate=(s,enabled=true,task='academy')=>C.commandCurrent(s,{type:'management-delegate',task,enabled});
+test('ECON-09 preview is read only, manual XI and other delegations survive activation',()=>{
+ const s=make(),raw=C.pack(s),plan=C.academyPlan(s);
+ assert.equal(plan.enabled,false);
+ assert.equal(plan.reason,'ready');
+ assert.equal(C.pack(s),raw);
+ const v=plan.candidate,a=delegate(s),profile=a.squad.players[v.id];
+ assert.deepEqual(a.lineup,s.lineup);
+ assert.deepEqual(a.managementBasic,{...s.managementBasic,autoAcademy:true});
+ assert.equal(a.academy.promotions.length,1);
+ assert.ok(a.registrationBasic.lists.league.includes(v.id));
+ assert.equal(profile.training.sharpness,a.academy.promotions[0].youth.sharpness);
+ assert.equal(profile.wage,v.wage);
+ assert.equal(C.finance(a).periodExpense,C.finance(s).periodExpense+v.wage);
+ assert.equal(C.finance(a).balance,C.finance(s).balance);
+ assert.equal(profile.expires,C.seasonNumber(a)+1);
+ // FREE-02.2b: no resale threshold for promoted graduates.
+ assert.equal(C.academyReport(a).graduates[v.id].progress,undefined);
+ assert.equal(C.academyPlan(a).reason,'done');
+ const packed=C.pack(a);
+ assert.equal(JSON.parse(packed).format,'mf-r25.10.55-academy1');
+ assert.equal(C.pack(C.unpack(codec.expand(codec.compress(packed)))),packed);
+ const back=delegate(a,false);
+ assert.equal(JSON.parse(C.pack(back)).format,JSON.parse(raw).format);
+ assert.equal(delegate(back).academy.promotions.length,1);
+ assert.equal(C.pack(s),raw);
+});
+test('ECON-09 one manual promotion consumes the automatic slot, further manual moves stay open',()=>{
+ const s=make(),p=C.academyPlan(s).candidate;
+ const manual=C.commandCurrent(s,{type:'academy-promote',id:p.id});
+ const on=delegate(manual);
+ assert.deepEqual(on.academy,manual.academy);
+ assert.deepEqual(on.squad,manual.squad);
+ const other=C.academy(on).players.find(v=>v.canPromote);
+ assert.equal(C.commandCurrent(on,{type:'academy-promote',id:other.player.id}).academy.promotions.length,2);
+});
+test('ECON-09 the optional rotation can give a close prospect a start, without raising quality',()=>{
+ const s=delegate(make(40),true,'lineup'),p=C.academyPlan(s).candidate;
+ assert.equal(p.gap,-2);
+ const a=delegate(s);
+ assert.ok(a.lineup.includes(p.id));
+ const off=delegate(a,false);
+ assert.ok(!off.lineup.includes(p.id));
+ assert.deepEqual(C.user(a).players,C.user(off).players);
+ assert.ok(delegate(off).lineup.includes(p.id));
+ assert.equal(C.user(a).players.find(x=>x.id===p.id).minutes,0);
+});
+test('ECON-09 closed window, lack of depth, full roster and the payroll reserve all block recommendations',()=>{
+ const s=make(),p=C.academyPlan(s).candidate;
+ const clone=()=>structuredClone(s);
+ const later=clone();later.round=6;
+ assert.equal(C.academyPlan(later).reason,'window');
+ const thin=clone();thin.academy.players=thin.academy.players.slice(0,11);
+ assert.equal(C.academyPlan(thin).reason,'quality');
+ const full=clone();C.user(full).players.push(...full.academy.players.slice(0,6).map(v=>v.player));
+ assert.equal(C.academyPlan(full).reason,'capacity');
+ const low=clone();low.finance.balance=3*(C.finance(s).periodExpense+p.wage)-1;
+ assert.ok(C.academyPlan(low).candidate.wage<p.wage);
+ low.finance.balance++;
+ assert.deepEqual(C.academyPlan(low).candidate,p);
+ low.finance.balance=3*C.finance(s).periodExpense;
+ assert.equal(C.academyPlan(low).reason,'budget');
+ const debt=clone();debt.squad.arrears=1;
+ assert.equal(C.academyPlan(debt).reason,'budget');
+});
+test('ECON-09 malformed settings and forged format markers fail closed',()=>{
+ const s=make();
+ assert.throws(()=>delegate(s,1),/managementBoundary/);
+ const raw=JSON.parse(C.pack(s));
+ raw.format='mf-r25.10.55-academy1';
+ assert.throws(()=>C.unpack(JSON.stringify(raw)),/save/);
+ s.managementBasic.autoAcademy=false;
+ assert.throws(()=>C.validate(s),/managementState/);
+});

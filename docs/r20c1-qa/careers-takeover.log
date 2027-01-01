@@ -1,0 +1,26 @@
+PASS {"code":"AND","name":"FC Ordino","takeover":true,"profile":"original","expected":22000,"oldBudget":0,"newBudget":22000,"localAICorrected":12,"foreignAllocationUnchanged":2572,"finalLocalChanged":12,"finalForeignChanged":0,"initialBudget":22000,"exactCrossRead":true}
+PASS {"code":"SMR","name":"AC Acquaviva","takeover":true,"profile":"master","expected":14000,"oldBudget":0,"newBudget":14000,"localAICorrected":15,"foreignAllocationUnchanged":2574,"finalLocalChanged":15,"finalForeignChanged":0,"initialBudget":14000,"exactCrossRead":true}
+PASS {"code":"WAL","name":"Beddgelert FC","takeover":true,"profile":"original","expected":49000,"oldBudget":0,"newBudget":49000,"localAICorrected":12,"foreignAllocationUnchanged":2562,"finalLocalChanged":12,"finalForeignChanged":0,"initialBudget":49000,"exactCrossRead":true}
+PASS {"code":"GIB","name":"FC Catalan Bay","takeover":true,"profile":"master","expected":36000,"oldBudget":0,"newBudget":36000,"localAICorrected":9,"foreignAllocationUnchanged":2580,"finalLocalChanged":9,"finalForeignChanged":0,"initialBudget":36000,"exactCrossRead":true}
+PASS {"code":"SOL","name":"FC Auki","takeover":true,"profile":"original","expected":66150,"oldBudget":0,"newBudget":66150,"localAICorrected":11,"foreignAllocationUnchanged":2578,"finalLocalChanged":11,"finalForeignChanged":1287,"initialBudget":66150,"exactCrossRead":true}
+PASS {"code":"PNG","name":"FC Kokoda","takeover":true,"profile":"master","expected":48600,"oldBudget":0,"newBudget":48600,"localAICorrected":9,"foreignAllocationUnchanged":2580,"finalLocalChanged":9,"finalForeignChanged":0,"initialBudget":48600,"exactCrossRead":true}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+500000 !== 0
+
+    at file:///mnt/data/r20c1/Manager-Football-World-v1.0-Beta-R20-C-Audit-Candidat/scripts/check-r20c1-opening.mjs:36:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 500000,
+  expected: 0,
+  operator: 'strictEqual'
+}
+
+Node.js v22.16.0

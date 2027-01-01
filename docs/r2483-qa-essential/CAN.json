@@ -1,0 +1,100 @@
+{
+  "unified": true,
+  "scope": "Natural command paths; no synthetic edits; old/new policies share seed and initial conditions, sporting outcomes may diverge",
+  "country": "CAN",
+  "seed": 2026,
+  "edition": "calibrated",
+  "policy": "active",
+  "terms": true,
+  "count": 1,
+  "status": "PASS",
+  "seasons": [
+    {
+      "season": 1,
+      "tier": 1,
+      "rank": 6,
+      "clubs": 9,
+      "gf": 23,
+      "ga": 30,
+      "balance": 36532,
+      "arrears": 0,
+      "roster": 22,
+      "afterReturn": 23,
+      "deals": [
+        {
+          "kind": "purchase",
+          "mode": "expand",
+          "amount": -21900
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "loan",
+          "mode": "outbound",
+          "amount": 765
+        },
+        {
+          "kind": "loan",
+          "mode": "expand",
+          "amount": -2250
+        },
+        {
+          "kind": "sale",
+          "mode": "reduce",
+          "amount": 7500
+        },
+        {
+          "kind": "free",
+          "mode": "expand",
+          "amount": 0
+        },
+        {
+          "kind": "loan",
+          "mode": "outbound",
+          "amount": 735
+        },
+        {
+          "kind": "loan",
+          "mode": "exchange",
+          "amount": -2130
+        }
+      ],
+      "loanIn": 1,
+      "loanOut": 2,
+      "blocked": 5,
+      "carried": 0,
+      "aiExchanges": 2,
+      "commands": 93,
+      "aiContracts": 144,
+      "aiWages": 58482,
+      "aiArrears": 0,
+      "bytes": 113313,
+      "compactBytes": 40834
+    }
+  ],
+  "commands": 93,
+  "compactChecks": 2,
+  "minuteChecks": 16,
+  "finalStorage": {
+    "bytes": 121851,
+    "compactBytes": 51226
+  }
+}

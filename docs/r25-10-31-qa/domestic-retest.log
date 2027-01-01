@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: Domestic governance: first national draw activates safely; lower division national cup winner earns federation berth within fixed quota
+ok 1 - Domestic governance: first national draw activates safely; lower division national cup winner earns federation berth within fixed quota
+  ---
+  duration_ms: 2833.245598
+  type: 'test'
+  ...
+# Subtest: National super cup: opening day, one neutral unified match, exact live/full, no league results, archive and next league day
+ok 2 - National super cup: opening day, one neutral unified match, exact live/full, no league results, archive and next league day
+  ---
+  duration_ms: 739.897961
+  type: 'test'
+  ...
+# Subtest: National super cup: league and cup double selects actual D1 runner-up next season; historical registrations remain valid
+ok 3 - National super cup: league and cup double selects actual D1 runner-up next season; historical registrations remain valid
+  ---
+  duration_ms: 6046.74209
+  type: 'test'
+  ...
+# Subtest: Domestic governance: AI-only super cup is archived exactly once, quotas remain six in larger European association
+ok 4 - Domestic governance: AI-only super cup is archived exactly once, quotas remain six in larger European association
+  ---
+  duration_ms: 4765.817364
+  type: 'test'
+  ...
+# Subtest: Non-European association: national cup does not create an unapproved continental berth
+ok 5 - Non-European association: national cup does not create an unapproved continental berth
+  ---
+  duration_ms: 4497.448881
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19002.473691

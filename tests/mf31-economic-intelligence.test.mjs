@@ -1,0 +1,21 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {createEngineContext} from '../scripts/engine-harness.mjs';
+const source=fs.readFileSync(new URL('../js/engine.js',import.meta.url),'utf8');
+test('capital protection, common spending limit, contract growth and legacy policy',()=>{
+ const c=createEngineContext(source);c.assert=assert;
+ vm.runInContext(`startSyntheticCareer({name:'FC Test',country:'Canada',difficulty:'accesibil',seed:2917,takeover:false});
+ const d=delegation241();d.dynamic26=true;d.modes.finance='auto';d.modes.renew='auto';
+ assert.equal(economyMF31(),'original');assert.deepEqual(effectiveMandate26(),originalMandateMF31());
+ const old=state.club.budget;logFin('Studio Sandbox · test',{equity:100000000});assert.equal(state.club.budget,old+100000000);assert.equal(state.club.mf31InjectedCapital,100000000);
+ logFin('Studio Sandbox · test 2',{equity:500});assert.equal(state.club.mf31InjectedCapital,100000500);
+ d.economyMF31='balanced';d.protectedCapitalMF31=state.club.budget;
+ assert.equal(financialPolicyMF31().head,0);assert.equal(effectiveMandate26().fee,0);assert.equal(staffSpend241(1),false);assert.equal(autoPayroll292('renew',1),false);assert.equal(autoPayroll292('renew',0),true);
+ d.protectedCapitalMF31=0;d.economyMF31='aggressive';const p=financialPolicyMF31();assert.ok(p.annual>=0);d.season=state.season;d.spent=p.annual;assert.equal(staffSpend241(1),false);
+ d.spent=0;d.protectedCapitalMF31=12345678;state=parseCareer177(JSON.stringify(packState177(state,nationFor177(state))));validateSave(state);
+ assert.equal(protectedCapitalMF31(),12345678);assert.equal(state.club.mf31InjectedCapital,100000500);assert.equal(economyMF31(),'aggressive');
+ delegation241().economyMF31='original';assert.deepEqual(effectiveMandate26(),originalMandateMF31());
+ delegation241().economyMF31='conservative';delegation241().modes.finance='manual';assert.deepEqual(effectiveMandate26(),originalMandateMF31());`,c,{timeout:60000});
+});

@@ -1,0 +1,9 @@
+
+> check:static
+> node scripts/check-basic-project.mjs
+
+PASS Current startup entry (38 loaded scripts; current alias checked once)
+PASS Local runtime resources (68 unique local files read so far)
+PASS JavaScript syntax (39 files + 1 inline scripts, no execution)
+PASS Current cache inventory (70 asset digests in one comparison)
+Static essentials: 4/4 control groups PASS; 71 unique files read. No historical or live-browser tests.

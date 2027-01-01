@@ -1,0 +1,11 @@
+PASS Default founding remains Standard Basic
+PASS Experimental edition explicitly selected, five tabs unchanged
+PASS Club financial forecast in actual browser; 390px layout
+PASS Rule-version downgrade warning, opt-in compression and write failure protection
+PASS Exact Node/browser parity for calibrated kickoff, compact local state
+PASS Resume minute 15 and advance once to 30 without altering old slot
+PASS Portable export retains new rules; reverting storage is not a rules downgrade
+PASS New-edition restore into independent compact slot
+PASS Restart preserves rules edition and exact founding
+PASS RO edition and compatibility warning, preferences do not rewrite careers
+Chromium isolated: 10 PASS, 0 page errors

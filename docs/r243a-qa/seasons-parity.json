@@ -1,0 +1,37 @@
+{
+  "node": "v22.16.0",
+  "scope": "Natural simulated careers, synthetic players, no injected wins; parity compares previous archive-extracted code",
+  "reports": [
+    {
+      "country": "AND",
+      "seed": 2026,
+      "years": 2,
+      "finance": false,
+      "commands": 110,
+      "results": 144,
+      "home": 16,
+      "signings": 4,
+      "cups": 0,
+      "parity": 110,
+      "elapsedMs": 1419,
+      "checkpoints": [
+        {
+          "year": 1,
+          "balance": null,
+          "entries": 0,
+          "bytes": 52745,
+          "commands": 55,
+          "results": 72
+        },
+        {
+          "year": 2,
+          "balance": null,
+          "entries": 0,
+          "bytes": 64169,
+          "commands": 110,
+          "results": 144
+        }
+      ]
+    }
+  ]
+}

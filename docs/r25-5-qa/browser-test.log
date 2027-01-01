@@ -1,0 +1,9 @@
+
+> test:browser
+> python3 scripts/check-r25-5-match-browser.py . /tmp/mfw-r255/browser.json
+
+PASS Explicit activation, new format, no simulation on activation
+PASS New stats equal engine journal and six sequences render at three dimensions
+PASS ro: statistics and journal in all eight themes at 732x292 and 1366x768; no save writes
+PASS en: statistics and journal in all eight themes at 732x292 and 1366x768; no save writes
+PASS Half-time save and restore; full-time settlement and 36 sequences

@@ -1,0 +1,126 @@
+{
+  "status": "PASS combined aggregate gates",
+  "results": [
+    {
+      "phase": "holdout",
+      "context": 0,
+      "variant": "combined",
+      "matchesEach": 324,
+      "checks": {
+        "draws": true,
+        "zeroZero": true,
+        "goals": true,
+        "transitionShots": true,
+        "entries": true,
+        "componentImprovement": true
+      },
+      "pass": true
+    },
+    {
+      "phase": "holdout",
+      "context": 0,
+      "variant": "def",
+      "matchesEach": 324,
+      "checks": {
+        "draws": true,
+        "zeroZero": true,
+        "goals": true,
+        "transitionShots": true,
+        "entries": true,
+        "componentImprovement": true
+      },
+      "pass": true
+    },
+    {
+      "phase": "holdout",
+      "context": 0,
+      "variant": "gk",
+      "matchesEach": 324,
+      "checks": {
+        "draws": true,
+        "zeroZero": true,
+        "goals": true,
+        "transitionShots": true,
+        "entries": true,
+        "componentImprovement": true
+      },
+      "pass": true
+    },
+    {
+      "phase": "holdout",
+      "context": 1,
+      "variant": "combined",
+      "matchesEach": 324,
+      "checks": {
+        "draws": true,
+        "zeroZero": true,
+        "goals": true,
+        "transitionShots": true,
+        "entries": true,
+        "componentImprovement": true
+      },
+      "pass": true
+    },
+    {
+      "phase": "holdout",
+      "context": 1,
+      "variant": "def",
+      "matchesEach": 324,
+      "checks": {
+        "draws": false,
+        "zeroZero": true,
+        "goals": true,
+        "transitionShots": true,
+        "entries": true,
+        "componentImprovement": true
+      },
+      "pass": false
+    },
+    {
+      "phase": "holdout",
+      "context": 1,
+      "variant": "gk",
+      "matchesEach": 324,
+      "checks": {
+        "draws": true,
+        "zeroZero": true,
+        "goals": true,
+        "transitionShots": true,
+        "entries": true,
+        "componentImprovement": true
+      },
+      "pass": true
+    },
+    {
+      "phase": "persistent",
+      "context": 0,
+      "variant": "combined",
+      "matchesEach": 1354,
+      "checks": {
+        "draws": true,
+        "zeroZero": true,
+        "goals": true,
+        "transitionShots": true,
+        "entries": true,
+        "componentImprovement": true
+      },
+      "pass": true
+    },
+    {
+      "phase": "persistent",
+      "context": 1,
+      "variant": "combined",
+      "matchesEach": 350,
+      "checks": {
+        "draws": true,
+        "zeroZero": true,
+        "goals": true,
+        "transitionShots": true,
+        "entries": true,
+        "componentImprovement": true
+      },
+      "pass": true
+    }
+  ],
+  "scope": "opt-in only; cohort differences and guardrails do not establish universal balance"
+}

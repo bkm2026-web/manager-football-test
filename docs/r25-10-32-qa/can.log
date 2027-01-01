@@ -1,0 +1,168 @@
+league 1 CAN 1 1 { season: 1, day: 120, seasonDay: 120, competition: 'league' }
+draw national [
+  [ 'CAN:1:7', undefined, undefined ],
+  [ 'CAN:1:1', undefined, undefined ],
+  [ 'CAN:1:2', undefined, undefined ],
+  [ 'CAN:1:8', undefined, undefined ],
+  [ 'CAN:1:5', undefined, undefined ],
+  [ 'r23:club', undefined, undefined ],
+  [ 'CAN:1:4', undefined, undefined ],
+  [ 'CAN:1:6', undefined, undefined ]
+]
+winner national r23:club [ 'regional' ]
+draw regional [
+  [ 'MEX:1:3', 1, undefined ],
+  [ 'r23:club', 1, 'league' ],
+  [ 'CRC:1:3', 1, undefined ],
+  [ 'MEX:1:10', 2, undefined ]
+]
+winner regional r23:club [ 'world' ]
+draw world [
+  [ 'JPN:1:2', 2, undefined ],
+  [ 'NZL:1:1', 1, undefined ],
+  [ 'HUN:1:3', 1, undefined ],
+  [ 'NED:1:3', 1, undefined ],
+  [ 'URU:1:10', 1, undefined ],
+  [ 'r23:club', 1, 'league' ],
+  [ 'EGY:1:3', 2, undefined ],
+  [ 'IRN:1:3', 1, undefined ]
+]
+winner world r23:club []
+berths [ { id: 'r23:club', kind: 'regional', source: 'league', rank: 1 } ]
+rollover { season: 2, day: 366, seasonDay: 1, competition: 'national' } [ 'r23:club', 'CAN:1:1' ] national-super world
+played super [ 'r23:club', 'CAN:1:1' ] { season: 2, day: 371, seasonDay: 6, competition: 'league' } r23:club
+league 2 CAN 1 1 { season: 2, day: 490, seasonDay: 125, competition: 'league' }
+draw national [
+  [ 'CAN:1:3', undefined, undefined ],
+  [ 'CAN:1:8', undefined, undefined ],
+  [ 'CAN:1:6', undefined, undefined ],
+  [ 'CAN:1:2', undefined, undefined ],
+  [ 'r23:club', undefined, undefined ],
+  [ 'CAN:1:7', undefined, undefined ],
+  [ 'CAN:1:5', undefined, undefined ],
+  [ 'CAN:1:1', undefined, undefined ]
+]
+winner national r23:club [ 'regional' ]
+draw regional [
+  [ 'MEX:1:3', 1, undefined ],
+  [ 'USA:1:5', 2, undefined ],
+  [ 'CRC:1:3', 1, undefined ],
+  [ 'USA:1:11', 1, undefined ],
+  [ 'r23:club', 1, 'league' ],
+  [ 'CRC:1:2', 2, undefined ],
+  [ 'HON:1:1', 1, undefined ],
+  [ 'MEX:1:10', 2, undefined ]
+]
+winner regional r23:club [ 'world' ]
+draw world [
+  [ 'ENG:1:4', 2, undefined ],
+  [ 'KSA:1:1', 2, undefined ],
+  [ 'ALG:1:1', 1, undefined ],
+  [ 'NZL:1:1', 1, undefined ],
+  [ 'UKR:1:1', 2, undefined ],
+  [ 'COL:1:1', 1, undefined ],
+  [ 'r23:club', 1, 'league' ],
+  [ 'BRA:1:5', 2, undefined ]
+]
+winner world r23:club []
+berths [ { id: 'r23:club', kind: 'regional', source: 'league', rank: 1 } ]
+rollover { season: 3, day: 731, seasonDay: 1, competition: 'national' } [ 'r23:club', 'CAN:1:1' ] national-super world
+played super [ 'r23:club', 'CAN:1:1' ] { season: 3, day: 736, seasonDay: 6, competition: 'league' } CAN:1:1
+league 3 CAN 1 2 { season: 3, day: 855, seasonDay: 125, competition: 'league' }
+draw national [
+  [ 'CAN:1:3', undefined, undefined ],
+  [ 'CAN:1:8', undefined, undefined ],
+  [ 'CAN:1:7', undefined, undefined ],
+  [ 'CAN:1:1', undefined, undefined ],
+  [ 'CAN:1:2', undefined, undefined ],
+  [ 'CAN:1:4', undefined, undefined ],
+  [ 'CAN:1:5', undefined, undefined ],
+  [ 'r23:club', undefined, undefined ]
+]
+winner national CAN:1:1 [ 'regional' ]
+draw regional [
+  [ 'CRC:1:6', 2, undefined ],
+  [ 'r23:club', 1, 'league' ],
+  [ 'MEX:1:1', 2, undefined ],
+  [ 'USA:1:6', 1, undefined ],
+  [ 'CRC:1:2', 1, undefined ],
+  [ 'USA:1:5', 2, undefined ],
+  [ 'MEX:1:10', 1, undefined ],
+  [ 'HON:1:4', 1, undefined ]
+]
+winner regional r23:club [ 'intercontinental' ]
+draw intercontinental [
+  [ 'CHN:1:1', undefined, undefined ],
+  [ 'ESP:1:2', undefined, undefined ],
+  [ 'BRA:1:2', undefined, undefined ],
+  [ 'ALG:1:2', undefined, undefined ],
+  [ 'AUS:1:5', undefined, undefined ],
+  [ 'r23:club', undefined, undefined ]
+]
+winner intercontinental ESP:1:2 []
+berths [ { id: 'CAN:1:1', kind: 'regional', source: 'league', rank: 1 } ]
+rollover { season: 4, day: 1096, seasonDay: 1, competition: 'national' } [ 'CAN:1:1', 'r23:club' ] national-super intercontinental
+played super [ 'CAN:1:1', 'r23:club' ] { season: 4, day: 1101, seasonDay: 6, competition: 'league' } CAN:1:1
+league 4 CAN 1 8 { season: 4, day: 1220, seasonDay: 125, competition: 'league' }
+draw national [
+  [ 'CAN:1:6', undefined, undefined ],
+  [ 'CAN:1:2', undefined, undefined ],
+  [ 'r23:club', undefined, undefined ],
+  [ 'CAN:1:8', undefined, undefined ],
+  [ 'CAN:1:5', undefined, undefined ],
+  [ 'CAN:1:4', undefined, undefined ],
+  [ 'CAN:1:3', undefined, undefined ],
+  [ 'CAN:1:1', undefined, undefined ]
+]
+winner national CAN:1:2 []
+berths [ { id: 'CAN:1:1', kind: 'regional', source: 'league', rank: 1 } ]
+rollover { season: 5, day: 1466, seasonDay: 6, competition: 'league' } [ 'CAN:1:1', 'CAN:1:2' ] undefined national-super
+league 5 CAN 1 8 { season: 5, day: 1585, seasonDay: 125, competition: 'league' }
+draw national [
+  [ 'CAN:1:6', undefined, undefined ],
+  [ 'CAN:1:3', undefined, undefined ],
+  [ 'CAN:1:4', undefined, undefined ],
+  [ 'CAN:1:1', undefined, undefined ],
+  [ 'CAN:1:7', undefined, undefined ],
+  [ 'r23:club', undefined, undefined ],
+  [ 'CAN:1:8', undefined, undefined ],
+  [ 'CAN:1:2', undefined, undefined ]
+]
+winner national CAN:1:2 [ 'club-world' ]
+draw club-world [
+  [ 'NOR:1:2', undefined, undefined ],
+  [ 'ALG:1:2', undefined, undefined ],
+  [ 'EGY:1:1', undefined, undefined ],
+  [ 'ENG:1:4', undefined, undefined ],
+  [ 'BEL:1:1', undefined, undefined ],
+  [ 'CZE:1:2', undefined, undefined ],
+  [ 'ARG:1:1', undefined, undefined ],
+  [ 'URU:1:2', undefined, undefined ],
+  [ 'ALG:1:1', undefined, undefined ],
+  [ 'CHN:1:1', undefined, undefined ],
+  [ 'AUS:1:5', undefined, undefined ],
+  [ 'EGY:1:4', undefined, undefined ],
+  [ 'MEX:1:3', undefined, undefined ],
+  [ 'UKR:1:1', undefined, undefined ],
+  [ 'BRA:1:2', undefined, undefined ],
+  [ 'HUN:1:1', undefined, undefined ],
+  [ 'COL:1:1', undefined, undefined ],
+  [ 'ENG:1:1', undefined, undefined ],
+  [ 'FRA:1:3', undefined, undefined ],
+  [ 'ITA:1:4', undefined, undefined ],
+  [ 'KSA:1:1', undefined, undefined ],
+  [ 'MEX:1:1', undefined, undefined ],
+  [ 'JPN:1:1', undefined, undefined ],
+  [ 'AUS:1:3', undefined, undefined ],
+  [ 'r23:club', undefined, undefined ],
+  [ 'MEX:1:4', undefined, undefined ],
+  [ 'ARG:1:2', undefined, undefined ],
+  [ 'DEN:1:1', undefined, undefined ],
+  [ 'SRB:1:1', undefined, undefined ],
+  [ 'KSA:1:5', undefined, undefined ],
+  [ 'ESP:1:2', undefined, undefined ],
+  [ 'BRA:1:5', undefined, undefined ]
+]
+winner club-world ENG:1:4 []
+berths [ { id: 'CAN:1:1', kind: 'regional', source: 'league', rank: 1 } ]
+rollover { season: 6, day: 1831, seasonDay: 6, competition: 'league' } [ 'CAN:1:1', 'CAN:1:2' ] undefined national-super

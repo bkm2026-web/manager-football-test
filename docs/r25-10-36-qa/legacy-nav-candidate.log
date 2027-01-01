@@ -1,0 +1,3 @@
+PASS Global language, currency and theme pickers: actual selection, option inventory, Escape, focus and save isolation
+PASS Management section navigation and cancellation of restart/delete preserve all slot bytes
+FAIL Career bytes changed during navigation

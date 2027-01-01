@@ -1,0 +1,30 @@
+{
+  "test": "Node VM, not production/browser",
+  "seed": 2917,
+  "seasons": 1,
+  "difficulty": "accesibil",
+  "provisional": 1832,
+  "geographic": {
+    "sharedLocality": 228,
+    "covered": 2590,
+    "pendingRural": 152
+  },
+  "results": [
+    {
+      "code": "ENG",
+      "name": "Bibury FC",
+      "country": "Anglia",
+      "difficulty": "accesibil",
+      "seed": 2917,
+      "seasons": 1,
+      "completed": 1,
+      "matches": 50,
+      "errors": {},
+      "warnings": {},
+      "stop": "Test încheiat",
+      "elapsedMs": 21483,
+      "finalSeason": 1
+    }
+  ],
+  "failures": 0
+}

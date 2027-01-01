@@ -1,0 +1,1914 @@
+{
+  "candidate": "selective-risk-context",
+  "status": "HOLD",
+  "groups": [
+    {
+      "phase": "holdout",
+      "group": "ctx0",
+      "matchesPerVariant": 324,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 2.7777777777777786,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": -0.30864197530864246,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.0185185185185186,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 1.5076805236268918,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.0259869490494125,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 23.094303990035606,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 23.611236563996027,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_return_reduction_vs_team_gk",
+          "value": 0.6009319104163535,
+          "threshold": 0.35,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "holdout",
+      "group": "ctx0/AND-1",
+      "matchesPerVariant": 36,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 8.333333333333332,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": 8.333333333333334,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.13888888888888928,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 3.4297656808434596,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.087260854307081,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 19.738990620550062,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 21.177315147164393,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_return_reduction_vs_team_gk",
+          "value": 0.7071547420965058,
+          "threshold": 0.35,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "holdout",
+      "group": "ctx0/AND-2",
+      "matchesPerVariant": 36,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": -2.7777777777777786,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": 2.7777777777777777,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.11111111111111116,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 2.371769575031511,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.0414396188491204,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 23.314401557446942,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 23.718887262079065,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_return_reduction_vs_team_gk",
+          "value": 0.608974358974359,
+          "threshold": 0.35,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "holdout",
+      "group": "ctx0/ENG-1",
+      "matchesPerVariant": 36,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 8.333333333333336,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": 2.777777777777777,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.05555555555555536,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 1.9616204690831545,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.0397389810047135,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 25.62271062271062,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 24.871794871794872,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_return_reduction_vs_team_gk",
+          "value": 0.5741758241758241,
+          "threshold": 0.35,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "holdout",
+      "group": "ctx0/ENG-6",
+      "matchesPerVariant": 36,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 5.555555555555557,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": 0.0,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.02777777777777768,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": -0.7646259957569796,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.0092811515863878,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 23.747506521405548,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 21.334586466165412,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_return_reduction_vs_team_gk",
+          "value": 0.5348837209302326,
+          "threshold": 0.35,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "holdout",
+      "group": "ctx0/GER-1",
+      "matchesPerVariant": 36,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 5.555555555555554,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": 2.7777777777777786,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.5277777777777777,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 1.7930073139738951,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.027740395435101,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 26.364304610510338,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 23.60876897133221,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_return_reduction_vs_team_gk",
+          "value": 0.620563035495716,
+          "threshold": 0.35,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "holdout",
+      "group": "ctx0/GER-4",
+      "matchesPerVariant": 36,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 0.0,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": 0.0,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.5000000000000002,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 1.3340564182140007,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.0348801981459828,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 25.618722170446304,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 25.16309412861137,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_return_reduction_vs_team_gk",
+          "value": 0.5931603773584906,
+          "threshold": 0.35,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "holdout",
+      "group": "ctx0/GIB-1",
+      "matchesPerVariant": 36,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 13.888888888888888,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": 2.7777777777777777,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.2777777777777777,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 3.0635324404670676,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.0461641016556291,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 20.44703520597045,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 16.472114137483786,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_return_reduction_vs_team_gk",
+          "value": 0.6524163568773234,
+          "threshold": 0.35,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "holdout",
+      "group": "ctx0/ROU-1",
+      "matchesPerVariant": 36,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": -11.111111111111107,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": -8.333333333333334,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.6388888888888888,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 1.3618157543391192,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.0149138065244563,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 20.536396674621365,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 21.17940199335548,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_return_reduction_vs_team_gk",
+          "value": 0.581456953642384,
+          "threshold": 0.35,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "holdout",
+      "group": "ctx0/ROU-4",
+      "matchesPerVariant": 36,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": -2.7777777777777786,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": -13.88888888888889,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.05555555555555558,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 0.18742641864845666,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 0.9845597110078984,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 24.425332248732694,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 23.76514445479963,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_return_reduction_vs_team_gk",
+          "value": 0.5839002267573696,
+          "threshold": 0.35,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "holdout",
+      "group": "ctx1",
+      "matchesPerVariant": 324,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 3.7037037037037024,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": -1.851851851851852,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.08024691358024683,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 1.6009436607891203,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.0298880238676695,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 22.8209939861515,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 23.578489162963635,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_return_reduction_vs_team_gk",
+          "value": 0.5982776854509745,
+          "threshold": 0.35,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "holdout",
+      "group": "ctx1/AND-1",
+      "matchesPerVariant": 36,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 2.7777777777777786,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": 5.555555555555555,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.1111111111111116,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 3.94632189065959,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.0905340712987832,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 19.497750211010597,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 21.174764321972443,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_return_reduction_vs_team_gk",
+          "value": 0.699490662139219,
+          "threshold": 0.35,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "holdout",
+      "group": "ctx1/AND-2",
+      "matchesPerVariant": 36,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 11.11111111111111,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": 2.7777777777777777,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.583333333333333,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 1.6927085577209766,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.0088523615216096,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 22.128484444867283,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 23.778264040846096,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_return_reduction_vs_team_gk",
+          "value": 0.6035889070146819,
+          "threshold": 0.35,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "holdout",
+      "group": "ctx1/ENG-1",
+      "matchesPerVariant": 36,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 0.0,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": 0.0,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.13888888888888884,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 1.1978603388680362,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.0428785187779823,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 26.21489621489622,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 24.273504273504273,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_return_reduction_vs_team_gk",
+          "value": 0.5547945205479452,
+          "threshold": 0.35,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "holdout",
+      "group": "ctx1/ENG-6",
+      "matchesPerVariant": 36,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 2.7777777777777786,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": -2.7777777777777786,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.13888888888888884,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": -0.03284784943694241,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.0068906374420437,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 23.055904961565346,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 21.32075471698113,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_return_reduction_vs_team_gk",
+          "value": 0.534037558685446,
+          "threshold": 0.35,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "holdout",
+      "group": "ctx1/GER-1",
+      "matchesPerVariant": 36,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 5.555555555555557,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": 5.555555555555555,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.36111111111111116,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 1.8627020630952131,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.0244712025091263,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 26.779499725456702,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 23.355817875210793,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_return_reduction_vs_team_gk",
+          "value": 0.6386138613861386,
+          "threshold": 0.35,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "holdout",
+      "group": "ctx1/GER-4",
+      "matchesPerVariant": 36,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 2.7777777777777786,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": 0.0,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.5277777777777779,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 1.3705806623146728,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.0383993245009047,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 25.54240959413373,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 25.16309412861137,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_return_reduction_vs_team_gk",
+          "value": 0.5983701979045402,
+          "threshold": 0.35,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "holdout",
+      "group": "ctx1/GIB-1",
+      "matchesPerVariant": 36,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 5.555555555555555,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": -2.7777777777777777,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.41666666666666696,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 3.073916649388348,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.0884666408904056,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 20.157714700235758,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 16.423841059602648,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_return_reduction_vs_team_gk",
+          "value": 0.6404494382022472,
+          "threshold": 0.35,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "holdout",
+      "group": "ctx1/ROU-1",
+      "matchesPerVariant": 36,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": -13.888888888888886,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": -13.888888888888888,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.5555555555555554,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 2.449697995614205,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.024675264083113,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 20.44481868215263,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 20.298260149130076,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_return_reduction_vs_team_gk",
+          "value": 0.5878467635402906,
+          "threshold": 0.35,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "holdout",
+      "group": "ctx1/ROU-4",
+      "matchesPerVariant": 36,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 16.666666666666664,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": -11.11111111111111,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.16666666666666652,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": -0.16653076126256927,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 0.9949454441298666,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 23.151608902267377,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 24.276377217553687,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_return_reduction_vs_team_gk",
+          "value": 0.5712656784492588,
+          "threshold": 0.35,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "persistent",
+      "group": "ctx0",
+      "matchesPerVariant": 1354,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 0.8124076809453449,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": 0.2215657311669128,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.14327917282127034,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 0.9492549228247213,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 0.9712533557685475,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 28.151247105863256,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 23.549547585304698,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "persistent",
+      "group": "ctx0/AND-1",
+      "matchesPerVariant": 90,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 3.333333333333332,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": 0.0,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.24444444444444446,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 3.60919173890872,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.050391374527863,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 24.12529462695811,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 29.73724884080371,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "persistent",
+      "group": "ctx0/AND-2",
+      "matchesPerVariant": 72,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 0.0,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": -8.333333333333332,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.0,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 1.8403300154463391,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 0.960811381773902,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 28.585952577888065,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 21.320037986704655,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "persistent",
+      "group": "ctx0/ENG-1",
+      "matchesPerVariant": 380,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 1.8421052631578938,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": 1.3157894736842102,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.15263157894736823,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 1.5130852421147551,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 0.9774331067932711,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 29.460142533091144,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 20.95590959614672,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "persistent",
+      "group": "ctx0/GER-1",
+      "matchesPerVariant": 306,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": -1.6339869281045765,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": 1.9607843137254903,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.3104575163398695,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 0.9150957560328123,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 0.9702075296529002,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 27.9863905520739,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 23.952155995577446,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "persistent",
+      "group": "ctx0/GIB-1",
+      "matchesPerVariant": 110,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": -1.8181818181818183,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": -0.9090909090909083,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.32727272727272716,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 0.6964597383394384,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.0230511394495687,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 24.374433535732436,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 24.03943377148635,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "persistent",
+      "group": "ctx0/ROU-1",
+      "matchesPerVariant": 240,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 7.083333333333332,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": false
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": 1.666666666666667,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.03750000000000009,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 0.6204773819008906,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 0.9788443009412344,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 27.356522981960822,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 23.896792862310104,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "persistent",
+      "group": "ctx0/ROU-4",
+      "matchesPerVariant": 156,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": -5.76923076923077,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": -3.2051282051282044,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.2948717948717947,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": -1.278227790557974,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 0.9100554946844581,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 31.49422593285567,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 18.592132505175982,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "persistent",
+      "group": "ctx1",
+      "matchesPerVariant": 350,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 0.0,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": 0.5714285714285712,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.0514285714285716,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 0.7979674641287744,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.0035604590020442,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 26.161649468354646,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 27.11918931960753,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "persistent",
+      "group": "ctx1/GIB-1",
+      "matchesPerVariant": 110,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": -2.7272727272727284,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": 0.0,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.018181818181817633,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 1.3597343228373013,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 1.0569614483696645,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 25.571206403531754,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 22.97059562704197,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "persistent",
+      "group": "ctx1/ROU-1",
+      "matchesPerVariant": 240,
+      "tests": [
+        {
+          "metric": "draw_delta_pp",
+          "value": 1.25,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "zero_delta_pp",
+          "value": 0.833333333333333,
+          "threshold": 2.5,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "goal_abs_delta",
+          "value": 0.08333333333333348,
+          "threshold": 0.35,
+          "comparison": "max",
+          "pass": true
+        },
+        {
+          "metric": "transition_shot_delta_pp",
+          "value": 0.5983838612850754,
+          "threshold": -1.5,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "cover_ratio",
+          "value": 0.9854365490652883,
+          "threshold": 0.9,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_pass_delta_pp",
+          "value": 26.50245072251871,
+          "threshold": 0,
+          "comparison": "min",
+          "pass": true
+        },
+        {
+          "metric": "keeper_min_band_share",
+          "value": 26.824364281490244,
+          "threshold": 1e-08,
+          "comparison": "min",
+          "pass": true
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "note": "No Team-GK control in persistent careers; its return reduction is assessed on paired holdout. Small cohort rates are descriptive, not statistical certification."
+}

@@ -1,0 +1,16 @@
+CHECKPOINT {"season":1,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":34,"debtClubs":78,"negativeCash":0,"rosterSample":56984,"paidTransfers":1057,"paidFees":585604000,"divisionsWithPaidSample":157,"compactBytes":25240252},"errors":{},"warnings":{},"fired":false}
+{
+  "status": "PASS",
+  "stop": null,
+  "config": {
+    "country": "AND",
+    "profile": "master",
+    "start": "lowest",
+    "difficulty": "realist",
+    "seed": 2026,
+    "seasons": 1,
+    "timeoutMs": 300000
+  },
+  "completed": 1,
+  "report": "docs/r20-qa/and-master-2026.json"
+}

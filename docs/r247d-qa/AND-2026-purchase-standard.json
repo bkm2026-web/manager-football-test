@@ -1,0 +1,99 @@
+{
+  "scope": "Natural deterministic commands, no hand-edited state; paired initial rules editions but sporting/financial paths may diverge",
+  "country": "AND",
+  "seed": 2026,
+  "count": 3,
+  "strategy": "purchase",
+  "edition": "standard",
+  "seasons": [
+    {
+      "season": 1,
+      "tier": 2,
+      "rank": 6,
+      "clubs": 9,
+      "gf": 23,
+      "ga": 27,
+      "balanceBefore": 42000,
+      "balance": 41878,
+      "arrears": 0,
+      "transactions": [
+        "purchase",
+        "sale"
+      ],
+      "commands": 97,
+      "unread": 12,
+      "messages": 12,
+      "reports": 8,
+      "bytes": 95880,
+      "compactBytes": 36013
+    },
+    {
+      "season": 2,
+      "tier": 2,
+      "rank": 6,
+      "clubs": 9,
+      "gf": 20,
+      "ga": 37,
+      "balanceBefore": 49362,
+      "balance": 44692,
+      "arrears": 0,
+      "transactions": [
+        "purchase",
+        "sale"
+      ],
+      "commands": 97,
+      "unread": 25,
+      "messages": 25,
+      "reports": 16,
+      "bytes": 191435,
+      "compactBytes": 78970
+    },
+    {
+      "season": 3,
+      "tier": 2,
+      "rank": 5,
+      "clubs": 9,
+      "gf": 21,
+      "ga": 23,
+      "balanceBefore": 52056,
+      "balance": 35934,
+      "arrears": 0,
+      "transactions": [
+        "purchase",
+        "sale"
+      ],
+      "commands": 97,
+      "unread": 40,
+      "messages": 40,
+      "reports": 24,
+      "bytes": 246515,
+      "compactBytes": 107018
+    }
+  ],
+  "status": "PASS",
+  "commands": 291,
+  "finalStorage": {
+    "bytes": 251558,
+    "compactBytes": 114006
+  },
+  "compactChecks": 7,
+  "minuteChecks": 48,
+  "finalMessages": 40,
+  "finalReports": 24,
+  "finalInboxKinds": {
+    "market": 7,
+    "captain-left": 6,
+    "suspension": 8,
+    "injury": 9,
+    "objective": 3,
+    "cup-result": 3,
+    "contracts": 3,
+    "contracts-expired": 1
+  },
+  "retention": {
+    "firstMessageDay": 1,
+    "lastMessageDay": 1096,
+    "firstReportDay": 1,
+    "lastReportDay": 836
+  }
+}

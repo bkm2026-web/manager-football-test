@@ -1,0 +1,379 @@
+TAP version 13
+# Subtest: recognizes the marker only on the first line of an app report
+ok 1 - recognizes the marker only on the first line of an app report
+  ---
+  duration_ms: 3.706261
+  type: 'test'
+  ...
+# Subtest: labels and acknowledges a report once without copying user text into the reply
+ok 2 - labels and acknowledges a report once without copying user text into the reply
+  ---
+  duration_ms: 1.311838
+  type: 'test'
+  ...
+# Subtest: closes only exact duplicate resubmissions from the same reporter
+ok 3 - closes only exact duplicate resubmissions from the same reporter
+  ---
+  duration_ms: 0.566112
+  type: 'test'
+  ...
+# Subtest: asks the owner once, only for an open approval PR targeting main
+ok 4 - asks the owner once, only for an open approval PR targeting main
+  ---
+  duration_ms: 2.173058
+  type: 'test'
+  ...
+# Subtest: notifies for an implementation labeled before leaving draft
+ok 5 - notifies for an implementation labeled before leaving draft
+  ---
+  duration_ms: 5.09762
+  type: 'test'
+  ...
+# Subtest: locale preference and browser defaults
+ok 6 - locale preference and browser defaults
+  ---
+  duration_ms: 48.250923
+  type: 'test'
+  ...
+# Subtest: language changes are separate from save storage
+ok 7 - language changes are separate from save storage
+  ---
+  duration_ms: 24.841147
+  type: 'test'
+  ...
+# Subtest: catalog labels available without changing country identifiers
+ok 8 - catalog labels available without changing country identifiers
+  ---
+  duration_ms: 190.583248
+  type: 'test'
+  ...
+# Subtest: Beta 2 static gameplay and editor labels translate without modifying unknown names
+ok 9 - Beta 2 static gameplay and editor labels translate without modifying unknown names
+  ---
+  duration_ms: 6.789898
+  type: 'test'
+  ...
+# Subtest: Beta 2 marks only literal text, not dynamic club or player names
+ok 10 - Beta 2 marks only literal text, not dynamic club or player names
+  ---
+  duration_ms: 43.922461
+  type: 'test'
+  ...
+# Subtest: legacy match commentary localizes known event patterns without changing names or scores
+ok 11 - legacy match commentary localizes known event patterns without changing names or scores
+  ---
+  duration_ms: 9.153616
+  type: 'test'
+  ...
+# Subtest: Beta 2B translates all 20 challenge descriptions and goals without mutating their definitions
+ok 12 - Beta 2B translates all 20 challenge descriptions and goals without mutating their definitions
+  ---
+  duration_ms: 61.6888
+  type: 'test'
+  ...
+# Subtest: Beta 2C static audit has no remaining diacritic candidates in scanned elements
+ok 13 - Beta 2C static audit has no remaining diacritic candidates in scanned elements
+  ---
+  duration_ms: 19.641973
+  type: 'test'
+  ...
+# Subtest: RC2 live events and knockout summaries preserve names and Romanian originals
+ok 14 - RC2 live events and knockout summaries preserve names and Romanian originals
+  ---
+  duration_ms: 9.631181
+  type: 'test'
+  ...
+# Subtest: RC6 actual live shot and opposition decisions preserve names and Romanian source
+ok 15 - RC6 actual live shot and opposition decisions preserve names and Romanian source
+  ---
+  duration_ms: 4.17603
+  type: 'test'
+  ...
+# Subtest: Final Build save transfer messages preserve slots, filenames and club names
+ok 16 - Final Build save transfer messages preserve slots, filenames and club names
+  ---
+  duration_ms: 11.732509
+  type: 'test'
+  ...
+# Subtest: R15.1 native language selection survives unrelated DOM mutations and reloads
+ok 17 - R15.1 native language selection survives unrelated DOM mutations and reloads
+  ---
+  duration_ms: 20.70317
+  type: 'test'
+  ...
+# Subtest: R15.1 newly covered labels and dynamic match controls are translated without changing names
+ok 18 - R15.1 newly covered labels and dynamic match controls are translated without changing names
+  ---
+  duration_ms: 13.603616
+  type: 'test'
+  ...
+# Subtest: R15.2 cloud statuses, empty lists and dynamic editor labels round trip
+ok 19 - R15.2 cloud statuses, empty lists and dynamic editor labels round trip
+  ---
+  duration_ms: 9.649514
+  type: 'test'
+  ...
+# Subtest: R15.2 cloud presentation nodes react to mutations and restore Romanian
+ok 20 - R15.2 cloud presentation nodes react to mutations and restore Romanian
+  ---
+  duration_ms: 4.540989
+  type: 'test'
+  ...
+# Subtest: R15.3 current live goals and set pieces preserve names, score and source
+ok 21 - R15.3 current live goals and set pieces preserve names, score and source
+  ---
+  duration_ms: 2.709113
+  type: 'test'
+  ...
+# Subtest: R15.3 financial and inbox templates retain amounts and user names
+ok 22 - R15.3 financial and inbox templates retain amounts and user names
+  ---
+  duration_ms: 25.48853
+  type: 'test'
+  ...
+# Subtest: R15.3 message DOM nodes localize on update and restore original on switch
+ok 23 - R15.3 message DOM nodes localize on update and restore original on switch
+  ---
+  duration_ms: 4.31359
+  type: 'test'
+  ...
+# Subtest: R15.4 form labels and explicit attribute markers restore RO and do not touch input values
+ok 24 - R15.4 form labels and explicit attribute markers restore RO and do not touch input values
+  ---
+  duration_ms: 2.74923
+  type: 'test'
+  ...
+# Subtest: R15.4 reviewed form and accessibility literals have English translations
+ok 25 - R15.4 reviewed form and accessibility literals have English translations
+  ---
+  duration_ms: 38.280654
+  type: 'test'
+  ...
+# Subtest: R15.7 overlapping static and message selectors write once and stabilize
+ok 26 - R15.7 overlapping static and message selectors write once and stabilize
+  ---
+  duration_ms: 7.264009
+  type: 'test'
+  ...
+# Subtest: R15.8 observer skips stable translation records but scans external changes and new nodes
+ok 27 - R15.8 observer skips stable translation records but scans external changes and new nodes
+  ---
+  duration_ms: 4.462638
+  type: 'test'
+  ...
+# Subtest: verified installation and offline navigation and versioned assets
+ok 28 - verified installation and offline navigation and versioned assets
+  ---
+  duration_ms: 431.133982
+  type: 'test'
+  ...
+# Subtest: bad resource rejects installation without deleting preceding cache
+ok 29 - bad resource rejects installation without deleting preceding cache
+  ---
+  duration_ms: 30.458632
+  type: 'test'
+  ...
+# Subtest: missing asset repaired online; offline missing asset returns recovery message
+ok 30 - missing asset repaired online; offline missing asset returns recovery message
+  ---
+  duration_ms: 232.161179
+  type: 'test'
+  ...
+# Subtest: previous complete release remains available during offline recovery
+ok 31 - previous complete release remains available during offline recovery
+  ---
+  duration_ms: 94.633144
+  type: 'test'
+  ...
+# Subtest: legal pages are available offline from the verified release
+ok 32 - legal pages are available offline from the verified release
+  ---
+  duration_ms: 107.725127
+  type: 'test'
+  ...
+# Subtest: old version requests never receive current engine bytes
+ok 33 - old version requests never receive current engine bytes
+  ---
+  duration_ms: 87.473591
+  type: 'test'
+  ...
+# Subtest: R14.2 distinct release installs over R11.3 cached signature without deleting old cache
+ok 34 - R14.2 distinct release installs over R11.3 cached signature without deleting old cache
+  ---
+  duration_ms: 85.065305
+  type: 'test'
+  ...
+# Subtest: same release with different signature is rejected without deleting its cache
+ok 35 - same release with different signature is rejected without deleting its cache
+  ---
+  duration_ms: 1.727672
+  type: 'test'
+  ...
+# PASS club identity, new roster and counts
+# PASS league composition, fixtures and cup
+# PASS player identity, wage and budget
+# PASS codec and existing slot access in FREE
+# PASS outgoing transfer and lineup cleanup
+# PASS first real step and post-start restrictions
+# PASS 50 and 100 season thresholds
+# Subtest: guide state accepts only known unique steps and survives malformed input
+ok 36 - guide state accepts only known unique steps and survives malformed input
+  ---
+  duration_ms: 2.012939
+  type: 'test'
+  ...
+# Subtest: records use only documented journal counters and never mutate a career
+ok 37 - records use only documented journal counters and never mutate a career
+  ---
+  duration_ms: 0.459284
+  type: 'test'
+  ...
+# Subtest: slot rules, World Studio transaction plans and a real match
+ok 38 - slot rules, World Studio transaction plans and a real match
+  ---
+  duration_ms: 18107.555985
+  type: 'test'
+  ...
+# Subtest: Screenshot regression: dynamic and literal RO/EN strings, including non-diacritic Romanian
+ok 39 - Screenshot regression: dynamic and literal RO/EN strings, including non-diacritic Romanian
+  ---
+  duration_ms: 60.955948
+  type: 'test'
+  ...
+# Subtest: Currency presentation only, including compact amounts, negative values and language roundtrip
+ok 40 - Currency presentation only, including compact amounts, negative values and language roundtrip
+  ---
+  duration_ms: 51.462474
+  type: 'test'
+  ...
+# Subtest: Names are not translated by generic unknown-text rules; language is a preference
+ok 41 - Names are not translated by generic unknown-text rules; language is a preference
+  ---
+  duration_ms: 14.981735
+  type: 'test'
+  ...
+# MANUAL 83 lessons, 398 fields
+# TACTICS 108 translatable fields
+# Subtest: Every manual lesson definition including conditional developer lessons has English text
+ok 42 - Every manual lesson definition including conditional developer lessons has English text
+  ---
+  duration_ms: 22.314032
+  type: 'test'
+  ...
+# Subtest: All tactical instruction labels, options, explanations and role labels are localizable
+ok 43 - All tactical instruction labels, options, explanations and role labels are localizable
+  ---
+  duration_ms: 144.820818
+  type: 'test'
+  ...
+# Subtest: League rule paragraphs preserve values and translate separate clauses
+ok 44 - League rule paragraphs preserve values and translate separate clauses
+  ---
+  duration_ms: 6.462836
+  type: 'test'
+  ...
+# Subtest: Dynamic achievement, tactical, competition and decision labels retain names and numbers
+ok 45 - Dynamic achievement, tactical, competition and decision labels retain names and numbers
+  ---
+  duration_ms: 24.631166
+  type: 'test'
+  ...
+# Subtest: Slot metadata translation is reversible and does not change club names or identifiers
+ok 46 - Slot metadata translation is reversible and does not change club names or identifiers
+  ---
+  duration_ms: 20.893854
+  type: 'test'
+  ...
+# Subtest: Slot and full-width navigation controls have scoped responsive constraints
+ok 47 - Slot and full-width navigation controls have scoped responsive constraints
+  ---
+  duration_ms: 6.259795
+  type: 'test'
+  ...
+# Subtest: Quick setup is an explicit draft-only choice, preserves slot and user data
+ok 48 - Quick setup is an explicit draft-only choice, preserves slot and user data
+  ---
+  duration_ms: 1.715099
+  type: 'test'
+  ...
+# Subtest: Quick setup retains existing draft fields when switching only difficulty
+ok 49 - Quick setup retains existing draft fields when switching only difficulty
+  ---
+  duration_ms: 0.168608
+  type: 'test'
+  ...
+# Subtest: First-match guidance is restricted to the initial pre-match state
+ok 50 - First-match guidance is restricted to the initial pre-match state
+  ---
+  duration_ms: 0.743154
+  type: 'test'
+  ...
+# Subtest: New R18 presentation text is translated reversibly
+ok 51 - New R18 presentation text is translated reversibly
+  ---
+  duration_ms: 2.6602
+  type: 'test'
+  ...
+# Subtest: authored codec source is synchronized with standalone engine
+ok 52 - authored codec source is synchronized with standalone engine
+  ---
+  duration_ms: 40.822166
+  type: 'test'
+  ...
+# Subtest: composed extra defaults exactly match original hash over varied IDs, including Unicode
+ok 53 - composed extra defaults exactly match original hash over varied IDs, including Unicode
+  ---
+  duration_ms: 1216.646645
+  type: 'test'
+  ...
+# Subtest: MF177 masks, key order, modified and absent attributes preserve old behavior
+ok 54 - MF177 masks, key order, modified and absent attributes preserve old behavior
+  ---
+  duration_ms: 21.08493
+  type: 'test'
+  ...
+# Subtest: legacy packed18 remains readable and corrupt MF177 rows rejected
+ok 55 - legacy packed18 remains readable and corrupt MF177 rows rejected
+  ---
+  duration_ms: 18.247416
+  type: 'test'
+  ...
+# Subtest: actual snapshot worker source runs with composed hash, returns same compact bytes and gzip
+ok 56 - actual snapshot worker source runs with composed hash, returns same compact bytes and gzip
+  ---
+  duration_ms: 67.211435
+  type: 'test'
+  ...
+# Subtest: Support labels, error and status messages are reversible
+ok 57 - Support labels, error and status messages are reversible
+  ---
+  duration_ms: 3.838427
+  type: 'test'
+  ...
+# Subtest: Both entry pages expose real public links, an accessible validation message and a same-window fallback
+ok 58 - Both entry pages expose real public links, an accessible validation message and a same-window fallback
+  ---
+  duration_ms: 0.725057
+  type: 'test'
+  ...
+# Subtest: Legal navigation remains in the same deployment directory; both translations are shipped
+ok 59 - Legal navigation remains in the same deployment directory; both translations are shipped
+  ---
+  duration_ms: 0.768399
+  type: 'test'
+  ...
+# Subtest: English issue title preserves the intake contract and exact build
+ok 60 - English issue title preserves the intake contract and exact build
+  ---
+  duration_ms: 2.415449
+  type: 'test'
+  ...
+1..60
+# tests 60
+# suites 0
+# pass 60
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18445.275783

@@ -1,0 +1,1 @@
+BLOCKED or FAIL local HTTP entry: Error('Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:35615/index.html\nCall log:\n  - navigating to "http://127.0.0.1:35615/index.html", waiting until "domcontentloaded"\n')

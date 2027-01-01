@@ -1,0 +1,21 @@
+# WLIVE-12B.4B3 — chronological primary AI continental settlement
+
+Base 7c82b9ece49c961d6d931bc5352cbb2f66904032. Test only. Explicit new founding opt-in: inauguralWorldVersion:1, nationalBlockVersion:4. Existing v1–3 saves retain their old policies and formats. Default founding UI is unchanged.
+
+## Implementation
+- The eight primary continental competitions settle actual rounds on the same seven late-season windows as the managed bracket. A region and competition has exactly one owner; managed brackets never enter the AI path.
+- Partial brackets live in the principal career save. Store ordered entrants, results, RNG, compact player counters/energy, and competition-local availability. Rehydrate from the current deterministic club roster instead of storing full duplicate rosters. Primary archives appear on the actual final round; the old end-of-league batch is no longer called for primary AI cups in this policy.
+- The competition view and global timeline read actual partial results. A ready match does not publish same-day AI scores until that sporting day is settled.
+- Core emits region-qualified fixture IDs for newly completed AI rounds only; pending-to-archive transitions do not emit duplicates. New save envelope mf-r25.10.47-continentalai1 and PWA release 3.1-seven-worlds-rc8-master-integration-r11-3-r25.10.36-cx5-hotfix6-fa2-aeii1-dialogfix1-scoutfix1-aeii2a-aeii2b-rule3a-rule3b-rule3c-rule3d-risk1-landscape1-u20scroll1-cc1-cc2-cc3-cc4-cx1-cx2-cx3-cx4-cx5-brand1-campus1-campus2-focus1-map1-ax01-ax02-ax03-ax04-ax05-ax06-ax07-ax08-ax09-ax10-ax11-ax12-ax13-ax14-ax15-ax16-fr01a-fr01b-fr01c-fr01d-fr02a-google1-fr02b-fr02c-fr02d-fr03a-fr03b-fr03c-google-entry1-fr04b-lists1-fr04c-cloudlist1-fr04f-recovery1-fr04g-notice1-uat01-layout1-uat02-campus1-appname1-auth1-uat0306-uat07-brand2-uat08-team-uat09-rollover-uat10-compare-uat11-sponsor-uat12-finance-uat13-dashboard-r22-recovery-entry1-fix1-return1-portrait1-brandname1-mobileux1-r22import1-driveux1-cxmatch1-layoutfix1-pitchfix1-cx7030-matchstudio1-swapcx1-homeclub1-homehero1-entry2-visual1-gridfix1-nav1-immersion1-responsive1-desktop1-news2-fix1-flow2-flow3-flow5-flow6-design1-design2-design3-design4-design5-gscm4-gscm6cx1-gscm6capital1-gscm6eco1-gscm7a-cpx01-cpx02-cpx03-cpx04-cpx05-cpx06-staff1-cpx06b-cpx06c-cpx06d-cpx06e-cpx07a-cpx07b-cpx07c-cpx07d-cpx07e-trx01-trx02-trx04-trx05-trx06-trx07-sqx01-ucx01-ucx02-ucx03-ucx04-uds01-uds02-ucx05-ucx06-uds03a-uds03b-homefix-uds03c-dsk01-dsk-nav01-matchart01-matchart02-entryart01-hoverfix1-routecx01-routecx02-worldlive01-worldlive02-worldlive09b-worldlive11-worldlive12a-flow01-worldlive12b1-worldlive12b2-worldlive12b3-worldlive12b4b1-worldlive12b4b2-worldlive12b4b3.
+
+## Verified
+Exact candidate repository modules, executing tests/basic-current-worldlive-12b4b3.test.mjs in an isolated JS runtime with UTF-8/base64 compatibility adapters and the real bundled pako codec:
+- Two seasons, AND seed 42, QA-only strengthened squad; real qualification in S2 and four managed continental matches.
+- 96 committed local slot actions, 15 primary AI tournament archives, 535 actual AI matches, 535 unique AI fixture receipts, no duplicate receipts or future results.
+- Five slot reopens, 11 partial-bracket state observations, exact portable round trips, rejection of altered round count, actual codec compress/expand parity at one checkpoint.
+- Peak observed partial portable save 1,110,996 JS characters; first tested compressed envelope 92,439 characters (not the same checkpoint as peak).
+- No pending primary AI bracket at S3 entry; monotonic career clock, finance watermark and visible score stability at every step.
+- Source syntax and existing PWA inventory signature checked; modified inventory hashes regenerated. Full GitHub CI and physical Android/Desktop not yet verified.
+
+## Limits and next
+The late continental calendar is still intentional for the test policy, and primary AI tournament injuries and fatigue are isolated from the projected domestic leagues. European Super Cup and global follow-ons retain existing settlement policy. No changes to Match 2D or default UI. Next: chronological follow-on settlement and end-of-season progression, then unify the Continue/next-match experience and verify physical-device acceptance before activation. Production HOLD.

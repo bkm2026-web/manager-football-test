@@ -1,0 +1,183 @@
+{
+  "scope": "Natural deterministic commands, no hand-edited state; paired initial rules editions but sporting/financial paths may diverge",
+  "country": "GIB",
+  "seed": 2027,
+  "count": 7,
+  "strategy": "sale",
+  "edition": "calibrated",
+  "seasons": [
+    {
+      "season": 1,
+      "tier": 1,
+      "rank": 9,
+      "clubs": 11,
+      "gf": 20,
+      "ga": 35,
+      "balanceBefore": 50000,
+      "balance": 49577,
+      "arrears": 0,
+      "transactions": [
+        "sale",
+        "purchase"
+      ],
+      "commands": 119,
+      "unread": 18,
+      "messages": 18,
+      "reports": 10,
+      "bytes": 111011,
+      "compactBytes": 40966
+    },
+    {
+      "season": 2,
+      "tier": 1,
+      "rank": 9,
+      "clubs": 11,
+      "gf": 22,
+      "ga": 38,
+      "balanceBefore": 51829,
+      "balance": 43608,
+      "arrears": 0,
+      "transactions": [
+        "sale",
+        "purchase"
+      ],
+      "commands": 115,
+      "unread": 36,
+      "messages": 36,
+      "reports": 20,
+      "bytes": 169249,
+      "compactBytes": 71430
+    },
+    {
+      "season": 3,
+      "tier": 1,
+      "rank": 9,
+      "clubs": 11,
+      "gf": 15,
+      "ga": 27,
+      "balanceBefore": 45727,
+      "balance": 27942,
+      "arrears": 0,
+      "transactions": [
+        "sale",
+        "purchase"
+      ],
+      "commands": 115,
+      "unread": 52,
+      "messages": 52,
+      "reports": 30,
+      "bytes": 225233,
+      "compactBytes": 99478
+    },
+    {
+      "season": 4,
+      "tier": 1,
+      "rank": 8,
+      "clubs": 11,
+      "gf": 30,
+      "ga": 37,
+      "balanceBefore": 29592,
+      "balance": 12320,
+      "arrears": 0,
+      "transactions": [
+        "sale",
+        "purchase"
+      ],
+      "commands": 118,
+      "unread": 67,
+      "messages": 67,
+      "reports": 32,
+      "bytes": 278908,
+      "compactBytes": 125774
+    },
+    {
+      "season": 5,
+      "tier": 1,
+      "rank": 4,
+      "clubs": 11,
+      "gf": 35,
+      "ga": 24,
+      "balanceBefore": 14554,
+      "balance": 12835,
+      "arrears": 0,
+      "transactions": [
+        "sale",
+        "purchase"
+      ],
+      "commands": 113,
+      "unread": 80,
+      "messages": 80,
+      "reports": 32,
+      "bytes": 332358,
+      "compactBytes": 152726
+    },
+    {
+      "season": 6,
+      "tier": 1,
+      "rank": 5,
+      "clubs": 11,
+      "gf": 36,
+      "ga": 29,
+      "balanceBefore": 16957,
+      "balance": 30970,
+      "arrears": 0,
+      "transactions": [
+        "sale",
+        "purchase"
+      ],
+      "commands": 117,
+      "unread": 80,
+      "messages": 80,
+      "reports": 32,
+      "bytes": 382045,
+      "compactBytes": 177922
+    },
+    {
+      "season": 7,
+      "tier": 1,
+      "rank": 4,
+      "clubs": 11,
+      "gf": 34,
+      "ga": 26,
+      "balanceBefore": 34634,
+      "balance": 18584,
+      "arrears": 0,
+      "transactions": [
+        "sale",
+        "purchase"
+      ],
+      "commands": 118,
+      "unread": 80,
+      "messages": 80,
+      "reports": 32,
+      "bytes": 431853,
+      "compactBytes": 203426
+    }
+  ],
+  "status": "PASS",
+  "commands": 815,
+  "finalStorage": {
+    "bytes": 431531,
+    "compactBytes": 206618
+  },
+  "compactChecks": 15,
+  "minuteChecks": 140,
+  "finalMessages": 80,
+  "finalReports": 32,
+  "finalInboxKinds": {
+    "suspension": 6,
+    "injury": 36,
+    "market": 10,
+    "captain-left": 9,
+    "objective": 5,
+    "cup-result": 5,
+    "contracts": 5,
+    "contracts-expired": 4
+  },
+  "retention": {
+    "firstMessageDay": 738,
+    "lastMessageDay": 2556,
+    "firstReportDay": 1222,
+    "lastReportDay": 2338
+  }
+}

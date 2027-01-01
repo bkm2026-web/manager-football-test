@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {resolve} from 'node:path';
+import {writeFileSync} from 'node:fs';
+import C from '../js/r23-career.js';
+import S from '../js/r23-slots.js';
+import Z from '../js/r24-save-codec.js';
+const require=createRequire(import.meta.url),[base,out]=process.argv.slice(2),old=require(resolve(base,'js/r23-career.js')),oldS=require(resolve(base,'js/r23-slots.js'));
+const reports=[];let commands=0;
+const editionOpts=[['legacy',{}],['basic',{basic:true}],['finance',{finance:true}],['squad',{squad:true}],['market',{marketBasic:true}],['competition',{competitionBasic:true}],['club',{clubBasic:true}],['calibrated',{clubBasic:true,balanceVersion:1}],['management',{clubBasic:true,managementVersion:1}],['roster',{clubBasic:true,managementVersion:1,rosterVersion:1}],['terms',{clubBasic:true,managementVersion:1,rosterVersion:1,termsVersion:1}],['registration',{clubBasic:true,managementVersion:1,rosterVersion:1,termsVersion:1,registrationVersion:1}],['registration-calibrated',{clubBasic:true,balanceVersion:1,managementVersion:1,rosterVersion:1,termsVersion:1,registrationVersion:1}]];
+for(const [country,seed] of [['AND',2026],['GIB',17],['CAN',42]])for(const [edition,flags] of editionOpts){let a=old.create({country,seed,manager:'QA',name:'FC Exact Audit QA',color:'#15803d',...flags}),b=C.unpack(old.pack(a)),count=0;const same=()=>{const r=old.pack(a),n=C.pack(b);assert.equal(r,n);assert.equal(C.pack(S.decode(Z.compress(r))),r);assert.equal(old.pack(oldS.decode(Z.compress(n))),r);};same();function go(action){a=old.command(a,action);b=C.command(b,action);assert.equal(C.pack(b),old.pack(a));commands++;count++;}if(flags.clubBasic)go({type:'club-sponsor',plan:'local'});if(flags.rosterVersion){const v=old.market(a),o=v.offers.find(x=>!x.clubId);go({type:'market-free',mode:'expand',id:o.player.id,...(flags.termsVersion?{quote:o.quote,years:3}:{})});}if(flags.registrationVersion){go({type:'registration-set',competition:'league',ids:old.user(a).players.map(p=>p.id)});}
+while(!old.fixture(a)){go({type:'bye'});if(a.phase==='report')go({type:'next'});}go({type:'kickoff'});same();while(['live','half'].includes(a.phase))go({type:'advance',mode:'period'});same();if(a.phase==='report')go({type:'next'});same();reports.push({country,seed,edition,format:JSON.parse(old.pack(a)).format,commands:count,exact:true});}
+writeFileSync(out,JSON.stringify({scope:'R24.8.2 exact archived source vs R24.8.3; 13 founding editions x 3 countries, match start/15min/reports/next, exact raw and compact cross-read both ways. Current-generation save preservation only.',commands,reports},null,2)+'\n');console.log(commands,'exact command states;',reports.length,'paths');

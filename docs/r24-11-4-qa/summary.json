@@ -1,0 +1,31 @@
+{
+  "release": "R24.11.4",
+  "base_sha256": "7bbc3887308b2b698b0e2ba92e3fd65152a0c761fff1d079bb64f091cf3f233c",
+  "static_groups_passed": 4,
+  "pwa_digests": 62,
+  "career_layout": 531,
+  "entry_layout": 240,
+  "finance_layout": 32,
+  "finance_confirmation_cases": 4,
+  "failures": 0,
+  "page_errors": 0,
+  "changed_existing_files": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "HANDOVER.md",
+    "README.md",
+    "css/r23-manager.css",
+    "index.html",
+    "js/r23-manager-ui.js",
+    "manifest.webmanifest",
+    "package.json",
+    "start.html",
+    "sw.js"
+  ],
+  "missing_base_files": [],
+  "limits": [
+    "Isolated Chromium, synthetic storage, no physical Android or HTTP/PWA test",
+    "Entry menu tested with empty slots; full career state space not exhaustive",
+    "Engine and persistence files byte-identical to R24.11.3"
+  ]
+}

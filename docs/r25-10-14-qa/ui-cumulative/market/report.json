@@ -1,0 +1,338 @@
+{
+  "status": "PASS",
+  "checks": [
+    "en: actual profile picker submits persistent proposal without finance or ownership change",
+    "en: 5 rounds confirmed once; all eight themes render",
+    "en: sale competitor selector exposes real alternatives",
+    "en: uncertainty and talent filter available",
+    "ro: actual profile picker submits persistent proposal without finance or ownership change",
+    "ro: 5 rounds confirmed once; all eight themes render",
+    "ro: sale competitor selector exposes real alternatives",
+    "ro: uncertainty and talent filter available"
+  ],
+  "geometry": [
+    {
+      "theme": "classic",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "geometry": {
+        "left": 102,
+        "top": 107.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 622,
+        "height": 178.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "modern",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "geometry": {
+        "left": 102,
+        "top": 107.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 622,
+        "height": 178.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "mobile",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "geometry": {
+        "left": 102,
+        "top": 107.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 622,
+        "height": 178.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "elite",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "geometry": {
+        "left": 102,
+        "top": 107.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 622,
+        "height": 178.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "minimal",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "geometry": {
+        "left": 102,
+        "top": 107.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 622,
+        "height": 178.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "retro",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "geometry": {
+        "left": 102,
+        "top": 108.5625,
+        "right": 724,
+        "bottom": 286,
+        "width": 622,
+        "height": 177.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "stadium",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "geometry": {
+        "left": 102,
+        "top": 107.921875,
+        "right": 724,
+        "bottom": 286,
+        "width": 622,
+        "height": 178.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "compact",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "geometry": {
+        "left": 102,
+        "top": 108.234375,
+        "right": 724,
+        "bottom": 286,
+        "width": 622,
+        "height": 177.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "classic",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "geometry": {
+        "left": 375.3125,
+        "top": 135.515625,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 963.375,
+        "height": 622.484375,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "modern",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "geometry": {
+        "left": 375.3125,
+        "top": 135.515625,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 963.375,
+        "height": 622.484375,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "mobile",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "geometry": {
+        "left": 375.3125,
+        "top": 135.515625,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 963.375,
+        "height": 622.484375,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "elite",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "geometry": {
+        "left": 375.3125,
+        "top": 135.515625,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 963.375,
+        "height": 622.484375,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "minimal",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "geometry": {
+        "left": 375.3125,
+        "top": 135.515625,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 963.375,
+        "height": 622.484375,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "retro",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "geometry": {
+        "left": 375.3125,
+        "top": 135.515625,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 963.375,
+        "height": 622.484375,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "stadium",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "geometry": {
+        "left": 375.3125,
+        "top": 135.515625,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 963.375,
+        "height": 622.484375,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "compact",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "geometry": {
+        "left": 375.3125,
+        "top": 135.515625,
+        "right": 1338.6875,
+        "bottom": 758,
+        "width": 963.375,
+        "height": 622.484375,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    }
+  ],
+  "errors": [],
+  "limits": "Chromium, local injected resources, synthetic storage; no installed PWA or physical device",
+  "browser": "144.0.7559.96"
+}

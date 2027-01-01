@@ -1,0 +1,25 @@
+{
+  "browser": "Chromium injected local assets, actual clicks, simulated storage",
+  "checks": [
+    "Actual simulated national title unlocks the tournament; reading keeps the previous format and bytes",
+    "Regional cup entry shows opponent and four champions without altering domestic results or players",
+    "Manager controls cup XI and plan separately from the league",
+    "Mid-match restore preserves the exact cup state, score, clock and RNG",
+    "RO/EN draft retained; real touchline controls produce logged substitution and tactical intervention",
+    "Match and competition at 320/390/768/1440 CSS px without horizontal page overflow",
+    "Knockout ends with all three results and an actual tournament winner; domestic state unchanged",
+    "Next season retains completed cup history and club identity",
+    "Native export restores in empty simulated storage, including continental history",
+    "Controlled Elite winner exposes both Super Cup and World Cup choices",
+    "Super Cup draw uses simulated Federations Cup winner",
+    "World Cup opens only after continental trophy and keeps both prior records",
+    "World Cup and competition tab remain inside viewport at four widths",
+    "World Cup mid-match restore preserves the complete new history and exact state"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "No HTTP navigation attempted; CSP removed for injected fixture",
+    "Stability/cloud/Drive modules excluded; localStorage and legacy cache simulated",
+    "No PWA upgrade, actual storage, phone or user-retention validation"
+  ]
+}

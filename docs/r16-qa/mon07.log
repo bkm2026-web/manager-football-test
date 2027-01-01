@@ -1,0 +1,65 @@
+
+> test:mon07
+> node --test tests/mon07-complete.test.mjs tests/mon07-drive.test.mjs tests/mon07-license.test.mjs
+
+TAP version 13
+# PASS actual clubs, fixtures, exact prize pool, codec 10 36
+# PASS complete custom season 37 36 131912
+# PASS next season
+# Subtest: World Builder creates actual clubs, quadruple schedules, exact prize pool, validates round-trip and plays a season
+ok 1 - World Builder creates actual clubs, quadruple schedules, exact prize pool, validates round-trip and plays a season
+  ---
+  duration_ms: 101248.802344
+  type: 'test'
+  ...
+# Subtest: fixed Romanian split leagues are protected
+ok 2 - fixed Romanian split leagues are protected
+  ---
+  duration_ms: 8387.866322
+  type: 'test'
+  ...
+# Subtest: profile records unique careers, prevents older copy regression, separates Sandbox and revokes certificates
+ok 3 - profile records unique careers, prevents older copy regression, separates Sandbox and revokes certificates
+  ---
+  duration_ms: 27.396582
+  type: 'test'
+  ...
+# Subtest: Drive creation policy: 3 free, 6 premium, existing links remain readable
+ok 4 - Drive creation policy: 3 free, 6 premium, existing links remain readable
+  ---
+  duration_ms: 3.600086
+  type: 'test'
+  ...
+# Subtest: entitlements remain demo only, no payment or server licence
+ok 5 - entitlements remain demo only, no payment or server licence
+  ---
+  duration_ms: 15.93699
+  type: 'test'
+  ...
+# Subtest: direct exchange rules conserve league counts in a two-tier country
+ok 6 - direct exchange rules conserve league counts in a two-tier country
+  ---
+  duration_ms: 5193.352146
+  type: 'test'
+  ...
+# Subtest: six Drive slots: upload, sync in FREE, conflict preservation, restore and account separation
+ok 7 - six Drive slots: upload, sync in FREE, conflict preservation, restore and account separation
+  ---
+  duration_ms: 354.849747
+  type: 'test'
+  ...
+# Subtest: offline licence contract verifies a trusted account and rejects tampering, expiry, revocation and consumables
+ok 8 - offline licence contract verifies a trusted account and rejects tampering, expiry, revocation and consumables
+  ---
+  duration_ms: 16.482321
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 115113.710619

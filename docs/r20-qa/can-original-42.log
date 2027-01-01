@@ -1,0 +1,18 @@
+CHECKPOINT {"season":1,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":0,"debtClubs":60,"negativeCash":0,"rosterSample":56987,"paidTransfers":1250,"paidFees":775817000,"divisionsWithPaidSample":162,"compactBytes":24410006},"errors":{},"warnings":{},"fired":false}
+CHECKPOINT {"season":2,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":0,"debtClubs":129,"negativeCash":0,"rosterSample":60280,"paidTransfers":1300,"paidFees":2235360000,"divisionsWithPaidSample":165,"compactBytes":28541556},"errors":{},"warnings":{},"fired":false}
+CHECKPOINT {"season":3,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":5,"debtClubs":175,"negativeCash":0,"rosterSample":58490,"paidTransfers":1311,"paidFees":2473801000,"divisionsWithPaidSample":167,"compactBytes":28509312},"errors":{},"warnings":{},"fired":false}
+{
+  "status": "PASS",
+  "stop": null,
+  "config": {
+    "country": "CAN",
+    "profile": "original",
+    "start": "lowest",
+    "difficulty": "accesibil",
+    "seed": 42,
+    "seasons": 3,
+    "timeoutMs": 300000
+  },
+  "completed": 3,
+  "report": "docs/r20-qa/can-original-42.json"
+}

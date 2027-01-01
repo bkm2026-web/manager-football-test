@@ -1,0 +1,22 @@
+PASS Real Chromium and Node: five transitions, facts and match views exactly equal
+PASS Five-tab local career and independent slots, no legacy interface visible
+PASS Actual five-tab browsing uses new domain projections without saving or changing RNG
+PASS Actual formation action passes through Career Session and commits exactly the Core result
+PASS Kickoff is routed through Core and the real match view reads its clock
+PASS Failed persistence is not displayed as a confirmed match advance
+PASS Retry after failure advances once to minute 30 and preserves the other slot
+PASS Return to main menu, change preferences, reopen exact saved minute
+PASS Export exact bytes and cancel restart in main-menu management
+PASS Confirmed restart and delete affect only selected career
+PASS Restore resumes exact exported game at minute 30
+PASS Squad preparation, 18 player profiles, potential/form/morale and salary are displayed without mutation
+PASS Team training click routes through Career Session and saves exact command
+PASS Individual override persists and details remain accessible
+PASS Cancel and confirm contract extension; only the chosen profile changes
+PASS New club displays real cash, reserve, season income/expense, and next due; read only
+PASS Actual recruitment click deducts exactly once from shared cash; full saved state equals engine command
+PASS Club transaction history displays the same signing and browsing does not write
+PASS Reopening career does not duplicate financial entries
+PASS Older Basic career remains byte-identical until explicit confirmed financial activation; other slot unchanged
+PASS Squad activation is opt-in on an existing finance career
+PASS No uncaught page errors

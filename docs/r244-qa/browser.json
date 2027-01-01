@@ -1,0 +1,26 @@
+{
+  "browser": "Chromium, injected runtime assets; Node parity plus actual DOM clicks",
+  "checks": [
+    "New career has Market Basic and exactly five main tabs",
+    "Market uses shared cash and opens without a save write",
+    "Watchlist is persistent, browsing watchlist is read-only",
+    "Position filtering has no RNG, revision or cash effect",
+    "Cancel purchase leaves cash, players and revision unchanged",
+    "Failed save leaves confirmed cash and ownership unchanged",
+    "Confirmed purchase transfers actual player and debits once; Node and Chromium saved bytes equal",
+    "Confirmed sale moves outgoing player to buyer and credits cash with replacement",
+    "Free signing retains zero transfer fee and actual new contract",
+    "Reciprocal loan changes real squads and charges fee once",
+    "Journal displays four actual deals, positive, negative and zero cash movements",
+    "All five Market sections fit the 390px mobile viewport",
+    "Squad marks loan correctly and prevents contract renewal",
+    "Club ledger shows purchase, sale and loan entries",
+    "Reopening preserves all transactions and identities",
+    "Old Squad Basic save activates Market only by confirmation; other slot unchanged"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ]
+}

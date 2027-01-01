@@ -1,0 +1,152 @@
+{
+  "node": "v22.16.0",
+  "seed": 2917,
+  "country": "Canada",
+  "difficulty": "accesibil",
+  "baselineEngineSha256": "fecf00f8bb711361d452678dea4ecde389b57e8a32a0aa6daf24ac17c808af25",
+  "candidateEngineSha256": "c0be1f84c751874f19dcdd89a151217712cf1511f0ae4e22de2e59fc846416d2",
+  "results": [
+    {
+      "profile": "original",
+      "fixtureBytes": 27245646,
+      "fixtureSha256": "96f80bf2085372727fa76b46803ba4a6755716513a038dedcf7aafca7e7bde45",
+      "samples": 5,
+      "baseline": [
+        {
+          "packMs": 1171.34,
+          "unpackMs": 2089.81
+        },
+        {
+          "packMs": 1325.36,
+          "unpackMs": 1436.66
+        },
+        {
+          "packMs": 1215.41,
+          "unpackMs": 1223.34
+        },
+        {
+          "packMs": 1231.65,
+          "unpackMs": 1362.82
+        },
+        {
+          "packMs": 1134.85,
+          "unpackMs": 1278.1
+        }
+      ],
+      "candidate": [
+        {
+          "packMs": 1262.77,
+          "unpackMs": 2312.94
+        },
+        {
+          "packMs": 1009.53,
+          "unpackMs": 2173.13
+        },
+        {
+          "packMs": 987.7,
+          "unpackMs": 1212.66
+        },
+        {
+          "packMs": 867.63,
+          "unpackMs": 979.84
+        },
+        {
+          "packMs": 854.77,
+          "unpackMs": 1178.45
+        }
+      ],
+      "expandedSha256": "75ad2f32736e681c81e8637e30a468a480ed178a8bad361eb7a74f93e94248a5",
+      "compactBytes": 11835693,
+      "compactSha256": "88625cdcee07f3f33c2b348d8d8c2a66d1edfcbc52e10c0445cd509932ed2bae",
+      "baselineSnapshot": {
+        "ms": 2003.57,
+        "rawBytes": 27245646,
+        "compactBytes": 11835693,
+        "gzipBytes": 1581331
+      },
+      "candidateSnapshot": {
+        "ms": 1550.32,
+        "rawBytes": 27245646,
+        "compactBytes": 11835693,
+        "gzipBytes": 1581331
+      },
+      "medianMs": {
+        "baselinePack": 1215.41,
+        "candidatePack": 987.7,
+        "baselineUnpack": 1362.82,
+        "candidateUnpack": 1212.66
+      }
+    },
+    {
+      "profile": "master",
+      "fixtureBytes": 27245674,
+      "fixtureSha256": "437c515f0c38545ac33ce4bb928ff62352eb762fa2f7959b326a9ea979c7d77c",
+      "samples": 5,
+      "baseline": [
+        {
+          "packMs": 1188.74,
+          "unpackMs": 1242.57
+        },
+        {
+          "packMs": 1079.78,
+          "unpackMs": 1191.55
+        },
+        {
+          "packMs": 1087.57,
+          "unpackMs": 1309.18
+        },
+        {
+          "packMs": 1121.85,
+          "unpackMs": 1175.96
+        },
+        {
+          "packMs": 1059.01,
+          "unpackMs": 1305.85
+        }
+      ],
+      "candidate": [
+        {
+          "packMs": 899.23,
+          "unpackMs": 968.2
+        },
+        {
+          "packMs": 856.57,
+          "unpackMs": 987.07
+        },
+        {
+          "packMs": 889.03,
+          "unpackMs": 1126.63
+        },
+        {
+          "packMs": 913.46,
+          "unpackMs": 939.42
+        },
+        {
+          "packMs": 855.79,
+          "unpackMs": 1277.02
+        }
+      ],
+      "expandedSha256": "b85e2a5e4fbefd29d8956419f74021080cdfc73432cb8082c043f805d5541875",
+      "compactBytes": 11835721,
+      "compactSha256": "25ad09d5ddaccdaf4afda393e898a9aa3b278af61fce1eeeba10a73e9fa9b9bb",
+      "baselineSnapshot": {
+        "ms": 1922.5,
+        "rawBytes": 27245674,
+        "compactBytes": 11835721,
+        "gzipBytes": 1581346
+      },
+      "candidateSnapshot": {
+        "ms": 1664.43,
+        "rawBytes": 27245674,
+        "compactBytes": 11835721,
+        "gzipBytes": 1581346
+      },
+      "medianMs": {
+        "baselinePack": 1087.57,
+        "candidatePack": 889.03,
+        "baselineUnpack": 1242.57,
+        "candidateUnpack": 987.07
+      }
+    }
+  ]
+}

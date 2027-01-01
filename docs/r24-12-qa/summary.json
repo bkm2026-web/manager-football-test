@@ -1,0 +1,48 @@
+{
+  "release": "R24.12",
+  "baseSha256": "2303837518e24c53338c74de016c4f2df5aa2e84ad9414ee4a4e3939da3deacb",
+  "static": {
+    "groupsPassed": 4,
+    "groupsTotal": 4,
+    "assetDigests": 62
+  },
+  "career": {
+    "measurements": 384,
+    "failures": 0,
+    "pageErrors": 0,
+    "checks": [
+      "Drawer, back, team tools, profile, offer, pitch, campus and finance: real click routes, no save changes",
+      "Existing kickoff, step and finish commands",
+      "Portrait fallback, accessible squad list"
+    ]
+  },
+  "menuFounder": {
+    "measurements": 240,
+    "failures": 0,
+    "pageErrors": 0
+  },
+  "limits": [
+    "Chromium izolat, date sintetice, asset-uri injectate, retea blocata; fara telefon fizic sau instalare PWA.",
+    "Probele de geometrie verifica ecranele principale, nu toate starile de cariera sau toate combinatiile de dialoguri.",
+    "Portrait: proba punctuala de acces la Lot.",
+    "Campus 2D schematic; nu exista motor 3D sau noi facilitati.",
+    "Nu s-au modificat regulile sportive/economice; nu s-au repetat testele de motor sau simularea de sezon."
+  ],
+  "baseComparison": {
+    "missing": 0,
+    "changed": [
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "HANDOVER.md",
+      "README.md",
+      "css/r23-manager.css",
+      "index.html",
+      "js/r23-manager-ui.js",
+      "manifest.webmanifest",
+      "package.json",
+      "start.html",
+      "sw.js"
+    ],
+    "addedBeforeSummary": 56
+  }
+}

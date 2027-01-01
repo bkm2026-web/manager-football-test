@@ -1,0 +1,18 @@
+{
+  "checks": [
+    "ro squad overview uses individual energy, actual form/morale/contract and neutral readonly output",
+    "ro role and contract scopes retain exact readmodel fields",
+    "ro OVR gain equals displayed league reference and selection does not reorder comparisons",
+    "en squad overview uses individual energy, actual form/morale/contract and neutral readonly output",
+    "en role and contract scopes retain exact readmodel fields",
+    "en OVR gain equals displayed league reference and selection does not reorder comparisons",
+    "Incoming loan context excludes borrowed player from expiring-own-contracts and preserves underlying state",
+    "Injury and deferred suspension are distinguished without inventing exclusion",
+    "No read-only view writes local storage"
+  ],
+  "limits": [
+    "Node VM with UI output/helper projections and real engine state; no DOM/layout/browser execution",
+    "Uses integrated UI sportingDate; date boundary assertions are in basic-current-context.test.mjs"
+  ],
+  "writes": 0
+}

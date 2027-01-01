@@ -1,0 +1,1434 @@
+{
+  "status": "PASS",
+  "checks": [
+    "ro classic 732x292: 4 compact entry points, menus, targets, cancel/focus, three exact saves",
+    "en classic 844x390: 4 compact entry points, menus, targets, cancel/focus, three exact saves",
+    "ro modern 732x292: 4 compact entry points, menus, targets, cancel/focus, three exact saves",
+    "en modern 844x390: 4 compact entry points, menus, targets, cancel/focus, three exact saves",
+    "ro mobile 732x292: 4 compact entry points, menus, targets, cancel/focus, three exact saves",
+    "en mobile 844x390: 4 compact entry points, menus, targets, cancel/focus, three exact saves",
+    "ro elite 732x292: 4 compact entry points, menus, targets, cancel/focus, three exact saves",
+    "en elite 844x390: 4 compact entry points, menus, targets, cancel/focus, three exact saves",
+    "ro minimal 732x292: 4 compact entry points, menus, targets, cancel/focus, three exact saves",
+    "en minimal 844x390: 4 compact entry points, menus, targets, cancel/focus, three exact saves",
+    "ro retro 732x292: 4 compact entry points, menus, targets, cancel/focus, three exact saves",
+    "en retro 844x390: 4 compact entry points, menus, targets, cancel/focus, three exact saves",
+    "ro stadium 732x292: 4 compact entry points, menus, targets, cancel/focus, three exact saves",
+    "en stadium 844x390: 4 compact entry points, menus, targets, cancel/focus, three exact saves",
+    "ro compact 732x292: 4 compact entry points, menus, targets, cancel/focus, three exact saves",
+    "en compact 844x390: 4 compact entry points, menus, targets, cancel/focus, three exact saves"
+  ],
+  "geometry": [
+    {
+      "lang": "ro",
+      "theme": "classic",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "launcher": {
+        "left": 460.03125,
+        "top": 69.921875,
+        "right": 578.234375,
+        "bottom": 113.921875,
+        "width": 118.203125,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 2
+    },
+    {
+      "lang": "ro",
+      "theme": "classic",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 13
+    },
+    {
+      "lang": "ro",
+      "theme": "classic",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 6
+    },
+    {
+      "lang": "ro",
+      "theme": "classic",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "finance",
+      "launcher": {
+        "left": 65,
+        "top": 69.921875,
+        "right": 100,
+        "bottom": 113.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 3
+    },
+    {
+      "lang": "en",
+      "theme": "classic",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "launcher": {
+        "left": 576.875,
+        "top": 69.921875,
+        "right": 688.046875,
+        "bottom": 113.921875,
+        "width": 111.171875,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 2
+    },
+    {
+      "lang": "en",
+      "theme": "classic",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 13
+    },
+    {
+      "lang": "en",
+      "theme": "classic",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 6
+    },
+    {
+      "lang": "en",
+      "theme": "classic",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "finance",
+      "launcher": {
+        "left": 70,
+        "top": 74.921875,
+        "right": 105,
+        "bottom": 118.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 3
+    },
+    {
+      "lang": "ro",
+      "theme": "modern",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "launcher": {
+        "left": 460.03125,
+        "top": 69.921875,
+        "right": 578.234375,
+        "bottom": 113.921875,
+        "width": 118.203125,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 2
+    },
+    {
+      "lang": "ro",
+      "theme": "modern",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 13
+    },
+    {
+      "lang": "ro",
+      "theme": "modern",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 6
+    },
+    {
+      "lang": "ro",
+      "theme": "modern",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "finance",
+      "launcher": {
+        "left": 65,
+        "top": 69.921875,
+        "right": 100,
+        "bottom": 113.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 3
+    },
+    {
+      "lang": "en",
+      "theme": "modern",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "launcher": {
+        "left": 576.875,
+        "top": 69.921875,
+        "right": 688.046875,
+        "bottom": 113.921875,
+        "width": 111.171875,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 2
+    },
+    {
+      "lang": "en",
+      "theme": "modern",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 13
+    },
+    {
+      "lang": "en",
+      "theme": "modern",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 6
+    },
+    {
+      "lang": "en",
+      "theme": "modern",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "finance",
+      "launcher": {
+        "left": 70,
+        "top": 74.921875,
+        "right": 105,
+        "bottom": 118.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 3
+    },
+    {
+      "lang": "ro",
+      "theme": "mobile",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "launcher": {
+        "left": 460.03125,
+        "top": 69.921875,
+        "right": 578.234375,
+        "bottom": 113.921875,
+        "width": 118.203125,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 2
+    },
+    {
+      "lang": "ro",
+      "theme": "mobile",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 13
+    },
+    {
+      "lang": "ro",
+      "theme": "mobile",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 6
+    },
+    {
+      "lang": "ro",
+      "theme": "mobile",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "finance",
+      "launcher": {
+        "left": 65,
+        "top": 69.921875,
+        "right": 100,
+        "bottom": 113.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 3
+    },
+    {
+      "lang": "en",
+      "theme": "mobile",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "launcher": {
+        "left": 576.875,
+        "top": 69.921875,
+        "right": 688.046875,
+        "bottom": 113.921875,
+        "width": 111.171875,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 2
+    },
+    {
+      "lang": "en",
+      "theme": "mobile",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 13
+    },
+    {
+      "lang": "en",
+      "theme": "mobile",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 6
+    },
+    {
+      "lang": "en",
+      "theme": "mobile",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "finance",
+      "launcher": {
+        "left": 70,
+        "top": 74.921875,
+        "right": 105,
+        "bottom": 118.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 3
+    },
+    {
+      "lang": "ro",
+      "theme": "elite",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "launcher": {
+        "left": 460.03125,
+        "top": 69.921875,
+        "right": 578.234375,
+        "bottom": 113.921875,
+        "width": 118.203125,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 2
+    },
+    {
+      "lang": "ro",
+      "theme": "elite",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 13
+    },
+    {
+      "lang": "ro",
+      "theme": "elite",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 6
+    },
+    {
+      "lang": "ro",
+      "theme": "elite",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "finance",
+      "launcher": {
+        "left": 65,
+        "top": 69.921875,
+        "right": 100,
+        "bottom": 113.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 3
+    },
+    {
+      "lang": "en",
+      "theme": "elite",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "launcher": {
+        "left": 576.875,
+        "top": 69.921875,
+        "right": 688.046875,
+        "bottom": 113.921875,
+        "width": 111.171875,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 2
+    },
+    {
+      "lang": "en",
+      "theme": "elite",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 13
+    },
+    {
+      "lang": "en",
+      "theme": "elite",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 6
+    },
+    {
+      "lang": "en",
+      "theme": "elite",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "finance",
+      "launcher": {
+        "left": 70,
+        "top": 74.921875,
+        "right": 105,
+        "bottom": 118.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 3
+    },
+    {
+      "lang": "ro",
+      "theme": "minimal",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "launcher": {
+        "left": 460.03125,
+        "top": 69.921875,
+        "right": 578.234375,
+        "bottom": 113.921875,
+        "width": 118.203125,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 2
+    },
+    {
+      "lang": "ro",
+      "theme": "minimal",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 13
+    },
+    {
+      "lang": "ro",
+      "theme": "minimal",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 6
+    },
+    {
+      "lang": "ro",
+      "theme": "minimal",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "finance",
+      "launcher": {
+        "left": 65,
+        "top": 69.921875,
+        "right": 100,
+        "bottom": 113.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 3
+    },
+    {
+      "lang": "en",
+      "theme": "minimal",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "launcher": {
+        "left": 576.875,
+        "top": 69.921875,
+        "right": 688.046875,
+        "bottom": 113.921875,
+        "width": 111.171875,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 2
+    },
+    {
+      "lang": "en",
+      "theme": "minimal",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 13
+    },
+    {
+      "lang": "en",
+      "theme": "minimal",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 6
+    },
+    {
+      "lang": "en",
+      "theme": "minimal",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "finance",
+      "launcher": {
+        "left": 70,
+        "top": 74.921875,
+        "right": 105,
+        "bottom": 118.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 3
+    },
+    {
+      "lang": "ro",
+      "theme": "retro",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "launcher": {
+        "left": 384.109375,
+        "top": 70.5625,
+        "right": 543.21875,
+        "bottom": 114.5625,
+        "width": 159.109375,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 2
+    },
+    {
+      "lang": "ro",
+      "theme": "retro",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "launcher": {
+        "left": 57,
+        "top": 62.5625,
+        "right": 92,
+        "bottom": 106.5625,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 13
+    },
+    {
+      "lang": "ro",
+      "theme": "retro",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "launcher": {
+        "left": 57,
+        "top": 62.5625,
+        "right": 92,
+        "bottom": 106.5625,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 6
+    },
+    {
+      "lang": "ro",
+      "theme": "retro",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "finance",
+      "launcher": {
+        "left": 65,
+        "top": 70.5625,
+        "right": 100,
+        "bottom": 114.5625,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 3
+    },
+    {
+      "lang": "en",
+      "theme": "retro",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "launcher": {
+        "left": 513.578125,
+        "top": 70.5625,
+        "right": 657.6875,
+        "bottom": 114.5625,
+        "width": 144.109375,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 2
+    },
+    {
+      "lang": "en",
+      "theme": "retro",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "launcher": {
+        "left": 57,
+        "top": 62.5625,
+        "right": 92,
+        "bottom": 106.5625,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 13
+    },
+    {
+      "lang": "en",
+      "theme": "retro",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "launcher": {
+        "left": 57,
+        "top": 62.5625,
+        "right": 92,
+        "bottom": 106.5625,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 6
+    },
+    {
+      "lang": "en",
+      "theme": "retro",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "finance",
+      "launcher": {
+        "left": 70,
+        "top": 75.5625,
+        "right": 105,
+        "bottom": 119.5625,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 3
+    },
+    {
+      "lang": "ro",
+      "theme": "stadium",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "launcher": {
+        "left": 460.03125,
+        "top": 69.921875,
+        "right": 578.234375,
+        "bottom": 113.921875,
+        "width": 118.203125,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 2
+    },
+    {
+      "lang": "ro",
+      "theme": "stadium",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 13
+    },
+    {
+      "lang": "ro",
+      "theme": "stadium",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 6
+    },
+    {
+      "lang": "ro",
+      "theme": "stadium",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "finance",
+      "launcher": {
+        "left": 65,
+        "top": 69.921875,
+        "right": 100,
+        "bottom": 113.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 3
+    },
+    {
+      "lang": "en",
+      "theme": "stadium",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "launcher": {
+        "left": 576.875,
+        "top": 69.921875,
+        "right": 688.046875,
+        "bottom": 113.921875,
+        "width": 111.171875,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 2
+    },
+    {
+      "lang": "en",
+      "theme": "stadium",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 13
+    },
+    {
+      "lang": "en",
+      "theme": "stadium",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "launcher": {
+        "left": 57,
+        "top": 61.921875,
+        "right": 92,
+        "bottom": 105.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 6
+    },
+    {
+      "lang": "en",
+      "theme": "stadium",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "finance",
+      "launcher": {
+        "left": 70,
+        "top": 74.921875,
+        "right": 105,
+        "bottom": 118.921875,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 3
+    },
+    {
+      "lang": "ro",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "squad",
+      "launcher": {
+        "left": 439.546875,
+        "top": 70.234375,
+        "right": 568.0625,
+        "bottom": 114.234375,
+        "width": 128.515625,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 2
+    },
+    {
+      "lang": "ro",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "market",
+      "launcher": {
+        "left": 57,
+        "top": 62.234375,
+        "right": 92,
+        "bottom": 106.234375,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 13
+    },
+    {
+      "lang": "ro",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "club",
+      "launcher": {
+        "left": 57,
+        "top": 62.234375,
+        "right": 92,
+        "bottom": 106.234375,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 6
+    },
+    {
+      "lang": "ro",
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "tab": "finance",
+      "launcher": {
+        "left": 65,
+        "top": 70.234375,
+        "right": 100,
+        "bottom": 114.234375,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 3
+    },
+    {
+      "lang": "en",
+      "theme": "compact",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "squad",
+      "launcher": {
+        "left": 558.390625,
+        "top": 70.234375,
+        "right": 677.3125,
+        "bottom": 114.234375,
+        "width": 118.921875,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 2
+    },
+    {
+      "lang": "en",
+      "theme": "compact",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "market",
+      "launcher": {
+        "left": 57,
+        "top": 62.234375,
+        "right": 92,
+        "bottom": 106.234375,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 13
+    },
+    {
+      "lang": "en",
+      "theme": "compact",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "club",
+      "launcher": {
+        "left": 57,
+        "top": 62.234375,
+        "right": 92,
+        "bottom": 106.234375,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 6
+    },
+    {
+      "lang": "en",
+      "theme": "compact",
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "finance",
+      "launcher": {
+        "left": 70,
+        "top": 75.234375,
+        "right": 105,
+        "bottom": 119.234375,
+        "width": 35,
+        "height": 44,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "options": 3
+    }
+  ],
+  "errors": [],
+  "limits": "Chromium with injected exact local JS/CSS, simulated storage, touch emulation; physical Android and real PWA not tested",
+  "browser": "144.0.7559.96"
+}

@@ -1,0 +1,10 @@
+// Reproduce a full cycle from a genuine career checkpoint. QA fixtures only.
+const C=require('../js/r23-career.js'),Z=require('../js/r24-save-codec.js'),B=require('../js/r24-calendar.js');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const [source,output,expected]=process.argv.slice(2);if(!source||!output)throw Error('Usage: cycle.cjs START_JSON OUT_DIR [EXPECTED_FINAL]');fs.mkdirSync(output,{recursive:true});let s=C.unpack(fs.readFileSync(source,'utf8'));const y=C.seasonNumber(s);assert.ok(C.worldEdition(s,y));let commands=0;
+function go(type,extra={}){s=C.commandCurrent(s,{type,...extra});commands++;}
+function save(name){const raw=C.pack(s);assert.equal(C.pack(C.unpack(Z.expand(Z.compress(raw)))),raw);fs.writeFileSync(path.join(output,name+'.json'),raw);}
+function finish(){while(s.world?.current&&s.world.current.status!=='complete'){const c=s.world.current;go(c.status==='ready'?'cup-kickoff':c.status==='live'?'cup-advance':'cup-next',{mode:'full'});}}
+finish();while(s.phase!=='complete'){go(s.phase==='ready'?(C.fixture(s)?'kickoff':'bye'):'next',{mode:'full'});}
+while(C.worldNavigation(s).next.length){const kind=C.worldNavigation(s).next[0];go('cup-open',{kind});if(kind==='club-world'){save('managed-ready');go('cup-kickoff',{mode:'full'});save('managed-report');}finish();}
+save('cycle-closed');const q=C.globalQualification(s,'club-world',y),v=C.competitionCups(s,'club-world',y)[0];assert.equal(q.entries.length,32);assert.equal(v.rounds.flat().length,63);assert.equal(v.groups.length,8);const before=JSON.stringify(v.rounds);go('season');assert.equal(JSON.stringify(C.competitionCups(s,'club-world',y)[0].rounds),before);save('cycle-archived');if(expected)assert.equal(C.pack(s),fs.readFileSync(expected,'utf8'));console.log(JSON.stringify({country:s.country,year:y,commands,fixtures:v.rounds.flat().length,groupDraws:v.rounds.slice(0,3).flat().filter(f=>f.h===f.a).length,ownMatches:v.rounds.flat().filter(f=>[f.home,f.away].includes(C.USER)).length,winner:v.winner,days:v.days,bytes:Buffer.byteLength(C.pack(s)),compact:Buffer.byteLength(Z.compress(C.pack(s))),exactExpected:!!expected}));

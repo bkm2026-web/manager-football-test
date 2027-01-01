@@ -1,0 +1,12 @@
+
+> test:browser
+> python3 scripts/check-r2483-browser-isolated.py . /tmp/mfw-basic-browser/browser.json
+
+PASS Main menu contains all original theme IDs and the eighth Compact Manager; modern remains default
+PASS ro: unified founding, all Basic extensions enabled, no technical rules selector, 390px
+PASS ro: current AI contract and competition sanctions displayed
+PASS en: unified founding, all Basic extensions enabled, no technical rules selector, 1440px
+PASS en: current AI contract and competition sanctions displayed
+PASS Theme switch retains exact save; resume at minute 15 to 30, other slot unchanged
+PASS Compact save and resumed unified career round-trip
+Chromium isolated: 7 PASS; 0 page errors

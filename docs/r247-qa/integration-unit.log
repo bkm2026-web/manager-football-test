@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: briefing is deterministic, detached, owner scoped, no clock/RNG or money mutation
+ok 1 - briefing is deterministic, detached, owner scoped, no clock/RNG or money mutation
+  ---
+  duration_ms: 86.100217
+  type: 'test'
+  ...
+# Subtest: sponsor alert clears after authorized signing; financial and market actions reconcile via same session
+ok 2 - sponsor alert clears after authorized signing; financial and market actions reconcile via same session
+  ---
+  duration_ms: 57.899357
+  type: 'test'
+  ...
+# Subtest: availability, expiring contracts and upcoming dues are facts; no unconfirmed economic effects
+ok 3 - availability, expiring contracts and upcoming dues are facts; no unconfirmed economic effects
+  ---
+  duration_ms: 60.100736
+  type: 'test'
+  ...
+# Subtest: assistant training recommendation applies only via explicit existing command, no money or player attribute change
+ok 4 - assistant training recommendation applies only via explicit existing command, no money or player attribute change
+  ---
+  duration_ms: 65.145085
+  type: 'test'
+  ...
+# Subtest: training recommendation respects active matches, healthy manual plans, individual focus
+ok 5 - training recommendation respects active matches, healthy manual plans, individual focus
+  ---
+  duration_ms: 40.319708
+  type: 'test'
+  ...
+# Subtest: cup result alert uses actual winner and does not recreate a result; next-season alert disappears
+ok 6 - cup result alert uses actual winner and does not recreate a result; next-season alert disappears
+  ---
+  duration_ms: 567.291652
+  type: 'test'
+  ...
+# Subtest: actual failed save cannot apply assistant suggestion; retry applies exactly once
+ok 7 - actual failed save cannot apply assistant suggestion; retry applies exactly once
+  ---
+  duration_ms: 21.931987
+  type: 'test'
+  ...
+# Subtest: Node and browser-global briefing parity, including legacy saves
+ok 8 - Node and browser-global briefing parity, including legacy saves
+  ---
+  duration_ms: 87.222004
+  type: 'test'
+  ...
+# Subtest: academy youth identity survives training, official matches, sale and historical contribution
+ok 9 - academy youth identity survives training, official matches, sale and historical contribution
+  ---
+  duration_ms: 944.532659
+  type: 'test'
+  ...
+# Subtest: full Club Basic: rapid and detailed play settle exactly the same financial, sporting and club effects
+ok 10 - full Club Basic: rapid and detailed play settle exactly the same financial, sporting and club effects
+  ---
+  duration_ms: 32.472638
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2160.482396

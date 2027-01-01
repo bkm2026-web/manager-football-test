@@ -1,0 +1,22 @@
+{
+  "browser": "Chromium, injected runtime assets; Node parity plus actual DOM clicks",
+  "checks": [
+    "Real Chromium and Node: four transitions, facts and match views exactly equal",
+    "Five-tab local career and independent slots, no legacy interface visible",
+    "Actual five-tab browsing uses new domain projections without saving or changing RNG",
+    "Actual formation action passes through Career Session and commits legacy-identical bytes",
+    "Kickoff is routed through Core and the real match view reads its clock",
+    "Failed persistence is not displayed as a confirmed match advance",
+    "Retry after failure advances once to minute 30 and preserves the other slot",
+    "Return to main menu, change preferences, reopen exact saved minute",
+    "Export exact bytes and cancel restart in main-menu management",
+    "Confirmed restart and delete affect only selected career",
+    "Restore resumes exact exported game at minute 30",
+    "No uncaught page errors"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ]
+}

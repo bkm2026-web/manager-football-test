@@ -1,0 +1,654 @@
+{
+  "date": "2026-12-15",
+  "base": "134d5ebb7eb9022af5d91679cea5d188e3d77937",
+  "browser": "Chromium 158.0.8127.0",
+  "status": "PASS",
+  "regression": {
+    "tests": 485,
+    "passed": 485,
+    "failed": 0,
+    "static_groups": 4
+  },
+  "profiles": [
+    {
+      "theme": "classic",
+      "kind": "mobile",
+      "language": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "status": "PASS",
+      "main_screens": 8,
+      "main_menu_matches_match": null
+    },
+    {
+      "theme": "classic",
+      "kind": "desktop",
+      "language": "en",
+      "viewport": [
+        1366,
+        768
+      ],
+      "status": "PASS",
+      "main_screens": 8,
+      "main_menu_matches_match": true
+    },
+    {
+      "theme": "modern",
+      "kind": "mobile",
+      "language": "en",
+      "viewport": [
+        800,
+        360
+      ],
+      "status": "PASS",
+      "main_screens": 8,
+      "main_menu_matches_match": null
+    },
+    {
+      "theme": "modern",
+      "kind": "desktop",
+      "language": "ro",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "status": "PASS",
+      "main_screens": 8,
+      "main_menu_matches_match": true
+    },
+    {
+      "theme": "mobile",
+      "kind": "mobile",
+      "language": "ro",
+      "viewport": [
+        812,
+        369
+      ],
+      "status": "PASS",
+      "main_screens": 8,
+      "main_menu_matches_match": null
+    },
+    {
+      "theme": "mobile",
+      "kind": "desktop",
+      "language": "en",
+      "viewport": [
+        1366,
+        768
+      ],
+      "status": "PASS",
+      "main_screens": 8,
+      "main_menu_matches_match": true
+    },
+    {
+      "theme": "elite",
+      "kind": "mobile",
+      "language": "en",
+      "viewport": [
+        844,
+        390
+      ],
+      "status": "PASS",
+      "main_screens": 8,
+      "main_menu_matches_match": null
+    },
+    {
+      "theme": "elite",
+      "kind": "desktop",
+      "language": "ro",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "status": "PASS",
+      "main_screens": 8,
+      "main_menu_matches_match": true
+    },
+    {
+      "theme": "minimal",
+      "kind": "mobile",
+      "language": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "status": "PASS",
+      "main_screens": 8,
+      "main_menu_matches_match": null
+    },
+    {
+      "theme": "minimal",
+      "kind": "desktop",
+      "language": "en",
+      "viewport": [
+        1366,
+        768
+      ],
+      "status": "PASS",
+      "main_screens": 8,
+      "main_menu_matches_match": true
+    },
+    {
+      "theme": "retro",
+      "kind": "mobile",
+      "language": "en",
+      "viewport": [
+        800,
+        360
+      ],
+      "status": "PASS",
+      "main_screens": 8,
+      "main_menu_matches_match": null
+    },
+    {
+      "theme": "retro",
+      "kind": "desktop",
+      "language": "ro",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "status": "PASS",
+      "main_screens": 8,
+      "main_menu_matches_match": true
+    },
+    {
+      "theme": "stadium",
+      "kind": "mobile",
+      "language": "ro",
+      "viewport": [
+        812,
+        369
+      ],
+      "status": "PASS",
+      "main_screens": 8,
+      "main_menu_matches_match": null
+    },
+    {
+      "theme": "stadium",
+      "kind": "desktop",
+      "language": "en",
+      "viewport": [
+        1366,
+        768
+      ],
+      "status": "PASS",
+      "main_screens": 8,
+      "main_menu_matches_match": true
+    },
+    {
+      "theme": "compact",
+      "kind": "mobile",
+      "language": "en",
+      "viewport": [
+        844,
+        390
+      ],
+      "status": "PASS",
+      "main_screens": 8,
+      "main_menu_matches_match": null
+    },
+    {
+      "theme": "compact",
+      "kind": "desktop",
+      "language": "ro",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "status": "PASS",
+      "main_screens": 8,
+      "main_menu_matches_match": true
+    }
+  ],
+  "home_routes": [
+    {
+      "kind": "mobile",
+      "status": "PASS",
+      "observations": 67
+    },
+    {
+      "kind": "desktop",
+      "status": "PASS",
+      "observations": 67
+    }
+  ],
+  "expanded_detail_states": 36,
+  "expanded_detail_labels": 152,
+  "javascript_errors": [],
+  "mobile_content": {
+    "metric": "visible list rectangle / workspace rectangle",
+    "target": 0.7,
+    "observations": 24,
+    "met": 24,
+    "belowTarget": [],
+    "minimum": 0.83,
+    "status": "MET"
+  },
+  "desktop_content": {
+    "observations": 16,
+    "met": 16,
+    "minimum": 0.858
+  },
+  "passive_findings": [
+    {
+      "route": "dialog:squad:team-actions",
+      "label": "observed",
+      "clipping": [
+        {
+          "label": "Cristian Sava",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Gabriel Marin",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ionuț Nistor",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Florin Marin",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Cosmin Moldovan",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ionuț Rusu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ștefan Lazăr",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ștefan Petrescu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Denis Popescu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Tudor Moldovan",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Andrei Ene",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Radu Ene",
+          "x": false,
+          "y": true
+        }
+      ]
+    },
+    {
+      "route": "dialog:squad:team-actions",
+      "label": "home-route:squad:team",
+      "clipping": [
+        {
+          "label": "Cristian Sava",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Gabriel Marin",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ionuț Nistor",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Florin Marin",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Cosmin Moldovan",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ionuț Rusu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ștefan Lazăr",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ștefan Petrescu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Denis Popescu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Tudor Moldovan",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Andrei Ene",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Radu Ene",
+          "x": false,
+          "y": true
+        }
+      ]
+    },
+    {
+      "route": "dialog:squad:team-actions",
+      "label": "home-route:squad:team:squad:section:r24101-training",
+      "clipping": [
+        {
+          "label": "Cristian Sava",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Gabriel Marin",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ionuț Nistor",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Florin Marin",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Cosmin Moldovan",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ionuț Rusu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ștefan Lazăr",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ștefan Petrescu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Denis Popescu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Tudor Moldovan",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Andrei Ene",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Radu Ene",
+          "x": false,
+          "y": true
+        }
+      ]
+    },
+    {
+      "route": "dialog:squad:team-actions",
+      "label": "home-route:staff:tools:squad:section:r24101-training",
+      "clipping": [
+        {
+          "label": "Cristian Sava",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Gabriel Marin",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ionuț Nistor",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Florin Marin",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Cosmin Moldovan",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ionuț Rusu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ștefan Lazăr",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ștefan Petrescu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Denis Popescu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Tudor Moldovan",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Andrei Ene",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Radu Ene",
+          "x": false,
+          "y": true
+        }
+      ]
+    },
+    {
+      "route": "dialog:match:more",
+      "label": "desktop:match:section:ax02-opponent",
+      "clipping": [
+        {
+          "label": "View market",
+          "x": false,
+          "y": true
+        }
+      ]
+    },
+    {
+      "route": "dialog:squad:team-actions",
+      "label": "observed",
+      "clipping": [
+        {
+          "label": "Cristian Sava",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Gabriel Marin",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ionuț Nistor",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Florin Marin",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Cosmin Moldovan",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ionuț Rusu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ștefan Lazăr",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ștefan Petrescu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Denis Popescu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Tudor Moldovan",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Andrei Ene",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Radu Ene",
+          "x": false,
+          "y": true
+        }
+      ]
+    },
+    {
+      "route": "dialog:squad:team-actions",
+      "label": "desktop:team:squad:section:r24101-training",
+      "clipping": [
+        {
+          "label": "Cristian Sava",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Gabriel Marin",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ionuț Nistor",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Florin Marin",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Cosmin Moldovan",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ionuț Rusu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ștefan Lazăr",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Ștefan Petrescu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Denis Popescu",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Tudor Moldovan",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Andrei Ene",
+          "x": false,
+          "y": true
+        },
+        {
+          "label": "Radu Ene",
+          "x": false,
+          "y": true
+        }
+      ]
+    }
+  ],
+  "full_report_sha256": "c387662642ee1d2a03a05a549168e6037fd904dd846694cb154f6d11e4ac6aea",
+  "runtime_sha256": {
+    "css/mfw-desktop-cx.css": "491a0b9b05a735325f8ca78474c5aa5bef3e18c460380c4e3d340cd6f8e980e4",
+    "css/mfw-route-cx.css": "996d7f74380ef73208bd2f0d10025e01b8a361284c7ffc9e8317675f0d2e49a6",
+    "index.html": "852fa9f01d44564d3158f62246f8ed00edd6b3a4e7cbec781b2c89f674727c71",
+    "start.html": "852fa9f01d44564d3158f62246f8ed00edd6b3a4e7cbec781b2c89f674727c71",
+    "manifest.webmanifest": "b245dd073d38bf6c08d136a768183fb4bc9769c0e2193f13423ec60fbea0ff38",
+    "sw.js": "29a5ebbfe2ccdcc58adc71b37f8516fd488a81d18eebad7c0a4717cab01f48b8"
+  },
+  "limits": "Injected runtime and synthetic careers. Physical Android, installed PWA update and all optional game states are not certified."
+}

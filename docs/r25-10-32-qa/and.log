@@ -1,0 +1,197 @@
+league 1 AND 2 2 { season: 1, day: 120, seasonDay: 120, competition: 'league' }
+draw national [
+  [ 'AND:2:8', undefined, undefined ],
+  [ 'r23:club', undefined, undefined ],
+  [ 'AND:2:2', undefined, undefined ],
+  [ 'AND:2:3', undefined, undefined ],
+  [ 'AND:1:4', undefined, undefined ],
+  [ 'AND:1:10', undefined, undefined ],
+  [ 'AND:1:6', undefined, undefined ],
+  [ 'AND:1:9', undefined, undefined ]
+]
+winner national r23:club [ 'federation' ]
+draw federation [
+  [ 'AZE:1:9', 3, undefined ],
+  [ 'ISL:1:6', 4, undefined ],
+  [ 'ISL:1:3', 3, undefined ],
+  [ 'UKR:1:3', 3, undefined ],
+  [ 'r23:club', undefined, 'nationalCup' ],
+  [ 'GEO:1:1', 2, undefined ],
+  [ 'ROU:1:4', 3, undefined ],
+  [ 'MKD:1:4', 3, undefined ]
+]
+winner federation GEO:1:1 []
+berths [
+  { id: 'AND:1:5', kind: 'elite', source: 'league', rank: 1 },
+  { id: 'r23:club', kind: 'federation', source: 'nationalCup' },
+  { id: 'AND:1:6', kind: 'horizon', source: 'league', rank: 2 }
+]
+rollover { season: 2, day: 366, seasonDay: 1, competition: 'national' } [ 'AND:1:5', 'r23:club' ] national-super federation
+played super [ 'AND:1:5', 'r23:club' ] { season: 2, day: 371, seasonDay: 6, competition: 'league' } AND:1:5
+league 2 AND 1 10 { season: 2, day: 490, seasonDay: 125, competition: 'league' }
+draw national [
+  [ 'AND:1:6', undefined, undefined ],
+  [ 'AND:1:10', undefined, undefined ],
+  [ 'AND:2:1', undefined, undefined ],
+  [ 'AND:1:3', undefined, undefined ],
+  [ 'r23:club', undefined, undefined ],
+  [ 'AND:1:7', undefined, undefined ],
+  [ 'AND:1:5', undefined, undefined ],
+  [ 'AND:1:1', undefined, undefined ]
+]
+winner national AND:1:3 [ 'federation' ]
+draw federation [
+  [ 'WAL:1:1', 4, undefined ],
+  [ 'AZE:1:9', 3, undefined ],
+  [ 'SCO:1:2', 3, undefined ],
+  [ 'ROU:1:4', 3, undefined ],
+  [ 'SCO:1:1', 4, undefined ],
+  [ 'CYP:1:6', 4, undefined ],
+  [ 'TUR:1:9', 4, undefined ],
+  [ 'NIR:1:3', 4, undefined ],
+  [ 'ENG:1:11', 3, undefined ],
+  [ 'SMR:1:2', 3, undefined ],
+  [ 'FIN:1:4', 4, undefined ],
+  [ 'EST:1:1', 2, undefined ],
+  [ 'SVK:1:4', 3, undefined ],
+  [ 'RUS:1:3', 3, undefined ],
+  [ 'HUN:1:3', 4, undefined ],
+  [ 'SRB:1:7', 3, undefined ],
+  [ 'MKD:1:4', 3, undefined ],
+  [ 'MDA:1:5', 2, undefined ],
+  [ 'BUL:1:6', 3, undefined ],
+  [ 'SUI:1:2', 4, undefined ],
+  [ 'MLT:1:3', 3, undefined ],
+  [ 'GEO:1:1', 2, undefined ],
+  [ 'POL:1:4', 4, undefined ],
+  [ 'KAZ:1:6', 3, undefined ],
+  [ 'LUX:1:10', 4, undefined ],
+  [ 'MNE:1:4', 2, undefined ],
+  [ 'WAL:1:6', 3, undefined ],
+  [ 'ENG:1:4', 4, undefined ],
+  [ 'r23:club', undefined, 'nationalCup' ],
+  [ 'SMR:1:9', 4, undefined ],
+  [ 'SWE:1:5', 3, undefined ],
+  [ 'ISL:1:3', 3, undefined ],
+  [ 'POR:1:3', 4, undefined ],
+  [ 'ARM:1:1', 2, undefined ],
+  [ 'BLR:1:4', 3, undefined ],
+  [ 'TUR:1:2', 3, undefined ],
+  [ 'IRL:1:2', 2, undefined ],
+  [ 'POL:1:3', 3, undefined ],
+  [ 'DEN:1:11', 3, undefined ],
+  [ 'GRE:1:5', 3, undefined ],
+  [ 'ITA:1:5', 4, undefined ],
+  [ 'LAT:1:1', 2, undefined ],
+  [ 'ISR:1:1', 3, undefined ],
+  [ 'SWE:1:3', 4, undefined ],
+  [ 'NIR:1:5', 3, undefined ],
+  [ 'AUT:1:2', 4, undefined ],
+  [ 'BEL:1:15', 4, undefined ],
+  [ 'FRA:1:15', 4, undefined ],
+  [ 'UKR:1:2', 4, undefined ],
+  [ 'CRO:1:5', 2, undefined ],
+  [ 'GER:1:5', 4, undefined ],
+  [ 'DEN:1:1', 4, undefined ],
+  [ 'LTU:1:3', 2, undefined ],
+  [ 'UKR:1:3', 3, undefined ],
+  [ 'GER:1:7', 3, undefined ],
+  [ 'RUS:1:8', 4, undefined ],
+  [ 'ROU:1:5', 4, undefined ],
+  [ 'FRA:1:9', 3, undefined ],
+  [ 'AUT:1:1', 3, undefined ],
+  [ 'AZE:1:12', 4, undefined ],
+  [ 'LUX:1:6', 3, undefined ],
+  [ 'FRO:1:3', 2, undefined ],
+  [ 'SVN:1:4', 2, undefined ],
+  [ 'GRE:1:2', 4, undefined ],
+  [ 'CZE:1:2', 3, undefined ],
+  [ 'ALB:1:2', 2, undefined ],
+  [ 'NED:1:9', 4, undefined ],
+  [ 'ESP:1:5', 3, undefined ],
+  [ 'GIB:1:3', 2, undefined ],
+  [ 'ESP:1:2', 4, undefined ],
+  [ 'CZE:1:5', 4, undefined ],
+  [ 'KOS:1:5', 2, undefined ],
+  [ 'ISL:1:6', 4, undefined ],
+  [ 'ITA:1:7', 3, undefined ],
+  [ 'BEL:1:4', 3, undefined ],
+  [ 'ISR:1:6', 4, undefined ],
+  [ 'NOR:1:3', 3, undefined ],
+  [ 'KAZ:1:4', 4, undefined ],
+  [ 'SUI:1:7', 3, undefined ],
+  [ 'MKD:1:8', 4, undefined ],
+  [ 'MLT:1:9', 4, undefined ],
+  [ 'FIN:1:11', 3, undefined ],
+  [ 'NED:1:15', 3, undefined ],
+  [ 'SRB:1:5', 4, undefined ],
+  [ 'HUN:1:11', 3, undefined ],
+  [ 'BLR:1:8', 4, undefined ],
+  [ 'SVK:1:1', 4, undefined ],
+  [ 'BUL:1:2', 4, undefined ],
+  [ 'BIH:1:7', 2, undefined ],
+  [ 'NOR:1:6', 4, undefined ],
+  [ 'POR:1:5', 3, undefined ],
+  [ 'CYP:1:1', 3, undefined ]
+]
+winner federation GER:1:7 []
+berths [
+  { id: 'AND:1:1', kind: 'elite', source: 'league', rank: 1 },
+  { id: 'AND:1:3', kind: 'federation', source: 'nationalCup', rank: 5 },
+  { id: 'AND:1:2', kind: 'horizon', source: 'league', rank: 2 }
+]
+rollover { season: 3, day: 736, seasonDay: 6, competition: 'league' } [ 'AND:1:1', 'AND:1:3' ] undefined national-super
+league 3 AND 2 7 { season: 3, day: 855, seasonDay: 125, competition: 'league' }
+draw national [
+  [ 'AND:1:5', undefined, undefined ],
+  [ 'AND:1:4', undefined, undefined ],
+  [ 'r23:club', undefined, undefined ],
+  [ 'AND:1:2', undefined, undefined ],
+  [ 'AND:1:10', undefined, undefined ],
+  [ 'AND:2:6', undefined, undefined ],
+  [ 'AND:1:6', undefined, undefined ],
+  [ 'AND:2:8', undefined, undefined ]
+]
+winner national AND:1:6 []
+berths [
+  { id: 'AND:1:10', kind: 'elite', source: 'league', rank: 1 },
+  { id: 'AND:1:6', kind: 'federation', source: 'nationalCup', rank: 2 },
+  { id: 'AND:1:1', kind: 'horizon', source: 'league', rank: 3 }
+]
+rollover { season: 4, day: 1101, seasonDay: 6, competition: 'league' } [ 'AND:1:10', 'AND:1:6' ] undefined national-super
+league 4 AND 2 7 { season: 4, day: 1220, seasonDay: 125, competition: 'league' }
+draw national [
+  [ 'AND:1:6', undefined, undefined ],
+  [ 'AND:2:7', undefined, undefined ],
+  [ 'AND:2:4', undefined, undefined ],
+  [ 'r23:club', undefined, undefined ],
+  [ 'AND:2:2', undefined, undefined ],
+  [ 'AND:1:10', undefined, undefined ],
+  [ 'AND:2:1', undefined, undefined ],
+  [ 'AND:1:3', undefined, undefined ]
+]
+winner national AND:2:1 []
+berths [
+  { id: 'AND:1:1', kind: 'elite', source: 'league', rank: 1 },
+  { id: 'AND:2:1', kind: 'federation', source: 'nationalCup', rank: 4 },
+  { id: 'AND:2:4', kind: 'horizon', source: 'league', rank: 2 }
+]
+rollover { season: 5, day: 1466, seasonDay: 6, competition: 'league' } [ 'AND:1:1', 'AND:2:1' ] undefined national-super
+league 5 AND 2 6 { season: 5, day: 1585, seasonDay: 125, competition: 'league' }
+draw national [
+  [ 'r23:club', undefined, undefined ],
+  [ 'AND:1:8', undefined, undefined ],
+  [ 'AND:2:3', undefined, undefined ],
+  [ 'AND:2:8', undefined, undefined ],
+  [ 'AND:1:4', undefined, undefined ],
+  [ 'AND:2:1', undefined, undefined ],
+  [ 'AND:1:3', undefined, undefined ],
+  [ 'AND:2:5', undefined, undefined ]
+]
+winner national AND:1:3 []
+berths [
+  { id: 'AND:1:1', kind: 'elite', source: 'league', rank: 1 },
+  { id: 'AND:1:3', kind: 'federation', source: 'nationalCup' },
+  { id: 'AND:1:2', kind: 'horizon', source: 'league', rank: 2 }
+]
+rollover { season: 6, day: 1831, seasonDay: 6, competition: 'league' } [ 'AND:1:1', 'AND:1:3' ] undefined national-super

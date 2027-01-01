@@ -1,0 +1,70 @@
+{
+  "index1.0.html": {
+    "sha256": "7e8d418cb7c0428c98e22aeb7aa1085811cb0c7f8e8cf1fb7d8cef7efaa66521",
+    "identical": true
+  },
+  "js/engine.js": {
+    "sha256": "53cd9d639a3bde28c4b920513f4f8a90aa06ef6cd5542ee761fae585b87c658b",
+    "identical": true
+  },
+  "js/drive-config.js": {
+    "sha256": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
+    "identical": true
+  },
+  "js/cloud-save.js": {
+    "sha256": "c41d85e14da35c4e501457d6667df2de0880c796f0441dcfd76d3d1795b971a7",
+    "identical": true
+  },
+  "js/stability.js": {
+    "sha256": "964e903a84e6eb899df2deeae6ae86512ba1665315d97506b77fe21fd4f7e358",
+    "identical": true
+  },
+  "src/engine/save-codec.js": {
+    "sha256": "80babf213dc51eaafc6c3b0520fdbc4993401e98041f176cef6e37ec0eee6e0b",
+    "identical": true
+  },
+  "js/r23-career.js": {
+    "sha256": "ee292b07b87843e5039704b3e1de705e09929fefb3fe2f0a2d81732ffb5d5712",
+    "identical": true
+  },
+  "js/r23-match.js": {
+    "sha256": "90fe7615a35adb7eaa8c55b4cdb4ff8ec0bc3d9a16bf81922cdde125bd47c708",
+    "identical": true
+  },
+  "js/r23-catalog.js": {
+    "sha256": "044619deda60febe58f06cce515915bcfda2cefcac771502ee9fba36c14b751e",
+    "identical": true
+  },
+  "js/r23-slots.js": {
+    "sha256": "4f35b3ef219037c92d1abb30f742849fc7e83aff6bb076272c69d74812e286c9",
+    "identical": true
+  },
+  "js/r24-calendar.js": {
+    "sha256": "57fd09a7b889d7e183d8cfc88980d1bd6cc14637e7a4d14fbd092bce7abdc5a1",
+    "identical": true
+  },
+  "js/r24-finance.js": {
+    "sha256": "54aa49197634e56b0e012f87edf0246956e818ea667a65e056895f29347c3f48",
+    "identical": true
+  },
+  "js/r24-squad.js": {
+    "sha256": "e7141342009edce48f15b20c5cd281d54b8ec7ac9e9ed6adbb60cfed3bb62997",
+    "identical": true
+  },
+  "js/r24-market.js": {
+    "sha256": "ac06e075db8ae94e1d830f7a929c1286dbc11128f1c176efa56fc72ae6ece93a",
+    "identical": true
+  },
+  "js/r24-competition.js": {
+    "sha256": "674ee6c9d6997432514502b21159500266a8df6e28cec5ffe92a47d95d71cfd4",
+    "identical": true
+  },
+  "js/r24-club.js": {
+    "sha256": "275d260c77043c37902ee927442553ee902923b71d0aa15e74d3309d954c49ce",
+    "identical": true
+  },
+  "js/r24-local-session.js": {
+    "sha256": "160648e40ce82b3751fb1d0a1f142b7a8242c62986f50ffa3ee2a5454fe0cfcc",
+    "identical": true
+  }
+}

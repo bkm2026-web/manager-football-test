@@ -1,0 +1,6 @@
+# UAT hotfix — Canonical MFW name
+Date: 2026-12-13. Test only. Base 7b92186176dece472152cd05762fa4486424be03. Owner exact spelling: **MFW - Manager Football World**.
+- Unified installation manifest name/short_name, both HTML titles/application metadata, current UI brand constants, header/dialog/match marks, writer and offline messages, and accessible entry/rotation names. Retain the current large two-line welcome artwork and MFW logo. No app ID, scope, start URL, orientation policy, save format, engine, or account change.
+- Inspected actual repository icon-192.png and icon-maskable-512.png visually: both already show MFW. Keep existing artwork and refresh version references with the release. Android launchers may retain a prior icon or truncate the long app label; physical refresh not certified. Never uninstall or clear site data to force update.
+- Adjust existing branding assertions and performance probe to exact name. Verified base asset byte hashes, equal entry aliases, manifest fields, 64 versioned entry URLs, 79-entry inventory. New signature de12d9f19c4faeeedff0088b6aa6a33604b5b393fe91ed55b0526adaaa7a2e6c. New exact CI not yet executed.
+- Remaining reported issues are separate: identity editor/monetization policy, competitions content target 70%, finance scrolling. Not addressed by this naming-only patch. Production HOLD; no production write.

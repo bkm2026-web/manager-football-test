@@ -1,0 +1,241 @@
+{
+  "status": "PASS",
+  "country": "GER",
+  "tier": 1,
+  "seed": 25004,
+  "start": "upper",
+  "kind": "legacy",
+  "openingHash": "cbee1fdcdc61e0745b5231cb3384ae7620adbb2addae7d8197eada20101384dd",
+  "created": {
+    "league": 306,
+    "cup": 22,
+    "youth": 306
+  },
+  "done": {
+    "league": 306,
+    "cup": 22,
+    "youth": 306
+  },
+  "cupManagers": 10,
+  "summary": {
+    "season": 1,
+    "tier": 1,
+    "rank": 1,
+    "clubs": 18,
+    "played": 34,
+    "points": 92,
+    "wins": 29,
+    "draws": 5,
+    "losses": 0,
+    "gf": 122,
+    "ga": 19,
+    "to": 1,
+    "promotionPlaces": 0,
+    "relegationPlaces": 2
+  },
+  "table": [
+    {
+      "id": "r23:club",
+      "name": "Upper Tier QA",
+      "p": 34,
+      "w": 29,
+      "d": 5,
+      "l": 0,
+      "gf": 122,
+      "ga": 19,
+      "pts": 92
+    },
+    {
+      "id": "GER:1:7",
+      "name": "FC Feldkirchen",
+      "p": 34,
+      "w": 19,
+      "d": 13,
+      "l": 2,
+      "gf": 66,
+      "ga": 31,
+      "pts": 70
+    },
+    {
+      "id": "GER:1:2",
+      "name": "FC Ainring",
+      "p": 34,
+      "w": 18,
+      "d": 12,
+      "l": 4,
+      "gf": 67,
+      "ga": 30,
+      "pts": 66
+    },
+    {
+      "id": "GER:1:4",
+      "name": "FC Bayerisch Gmain",
+      "p": 34,
+      "w": 18,
+      "d": 10,
+      "l": 6,
+      "gf": 50,
+      "ga": 28,
+      "pts": 64
+    },
+    {
+      "id": "GER:1:8",
+      "name": "FC Perach",
+      "p": 34,
+      "w": 19,
+      "d": 3,
+      "l": 12,
+      "gf": 67,
+      "ga": 57,
+      "pts": 60
+    },
+    {
+      "id": "GER:1:10",
+      "name": "FC Ulrichshögl",
+      "p": 34,
+      "w": 17,
+      "d": 7,
+      "l": 10,
+      "gf": 83,
+      "ga": 61,
+      "pts": 58
+    },
+    {
+      "id": "GER:1:5",
+      "name": "FC Schneizlreuth",
+      "p": 34,
+      "w": 17,
+      "d": 7,
+      "l": 10,
+      "gf": 54,
+      "ga": 48,
+      "pts": 58
+    },
+    {
+      "id": "GER:1:3",
+      "name": "FC Anger",
+      "p": 34,
+      "w": 14,
+      "d": 10,
+      "l": 10,
+      "gf": 46,
+      "ga": 36,
+      "pts": 52
+    },
+    {
+      "id": "GER:1:9",
+      "name": "FC Straß",
+      "p": 34,
+      "w": 14,
+      "d": 5,
+      "l": 15,
+      "gf": 51,
+      "ga": 46,
+      "pts": 47
+    },
+    {
+      "id": "GER:1:11",
+      "name": "FC Adelstetten",
+      "p": 34,
+      "w": 12,
+      "d": 9,
+      "l": 13,
+      "gf": 70,
+      "ga": 76,
+      "pts": 45
+    },
+    {
+      "id": "GER:1:6",
+      "name": "FC Thundorf",
+      "p": 34,
+      "w": 12,
+      "d": 8,
+      "l": 14,
+      "gf": 51,
+      "ga": 59,
+      "pts": 44
+    },
+    {
+      "id": "GER:1:12",
+      "name": "FC Bicheln",
+      "p": 34,
+      "w": 11,
+      "d": 6,
+      "l": 17,
+      "gf": 33,
+      "ga": 51,
+      "pts": 39
+    },
+    {
+      "id": "GER:1:13",
+      "name": "FC Bruch",
+      "p": 34,
+      "w": 8,
+      "d": 13,
+      "l": 13,
+      "gf": 38,
+      "ga": 53,
+      "pts": 37
+    },
+    {
+      "id": "GER:1:15",
+      "name": "FC Hammerau",
+      "p": 34,
+      "w": 7,
+      "d": 9,
+      "l": 18,
+      "gf": 29,
+      "ga": 49,
+      "pts": 30
+    },
+    {
+      "id": "GER:1:14",
+      "name": "FC Gessenhart",
+      "p": 34,
+      "w": 5,
+      "d": 9,
+      "l": 20,
+      "gf": 30,
+      "ga": 74,
+      "pts": 24
+    },
+    {
+      "id": "GER:1:18",
+      "name": "FC Thundorfer Mühle",
+      "p": 34,
+      "w": 5,
+      "d": 7,
+      "l": 22,
+      "gf": 27,
+      "ga": 69,
+      "pts": 22
+    },
+    {
+      "id": "GER:1:16",
+      "name": "FC Hausmoning",
+      "p": 34,
+      "w": 4,
+      "d": 7,
+      "l": 23,
+      "gf": 19,
+      "ga": 75,
+      "pts": 19
+    },
+    {
+      "id": "GER:1:17",
+      "name": "FC Heidenpoint",
+      "p": 34,
+      "w": 4,
+      "d": 6,
+      "l": 24,
+      "gf": 30,
+      "ga": 71,
+      "pts": 18
+    }
+  ],
+  "cash": 68464,
+  "saveBytes": 963097,
+  "compactBytes": 270054,
+  "finalHash": "539827f7dfcb03a48b72ea990eac2f5d6d56c925df4d0a5a19bc8513ac7a59f0",
+  "restores": 2
+}

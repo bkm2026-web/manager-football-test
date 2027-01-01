@@ -1,0 +1,17 @@
+CHECKPOINT {"season":1,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":32,"debtClubs":76,"negativeCash":0,"rosterSample":56984,"paidTransfers":1074,"paidFees":595307000,"divisionsWithPaidSample":162,"compactBytes":24647203},"errors":{},"warnings":{},"fired":false}
+CHECKPOINT {"season":2,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":35,"debtClubs":130,"negativeCash":0,"rosterSample":60302,"paidTransfers":1092,"paidFees":1197727000,"divisionsWithPaidSample":160,"compactBytes":29425058},"errors":{},"warnings":{},"fired":false}
+{
+  "status": "PASS",
+  "stop": null,
+  "config": {
+    "country": "SMR",
+    "profile": "master",
+    "start": "takeover",
+    "difficulty": "realist",
+    "seed": 42,
+    "seasons": 2,
+    "timeoutMs": 180000
+  },
+  "completed": 2,
+  "report": "docs/r20c1-qa/smr-master-base.json"
+}

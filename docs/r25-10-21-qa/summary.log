@@ -1,0 +1,30 @@
+
+pilot 2016
+baseline-ctx0 n 144 g/m 3.285 D% 22.92 0% 9.03 shot 27.64 lane% 59.43 MIDpass% 9.49 MID->FWD 15.49 entries 42.66 width 349.4 cover 0.89 close% 43.76 support 1.76 gkPass/m 24.14 gkReturn/m 0.0 gap 210.1 transitionShot% 22.36
+distribution-only-ctx0 n 144 g/m 3.0 D% 32.64 0% 13.89 shot 27.85 lane% 52.7 MIDpass% 12.48 MID->FWD 21.24 entries 41.6 width 350.5 cover 0.83 close% 44.26 support 1.75 gkPass/m 24.97 gkReturn/m 0.0 gap 210.2 transitionShot% 22.98
+distribution-only-v2-ctx0 n 144 g/m 3.0 D% 31.94 0% 13.89 shot 27.85 lane% 52.69 MIDpass% 12.45 MID->FWD 21.2 entries 41.56 width 350.4 cover 0.83 close% 44.21 support 1.75 gkPass/m 24.98 gkReturn/m 0.02 gap 210.2 transitionShot% 23.05
+geometry-only-ctx0 n 144 g/m 3.292 D% 22.22 0% 9.72 shot 29.33 lane% 60.97 MIDpass% 24.89 MID->FWD 35.92 entries 43.2 width 301.1 cover 0.88 close% 53.62 support 2.07 gkPass/m 29.54 gkReturn/m 0.0 gap 170.1 transitionShot% 23.69
+restart-only-ctx0 n 144 g/m 3.965 D% 17.36 0% 5.56 shot 29.24 lane% 61.37 MIDpass% 24.78 MID->FWD 35.87 entries 43.44 width 301.2 cover 0.86 close% 54.6 support 2.06 gkPass/m 27.71 gkReturn/m 0.0 gap 170.1 transitionShot% 23.58
+selective-context-ctx0 n 144 g/m 3.097 D% 29.17 0% 6.94 shot 27.28 lane% 47.47 MIDpass% 22.18 MID->FWD 35.17 entries 37.46 width 302.0 cover 0.86 close% 53.33 support 2.06 gkPass/m 43.8 gkReturn/m 16.9 gap 180.6 transitionShot% 21.78
+selective-ctx0 n 144 g/m 3.674 D% 21.53 0% 6.25 shot 29.0 lane% 57.4 MIDpass% 23.87 MID->FWD 35.43 entries 42.25 width 302.9 cover 0.82 close% 54.97 support 2.06 gkPass/m 28.72 gkReturn/m 0.0 gap 169.8 transitionShot% 24.51
+selective-fast-ctx0 n 144 g/m 3.201 D% 19.44 0% 6.94 shot 29.02 lane% 56.42 MIDpass% 24.01 MID->FWD 35.8 entries 41.94 width 303.0 cover 0.97 close% 51.6 support 2.04 gkPass/m 28.81 gkReturn/m 0.01 gap 184.0 transitionShot% 26.0
+selective-fast-v2-ctx0 n 144 g/m 3.458 D% 19.44 0% 6.25 shot 28.85 lane% 56.6 MIDpass% 24.06 MID->FWD 35.88 entries 41.92 width 302.1 cover 0.97 close% 52.0 support 2.04 gkPass/m 28.55 gkReturn/m 0.03 gap 184.0 transitionShot% 25.69
+selective-fast-v3-ctx0 n 144 g/m 3.451 D% 19.44 0% 6.25 shot 28.86 lane% 56.59 MIDpass% 24.06 MID->FWD 35.9 entries 41.9 width 302.2 cover 0.97 close% 52.04 support 2.04 gkPass/m 28.58 gkReturn/m 0.03 gap 184.0 transitionShot% 25.74
+selective-risk-context-ctx0 n 144 g/m 3.326 D% 23.61 0% 6.25 shot 28.21 lane% 51.53 MIDpass% 23.07 MID->FWD 35.84 entries 39.58 width 302.6 cover 0.91 close% 52.98 support 2.05 gkPass/m 37.09 gkReturn/m 9.51 gap 182.0 transitionShot% 23.95
+selective-risk-ctx0 n 144 g/m 3.451 D% 19.44 0% 6.25 shot 28.82 lane% 56.62 MIDpass% 24.09 MID->FWD 35.92 entries 41.9 width 302.2 cover 0.97 close% 51.68 support 2.04 gkPass/m 28.5 gkReturn/m 0.01 gap 183.9 transitionShot% 25.72
+team-gk-refined-ctx0 n 144 g/m 3.528 D% 25.0 0% 8.33 shot 28.35 lane% 52.06 MIDpass% 24.86 MID->FWD 38.25 entries 39.94 width 302.4 cover 0.78 close% 55.2 support 2.09 gkPass/m 48.21 gkReturn/m 20.58 gap 167.2 transitionShot% 20.41
+team-no-gk-ctx0 n 144 g/m 3.764 D% 22.22 0% 7.64 shot 29.46 lane% 61.4 MIDpass% 24.55 MID->FWD 35.69 entries 43.47 width 301.5 cover 0.87 close% 54.23 support 2.06 gkPass/m 27.78 gkReturn/m 0.0 gap 170.1 transitionShot% 24.24
+
+holdout 1944
+baseline-ctx0 n 324 g/m 2.809 D% 24.07 0% 9.26 shot 25.88 lane% 57.21 MIDpass% 12.38 MID->FWD 19.95 entries 42.12 width 342.0 cover 1.01 close% 39.77 support 1.87 gkPass/m 23.46 gkReturn/m 0.0 gap 212.0 transitionShot% 20.21
+baseline-ctx1 n 324 g/m 2.914 D% 22.84 0% 8.33 shot 25.96 lane% 57.18 MIDpass% 12.26 MID->FWD 19.96 entries 42.19 width 342.3 cover 1.01 close% 40.1 support 1.87 gkPass/m 23.42 gkReturn/m 0.0 gap 212.0 transitionShot% 20.11
+selective-risk-context-ctx0 n 324 g/m 2.79 D% 26.85 0% 8.95 shot 26.48 lane% 51.48 MIDpass% 24.6 MID->FWD 38.29 entries 39.53 width 296.0 cover 1.04 close% 48.44 support 2.16 gkPass/m 34.17 gkReturn/m 8.19 gap 184.9 transitionShot% 21.72
+selective-risk-context-ctx1 n 324 g/m 2.994 D% 26.54 0% 6.48 shot 26.61 lane% 51.45 MIDpass% 24.65 MID->FWD 38.37 entries 39.6 width 296.1 cover 1.04 close% 48.35 support 2.16 gkPass/m 34.03 gkReturn/m 8.21 gap 184.9 transitionShot% 21.71
+team-gk-refined-ctx0 n 324 g/m 2.88 D% 23.46 0% 8.33 shot 25.52 lane% 50.26 MIDpass% 26.35 MID->FWD 41.07 entries 39.43 width 296.3 cover 0.9 close% 51.26 support 2.21 gkPass/m 45.36 gkReturn/m 20.53 gap 169.1 transitionShot% 18.15
+team-gk-refined-ctx1 n 324 g/m 3.04 D% 24.38 0% 8.02 shot 25.56 lane% 50.23 MIDpass% 26.49 MID->FWD 41.25 entries 39.41 width 296.4 cover 0.91 close% 50.93 support 2.21 gkPass/m 45.12 gkReturn/m 20.43 gap 169.2 transitionShot% 18.06
+
+persistent 3408
+baseline-ctx0 n 1354 g/m 3.249 D% 22.6 0% 7.02 shot 29.88 lane% 56.39 MIDpass% 7.91 MID->FWD 12.96 entries 43.52 width 352.8 cover 1.08 close% 36.71 support 1.83 gkPass/m 25.73 gkReturn/m 0.0 gap 209.3 transitionShot% 22.93
+baseline-ctx1 n 350 g/m 3.371 D% 20.86 0% 5.43 shot 30.54 lane% 58.61 MIDpass% 8.68 MID->FWD 14.02 entries 43.96 width 354.9 cover 0.96 close% 44.19 support 1.81 gkPass/m 26.59 gkReturn/m 0.0 gap 209.6 transitionShot% 23.82
+selective-risk-context-ctx0 n 1354 g/m 3.106 D% 23.41 0% 7.24 shot 28.76 lane% 48.11 MIDpass% 23.75 MID->FWD 39.67 entries 40.25 width 305.1 cover 1.05 close% 44.34 support 2.09 gkPass/m 33.87 gkReturn/m 8.38 gap 181.7 transitionShot% 23.88
+selective-risk-context-ctx1 n 350 g/m 3.32 D% 20.86 0% 6.0 shot 29.83 lane% 52.42 MIDpass% 22.01 MID->FWD 35.97 entries 41.37 width 307.2 cover 0.96 close% 51.62 support 2.08 gkPass/m 35.53 gkReturn/m 8.53 gap 183.2 transitionShot% 24.62

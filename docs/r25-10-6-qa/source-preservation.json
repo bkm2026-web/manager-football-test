@@ -1,0 +1,153 @@
+{
+  "baseSha256": "22b3fe766064592b0f7e09ad2a918be1a723f85042096e5766b5e91f4545db8a",
+  "previousCount": 2074,
+  "finalCount": 2105,
+  "unchanged": 2052,
+  "changed": [
+    {
+      "path": "AGENTS.md",
+      "previous": "0e81fab0d9c9ab51fd61376c1c66eb268b61bdd52a2f56729e86c80a8b38becc",
+      "current": "feb4b47dc1acdaf74c5da42bdba6414f32d7d862fbe81c349dd2bae64d86cef7"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "previous": "4bc03af38bfa5b7c5f02c9f2e33343f20ea91ff81e1256fbd67213056550af72",
+      "current": "f6ea727395862b29a6cfbd33887abb54d2b4da3363add3d569dee5a9d11822b3"
+    },
+    {
+      "path": "HANDOVER.md",
+      "previous": "968c9152cf965dc8080eda01de4e9e26ddb38bfeda2caf928675aea6b6c28742",
+      "current": "1e656b5fb01c88f0c624ee86a7ff43a0d20cfae5941a256b395bd9930b190a6d"
+    },
+    {
+      "path": "README.md",
+      "previous": "b2dbef6be361efe647b101930851a13b91443b4933af017f1bca3de4f1f2997a",
+      "current": "e5db77c6259594eefb77bfbd4a217ae1022c74c1da7f954ba4a1a1be5566d4f9"
+    },
+    {
+      "path": "docs/advanced-roadmap.md",
+      "previous": "b59642caff0ad2e442518303e9f0fbe948c086558654486d7a5b1fd68f169793",
+      "current": "1430d591f0d1968e719001515cd3f7dc2c0b77ba663489d67b87a5ab3b427f57"
+    },
+    {
+      "path": "docs/development.md",
+      "previous": "f215f95bcfe32c4518a5fa57c6c7c89051fb0dd6a66ec42446758a41594a9598",
+      "current": "97c71b35dd135b131c37eed0e24cddfb89f46036947562eeb11306dfaebc4e95"
+    },
+    {
+      "path": "index.html",
+      "previous": "1b9eeba33c2178d67a22153e487bd57e70fe9f3770cc38670546d58fa3f59bc9",
+      "current": "11bca2d3d5b5cbb7339951776861fbead0d97fdf2405e6b696cb44fbb742b581"
+    },
+    {
+      "path": "js/cloud-save.js",
+      "previous": "c41d85e14da35c4e501457d6667df2de0880c796f0441dcfd76d3d1795b971a7",
+      "current": "6d718c41feaa60d61533e8f97386b32a780e19342163f24d8e8b40743aace301"
+    },
+    {
+      "path": "js/mf-i18n.js",
+      "previous": "cec302ea863a7492489394ef3b2252e074fee005bbc61d761d8b192ae5fb4ea0",
+      "current": "d159933d021ef372a6f7f216039ba70d57eb188b016fbf46bf7eb1597d600e6f"
+    },
+    {
+      "path": "js/mf-money.js",
+      "previous": "15554bb45cd146bf5ba3af8de01677a643a9f8731a879cd2fd781955194ab5f3",
+      "current": "0541171f6321005519eb54adc5f5015cf02e99acda5269caaa1a301119891b98"
+    },
+    {
+      "path": "js/r23-manager-ui.js",
+      "previous": "c21000070564904038548cd8090bcb64454293b425add7aacf616a365ecc8e32",
+      "current": "bd5f51c8cf4b5d7ce85302fb3c72abaa1b030a5d3d8bc47252172eb71297d62a"
+    },
+    {
+      "path": "js/r24-competition.js",
+      "previous": "3eb0c20efe5387d8cdf58a3312cfe949a822f290747d545c3cb1a0f39585364d",
+      "current": "2b5a88e9255371c52556d3841899d0c366b9b9caaf426aae51426af4b2cefc6b"
+    },
+    {
+      "path": "js/r24-core.js",
+      "previous": "12540751dbcbec26ff4149f29acca8e1e90b360427993f17654e67d852fb5c39",
+      "current": "515158f0b9a672ecd445042bc9bf9a08138aa8c810d8a44f98be040a9b133723"
+    },
+    {
+      "path": "js/r24-local-session.js",
+      "previous": "94080cf2f7e943a60f1d6a6bd523a1cfc2353cf9f552db19d6cbd4ebd6213185",
+      "current": "750416cdf0ce7b9690296a3994ed4ce24ae494c8d95c8941ae14a28331305d04"
+    },
+    {
+      "path": "js/r24-save-codec.js",
+      "previous": "45a5ec64c4972f2e21f49756cd08fe16f7725eb72d35d6b5d75fc86bdbe00362",
+      "current": "e3b6673139671425935dd9dc62c6232312bf5ed12aafee03695c611b74de07e2"
+    },
+    {
+      "path": "js/stability.js",
+      "previous": "032489e1eda8456098b1a0a407c329fb4b4828c3715170dbc92f560c75cb53ae",
+      "current": "a23994a95f68159f710549e3dc08fc4cb05725768e8c28e898eb629f7872effb"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "previous": "3eb5aab02ffffb8173b25549adce5bb6602df9d0b22c88391e7beb51b5e2c8a8",
+      "current": "13d971fed0ef98181f2ec2ab6b8c04ea3228fd54e067e3fb20f643b365ef9c54"
+    },
+    {
+      "path": "package.json",
+      "previous": "ea076a97765af8e9095e739644a34da92a0e652808072edb8d36b412d8126fd6",
+      "current": "309b6d921e541342f072d68fbe851abe2a736954d4265cbcce0305e872b2dc94"
+    },
+    {
+      "path": "start.html",
+      "previous": "1b9eeba33c2178d67a22153e487bd57e70fe9f3770cc38670546d58fa3f59bc9",
+      "current": "11bca2d3d5b5cbb7339951776861fbead0d97fdf2405e6b696cb44fbb742b581"
+    },
+    {
+      "path": "sw.js",
+      "previous": "f144c9fbb3471bea145aeb5c1e163c4f87a1605ff952a69caae8105de22dcaef",
+      "current": "b596b9dcd1bfe1c7cc7eff2ad8b02bc1be19b750a7b8844793b72f7a4b5ae10b"
+    },
+    {
+      "path": "tests/basic-current-context.test.mjs",
+      "previous": "1b90b0e50386ee32521092616de3e9e26d4b45db3991ced74a15a618e5ecbe1b",
+      "current": "8707ae4f607edfa5bf895525544baaaf6f4cc94727826e979d2e9d2dd658bbd6"
+    },
+    {
+      "path": "tests/basic-current-performance.test.mjs",
+      "previous": "49ab953ca5be74f9befbba6d7948a599d78234ff06eb38fce20893eac3b86729",
+      "current": "9fe1db0458d5fd1e8f0dab6e5d4c95a69d67ae04aa236bdf572707b6dd57e47c"
+    }
+  ],
+  "added": [
+    "docs/r25-10-6-qa/browser/club-732.png",
+    "docs/r25-10-6-qa/browser/help-en-732.png",
+    "docs/r25-10-6-qa/browser/manage-732.png",
+    "docs/r25-10-6-qa/browser/market-732.png",
+    "docs/r25-10-6-qa/browser/match-preparation-732.png",
+    "docs/r25-10-6-qa/browser/squad-732.png",
+    "docs/r25-10-6-qa/browser/table-732.png",
+    "docs/r25-10-6-qa/browser/theme-732.png",
+    "docs/r25-10-6-qa/browser/waiting-en-732.png",
+    "docs/r25-10-6-qa/compatibility.jsonl",
+    "docs/r25-10-6-qa/equivalence.jsonl",
+    "docs/r25-10-6-qa/functional.log",
+    "docs/r25-10-6-qa/http-probe.json",
+    "docs/r25-10-6-qa/performance-browser.json",
+    "docs/r25-10-6-qa/performance-browser.log",
+    "docs/r25-10-6-qa/performance-node.jsonl",
+    "docs/r25-10-6-qa/source-preservation.json",
+    "docs/r25-10-6-qa/static.log",
+    "docs/r25-10-6-qa/storage.log",
+    "docs/r25-10-6-qa/ui-regression.json",
+    "docs/r25-10-6-qa/ui-regression.log",
+    "docs/r25-10-6-qa/update-ui.json",
+    "docs/r25-10-6-qa/update-ui.log",
+    "docs/r25-10-6-qa/worker.log",
+    "docs/r25-10-6-release.md",
+    "scripts/check-r25-10-6-browser.py",
+    "scripts/check-r25-10-6-equivalence.mjs",
+    "scripts/check-r25-10-6-http.py",
+    "scripts/check-r25-10-6-performance.mjs",
+    "scripts/check-r25-10-6-worker.mjs",
+    "tests/basic-current-release-boot.test.mjs"
+  ],
+  "removed": [],
+  "note": "Preservation manifest excludes its own digest."
+}

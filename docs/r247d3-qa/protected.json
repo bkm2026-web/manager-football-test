@@ -1,0 +1,23 @@
+{
+  "baseSha256": "be4426fd3848c9c7f9c7c6584e57724462258f544a815f03ff1da67a7b8973cf",
+  "baseFiles": 1216,
+  "baseCrc": "PASS",
+  "identical": {
+    "index1.0.html": "7e8d418cb7c0428c98e22aeb7aa1085811cb0c7f8e8cf1fb7d8cef7efaa66521",
+    "js/engine.js": "53cd9d639a3bde28c4b920513f4f8a90aa06ef6cd5542ee761fae585b87c658b",
+    "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
+    "js/cloud-save.js": "c41d85e14da35c4e501457d6667df2de0880c796f0441dcfd76d3d1795b971a7",
+    "js/r24-save-codec.js": "5036ae60fce671c0aaec722dc41bfeca2dfbcd2426b5916789cd4bfb2fa54a58",
+    "js/r24-local-session.js": "346a905c8e319947d6d00b5bae7e815fc41a6a44a3bab428e53fd0749a5d1ba4",
+    "js/r24-competition.js": "674ee6c9d6997432514502b21159500266a8df6e28cec5ffe92a47d95d71cfd4",
+    "js/r23-catalog.js": "044619deda60febe58f06cce515915bcfda2cefcac771502ee9fba36c14b751e",
+    "js/r23-match.js": "aea65c8c6b8fe83e2f5a4041464b8311c027e7ad48d0f14d8509c893b57f4d48",
+    "js/r24-finance.js": "df52d41ea855084f40102808fb0c4299adf22177654760801aac5fbff4580a39",
+    "js/r24-club.js": "848a3653e5cf59e6743dc168cce0f90f385522c82f0873785d81742ec0d15e27",
+    "CNAME": "d9c9360ff874a481a18a843d9e0df165e246ab658b8588ff723c704d9232de2b",
+    "src/engine/save-codec.js": "80babf213dc51eaafc6c3b0520fdbc4993401e98041f176cef6e37ec0eee6e0b"
+  },
+  "intentionalChange": [
+    "js/r24-calendar.js"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "baseSha256": "dd67da1c096ccc17410b458294decf7caffaa90dd20f336da9090ec4ea8ec2ae",
+  "runtimeFilesUnchanged": 72,
+  "changedOriginalFiles": [
+    ".github/workflows/mf-checks.yml",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "HANDOVER.md",
+    "README.md",
+    "docs/development.md",
+    "package.json"
+  ],
+  "originalFilesRemoved": [],
+  "scope": "QA and documentation only; all runtime bytes unchanged"
+}

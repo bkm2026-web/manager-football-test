@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: restart restores exact founding snapshot, including original roster, seed and default tactics
+ok 1 - restart restores exact founding snapshot, including original roster, seed and default tactics
+  ---
+  duration_ms: 34.52739
+  type: 'test'
+  ...
+# Subtest: restart rejects stale, empty and damaged slots without mutation
+ok 2 - restart rejects stale, empty and damaged slots without mutation
+  ---
+  duration_ms: 6.217558
+  type: 'test'
+  ...
+# Subtest: restart with failed write or ignored write preserves the last save
+ok 3 - restart with failed write or ignored write preserves the last save
+  ---
+  duration_ms: 8.459495
+  type: 'test'
+  ...
+# Subtest: restart after a finished season resets promotions, history and market budget
+ok 4 - restart after a finished season resets promotions, history and market budget
+  ---
+  duration_ms: 126.782654
+  type: 'test'
+  ...
+# Subtest: normal pages default to manager-only UI, no classic CTA or labels in current manager source
+ok 5 - normal pages default to manager-only UI, no classic CTA or labels in current manager source
+  ---
+  duration_ms: 2.616243
+  type: 'test'
+  ...
+# Subtest: explicit recovery query selects archived UI without touching any storage or current save
+ok 6 - explicit recovery query selects archived UI without touching any storage or current save
+  ---
+  duration_ms: 3.020778
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 295.169298

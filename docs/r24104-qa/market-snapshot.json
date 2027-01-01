@@ -1,0 +1,1496 @@
+{
+  "scope": "Three new unified Basic careers, initial market, seed 2026; no seasons simulated. Fee affordability excludes future wages. No parameters changed.",
+  "cases": [
+    {
+      "country": "AND",
+      "seed": 2026,
+      "roster": 18,
+      "budget": 40500,
+      "clubOffers": 16,
+      "freeOffers": 12,
+      "clubOffersWithinFeeBudget": 16,
+      "clubOffersBuyableAndWithinFeeBudget": 16,
+      "clubOfferMinFee": 10200,
+      "clubOfferMaxFee": 13500,
+      "sameQualityDifferentAgePairs": 10,
+      "example": [
+        {
+          "id": "AND:2:1:p2",
+          "role": "GK",
+          "age": 32,
+          "quality": 53,
+          "potential": [
+            53,
+            53
+          ],
+          "estimatedValue": 12900,
+          "fee": 12900,
+          "wage": 27,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "AND:2:3:p1",
+          "role": "GK",
+          "age": 34,
+          "quality": 53,
+          "potential": [
+            53,
+            53
+          ],
+          "estimatedValue": 12900,
+          "fee": 12900,
+          "wage": 27,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        }
+      ],
+      "rows": [
+        {
+          "id": "AND:2:1:p2",
+          "role": "GK",
+          "age": 32,
+          "quality": 53,
+          "potential": [
+            53,
+            53
+          ],
+          "estimatedValue": 12900,
+          "fee": 12900,
+          "wage": 27,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "AND:2:3:p1",
+          "role": "GK",
+          "age": 34,
+          "quality": 53,
+          "potential": [
+            53,
+            53
+          ],
+          "estimatedValue": 12900,
+          "fee": 12900,
+          "wage": 27,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "AND:2:2:p2",
+          "role": "GK",
+          "age": 23,
+          "quality": 52,
+          "potential": [
+            60,
+            72
+          ],
+          "estimatedValue": 12600,
+          "fee": 12600,
+          "wage": 26,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "AND:2:7:p1",
+          "role": "GK",
+          "age": 22,
+          "quality": 49,
+          "potential": [
+            57,
+            69
+          ],
+          "estimatedValue": 11700,
+          "fee": 11700,
+          "wage": 25,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:AND:free:2",
+          "role": "GK",
+          "age": 29,
+          "quality": 40,
+          "potential": [
+            40,
+            40
+          ],
+          "estimatedValue": 9000,
+          "fee": 0,
+          "wage": 20,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:AND:free:1",
+          "role": "GK",
+          "age": 26,
+          "quality": 31,
+          "potential": [
+            34,
+            39
+          ],
+          "estimatedValue": 6300,
+          "fee": 0,
+          "wage": 16,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:AND:free:3",
+          "role": "GK",
+          "age": 27,
+          "quality": 27,
+          "potential": [
+            30,
+            35
+          ],
+          "estimatedValue": 5100,
+          "fee": 0,
+          "wage": 14,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "AND:2:1:p8",
+          "role": "DEF",
+          "age": 20,
+          "quality": 55,
+          "potential": [
+            63,
+            75
+          ],
+          "estimatedValue": 13500,
+          "fee": 13500,
+          "wage": 28,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "AND:2:2:p6",
+          "role": "DEF",
+          "age": 29,
+          "quality": 53,
+          "potential": [
+            53,
+            53
+          ],
+          "estimatedValue": 12900,
+          "fee": 12900,
+          "wage": 27,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "AND:2:3:p8",
+          "role": "DEF",
+          "age": 29,
+          "quality": 50,
+          "potential": [
+            50,
+            50
+          ],
+          "estimatedValue": 12000,
+          "fee": 12000,
+          "wage": 25,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "AND:2:5:p7",
+          "role": "DEF",
+          "age": 27,
+          "quality": 48,
+          "potential": [
+            51,
+            56
+          ],
+          "estimatedValue": 11400,
+          "fee": 11400,
+          "wage": 24,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:AND:free:5",
+          "role": "DEF",
+          "age": 29,
+          "quality": 39,
+          "potential": [
+            39,
+            39
+          ],
+          "estimatedValue": 8700,
+          "fee": 0,
+          "wage": 20,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:AND:free:6",
+          "role": "DEF",
+          "age": 22,
+          "quality": 39,
+          "potential": [
+            47,
+            59
+          ],
+          "estimatedValue": 8700,
+          "fee": 0,
+          "wage": 20,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:AND:free:4",
+          "role": "DEF",
+          "age": 27,
+          "quality": 38,
+          "potential": [
+            41,
+            46
+          ],
+          "estimatedValue": 8400,
+          "fee": 0,
+          "wage": 19,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "AND:2:1:p13",
+          "role": "MID",
+          "age": 23,
+          "quality": 49,
+          "potential": [
+            57,
+            69
+          ],
+          "estimatedValue": 11700,
+          "fee": 11700,
+          "wage": 25,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "AND:2:3:p10",
+          "role": "MID",
+          "age": 26,
+          "quality": 47,
+          "potential": [
+            50,
+            55
+          ],
+          "estimatedValue": 11100,
+          "fee": 11100,
+          "wage": 24,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "AND:2:2:p11",
+          "role": "MID",
+          "age": 35,
+          "quality": 45,
+          "potential": [
+            45,
+            45
+          ],
+          "estimatedValue": 10500,
+          "fee": 10500,
+          "wage": 23,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "AND:2:5:p12",
+          "role": "MID",
+          "age": 33,
+          "quality": 44,
+          "potential": [
+            44,
+            44
+          ],
+          "estimatedValue": 10200,
+          "fee": 10200,
+          "wage": 22,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:AND:free:7",
+          "role": "MID",
+          "age": 27,
+          "quality": 37,
+          "potential": [
+            40,
+            45
+          ],
+          "estimatedValue": 8100,
+          "fee": 0,
+          "wage": 19,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:AND:free:8",
+          "role": "MID",
+          "age": 29,
+          "quality": 36,
+          "potential": [
+            36,
+            36
+          ],
+          "estimatedValue": 7800,
+          "fee": 0,
+          "wage": 18,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:AND:free:9",
+          "role": "MID",
+          "age": 20,
+          "quality": 31,
+          "potential": [
+            39,
+            51
+          ],
+          "estimatedValue": 6300,
+          "fee": 0,
+          "wage": 16,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "AND:2:4:p16",
+          "role": "FWD",
+          "age": 18,
+          "quality": 53,
+          "potential": [
+            61,
+            73
+          ],
+          "estimatedValue": 12900,
+          "fee": 12900,
+          "wage": 27,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "AND:2:1:p17",
+          "role": "FWD",
+          "age": 33,
+          "quality": 51,
+          "potential": [
+            51,
+            51
+          ],
+          "estimatedValue": 12300,
+          "fee": 12300,
+          "wage": 26,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "AND:2:2:p16",
+          "role": "FWD",
+          "age": 18,
+          "quality": 50,
+          "potential": [
+            58,
+            70
+          ],
+          "estimatedValue": 12000,
+          "fee": 12000,
+          "wage": 25,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "AND:2:5:p18",
+          "role": "FWD",
+          "age": 26,
+          "quality": 50,
+          "potential": [
+            53,
+            58
+          ],
+          "estimatedValue": 12000,
+          "fee": 12000,
+          "wage": 25,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:AND:free:10",
+          "role": "FWD",
+          "age": 27,
+          "quality": 40,
+          "potential": [
+            43,
+            48
+          ],
+          "estimatedValue": 9000,
+          "fee": 0,
+          "wage": 20,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:AND:free:12",
+          "role": "FWD",
+          "age": 27,
+          "quality": 31,
+          "potential": [
+            34,
+            39
+          ],
+          "estimatedValue": 6300,
+          "fee": 0,
+          "wage": 16,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:AND:free:11",
+          "role": "FWD",
+          "age": 22,
+          "quality": 29,
+          "potential": [
+            37,
+            49
+          ],
+          "estimatedValue": 5700,
+          "fee": 0,
+          "wage": 15,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        }
+      ]
+    },
+    {
+      "country": "GIB",
+      "seed": 2026,
+      "roster": 18,
+      "budget": 48500,
+      "clubOffers": 16,
+      "freeOffers": 12,
+      "clubOffersWithinFeeBudget": 16,
+      "clubOffersBuyableAndWithinFeeBudget": 16,
+      "clubOfferMinFee": 14400,
+      "clubOfferMaxFee": 18900,
+      "sameQualityDifferentAgePairs": 7,
+      "example": [
+        {
+          "id": "GIB:1:2:p2",
+          "role": "GK",
+          "age": 23,
+          "quality": 69,
+          "potential": [
+            77,
+            89
+          ],
+          "estimatedValue": 17700,
+          "fee": 17700,
+          "wage": 35,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "GIB:1:3:p1",
+          "role": "GK",
+          "age": 34,
+          "quality": 69,
+          "potential": [
+            69,
+            69
+          ],
+          "estimatedValue": 17700,
+          "fee": 17700,
+          "wage": 35,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        }
+      ],
+      "rows": [
+        {
+          "id": "GIB:1:1:p2",
+          "role": "GK",
+          "age": 32,
+          "quality": 71,
+          "potential": [
+            71,
+            71
+          ],
+          "estimatedValue": 18300,
+          "fee": 18300,
+          "wage": 36,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "GIB:1:2:p2",
+          "role": "GK",
+          "age": 23,
+          "quality": 69,
+          "potential": [
+            77,
+            89
+          ],
+          "estimatedValue": 17700,
+          "fee": 17700,
+          "wage": 35,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "GIB:1:3:p1",
+          "role": "GK",
+          "age": 34,
+          "quality": 69,
+          "potential": [
+            69,
+            69
+          ],
+          "estimatedValue": 17700,
+          "fee": 17700,
+          "wage": 35,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "GIB:1:6:p1",
+          "role": "GK",
+          "age": 20,
+          "quality": 62,
+          "potential": [
+            70,
+            82
+          ],
+          "estimatedValue": 15600,
+          "fee": 15600,
+          "wage": 31,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:GIB:free:1",
+          "role": "GK",
+          "age": 29,
+          "quality": 51,
+          "potential": [
+            51,
+            51
+          ],
+          "estimatedValue": 12300,
+          "fee": 0,
+          "wage": 26,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:GIB:free:3",
+          "role": "GK",
+          "age": 26,
+          "quality": 43,
+          "potential": [
+            46,
+            51
+          ],
+          "estimatedValue": 9900,
+          "fee": 0,
+          "wage": 22,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:GIB:free:2",
+          "role": "GK",
+          "age": 23,
+          "quality": 39,
+          "potential": [
+            47,
+            59
+          ],
+          "estimatedValue": 8700,
+          "fee": 0,
+          "wage": 20,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "GIB:1:1:p8",
+          "role": "DEF",
+          "age": 20,
+          "quality": 73,
+          "potential": [
+            81,
+            93
+          ],
+          "estimatedValue": 18900,
+          "fee": 18900,
+          "wage": 37,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "GIB:1:2:p6",
+          "role": "DEF",
+          "age": 29,
+          "quality": 70,
+          "potential": [
+            70,
+            70
+          ],
+          "estimatedValue": 18000,
+          "fee": 18000,
+          "wage": 35,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "GIB:1:3:p8",
+          "role": "DEF",
+          "age": 29,
+          "quality": 66,
+          "potential": [
+            66,
+            66
+          ],
+          "estimatedValue": 16800,
+          "fee": 16800,
+          "wage": 33,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "GIB:1:5:p7",
+          "role": "DEF",
+          "age": 27,
+          "quality": 62,
+          "potential": [
+            65,
+            70
+          ],
+          "estimatedValue": 15600,
+          "fee": 15600,
+          "wage": 31,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:GIB:free:6",
+          "role": "DEF",
+          "age": 20,
+          "quality": 42,
+          "potential": [
+            50,
+            62
+          ],
+          "estimatedValue": 9600,
+          "fee": 0,
+          "wage": 21,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:GIB:free:4",
+          "role": "DEF",
+          "age": 19,
+          "quality": 40,
+          "potential": [
+            48,
+            60
+          ],
+          "estimatedValue": 9000,
+          "fee": 0,
+          "wage": 20,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:GIB:free:5",
+          "role": "DEF",
+          "age": 27,
+          "quality": 40,
+          "potential": [
+            43,
+            48
+          ],
+          "estimatedValue": 9000,
+          "fee": 0,
+          "wage": 20,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "GIB:1:1:p13",
+          "role": "MID",
+          "age": 23,
+          "quality": 67,
+          "potential": [
+            75,
+            87
+          ],
+          "estimatedValue": 17100,
+          "fee": 17100,
+          "wage": 34,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "GIB:1:3:p10",
+          "role": "MID",
+          "age": 26,
+          "quality": 63,
+          "potential": [
+            66,
+            71
+          ],
+          "estimatedValue": 15900,
+          "fee": 15900,
+          "wage": 32,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "GIB:1:2:p11",
+          "role": "MID",
+          "age": 35,
+          "quality": 62,
+          "potential": [
+            62,
+            62
+          ],
+          "estimatedValue": 15600,
+          "fee": 15600,
+          "wage": 31,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "GIB:1:5:p12",
+          "role": "MID",
+          "age": 33,
+          "quality": 58,
+          "potential": [
+            58,
+            58
+          ],
+          "estimatedValue": 14400,
+          "fee": 14400,
+          "wage": 29,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:GIB:free:9",
+          "role": "MID",
+          "age": 24,
+          "quality": 37,
+          "potential": [
+            40,
+            45
+          ],
+          "estimatedValue": 8100,
+          "fee": 0,
+          "wage": 19,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:GIB:free:8",
+          "role": "MID",
+          "age": 28,
+          "quality": 36,
+          "potential": [
+            39,
+            44
+          ],
+          "estimatedValue": 7800,
+          "fee": 0,
+          "wage": 18,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:GIB:free:7",
+          "role": "MID",
+          "age": 21,
+          "quality": 31,
+          "potential": [
+            39,
+            51
+          ],
+          "estimatedValue": 6300,
+          "fee": 0,
+          "wage": 16,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "GIB:1:1:p17",
+          "role": "FWD",
+          "age": 33,
+          "quality": 69,
+          "potential": [
+            69,
+            69
+          ],
+          "estimatedValue": 17700,
+          "fee": 17700,
+          "wage": 35,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "GIB:1:4:p16",
+          "role": "FWD",
+          "age": 18,
+          "quality": 68,
+          "potential": [
+            76,
+            88
+          ],
+          "estimatedValue": 17400,
+          "fee": 17400,
+          "wage": 34,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "GIB:1:2:p16",
+          "role": "FWD",
+          "age": 18,
+          "quality": 67,
+          "potential": [
+            75,
+            87
+          ],
+          "estimatedValue": 17100,
+          "fee": 17100,
+          "wage": 34,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "GIB:1:3:p17",
+          "role": "FWD",
+          "age": 18,
+          "quality": 64,
+          "potential": [
+            72,
+            84
+          ],
+          "estimatedValue": 16200,
+          "fee": 16200,
+          "wage": 32,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:GIB:free:12",
+          "role": "FWD",
+          "age": 18,
+          "quality": 44,
+          "potential": [
+            52,
+            64
+          ],
+          "estimatedValue": 10200,
+          "fee": 0,
+          "wage": 22,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:GIB:free:10",
+          "role": "FWD",
+          "age": 20,
+          "quality": 41,
+          "potential": [
+            49,
+            61
+          ],
+          "estimatedValue": 9300,
+          "fee": 0,
+          "wage": 21,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:GIB:free:11",
+          "role": "FWD",
+          "age": 26,
+          "quality": 41,
+          "potential": [
+            44,
+            49
+          ],
+          "estimatedValue": 9300,
+          "fee": 0,
+          "wage": 21,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        }
+      ]
+    },
+    {
+      "country": "CAN",
+      "seed": 2026,
+      "roster": 18,
+      "budget": 48500,
+      "clubOffers": 16,
+      "freeOffers": 12,
+      "clubOffersWithinFeeBudget": 16,
+      "clubOffersBuyableAndWithinFeeBudget": 16,
+      "clubOfferMinFee": 18000,
+      "clubOfferMaxFee": 22500,
+      "sameQualityDifferentAgePairs": 7,
+      "example": [
+        {
+          "id": "CAN:1:2:p2",
+          "role": "GK",
+          "age": 23,
+          "quality": 81,
+          "potential": [
+            89,
+            95
+          ],
+          "estimatedValue": 21300,
+          "fee": 21300,
+          "wage": 41,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "CAN:1:3:p1",
+          "role": "GK",
+          "age": 34,
+          "quality": 81,
+          "potential": [
+            81,
+            81
+          ],
+          "estimatedValue": 21300,
+          "fee": 21300,
+          "wage": 41,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        }
+      ],
+      "rows": [
+        {
+          "id": "CAN:1:1:p2",
+          "role": "GK",
+          "age": 32,
+          "quality": 83,
+          "potential": [
+            83,
+            83
+          ],
+          "estimatedValue": 21900,
+          "fee": 21900,
+          "wage": 42,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "CAN:1:2:p2",
+          "role": "GK",
+          "age": 23,
+          "quality": 81,
+          "potential": [
+            89,
+            95
+          ],
+          "estimatedValue": 21300,
+          "fee": 21300,
+          "wage": 41,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "CAN:1:3:p1",
+          "role": "GK",
+          "age": 34,
+          "quality": 81,
+          "potential": [
+            81,
+            81
+          ],
+          "estimatedValue": 21300,
+          "fee": 21300,
+          "wage": 41,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "CAN:1:6:p1",
+          "role": "GK",
+          "age": 20,
+          "quality": 74,
+          "potential": [
+            82,
+            94
+          ],
+          "estimatedValue": 19200,
+          "fee": 19200,
+          "wage": 37,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:CAN:free:3",
+          "role": "GK",
+          "age": 18,
+          "quality": 59,
+          "potential": [
+            67,
+            79
+          ],
+          "estimatedValue": 14700,
+          "fee": 0,
+          "wage": 30,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:CAN:free:1",
+          "role": "GK",
+          "age": 19,
+          "quality": 57,
+          "potential": [
+            65,
+            77
+          ],
+          "estimatedValue": 14100,
+          "fee": 0,
+          "wage": 29,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:CAN:free:2",
+          "role": "GK",
+          "age": 27,
+          "quality": 56,
+          "potential": [
+            59,
+            64
+          ],
+          "estimatedValue": 13800,
+          "fee": 0,
+          "wage": 28,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "CAN:1:1:p8",
+          "role": "DEF",
+          "age": 20,
+          "quality": 85,
+          "potential": [
+            93,
+            95
+          ],
+          "estimatedValue": 22500,
+          "fee": 22500,
+          "wage": 43,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "CAN:1:2:p6",
+          "role": "DEF",
+          "age": 29,
+          "quality": 82,
+          "potential": [
+            82,
+            82
+          ],
+          "estimatedValue": 21600,
+          "fee": 21600,
+          "wage": 41,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "CAN:1:3:p8",
+          "role": "DEF",
+          "age": 29,
+          "quality": 78,
+          "potential": [
+            78,
+            78
+          ],
+          "estimatedValue": 20400,
+          "fee": 20400,
+          "wage": 39,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "CAN:1:5:p7",
+          "role": "DEF",
+          "age": 27,
+          "quality": 74,
+          "potential": [
+            77,
+            82
+          ],
+          "estimatedValue": 19200,
+          "fee": 19200,
+          "wage": 37,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:CAN:free:5",
+          "role": "DEF",
+          "age": 24,
+          "quality": 55,
+          "potential": [
+            58,
+            63
+          ],
+          "estimatedValue": 13500,
+          "fee": 0,
+          "wage": 28,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:CAN:free:6",
+          "role": "DEF",
+          "age": 26,
+          "quality": 52,
+          "potential": [
+            55,
+            60
+          ],
+          "estimatedValue": 12600,
+          "fee": 0,
+          "wage": 26,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:CAN:free:4",
+          "role": "DEF",
+          "age": 24,
+          "quality": 51,
+          "potential": [
+            54,
+            59
+          ],
+          "estimatedValue": 12300,
+          "fee": 0,
+          "wage": 26,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "CAN:1:1:p13",
+          "role": "MID",
+          "age": 23,
+          "quality": 79,
+          "potential": [
+            87,
+            95
+          ],
+          "estimatedValue": 20700,
+          "fee": 20700,
+          "wage": 40,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "CAN:1:3:p10",
+          "role": "MID",
+          "age": 26,
+          "quality": 75,
+          "potential": [
+            78,
+            83
+          ],
+          "estimatedValue": 19500,
+          "fee": 19500,
+          "wage": 38,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "CAN:1:2:p11",
+          "role": "MID",
+          "age": 35,
+          "quality": 74,
+          "potential": [
+            74,
+            74
+          ],
+          "estimatedValue": 19200,
+          "fee": 19200,
+          "wage": 37,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "CAN:1:5:p12",
+          "role": "MID",
+          "age": 33,
+          "quality": 70,
+          "potential": [
+            70,
+            70
+          ],
+          "estimatedValue": 18000,
+          "fee": 18000,
+          "wage": 35,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:CAN:free:7",
+          "role": "MID",
+          "age": 21,
+          "quality": 62,
+          "potential": [
+            70,
+            82
+          ],
+          "estimatedValue": 15600,
+          "fee": 0,
+          "wage": 31,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:CAN:free:8",
+          "role": "MID",
+          "age": 18,
+          "quality": 61,
+          "potential": [
+            69,
+            81
+          ],
+          "estimatedValue": 15300,
+          "fee": 0,
+          "wage": 31,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:CAN:free:9",
+          "role": "MID",
+          "age": 20,
+          "quality": 52,
+          "potential": [
+            60,
+            72
+          ],
+          "estimatedValue": 12600,
+          "fee": 0,
+          "wage": 26,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "CAN:1:1:p17",
+          "role": "FWD",
+          "age": 33,
+          "quality": 81,
+          "potential": [
+            81,
+            81
+          ],
+          "estimatedValue": 21300,
+          "fee": 21300,
+          "wage": 41,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "CAN:1:4:p16",
+          "role": "FWD",
+          "age": 18,
+          "quality": 80,
+          "potential": [
+            88,
+            95
+          ],
+          "estimatedValue": 21000,
+          "fee": 21000,
+          "wage": 40,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "CAN:1:2:p16",
+          "role": "FWD",
+          "age": 18,
+          "quality": 79,
+          "potential": [
+            87,
+            95
+          ],
+          "estimatedValue": 20700,
+          "fee": 20700,
+          "wage": 40,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "CAN:1:3:p17",
+          "role": "FWD",
+          "age": 18,
+          "quality": 76,
+          "potential": [
+            84,
+            95
+          ],
+          "estimatedValue": 19800,
+          "fee": 19800,
+          "wage": 38,
+          "club": true,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:CAN:free:11",
+          "role": "FWD",
+          "age": 20,
+          "quality": 68,
+          "potential": [
+            76,
+            88
+          ],
+          "estimatedValue": 17400,
+          "fee": 0,
+          "wage": 34,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:CAN:free:12",
+          "role": "FWD",
+          "age": 18,
+          "quality": 64,
+          "potential": [
+            72,
+            84
+          ],
+          "estimatedValue": 16200,
+          "fee": 0,
+          "wage": 32,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        },
+        {
+          "id": "market:CAN:free:10",
+          "role": "FWD",
+          "age": 22,
+          "quality": 63,
+          "potential": [
+            71,
+            83
+          ],
+          "estimatedValue": 15900,
+          "fee": 0,
+          "wage": 32,
+          "club": false,
+          "canBuy": true,
+          "withinFeeBudget": true
+        }
+      ]
+    }
+  ]
+}

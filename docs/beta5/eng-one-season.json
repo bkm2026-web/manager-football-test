@@ -1,0 +1,65 @@
+{
+  "test": "Node VM, not production/browser",
+  "seed": 2917,
+  "seasons": 1,
+  "difficulty": "accesibil",
+  "provisional": 1832,
+  "geographic": {
+    "sharedLocality": 228,
+    "covered": 2590,
+    "pendingRural": 152
+  },
+  "results": [
+    {
+      "code": "ENG",
+      "name": "FC Stability Test",
+      "country": "Anglia",
+      "difficulty": "accesibil",
+      "seed": 2917,
+      "seasons": 1,
+      "takeover": false,
+      "completed": 1,
+      "matches": 23,
+      "errors": {},
+      "warnings": {},
+      "stop": "Test încheiat",
+      "elapsedMs": 19059,
+      "finalSeason": 1,
+      "rows": [
+        {
+          "season": 1,
+          "division": 6,
+          "matches": 23,
+          "goals": 72,
+          "shots": 554,
+          "xg": 63.599999999999994,
+          "reds": 8,
+          "injuries": 6,
+          "w": 8,
+          "d": 6,
+          "l": 9,
+          "minCash": 244300,
+          "maxPayroll": 0.2747466518854249,
+          "startCash": 244300,
+          "aiWealth": {
+            "clubs": 2589,
+            "max": 121097401,
+            "billion": 0,
+            "above": 39,
+            "total": 13661066467,
+            "renewal": 188107
+          },
+          "archiveEntries": 9,
+          "realizedPayroll": 0.21615983735105945,
+          "endCash": 387100,
+          "position": 6,
+          "completed": true,
+          "fired": false,
+          "ms": 17393
+        }
+      ],
+      "aiMatches": 40067
+    }
+  ],
+  "failures": 0
+}

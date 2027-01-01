@@ -1,0 +1,65 @@
+{
+  "test": "Node VM, not production/browser",
+  "seed": 2917,
+  "seasons": 1,
+  "difficulty": "accesibil",
+  "provisional": 1832,
+  "geographic": {
+    "sharedLocality": 228,
+    "covered": 2590,
+    "pendingRural": 152
+  },
+  "results": [
+    {
+      "code": "ENG",
+      "name": "Bibury FC",
+      "country": "Anglia",
+      "difficulty": "accesibil",
+      "seed": 2917,
+      "seasons": 1,
+      "takeover": true,
+      "completed": 1,
+      "matches": 50,
+      "errors": {},
+      "warnings": {},
+      "stop": "Test încheiat",
+      "elapsedMs": 19887,
+      "finalSeason": 1,
+      "rows": [
+        {
+          "season": 1,
+          "division": 1,
+          "matches": 50,
+          "goals": 130,
+          "shots": 1269,
+          "xg": 154.5,
+          "reds": 10,
+          "injuries": 5,
+          "w": 22,
+          "d": 18,
+          "l": 10,
+          "minCash": 91280000,
+          "maxPayroll": 0.47634668912593675,
+          "startCash": 91280000,
+          "aiWealth": {
+            "clubs": 2589,
+            "max": 129013531,
+            "billion": 0,
+            "above": 55,
+            "total": 13532099118,
+            "renewal": 169399
+          },
+          "archiveEntries": 9,
+          "realizedPayroll": 0.30708051007219855,
+          "endCash": 130002286,
+          "position": 3,
+          "completed": true,
+          "fired": false,
+          "ms": 18180
+        }
+      ],
+      "aiMatches": 40040
+    }
+  ],
+  "failures": 2
+}

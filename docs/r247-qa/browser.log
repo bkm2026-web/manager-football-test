@@ -1,0 +1,11 @@
+PASS New careers retain R24.6 save format and exactly five tabs
+PASS Read-only manager briefing and unique Your journey
+PASS Contextual link reaches Club; signed sponsor clears alert
+PASS Market link opens existing tab without writing
+PASS Briefing fits 390px mobile viewport
+PASS Injury and expiring contract lead to Squad; assistant suggestion is read-only
+PASS Cancel recommendation does not change career
+PASS Quota failure and retry: recovery plan committed once, other slot untouched
+PASS Manual override persists; assistant never changes it automatically
+PASS Romanian briefing; changing language does not alter career
+Chromium isolated: 10 PASS, 0 page errors

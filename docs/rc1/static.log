@@ -1,0 +1,212 @@
+
+> check:static
+> node scripts/check-project.mjs
+
+PASS File: index.html
+PASS File: start.html
+PASS File: index1.0.html
+PASS File: start2917p1.html
+PASS File: sw.js
+PASS File: manifest.webmanifest
+PASS File: css/game.css
+PASS File: js/engine.js
+PASS File: js/ui.js
+PASS File: js/world-editor.js
+PASS File: js/drive-config.js
+PASS File: js/stability.js
+PASS File: js/cloud-save.js
+PASS File: icon-192.png
+PASS File: icon-512.png
+PASS File: icon-maskable-512.png
+PASS File: apple-touch-icon.png
+PASS Release: 3.0-global-rc1
+PASS index.html release matches
+PASS File: css/game.css
+PASS index.html: css/game.css is included in the offline inventory
+PASS index.html: css/game.css cache version
+PASS File: css/club-hq.css
+PASS index.html: css/club-hq.css is included in the offline inventory
+PASS index.html: css/club-hq.css cache version
+PASS File: css/mf-store.css
+PASS index.html: css/mf-store.css is included in the offline inventory
+PASS index.html: css/mf-store.css cache version
+PASS File: manifest.webmanifest
+PASS index.html: manifest.webmanifest is included in the offline inventory
+PASS index.html: manifest.webmanifest cache version
+PASS File: icon-192.png
+PASS index.html: icon-192.png is included in the offline inventory
+PASS index.html: icon-192.png cache version
+PASS File: apple-touch-icon.png
+PASS index.html: apple-touch-icon.png is included in the offline inventory
+PASS index.html: apple-touch-icon.png cache version
+PASS File: css/launch-hq.css
+PASS index.html: css/launch-hq.css is included in the offline inventory
+PASS index.html: css/launch-hq.css cache version
+PASS File: js/mf-money.js
+PASS index.html: js/mf-money.js is included in the offline inventory
+PASS index.html: js/mf-money.js cache version
+PASS File: js/mf-i18n.js
+PASS index.html: js/mf-i18n.js is included in the offline inventory
+PASS index.html: js/mf-i18n.js cache version
+PASS File: js/mf-challenges.js
+PASS index.html: js/mf-challenges.js is included in the offline inventory
+PASS index.html: js/mf-challenges.js cache version
+PASS File: js/engine.js
+PASS index.html: js/engine.js is included in the offline inventory
+PASS index.html: js/engine.js cache version
+PASS File: js/ui.js
+PASS index.html: js/ui.js is included in the offline inventory
+PASS index.html: js/ui.js cache version
+PASS File: js/club-hq.js
+PASS index.html: js/club-hq.js is included in the offline inventory
+PASS index.html: js/club-hq.js cache version
+PASS File: js/mf-store.js
+PASS index.html: js/mf-store.js is included in the offline inventory
+PASS index.html: js/mf-store.js cache version
+PASS File: js/world-editor.js
+PASS index.html: js/world-editor.js is included in the offline inventory
+PASS index.html: js/world-editor.js cache version
+PASS File: js/mf-profile.js
+PASS index.html: js/mf-profile.js is included in the offline inventory
+PASS index.html: js/mf-profile.js cache version
+PASS File: js/mf-community.js
+PASS index.html: js/mf-community.js is included in the offline inventory
+PASS index.html: js/mf-community.js cache version
+PASS File: js/launch-hq.js
+PASS index.html: js/launch-hq.js is included in the offline inventory
+PASS index.html: js/launch-hq.js cache version
+PASS File: js/drive-config.js
+PASS index.html: js/drive-config.js is included in the offline inventory
+PASS index.html: js/drive-config.js cache version
+PASS File: js/stability.js
+PASS index.html: js/stability.js is included in the offline inventory
+PASS index.html: js/stability.js cache version
+PASS File: js/cloud-save.js
+PASS index.html: js/cloud-save.js is included in the offline inventory
+PASS index.html: js/cloud-save.js cache version
+PASS start.html release matches
+PASS File: css/game.css
+PASS start.html: css/game.css is included in the offline inventory
+PASS start.html: css/game.css cache version
+PASS File: css/club-hq.css
+PASS start.html: css/club-hq.css is included in the offline inventory
+PASS start.html: css/club-hq.css cache version
+PASS File: css/mf-store.css
+PASS start.html: css/mf-store.css is included in the offline inventory
+PASS start.html: css/mf-store.css cache version
+PASS File: manifest.webmanifest
+PASS start.html: manifest.webmanifest is included in the offline inventory
+PASS start.html: manifest.webmanifest cache version
+PASS File: icon-192.png
+PASS start.html: icon-192.png is included in the offline inventory
+PASS start.html: icon-192.png cache version
+PASS File: apple-touch-icon.png
+PASS start.html: apple-touch-icon.png is included in the offline inventory
+PASS start.html: apple-touch-icon.png cache version
+PASS File: css/launch-hq.css
+PASS start.html: css/launch-hq.css is included in the offline inventory
+PASS start.html: css/launch-hq.css cache version
+PASS File: js/mf-money.js
+PASS start.html: js/mf-money.js is included in the offline inventory
+PASS start.html: js/mf-money.js cache version
+PASS File: js/mf-i18n.js
+PASS start.html: js/mf-i18n.js is included in the offline inventory
+PASS start.html: js/mf-i18n.js cache version
+PASS File: js/mf-challenges.js
+PASS start.html: js/mf-challenges.js is included in the offline inventory
+PASS start.html: js/mf-challenges.js cache version
+PASS File: js/engine.js
+PASS start.html: js/engine.js is included in the offline inventory
+PASS start.html: js/engine.js cache version
+PASS File: js/ui.js
+PASS start.html: js/ui.js is included in the offline inventory
+PASS start.html: js/ui.js cache version
+PASS File: js/club-hq.js
+PASS start.html: js/club-hq.js is included in the offline inventory
+PASS start.html: js/club-hq.js cache version
+PASS File: js/mf-store.js
+PASS start.html: js/mf-store.js is included in the offline inventory
+PASS start.html: js/mf-store.js cache version
+PASS File: js/world-editor.js
+PASS start.html: js/world-editor.js is included in the offline inventory
+PASS start.html: js/world-editor.js cache version
+PASS File: js/mf-profile.js
+PASS start.html: js/mf-profile.js is included in the offline inventory
+PASS start.html: js/mf-profile.js cache version
+PASS File: js/mf-community.js
+PASS start.html: js/mf-community.js is included in the offline inventory
+PASS start.html: js/mf-community.js cache version
+PASS File: js/launch-hq.js
+PASS start.html: js/launch-hq.js is included in the offline inventory
+PASS start.html: js/launch-hq.js cache version
+PASS File: js/drive-config.js
+PASS start.html: js/drive-config.js is included in the offline inventory
+PASS start.html: js/drive-config.js cache version
+PASS File: js/stability.js
+PASS start.html: js/stability.js is included in the offline inventory
+PASS start.html: js/stability.js cache version
+PASS File: js/cloud-save.js
+PASS start.html: js/cloud-save.js is included in the offline inventory
+PASS start.html: js/cloud-save.js cache version
+PASS Unique offline assets
+PASS Generated worker release and SHA-256 digests match; run npm run pwa:generate after editing runtime assets
+PASS File: index.html
+PASS File: start.html
+PASS File: css/game.css
+PASS File: js/mf-i18n.js
+PASS File: js/mf-money.js
+PASS File: js/mf-challenges.js
+PASS File: js/engine.js
+PASS File: js/ui.js
+PASS File: js/world-editor.js
+PASS File: js/drive-config.js
+PASS File: js/stability.js
+PASS File: js/cloud-save.js
+PASS File: manifest.webmanifest
+PASS File: icon-192.png
+PASS File: icon-512.png
+PASS File: icon-maskable-512.png
+PASS File: apple-touch-icon.png
+PASS File: fonts/BigShoulders/BigShoulders.ttf
+PASS File: fonts/Barlow/Barlow-Regular.ttf
+PASS File: fonts/Barlow/Barlow-Medium.ttf
+PASS File: fonts/Barlow/Barlow-SemiBold.ttf
+PASS File: fonts/Barlow/Barlow-Bold.ttf
+PASS File: css/club-hq.css
+PASS File: js/club-hq.js
+PASS File: css/mf-store.css
+PASS File: js/mf-store.js
+PASS File: css/launch-hq.css
+PASS File: js/launch-hq.js
+PASS File: js/mf-profile.js
+PASS File: js/mf-community.js
+PASS Required runtime files in offline list
+PASS Update UI reads the HTML release
+PASS Manifest scope and start URL
+PASS PWA standalone mode
+PASS Manifest icons
+PASS File: icon-192.png
+PASS Manifest icon: icon-192.png cache version
+PASS File: icon-512.png
+PASS Manifest icon: icon-512.png cache version
+PASS File: icon-maskable-512.png
+PASS Manifest icon: icon-maskable-512.png cache version
+PASS Legacy Preview 1 entry redirects
+PASS JavaScript syntax: sw.js
+PASS JavaScript syntax: js/cloud-save.js
+PASS JavaScript syntax: js/club-hq.js
+PASS JavaScript syntax: js/drive-config.js
+PASS JavaScript syntax: js/engine.js
+PASS JavaScript syntax: js/launch-hq.js
+PASS JavaScript syntax: js/mf-challenges.js
+PASS JavaScript syntax: js/mf-community.js
+PASS JavaScript syntax: js/mf-i18n.js
+PASS JavaScript syntax: js/mf-money.js
+PASS JavaScript syntax: js/mf-profile.js
+PASS JavaScript syntax: js/mf-store.js
+PASS JavaScript syntax: js/stability.js
+PASS JavaScript syntax: js/ui.js
+PASS JavaScript syntax: js/world-editor.js
+PASS Protected baseline: index1.0.html
+PASS Protected baseline: js/drive-config.js
+Static checks: 207/207 PASS. Not a browser, storage or cloud test.

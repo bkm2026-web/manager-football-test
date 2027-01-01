@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: qualification requires completed top-tier title, not a lower-division title or an unfinished season
+ok 1 - qualification requires completed top-tier title, not a lower-division title or an unfinished season
+  ---
+  duration_ms: 41.428066
+  type: 'test'
+  ...
+# Subtest: eight distinct association champions, six geographic regions, deterministic draw; viewing does not write or change domestic RNG
+ok 2 - eight distinct association champions, six geographic regions, deterministic draw; viewing does not write or change domestic RNG
+  ---
+  duration_ms: 257.172688
+  type: 'test'
+  ...
+# Subtest: manager selection and plan apply in cup, without rewriting domestic XI or tactics; no mid-cup domestic season
+ok 3 - manager selection and plan apply in cup, without rewriting domestic XI or tactics; no mid-cup domestic season
+  ---
+  duration_ms: 18.365171
+  type: 'test'
+  ...
+# Subtest: segmented and period play produce identical sporting outcomes and exact restore at each pause
+ok 4 - segmented and period play produce identical sporting outcomes and exact restore at each pause
+  ---
+  duration_ms: 312.221028
+  type: 'test'
+  ...
+# Subtest: bracket settles seven unique fixtures, correct advancement and penalty separation, even when manager eliminated
+ok 5 - bracket settles seven unique fixtures, correct advancement and penalty separation, even when manager eliminated
+  ---
+  duration_ms: 274.347888
+  type: 'test'
+  ...
+# Subtest: a completed cup archives results and separate players; next domestic season exact versus skipped cup, except world and revision
+ok 6 - a completed cup archives results and separate players; next domestic season exact versus skipped cup, except world and revision
+  ---
+  duration_ms: 34.785688
+  type: 'test'
+  ...
+# Subtest: controlled strong squad can win a world trophy, not guaranteed by qualification
+ok 7 - controlled strong squad can win a world trophy, not guaranteed by qualification
+  ---
+  duration_ms: 41.028305
+  type: 'test'
+  ...
+# Subtest: invalid bracket, qualification, score, team membership, duplicated entrant and wrong format rejected
+ok 8 - invalid bracket, qualification, score, team membership, duplicated entrant and wrong format rejected
+  ---
+  duration_ms: 59.713588
+  type: 'test'
+  ...
+# Subtest: read-only old save and failed storage conflicts, no legacy key touched
+ok 9 - read-only old save and failed storage conflicts, no legacy key touched
+  ---
+  duration_ms: 21.319404
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1229.686521

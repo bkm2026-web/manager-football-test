@@ -1,0 +1,4 @@
+PASS seeded gameplay parity: rc8; Canada, seed 2917, first step; excludes monitoring fields only
+PASS exact R16 -> R16.1 migration: rc8; preserved gameplay, existing market history, transfer buckets, partial marker through codec/reload
+PASS seeded gameplay parity: master; Canada, seed 2917, first step; excludes monitoring fields only
+PASS exact R16 -> R16.1 migration: master; preserved gameplay, existing market history, transfer buckets, partial marker through codec/reload

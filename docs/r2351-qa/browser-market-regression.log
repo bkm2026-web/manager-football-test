@@ -1,0 +1,12 @@
+PASS New career market opens in season one with 8 offers and one visible budget; no save write
+PASS Optional position filter is read-only
+PASS Explicit outgoing-player selection, comparison, and RO/EN draft preservation before signing
+PASS One signing deducts its exact cost and removes only selected offer and outgoing player
+PASS Market and squad at widths 320/390/768/1440 without page horizontal overflow; squad size stays 18
+PASS Market closes outside the first three rounds without resetting the budget
+PASS Second-window signing uses remaining budget and records exact outgoing season stats
+PASS Reopen restores new-format career, remaining budget, offers and transfer history exactly
+PASS Next-season UI renews allocation, archives the transfer journal, and keeps career identity
+PASS Native JSON download matches the exact saved R23.4 bytes
+PASS Existing synthetic R22 career remains accessible with exact original slot cache bytes
+PASS Restore native R23.4 export to empty simulated storage without overwriting R22

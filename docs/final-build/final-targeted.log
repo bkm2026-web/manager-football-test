@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: expanded universe, English tier six, calendars and save
+ok 1 - expanded universe, English tier six, calendars and save
+  ---
+  duration_ms: 4188.875127
+  type: 'test'
+  ...
+# Subtest: expanded national ceilings decline by tier; Romania unchanged
+ok 2 - expanded national ceilings decline by tier; Romania unchanged
+  ---
+  duration_ms: 1.769431
+  type: 'test'
+  ...
+# Subtest: opening budget and stadium shrink with tier
+ok 3 - opening budget and stadium shrink with tier
+  ---
+  duration_ms: 2.513218
+  type: 'test'
+  ...
+# Subtest: locale preference and browser defaults
+ok 4 - locale preference and browser defaults
+  ---
+  duration_ms: 5.850928
+  type: 'test'
+  ...
+# Subtest: language changes are separate from save storage
+ok 5 - language changes are separate from save storage
+  ---
+  duration_ms: 1.34278
+  type: 'test'
+  ...
+# Subtest: catalog labels available without changing country identifiers
+ok 6 - catalog labels available without changing country identifiers
+  ---
+  duration_ms: 44.773188
+  type: 'test'
+  ...
+# Subtest: Beta 2 static gameplay and editor labels translate without modifying unknown names
+ok 7 - Beta 2 static gameplay and editor labels translate without modifying unknown names
+  ---
+  duration_ms: 1.532284
+  type: 'test'
+  ...
+# Subtest: Beta 2 marks only literal text, not dynamic club or player names
+ok 8 - Beta 2 marks only literal text, not dynamic club or player names
+  ---
+  duration_ms: 8.672911
+  type: 'test'
+  ...
+# Subtest: legacy match commentary localizes known event patterns without changing names or scores
+ok 9 - legacy match commentary localizes known event patterns without changing names or scores
+  ---
+  duration_ms: 2.961193
+  type: 'test'
+  ...
+# Subtest: Beta 2B translates all 20 challenge descriptions and goals without mutating their definitions
+ok 10 - Beta 2B translates all 20 challenge descriptions and goals without mutating their definitions
+  ---
+  duration_ms: 3.874015
+  type: 'test'
+  ...
+# Subtest: Beta 2C static audit has no remaining diacritic candidates in scanned elements
+ok 11 - Beta 2C static audit has no remaining diacritic candidates in scanned elements
+  ---
+  duration_ms: 7.935176
+  type: 'test'
+  ...
+# Subtest: RC2 live events and knockout summaries preserve names and Romanian originals
+ok 12 - RC2 live events and knockout summaries preserve names and Romanian originals
+  ---
+  duration_ms: 1.220506
+  type: 'test'
+  ...
+# Subtest: RC6 actual live shot and opposition decisions preserve names and Romanian source
+ok 13 - RC6 actual live shot and opposition decisions preserve names and Romanian source
+  ---
+  duration_ms: 1.245202
+  type: 'test'
+  ...
+# Subtest: Final Build save transfer messages preserve slots, filenames and club names
+ok 14 - Final Build save transfer messages preserve slots, filenames and club names
+  ---
+  duration_ms: 1.083259
+  type: 'test'
+  ...
+# Subtest: verified installation and offline navigation and versioned assets
+ok 15 - verified installation and offline navigation and versioned assets
+  ---
+  duration_ms: 72.843351
+  type: 'test'
+  ...
+# Subtest: bad resource rejects installation without deleting preceding cache
+ok 16 - bad resource rejects installation without deleting preceding cache
+  ---
+  duration_ms: 11.244627
+  type: 'test'
+  ...
+# Subtest: missing asset repaired online; offline missing asset returns recovery message
+ok 17 - missing asset repaired online; offline missing asset returns recovery message
+  ---
+  duration_ms: 34.037691
+  type: 'test'
+  ...
+# Subtest: previous complete release remains available during offline recovery
+ok 18 - previous complete release remains available during offline recovery
+  ---
+  duration_ms: 29.890555
+  type: 'test'
+  ...
+# Subtest: lower pyramid 3 tiers: balanced, adjacent, unique
+ok 19 - lower pyramid 3 tiers: balanced, adjacent, unique
+  ---
+  duration_ms: 0.985402
+  type: 'test'
+  ...
+# Subtest: lower pyramid 4 tiers: balanced, adjacent, unique
+ok 20 - lower pyramid 4 tiers: balanced, adjacent, unique
+  ---
+  duration_ms: 0.342395
+  type: 'test'
+  ...
+# Subtest: lower pyramid 6 tiers: balanced, adjacent, unique
+ok 21 - lower pyramid 6 tiers: balanced, adjacent, unique
+  ---
+  duration_ms: 0.319931
+  type: 'test'
+  ...
+# Subtest: two tiers remain unchanged
+ok 22 - two tiers remain unchanged
+  ---
+  duration_ms: 0.124418
+  type: 'test'
+  ...
+# Subtest: non-contiguous tiers rejected
+ok 23 - non-contiguous tiers rejected
+  ---
+  duration_ms: 2.004704
+  type: 'test'
+  ...
+# Subtest: RC2 repeated lower pyramid exchanges keep club counts and membership stable
+ok 24 - RC2 repeated lower pyramid exchanges keep club counts and membership stable
+  ---
+  duration_ms: 1.730131
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4262.54333

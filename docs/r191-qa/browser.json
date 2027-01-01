@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Start screen legal links resolve within the deployment directory and open English section",
+    "Romanian start legal links retain the local destination",
+    "Help and backup reaches About / Help and diagnostics, legal links and disclosure work",
+    "Blank public report blocked with English inline explanation and no navigation",
+    "Download click creates named JSON file with exact preview even without description",
+    "Native Chromium download completes and downloaded file matches JSON preview",
+    "Clipboard path receives exact preview with empty description",
+    "Share invokes file payload with exact JSON",
+    "Share text fallback when file sharing is unsupported",
+    "Native share cancellation leaves the report available",
+    "Unsupported share payload reports the limitation and offers Download or Copy",
+    "Clipboard refusal opens preview and selects the full text for manual copy",
+    "Public issue link and same-window fallback use correct prefilled URL, no technical JSON, no automatic publication",
+    "Offline public action explains limitation; diagnostic export remains available",
+    "Oversized public URL is rejected with a localized alternative",
+    "Confirmed diagnostic clear updates preview and preserves unrelated local data",
+    "Close returns focus to original control",
+    "RO/EN report and eight responsive combinations at 320/390/1024/1440 px",
+    "Separate backup opens the actual career export dialog with correct slot; no progress changed",
+    "Game menu return reaches the game menu rather than another section",
+    "Both shipped legal documents contain RO/EN sections and a relative game return link"
+  ],
+  "errors": [],
+  "browser": "144.0.7559.96",
+  "network": "blocked; external navigation captured, clipboard/share mocked, native Chromium download completed"
+}

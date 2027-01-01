@@ -1,0 +1,8 @@
+PASS Installed exact R23.5.1 inventory, every asset hash verified
+PASS Corrupt new slot module rejects update and retains all old cached bytes
+PASS Complete candidate staged; old worker still serves the old home before activation
+PASS Explicit activation of a verified candidate retains the actual previous release
+PASS Offline navigation, aliases and every new-release asset served with exact bytes
+PASS Old tab receives exact preceding assets; unknown versions and new-only asset rejected
+PASS Missing new asset while offline falls back to actual preceding HTML and script
+PASS Reconnection repairs verified missing resource and restores new release

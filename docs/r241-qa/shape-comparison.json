@@ -1,0 +1,67 @@
+{
+  "exactCareerStates": 360,
+  "exactDefaultMatchStates": 400,
+  "fixture": "Identical synthetic squads; all attributes 60; all energy 100; balanced tactics; home shape varies, away 4-3-3; same 400 seeds; not real-world calibration",
+  "outcomes": {
+    "4-3-3": {
+      "matches": 400,
+      "shots": 10.475,
+      "opShots": 9.66,
+      "xg": 1.597,
+      "opXg": 1.473,
+      "goals": 1.478,
+      "opGoals": 1.383,
+      "w": 156,
+      "d": 105,
+      "l": 139
+    },
+    "4-4-2": {
+      "matches": 400,
+      "shots": 11.488,
+      "opShots": 9.26,
+      "xg": 1.568,
+      "opXg": 1.412,
+      "goals": 1.417,
+      "opGoals": 1.327,
+      "w": 157,
+      "d": 109,
+      "l": 134
+    },
+    "4-5-1": {
+      "matches": 400,
+      "shots": 12.715,
+      "opShots": 8.77,
+      "xg": 1.532,
+      "opXg": 1.337,
+      "goals": 1.42,
+      "opGoals": 1.255,
+      "w": 161,
+      "d": 112,
+      "l": 127
+    },
+    "3-5-2": {
+      "matches": 400,
+      "shots": 12.768,
+      "opShots": 9.438,
+      "xg": 1.743,
+      "opXg": 1.552,
+      "goals": 1.627,
+      "opGoals": 1.425,
+      "w": 166,
+      "d": 95,
+      "l": 139
+    },
+    "5-3-2": {
+      "matches": 400,
+      "shots": 10.463,
+      "opShots": 8.867,
+      "xg": 1.428,
+      "opXg": 1.247,
+      "goals": 1.317,
+      "opGoals": 1.157,
+      "w": 155,
+      "d": 120,
+      "l": 125
+    }
+  }
+}

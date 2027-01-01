@@ -1,0 +1,48 @@
+{
+  "node": "v22.16.0",
+  "scope": "R23.2 archive fast-path exact bytes; R23.3 stepped path with deliberate interventions, no claims of calibrated balance or retention",
+  "cases": [
+    {
+      "country": "AND",
+      "seed": 2026,
+      "legacySeasons": 2,
+      "compared": 106,
+      "played": 32,
+      "rounds": 36,
+      "liveSeasons": 2,
+      "liveMatches": 32,
+      "liveRounds": 36,
+      "fixtures": 144,
+      "changes": 96,
+      "restores": 160
+    },
+    {
+      "country": "ROU",
+      "seed": 42,
+      "legacySeasons": 2,
+      "compared": 154,
+      "played": 48,
+      "rounds": 52,
+      "liveSeasons": 2,
+      "liveMatches": 48,
+      "liveRounds": 52,
+      "fixtures": 312,
+      "changes": 144,
+      "restores": 240
+    },
+    {
+      "country": "CAN",
+      "seed": 2917,
+      "legacySeasons": 2,
+      "compared": 106,
+      "played": 32,
+      "rounds": 36,
+      "liveSeasons": 2,
+      "liveMatches": 32,
+      "liveRounds": 36,
+      "fixtures": 144,
+      "changes": 96,
+      "restores": 160
+    }
+  ]
+}

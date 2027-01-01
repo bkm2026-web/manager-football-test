@@ -1,0 +1,19 @@
+--- a/js/r23-match.js
++++ b/js/r23-match.js
+@@ -150,10 +150,14 @@
+   // triangles, central forwards lead the attack. Ball-side support shifts.
+   const stagger=r==='DEF'?(possessing?edge*48:edge*19):r==='MID'?(j%2?34:-25)+edge*14:r==='FWD'?(1-edge)*45-20:0;
+   const x=r==='GK'?base+shift*.16:base+shift+depth+ment+(possessing?22:-20)+dutyShift+stagger;
+-  const y=r==='GK'?300+(ball[1]-300)*.12:300+lateral*240*wide+(ball[1]-300)*(possessing?.16:.26);
++  const defensiveScale=!possessing?(r==='DEF'?.86:r==='MID'?.90:1):1;
++  const y=r==='GK'?300+(ball[1]-300)*.12:300+lateral*240*wide*defensiveScale+(ball[1]-300)*(possessing?.16:r==='DEF'?.38:.30);
+   return [{id,slot:i,role:r,duty,at:id===owner?ball.slice():toWorld(k,x,y)}];
+  });
+- if(!possessing){const candidates=positions.filter(x=>x.role!=='GK').sort((a,b)=>distance(a.at,ball)-distance(b.at,ball)||a.slot-b.slot);for(let i=0;i<Math.min(2,candidates.length);i++){const q=candidates[i],d=distance(q.at,ball),step=Math.min(i?42:95,d*(i?.19:p.press==='high'?.44:p.press==='low'?.19:.31));if(d>0)q.at=point(q.at[0]+(ball[0]-q.at[0])*step/d,q.at[1]+(ball[1]-q.at[1])*step/d);}}
++ if(!possessing){const candidates=positions.filter(x=>x.role!=='GK').sort((a,b)=>distance(a.at,ball)-distance(b.at,ball)||a.slot-b.slot);
++  // If the closest presser is a defender, prefer a nearby midfield/forward cover player to pulling out two defenders.
++  if(candidates[0]?.role==='DEF'&&candidates[1]?.role==='DEF'){const j=candidates.findIndex((q,i)=>i>1&&q.role!=='DEF'&&distance(q.at,ball)<=distance(candidates[1].at,ball)+105);if(j>1)[candidates[1],candidates[j]]=[candidates[j],candidates[1]];}
++  for(let i=0;i<Math.min(2,candidates.length);i++){const q=candidates[i],d=distance(q.at,ball),step=Math.min(i?35:q.role==='DEF'?65:95,d*(i?.15:p.press==='high'?.44:p.press==='low'?.19:.31));if(d>0)q.at=point(q.at[0]+(ball[0]-q.at[0])*step/d,q.at[1]+(ball[1]-q.at[1])*step/d);}}
+  else{const support=positions.filter(x=>x.role!=='GK'&&x.id!==owner&&x.duty!=='defend').sort((a,b)=>distance(a.at,ball)-distance(b.at,ball)||a.slot-b.slot).slice(0,2);for(let i=0;i<support.length;i++){const q=support[i],dest=toWorld(k,progress(k,ball[0])+(i?95:-85),ball[1]+(q.at[1]<ball[1]?-100:100)),d=distance(q.at,dest),step=Math.min(q.duty==='support'?75:45,d*.30);if(d>0)q.at=point(q.at[0]+(dest[0]-q.at[0])*step/d,q.at[1]+(dest[1]-q.at[1])*step/d);}}
+  return positions;
+ }

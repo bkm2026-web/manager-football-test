@@ -1,0 +1,5 @@
+# UAT07 — Layout and installation branding
+Base 7a3acffa404aaf5540ceaebc4888583fc7f0cb8e. Test only; production HOLD.
+Full name and short_name: MFW- Manager Football World. HTML title, application-name and Apple title aligned. PWA identity, scope, start URL and icons retained; OS may truncate launcher label.
+Detail navigation narrower on landscape; header and content bounded separately. Deliberate detail switches reset the outer scroll; independent roster and table scroll retained. Existing short-dialog regression extended; branding assertions added. JS syntax and PWA inventory (79 assets) checked. CI and physical installation not yet validated.
+Next: UAT08 team preparation and delegation; UAT09 season rollover; UAT10 comparison; UAT11 sponsors; UAT12 finance; UAT13 dashboard; UAT14 integrated UAT. No engine or save schema changes.

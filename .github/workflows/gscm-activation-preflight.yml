@@ -1,0 +1,72 @@
+name: GSCM-05 activation preflight
+on:
+  push:
+    branches: [Test]
+    paths:
+      - '.github/workflows/gscm-activation-preflight.yml'
+      - 'scripts/gscm-*.cjs'
+      - 'scripts/check-gscm-ecosystem.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  holdout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        country: [AND, ROU, CAN, NGA, ENG]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check real first season with alternate seed, prudent policy
+        run: node --max-old-space-size=6144 scripts/check-gscm-ecosystem.mjs ${{ matrix.country }} 73 prudent 1 evidence/gscm/holdout.json
+      - name: Validate report coverage and surface first-season playability
+        run: |
+          node - <<'NODE'
+          const assert = require('node:assert/strict');
+          const r = require('./evidence/gscm/holdout.json');
+          assert.equal(r.version, 'GSCM-03');
+          assert.equal(r.country, '${{ matrix.country }}');
+          assert.equal(r.seed, 73);
+          assert.equal(r.policy, 'prudent');
+          assert.equal(r.years, 1);
+          assert.equal(r.status, 'PASS');
+          assert.equal(r.rows.length, 1);
+          assert.deepEqual(r.opening.baseline, r.opening.candidate);
+          const row = r.rows[0];
+          assert.equal(row.season, 1);
+          for (const arm of ['baseline','candidate']) {
+            const x = row[arm];
+            assert.equal(x.country, r.country);
+            assert.equal(x.seed, r.seed);
+            assert.equal(x.phase, 'completed-season');
+            for (const key of ['cash','low','peakArrears','aiDebt','peakAIDebt','buys','projects','refused','spent','leagueMatches']) {
+              assert.ok(Number.isFinite(x[key]) && x[key] >= 0, arm + ':' + key);
+            }
+            assert.equal(x.negativeCount, 0);
+            assert.ok(x.leagueMatches > 0);
+            assert.ok(x.roster >= 18);
+          }
+          // No invented minimum purchase quota or mandatory reserve lock.
+          // Fewer affordable actions are evidence for owner review, not an
+          // automatic money injection. Ledger/roundtrip checked by the runner.
+          const a = row.baseline, b = row.candidate;
+          console.log(JSON.stringify({country:r.country,seed:r.seed,
+            openingCash:r.opening.candidate.cash,
+            baseline:{cash:a.cash,low:a.low,buys:a.buys,projects:a.projects,refused:a.refused,peakArrears:a.peakArrears,peakAIDebt:a.peakAIDebt},
+            candidate:{cash:b.cash,low:b.low,buys:b.buys,projects:b.projects,refused:b.refused,peakArrears:b.peakArrears,peakAIDebt:b.peakAIDebt},
+            review: b.buys<a.buys || b.projects<a.projects || b.peakArrears>0 || b.peakAIDebt>0,
+            activation:'HOLD: runtime versioning and transaction-path compatibility are separate gates'}));
+          NODE
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gscm05-${{ matrix.country }}
+          path: evidence/gscm/holdout.json
+          if-no-files-found: warn

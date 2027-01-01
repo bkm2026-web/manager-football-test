@@ -1,0 +1,12 @@
+HOST ['U20 squad', 'League', 'History']
+PASS en: 18 players, all three pages, eight themes and no write on navigation
+PASS en: change rotation commits once
+PASS en: individual youth plan commits once
+SCROLL {'left': 154, 'top': 92.53125, 'right': 716, 'bottom': 278, 'width': 562, 'height': 185.46875, 'viewportWidth': 732, 'viewportHeight': 292, 'overflowX': 0, 'overflowY': 643}
+PASS en: last youth row reachable in fixed scroll body
+HOST ['Lot U20', 'Campionat', 'Istoric']
+PASS ro: 18 players, all three pages, eight themes and no write on navigation
+PASS ro: change rotation commits once
+PASS ro: individual youth plan commits once
+SCROLL {'left': 527.90625, 'top': 111.296875, 'right': 1330.6875, 'bottom': 750, 'width': 802.78125, 'height': 638.703125, 'viewportWidth': 1366, 'viewportHeight': 768, 'overflowX': 0, 'overflowY': 322}
+PASS ro: last youth row reachable in fixed scroll body

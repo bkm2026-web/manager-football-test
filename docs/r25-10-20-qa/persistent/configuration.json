@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "candidate": "team-gk-refined",
+  "jobs": [
+    [
+      "AND",
+      20004,
+      1,
+      "baseline",
+      0
+    ],
+    [
+      "AND",
+      20004,
+      1,
+      "team-gk-refined",
+      0
+    ],
+    [
+      "ROU",
+      20004,
+      1,
+      "baseline",
+      0
+    ],
+    [
+      "ROU",
+      20004,
+      1,
+      "team-gk-refined",
+      0
+    ],
+    [
+      "ENG",
+      20004,
+      1,
+      "baseline",
+      0
+    ],
+    [
+      "ENG",
+      20004,
+      1,
+      "team-gk-refined",
+      0
+    ],
+    [
+      "GER",
+      20004,
+      1,
+      "baseline",
+      0
+    ],
+    [
+      "GER",
+      20004,
+      1,
+      "team-gk-refined",
+      0
+    ],
+    [
+      "GIB",
+      20004,
+      1,
+      "baseline",
+      0
+    ],
+    [
+      "GIB",
+      20004,
+      1,
+      "team-gk-refined",
+      0
+    ],
+    [
+      "ROU",
+      20004,
+      1,
+      "baseline",
+      1
+    ],
+    [
+      "ROU",
+      20004,
+      1,
+      "team-gk-refined",
+      1
+    ],
+    [
+      "GIB",
+      20004,
+      1,
+      "baseline",
+      1
+    ],
+    [
+      "GIB",
+      20004,
+      1,
+      "team-gk-refined",
+      1
+    ]
+  ],
+  "seasons": 14,
+  "matches": 2952,
+  "youthMatches": 2952,
+  "cupMatches": 79,
+  "careers": 14,
+  "restorations": 28,
+  "openingHashesEqual": true
+}

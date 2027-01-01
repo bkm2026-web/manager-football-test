@@ -1,0 +1,14 @@
+// Usage: node scripts/check-r25-10-30-career.cjs COUNTRY SEED strong|weak YEARS OUTDIR
+// Strengthened fixtures are QA only, not a balance sample.
+const C=require('../js/r23-career.js');const M=require('../js/r23-match.js');const Z=require('../js/r24-save-codec.js');const assert=require('node:assert/strict');
+const out=require('node:path').resolve(process.argv[6]||'/tmp/mfw130');require('fs').mkdirSync(out,{recursive:true});
+let s=C.createCurrent({country:process.argv[2]||'AND',seed:+process.argv[3]||42,manager:'QA',name:'Governance QA',color:'#15803d'});const strong=process.argv[4]!=='weak';if(strong){for(const p of C.user(s).players){for(const k of ['pace','pass','defend','finish','save','stamina'])p[k]=90;s.squad.players[p.id].potential=95;}}C.validate(s);
+function go(type,more={}){try{s=C.commandCurrent(s,{type,...more});return s;}catch(e){console.error({type,more,year:C.seasonNumber(s),round:s.round,phase:s.phase,cup:s.world?.current?.kind,cupStatus:s.world?.current?.status,day:C.calendarClock(s),next:C.worldNavigation(s).next});require('fs').writeFileSync(out+'/failure.json',C.pack(s));throw e;}}
+function finishCup(){while(s.world.current&&s.world.current.status!=='complete'){let c=s.world.current;if(c.status==='ready')go('cup-kickoff',{mode:'full'});else if(c.status==='live')go('cup-advance',{mode:'full'});else go('cup-next');}}
+for(let y=1;y<=+(process.argv[5]||2);y++){
+ if(s.world?.current?.kind==='national-super'){const c=s.world.current;const raw=C.pack(s);assert.throws(()=>C.commandCurrent(s,{type:'kickoff',mode:'full'}),/cupActive/);assert.equal(C.calendarClock(s).seasonDay,1);go('cup-kickoff',{mode:'live'});assert.equal(s.world.current.match.unifiedMatchVersion,1);s=C.unpack(Z.expand(Z.compress(C.pack(s))));finishCup();assert.equal(s.world.current,null);console.log('played super',c.teams.map(t=>t.id),C.calendarClock(s),s.world.history.at(-1).winner);}
+ while(s.phase!=='complete'){if(s.phase==='ready'){if(C.fixture(s))go('kickoff',{mode:'full'});else go('bye');}else go('next');}
+ console.log('league',y,s.country,s.tier,C.summary(s).rank,C.calendarClock(s));
+ let count=0;while(C.worldNavigation(s).next.length){const kind=C.worldNavigation(s).next[0];go('cup-open',{kind});console.log('draw',kind,s.world.current.teams.map(t=>[t.id,t.rank,t.qualification]));finishCup();console.log('winner',kind,s.world.current.rounds.at(-1)[0].winner,C.worldNavigation(s).next);if(++count>5)throw Error('loop');}
+ const prior=C.competitionLeague(s,s.country,y,1);const expected=prior?.rows;console.log('berths',C.domesticBerths(s));go('season');assert.deepEqual(C.competitionLeague(s,s.country,y,1).rows,expected);console.log('rollover',C.calendarClock(s),C.superParticipants(s),s.world.current?.kind,s.world.history.at(-1).kind);assert.equal(C.pack(C.unpack(Z.expand(Z.compress(C.pack(s))))),C.pack(s));require('fs').writeFileSync(`${out}/${s.country}-${strong?'strong':'weak'}-${y}.json`,C.pack(s));
+}

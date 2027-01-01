@@ -1,0 +1,4785 @@
+{
+  "status": "PASS",
+  "checks": [
+    "ro 732x292: 8 themes, all four main buttons + help reachable, no command/board scroll, 3 slots unchanged",
+    "ro 732: simulation, help, assistant, preparation and starting XI accessible; no write",
+    "ro 732: cancel confirmation is read-only, semiautomatic full match equals authoritative command",
+    "en 732x292: 8 themes, all four main buttons + help reachable, no command/board scroll, 3 slots unchanged",
+    "en 732: simulation, help, assistant, preparation and starting XI accessible; no write",
+    "en 732: cancel confirmation is read-only, semiautomatic full match equals authoritative command",
+    "ro 844x390: 8 themes, all four main buttons + help reachable, no command/board scroll, 3 slots unchanged",
+    "ro 844: simulation, help, assistant, preparation and starting XI accessible; no write",
+    "ro 844: cancel confirmation is read-only, semiautomatic full match equals authoritative command",
+    "en 1024x600: 8 themes, all four main buttons + help reachable, no command/board scroll, 3 slots unchanged",
+    "en 1024: simulation, help, assistant, preparation and starting XI accessible; no write",
+    "en 1024: cancel confirmation is read-only, semiautomatic full match equals authoritative command",
+    "ro 1366x768: 8 themes, all four main buttons + help reachable, no command/board scroll, 3 slots unchanged",
+    "ro 1366: simulation, help, assistant, preparation and starting XI accessible; no write",
+    "ro 1366: cancel confirmation is read-only, semiautomatic full match equals authoritative command",
+    "en 1920x1080: 8 themes, all four main buttons + help reachable, no command/board scroll, 3 slots unchanged",
+    "en 1920: simulation, help, assistant, preparation and starting XI accessible; no write",
+    "en 1920: cancel confirmation is read-only, semiautomatic full match equals authoritative command",
+    "kickoff live auto: play equals authoritative command",
+    "kickoff live manual: highlights equals authoritative command",
+    "start None auto: half equals authoritative command",
+    "cup-kickoff full auto: full equals authoritative command",
+    "cup-kickoff period auto: half equals authoritative command"
+  ],
+  "geometry": [
+    {
+      "language": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "classic",
+      "controls": {
+        "left": 417.25,
+        "top": 68.921875,
+        "right": 713.984375,
+        "bottom": 276,
+        "width": 296.734375,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 68.921875,
+        "right": 405.25,
+        "bottom": 276,
+        "width": 341.25,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 417.25,
+          "top": 115.953125,
+          "right": 540.609375,
+          "bottom": 169.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 545.609375,
+          "top": 115.953125,
+          "right": 668.984375,
+          "bottom": 169.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 417.25,
+          "top": 174.953125,
+          "right": 540.609375,
+          "bottom": 228.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 545.609375,
+          "top": 174.953125,
+          "right": 668.984375,
+          "bottom": 228.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 673.984375,
+          "top": 150.453125,
+          "right": 713.984375,
+          "bottom": 194.453125,
+          "width": 40,
+          "height": 44,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "modern",
+      "controls": {
+        "left": 417.25,
+        "top": 68.921875,
+        "right": 713.984375,
+        "bottom": 276,
+        "width": 296.734375,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 68.921875,
+        "right": 405.25,
+        "bottom": 276,
+        "width": 341.25,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 417.25,
+          "top": 115.953125,
+          "right": 540.609375,
+          "bottom": 169.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 545.609375,
+          "top": 115.953125,
+          "right": 668.984375,
+          "bottom": 169.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 417.25,
+          "top": 174.953125,
+          "right": 540.609375,
+          "bottom": 228.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 545.609375,
+          "top": 174.953125,
+          "right": 668.984375,
+          "bottom": 228.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 673.984375,
+          "top": 150.453125,
+          "right": 713.984375,
+          "bottom": 194.453125,
+          "width": 40,
+          "height": 44,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "mobile",
+      "controls": {
+        "left": 417.25,
+        "top": 68.921875,
+        "right": 713.984375,
+        "bottom": 276,
+        "width": 296.734375,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 68.921875,
+        "right": 405.25,
+        "bottom": 276,
+        "width": 341.25,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 417.25,
+          "top": 115.953125,
+          "right": 540.609375,
+          "bottom": 169.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 545.609375,
+          "top": 115.953125,
+          "right": 668.984375,
+          "bottom": 169.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 417.25,
+          "top": 174.953125,
+          "right": 540.609375,
+          "bottom": 228.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 545.609375,
+          "top": 174.953125,
+          "right": 668.984375,
+          "bottom": 228.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 673.984375,
+          "top": 150.453125,
+          "right": 713.984375,
+          "bottom": 194.453125,
+          "width": 40,
+          "height": 44,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "elite",
+      "controls": {
+        "left": 417.25,
+        "top": 68.921875,
+        "right": 713.984375,
+        "bottom": 276,
+        "width": 296.734375,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 68.921875,
+        "right": 405.25,
+        "bottom": 276,
+        "width": 341.25,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 417.25,
+          "top": 115.953125,
+          "right": 540.609375,
+          "bottom": 169.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 545.609375,
+          "top": 115.953125,
+          "right": 668.984375,
+          "bottom": 169.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 417.25,
+          "top": 174.953125,
+          "right": 540.609375,
+          "bottom": 228.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 545.609375,
+          "top": 174.953125,
+          "right": 668.984375,
+          "bottom": 228.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 673.984375,
+          "top": 150.453125,
+          "right": 713.984375,
+          "bottom": 194.453125,
+          "width": 40,
+          "height": 44,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "minimal",
+      "controls": {
+        "left": 417.25,
+        "top": 68.921875,
+        "right": 713.984375,
+        "bottom": 276,
+        "width": 296.734375,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 68.921875,
+        "right": 405.25,
+        "bottom": 276,
+        "width": 341.25,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 417.25,
+          "top": 115.953125,
+          "right": 540.609375,
+          "bottom": 169.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 545.609375,
+          "top": 115.953125,
+          "right": 668.984375,
+          "bottom": 169.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 417.25,
+          "top": 174.953125,
+          "right": 540.609375,
+          "bottom": 228.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 545.609375,
+          "top": 174.953125,
+          "right": 668.984375,
+          "bottom": 228.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 673.984375,
+          "top": 150.453125,
+          "right": 713.984375,
+          "bottom": 194.453125,
+          "width": 40,
+          "height": 44,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "retro",
+      "controls": {
+        "left": 417.25,
+        "top": 69.5625,
+        "right": 713.984375,
+        "bottom": 276,
+        "width": 296.734375,
+        "height": 206.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 69.5625,
+        "right": 405.25,
+        "bottom": 276,
+        "width": 341.25,
+        "height": 206.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 417.25,
+          "top": 116.28125,
+          "right": 540.609375,
+          "bottom": 170.28125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 545.609375,
+          "top": 116.28125,
+          "right": 668.984375,
+          "bottom": 170.28125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 417.25,
+          "top": 175.28125,
+          "right": 540.609375,
+          "bottom": 229.28125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 545.609375,
+          "top": 175.28125,
+          "right": 668.984375,
+          "bottom": 229.28125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 673.984375,
+          "top": 150.78125,
+          "right": 713.984375,
+          "bottom": 194.78125,
+          "width": 40,
+          "height": 44,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "stadium",
+      "controls": {
+        "left": 417.25,
+        "top": 68.921875,
+        "right": 713.984375,
+        "bottom": 276,
+        "width": 296.734375,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 68.921875,
+        "right": 405.25,
+        "bottom": 276,
+        "width": 341.25,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 417.25,
+          "top": 115.953125,
+          "right": 540.609375,
+          "bottom": 169.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 545.609375,
+          "top": 115.953125,
+          "right": 668.984375,
+          "bottom": 169.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 417.25,
+          "top": 174.953125,
+          "right": 540.609375,
+          "bottom": 228.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 545.609375,
+          "top": 174.953125,
+          "right": 668.984375,
+          "bottom": 228.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 673.984375,
+          "top": 150.453125,
+          "right": 713.984375,
+          "bottom": 194.453125,
+          "width": 40,
+          "height": 44,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "compact",
+      "controls": {
+        "left": 417.25,
+        "top": 69.234375,
+        "right": 713.984375,
+        "bottom": 276,
+        "width": 296.734375,
+        "height": 206.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 69.234375,
+        "right": 405.25,
+        "bottom": 276,
+        "width": 341.25,
+        "height": 206.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 417.25,
+          "top": 116.109375,
+          "right": 540.609375,
+          "bottom": 170.109375,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 545.609375,
+          "top": 116.109375,
+          "right": 668.984375,
+          "bottom": 170.109375,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 417.25,
+          "top": 175.109375,
+          "right": 540.609375,
+          "bottom": 229.109375,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 545.609375,
+          "top": 175.109375,
+          "right": 668.984375,
+          "bottom": 229.109375,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 673.984375,
+          "top": 150.609375,
+          "right": 713.984375,
+          "bottom": 194.609375,
+          "width": 40,
+          "height": 44,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "classic",
+      "controls": {
+        "left": 417.25,
+        "top": 68.921875,
+        "right": 713.984375,
+        "bottom": 276,
+        "width": 296.734375,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 68.921875,
+        "right": 405.25,
+        "bottom": 276,
+        "width": 341.25,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 417.25,
+          "top": 115.953125,
+          "right": 540.609375,
+          "bottom": 169.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 545.609375,
+          "top": 115.953125,
+          "right": 668.984375,
+          "bottom": 169.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 417.25,
+          "top": 174.953125,
+          "right": 540.609375,
+          "bottom": 228.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 545.609375,
+          "top": 174.953125,
+          "right": 668.984375,
+          "bottom": 228.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 673.984375,
+          "top": 150.453125,
+          "right": 713.984375,
+          "bottom": 194.453125,
+          "width": 40,
+          "height": 44,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "modern",
+      "controls": {
+        "left": 417.25,
+        "top": 68.921875,
+        "right": 713.984375,
+        "bottom": 276,
+        "width": 296.734375,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 68.921875,
+        "right": 405.25,
+        "bottom": 276,
+        "width": 341.25,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 417.25,
+          "top": 115.953125,
+          "right": 540.609375,
+          "bottom": 169.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 545.609375,
+          "top": 115.953125,
+          "right": 668.984375,
+          "bottom": 169.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 417.25,
+          "top": 174.953125,
+          "right": 540.609375,
+          "bottom": 228.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 545.609375,
+          "top": 174.953125,
+          "right": 668.984375,
+          "bottom": 228.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 673.984375,
+          "top": 150.453125,
+          "right": 713.984375,
+          "bottom": 194.453125,
+          "width": 40,
+          "height": 44,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "mobile",
+      "controls": {
+        "left": 417.25,
+        "top": 68.921875,
+        "right": 713.984375,
+        "bottom": 276,
+        "width": 296.734375,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 68.921875,
+        "right": 405.25,
+        "bottom": 276,
+        "width": 341.25,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 417.25,
+          "top": 115.953125,
+          "right": 540.609375,
+          "bottom": 169.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 545.609375,
+          "top": 115.953125,
+          "right": 668.984375,
+          "bottom": 169.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 417.25,
+          "top": 174.953125,
+          "right": 540.609375,
+          "bottom": 228.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 545.609375,
+          "top": 174.953125,
+          "right": 668.984375,
+          "bottom": 228.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 673.984375,
+          "top": 150.453125,
+          "right": 713.984375,
+          "bottom": 194.453125,
+          "width": 40,
+          "height": 44,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "elite",
+      "controls": {
+        "left": 417.25,
+        "top": 68.921875,
+        "right": 713.984375,
+        "bottom": 276,
+        "width": 296.734375,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 68.921875,
+        "right": 405.25,
+        "bottom": 276,
+        "width": 341.25,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 417.25,
+          "top": 115.953125,
+          "right": 540.609375,
+          "bottom": 169.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 545.609375,
+          "top": 115.953125,
+          "right": 668.984375,
+          "bottom": 169.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 417.25,
+          "top": 174.953125,
+          "right": 540.609375,
+          "bottom": 228.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 545.609375,
+          "top": 174.953125,
+          "right": 668.984375,
+          "bottom": 228.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 673.984375,
+          "top": 150.453125,
+          "right": 713.984375,
+          "bottom": 194.453125,
+          "width": 40,
+          "height": 44,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "minimal",
+      "controls": {
+        "left": 417.25,
+        "top": 68.921875,
+        "right": 713.984375,
+        "bottom": 276,
+        "width": 296.734375,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 68.921875,
+        "right": 405.25,
+        "bottom": 276,
+        "width": 341.25,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 417.25,
+          "top": 115.953125,
+          "right": 540.609375,
+          "bottom": 169.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 545.609375,
+          "top": 115.953125,
+          "right": 668.984375,
+          "bottom": 169.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 417.25,
+          "top": 174.953125,
+          "right": 540.609375,
+          "bottom": 228.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 545.609375,
+          "top": 174.953125,
+          "right": 668.984375,
+          "bottom": 228.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 673.984375,
+          "top": 150.453125,
+          "right": 713.984375,
+          "bottom": 194.453125,
+          "width": 40,
+          "height": 44,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "retro",
+      "controls": {
+        "left": 417.25,
+        "top": 69.5625,
+        "right": 713.984375,
+        "bottom": 276,
+        "width": 296.734375,
+        "height": 206.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 69.5625,
+        "right": 405.25,
+        "bottom": 276,
+        "width": 341.25,
+        "height": 206.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 417.25,
+          "top": 113.390625,
+          "right": 540.609375,
+          "bottom": 167.390625,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 545.609375,
+          "top": 113.390625,
+          "right": 668.984375,
+          "bottom": 167.390625,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 417.25,
+          "top": 172.390625,
+          "right": 540.609375,
+          "bottom": 232.171875,
+          "width": 123.359375,
+          "height": 59.78125,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 545.609375,
+          "top": 172.390625,
+          "right": 668.984375,
+          "bottom": 232.171875,
+          "width": 123.375,
+          "height": 59.78125,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 673.984375,
+          "top": 150.78125,
+          "right": 713.984375,
+          "bottom": 194.78125,
+          "width": 40,
+          "height": 44,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "stadium",
+      "controls": {
+        "left": 417.25,
+        "top": 68.921875,
+        "right": 713.984375,
+        "bottom": 276,
+        "width": 296.734375,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 68.921875,
+        "right": 405.25,
+        "bottom": 276,
+        "width": 341.25,
+        "height": 207.078125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 417.25,
+          "top": 115.953125,
+          "right": 540.609375,
+          "bottom": 169.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 545.609375,
+          "top": 115.953125,
+          "right": 668.984375,
+          "bottom": 169.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 417.25,
+          "top": 174.953125,
+          "right": 540.609375,
+          "bottom": 228.953125,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 545.609375,
+          "top": 174.953125,
+          "right": 668.984375,
+          "bottom": 228.953125,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 673.984375,
+          "top": 150.453125,
+          "right": 713.984375,
+          "bottom": 194.453125,
+          "width": 40,
+          "height": 44,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "theme": "compact",
+      "controls": {
+        "left": 417.25,
+        "top": 69.234375,
+        "right": 713.984375,
+        "bottom": 276,
+        "width": 296.734375,
+        "height": 206.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 69.234375,
+        "right": 405.25,
+        "bottom": 276,
+        "width": 341.25,
+        "height": 206.765625,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 417.25,
+          "top": 116.109375,
+          "right": 540.609375,
+          "bottom": 170.109375,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 545.609375,
+          "top": 116.109375,
+          "right": 668.984375,
+          "bottom": 170.109375,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 417.25,
+          "top": 175.109375,
+          "right": 540.609375,
+          "bottom": 229.109375,
+          "width": 123.359375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 545.609375,
+          "top": 175.109375,
+          "right": 668.984375,
+          "bottom": 229.109375,
+          "width": 123.375,
+          "height": 54,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 673.984375,
+          "top": 150.609375,
+          "right": 713.984375,
+          "bottom": 194.609375,
+          "width": 40,
+          "height": 44,
+          "viewportWidth": 732,
+          "viewportHeight": 292,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "classic",
+      "controls": {
+        "left": 477.15625,
+        "top": 68.921875,
+        "right": 825.984375,
+        "bottom": 374,
+        "width": 348.828125,
+        "height": 305.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 68.921875,
+        "right": 465.15625,
+        "bottom": 374,
+        "width": 401.15625,
+        "height": 305.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 477.15625,
+          "top": 124.453125,
+          "right": 825.984375,
+          "bottom": 168.453125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 477.15625,
+          "top": 174.453125,
+          "right": 825.984375,
+          "bottom": 218.453125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 477.15625,
+          "top": 224.453125,
+          "right": 825.984375,
+          "bottom": 268.453125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 477.15625,
+          "top": 274.453125,
+          "right": 775.984375,
+          "bottom": 318.453125,
+          "width": 298.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 781.984375,
+          "top": 274.453125,
+          "right": 825.984375,
+          "bottom": 318.453125,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "modern",
+      "controls": {
+        "left": 477.15625,
+        "top": 68.921875,
+        "right": 825.984375,
+        "bottom": 374,
+        "width": 348.828125,
+        "height": 305.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 68.921875,
+        "right": 465.15625,
+        "bottom": 374,
+        "width": 401.15625,
+        "height": 305.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 477.15625,
+          "top": 124.453125,
+          "right": 825.984375,
+          "bottom": 168.453125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 477.15625,
+          "top": 174.453125,
+          "right": 825.984375,
+          "bottom": 218.453125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 477.15625,
+          "top": 224.453125,
+          "right": 825.984375,
+          "bottom": 268.453125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 477.15625,
+          "top": 274.453125,
+          "right": 775.984375,
+          "bottom": 318.453125,
+          "width": 298.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 781.984375,
+          "top": 274.453125,
+          "right": 825.984375,
+          "bottom": 318.453125,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "mobile",
+      "controls": {
+        "left": 477.15625,
+        "top": 68.921875,
+        "right": 825.984375,
+        "bottom": 374,
+        "width": 348.828125,
+        "height": 305.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 68.921875,
+        "right": 465.15625,
+        "bottom": 374,
+        "width": 401.15625,
+        "height": 305.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 477.15625,
+          "top": 124.453125,
+          "right": 825.984375,
+          "bottom": 168.453125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 477.15625,
+          "top": 174.453125,
+          "right": 825.984375,
+          "bottom": 218.453125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 477.15625,
+          "top": 224.453125,
+          "right": 825.984375,
+          "bottom": 268.453125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 477.15625,
+          "top": 274.453125,
+          "right": 775.984375,
+          "bottom": 318.453125,
+          "width": 298.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 781.984375,
+          "top": 274.453125,
+          "right": 825.984375,
+          "bottom": 318.453125,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "elite",
+      "controls": {
+        "left": 477.15625,
+        "top": 68.921875,
+        "right": 825.984375,
+        "bottom": 374,
+        "width": 348.828125,
+        "height": 305.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 68.921875,
+        "right": 465.15625,
+        "bottom": 374,
+        "width": 401.15625,
+        "height": 305.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 477.15625,
+          "top": 124.453125,
+          "right": 825.984375,
+          "bottom": 168.453125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 477.15625,
+          "top": 174.453125,
+          "right": 825.984375,
+          "bottom": 218.453125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 477.15625,
+          "top": 224.453125,
+          "right": 825.984375,
+          "bottom": 268.453125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 477.15625,
+          "top": 274.453125,
+          "right": 775.984375,
+          "bottom": 318.453125,
+          "width": 298.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 781.984375,
+          "top": 274.453125,
+          "right": 825.984375,
+          "bottom": 318.453125,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "minimal",
+      "controls": {
+        "left": 477.15625,
+        "top": 68.921875,
+        "right": 825.984375,
+        "bottom": 374,
+        "width": 348.828125,
+        "height": 305.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 68.921875,
+        "right": 465.15625,
+        "bottom": 374,
+        "width": 401.15625,
+        "height": 305.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 477.15625,
+          "top": 124.453125,
+          "right": 825.984375,
+          "bottom": 168.453125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 477.15625,
+          "top": 174.453125,
+          "right": 825.984375,
+          "bottom": 218.453125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 477.15625,
+          "top": 224.453125,
+          "right": 825.984375,
+          "bottom": 268.453125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 477.15625,
+          "top": 274.453125,
+          "right": 775.984375,
+          "bottom": 318.453125,
+          "width": 298.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 781.984375,
+          "top": 274.453125,
+          "right": 825.984375,
+          "bottom": 318.453125,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "retro",
+      "controls": {
+        "left": 477.15625,
+        "top": 69.5625,
+        "right": 825.984375,
+        "bottom": 374,
+        "width": 348.828125,
+        "height": 304.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 69.5625,
+        "right": 465.15625,
+        "bottom": 374,
+        "width": 401.15625,
+        "height": 304.4375,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 477.15625,
+          "top": 124.78125,
+          "right": 825.984375,
+          "bottom": 168.78125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 477.15625,
+          "top": 174.78125,
+          "right": 825.984375,
+          "bottom": 218.78125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 477.15625,
+          "top": 224.78125,
+          "right": 825.984375,
+          "bottom": 268.78125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 477.15625,
+          "top": 274.78125,
+          "right": 775.984375,
+          "bottom": 318.78125,
+          "width": 298.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 781.984375,
+          "top": 274.78125,
+          "right": 825.984375,
+          "bottom": 318.78125,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "stadium",
+      "controls": {
+        "left": 477.15625,
+        "top": 68.921875,
+        "right": 825.984375,
+        "bottom": 374,
+        "width": 348.828125,
+        "height": 305.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 68.921875,
+        "right": 465.15625,
+        "bottom": 374,
+        "width": 401.15625,
+        "height": 305.078125,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 477.15625,
+          "top": 124.453125,
+          "right": 825.984375,
+          "bottom": 168.453125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 477.15625,
+          "top": 174.453125,
+          "right": 825.984375,
+          "bottom": 218.453125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 477.15625,
+          "top": 224.453125,
+          "right": 825.984375,
+          "bottom": 268.453125,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 477.15625,
+          "top": 274.453125,
+          "right": 775.984375,
+          "bottom": 318.453125,
+          "width": 298.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 781.984375,
+          "top": 274.453125,
+          "right": 825.984375,
+          "bottom": 318.453125,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "compact",
+      "controls": {
+        "left": 477.15625,
+        "top": 69.234375,
+        "right": 825.984375,
+        "bottom": 374,
+        "width": 348.828125,
+        "height": 304.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 64,
+        "top": 69.234375,
+        "right": 465.15625,
+        "bottom": 374,
+        "width": 401.15625,
+        "height": 304.765625,
+        "viewportWidth": 844,
+        "viewportHeight": 390,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 477.15625,
+          "top": 124.609375,
+          "right": 825.984375,
+          "bottom": 168.609375,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 477.15625,
+          "top": 174.609375,
+          "right": 825.984375,
+          "bottom": 218.609375,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 477.15625,
+          "top": 224.609375,
+          "right": 825.984375,
+          "bottom": 268.609375,
+          "width": 348.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 477.15625,
+          "top": 274.609375,
+          "right": 775.984375,
+          "bottom": 318.609375,
+          "width": 298.828125,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 781.984375,
+          "top": 274.609375,
+          "right": 825.984375,
+          "bottom": 318.609375,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 844,
+          "viewportHeight": 390,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1024,
+        600
+      ],
+      "theme": "classic",
+      "controls": {
+        "left": 615.359375,
+        "top": 88,
+        "right": 993.515625,
+        "bottom": 580,
+        "width": 378.15625,
+        "height": 492,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 168.46875,
+        "top": 88,
+        "right": 603.359375,
+        "bottom": 580,
+        "width": 434.890625,
+        "height": 492,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 615.359375,
+          "top": 237,
+          "right": 993.515625,
+          "bottom": 281,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 615.359375,
+          "top": 287,
+          "right": 993.515625,
+          "bottom": 331,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 615.359375,
+          "top": 337,
+          "right": 993.515625,
+          "bottom": 381,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 615.359375,
+          "top": 387,
+          "right": 943.515625,
+          "bottom": 431,
+          "width": 328.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 949.515625,
+          "top": 387,
+          "right": 993.515625,
+          "bottom": 431,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1024,
+        600
+      ],
+      "theme": "modern",
+      "controls": {
+        "left": 615.359375,
+        "top": 88,
+        "right": 993.515625,
+        "bottom": 580,
+        "width": 378.15625,
+        "height": 492,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 168.46875,
+        "top": 88,
+        "right": 603.359375,
+        "bottom": 580,
+        "width": 434.890625,
+        "height": 492,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 615.359375,
+          "top": 237,
+          "right": 993.515625,
+          "bottom": 281,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 615.359375,
+          "top": 287,
+          "right": 993.515625,
+          "bottom": 331,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 615.359375,
+          "top": 337,
+          "right": 993.515625,
+          "bottom": 381,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 615.359375,
+          "top": 387,
+          "right": 943.515625,
+          "bottom": 431,
+          "width": 328.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 949.515625,
+          "top": 387,
+          "right": 993.515625,
+          "bottom": 431,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1024,
+        600
+      ],
+      "theme": "mobile",
+      "controls": {
+        "left": 615.359375,
+        "top": 88,
+        "right": 993.515625,
+        "bottom": 580,
+        "width": 378.15625,
+        "height": 492,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 168.46875,
+        "top": 88,
+        "right": 603.359375,
+        "bottom": 580,
+        "width": 434.890625,
+        "height": 492,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 615.359375,
+          "top": 237,
+          "right": 993.515625,
+          "bottom": 281,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 615.359375,
+          "top": 287,
+          "right": 993.515625,
+          "bottom": 331,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 615.359375,
+          "top": 337,
+          "right": 993.515625,
+          "bottom": 381,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 615.359375,
+          "top": 387,
+          "right": 943.515625,
+          "bottom": 431,
+          "width": 328.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 949.515625,
+          "top": 387,
+          "right": 993.515625,
+          "bottom": 431,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1024,
+        600
+      ],
+      "theme": "elite",
+      "controls": {
+        "left": 615.359375,
+        "top": 88,
+        "right": 993.515625,
+        "bottom": 580,
+        "width": 378.15625,
+        "height": 492,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 168.46875,
+        "top": 88,
+        "right": 603.359375,
+        "bottom": 580,
+        "width": 434.890625,
+        "height": 492,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 615.359375,
+          "top": 237,
+          "right": 993.515625,
+          "bottom": 281,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 615.359375,
+          "top": 287,
+          "right": 993.515625,
+          "bottom": 331,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 615.359375,
+          "top": 337,
+          "right": 993.515625,
+          "bottom": 381,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 615.359375,
+          "top": 387,
+          "right": 943.515625,
+          "bottom": 431,
+          "width": 328.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 949.515625,
+          "top": 387,
+          "right": 993.515625,
+          "bottom": 431,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1024,
+        600
+      ],
+      "theme": "minimal",
+      "controls": {
+        "left": 615.359375,
+        "top": 88,
+        "right": 993.515625,
+        "bottom": 580,
+        "width": 378.15625,
+        "height": 492,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 168.46875,
+        "top": 88,
+        "right": 603.359375,
+        "bottom": 580,
+        "width": 434.890625,
+        "height": 492,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 615.359375,
+          "top": 237,
+          "right": 993.515625,
+          "bottom": 281,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 615.359375,
+          "top": 287,
+          "right": 993.515625,
+          "bottom": 331,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 615.359375,
+          "top": 337,
+          "right": 993.515625,
+          "bottom": 381,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 615.359375,
+          "top": 387,
+          "right": 943.515625,
+          "bottom": 431,
+          "width": 328.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 949.515625,
+          "top": 387,
+          "right": 993.515625,
+          "bottom": 431,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1024,
+        600
+      ],
+      "theme": "retro",
+      "controls": {
+        "left": 615.359375,
+        "top": 88,
+        "right": 993.515625,
+        "bottom": 580,
+        "width": 378.15625,
+        "height": 492,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 168.46875,
+        "top": 88,
+        "right": 603.359375,
+        "bottom": 580,
+        "width": 434.890625,
+        "height": 492,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 615.359375,
+          "top": 237,
+          "right": 993.515625,
+          "bottom": 281,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 615.359375,
+          "top": 287,
+          "right": 993.515625,
+          "bottom": 331,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 615.359375,
+          "top": 337,
+          "right": 993.515625,
+          "bottom": 381,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 615.359375,
+          "top": 387,
+          "right": 943.515625,
+          "bottom": 431,
+          "width": 328.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 949.515625,
+          "top": 387,
+          "right": 993.515625,
+          "bottom": 431,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1024,
+        600
+      ],
+      "theme": "stadium",
+      "controls": {
+        "left": 615.359375,
+        "top": 88,
+        "right": 993.515625,
+        "bottom": 580,
+        "width": 378.15625,
+        "height": 492,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 168.46875,
+        "top": 88,
+        "right": 603.359375,
+        "bottom": 580,
+        "width": 434.890625,
+        "height": 492,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 615.359375,
+          "top": 237,
+          "right": 993.515625,
+          "bottom": 281,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 615.359375,
+          "top": 287,
+          "right": 993.515625,
+          "bottom": 331,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 615.359375,
+          "top": 337,
+          "right": 993.515625,
+          "bottom": 381,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 615.359375,
+          "top": 387,
+          "right": 943.515625,
+          "bottom": 431,
+          "width": 328.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 949.515625,
+          "top": 387,
+          "right": 993.515625,
+          "bottom": 431,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1024,
+        600
+      ],
+      "theme": "compact",
+      "controls": {
+        "left": 615.359375,
+        "top": 88,
+        "right": 993.515625,
+        "bottom": 580,
+        "width": 378.15625,
+        "height": 492,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 168.46875,
+        "top": 88,
+        "right": 603.359375,
+        "bottom": 580,
+        "width": 434.890625,
+        "height": 492,
+        "viewportWidth": 1024,
+        "viewportHeight": 600,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 615.359375,
+          "top": 237,
+          "right": 993.515625,
+          "bottom": 281,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 615.359375,
+          "top": 287,
+          "right": 993.515625,
+          "bottom": 331,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 615.359375,
+          "top": 337,
+          "right": 993.515625,
+          "bottom": 381,
+          "width": 378.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 615.359375,
+          "top": 387,
+          "right": 943.515625,
+          "bottom": 431,
+          "width": 328.15625,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 949.515625,
+          "top": 387,
+          "right": 993.515625,
+          "bottom": 431,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1024,
+          "viewportHeight": 600,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "classic",
+      "controls": {
+        "left": 813.625,
+        "top": 88,
+        "right": 1328.671875,
+        "bottom": 748,
+        "width": 515.046875,
+        "height": 660,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 209.3125,
+        "top": 88,
+        "right": 801.625,
+        "bottom": 748,
+        "width": 592.3125,
+        "height": 660,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 813.625,
+          "top": 321,
+          "right": 1328.671875,
+          "bottom": 365,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 813.625,
+          "top": 371,
+          "right": 1328.671875,
+          "bottom": 415,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 813.625,
+          "top": 421,
+          "right": 1328.671875,
+          "bottom": 465,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 813.625,
+          "top": 471,
+          "right": 1278.671875,
+          "bottom": 515,
+          "width": 465.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 1284.671875,
+          "top": 471,
+          "right": 1328.671875,
+          "bottom": 515,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "modern",
+      "controls": {
+        "left": 813.625,
+        "top": 88,
+        "right": 1328.671875,
+        "bottom": 748,
+        "width": 515.046875,
+        "height": 660,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 209.3125,
+        "top": 88,
+        "right": 801.625,
+        "bottom": 748,
+        "width": 592.3125,
+        "height": 660,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 813.625,
+          "top": 321,
+          "right": 1328.671875,
+          "bottom": 365,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 813.625,
+          "top": 371,
+          "right": 1328.671875,
+          "bottom": 415,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 813.625,
+          "top": 421,
+          "right": 1328.671875,
+          "bottom": 465,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 813.625,
+          "top": 471,
+          "right": 1278.671875,
+          "bottom": 515,
+          "width": 465.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 1284.671875,
+          "top": 471,
+          "right": 1328.671875,
+          "bottom": 515,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "mobile",
+      "controls": {
+        "left": 813.625,
+        "top": 88,
+        "right": 1328.671875,
+        "bottom": 748,
+        "width": 515.046875,
+        "height": 660,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 209.3125,
+        "top": 88,
+        "right": 801.625,
+        "bottom": 748,
+        "width": 592.3125,
+        "height": 660,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 813.625,
+          "top": 321,
+          "right": 1328.671875,
+          "bottom": 365,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 813.625,
+          "top": 371,
+          "right": 1328.671875,
+          "bottom": 415,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 813.625,
+          "top": 421,
+          "right": 1328.671875,
+          "bottom": 465,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 813.625,
+          "top": 471,
+          "right": 1278.671875,
+          "bottom": 515,
+          "width": 465.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 1284.671875,
+          "top": 471,
+          "right": 1328.671875,
+          "bottom": 515,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "elite",
+      "controls": {
+        "left": 813.625,
+        "top": 88,
+        "right": 1328.671875,
+        "bottom": 748,
+        "width": 515.046875,
+        "height": 660,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 209.3125,
+        "top": 88,
+        "right": 801.625,
+        "bottom": 748,
+        "width": 592.3125,
+        "height": 660,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 813.625,
+          "top": 321,
+          "right": 1328.671875,
+          "bottom": 365,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 813.625,
+          "top": 371,
+          "right": 1328.671875,
+          "bottom": 415,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 813.625,
+          "top": 421,
+          "right": 1328.671875,
+          "bottom": 465,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 813.625,
+          "top": 471,
+          "right": 1278.671875,
+          "bottom": 515,
+          "width": 465.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 1284.671875,
+          "top": 471,
+          "right": 1328.671875,
+          "bottom": 515,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "minimal",
+      "controls": {
+        "left": 813.625,
+        "top": 88,
+        "right": 1328.671875,
+        "bottom": 748,
+        "width": 515.046875,
+        "height": 660,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 209.3125,
+        "top": 88,
+        "right": 801.625,
+        "bottom": 748,
+        "width": 592.3125,
+        "height": 660,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 813.625,
+          "top": 321,
+          "right": 1328.671875,
+          "bottom": 365,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 813.625,
+          "top": 371,
+          "right": 1328.671875,
+          "bottom": 415,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 813.625,
+          "top": 421,
+          "right": 1328.671875,
+          "bottom": 465,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 813.625,
+          "top": 471,
+          "right": 1278.671875,
+          "bottom": 515,
+          "width": 465.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 1284.671875,
+          "top": 471,
+          "right": 1328.671875,
+          "bottom": 515,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "retro",
+      "controls": {
+        "left": 813.625,
+        "top": 88,
+        "right": 1328.671875,
+        "bottom": 748,
+        "width": 515.046875,
+        "height": 660,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 209.3125,
+        "top": 88,
+        "right": 801.625,
+        "bottom": 748,
+        "width": 592.3125,
+        "height": 660,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 813.625,
+          "top": 321,
+          "right": 1328.671875,
+          "bottom": 365,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 813.625,
+          "top": 371,
+          "right": 1328.671875,
+          "bottom": 415,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 813.625,
+          "top": 421,
+          "right": 1328.671875,
+          "bottom": 465,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 813.625,
+          "top": 471,
+          "right": 1278.671875,
+          "bottom": 515,
+          "width": 465.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 1284.671875,
+          "top": 471,
+          "right": 1328.671875,
+          "bottom": 515,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "stadium",
+      "controls": {
+        "left": 813.625,
+        "top": 88,
+        "right": 1328.671875,
+        "bottom": 748,
+        "width": 515.046875,
+        "height": 660,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 209.3125,
+        "top": 88,
+        "right": 801.625,
+        "bottom": 748,
+        "width": 592.3125,
+        "height": 660,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 813.625,
+          "top": 321,
+          "right": 1328.671875,
+          "bottom": 365,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 813.625,
+          "top": 371,
+          "right": 1328.671875,
+          "bottom": 415,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 813.625,
+          "top": 421,
+          "right": 1328.671875,
+          "bottom": 465,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 813.625,
+          "top": 471,
+          "right": 1278.671875,
+          "bottom": 515,
+          "width": 465.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 1284.671875,
+          "top": 471,
+          "right": 1328.671875,
+          "bottom": 515,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "compact",
+      "controls": {
+        "left": 813.625,
+        "top": 88,
+        "right": 1328.671875,
+        "bottom": 748,
+        "width": 515.046875,
+        "height": 660,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 209.3125,
+        "top": 88,
+        "right": 801.625,
+        "bottom": 748,
+        "width": 592.3125,
+        "height": 660,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 813.625,
+          "top": 321,
+          "right": 1328.671875,
+          "bottom": 365,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 813.625,
+          "top": 371,
+          "right": 1328.671875,
+          "bottom": 415,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 813.625,
+          "top": 421,
+          "right": 1328.671875,
+          "bottom": 465,
+          "width": 515.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 813.625,
+          "top": 471,
+          "right": 1278.671875,
+          "bottom": 515,
+          "width": 465.046875,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 1284.671875,
+          "top": 471,
+          "right": 1328.671875,
+          "bottom": 515,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1366,
+          "viewportHeight": 768,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "theme": "classic",
+      "controls": {
+        "left": 1100,
+        "top": 88,
+        "right": 1740,
+        "bottom": 1060,
+        "width": 640,
+        "height": 972,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 352,
+        "top": 88,
+        "right": 1088,
+        "bottom": 1060,
+        "width": 736,
+        "height": 972,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 1100,
+          "top": 477,
+          "right": 1740,
+          "bottom": 521,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 1100,
+          "top": 527,
+          "right": 1740,
+          "bottom": 571,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 1100,
+          "top": 577,
+          "right": 1740,
+          "bottom": 621,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 1100,
+          "top": 627,
+          "right": 1690,
+          "bottom": 671,
+          "width": 590,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 1696,
+          "top": 627,
+          "right": 1740,
+          "bottom": 671,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "theme": "modern",
+      "controls": {
+        "left": 1100,
+        "top": 88,
+        "right": 1740,
+        "bottom": 1060,
+        "width": 640,
+        "height": 972,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 352,
+        "top": 88,
+        "right": 1088,
+        "bottom": 1060,
+        "width": 736,
+        "height": 972,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 1100,
+          "top": 477,
+          "right": 1740,
+          "bottom": 521,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 1100,
+          "top": 527,
+          "right": 1740,
+          "bottom": 571,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 1100,
+          "top": 577,
+          "right": 1740,
+          "bottom": 621,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 1100,
+          "top": 627,
+          "right": 1690,
+          "bottom": 671,
+          "width": 590,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 1696,
+          "top": 627,
+          "right": 1740,
+          "bottom": 671,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "theme": "mobile",
+      "controls": {
+        "left": 1100,
+        "top": 88,
+        "right": 1740,
+        "bottom": 1060,
+        "width": 640,
+        "height": 972,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 352,
+        "top": 88,
+        "right": 1088,
+        "bottom": 1060,
+        "width": 736,
+        "height": 972,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 1100,
+          "top": 477,
+          "right": 1740,
+          "bottom": 521,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 1100,
+          "top": 527,
+          "right": 1740,
+          "bottom": 571,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 1100,
+          "top": 577,
+          "right": 1740,
+          "bottom": 621,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 1100,
+          "top": 627,
+          "right": 1690,
+          "bottom": 671,
+          "width": 590,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 1696,
+          "top": 627,
+          "right": 1740,
+          "bottom": 671,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "theme": "elite",
+      "controls": {
+        "left": 1100,
+        "top": 88,
+        "right": 1740,
+        "bottom": 1060,
+        "width": 640,
+        "height": 972,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 352,
+        "top": 88,
+        "right": 1088,
+        "bottom": 1060,
+        "width": 736,
+        "height": 972,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 1100,
+          "top": 477,
+          "right": 1740,
+          "bottom": 521,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 1100,
+          "top": 527,
+          "right": 1740,
+          "bottom": 571,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 1100,
+          "top": 577,
+          "right": 1740,
+          "bottom": 621,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 1100,
+          "top": 627,
+          "right": 1690,
+          "bottom": 671,
+          "width": 590,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 1696,
+          "top": 627,
+          "right": 1740,
+          "bottom": 671,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "theme": "minimal",
+      "controls": {
+        "left": 1100,
+        "top": 88,
+        "right": 1740,
+        "bottom": 1060,
+        "width": 640,
+        "height": 972,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 352,
+        "top": 88,
+        "right": 1088,
+        "bottom": 1060,
+        "width": 736,
+        "height": 972,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 1100,
+          "top": 477,
+          "right": 1740,
+          "bottom": 521,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 1100,
+          "top": 527,
+          "right": 1740,
+          "bottom": 571,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 1100,
+          "top": 577,
+          "right": 1740,
+          "bottom": 621,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 1100,
+          "top": 627,
+          "right": 1690,
+          "bottom": 671,
+          "width": 590,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 1696,
+          "top": 627,
+          "right": 1740,
+          "bottom": 671,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "theme": "retro",
+      "controls": {
+        "left": 1100,
+        "top": 88,
+        "right": 1740,
+        "bottom": 1060,
+        "width": 640,
+        "height": 972,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 352,
+        "top": 88,
+        "right": 1088,
+        "bottom": 1060,
+        "width": 736,
+        "height": 972,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 1100,
+          "top": 477,
+          "right": 1740,
+          "bottom": 521,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 1100,
+          "top": 527,
+          "right": 1740,
+          "bottom": 571,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 1100,
+          "top": 577,
+          "right": 1740,
+          "bottom": 621,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 1100,
+          "top": 627,
+          "right": 1690,
+          "bottom": 671,
+          "width": 590,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 1696,
+          "top": 627,
+          "right": 1740,
+          "bottom": 671,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "theme": "stadium",
+      "controls": {
+        "left": 1100,
+        "top": 88,
+        "right": 1740,
+        "bottom": 1060,
+        "width": 640,
+        "height": 972,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 352,
+        "top": 88,
+        "right": 1088,
+        "bottom": 1060,
+        "width": 736,
+        "height": 972,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 1100,
+          "top": 477,
+          "right": 1740,
+          "bottom": 521,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 1100,
+          "top": 527,
+          "right": 1740,
+          "bottom": 571,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 1100,
+          "top": 577,
+          "right": 1740,
+          "bottom": 621,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 1100,
+          "top": 627,
+          "right": 1690,
+          "bottom": 671,
+          "width": 590,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 1696,
+          "top": 627,
+          "right": 1740,
+          "bottom": 671,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "theme": "compact",
+      "controls": {
+        "left": 1100,
+        "top": 88,
+        "right": 1740,
+        "bottom": 1060,
+        "width": 640,
+        "height": 972,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "board": {
+        "left": 352,
+        "top": 88,
+        "right": 1088,
+        "bottom": 1060,
+        "width": 736,
+        "height": 972,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      "buttons": [
+        {
+          "command": "play",
+          "left": 1100,
+          "top": 477,
+          "right": 1740,
+          "bottom": 521,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "simulate",
+          "left": 1100,
+          "top": 527,
+          "right": 1740,
+          "bottom": 571,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "prepare",
+          "left": 1100,
+          "top": 577,
+          "right": 1740,
+          "bottom": 621,
+          "width": 640,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "assistant",
+          "left": 1100,
+          "top": 627,
+          "right": 1690,
+          "bottom": 671,
+          "width": 590,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        {
+          "command": "info",
+          "left": 1696,
+          "top": 627,
+          "right": 1740,
+          "bottom": 671,
+          "width": 44,
+          "height": 44,
+          "viewportWidth": 1920,
+          "viewportHeight": 1080,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "limits": "Chromium local injected resources, synthetic storage, no installed PWA or hardware",
+  "browser": "144.0.7559.96"
+}

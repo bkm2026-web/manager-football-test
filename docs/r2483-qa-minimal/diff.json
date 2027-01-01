@@ -1,0 +1,24 @@
+{
+  "base_sha256": "c7d6c383d5b26e71f588cc39b9001d7d68e07eb140dd64f0edbd011a328a9c98",
+  "original_files": 1341,
+  "unchanged_original_files": 1334,
+  "changed_only_qa_and_docs": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "HANDOVER.md",
+    "README.md",
+    "docs/development.md",
+    "scripts/check-basic-project.mjs",
+    "scripts/check-basic-season.mjs"
+  ],
+  "added_qa_docs": [
+    "docs/r2483-qa-minimal.md",
+    "docs/r2483-qa-minimal/AND.json",
+    "docs/r2483-qa-minimal/npm-test.log",
+    "docs/r2483-qa-minimal/season.log",
+    "docs/r2483-qa-minimal/static-negative.log",
+    "docs/r2483-qa-minimal/diff.json"
+  ],
+  "runtime_changed": false,
+  "removed_files": 0
+}

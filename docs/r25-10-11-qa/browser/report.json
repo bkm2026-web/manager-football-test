@@ -1,0 +1,1026 @@
+{
+  "status": "PASS",
+  "checks": [
+    "en: 18 players, all three pages, eight themes and no write on navigation",
+    "en: change rotation commits once",
+    "en: individual youth plan commits once",
+    "en: last youth row reachable in fixed scroll body",
+    "ro: 18 players, all three pages, eight themes and no write on navigation",
+    "ro: change rotation commits once",
+    "ro: individual youth plan commits once",
+    "ro: last youth row reachable in fixed scroll body"
+  ],
+  "geometry": [
+    {
+      "theme": "classic",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "roster",
+      "geometry": {
+        "left": 159,
+        "top": 97.21875,
+        "right": 711,
+        "bottom": 911.46875,
+        "width": 552,
+        "height": 814.25,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "classic",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "league",
+      "geometry": {
+        "left": 159,
+        "top": 97.21875,
+        "right": 711,
+        "bottom": 468.546875,
+        "width": 552,
+        "height": 371.328125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "classic",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "history",
+      "geometry": {
+        "left": 159,
+        "top": 101.21875,
+        "right": 711,
+        "bottom": 139.75,
+        "width": 552,
+        "height": 38.53125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "modern",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "roster",
+      "geometry": {
+        "left": 159,
+        "top": 97.21875,
+        "right": 711,
+        "bottom": 911.46875,
+        "width": 552,
+        "height": 814.25,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "modern",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "league",
+      "geometry": {
+        "left": 159,
+        "top": 97.21875,
+        "right": 711,
+        "bottom": 468.546875,
+        "width": 552,
+        "height": 371.328125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "modern",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "history",
+      "geometry": {
+        "left": 159,
+        "top": 101.21875,
+        "right": 711,
+        "bottom": 139.75,
+        "width": 552,
+        "height": 38.53125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "mobile",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "roster",
+      "geometry": {
+        "left": 159,
+        "top": 97.21875,
+        "right": 711,
+        "bottom": 911.46875,
+        "width": 552,
+        "height": 814.25,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "mobile",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "league",
+      "geometry": {
+        "left": 159,
+        "top": 97.21875,
+        "right": 711,
+        "bottom": 468.546875,
+        "width": 552,
+        "height": 371.328125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "mobile",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "history",
+      "geometry": {
+        "left": 159,
+        "top": 101.21875,
+        "right": 711,
+        "bottom": 139.75,
+        "width": 552,
+        "height": 38.53125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "elite",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "roster",
+      "geometry": {
+        "left": 159,
+        "top": 97.21875,
+        "right": 711,
+        "bottom": 911.46875,
+        "width": 552,
+        "height": 814.25,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "elite",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "league",
+      "geometry": {
+        "left": 159,
+        "top": 97.21875,
+        "right": 711,
+        "bottom": 468.546875,
+        "width": 552,
+        "height": 371.328125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "elite",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "history",
+      "geometry": {
+        "left": 159,
+        "top": 101.21875,
+        "right": 711,
+        "bottom": 139.75,
+        "width": 552,
+        "height": 38.53125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "minimal",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "roster",
+      "geometry": {
+        "left": 159,
+        "top": 97.21875,
+        "right": 711,
+        "bottom": 911.46875,
+        "width": 552,
+        "height": 814.25,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "minimal",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "league",
+      "geometry": {
+        "left": 159,
+        "top": 97.21875,
+        "right": 711,
+        "bottom": 468.546875,
+        "width": 552,
+        "height": 371.328125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "minimal",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "history",
+      "geometry": {
+        "left": 159,
+        "top": 101.21875,
+        "right": 711,
+        "bottom": 139.75,
+        "width": 552,
+        "height": 38.53125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "retro",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "roster",
+      "geometry": {
+        "left": 159,
+        "top": 97.859375,
+        "right": 711,
+        "bottom": 1206.296875,
+        "width": 552,
+        "height": 1108.4375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "retro",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "league",
+      "geometry": {
+        "left": 159,
+        "top": 97.859375,
+        "right": 711,
+        "bottom": 486.453125,
+        "width": 552,
+        "height": 388.59375,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "retro",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "history",
+      "geometry": {
+        "left": 159,
+        "top": 101.859375,
+        "right": 711,
+        "bottom": 157.65625,
+        "width": 552,
+        "height": 55.796875,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "stadium",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "roster",
+      "geometry": {
+        "left": 159,
+        "top": 97.21875,
+        "right": 711,
+        "bottom": 911.46875,
+        "width": 552,
+        "height": 814.25,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "stadium",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "league",
+      "geometry": {
+        "left": 159,
+        "top": 97.21875,
+        "right": 711,
+        "bottom": 468.546875,
+        "width": 552,
+        "height": 371.328125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "stadium",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "history",
+      "geometry": {
+        "left": 159,
+        "top": 101.21875,
+        "right": 711,
+        "bottom": 139.75,
+        "width": 552,
+        "height": 38.53125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "compact",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "roster",
+      "geometry": {
+        "left": 159,
+        "top": 97.53125,
+        "right": 711,
+        "bottom": 911.78125,
+        "width": 552,
+        "height": 814.25,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "compact",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "league",
+      "geometry": {
+        "left": 159,
+        "top": 97.53125,
+        "right": 711,
+        "bottom": 468.859375,
+        "width": 552,
+        "height": 371.328125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "compact",
+      "language": "en",
+      "viewport": [
+        732,
+        292
+      ],
+      "page": "history",
+      "geometry": {
+        "left": 159,
+        "top": 101.53125,
+        "right": 711,
+        "bottom": 140.0625,
+        "width": 552,
+        "height": 38.53125,
+        "viewportWidth": 732,
+        "viewportHeight": 292,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "classic",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "roster",
+      "geometry": {
+        "left": 541.90625,
+        "top": 125.296875,
+        "right": 1316.6875,
+        "bottom": 1036.71875,
+        "width": 774.78125,
+        "height": 911.421875,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "classic",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "league",
+      "geometry": {
+        "left": 541.90625,
+        "top": 125.296875,
+        "right": 1316.6875,
+        "bottom": 580.734375,
+        "width": 774.78125,
+        "height": 455.4375,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "classic",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "history",
+      "geometry": {
+        "left": 541.90625,
+        "top": 129.296875,
+        "right": 1316.6875,
+        "bottom": 167.828125,
+        "width": 774.78125,
+        "height": 38.53125,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "modern",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "roster",
+      "geometry": {
+        "left": 541.90625,
+        "top": 125.296875,
+        "right": 1316.6875,
+        "bottom": 1036.71875,
+        "width": 774.78125,
+        "height": 911.421875,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "modern",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "league",
+      "geometry": {
+        "left": 541.90625,
+        "top": 125.296875,
+        "right": 1316.6875,
+        "bottom": 580.734375,
+        "width": 774.78125,
+        "height": 455.4375,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "modern",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "history",
+      "geometry": {
+        "left": 541.90625,
+        "top": 129.296875,
+        "right": 1316.6875,
+        "bottom": 167.828125,
+        "width": 774.78125,
+        "height": 38.53125,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "mobile",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "roster",
+      "geometry": {
+        "left": 541.90625,
+        "top": 125.296875,
+        "right": 1316.6875,
+        "bottom": 1036.71875,
+        "width": 774.78125,
+        "height": 911.421875,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "mobile",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "league",
+      "geometry": {
+        "left": 541.90625,
+        "top": 125.296875,
+        "right": 1316.6875,
+        "bottom": 580.734375,
+        "width": 774.78125,
+        "height": 455.4375,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "mobile",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "history",
+      "geometry": {
+        "left": 541.90625,
+        "top": 129.296875,
+        "right": 1316.6875,
+        "bottom": 167.828125,
+        "width": 774.78125,
+        "height": 38.53125,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "elite",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "roster",
+      "geometry": {
+        "left": 541.90625,
+        "top": 125.296875,
+        "right": 1316.6875,
+        "bottom": 1036.71875,
+        "width": 774.78125,
+        "height": 911.421875,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "elite",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "league",
+      "geometry": {
+        "left": 541.90625,
+        "top": 125.296875,
+        "right": 1316.6875,
+        "bottom": 580.734375,
+        "width": 774.78125,
+        "height": 455.4375,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "elite",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "history",
+      "geometry": {
+        "left": 541.90625,
+        "top": 129.296875,
+        "right": 1316.6875,
+        "bottom": 167.828125,
+        "width": 774.78125,
+        "height": 38.53125,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "minimal",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "roster",
+      "geometry": {
+        "left": 541.90625,
+        "top": 125.296875,
+        "right": 1316.6875,
+        "bottom": 1036.71875,
+        "width": 774.78125,
+        "height": 911.421875,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "minimal",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "league",
+      "geometry": {
+        "left": 541.90625,
+        "top": 125.296875,
+        "right": 1316.6875,
+        "bottom": 580.734375,
+        "width": 774.78125,
+        "height": 455.4375,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "minimal",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "history",
+      "geometry": {
+        "left": 541.90625,
+        "top": 129.296875,
+        "right": 1316.6875,
+        "bottom": 167.828125,
+        "width": 774.78125,
+        "height": 38.53125,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "retro",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "roster",
+      "geometry": {
+        "left": 541.90625,
+        "top": 125.296875,
+        "right": 1316.6875,
+        "bottom": 1053.984375,
+        "width": 774.78125,
+        "height": 928.6875,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "retro",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "league",
+      "geometry": {
+        "left": 541.90625,
+        "top": 125.296875,
+        "right": 1316.6875,
+        "bottom": 580.734375,
+        "width": 774.78125,
+        "height": 455.4375,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "retro",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "history",
+      "geometry": {
+        "left": 541.90625,
+        "top": 129.296875,
+        "right": 1316.6875,
+        "bottom": 167.828125,
+        "width": 774.78125,
+        "height": 38.53125,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "stadium",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "roster",
+      "geometry": {
+        "left": 541.90625,
+        "top": 125.296875,
+        "right": 1316.6875,
+        "bottom": 1036.71875,
+        "width": 774.78125,
+        "height": 911.421875,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "stadium",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "league",
+      "geometry": {
+        "left": 541.90625,
+        "top": 125.296875,
+        "right": 1316.6875,
+        "bottom": 580.734375,
+        "width": 774.78125,
+        "height": 455.4375,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "stadium",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "history",
+      "geometry": {
+        "left": 541.90625,
+        "top": 129.296875,
+        "right": 1316.6875,
+        "bottom": 167.828125,
+        "width": 774.78125,
+        "height": 38.53125,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "compact",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "roster",
+      "geometry": {
+        "left": 541.90625,
+        "top": 125.296875,
+        "right": 1316.6875,
+        "bottom": 1053.984375,
+        "width": 774.78125,
+        "height": 928.6875,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "compact",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "league",
+      "geometry": {
+        "left": 541.90625,
+        "top": 125.296875,
+        "right": 1316.6875,
+        "bottom": 580.734375,
+        "width": 774.78125,
+        "height": 455.4375,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    },
+    {
+      "theme": "compact",
+      "language": "ro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "page": "history",
+      "geometry": {
+        "left": 541.90625,
+        "top": 129.296875,
+        "right": 1316.6875,
+        "bottom": 167.828125,
+        "width": 774.78125,
+        "height": 38.53125,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    }
+  ],
+  "errors": [],
+  "limits": "Chromium injected local resources, synthetic storage, no HTTP/PWA/physical hardware",
+  "browser": "144.0.7559.96"
+}

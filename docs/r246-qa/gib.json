@@ -1,0 +1,104 @@
+{
+  "country": "GIB",
+  "seed": 17,
+  "years": 4,
+  "parity": false,
+  "commands": 312,
+  "results": 440,
+  "cups": 4,
+  "cupFixtures": 28,
+  "national": 4,
+  "foreignArchived": 312,
+  "types": {
+    "purchase": 3,
+    "sale": 4,
+    "free": 4,
+    "loan": 3
+  },
+  "returns": 3,
+  "investments": 12,
+  "sponsorContracts": 4,
+  "checkpoints": [
+    {
+      "year": 1,
+      "balance": 40400,
+      "bytes": 108351,
+      "commands": 82,
+      "club": {
+        "stadium": 2,
+        "academy": 2,
+        "training": 2,
+        "medical": 2,
+        "coach": 1,
+        "physio": 1,
+        "scout": 1
+      },
+      "supporters": 352,
+      "reputation": 7,
+      "sponsorIncome": 3784,
+      "free": 12,
+      "aiCash": 480050
+    },
+    {
+      "year": 2,
+      "balance": 37938,
+      "bytes": 159303,
+      "commands": 160,
+      "club": {
+        "stadium": 3,
+        "academy": 3,
+        "training": 2,
+        "medical": 2,
+        "coach": 1,
+        "physio": 1,
+        "scout": 1
+      },
+      "supporters": 314,
+      "reputation": 0,
+      "sponsorIncome": 8836,
+      "free": 12,
+      "aiCash": 585150
+    },
+    {
+      "year": 3,
+      "balance": 43646,
+      "bytes": 213769,
+      "commands": 236,
+      "club": {
+        "stadium": 4,
+        "academy": 4,
+        "training": 2,
+        "medical": 2,
+        "coach": 1,
+        "physio": 1,
+        "scout": 1
+      },
+      "supporters": 366,
+      "reputation": 1,
+      "sponsorIncome": 13736,
+      "free": 26,
+      "aiCash": 667870
+    },
+    {
+      "year": 4,
+      "balance": 31003,
+      "bytes": 263288,
+      "commands": 312,
+      "club": {
+        "stadium": 4,
+        "academy": 5,
+        "training": 2,
+        "medical": 2,
+        "coach": 1,
+        "physio": 1,
+        "scout": 1
+      },
+      "supporters": 348,
+      "reputation": 0,
+      "sponsorIncome": 18572,
+      "free": 24,
+      "aiCash": 772100
+    }
+  ],
+  "elapsedMs": 16040
+}

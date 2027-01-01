@@ -1,0 +1,239 @@
+{
+  "scope": "Natural command paths, no score/cash edits; paired seed and policy, trajectories may diverge; euro",
+  "country": "GIB",
+  "seed": 2026,
+  "policy": "growth",
+  "count": 5,
+  "status": "PASS",
+  "openingCash": 50000,
+  "seasons": [
+    {
+      "year": 1,
+      "tier": 1,
+      "nextTier": 1,
+      "rank": 6,
+      "clubs": 11,
+      "openingCash": 50000,
+      "cash": 34962,
+      "arrears": 0,
+      "periodWages": 465,
+      "aiArrears": 0,
+      "aiCash": 420107,
+      "supporters": 432,
+      "capacity": 500,
+      "roster": 20,
+      "aiExchanges": 2,
+      "deals": [
+        {
+          "kind": "purchase",
+          "amount": -18900
+        },
+        {
+          "kind": "free",
+          "amount": 0
+        },
+        {
+          "kind": "sale",
+          "amount": 6900
+        },
+        {
+          "kind": "free",
+          "amount": 0
+        }
+      ],
+      "byKind": {
+        "transferPurchase": -18900,
+        "clubInvestment": -5500,
+        "gate": 8160,
+        "support": 13200,
+        "sponsorIncome": 3192,
+        "operations": -18000,
+        "wages": -5590,
+        "transferSale": 6900,
+        "leaguePrize": 1500
+      }
+    },
+    {
+      "year": 2,
+      "tier": 1,
+      "nextTier": 1,
+      "rank": 5,
+      "clubs": 11,
+      "openingCash": 34962,
+      "cash": 17272,
+      "arrears": 0,
+      "periodWages": 487,
+      "aiArrears": 0,
+      "aiCash": 476100,
+      "supporters": 454,
+      "capacity": 500,
+      "roster": 20,
+      "aiExchanges": 2,
+      "deals": [
+        {
+          "kind": "sale",
+          "amount": 10050
+        },
+        {
+          "kind": "purchase",
+          "amount": -19200
+        },
+        {
+          "kind": "sale",
+          "amount": 6300
+        },
+        {
+          "kind": "purchase",
+          "amount": -18000
+        }
+      ],
+      "byKind": {
+        "transferSale": 16350,
+        "transferPurchase": -37200,
+        "gate": 8900,
+        "support": 13200,
+        "sponsorIncome": 3180,
+        "operations": -18000,
+        "wages": -5820,
+        "leaguePrize": 1700
+      }
+    },
+    {
+      "year": 3,
+      "tier": 1,
+      "nextTier": 1,
+      "rank": 4,
+      "clubs": 11,
+      "openingCash": 17272,
+      "cash": 20028,
+      "arrears": 0,
+      "periodWages": 515,
+      "aiArrears": 0,
+      "aiCash": 512199,
+      "supporters": 526,
+      "capacity": 500,
+      "roster": 20,
+      "aiExchanges": 2,
+      "deals": [
+        {
+          "kind": "sale",
+          "amount": 9300
+        },
+        {
+          "kind": "purchase",
+          "amount": -20700
+        },
+        {
+          "kind": "sale",
+          "amount": 10200
+        },
+        {
+          "kind": "free",
+          "amount": 0
+        }
+      ],
+      "byKind": {
+        "transferSale": 19500,
+        "transferPurchase": -20700,
+        "gate": 9796,
+        "support": 13200,
+        "sponsorIncome": 3156,
+        "operations": -18000,
+        "wages": -6096,
+        "leaguePrize": 1900
+      }
+    },
+    {
+      "year": 4,
+      "tier": 1,
+      "nextTier": 1,
+      "rank": 4,
+      "clubs": 11,
+      "openingCash": 20028,
+      "cash": 18748,
+      "arrears": 0,
+      "periodWages": 496,
+      "aiArrears": 0,
+      "aiCash": 549648,
+      "supporters": 578,
+      "capacity": 1000,
+      "roster": 19,
+      "aiExchanges": 2,
+      "deals": [
+        {
+          "kind": "sale",
+          "amount": 6450
+        },
+        {
+          "kind": "purchase",
+          "amount": -20400
+        },
+        {
+          "kind": "sale",
+          "amount": 11250
+        }
+      ],
+      "byKind": {
+        "transferSale": 17700,
+        "transferPurchase": -20400,
+        "clubInvestment": -4000,
+        "gate": 11200,
+        "support": 13200,
+        "sponsorIncome": 3192,
+        "operations": -18000,
+        "wages": -6072,
+        "leaguePrize": 1900
+      }
+    },
+    {
+      "year": 5,
+      "tier": 1,
+      "nextTier": 1,
+      "rank": 4,
+      "clubs": 11,
+      "openingCash": 18748,
+      "cash": 20141,
+      "arrears": 0,
+      "periodWages": 504,
+      "aiArrears": 0,
+      "aiCash": 589047,
+      "supporters": 684,
+      "capacity": 1000,
+      "roster": 19,
+      "aiExchanges": 2,
+      "deals": [
+        {
+          "kind": "sale",
+          "amount": 6900
+        },
+        {
+          "kind": "purchase",
+          "amount": -22800
+        },
+        {
+          "kind": "sale",
+          "amount": 10950
+        },
+        {
+          "kind": "free",
+          "amount": 0
+        }
+      ],
+      "byKind": {
+        "transferSale": 17850,
+        "transferPurchase": -22800,
+        "gate": 12120,
+        "support": 13200,
+        "sponsorIncome": 3204,
+        "operations": -18000,
+        "wages": -6081,
+        "leaguePrize": 1900
+      }
+    }
+  ],
+  "commands": 396,
+  "minCash": 2078,
+  "maxArrears": 0,
+  "maxAIArrears": 0,
+  "compact": 10
+}

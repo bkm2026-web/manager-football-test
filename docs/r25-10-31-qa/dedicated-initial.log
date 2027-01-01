@@ -1,0 +1,80 @@
+TAP version 13
+# Subtest: Continental governance: prior season entitlement, six regions, 8 competitions, all quota places unique
+not ok 1 - Continental governance: prior season entitlement, six regions, 8 competitions, all quota places unique
+  ---
+  duration_ms: 203.901566
+  type: 'test'
+  location: '/tmp/mfw131/repo/tests/basic-current-continental-governance.test.mjs:21:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'current')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    finishCup (file:///tmp/mfw131/repo/tests/basic-current-continental-governance.test.mjs:14:45)
+    league (file:///tmp/mfw131/repo/tests/basic-current-continental-governance.test.mjs:15:22)
+    adopted (file:///tmp/mfw131/repo/tests/basic-current-continental-governance.test.mjs:18:54)
+    TestContext.<anonymous> (file:///tmp/mfw131/repo/tests/basic-current-continental-governance.test.mjs:21:124)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: Continental preliminary: every team enters a real knockout bracket; byes have no fixtures
+ok 2 - Continental preliminary: every team enters a real knockout bracket; byes have no fixtures
+  ---
+  duration_ms: 1.019549
+  type: 'test'
+  ...
+# Subtest: Continental background: complete real results, all non-managed tournaments, deterministic archive and calendar
+not ok 3 - Continental background: complete real results, all non-managed tournaments, deterministic archive and calendar
+  ---
+  duration_ms: 80.398598
+  type: 'test'
+  location: '/tmp/mfw131/repo/tests/basic-current-continental-governance.test.mjs:23:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'current')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    finishCup (file:///tmp/mfw131/repo/tests/basic-current-continental-governance.test.mjs:14:45)
+    league (file:///tmp/mfw131/repo/tests/basic-current-continental-governance.test.mjs:15:22)
+    adopted (file:///tmp/mfw131/repo/tests/basic-current-continental-governance.test.mjs:18:54)
+    nationalClosed (file:///tmp/mfw131/repo/tests/basic-current-continental-governance.test.mjs:19:61)
+    TestContext.<anonymous> (file:///tmp/mfw131/repo/tests/basic-current-continental-governance.test.mjs:23:149)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: Continental managed tournament: full pool, live/full parity, archive after elimination, mandatory follow-ons
+not ok 4 - Continental managed tournament: full pool, live/full parity, archive after elimination, mandatory follow-ons
+  ---
+  duration_ms: 25.451808
+  type: 'test'
+  location: '/tmp/mfw131/repo/tests/basic-current-continental-governance.test.mjs:24:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'current')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    finishCup (file:///tmp/mfw131/repo/tests/basic-current-continental-governance.test.mjs:14:45)
+    league (file:///tmp/mfw131/repo/tests/basic-current-continental-governance.test.mjs:15:22)
+    adopted (file:///tmp/mfw131/repo/tests/basic-current-continental-governance.test.mjs:18:54)
+    nationalClosed (file:///tmp/mfw131/repo/tests/basic-current-continental-governance.test.mjs:19:61)
+    TestContext.<anonymous> (file:///tmp/mfw131/repo/tests/basic-current-continental-governance.test.mjs:24:130)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 563.981623

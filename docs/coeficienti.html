@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coeficienții țărilor · MFW</title>
+<style>
+:root{color-scheme:dark;--text:#f4faf4;--sub:#b1cfc3;--line:#335349;--a:#ffda82;--b:#76e9bc;--deep:#07221c}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 70% 0%,#104335 0%,transparent 55%),#061d19;min-height:100vh;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,100%);margin:auto;padding:0 clamp(14px,3vw,34px) 25px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:65px;border-bottom:1px solid var(--line);font-size:14px}
+header b{font-weight:900;color:var(--a);font-size:20px;letter-spacing:-.7px;display:flex;align-items:center;gap:9px}
+header svg{width:28px;height:34px}
+a{color:var(--b);text-underline-offset:4px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(35px,5vw,56px);letter-spacing:-.05em;line-height:1.04;margin:7px 0}
+h2{font-size:21px;letter-spacing:-.03em;line-height:1.2}
+p,small,footer,summary,label,.legend{color:var(--sub)}
+footer,small,label,summary,.legend{font-size:14px}
+.kicker{font-weight:750;color:var(--b);font-size:12px;text-transform:uppercase;letter-spacing:.14em}
+.intro{padding:27px 0 23px}
+
+footer{flex-wrap:wrap;margin-top:24px}
+
+main{max-width:920px}
+label,small{font-size:14px;color:var(--sub)}
+select{display:block;width:100%;margin-top:5px;padding:12px;border:1px solid #477663;border-radius:10px;font:600 16px system-ui;color:var(--text);background:#123d32}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+section{margin:18px 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:#0d3028}
+.controls label{min-width:0}
+#sample,section p,details p{font-size:14px;margin-top:12px}
+#overview{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+#overview div{border-left:2px solid #477663;padding-left:12px}
+#overview b{display:block;color:var(--a);font-size:clamp(20px,3vw,30px);letter-spacing:-.03em}
+#chart{display:flex;align-items:stretch;gap:4px;height:128px;border-bottom:1px solid var(--line);margin:14px 0 0}
+#chart button{position:relative;flex:1;min-width:0;border:0;padding:0;cursor:pointer;background:transparent}
+#chart button span{position:absolute;inset:auto 0 0;background:#47c894;border-radius:4px 4px 0 0;min-height:3px}
+#chart button[aria-pressed=true] span{background:var(--a)}
+#detail{color:var(--a)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+summary{cursor:pointer;color:var(--b);font-weight:700}
+table{width:100%;font-size:14px;border-collapse:collapse;margin:15px 0}
+th,td{text-align:right;padding:8px 0;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+tr[aria-current]{background:#205742;color:var(--a)}
+[hidden]{display:none}
+#career label{display:flex;align-items:center;gap:12px;margin:10px 0}
+#season{width:auto;margin:0;padding:9px}
+@media(max-width:365px){#overview{grid-template-columns:1fr}}
+@media(max-width:620px){
+ .controls{grid-template-columns:1fr;gap:8px}
+ .intro{padding:18px 0}
+ section{margin:14px 0;padding:14px}
+ #overview{grid-template-columns:1fr 1fr}
+ #overview div:last-child{grid-column:span 2}
+ table{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b><svg viewBox="0 0 36 42" aria-hidden="true"><path fill="currentColor" d="M18 1 34 7v14Q34 32 18 41 2 32 2 21V7Z"/><path fill="#0b3328" d="M7 25V11h4l7 8 7-8h4v14h-5v-6l-6 7-6-7v6Z"/></svg>MFW</b><a href="../?v=r25.10.36-bal15">Deschide jocul →</a></header>
+<div class="intro">
+ <div class="kicker">BAL-15 · 79 de țări · 24 de cariere</div>
+ <h1>Coeficienții țărilor</h1>
+ <p>Cum evoluează rezultatele continentale și locurile în cupe?</p>
+</div>
+<div class="controls">
+ <label>Țară<select id="country" disabled></select></label>
+ <label>Date pentru grafic<select id="seed" disabled></select></label>
+</div>
+<p id="sample" role="status">Se încarcă datele…</p>
+<div id="results" hidden>
+ <section>
+  <h2 id="heading"></h2>
+  <div id="overview"></div>
+  <p>Media celor 24 de cariere la finalul sezonului 5 și la sfârșitul fiecărei simulări. Coeficientul este informativ. Locurile sunt stabilite de regulile competiției.</p>
+  <p id="movement"></p>
+ </section>
+ <section id="career">
+  <h2>Coeficient pe sezoane</h2>
+  <p id="context"></p>
+  <div id="chart"></div>
+  <div class="axis"><span>S1</span><span id="last"></span></div>
+  <label>Alege sezonul<select id="season"></select></label>
+  <p id="detail" aria-live="polite"></p>
+  <p id="appeal"></p>
+ </section>
+ <section>
+  <details><summary>Comparație pe continent</summary>
+   <table><thead><tr><th scope="col">Țară</th><th scope="col">S5</th><th scope="col">Final</th><th scope="col">Locuri</th></tr></thead><tbody id="countries"></tbody></table>
+  </details>
+  <details><summary>Cum se calculează?</summary>
+   <p>O victorie aduce 2 puncte, un egal 1, o înfrângere 0. La lovituri de departajare rămâne egal. Fiecare tur jucat din ultimele patru aduce 1 punct, iar trofeul încă 2. Folosim cupele continentale principale și cele două cupe europene secundare.</p>
+   <p>Împărțim punctele la numărul de participante, rotunjim la o zecimală și adunăm ultimele cinci medii anuale disponibile. Pozițiile se compară în cadrul aceluiași continent.</p>
+   <p>Atractivitatea este media cluburilor AI din D1 a țării managerului. Comparăm aceleași cluburi la începutul și la sfârșitul fiecărui sezon. Prestigiul și suporterii determină scorul. Coeficientul nu acordă un bonus.</p>
+  </details>
+ </section>
+</div>
+<footer><a href="coeficienti.csv" download>Toate țările · CSV</a><a href="evolutie.csv" download>Medii anuale · CSV</a><a href="atractivitate.csv" download>Cariere · CSV</a><a href="mondial.html">Mondialul Cluburilor →</a></footer>
+</main>
+<script>
+'use strict';
+const names={EU:'Europa',SA:'America de Sud',NA:'America de Nord și Centrală',AF:'Africa',AS:'Asia',OC:'Oceania'};
+const $=id=>document.getElementById(id);
+const country=$('country'),seed=$('seed'),url=new URL(location.href);
+const fmt=(n,d=1)=>Number(n).toLocaleString('ro-RO',{minimumFractionDigits:d,maximumFractionDigits:d});
+async function csv(file){
+ const r=await fetch(file);
+ if(!r.ok)throw Error('CSV');
+ const [header,...lines]=(await r.text()).trim().split(/\r?\n/);
+ const keys=header.split(',');
+ return lines.map(line=>{
+  const cells=line.split(',');
+  return Object.fromEntries(keys.map((k,i)=>[k,cells[i]]));
+ });
+}
+function timeline(rows){
+ const chart=$('chart'),max=Math.max(...rows.map(r=>Number(r.total)),1);
+ const mean=!!rows[0].careers;
+ const picker=$('season');
+ picker.replaceChildren(...rows.map(r=>new Option('S'+r.season,r.season)));
+ chart.replaceChildren();
+ $('last').textContent='S'+rows.at(-1).season;
+ $('context').textContent=mean?'Media carierelor care au ajuns la sezonul ales. Numărul lor scade spre final.':'Carieră fondată în această țară. Alege o bară sau selectează sezonul.';
+ function select(r,btn){
+  for(const el of chart.children)el.setAttribute('aria-pressed',String(el===btn));
+  picker.value=r.season;
+  $('detail').textContent='S'+r.season+(mean?' · Loc mediu '+fmt(r.rank):' · Locul '+r.rank)+' · Coeficient '+fmt(r.total)+' · Media sezonului '+fmt(r.annual);
+  $('appeal').textContent=mean?'Cariere incluse · '+r.careers:'Atractivitate D1 · '+fmt(r.before)+' → '+fmt(r.after)+' din 100 ('+r.clubs+' cluburi AI).';
+ }
+ for(const r of rows){
+  const btn=document.createElement('button'),bar=document.createElement('span');
+  btn.setAttribute('aria-label','Sezonul '+r.season+' · '+fmt(r.total));
+  bar.style.height=100*r.total/max+'%';
+  btn.append(bar);chart.append(btn);btn.onclick=()=>select(r,btn);
+ }
+ picker.onchange=()=>chart.children[picker.selectedIndex].click();
+ chart.lastElementChild.click();
+}
+async function load(){
+ const [data,local,means]=await Promise.all([csv('coeficienti.csv'),csv('atractivitate.csv'),csv('evolutie.csv')]);
+ for(const r of data.sort((a,b)=>a.name.localeCompare(b.name,'ro')))country.add(new Option(r.name,r.code));
+ country.value=data.some(r=>r.code===url.searchParams.get('tara'))?url.searchParams.get('tara'):'ROU';
+ function draw(){
+  const r=data.find(t=>t.code===country.value),group=data.filter(t=>t.region===r.region).sort((a,b)=>b.last5-a.last5);
+  const years=local.filter(t=>t.code===r.code);
+  const available=[...new Set(years.map(t=>t.seed))].sort((a,b)=>a-b);
+  seed.replaceChildren(new Option('Media simulărilor',''));
+  for(const v of available)seed.add(new Option('Start '+v,v));
+  seed.disabled=!available.length;
+
+  if(available.includes(url.searchParams.get('start')))seed.value=url.searchParams.get('start');
+  $('sample').textContent=r.seasons+' de sezoane · '+names[r.region]+' · '+group.length+' țări';
+  $('heading').textContent=r.name;
+  $('overview').innerHTML=[['Coeficient',fmt(r.first5,2)+' → '+fmt(r.last5,2)],['Loc mediu',fmt(r.firstRank)+' → '+fmt(r.lastRank)],['Locuri pe sezon',r.slots]]
+    .map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('');
+  $('movement').textContent='În '+r.comparisons+' de treceri între sezoane, țara a urcat de '+r.up+' ori și a coborât de '+r.down+' ori. Modificări ale cotei · '+r.quotaChanges+'.';
+  $('countries').innerHTML=group.map(t=>'<tr'+(t.code===r.code?' aria-current="true"':'')+'><th scope="row">'+t.name+'</th><td>'+fmt(t.first5,2)+'</td><td>'+fmt(t.last5,2)+'</td><td>'+t.slots+'</td></tr>').join('');
+  timeline(seed.value?years.filter(t=>t.seed===seed.value):means.filter(t=>t.code===r.code));
+  $('results').hidden=false;
+  url.searchParams.set('tara',country.value);
+  if(seed.value)url.searchParams.set('start',seed.value);else url.searchParams.delete('start');
+  history.replaceState(null,'',url);
+ }
+ country.onchange=draw;
+ seed.onchange=()=>{url.searchParams.set('start',seed.value);draw();};
+ country.disabled=false;draw();
+}
+load().catch(()=>{$('sample').textContent='Date indisponibile. Reîncarcă pagina sau descarcă fișierele CSV.'});
+</script>
+</body>
+</html>

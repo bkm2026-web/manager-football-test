@@ -1,0 +1,167 @@
+TAP version 13
+# Subtest: EUR unchanged and other currencies explicitly approximate
+ok 1 - EUR unchanged and other currencies explicitly approximate
+  ---
+  duration_ms: 18.674953
+  type: 'test'
+  ...
+# Subtest: invalid preferences fall back and negative balances preserve sign
+ok 2 - invalid preferences fall back and negative balances preserve sign
+  ---
+  duration_ms: 0.437972
+  type: 'test'
+  ...
+# PASS club identity, new roster and counts
+# PASS league composition, fixtures and cup
+# PASS player identity, wage and budget
+# PASS codec and existing slot access in FREE
+# PASS outgoing transfer and lineup cleanup
+# PASS first real step and post-start restrictions
+# PASS 50 and 100 season thresholds
+# Subtest: guide state accepts only known unique steps and survives malformed input
+ok 3 - guide state accepts only known unique steps and survives malformed input
+  ---
+  duration_ms: 1.458392
+  type: 'test'
+  ...
+# Subtest: records use only documented journal counters and never mutate a career
+ok 4 - records use only documented journal counters and never mutate a career
+  ---
+  duration_ms: 0.280919
+  type: 'test'
+  ...
+# Subtest: slot rules, World Studio transaction plans and a real match
+ok 5 - slot rules, World Studio transaction plans and a real match
+  ---
+  duration_ms: 12453.074514
+  type: 'test'
+  ...
+# Subtest: offline and expired token never reach transport
+ok 6 - offline and expired token never reach transport
+  ---
+  duration_ms: 20.949332
+  type: 'test'
+  ...
+# Subtest: 401 clears active session
+ok 7 - 401 clears active session
+  ---
+  duration_ms: 2.515487
+  type: 'test'
+  ...
+# Subtest: backoff HTTP 429
+ok 8 - backoff HTTP 429
+  ---
+  duration_ms: 1.526929
+  type: 'test'
+  ...
+# Subtest: backoff HTTP 503
+ok 9 - backoff HTTP 503
+  ---
+  duration_ms: 1.498497
+  type: 'test'
+  ...
+# Subtest: backoff HTTP 403
+ok 10 - backoff HTTP 403
+  ---
+  duration_ms: 2.306654
+  type: 'test'
+  ...
+# Subtest: incomplete listing rejected
+ok 11 - incomplete listing rejected
+  ---
+  duration_ms: 1.520069
+  type: 'test'
+  ...
+# Subtest: malformed metadata rejected
+ok 12 - malformed metadata rejected
+  ---
+  duration_ms: 1.493697
+  type: 'test'
+  ...
+# Subtest: OAuth missing required scope rejects before Drive request
+ok 13 - OAuth missing required scope rejects before Drive request
+  ---
+  duration_ms: 1.867305
+  type: 'test'
+  ...
+# Subtest: Quick setup is an explicit draft-only choice, preserves slot and user data
+ok 14 - Quick setup is an explicit draft-only choice, preserves slot and user data
+  ---
+  duration_ms: 1.336568
+  type: 'test'
+  ...
+# Subtest: Quick setup retains existing draft fields when switching only difficulty
+ok 15 - Quick setup retains existing draft fields when switching only difficulty
+  ---
+  duration_ms: 0.144973
+  type: 'test'
+  ...
+# Subtest: First-match guidance is restricted to the initial pre-match state
+ok 16 - First-match guidance is restricted to the initial pre-match state
+  ---
+  duration_ms: 0.438473
+  type: 'test'
+  ...
+# Subtest: New R18 presentation text is translated reversibly
+ok 17 - New R18 presentation text is translated reversibly
+  ---
+  duration_ms: 5.392896
+  type: 'test'
+  ...
+# Subtest: authored codec source is synchronized with standalone engine
+ok 18 - authored codec source is synchronized with standalone engine
+  ---
+  duration_ms: 8.406264
+  type: 'test'
+  ...
+# Subtest: composed extra defaults exactly match original hash over varied IDs, including Unicode
+ok 19 - composed extra defaults exactly match original hash over varied IDs, including Unicode
+  ---
+  duration_ms: 281.595035
+  type: 'test'
+  ...
+# Subtest: MF177 masks, key order, modified and absent attributes preserve old behavior
+ok 20 - MF177 masks, key order, modified and absent attributes preserve old behavior
+  ---
+  duration_ms: 8.346567
+  type: 'test'
+  ...
+# Subtest: legacy packed18 remains readable and corrupt MF177 rows rejected
+ok 21 - legacy packed18 remains readable and corrupt MF177 rows rejected
+  ---
+  duration_ms: 7.559839
+  type: 'test'
+  ...
+# Subtest: actual snapshot worker source runs with composed hash, returns same compact bytes and gzip
+ok 22 - actual snapshot worker source runs with composed hash, returns same compact bytes and gzip
+  ---
+  duration_ms: 32.509473
+  type: 'test'
+  ...
+# Subtest: R22 screenshot labels are bilingual
+ok 23 - R22 screenshot labels are bilingual
+  ---
+  duration_ms: 2.186443
+  type: 'test'
+  ...
+# Subtest: R22 dynamic templates preserve amounts, counts, and identifiers
+ok 24 - R22 dynamic templates preserve amounts, counts, and identifiers
+  ---
+  duration_ms: 19.04185
+  type: 'test'
+  ...
+# Subtest: All achievement definitions have English titles and descriptions
+ok 25 - All achievement definitions have English titles and descriptions
+  ---
+  duration_ms: 82.391623
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12593.675703

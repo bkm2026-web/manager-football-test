@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "iterationsPerEngine": 30,
+  "season": 10,
+  "portableBytes": 2039239,
+  "oldMedianMs": 38.539296999999806,
+  "candidateMedianMs": 21.826861999999892,
+  "limits": "Node container; interleaved validations of the same state, not phone or season simulation speed."
+}

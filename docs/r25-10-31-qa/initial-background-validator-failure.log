@@ -1,0 +1,55 @@
+TAP version 13
+# Subtest: Domestic governance: first national draw activates safely; lower division national cup winner earns federation berth within fixed quota
+ok 1 - Domestic governance: first national draw activates safely; lower division national cup winner earns federation berth within fixed quota
+  ---
+  duration_ms: 2967.652232
+  type: 'test'
+  ...
+# Subtest: National super cup: opening day, one neutral unified match, exact live/full, no league results, archive and next league day
+ok 2 - National super cup: opening day, one neutral unified match, exact live/full, no league results, archive and next league day
+  ---
+  duration_ms: 637.745372
+  type: 'test'
+  ...
+# Subtest: National super cup: league and cup double selects actual D1 runner-up next season; historical registrations remain valid
+not ok 3 - National super cup: league and cup double selects actual D1 runner-up next season; historical registrations remain valid
+  ---
+  duration_ms: 5644.090006
+  type: 'test'
+  location: '/tmp/mfw131/repo/tests/basic-current-domestic-governance.test.mjs:14:1'
+  failureType: 'testCodeFailure'
+  error: 'state'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    bad (/tmp/mfw131/repo/js/r23-career.js:6:22)
+    validateContinentalArchive (/tmp/mfw131/repo/js/r23-career.js:412:328)
+    validateWorld (/tmp/mfw131/repo/js/r23-career.js:418:27)
+    validate (/tmp/mfw131/repo/js/r23-career.js:632:11849)
+    command (/tmp/mfw131/repo/js/r23-career.js:630:1172)
+    Object.commandCurrent (/tmp/mfw131/repo/js/r23-career.js:565:28)
+    go (file:///tmp/mfw131/repo/tests/basic-current-domestic-governance.test.mjs:5:27)
+    finishCup (file:///tmp/mfw131/repo/tests/basic-current-domestic-governance.test.mjs:9:84)
+    playYear (file:///tmp/mfw131/repo/tests/basic-current-domestic-governance.test.mjs:10:320)
+    TestContext.<anonymous> (file:///tmp/mfw131/repo/tests/basic-current-domestic-governance.test.mjs:14:164)
+  ...
+# Subtest: Domestic governance: AI-only super cup is archived exactly once, quotas remain six in larger European association
+ok 4 - Domestic governance: AI-only super cup is archived exactly once, quotas remain six in larger European association
+  ---
+  duration_ms: 4617.195628
+  type: 'test'
+  ...
+# Subtest: Non-European association: national cup does not create an unapproved continental berth
+ok 5 - Non-European association: national cup does not create an unapproved continental berth
+  ---
+  duration_ms: 4077.577798
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18057.876067

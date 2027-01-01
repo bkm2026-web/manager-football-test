@@ -1,0 +1,23 @@
+{
+  "browser": "Chromium injected local assets, actual clicks, simulated storage",
+  "checks": [
+    "New career market opens in season one with 8 offers and one visible budget; no save write",
+    "Optional position filter is read-only",
+    "Explicit outgoing-player selection, comparison, and RO/EN draft preservation before signing",
+    "One signing deducts its exact cost and removes only selected offer and outgoing player",
+    "Market and squad at widths 320/390/768/1440 without page horizontal overflow; squad size stays 18",
+    "Market closes outside the first three rounds without resetting the budget",
+    "Second-window signing uses remaining budget and records exact outgoing season stats",
+    "Reopen restores new-format career, remaining budget, offers and transfer history exactly",
+    "Next-season UI renews allocation, archives the transfer journal, and keeps career identity",
+    "Native JSON download matches the exact saved R23.4 bytes",
+    "Existing synthetic R22 career remains accessible with exact original slot cache bytes",
+    "Restore native R23.4 export to empty simulated storage without overwriting R22"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "No HTTP navigation attempted; CSP removed for injected fixture",
+    "Stability/cloud/Drive modules excluded; localStorage and legacy cache simulated",
+    "No PWA upgrade, actual storage, phone or user-retention validation"
+  ]
+}

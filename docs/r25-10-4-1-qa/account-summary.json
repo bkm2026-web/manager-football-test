@@ -1,0 +1,30 @@
+[
+  {
+    "country": "AND",
+    "years": 5,
+    "domesticAI": 18,
+    "months": 60,
+    "userCash": 76000,
+    "userWageArrears": 0,
+    "userOperationsArrears": 0,
+    "aiWageArrears": 0,
+    "aiOperationsArrears": 0,
+    "aiBalance": 1187054,
+    "aiOpening": 539000,
+    "roundTrip": true
+  },
+  {
+    "country": "ROU",
+    "years": 3,
+    "domesticAI": 62,
+    "months": 36,
+    "userCash": 9284,
+    "userWageArrears": 0,
+    "userOperationsArrears": 0,
+    "aiWageArrears": 0,
+    "aiOperationsArrears": 0,
+    "aiBalance": 4308445,
+    "aiOpening": 2718000,
+    "roundTrip": true
+  }
+]

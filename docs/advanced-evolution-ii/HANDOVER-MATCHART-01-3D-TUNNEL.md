@@ -1,0 +1,6 @@
+# MATCHART-01 — Cinematic 3D match tunnel
+Date: 2026-12-15. Test only. Base d8cea2dec2eea06b3415155602dc3c0db228b064.
+
+Owner requested a more 3D-looking image in Match. Generated original stadium tunnel artwork, optimized to WebP 1440×810, 56,890 bytes. Dedicated asset `assets/mfw-match-tunnel-3d.webp` (SHA-256 f2d4a7400e9898dd383853611c34749b4fe78998fdfe1a29a604ab60200f9aae). The previous founding-tunnel image remains intact and in the inventory. Only the native pre-match scoreboard backdrop receives the new image, layered with a restrained dark overlay and the existing stadium signage. Static rendered artwork, not a 3D match simulation. No modifications to Match Preparation, actual 2D pitch, existing Home/main menu styles, club creation, geometry, career commands or save data. Same responsive cover behavior on Android/Desktop.
+
+Verified exact transferred image bytes against local SHA-256, source scopes and previous PWA integrity, added asset to generator and signed offline inventory, updated both entry pages and manifest. Added source asset/scope test and browser decode/active background check with Match screenshots. Actual full CI, device readability and screenshots still pending. No production promotion. Continue desktop parity and general CX final QA after inspecting the latest results.

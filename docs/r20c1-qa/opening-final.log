@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: Stadium principal and unpaid instalments are not additional liabilities; snapshot is pure
+ok 1 - Stadium principal and unpaid instalments are not additional liabilities; snapshot is pure
+  ---
+  duration_ms: 1.641552
+  type: 'test'
+  ...
+# Subtest: Reject impossible credit balances, negative and nonfinite numbers
+ok 2 - Reject impossible credit balances, negative and nonfinite numbers
+  ---
+  duration_ms: 0.774569
+  type: 'test'
+  ...
+# Subtest: Reconciles deficits, capitalised interest, cash repayments and writeoffs without counting conversions
+ok 3 - Reconciles deficits, capitalised interest, cash repayments and writeoffs without counting conversions
+  ---
+  duration_ms: 1.956303
+  type: 'test'
+  ...
+# Subtest: Separates refinance scheduling from a principal write-off
+ok 4 - Separates refinance scheduling from a principal write-off
+  ---
+  duration_ms: 0.848091
+  type: 'test'
+  ...
+# Subtest: Missing or duplicated settlements are rejected
+ok 5 - Missing or duplicated settlements are rejected
+  ---
+  duration_ms: 0.365055
+  type: 'test'
+  ...
+# Subtest: Detects unexplained liability changes and changes outside settlement
+ok 6 - Detects unexplained liability changes and changes outside settlement
+  ---
+  duration_ms: 0.520198
+  type: 'test'
+  ...
+# Subtest: Instrumentation requires exact unique hooks and compiles without editing runtime
+ok 7 - Instrumentation requires exact unique hooks and compiles without editing runtime
+  ---
+  duration_ms: 57.713235
+  type: 'test'
+  ...
+# Subtest: Opening cash prototype only repairs rounding to zero, never changes positive legacy budgets
+ok 8 - Opening cash prototype only repairs rounding to zero, never changes positive legacy budgets
+  ---
+  duration_ms: 0.766711
+  type: 'test'
+  ...
+# Subtest: Opening cash prototype covers all clubs/divisions and changes zero cases only
+ok 9 - Opening cash prototype covers all clubs/divisions and changes zero cases only
+  ---
+  duration_ms: 387.839729
+  type: 'test'
+  ...
+# Subtest: Summary accepts matched complete report, rejects incomplete, wrong hash and duplicate trajectory
+ok 10 - Summary accepts matched complete report, rejects incomplete, wrong hash and duplicate trajectory
+  ---
+  duration_ms: 7.014918
+  type: 'test'
+  ...
+# Subtest: Summary rejects mismatched baseline data and altered debt totals
+ok 11 - Summary rejects mismatched baseline data and altered debt totals
+  ---
+  duration_ms: 1.863402
+  type: 'test'
+  ...
+# Subtest: Completed opening-cash experiment compares only the explicitly matched variant
+ok 12 - Completed opening-cash experiment compares only the explicitly matched variant
+  ---
+  duration_ms: 98.019136
+  type: 'test'
+  ...
+# Subtest: Opening-cash comparator rejects incorrect engine provenance and incomplete/mismatched experiments
+ok 13 - Opening-cash comparator rejects incorrect engine provenance and incomplete/mismatched experiments
+  ---
+  duration_ms: 51.274582
+  type: 'test'
+  ...
+# Subtest: Opening cash fix is present in runtime and its prior expression is reversible
+ok 14 - Opening cash fix is present in runtime and its prior expression is reversible
+  ---
+  duration_ms: 20.62046
+  type: 'test'
+  ...
+# Subtest: Catalog actual runtime fixes every zero result and changes no positive result
+ok 15 - Catalog actual runtime fixes every zero result and changes no positive result
+  ---
+  duration_ms: 515.634861
+  type: 'test'
+  ...
+# Subtest: Boundary at 50k retains positive legacy rounding and has no zero lower branch
+ok 16 - Boundary at 50k retains positive legacy rounding and has no zero lower branch
+  ---
+  duration_ms: 0.358217
+  type: 'test'
+  ...
+# Subtest: Foreign initialization with established cash is not reset, and local formula does not mutate career state
+ok 17 - Foreign initialization with established cash is not reset, and local formula does not mutate career state
+  ---
+  duration_ms: 13.682996
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 725.34265

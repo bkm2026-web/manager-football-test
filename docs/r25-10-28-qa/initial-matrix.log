@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/mfw128/repo/scripts/check-r25-10-28-compact.py", line 70, in <module>
+    ctx,p,base=boot(b,lang,theme,w,he);geometry_check(p,lang,theme,w,he,base);ctx.close()
+                                       ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/mfw128/repo/scripts/check-r25-10-28-compact.py", line 31, in geometry_check
+    if name=='market':assert options.count()>=10
+                             ^^^^^^^^^^^^^^^^^^^
+AssertionError

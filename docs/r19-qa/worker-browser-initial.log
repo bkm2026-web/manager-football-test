@@ -1,0 +1,43 @@
+Traceback (most recent call last):
+  File "/mnt/data/r19/Manager-Football-World-v1.0-Beta-R18-Candidat/scripts/check-r19-worker.py", line 10, in <module>
+    data=page.evaluate("""async()=>{
+     render=()=>{};noSave=true;uidCounter=1700000000000;let rng=2917;Math.random=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296};
+    ...<9 lines>...
+     return {constructed,received,terminated,elapsedMs:Math.round(elapsed),rawBytes:worker.rawSize,compactBytes:worker.compactSize,gzipBytes:worker.packed.size,clubs:state.teams.length+state.foreign.length,exactCompact:true,roundTrip:true};
+    }""")
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 8562, in evaluate
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.evaluate(expression=expression, arg=mapping.to_impl(arg))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 464, in evaluate
+    return await self._main_frame.evaluate(expression, arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 320, in evaluate
+    await self._channel.send(
+    ...<6 lines>...
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.evaluate: ReferenceError: Cannot access 'creating2917' before initialization
+    at deepPyramidEnabled (<anonymous>:5412:31)
+    at countryDivisions (<anonymous>:5414:36)
+    at domesticDivs (<anonymous>:5415:32)
+    at createCareerCountry177 (<anonymous>:4709:275)
+    at createCareerWorld177 (<anonymous>:5226:40)
+    at createCareerConfigured177 (<anonymous>:5545:45)
+    at newGame (<anonymous>:5625:44)
+    at eval (eval at evaluate (:290:30), <anonymous>:3:3)
+    at UtilityScript.evaluate (<anonymous>:297:18)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)

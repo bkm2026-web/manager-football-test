@@ -1,0 +1,18 @@
+{
+  "browser": "Chromium, injected runtime assets; Node parity plus actual DOM clicks",
+  "checks": [
+    "Opt-in, cancel, failed write and slot isolation; calibrated edition retained",
+    "Free signing without release; exact command parity and visible 19/24",
+    "Paid signing without release; exact command parity, mobile layout",
+    "Compact 20-player career restored at minute 15, advances once to minute 30",
+    "Autonomous exchange visible after advancing first round; history supports null departures",
+    "Natural year-two import and surplus sale without replacement; exact command parity",
+    "RO/EN, mobile-width view, no save rewrite",
+    "Restart retains opt-in but resets roster and exchange history; independent slots"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ]
+}

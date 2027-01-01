@@ -1,0 +1,8 @@
+# FR03C.1 — Visible Google account entry
+Base 4b8483b37924c7edafa554b81a320d3709f20a5d. Branch Test only. Owner requests Google connection at entry, not inside Saves & help.
+- Move the existing optional current-career Google launcher into the Careers heading, with the direct RO/EN label and existing accessible dialog. No extra card, login wall, separate screen, account storage, OAuth scope, sync policy or engine changes. Saves & help remains for local backup, PWA update/install and storage protection; manage/restore launchers remain available.
+- Responsive heading reserves existing settings control space; 44px touch target and wrapped compact label. Tiny landscape below 640px keeps slot count accessible but visually hides it to prioritize actions.
+- Account state and identity remain in the dialog, in memory. Same explicit authorization and transfer safeguards. Focus restored to direct entry button even if a successful transfer rebuilt the entry.
+- Update existing real-browser/mock-Google authentication and two-profile transfer tests to use actual visible entry button, verify only one dialog and in-session reopen without new authorization. Extend 16-profile CX entry matrix to check visibility, 44px target and no overlap with title/settings in both first/returning states.
+- Connector JS parse, exact launcher placement and dispatcher inventory checks passed; PWA asset inventory regenerated and signature verified. Native regression and browser gate pending. Live Google OAuth/physical Android still unverified.
+- Next: confirm FR03C performance gate and this UI adjustment, then consolidated FR04 production audit. No production changes.

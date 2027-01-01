@@ -1,0 +1,162 @@
+[
+  {
+    "fixture": "distressed",
+    "record": {
+      "id": 1752,
+      "key": "AND|1",
+      "name": "FC Ordino",
+      "opening": {
+        "bank": 6940188,
+        "stadium": 1156698,
+        "other": 5783490,
+        "arrears": 115670,
+        "annual": 231340,
+        "recovery": 4626792,
+        "interest": 231340,
+        "total": 11798320,
+        "cash": 0
+      },
+      "flows": {
+        "shortfall": 2594319,
+        "newStadiumCredit": 0,
+        "recoveryInterest": 130046,
+        "stadiumDue": 347010,
+        "stadiumPaid": 0,
+        "extraRepayment": 0,
+        "recoveryPrincipalPaid": 0,
+        "recoveryInterestPaid": 0,
+        "convertedToRecovery": 8377809,
+        "writeoff": 11199077
+      },
+      "op": {
+        "domestic": 1083455,
+        "euro": 0,
+        "parachute": 0,
+        "revenue": 1083455,
+        "pay": 2345512,
+        "ops": 1332262,
+        "interest": 844389.54,
+        "agent": 0,
+        "tax": 0,
+        "operating": -2594319
+      },
+      "closing": {
+        "bank": 1156698,
+        "stadium": 1156698,
+        "other": 0,
+        "arrears": 347010,
+        "annual": 231340,
+        "recovery": 2166910,
+        "interest": 0,
+        "total": 3323608,
+        "cash": 0
+      },
+      "residual": 0,
+      "seasonOpening": {
+        "bank": 6940188,
+        "stadium": 1156698,
+        "other": 5783490,
+        "arrears": 115670,
+        "annual": 231340,
+        "recovery": 4626792,
+        "interest": 231340,
+        "total": 11798320,
+        "cash": 0
+      },
+      "seasonClosing": {
+        "bank": 1156698,
+        "stadium": 1156698,
+        "other": 0,
+        "arrears": 347010,
+        "annual": 231340,
+        "recovery": 2166910,
+        "interest": 0,
+        "total": 3323608,
+        "cash": 0
+      },
+      "outsideDelta": 0,
+      "endKey": "AND|1"
+    },
+    "penalty": 3
+  },
+  {
+    "fixture": "cash-rich-repayment",
+    "record": {
+      "id": 1752,
+      "key": "AND|1",
+      "name": "FC Ordino",
+      "opening": {
+        "bank": 6940188,
+        "stadium": 1156698,
+        "other": 5783490,
+        "arrears": 115670,
+        "annual": 231340,
+        "recovery": 4626792,
+        "interest": 231340,
+        "total": 11798320,
+        "cash": 23133960
+      },
+      "flows": {
+        "shortfall": 0,
+        "newStadiumCredit": 0,
+        "recoveryInterest": 104103,
+        "stadiumDue": 347010,
+        "stadiumPaid": 347010,
+        "extraRepayment": 0,
+        "recoveryPrincipalPaid": 9407138,
+        "recoveryInterestPaid": 335443,
+        "convertedToRecovery": 5783490,
+        "writeoff": 0
+      },
+      "op": {
+        "domestic": 1083455,
+        "euro": 0,
+        "parachute": 0,
+        "revenue": 1083455,
+        "pay": 147888,
+        "ops": 1332262,
+        "interest": 844389.54,
+        "agent": 0,
+        "tax": 0,
+        "operating": -396695
+      },
+      "closing": {
+        "bank": 809688,
+        "stadium": 809688,
+        "other": 0,
+        "arrears": 0,
+        "annual": 231340,
+        "recovery": 1003144,
+        "interest": 0,
+        "total": 1812832,
+        "cash": 12647674
+      },
+      "residual": 0,
+      "seasonOpening": {
+        "bank": 6940188,
+        "stadium": 1156698,
+        "other": 5783490,
+        "arrears": 115670,
+        "annual": 231340,
+        "recovery": 4626792,
+        "interest": 231340,
+        "total": 11798320,
+        "cash": 23133960
+      },
+      "seasonClosing": {
+        "bank": 809688,
+        "stadium": 809688,
+        "other": 0,
+        "arrears": 0,
+        "annual": 231340,
+        "recovery": 1003144,
+        "interest": 0,
+        "total": 1812832,
+        "cash": 12647674
+      },
+      "outsideDelta": 0,
+      "endKey": "AND|1"
+    },
+    "penalty": 3
+  }
+]

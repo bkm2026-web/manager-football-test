@@ -1,0 +1,226 @@
+{
+  "status": "PASS",
+  "source": "exact supplied R25.10.12 archive",
+  "restores": [
+    {
+      "country": "AND",
+      "label": "opening",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "bytes": 256546
+    },
+    {
+      "country": "AND",
+      "label": "live",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "bytes": 273585
+    },
+    {
+      "country": "AND",
+      "label": "report",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "bytes": 320880
+    },
+    {
+      "country": "AND",
+      "label": "next-ready",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "bytes": 258003
+    },
+    {
+      "country": "AND",
+      "label": "midseason",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "bytes": 266509
+    },
+    {
+      "country": "AND",
+      "label": "league-complete",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "bytes": 275498
+    },
+    {
+      "country": "ROU",
+      "label": "opening",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "bytes": 822214
+    },
+    {
+      "country": "ROU",
+      "label": "live",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "bytes": 838828
+    },
+    {
+      "country": "ROU",
+      "label": "report",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "bytes": 889923
+    },
+    {
+      "country": "ROU",
+      "label": "next-ready",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "bytes": 824571
+    },
+    {
+      "country": "ROU",
+      "label": "midseason",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "bytes": 842735
+    },
+    {
+      "country": "ROU",
+      "label": "league-complete",
+      "format": "mf-r25.10.12",
+      "standard": true,
+      "compact": true,
+      "bytes": 859405
+    }
+  ],
+  "migrations": [
+    {
+      "country": "AND",
+      "label": "opening",
+      "eligible": true,
+      "oldReaderRejects": true,
+      "exactOtherFields": true
+    },
+    {
+      "country": "AND",
+      "label": "live",
+      "eligible": false,
+      "unchanged": true
+    },
+    {
+      "country": "AND",
+      "label": "report",
+      "eligible": false,
+      "unchanged": true
+    },
+    {
+      "country": "AND",
+      "label": "next-ready",
+      "eligible": true,
+      "oldReaderRejects": true,
+      "exactOtherFields": true
+    },
+    {
+      "country": "AND",
+      "label": "midseason",
+      "eligible": true,
+      "oldReaderRejects": true,
+      "exactOtherFields": true
+    },
+    {
+      "country": "AND",
+      "label": "league-complete",
+      "eligible": false,
+      "unchanged": true
+    },
+    {
+      "country": "ROU",
+      "label": "opening",
+      "eligible": true,
+      "oldReaderRejects": true,
+      "exactOtherFields": true
+    },
+    {
+      "country": "ROU",
+      "label": "live",
+      "eligible": false,
+      "unchanged": true
+    },
+    {
+      "country": "ROU",
+      "label": "report",
+      "eligible": false,
+      "unchanged": true
+    },
+    {
+      "country": "ROU",
+      "label": "next-ready",
+      "eligible": true,
+      "oldReaderRejects": true,
+      "exactOtherFields": true
+    },
+    {
+      "country": "ROU",
+      "label": "midseason",
+      "eligible": true,
+      "oldReaderRejects": true,
+      "exactOtherFields": true
+    },
+    {
+      "country": "ROU",
+      "label": "league-complete",
+      "eligible": false,
+      "unchanged": true
+    }
+  ],
+  "sizes": [
+    {
+      "country": "AND",
+      "old": {
+        "standard": 256546,
+        "compact": 62726
+      },
+      "newEmpty": {
+        "standard": 256893,
+        "compact": 62914
+      },
+      "eightThreads": {
+        "standard": 259414,
+        "compact": 63646
+      }
+    },
+    {
+      "country": "ROU",
+      "old": {
+        "standard": 822214,
+        "compact": 198846
+      },
+      "newEmpty": {
+        "standard": 823202,
+        "compact": 199318
+      },
+      "eightThreads": {
+        "standard": 825725,
+        "compact": 200042
+      }
+    }
+  ],
+  "benchmarks": [
+    {
+      "country": "AND",
+      "operation": "unpack + migrate (5 samples)",
+      "medianMs": 19.4
+    },
+    {
+      "country": "ROU",
+      "operation": "unpack + migrate (5 samples)",
+      "medianMs": 24.22
+    }
+  ]
+}

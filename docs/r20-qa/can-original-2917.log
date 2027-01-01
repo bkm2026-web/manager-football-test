@@ -1,0 +1,25 @@
+CHECKPOINT {"season":1,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":0,"debtClubs":55,"negativeCash":0,"rosterSample":56988,"paidTransfers":1235,"paidFees":697338000,"divisionsWithPaidSample":162,"compactBytes":24405875},"errors":{},"warnings":{},"fired":false}
+CHECKPOINT {"season":2,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":0,"debtClubs":116,"negativeCash":0,"rosterSample":60408,"paidTransfers":1317,"paidFees":2082888000,"divisionsWithPaidSample":168,"compactBytes":28531529},"errors":{},"warnings":{},"fired":false}
+CHECKPOINT {"season":3,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":4,"debtClubs":158,"negativeCash":0,"rosterSample":58474,"paidTransfers":1326,"paidFees":2717674000,"divisionsWithPaidSample":173,"compactBytes":28519011},"errors":{},"warnings":{},"fired":false}
+CHECKPOINT {"season":4,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":6,"debtClubs":183,"negativeCash":0,"rosterSample":57700,"paidTransfers":1312,"paidFees":2964103000,"divisionsWithPaidSample":169,"compactBytes":28114226},"errors":{},"warnings":{},"fired":false}
+CHECKPOINT {"season":5,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":9,"debtClubs":196,"negativeCash":0,"rosterSample":56815,"paidTransfers":1296,"paidFees":3333093000,"divisionsWithPaidSample":170,"compactBytes":27676426},"errors":{},"warnings":{},"fired":false}
+CHECKPOINT {"season":6,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":16,"debtClubs":206,"negativeCash":0,"rosterSample":56833,"paidTransfers":1289,"paidFees":3128936000,"divisionsWithPaidSample":170,"compactBytes":27545193},"errors":{},"warnings":{},"fired":false}
+CHECKPOINT {"season":7,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":18,"debtClubs":217,"negativeCash":0,"rosterSample":56846,"paidTransfers":1302,"paidFees":3490626000,"divisionsWithPaidSample":167,"compactBytes":27576753},"errors":{},"warnings":{},"fired":false}
+CHECKPOINT {"season":8,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":14,"debtClubs":226,"negativeCash":0,"rosterSample":56797,"paidTransfers":1296,"paidFees":3799048000,"divisionsWithPaidSample":169,"compactBytes":27697702},"errors":{},"warnings":{},"fired":false}
+CHECKPOINT {"season":9,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":18,"debtClubs":235,"negativeCash":0,"rosterSample":56777,"paidTransfers":1294,"paidFees":3676702000,"divisionsWithPaidSample":171,"compactBytes":27914961},"errors":{},"warnings":{},"fired":false}
+CHECKPOINT {"season":10,"coverage":{"associations":79,"divisions":174,"clubs":2590,"financeSample":2590,"wageOver":21,"debtClubs":246,"negativeCash":0,"rosterSample":56667,"paidTransfers":1292,"paidFees":3907360000,"divisionsWithPaidSample":170,"compactBytes":28198129},"errors":{},"warnings":{},"fired":false}
+{
+  "status": "PASS",
+  "stop": null,
+  "config": {
+    "country": "CAN",
+    "profile": "original",
+    "start": "lowest",
+    "difficulty": "accesibil",
+    "seed": 2917,
+    "seasons": 10,
+    "timeoutMs": 300000
+  },
+  "completed": 10,
+  "report": "docs/r20-qa/can-original-2917.json"
+}

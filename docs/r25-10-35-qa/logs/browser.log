@@ -1,0 +1,18 @@
+PASS ro: failed boot blocks all three slots and preserves all raw legacy bytes
+PASS ro: repeated writer notification remains fail-closed; no empty career cards
+PASS ro: emergency legacy export exactly matches original bytes
+PASS ro: retry and all three export controls are visible, minimum 44px
+PASS ro: all eight themes preserve recovery access and exact source bytes
+PASS ro: fresh boot migrates all three mature saves without change
+PASS ro: S10 mature competition calendar opens, historic results visible, no save mutation
+PASS ro: S25 mature competition calendar opens, historic results visible, no save mutation
+PASS ro: S50 mature competition calendar opens, historic results visible, no save mutation
+PASS en: failed boot blocks all three slots and preserves all raw legacy bytes
+PASS en: repeated writer notification remains fail-closed; no empty career cards
+PASS en: emergency legacy export exactly matches original bytes
+PASS en: retry and all three export controls are visible, minimum 44px
+PASS en: all eight themes preserve recovery access and exact source bytes
+PASS en: fresh boot migrates all three mature saves without change
+PASS en: S10 mature competition calendar opens, historic results visible, no save mutation
+PASS en: S25 mature competition calendar opens, historic results visible, no save mutation
+PASS en: S50 mature competition calendar opens, historic results visible, no save mutation

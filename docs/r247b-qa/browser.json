@@ -1,0 +1,29 @@
+{
+  "browser": "Chromium, injected runtime assets; Node parity plus actual DOM clicks",
+  "checks": [
+    "New career remains standard; exactly five tabs",
+    "Storage controls only in Manage career; cancel preserves original bytes",
+    "Explicit compression; simulated quota failure then successful retry",
+    "Compact storage controls fit mobile viewport",
+    "Export action emits exact compatible JSON, not the local compact envelope",
+    "Compact save resumes exact live match at minute 15, then advances once to 30",
+    "Failed rollback retains compact bytes; successful rollback restores portable bytes",
+    "Restore portable backup directly as compact, second slot independent",
+    "Actual browser codec round-trip of 25-season career",
+    "Long career displayed in independent third slot",
+    "Romanian storage controls; changing preferences preserves save"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ],
+  "longCareer": {
+    "exact": true,
+    "portableBytes": 1323343,
+    "compactBytes": 665559,
+    "compressMs": 51.400000002235174,
+    "expandMs": 19.599999997764826,
+    "revision": 1567
+  }
+}

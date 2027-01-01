@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campioane D1 · MFW</title>
+<style>
+:root{color-scheme:dark;--text:#f4faf4;--sub:#b1cfc3;--line:#335349;--a:#ffda82;--b:#76e9bc;--deep:#07221c}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 70% 0%,#104335 0%,transparent 55%),#061d19;min-height:100vh;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,100%);margin:auto;padding:0 clamp(14px,3vw,34px) 25px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:65px;border-bottom:1px solid var(--line);font-size:14px}
+header b{font-weight:900;color:var(--a);font-size:20px;letter-spacing:-.7px;display:flex;align-items:center;gap:9px}
+header svg{width:28px;height:34px}
+a{color:var(--b);text-underline-offset:4px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(35px,5vw,56px);letter-spacing:-.05em;line-height:1.04;margin:7px 0}
+h2{font-size:21px;letter-spacing:-.03em;line-height:1.2}
+p,small,footer,summary,label,.legend{color:var(--sub)}
+footer,small,label,summary,.legend{font-size:14px}
+.kicker{font-weight:750;color:var(--b);font-size:12px;text-transform:uppercase;letter-spacing:.14em}
+.intro{padding:27px 0 23px}
+
+footer{flex-wrap:wrap;margin-top:24px}
+.filters,.results,.numbers,.ranks{display:grid;gap:12px}
+.filters,.ranks{grid-template-columns:repeat(3,1fr)}
+select,#more{display:block;width:100%;margin-top:5px;color:var(--text);background:#123d32;border:1px solid #477663;border-radius:10px;padding:10px 12px;font:600 16px system-ui;min-height:44px;cursor:pointer}
+label{min-width:0}
+#more[hidden]{display:none}
+#more{margin-top:12px;color:var(--b)}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.results{grid-template-columns:1fr 1fr;margin:18px 0 12px}
+.panel,details{background:#0d3028;border:1px solid var(--line);border-radius:16px;padding:18px}
+.numbers{grid-template-columns:repeat(4,1fr);margin:12px 0 20px}
+.numbers div,.ranks span{border-radius:10px;background:#12392f;padding:12px;font-size:14px;color:var(--sub)}
+.numbers b,.ranks b{display:block;font-size:22px;color:var(--text)}
+.numbers b{font-size:26px}
+.rate{font-weight:800;font-size:30px;color:var(--a);letter-spacing:-.04em}
+.track{height:9px;background:#264e43;border-radius:6px;position:relative;margin:15px 0}
+.track i{position:absolute;background:var(--a);height:100%;border-radius:6px}
+.track em{position:absolute;top:-5px;height:19px;border:1px solid white}
+summary{cursor:pointer;font-weight:650;color:var(--b);padding:4px 0}
+details p{font-size:15px;margin-top:10px}
+#archive{margin-top:30px;scroll-margin-top:12px}
+#archive h2{margin-bottom:5px;font-size:27px}
+#archive p{margin-bottom:16px}
+#list{display:grid;gap:10px;margin-top:16px}
+#list section{background:#0b2d26;border-radius:14px;border:1px solid var(--line);padding:14px}
+#list h3{margin:0;font-size:18px}
+#list strong{color:var(--a);white-space:nowrap}
+#list p{margin:6px 0 0;font-size:14px}
+#list .ranks{margin-top:12px;gap:5px;text-align:center}
+.ranks span{padding:7px 3px}
+.ranks b{font-size:16px}
+.ranks .win{background:#224f39}
+.ranks .win b{color:var(--a)}
+#list .label{color:var(--b);font-weight:650}
+#list .card-head{margin:5px 0 8px;align-items:start}
+@media(min-width:850px){#list{grid-template-columns:1fr 1fr}}
+@media(max-width:670px){
+ .results{grid-template-columns:1fr;gap:9px}
+ .numbers{grid-template-columns:repeat(2,1fr);gap:8px}
+ .filters{grid-template-columns:1.55fr 1fr;gap:8px}
+ .filters label:last-child{grid-column:1/-1}
+ .panel,details{padding:12px}
+ .rate{font-size:25px}
+ .ranks b{font-size:14px}
+ .intro{padding:18px 0}
+ .track{margin:10px 0}
+ h2{font-size:18px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b><svg viewBox="0 0 36 42" aria-hidden="true"><path fill="currentColor" d="M18 1 34 7v14Q34 32 18 41 2 32 2 21V7Z"/><path fill="#0b3328" d="M7 25V11h4l7 8 7-8h4v14h-5v-6l-6 7-6-7v6Z"/></svg>MFW</b><a href="../?v=r25.10.36-bal11">Deschide jocul →</a></header>
+<div class="intro">
+<div class="kicker">MFW · BAL-11</div>
+<h1>Campioane D1</h1>
+<p id="intro"></p>
+</div>
+<div class="filters">
+<label>Țară<select id="country"><option value="">Toate țările</option></select></label>
+<label>Start<select id="seed"><option value="">Toate</option></select></label>
+<label>Unde joacă managerul?<select id="mode"><option value="">În orice divizie</option><option value="active">În D1 · liga activă</option><option value="background">În D2–D5 · D1 în fundal</option></select></label>
+</div>
+<div id="metrics" aria-live="polite"></div>
+<details><summary>Cum citim rezultatele?</summary>
+<p>Marcajul alb reprezintă ținta orientativă, iar bara aurie arată proporția observată din 100%. Folosim locul campioanei în sezonul precedent. Excludem primul an al fiecărei cariere din procente.</p>
+<p>Nou-promovatele și rivalele consacrate sunt categorii separate. Ca să fie consacrată, rivala trebuia să aibă deja o rivalitate activă cu deținătoarea titlului și cel puțin un podium comun în D1.</p>
+<p>O serie de minimum trei titluri consecutive formează o singură dinastie, înregistrată la al treilea titlu. Urmărim separat câștigarea unui nou titlu după o pauză, trecerea din D1 în D2 și revenirea în D1. Aceste mutări apar în primul sezon jucat în noua ligă.</p>
+<p>Filtrele selectează sezoanele după divizia managerului. Pentru declin verificăm poziția campioanei în sezonul următor, chiar dacă managerul și-a schimbat divizia între timp. Ultima campioană din fiecare carieră încă nu poate fi evaluată.</p>
+</details>
+<div id="archive">
+<h2>Drumul spre titlu</h2>
+<p>Alege o țară și un start pentru a urmări o singură carieră. În joc găsești propriul istoric în Club → Palmares → Campioane D1.</p>
+<label>Ce vrei să urmărești?
+<select id="filter"><option value="all">Toate titlurile</option><option value="moderate">Surprize de pe locurile 3–10</option><option value="major">Surprize de pe locurile 11–20</option><option value="rival">Rivale consacrate</option><option value="promoted">Nou-promovate</option><option value="dynasty">Dinastii de la al treilea titlu</option><option value="regained">Recâștigarea titlului</option><option value="fell">Ieșiri de pe podium după titlu</option><option value="movement">Retrogradări și reveniri în D1</option><option value="founder">Titlurile clubului fondat</option></select></label>
+<p id="count" aria-live="polite"></p>
+<div id="list"></div>
+<button type="button" id="more" hidden>Arată mai multe</button>
+</div>
+<footer><a id="rivals" href="rivalitati.html">Rivalități</a><a id="paths" href="d1.html">Primul deceniu în D1</a><a href="#">Sus ↑</a></footer>
+<noscript>Activează JavaScript pentru a explora campioanele.</noscript>
+</main>
+<script src="../js/mfw-champions.js"></script>
+<script src="campioane-data.js"></script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const query=new URLSearchParams(location.search);
+const countries=new Map(titleCareers.map(c=>[c.country,c.name]));
+const starts=[...new Set(titleCareers.map(c=>c.seed))].sort((a,b)=>a-b);
+for(const [id,name] of [...countries].sort((a,b)=>a[1].localeCompare(b[1],'ro')))el('country').add(new Option(name,id));
+for(const seed of starts)el('seed').add(new Option(seed,seed));
+const labels={unknown:'Primul sezon',defence:'Titlu apărat',runnerUp:'Fosta vicecampioană',rival:'Rivală consacrată',
+  promoted:'Nou-promovată',moderate:'Surpriză',major:'Surpriză majoră'};
+const matches={all:()=>true,dynasty:r=>r.streak>=3,regained:r=>r.regained,
+  fell:r=>r.next&&(r.next.tier>1||r.next.rank>3),movement:r=>r.down.length||r.up.length,founder:r=>r.id==='r23:club'};
+const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function rate(label,n,total,target){
+ const percent=total?100*n/total:0;
+ const display=total?percent.toLocaleString('ro-RO',{maximumFractionDigits:1})+'%':'—';
+ return '<div class="panel"><div class="row"><h2>'+label+'</h2><span class="rate">'+display+'</span></div>'+
+  '<div class="track"><i style="width:'+percent+'%"></i><em style="left:'+target+'%"></em></div>'+
+  '<div class="row"><small>'+n+' din '+total+' titluri</small><small>Țintă '+target+'%</small></div></div>';
+}
+function metrics(rows){
+ const s=MFWChampions.summary(rows);
+ const numbers=[['Titluri apărate',s.defended],['Nou-promovate',s.promoted],['Dinastii',s.dynasties],['Serie maximă',s.longest],
+   ['Ieșiri de pe podium',s.offPodium+' / '+s.observed],['Titluri recâștigate',s.regained],['Coborâri în D2',s.down],['Reveniri în D1',s.up]];
+ el('metrics').innerHTML='<div class="results">'+rate('De pe locurile 3–10',s.moderate,s.known,10)+rate('De pe locurile 11–20',s.major,s.known,5)+'</div>'+
+  '<div class="numbers">'+numbers.map(([k,v])=>'<div><b>'+v+'</b>'+k+'</div>').join('')+'</div>';
+}
+function card({r,c}){
+ const team=id=>escapeText(c.names[id]),n=r.season;
+ const place=(p,y)=>p?'<span>S'+y+'<b>D'+p.tier+' · loc '+p.rank+'</b></span>':'<span>Fără date<b>—</b></span>';
+ const lines=[];
+ if(r.streak>=3)lines.push('Dinastie · '+r.streak+' titluri consecutive');
+ if(r.regained)lines.push('Titlu recâștigat după cel din S'+r.regained);
+ if(r.down.length)lines.push('În D2 din S'+n+' · '+r.down.map(team).join(', '));
+ if(r.up.length)lines.push('Înapoi în D1 din S'+n+' · '+r.up.map(team).join(', '));
+ return '<section><small>'+escapeText(c.name)+' · Start '+c.seed+' · '+(r.active?'D1 activă':'D1 în fundal')+'</small>'+
+  '<div class="row card-head"><h3>'+team(r.id)+'</h3><strong>'+r.pts+' pct.</strong></div>'+
+  '<p class="label">'+labels[r.type]+'</p><div class="ranks">'+place(r.prior,n-1)+'<span class="win">S'+n+'<b>Campioană</b></span>'+place(r.next,n+1)+'</div>'+
+  lines.map(t=>'<p>'+t+'</p>').join('')+'</section>';
+}
+function draw(){
+ const country=el('country').value,seed=el('seed').value,mode=el('mode').value,filter=el('filter').value;
+ const careers=titleCareers.filter(c=>(!country||country===c.country)&&(!seed||+seed===c.seed));
+ const all=careers.flatMap(c=>c.rows.filter(r=>!mode||r.active===(mode==='active')).map(r=>({c,r})));
+ el('intro').textContent=all.length+' sezoane · Cariere selectate '+new Set(all.map(({c})=>c)).size+' / '+titleCareers.length+' · Joc delegat staffului';
+ metrics(all.map(({r})=>r));
+ const selection=all.filter(({r})=>matches[filter]?matches[filter](r):filter===r.type);
+ let shown=0;
+ el('list').replaceChildren();
+ const more=()=>{
+  const batch=selection.slice(shown,shown+12);
+  el('list').insertAdjacentHTML('beforeend',batch.map(card).join(''));
+  shown+=batch.length;
+  el('more').hidden=shown===selection.length;
+  el('count').textContent=shown?'Sezoane afișate · '+shown+' din '+selection.length:'Niciun sezon pentru această selecție.';
+ };
+ el('more').onclick=more;
+ more();
+ const params=new URLSearchParams();
+ if(country)params.set('tara',country);
+ if(seed)params.set('start',seed);
+ el('rivals').href='rivalitati.html?'+params;
+ el('paths').href='d1.html?'+params+'#alege';
+ if(mode)params.set('mod',mode);
+ if(filter!=='all')params.set('filtru',filter);
+ history.replaceState(null,'',location.pathname+(params.size?'?'+params:'')+location.hash);
+}
+for(const [id,key] of [['country','tara'],['seed','start'],['mode','mod'],['filter','filtru']]){
+ const node=el(id);
+ if([...node.options].some(o=>o.value===query.get(key)))node.value=query.get(key);
+ node.onchange=draw;
+}
+draw();
+</script>
+</body>
+</html>

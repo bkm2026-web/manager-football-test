@@ -1,0 +1,338 @@
+# GSCM-02 — Paired long-career calibration
+Date: 2026-12-14. Test only; base e92cd772a9fda1462f6c34087dd69c7a3e2556bd.
+No runtime change, no activation, no production or save-format change.
+## Experiment
+Compare current and candidate opening capital via the actual current engine, same seed 42, actual kickoff/cup/season transitions and unchanged ongoing fiscal rules. Three associations (AND low sporting level/high PPP, ROU lower-tier, CAN stronger first-tier), two policies (steady local sponsor/no discretionary projects; prudent same fixed project/market proposal order with a three-period post-action affordability gate). 6 paired cohorts, 12 independent careers, target 120 career-seasons; yearly evidence including S1/S5/S10. Identical decision rules do not imply identical executed decisions: affordability and AI investments may diverge. One seed is an initial calibration, not robustness across all 79 associations.
+Checks: nonnegative user and domestic AI cash, exact period and lifetime ledger reconciliation, genuine advance/roundtrip, cash low and debt peak, user and AI arrears, sporting points/rank/tier/OVR, actual expenditures, refusal counts. External clubs do not have persistent balance sheets. No mock results, no modified sporting attributes. The reserve gate is only an audit policy, not a feature in the app.
+## Executed short diagnostic
+The first 30-day window was executed via the actual isolated engines in this turn, for 3 paired steady cohorts. This is NOT a season result.
+```json
+[
+  {
+    "country": "AND",
+    "baselineOpening": {
+      "cash": 42000,
+      "aiCash": 539000,
+      "ovr": 33.9,
+      "tier": 2,
+      "roster": 18
+    },
+    "candidateOpening": {
+      "cash": 20000,
+      "aiCash": 439500,
+      "ovr": 33.9,
+      "tier": 2,
+      "roster": 18
+    },
+    "baseline": {
+      "country": "AND",
+      "seed": 42,
+      "policy": "steady",
+      "season": 1,
+      "phase": "first-period",
+      "day": 36,
+      "tier": 2,
+      "rank": 9,
+      "clubs": 9,
+      "played": 5,
+      "points": 1,
+      "gf": 4,
+      "ga": 11,
+      "nextTier": 2,
+      "cash": 43440,
+      "low": 42000,
+      "peakArrears": 0,
+      "wageArrears": 0,
+      "operationsArrears": 0,
+      "aiCash": 547652,
+      "aiDebt": 0,
+      "peakAIDebt": 0,
+      "aiClubsInArrears": 0,
+      "zeroCashSteps": 0,
+      "negativeCount": 0,
+      "avgOVR": 34.4,
+      "roster": 18,
+      "commands": 11,
+      "leagueMatches": 5,
+      "cupCommands": 0,
+      "buys": 0,
+      "projects": 0,
+      "refused": 0,
+      "spent": 0,
+      "ledger": {
+        "gate": 1384,
+        "support": 1800,
+        "sponsorIncome": 264,
+        "operations": -1700,
+        "wages": -308
+      },
+      "saveUnits": 262678
+    },
+    "candidate": {
+      "country": "AND",
+      "seed": 42,
+      "policy": "steady",
+      "season": 1,
+      "phase": "first-period",
+      "day": 36,
+      "tier": 2,
+      "rank": 9,
+      "clubs": 9,
+      "played": 5,
+      "points": 1,
+      "gf": 4,
+      "ga": 11,
+      "nextTier": 2,
+      "cash": 21440,
+      "low": 20000,
+      "peakArrears": 0,
+      "wageArrears": 0,
+      "operationsArrears": 0,
+      "aiCash": 448152,
+      "aiDebt": 0,
+      "peakAIDebt": 0,
+      "aiClubsInArrears": 0,
+      "zeroCashSteps": 0,
+      "negativeCount": 0,
+      "avgOVR": 34.4,
+      "roster": 18,
+      "commands": 11,
+      "leagueMatches": 5,
+      "cupCommands": 0,
+      "buys": 0,
+      "projects": 0,
+      "refused": 0,
+      "spent": 0,
+      "ledger": {
+        "gate": 1384,
+        "support": 1800,
+        "sponsorIncome": 264,
+        "operations": -1700,
+        "wages": -308
+      },
+      "saveUnits": 262678
+    }
+  },
+  {
+    "country": "ROU",
+    "baselineOpening": {
+      "cash": 26000,
+      "aiCash": 2718000,
+      "ovr": 38.8,
+      "tier": 4,
+      "roster": 18
+    },
+    "candidateOpening": {
+      "cash": 20500,
+      "aiCash": 1978500,
+      "ovr": 38.8,
+      "tier": 4,
+      "roster": 18
+    },
+    "baseline": {
+      "country": "ROU",
+      "seed": 42,
+      "policy": "steady",
+      "season": 1,
+      "phase": "first-period",
+      "day": 36,
+      "tier": 4,
+      "rank": 8,
+      "clubs": 13,
+      "played": 5,
+      "points": 5,
+      "gf": 5,
+      "ga": 7,
+      "nextTier": 4,
+      "cash": 26857,
+      "low": 26000,
+      "peakArrears": 0,
+      "wageArrears": 0,
+      "operationsArrears": 0,
+      "aiCash": 2751140,
+      "aiDebt": 0,
+      "peakAIDebt": 0,
+      "aiClubsInArrears": 0,
+      "zeroCashSteps": 0,
+      "negativeCount": 0,
+      "avgOVR": 39.3,
+      "roster": 18,
+      "commands": 11,
+      "leagueMatches": 5,
+      "cupCommands": 0,
+      "buys": 0,
+      "projects": 0,
+      "refused": 0,
+      "spent": 0,
+      "ledger": {
+        "gate": 1004,
+        "support": 1450,
+        "sponsorIncome": 260,
+        "operations": -1500,
+        "wages": -357
+      },
+      "saveUnits": 831665
+    },
+    "candidate": {
+      "country": "ROU",
+      "seed": 42,
+      "policy": "steady",
+      "season": 1,
+      "phase": "first-period",
+      "day": 36,
+      "tier": 4,
+      "rank": 8,
+      "clubs": 13,
+      "played": 5,
+      "points": 5,
+      "gf": 5,
+      "ga": 7,
+      "nextTier": 4,
+      "cash": 21357,
+      "low": 20500,
+      "peakArrears": 0,
+      "wageArrears": 0,
+      "operationsArrears": 0,
+      "aiCash": 2011640,
+      "aiDebt": 0,
+      "peakAIDebt": 0,
+      "aiClubsInArrears": 0,
+      "zeroCashSteps": 0,
+      "negativeCount": 0,
+      "avgOVR": 39.3,
+      "roster": 18,
+      "commands": 11,
+      "leagueMatches": 5,
+      "cupCommands": 0,
+      "buys": 0,
+      "projects": 0,
+      "refused": 0,
+      "spent": 0,
+      "ledger": {
+        "gate": 1004,
+        "support": 1450,
+        "sponsorIncome": 260,
+        "operations": -1500,
+        "wages": -357
+      },
+      "saveUnits": 831665
+    }
+  },
+  {
+    "country": "CAN",
+    "baselineOpening": {
+      "cash": 50000,
+      "aiCash": 411000,
+      "ovr": 57.9,
+      "tier": 1,
+      "roster": 18
+    },
+    "candidateOpening": {
+      "cash": 30000,
+      "aiCash": 293500,
+      "ovr": 57.9,
+      "tier": 1,
+      "roster": 18
+    },
+    "baseline": {
+      "country": "CAN",
+      "seed": 42,
+      "policy": "steady",
+      "season": 1,
+      "phase": "first-period",
+      "day": 36,
+      "tier": 1,
+      "rank": 9,
+      "clubs": 9,
+      "played": 5,
+      "points": 0,
+      "gf": 7,
+      "ga": 20,
+      "nextTier": 1,
+      "cash": 51399,
+      "low": 50000,
+      "peakArrears": 0,
+      "wageArrears": 0,
+      "operationsArrears": 0,
+      "aiCash": 412911,
+      "aiDebt": 0,
+      "peakAIDebt": 0,
+      "aiClubsInArrears": 0,
+      "zeroCashSteps": 0,
+      "negativeCount": 0,
+      "avgOVR": 58.4,
+      "roster": 18,
+      "commands": 11,
+      "leagueMatches": 5,
+      "cupCommands": 0,
+      "buys": 0,
+      "projects": 0,
+      "refused": 0,
+      "spent": 0,
+      "ledger": {
+        "gate": 1584,
+        "support": 1925,
+        "sponsorIncome": 266,
+        "operations": -1800,
+        "wages": -576
+      },
+      "saveUnits": 135053
+    },
+    "candidate": {
+      "country": "CAN",
+      "seed": 42,
+      "policy": "steady",
+      "season": 1,
+      "phase": "first-period",
+      "day": 36,
+      "tier": 1,
+      "rank": 9,
+      "clubs": 9,
+      "played": 5,
+      "points": 0,
+      "gf": 7,
+      "ga": 20,
+      "nextTier": 1,
+      "cash": 31399,
+      "low": 30000,
+      "peakArrears": 0,
+      "wageArrears": 0,
+      "operationsArrears": 0,
+      "aiCash": 295411,
+      "aiDebt": 0,
+      "peakAIDebt": 0,
+      "aiClubsInArrears": 0,
+      "zeroCashSteps": 0,
+      "negativeCount": 0,
+      "avgOVR": 58.4,
+      "roster": 18,
+      "commands": 11,
+      "leagueMatches": 5,
+      "cupCommands": 0,
+      "buys": 0,
+      "projects": 0,
+      "refused": 0,
+      "spent": 0,
+      "ledger": {
+        "gate": 1584,
+        "support": 1925,
+        "sponsorIncome": 266,
+        "operations": -1800,
+        "wages": -576
+      },
+      "saveUnits": 135053
+    }
+  }
+]
+```
+## Executed complete-season evidence
+- [Andorra steady, seed 42, seasons 1–5](gscm-02-and-steady-seasons.json): both arms finished five actual seasons with exact yearly save roundtrips and no user or AI arrears. Starting cash 42,000 vs 20,000; S1 49,296 vs 27,296; S5 82,198 vs 60,198. S5 AI cash 764,601 vs 689,301. Sporting results identical in this pair. No discretionary user spending.
+- [Romania prudent, seed 42, season 1](gscm-02-rou-prudent-s1.json): both arms won tier 4 (45 points), promoted, improved OVR from 38.8 to 41.2, accepted two projects and one purchase for 14,145 EUR. Ending cash 21,427 vs 15,927; minimum cash 11,855 vs 6,355. No user/AI arrears.
+- The direct 10-season Andorra pair hit the Code Mode execution limit. No S10 result was recovered; do not infer it from S5.
+- Total executed complete-season evidence: 12 career-seasons (10 Andorra, 2 Romania); in addition, six career first-period diagnostics. The full 120 career-season matrix is configured but its results are not yet available. Only one seed and two completed-season cohorts are verified, so this is not yet a balance acceptance gate.
+
+## Reproduction
+`node scripts/check-gscm-long.mjs AND 42 steady 10 evidence/gscm/paired.json`
+A dedicated path-scoped GitHub workflow executes the six pairs and uploads yearly JSON checkpoints including partial failures. PASS only means execution and invariants, not economic balance acceptance. Full matrix results and S10 not obtained at authoring; review before activation. Prior DESIGN-05/06 practical browser CI remains failed (separate UI gate), not fixed by this patch.
+## Next
+Review completed cohort evidence, compare low cash/arrears and spending differences and use real observed fiscal imbalance to calibrate recurring income and costs. Preserve opening model versioning and legacy saves. Production HOLD.

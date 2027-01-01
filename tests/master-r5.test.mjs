@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {createEngineContext} from '../scripts/engine-harness.mjs';
+const c=createEngineContext(fs.readFileSync(new URL('../js/engine.js',import.meta.url),'utf8'));c.assert=assert;
+const run=s=>vm.runInContext(s,c);
+const setup=`state={season:1,week:2,masterProfile21:'master',club:{deleg241:{economyMF31:'balanced'}}};const p={id:'p1',wage:100,ovr:70,nation:'ROU',inj:2},b={id:2,money:1e9,sq:[],cc:'ROU',div:1,str:70,base:70},s={id:1,money:100,sq:[p]};`;
+test('Master paid move changes ownership and both balances exactly once',()=>run(`{${setup}assert.equal(masterMovePaidAI21(b,s,100,p),true);assert.equal(b.money,1e9-104);assert.equal(s.money,200);assert.equal(b.sq[0],p);assert.equal(s.sq.length,0);assert.equal(p.inj,2);const before=JSON.stringify([state,b,s]);assert.equal(masterMovePaidAI21(b,s,100,p),false);assert.equal(JSON.stringify([state,b,s]),before);}`));
+test('Master rejects invalid sell-on and duplicate source identity before settlement',()=>run(`{${setup}state.sellOn176={p1:{club:'test',rate:2}};let before=JSON.stringify([state,b,s]);assert.equal(masterMovePaidAI21(b,s,100,p),false);assert.equal(JSON.stringify([state,b,s]),before);delete state.sellOn176;s.sq.push({...p});before=JSON.stringify([state,b,s]);assert.equal(masterMovePaidAI21(b,s,100,p),false);assert.equal(JSON.stringify([state,b,s]),before);}`));
+test('Master actual winter window preserves unique player ownership and paired journal',()=>run(`{startSyntheticCareer({name:'R5 QA',country:'România',difficulty:'accesibil',seed:2917,takeover:false});state.club.deleg241.economyMF31='balanced';state.masterProfile21='master';state.aiWindowKey=null;aiWindow('winter');const j=state.masterJournal21;assert.ok(j&&j.count>0);assert.ok(masterJournalValid21(j));const players=[...state.teams,...state.foreign].filter(t=>t.id!==0).flatMap(t=>t.sq||[]);assert.equal(new Set(players.map(p=>p.id)).size,players.length);validateSave(state);const copy=parseCareer177(JSON.stringify(packState177(state,nationFor177(state))));validateSave(copy);assert.equal(JSON.stringify(copy.masterJournal21),JSON.stringify(j));}`));

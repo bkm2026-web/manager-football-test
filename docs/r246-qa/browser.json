@@ -1,0 +1,20 @@
+{
+  "browser": "Chromium, injected runtime assets; Node parity plus actual DOM clicks",
+  "checks": [
+    "New careers use Club Basic and retain exactly five tabs",
+    "Seven investments and two sponsor choices; read-only rendering at 390px",
+    "Cancel investment leaves cash and revision intact",
+    "Actual stadium button, Node/browser byte parity, shared balance debited once",
+    "Failed investment save does not debit; retry applies exactly once",
+    "Staff and sponsor actions persist through real controls",
+    "Club and sponsorship panels fit mobile viewport",
+    "Reload from menu retains investments and contract, other tabs do not write",
+    "Explicit Club Basic opt-in, cancel then confirm, does not alter other slot",
+    "Romanian language labels render and global settings remain in main menu"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ]
+}

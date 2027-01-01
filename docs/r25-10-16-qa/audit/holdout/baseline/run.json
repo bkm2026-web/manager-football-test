@@ -1,0 +1,58 @@
+{
+  "version": "R25.10.15/diagnostic",
+  "count": 2000,
+  "validated": 2000,
+  "cohorts": [
+    [
+      "equal",
+      200
+    ],
+    [
+      "gap5",
+      200
+    ],
+    [
+      "gap10",
+      200
+    ],
+    [
+      "gap20",
+      200
+    ],
+    [
+      "tactics",
+      400
+    ],
+    [
+      "fatigue",
+      200
+    ],
+    [
+      "AND",
+      300
+    ],
+    [
+      "ROU",
+      300
+    ]
+  ],
+  "uniqueSeeds": true,
+  "hashes": {
+    "r23-match.js": "8138c347b42a93260b9f575a437bc1c53d6422ee2e691370b5752a3020e1de25",
+    "r23-career.js": "b3bc2d91a23bf9e75b2ec18001b6f786f492db61583b8f2c153d8fef0ef6b762"
+  },
+  "seconds": 21.682,
+  "rosterSeeds": [
+    83,
+    119,
+    331,
+    619,
+    997
+  ],
+  "mode": "auto",
+  "venue": "legacy",
+  "pilot": false,
+  "holdout": true,
+  "legacy": true,
+  "workers": 2
+}

@@ -1,0 +1,7 @@
+PASS en: compactness explicitly off by default
+PASS en: default full simulation preserves .22 rules
+PASS en: explicit activation equals authoritative command, new version persists
+PASS ro: compactness explicitly off by default
+PASS ro: default full simulation preserves .22 rules
+PASS ro: explicit activation equals authoritative command, new version persists
+PASS Cup: compactness selection not offered

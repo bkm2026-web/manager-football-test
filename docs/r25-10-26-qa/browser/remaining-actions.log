@@ -1,0 +1,4 @@
+PASS kickoff live manual: highlights equals authoritative command
+PASS start None auto: half equals authoritative command
+PASS cup-kickoff full auto: full equals authoritative command
+PASS cup-kickoff period auto: half equals authoritative command

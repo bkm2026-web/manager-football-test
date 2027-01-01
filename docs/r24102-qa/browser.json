@@ -1,0 +1,15 @@
+{
+  "browser": "Chromium, injected runtime assets; actual DOM clicks and computed layout",
+  "checks": [
+    "Pre-match preview, actual teams and crest, no write before kickoff",
+    "All eight themes on live match, no overflow or save writes, energy and substitution budget from current XI",
+    "Actual live score/stats/journal, pending tactical edit and substitution, duplicate guard, one confirmed advance",
+    "Resume without writing, EN light desktop, half-time and full-time, next round",
+    "National Cup ready/live/final/next, result from actual cup state, independent slots"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, CSP removed, network blocked",
+    "Stability/Drive/Cloud scripts excluded, no HTTP/PWA registration or physical phone test"
+  ]
+}

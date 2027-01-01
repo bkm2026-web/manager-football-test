@@ -1,0 +1,363 @@
+TAP version 13
+# Subtest: Progression: Auto and AI equal on both sides; live equals full and actual geometry matches
+ok 1 - Progression: Auto and AI equal on both sides; live equals full and actual geometry matches
+  ---
+  duration_ms: 1963.860893
+  type: 'test'
+  ...
+# Subtest: Progression: Semi approvals reproduce Auto; neutral and forged version rejected
+ok 2 - Progression: Semi approvals reproduce Auto; neutral and forged version rejected
+  ---
+  duration_ms: 341.091047
+  type: 'test'
+  ...
+# Subtest: Progression: explicit safe boundary, independent context flag, save replay and core fact
+ok 3 - Progression: explicit safe boundary, independent context flag, save replay and core fact
+  ---
+  duration_ms: 1086.784992
+  type: 'test'
+  ...
+# Subtest: Progression: senior league only, AI-only rounds, cup and U20 unaffected, season rollover
+ok 4 - Progression: senior league only, AI-only rounds, cup and U20 unaffected, season rollover
+  ---
+  duration_ms: 2319.13311
+  type: 'test'
+  ...
+# Subtest: Organization audit: baseline is the original module; all experimental variants are separate and replayable
+ok 5 - Organization audit: baseline is the original module; all experimental variants are separate and replayable
+  ---
+  duration_ms: 460.069149
+  type: 'test'
+  ...
+# Subtest: Organization audit: diagnostics are read-only and reconcile the same actual journal and replay geometry
+ok 6 - Organization audit: diagnostics are read-only and reconcile the same actual journal and replay geometry
+  ---
+  duration_ms: 524.311226
+  type: 'test'
+  ...
+# Subtest: Organization pilot: 32 Auto/AI sporting identities and 32 step/full identities in both contexts
+ok 7 - Organization pilot: 32 Auto/AI sporting identities and 32 step/full identities in both contexts
+  ---
+  duration_ms: 1343.986018
+  type: 'test'
+  ...
+# Subtest: Organization pilot: 8 Semi approvals reproduce Auto with no recommendation mutation
+ok 8 - Organization pilot: 8 Semi approvals reproduce Auto with no recommendation mutation
+  ---
+  duration_ms: 390.181705
+  type: 'test'
+  ...
+# Subtest: Organization QA opening states: five valid top-tier fixtures in the original save reader, both encodings
+ok 9 - Organization QA opening states: five valid top-tier fixtures in the original save reader, both encodings
+  ---
+  duration_ms: 728.360214
+  type: 'test'
+  ...
+# Subtest: Selective GK audit: baseline is the original module; all experimental variants are separate and replayable
+not ok 10 - Selective GK audit: baseline is the original module; all experimental variants are separate and replayable
+  ---
+  duration_ms: 56.261291
+  type: 'test'
+  location: '/tmp/mfw123/repo/tests/basic-current-selective-gk-audit.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    patch anchor: own=spatialPositions(s,k,ball,carrier.id,true);const opposition=spatialPositions(opp,op,ball,null,fa
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    replaceOnce (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:5:36)
+    Object.sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:29:5)
+    sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-21.cjs:61:66)
+    loadMatch (/tmp/mfw123/repo/scripts/organization-r25-10-21.cjs:110:263)
+    TestContext.<anonymous> (file:///tmp/mfw123/repo/tests/basic-current-selective-gk-audit.test.mjs:20:35)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: Selective GK audit: diagnostics are read-only and reconcile the same actual journal and replay geometry
+not ok 11 - Selective GK audit: diagnostics are read-only and reconcile the same actual journal and replay geometry
+  ---
+  duration_ms: 104.168453
+  type: 'test'
+  location: '/tmp/mfw123/repo/tests/basic-current-selective-gk-audit.test.mjs:23:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    patch anchor: own=spatialPositions(s,k,ball,carrier.id,true);const opposition=spatialPositions(opp,op,ball,null,fa
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    replaceOnce (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:5:36)
+    Object.sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:29:5)
+    sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-21.cjs:61:66)
+    loadMatch (/tmp/mfw123/repo/scripts/organization-r25-10-21.cjs:110:263)
+    TestContext.<anonymous> (file:///tmp/mfw123/repo/tests/basic-current-selective-gk-audit.test.mjs:24:135)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: Selective GK candidate: 32 Auto/AI sporting identities and 32 step/full identities in both contexts
+not ok 12 - Selective GK candidate: 32 Auto/AI sporting identities and 32 step/full identities in both contexts
+  ---
+  duration_ms: 1.189616
+  type: 'test'
+  location: '/tmp/mfw123/repo/tests/basic-current-selective-gk-audit.test.mjs:26:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    patch anchor: own=spatialPositions(s,k,ball,carrier.id,true);const opposition=spatialPositions(opp,op,ball,null,fa
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    replaceOnce (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:5:36)
+    Object.sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:29:5)
+    sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-21.cjs:62:12)
+    sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-21.cjs:51:9)
+    sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-21.cjs:25:9)
+    sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-21.cjs:10:9)
+    loadMatch (/tmp/mfw123/repo/scripts/organization-r25-10-21.cjs:110:263)
+    TestContext.<anonymous> (file:///tmp/mfw123/repo/tests/basic-current-selective-gk-audit.test.mjs:27:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+  ...
+# Subtest: Selective GK candidate: 8 Semi approvals reproduce Auto with no recommendation mutation
+not ok 13 - Selective GK candidate: 8 Semi approvals reproduce Auto with no recommendation mutation
+  ---
+  duration_ms: 1.694918
+  type: 'test'
+  location: '/tmp/mfw123/repo/tests/basic-current-selective-gk-audit.test.mjs:29:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    patch anchor: own=spatialPositions(s,k,ball,carrier.id,true);const opposition=spatialPositions(opp,op,ball,null,fa
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    replaceOnce (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:5:36)
+    Object.sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:29:5)
+    sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-21.cjs:62:12)
+    sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-21.cjs:51:9)
+    sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-21.cjs:25:9)
+    sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-21.cjs:10:9)
+    loadMatch (/tmp/mfw123/repo/scripts/organization-r25-10-21.cjs:110:263)
+    TestContext.<anonymous> (file:///tmp/mfw123/repo/tests/basic-current-selective-gk-audit.test.mjs:30:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+  ...
+# Subtest: Selective GK QA opening states: five valid top-tier fixtures in the original save reader, both encodings
+ok 14 - Selective GK QA opening states: five valid top-tier fixtures in the original save reader, both encodings
+  ---
+  duration_ms: 1148.588082
+  type: 'test'
+  ...
+# Subtest: Keeper support and save distribution: role-safe, geometry-consistent, no immediate return loop
+not ok 15 - Keeper support and save distribution: role-safe, geometry-consistent, no immediate return loop
+  ---
+  duration_ms: 0.793678
+  type: 'test'
+  location: '/tmp/mfw123/repo/tests/basic-current-selective-gk-audit.test.mjs:35:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    patch anchor: own=spatialPositions(s,k,ball,carrier.id,true);const opposition=spatialPositions(opp,op,ball,null,fa
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    replaceOnce (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:5:36)
+    Object.sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:29:5)
+    sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-21.cjs:62:12)
+    sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-21.cjs:51:9)
+    sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-21.cjs:25:9)
+    sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-21.cjs:10:9)
+    loadMatch (/tmp/mfw123/repo/scripts/organization-r25-10-21.cjs:110:263)
+    TestContext.<anonymous> (file:///tmp/mfw123/repo/tests/basic-current-selective-gk-audit.test.mjs:36:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+  ...
+# Subtest: Team/GK audit: baseline is the original module; all experimental variants are separate and replayable
+not ok 16 - Team/GK audit: baseline is the original module; all experimental variants are separate and replayable
+  ---
+  duration_ms: 142.184255
+  type: 'test'
+  location: '/tmp/mfw123/repo/tests/basic-current-team-gk-audit.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    patch anchor: own=spatialPositions(s,k,ball,carrier.id,true);const opposition=spatialPositions(opp,op,ball,null,fa
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    replaceOnce (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:5:36)
+    sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:29:5)
+    loadMatch (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:70:305)
+    TestContext.<anonymous> (file:///tmp/mfw123/repo/tests/basic-current-team-gk-audit.test.mjs:20:35)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: Team/GK audit: diagnostics are read-only and reconcile the same actual journal and replay geometry
+not ok 17 - Team/GK audit: diagnostics are read-only and reconcile the same actual journal and replay geometry
+  ---
+  duration_ms: 235.603092
+  type: 'test'
+  location: '/tmp/mfw123/repo/tests/basic-current-team-gk-audit.test.mjs:23:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    patch anchor: own=spatialPositions(s,k,ball,carrier.id,true);const opposition=spatialPositions(opp,op,ball,null,fa
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    replaceOnce (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:5:36)
+    sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:29:5)
+    loadMatch (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:70:305)
+    TestContext.<anonymous> (file:///tmp/mfw123/repo/tests/basic-current-team-gk-audit.test.mjs:24:65)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: Team/GK pilot: 32 Auto/AI sporting identities and 32 step/full identities in both contexts
+not ok 18 - Team/GK pilot: 32 Auto/AI sporting identities and 32 step/full identities in both contexts
+  ---
+  duration_ms: 0.705866
+  type: 'test'
+  location: '/tmp/mfw123/repo/tests/basic-current-team-gk-audit.test.mjs:26:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    patch anchor: own=spatialPositions(s,k,ball,carrier.id,true);const opposition=spatialPositions(opp,op,ball,null,fa
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    replaceOnce (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:5:36)
+    sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:29:5)
+    loadMatch (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:70:305)
+    TestContext.<anonymous> (file:///tmp/mfw123/repo/tests/basic-current-team-gk-audit.test.mjs:27:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Team/GK pilot: 8 Semi approvals reproduce Auto with no recommendation mutation
+not ok 19 - Team/GK pilot: 8 Semi approvals reproduce Auto with no recommendation mutation
+  ---
+  duration_ms: 9.409744
+  type: 'test'
+  location: '/tmp/mfw123/repo/tests/basic-current-team-gk-audit.test.mjs:29:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    patch anchor: own=spatialPositions(s,k,ball,carrier.id,true);const opposition=spatialPositions(opp,op,ball,null,fa
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    replaceOnce (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:5:36)
+    sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:29:5)
+    loadMatch (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:70:305)
+    TestContext.<anonymous> (file:///tmp/mfw123/repo/tests/basic-current-team-gk-audit.test.mjs:30:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Team/GK QA opening states: five valid top-tier fixtures in the original save reader, both encodings
+ok 20 - Team/GK QA opening states: five valid top-tier fixtures in the original save reader, both encodings
+  ---
+  duration_ms: 933.873033
+  type: 'test'
+  ...
+# Subtest: Keeper support and save distribution: role-safe, geometry-consistent, no immediate return loop
+not ok 21 - Keeper support and save distribution: role-safe, geometry-consistent, no immediate return loop
+  ---
+  duration_ms: 0.972187
+  type: 'test'
+  location: '/tmp/mfw123/repo/tests/basic-current-team-gk-audit.test.mjs:35:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    patch anchor: own=spatialPositions(s,k,ball,carrier.id,true);const opposition=spatialPositions(opp,op,ball,null,fa
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    replaceOnce (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:5:36)
+    sourceFor (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:29:5)
+    loadMatch (/tmp/mfw123/repo/scripts/organization-r25-10-20.cjs:70:305)
+    TestContext.<anonymous> (file:///tmp/mfw123/repo/tests/basic-current-team-gk-audit.test.mjs:36:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 11
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5909.408975

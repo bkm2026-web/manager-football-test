@@ -1,0 +1,490 @@
+TAP version 13
+# Subtest: Master opt-in and original isolation
+ok 1 - Master opt-in and original isolation
+  ---
+  duration_ms: 5.816108
+  type: 'test'
+  ...
+# Subtest: cash settlement exact cents and rejects invalid journal before balance changes
+ok 2 - cash settlement exact cents and rejects invalid journal before balance changes
+  ---
+  duration_ms: 1.362477
+  type: 'test'
+  ...
+# Subtest: renewal offer must meet both market and previous wage floor
+ok 3 - renewal offer must meet both market and previous wage floor
+  ---
+  duration_ms: 0.458192
+  type: 'test'
+  ...
+# Subtest: AI strategies differentiated by owner, assets, reputation and arrears
+ok 4 - AI strategies differentiated by owner, assets, reputation and arrears
+  ---
+  duration_ms: 0.463222
+  type: 'test'
+  ...
+# Subtest: asset spend stops at cap and respects reserve
+ok 5 - asset spend stops at cap and respects reserve
+  ---
+  duration_ms: 0.840348
+  type: 'test'
+  ...
+# Subtest: Master country measurements persist while unavailable indices retain source values
+ok 6 - Master country measurements persist while unavailable indices retain source values
+  ---
+  duration_ms: 2.40511
+  type: 'test'
+  ...
+# Subtest: Master profile, journal and measured country rows survive actual RC8 codec
+ok 7 - Master profile, journal and measured country rows survive actual RC8 codec
+  ---
+  duration_ms: 27677.755853
+  type: 'test'
+  ...
+# Subtest: safe cents and RC8 fee rounding
+ok 8 - safe cents and RC8 fee rounding
+  ---
+  duration_ms: 1.481994
+  type: 'test'
+  ...
+# Subtest: atomic immutable commit, exact conservation
+ok 9 - atomic immutable commit, exact conservation
+  ---
+  duration_ms: 0.845996
+  type: 'test'
+  ...
+# Subtest: reject duplicate, stale revision, consent, reserve and invalid values without changes
+ok 10 - reject duplicate, stale revision, consent, reserve and invalid values without changes
+  ---
+  duration_ms: 0.977711
+  type: 'test'
+  ...
+# Subtest: Original profile remains unchanged and cannot enable audit
+ok 11 - Original profile remains unchanged and cannot enable audit
+  ---
+  duration_ms: 2.889884
+  type: 'test'
+  ...
+# Subtest: modern profile opt-in observes legacy debit without changing it
+ok 12 - modern profile opt-in observes legacy debit without changing it
+  ---
+  duration_ms: 0.599635
+  type: 'test'
+  ...
+# Subtest: six-month reserve includes recurring operations and incremental wages, exact cents
+ok 13 - six-month reserve includes recurring operations and incremental wages, exact cents
+  ---
+  duration_ms: 2.511882
+  type: 'test'
+  ...
+# Subtest: AI operating settlement preserves cents and reports all five actual legs
+ok 14 - AI operating settlement preserves cents and reports all five actual legs
+  ---
+  duration_ms: 1.438471
+  type: 'test'
+  ...
+# Subtest: duplicate and invalid operating settlement rejected without changes; mandatory shortfall not erased
+ok 15 - duplicate and invalid operating settlement rejected without changes; mandatory shortfall not erased
+  ---
+  duration_ms: 1.55553
+  type: 'test'
+  ...
+# Subtest: user cash journal rejects inconsistent event before writing
+ok 16 - user cash journal rejects inconsistent event before writing
+  ---
+  duration_ms: 0.772379
+  type: 'test'
+  ...
+# Subtest: annual settlement uses real RC8 flow, is idempotent and survives codec
+ok 17 - annual settlement uses real RC8 flow, is idempotent and survives codec
+  ---
+  duration_ms: 16197.550288
+  type: 'test'
+  ...
+# Subtest: original operating path has no Master operating metadata
+ok 18 - original operating path has no Master operating metadata
+  ---
+  duration_ms: 9704.534318
+  type: 'test'
+  ...
+# Subtest: idle free agents recover across elapsed seasons only in Master and retain identity
+ok 19 - idle free agents recover across elapsed seasons only in Master and retain identity
+  ---
+  duration_ms: 8594.677245
+  type: 'test'
+  ...
+# Subtest: funded domestic attribution reconciles exact cents even under a revenue cap
+ok 20 - funded domestic attribution reconciles exact cents even under a revenue cap
+  ---
+  duration_ms: 61.565646
+  type: 'test'
+  ...
+# Subtest: country FEI uses weights from CNT, complete cohorts only, and preserves stale values
+ok 21 - country FEI uses weights from CNT, complete cohorts only, and preserves stale values
+  ---
+  duration_ms: 8.36611
+  type: 'test'
+  ...
+# Subtest: user domestic receipts tracked from actual ledger and partial seasons excluded
+ok 22 - user domestic receipts tracked from actual ledger and partial seasons excluded
+  ---
+  duration_ms: 0.717201
+  type: 'test'
+  ...
+# Subtest: Master relegation only applies an explicit existing contract clause
+ok 23 - Master relegation only applies an explicit existing contract clause
+  ---
+  duration_ms: 0.280831
+  type: 'test'
+  ...
+# Subtest: R16 affordable specialist renews at expiry and adds a different role
+ok 24 - R16 affordable specialist renews at expiry and adds a different role
+  ---
+  duration_ms: 56.097743
+  type: 'test'
+  ...
+# Subtest: R16 a cash-starved club retains unexpired terms and releases unaffordable expiry
+ok 25 - R16 a cash-starved club retains unexpired terms and releases unaffordable expiry
+  ---
+  duration_ms: 10.080671
+  type: 'test'
+  ...
+# Subtest: R16 retiring specialist is not renewed or returned to the free market
+ok 26 - R16 retiring specialist is not renewed or returned to the free market
+  ---
+  duration_ms: 16.062478
+  type: 'test'
+  ...
+# Subtest: R16 renewed terms are compatible with existing market schema and codec
+ok 27 - R16 renewed terms are compatible with existing market schema and codec
+  ---
+  duration_ms: 10472.194227
+  type: 'test'
+  ...
+# Subtest: capped receipts preview does not mutate input and allocates exact cents
+ok 28 - capped receipts preview does not mutate input and allocates exact cents
+  ---
+  duration_ms: 1.506038
+  type: 'test'
+  ...
+# Subtest: country data rejects invalid measurements and unknown future dates
+ok 29 - country data rejects invalid measurements and unknown future dates
+  ---
+  duration_ms: 1.701508
+  type: 'test'
+  ...
+# Subtest: reject duplicate season history
+ok 30 - reject duplicate season history
+  ---
+  duration_ms: 0.325596
+  type: 'test'
+  ...
+# Subtest: invalid journal rejects real receipt without changing cash or domestic allocation
+ok 31 - invalid journal rejects real receipt without changing cash or domestic allocation
+  ---
+  duration_ms: 12095.597814
+  type: 'test'
+  ...
+# Subtest: staff strategy changes ranking only in Master and retains essential priority
+ok 32 - staff strategy changes ranking only in Master and retains essential priority
+  ---
+  duration_ms: 0.940712
+  type: 'test'
+  ...
+# Subtest: explicit RC8 profile suppresses legacy Master paired journal and strategy even with balanced economy
+ok 33 - explicit RC8 profile suppresses legacy Master paired journal and strategy even with balanced economy
+  ---
+  duration_ms: 2.551352
+  type: 'test'
+  ...
+# Subtest: Master crisis restructuring cannot unilaterally downgrade or dismiss contracted staff
+ok 34 - Master crisis restructuring cannot unilaterally downgrade or dismiss contracted staff
+  ---
+  duration_ms: 0.544286
+  type: 'test'
+  ...
+# Subtest: Master paid move changes ownership and both balances exactly once
+ok 35 - Master paid move changes ownership and both balances exactly once
+  ---
+  duration_ms: 4.469001
+  type: 'test'
+  ...
+# Subtest: Master rejects invalid sell-on and duplicate source identity before settlement
+ok 36 - Master rejects invalid sell-on and duplicate source identity before settlement
+  ---
+  duration_ms: 0.669961
+  type: 'test'
+  ...
+# Subtest: Master actual winter window preserves unique player ownership and paired journal
+ok 37 - Master actual winter window preserves unique player ownership and paired journal
+  ---
+  duration_ms: 21755.545297
+  type: 'test'
+  ...
+# Subtest: AI sell-on, contract and ownership settle once with conserved cents
+ok 38 - AI sell-on, contract and ownership settle once with conserved cents
+  ---
+  duration_ms: 5.198089
+  type: 'test'
+  ...
+# Subtest: Missing owner or invalid contract rejects without state change
+ok 39 - Missing owner or invalid contract rejects without state change
+  ---
+  duration_ms: 0.49026
+  type: 'test'
+  ...
+# Subtest: User beneficiary cash journal and financial accounts agree
+ok 40 - User beneficiary cash journal and financial accounts agree
+  ---
+  duration_ms: 2.659554
+  type: 'test'
+  ...
+# Subtest: Invalid user cash journal rejects before paying or moving
+ok 41 - Invalid user cash journal rejects before paying or moving
+  ---
+  duration_ms: 0.710001
+  type: 'test'
+  ...
+# Subtest: Buyer beneficiary netting preserves cents and rejects replay
+ok 42 - Buyer beneficiary netting preserves cents and rejects replay
+  ---
+  duration_ms: 0.948084
+  type: 'test'
+  ...
+# Subtest: User transfer preflight rejects invalid journal, missing beneficiary and unfunded commission without mutation
+ok 43 - User transfer preflight rejects invalid journal, missing beneficiary and unfunded commission without mutation
+  ---
+  duration_ms: 1.150381
+  type: 'test'
+  ...
+# Subtest: User purchase preflight rejects duplicate roster identity and corrupt journal
+ok 44 - User purchase preflight rejects duplicate roster identity and corrupt journal
+  ---
+  duration_ms: 1.681009
+  type: 'test'
+  ...
+# Subtest: User transaction rollback restores references, cash, roster, journal and counters; defers persistence
+ok 45 - User transaction rollback restores references, cash, roster, journal and counters; defers persistence
+  ---
+  duration_ms: 1.81355
+  type: 'test'
+  ...
+# Subtest: Actual buy path rolls back counterparty mutation on injected accounting error
+ok 46 - Actual buy path rolls back counterparty mutation on injected accounting error
+  ---
+  duration_ms: 1.286118
+  type: 'test'
+  ...
+# Subtest: Actual sell path restores buyer and roster after accounting failure
+ok 47 - Actual sell path restores buyer and roster after accounting failure
+  ---
+  duration_ms: 1.036341
+  type: 'test'
+  ...
+# Subtest: Actual offer acceptance restores offer and roster after accounting failure
+ok 48 - Actual offer acceptance restores offer and roster after accounting failure
+  ---
+  duration_ms: 19.897421
+  type: 'test'
+  ...
+# Subtest: R11 Master preserves offers when roster minimum or live match prevents sale; Original unchanged
+ok 49 - R11 Master preserves offers when roster minimum or live match prevents sale; Original unchanged
+  ---
+  duration_ms: 0.644494
+  type: 'test'
+  ...
+# Subtest: R11 Master clears only seller-specific contract metadata
+ok 50 - R11 Master clears only seller-specific contract metadata
+  ---
+  duration_ms: 1.531784
+  type: 'test'
+  ...
+# Subtest: R11 rejected transfer requests do not traverse unrelated career data
+ok 51 - R11 rejected transfer requests do not traverse unrelated career data
+  ---
+  duration_ms: 0.577331
+  type: 'test'
+  ...
+# Subtest: R11 economic reconciliation rejects inconsistent totals and missing retained events
+ok 52 - R11 economic reconciliation rejects inconsistent totals and missing retained events
+  ---
+  duration_ms: 4.041155
+  type: 'test'
+  ...
+# Subtest: R11 cash validation rejects malformed legs and verifies exact integer sums
+ok 53 - R11 cash validation rejects malformed legs and verifies exact integer sums
+  ---
+  duration_ms: 0.408324
+  type: 'test'
+  ...
+# Subtest: Free staff retains identity, ages without gaining employment experience, and can be hired only once
+ok 54 - Free staff retains identity, ages without gaining employment experience, and can be hired only once
+  ---
+  duration_ms: 2.43947
+  type: 'test'
+  ...
+# Subtest: Retirement and duplicate identity validation
+ok 55 - Retirement and duplicate identity validation
+  ---
+  duration_ms: 0.964452
+  type: 'test'
+  ...
+# Subtest: Real career coach cycle is idempotent and survives codec
+ok 56 - Real career coach cycle is idempotent and survives codec
+  ---
+  duration_ms: 20950.252295
+  type: 'test'
+  ...
+# Subtest: Retiring AI coach recruits a free coach from another club, preserving identity
+ok 57 - Retiring AI coach recruits a free coach from another club, preserving identity
+  ---
+  duration_ms: 1.386047
+  type: 'test'
+  ...
+# Subtest: AI coach active term protects identity and does not release coach early
+ok 58 - AI coach active term protects identity and does not release coach early
+  ---
+  duration_ms: 0.714793
+  type: 'test'
+  ...
+# Subtest: Legacy coach term initialized without retroactive departure
+ok 59 - Legacy coach term initialized without retroactive departure
+  ---
+  duration_ms: 0.387316
+  type: 'test'
+  ...
+# Subtest: AI coach contract validation rejects malformed terms while retaining QA1 compatibility
+ok 60 - AI coach contract validation rejects malformed terms while retaining QA1 compatibility
+  ---
+  duration_ms: 0.799484
+  type: 'test'
+  ...
+# Subtest: Coach payroll is included only in Master and contractual wage remains fixed
+ok 61 - Coach payroll is included only in Master and contractual wage remains fixed
+  ---
+  duration_ms: 0.559598
+  type: 'test'
+  ...
+# Subtest: AI specialist hires retain market identity and enter Master payroll
+ok 62 - AI specialist hires retain market identity and enter Master payroll
+  ---
+  duration_ms: 9.464937
+  type: 'test'
+  ...
+# Subtest: AI specialist annual cycle is affordable, idempotent and survives codec
+ok 63 - AI specialist annual cycle is affordable, idempotent and survives codec
+  ---
+  duration_ms: 26460.439745
+  type: 'test'
+  ...
+# Subtest: TV contracts lock the existing factor for three seasons, renew only at expiry
+ok 64 - TV contracts lock the existing factor for three seasons, renew only at expiry
+  ---
+  duration_ms: 2.237926
+  type: 'test'
+  ...
+# Subtest: original profile does not create contracts; missing country measurements stay frozen
+ok 65 - original profile does not create contracts; missing country measurements stay frozen
+  ---
+  duration_ms: 2.709815
+  type: 'test'
+  ...
+# Subtest: real career TV getter, country economy, and save codec retain the contract
+ok 66 - real career TV getter, country economy, and save codec retain the contract
+  ---
+  duration_ms: 22201.53746
+  type: 'test'
+  ...
+# Subtest: Master European round receipts reject partial and duplicate fixtures
+ok 67 - Master European round receipts reject partial and duplicate fixtures
+  ---
+  duration_ms: 1.282808
+  type: 'test'
+  ...
+# Subtest: Master stage reward replay is ignored before financial or fan effects
+ok 68 - Master stage reward replay is ignored before financial or fan effects
+  ---
+  duration_ms: 16416.868351
+  type: 'test'
+  ...
+# Subtest: TV snapshot uses its own economy, renews over 12 seasons without changing active contracts
+ok 69 - TV snapshot uses its own economy, renews over 12 seasons without changing active contracts
+  ---
+  duration_ms: 1.662024
+  type: 'test'
+  ...
+# Subtest: country snapshot rejects stale or future reports and negative measurements
+ok 70 - country snapshot rejects stale or future reports and negative measurements
+  ---
+  duration_ms: 3.578298
+  type: 'test'
+  ...
+# Subtest: paired AI fee conserves cents and retains identity
+ok 71 - paired AI fee conserves cents and retains identity
+  ---
+  duration_ms: 1.821473
+  type: 'test'
+  ...
+# Subtest: paired fee rejects stale player, insufficient funds, duplicate and invalid amounts without writes
+ok 72 - paired fee rejects stale player, insufficient funds, duplicate and invalid amounts without writes
+  ---
+  duration_ms: 0.418813
+  type: 'test'
+  ...
+# Subtest: original fee path and reporting unchanged
+ok 73 - original fee path and reporting unchanged
+  ---
+  duration_ms: 0.479695
+  type: 'test'
+  ...
+# Subtest: season report uses RC8 data and is idempotent and serializable
+ok 74 - season report uses RC8 data and is idempotent and serializable
+  ---
+  duration_ms: 2.715307
+  type: 'test'
+  ...
+# Subtest: country snapshot preserves 79 associations and eight normalized indices
+ok 75 - country snapshot preserves 79 associations and eight normalized indices
+  ---
+  duration_ms: 0.51846
+  type: 'test'
+  ...
+# Subtest: six optional strategies do not replace the original economy or eligibility checks
+ok 76 - six optional strategies do not replace the original economy or eligibility checks
+  ---
+  duration_ms: 0.266426
+  type: 'test'
+  ...
+# Subtest: live paired ledger is serializable and exactly reconciles both counterparties
+ok 77 - live paired ledger is serializable and exactly reconciles both counterparties
+  ---
+  duration_ms: 0.786931
+  type: 'test'
+  ...
+# Subtest: measured country SPI uses complete L1/top5/L2 cohorts and keeps missing data absent
+ok 78 - measured country SPI uses complete L1/top5/L2 cohorts and keeps missing data absent
+  ---
+  duration_ms: 0.577941
+  type: 'test'
+  ...
+# Subtest: actual RC8 country coverage and save codec preserve optional Master metadata
+ok 79 - actual RC8 country coverage and save codec preserve optional Master metadata
+  ---
+  duration_ms: 10340.015933
+  type: 'test'
+  ...
+# Subtest: real synthetic winter AI window writes paired journal and retains player identity
+ok 80 - real synthetic winter AI window writes paired journal and retains player identity
+  ---
+  duration_ms: 12010.485804
+  type: 'test'
+  ...
+1..80
+# tests 80
+# suites 0
+# pass 80
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 118551.660126

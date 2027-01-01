@@ -1,0 +1,48 @@
+PASS ro compact 732x292: 10 primary controls, chooser, no horizontal overflow
+PASS ro eight groups, 32 clubs, 16 qualifiers
+PASS ro all seven rounds, 63 matches
+PASS ro continental quotas and complete rankings
+PASS ro annual Intercontinental, five matches and two byes
+PASS ro historical eight-club competition retained
+PASS ro unavailable edition, no fabricated results or slot writes
+PASS en compact 667x280: 10 primary controls, chooser, no horizontal overflow
+PASS en eight groups, 32 clubs, 16 qualifiers
+PASS en all seven rounds, 63 matches
+PASS en continental quotas and complete rankings
+PASS en annual Intercontinental, five matches and two byes
+PASS en historical eight-club competition retained
+PASS en unavailable edition, no fabricated results or slot writes
+PASS AI-only World archive available
+Traceback (most recent call last):
+  File "/tmp/mfw132/repo/scripts/check-r25-10-32-browser.py", line 56, in <module>
+    ctx,p,base=boot(b,'ro','compact',732,292,fixture='managed-report');tap(p,p.locator('.r251032-career-rail [data-r23-tab="match"]'));p.locator('.r24102-outcome').wait_for(state='visible');assert 'Înfrângere' in p.locator('.r24102-outcome').inner_text();assert 'eliminat' not in p.locator('.r24102-outcome').inner_text().lower();shot(p,'group-report-ro');tap(p,p.locator('button[data-r23-act="cup-next"]:visible').first);p.wait_for_timeout(350);assert p.evaluate('ks=>{const s=window.MFWCareer.unpack(localStorage.getItem(ks[0]));return s.world.current.status==="ready"&&s.world.current.rounds.length===1}',h.SLOT_KEYS);ok('group loss permits next matchday through actual button');ctx.close()
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 8562, in evaluate
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.evaluate(expression=expression, arg=mapping.to_impl(arg))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 464, in evaluate
+    return await self._main_frame.evaluate(expression, arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 320, in evaluate
+    await self._channel.send(
+    ...<6 lines>...
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.evaluate: TypeError: Cannot read properties of undefined (reading 'unpack')
+    at eval (eval at evaluate (:290:30), <anonymous>:1:31)
+    at UtilityScript.evaluate (<anonymous>:297:18)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)

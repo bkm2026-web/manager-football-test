@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "baseSha": "58cc43007fdde03af6d90921bb9b45fb0e0adef9079ccef50a25c5f863e69dae",
+  "variantSha": "7f024f32b330b956db2f01e13ab869bdcc8d4a9f4112c85970af16366c5c700c",
+  "config": {
+    "country": "AND",
+    "profile": "original",
+    "start": "lowest",
+    "difficulty": "realist",
+    "seed": 2026,
+    "seasons": 3,
+    "timeoutMs": 180000
+  },
+  "rows": [
+    {
+      "season": 1,
+      "baseUser": {
+        "division": 2,
+        "position": 5,
+        "startCash": 0,
+        "endCash": 255612,
+        "realizedPayroll": 0.24640086844395176
+      },
+      "prototypeUser": {
+        "division": 2,
+        "position": 5,
+        "startCash": 21000,
+        "endCash": 275362,
+        "realizedPayroll": 0.24640086844395176
+      },
+      "baseWarnings": {},
+      "prototypeWarnings": {},
+      "indebted": {
+        "baseline": 78,
+        "prototype": 78,
+        "delta": 0
+      },
+      "stadiumClubs": {
+        "baseline": 78,
+        "prototype": 78,
+        "delta": 0
+      },
+      "otherBankClubs": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "arrearsClubs": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "recoveryClubs": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "negativeOperating": {
+        "baseline": 9,
+        "prototype": 9,
+        "delta": 0
+      },
+      "indebtedNegativeOperating": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "shortfallClubs": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "shortfall": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "closingDebt": {
+        "baseline": 145787906,
+        "prototype": 145787906,
+        "delta": 0
+      },
+      "stadiumDebt": {
+        "baseline": 145787906,
+        "prototype": 145787906,
+        "delta": 0
+      },
+      "otherBankDebt": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "stadiumDue": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "stadiumPaid": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "writeoff": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      }
+    },
+    {
+      "season": 2,
+      "baseUser": {
+        "division": 2,
+        "position": 4,
+        "startCash": 255612,
+        "endCash": 566623,
+        "realizedPayroll": 0.17893271958464915
+      },
+      "prototypeUser": {
+        "division": 2,
+        "position": 5,
+        "startCash": 275362,
+        "endCash": 649146,
+        "realizedPayroll": 0.16053059726492247
+      },
+      "baseWarnings": {},
+      "prototypeWarnings": {},
+      "indebted": {
+        "baseline": 148,
+        "prototype": 150,
+        "delta": 2
+      },
+      "stadiumClubs": {
+        "baseline": 148,
+        "prototype": 150,
+        "delta": 2
+      },
+      "otherBankClubs": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "arrearsClubs": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "recoveryClubs": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "negativeOperating": {
+        "baseline": 5,
+        "prototype": 12,
+        "delta": 7
+      },
+      "indebtedNegativeOperating": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "shortfallClubs": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "shortfall": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "closingDebt": {
+        "baseline": 246624867,
+        "prototype": 253872786,
+        "delta": 7247919
+      },
+      "stadiumDebt": {
+        "baseline": 246624867,
+        "prototype": 253872786,
+        "delta": 7247919
+      },
+      "otherBankDebt": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "stadiumDue": {
+        "baseline": 14578828,
+        "prototype": 14578828,
+        "delta": 0
+      },
+      "stadiumPaid": {
+        "baseline": 14578828,
+        "prototype": 14578828,
+        "delta": 0
+      },
+      "writeoff": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      }
+    },
+    {
+      "season": 3,
+      "baseUser": {
+        "division": 2,
+        "position": 3,
+        "startCash": 566623,
+        "endCash": 949354,
+        "realizedPayroll": 0.15755455261581
+      },
+      "prototypeUser": {
+        "division": 2,
+        "position": 8,
+        "startCash": 649146,
+        "endCash": 1016441,
+        "realizedPayroll": 0.16161041813182198
+      },
+      "baseWarnings": {},
+      "prototypeWarnings": {},
+      "indebted": {
+        "baseline": 190,
+        "prototype": 189,
+        "delta": -1
+      },
+      "stadiumClubs": {
+        "baseline": 190,
+        "prototype": 189,
+        "delta": -1
+      },
+      "otherBankClubs": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "arrearsClubs": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "recoveryClubs": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "negativeOperating": {
+        "baseline": 14,
+        "prototype": 14,
+        "delta": 0
+      },
+      "indebtedNegativeOperating": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "shortfallClubs": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "shortfall": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "closingDebt": {
+        "baseline": 275002390,
+        "prototype": 276400500,
+        "delta": 1398110
+      },
+      "stadiumDebt": {
+        "baseline": 275002390,
+        "prototype": 276400500,
+        "delta": 1398110
+      },
+      "otherBankDebt": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      },
+      "stadiumDue": {
+        "baseline": 25986856,
+        "prototype": 26845228,
+        "delta": 858372
+      },
+      "stadiumPaid": {
+        "baseline": 25986856,
+        "prototype": 26845228,
+        "delta": 858372
+      },
+      "writeoff": {
+        "baseline": 0,
+        "prototype": 0,
+        "delta": 0
+      }
+    }
+  ]
+}

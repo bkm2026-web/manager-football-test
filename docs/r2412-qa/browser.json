@@ -1,0 +1,29 @@
+{
+  "browser": "Chromium injected local assets, actual clicks, simulated storage",
+  "checks": [
+    "Normal home shows only three current slots, even with archived career data",
+    "Two new careers and archived data remain isolated",
+    "Settings available on home, hidden during career creation; closing leaves empty slot untouched",
+    "Settings hidden in all five career tabs at four viewport widths; home settings restored with both saves unchanged",
+    "Five tabs and real club data in RO/EN at four screen widths; navigation is read-only",
+    "Export from Club preserves exact save bytes",
+    "Main menu changes RO/RON/mobile; resumes exact minute-15 match and applies new presentation, without changing save bytes",
+    "Preferences persist across isolated browser reinitialization and exact match restoration",
+    "Cancelled restart during a match leaves save byte-identical",
+    "Cancelled deletion leaves save byte-identical",
+    "Restart respects writer lock",
+    "Restart fails safely on simulated quota failure",
+    "Confirmed restart recreates exact founding state, including formation reset, without touching other slots",
+    "Confirmed deletion frees only selected slot",
+    "Exported pre-restart career can be restored into deleted slot",
+    "Cross-tab change prevents both destructive actions",
+    "Simulated recovery presentation opens archived career; current slots stay untouched"
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Injected fixture; CSP removed; no real HTTP/PWA verification",
+    "Stability/cloud/Drive modules excluded; localStorage and legacy cache simulated",
+    "No PWA upgrade, actual storage, phone or user-retention validation",
+    "Recovery URL navigation blocked; the route branch is tested in Node VM and the resulting archived UI is exercised here"
+  ]
+}

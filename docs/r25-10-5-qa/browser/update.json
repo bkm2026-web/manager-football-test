@@ -1,0 +1,427 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Ready state appears inside existing saves/help dialog",
+    "Offline update check does not send network request",
+    "Failed check is visible while confirmed save is intact",
+    "Waiting update changes existing help button and action, without new cards",
+    "Cancelled update never activates worker or locks the writer",
+    "Save flush failure blocks activation and preserves writer",
+    "RO labels and 24 theme/viewport combinations fit without horizontal overflow",
+    "Confirmed update posts exactly once after successful flush and prevents further writes",
+    "Confirmed career bytes unchanged throughout all update scenarios"
+  ],
+  "geometry": [
+    {
+      "theme": "classic",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 732,
+      "bottom": 292,
+      "width": 732,
+      "height": 292,
+      "viewportWidth": 732,
+      "viewportHeight": 292,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "modern",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 732,
+      "bottom": 292,
+      "width": 732,
+      "height": 292,
+      "viewportWidth": 732,
+      "viewportHeight": 292,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "mobile",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 732,
+      "bottom": 292,
+      "width": 732,
+      "height": 292,
+      "viewportWidth": 732,
+      "viewportHeight": 292,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "elite",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 732,
+      "bottom": 292,
+      "width": 732,
+      "height": 292,
+      "viewportWidth": 732,
+      "viewportHeight": 292,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "minimal",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 732,
+      "bottom": 292,
+      "width": 732,
+      "height": 292,
+      "viewportWidth": 732,
+      "viewportHeight": 292,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "retro",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 732,
+      "bottom": 292,
+      "width": 732,
+      "height": 292,
+      "viewportWidth": 732,
+      "viewportHeight": 292,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "stadium",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 732,
+      "bottom": 292,
+      "width": 732,
+      "height": 292,
+      "viewportWidth": 732,
+      "viewportHeight": 292,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "compact",
+      "viewport": [
+        732,
+        292
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 732,
+      "bottom": 292,
+      "width": 732,
+      "height": 292,
+      "viewportWidth": 732,
+      "viewportHeight": 292,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "classic",
+      "viewport": [
+        844,
+        390
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 844,
+      "bottom": 390,
+      "width": 844,
+      "height": 390,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "modern",
+      "viewport": [
+        844,
+        390
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 844,
+      "bottom": 390,
+      "width": 844,
+      "height": 390,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "mobile",
+      "viewport": [
+        844,
+        390
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 844,
+      "bottom": 390,
+      "width": 844,
+      "height": 390,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "elite",
+      "viewport": [
+        844,
+        390
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 844,
+      "bottom": 390,
+      "width": 844,
+      "height": 390,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "minimal",
+      "viewport": [
+        844,
+        390
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 844,
+      "bottom": 390,
+      "width": 844,
+      "height": 390,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "retro",
+      "viewport": [
+        844,
+        390
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 844,
+      "bottom": 390,
+      "width": 844,
+      "height": 390,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "stadium",
+      "viewport": [
+        844,
+        390
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 844,
+      "bottom": 390,
+      "width": 844,
+      "height": 390,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "compact",
+      "viewport": [
+        844,
+        390
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 844,
+      "bottom": 390,
+      "width": 844,
+      "height": 390,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "classic",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 1366,
+      "bottom": 768,
+      "width": 1366,
+      "height": 768,
+      "viewportWidth": 1366,
+      "viewportHeight": 768,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "modern",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 1366,
+      "bottom": 768,
+      "width": 1366,
+      "height": 768,
+      "viewportWidth": 1366,
+      "viewportHeight": 768,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "mobile",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 1366,
+      "bottom": 768,
+      "width": 1366,
+      "height": 768,
+      "viewportWidth": 1366,
+      "viewportHeight": 768,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "elite",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 1366,
+      "bottom": 768,
+      "width": 1366,
+      "height": 768,
+      "viewportWidth": 1366,
+      "viewportHeight": 768,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "minimal",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 1366,
+      "bottom": 768,
+      "width": 1366,
+      "height": 768,
+      "viewportWidth": 1366,
+      "viewportHeight": 768,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "retro",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 1366,
+      "bottom": 768,
+      "width": 1366,
+      "height": 768,
+      "viewportWidth": 1366,
+      "viewportHeight": 768,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "stadium",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 1366,
+      "bottom": 768,
+      "width": 1366,
+      "height": 768,
+      "viewportWidth": 1366,
+      "viewportHeight": 768,
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "theme": "compact",
+      "viewport": [
+        1366,
+        768
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 1366,
+      "bottom": 768,
+      "width": 1366,
+      "height": 768,
+      "viewportWidth": 1366,
+      "viewportHeight": 768,
+      "overflowX": 0,
+      "overflowY": 0
+    }
+  ],
+  "errors": [],
+  "limits": "Chromium isolated DOM, mocked serviceWorker registration/messages and writer lock; synthetic storage; not PWA installation.",
+  "browser": "144.0.7559.96"
+}

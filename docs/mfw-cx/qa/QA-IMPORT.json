@@ -1,0 +1,11 @@
+{
+  "scope": "synthetic repository directory, not actual game",
+  "checks": {
+    "dry_run_no_writes": "PASS",
+    "additive_copy_and_hashes": "PASS",
+    "idempotent_reimport": "PASS",
+    "conflict_rejected": "PASS",
+    "original_html_and_save_fixture_preserved": "PASS",
+    "source_tamper_rejected": "PASS"
+  }
+}

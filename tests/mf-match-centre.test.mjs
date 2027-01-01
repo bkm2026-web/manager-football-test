@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import {pwaAssets} from '../scripts/pwa-release.mjs';
+const window={};runInNewContext(readFileSync(new URL('../js/mf-match-centre.js',import.meta.url),'utf8'),{window});const {snapshot}=window.MFMatchCentre;
+const plain=x=>JSON.parse(JSON.stringify(x));
+test('away club: scoreboard stays home-away, metrics reverse, source unchanged',()=>{const input={fixture:{h:3,a:0,gh:2,ga:1},stats:{shots:[8,12],poss:[45,55],xg:[.5,1.3]}};const before=JSON.stringify(input);const s=snapshot(input);assert.deepEqual(plain(s.score),[2,1]);assert.deepEqual(plain(s.metrics.shots),[12,8]);assert.deepEqual(plain(s.metrics.poss),[55,45]);assert.equal(JSON.stringify(input),before);});
+test('live partial interval only uses complete recorded frames and excludes future',()=>{const frames=[{min:1,shots:[{side:0,xg:.2}]},{min:2,shots:[]},{min:3,shots:[{side:1,xg:.8}]}];const s=snapshot({fixture:{h:0,a:4},live:{score:[0,0],minute23:2},frames});assert.deepEqual(plain(s.windows),[{start:1,end:2,xg:[.2,0]}]);assert.equal(s.metrics.shots,null);});
+test('missing historical data not invented; incomplete trace omitted',()=>{const s=snapshot({fixture:{h:0,a:4,gh:1,ga:0},frames:[{min:2,shots:[]}]});assert.equal(s.windows.length,0);assert.equal(s.metrics.xg,null);assert.equal(snapshot({fixture:null}),null);});
+test('both active pages and offline assets include match centre',()=>{for(const p of ['js/mf-match-centre.js','css/mf-match-centre.css']){assert.ok(pwaAssets.includes(p));for(const page of ['index.html','start.html'])assert.ok(readFileSync(new URL('../'+page,import.meta.url),'utf8').includes(p));}});

@@ -1,0 +1,10 @@
+{
+  "browser": "Chromium local HTTP",
+  "checks": [],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic data, no physical phone or real Drive",
+    "Full PWA upgrade and old-career migrations not covered"
+  ],
+  "error": "Error('Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:43159/index.html\\nCall log:\\n  - navigating to \"http://127.0.0.1:43159/index.html\", waiting until \"domcontentloaded\"\\n')"
+}

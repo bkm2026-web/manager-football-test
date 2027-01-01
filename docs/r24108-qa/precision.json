@@ -1,0 +1,118 @@
+{
+  "node": "v22.16.0",
+  "scope": "Natural five-season checkpoint, same process and storage in memory; seven alternating median samples, no browser/mobile latency claim",
+  "seasons": 5,
+  "bytes": 403402,
+  "compactBytes": 181078,
+  "warning": {
+    "commands": 63,
+    "arrears": 1334,
+    "availabilityCount": 4,
+    "first": "wage-arrears"
+  },
+  "menuWarm": {
+    "baseMs": 32.31256524999998,
+    "candidateMs": 0.0036866250000002765,
+    "samplesBase": [
+      34.082233375000015,
+      40.47500475000001,
+      32.15768287499998,
+      32.05846324999999,
+      32.31256524999998,
+      35.325810124999975,
+      30.633448500000043
+    ],
+    "samplesCandidate": [
+      0.005563125000008995,
+      0.005006000000008726,
+      0.0032285000000058517,
+      0.0036866250000002765,
+      0.003208374999985608,
+      0.0034625000000119144,
+      0.00949387499997556
+    ],
+    "iterationsPerSample": 8
+  },
+  "briefing": {
+    "baseMs": 5.818547625000008,
+    "candidateMs": 4.820988562499991,
+    "samplesBase": [
+      4.45740381249999,
+      4.561954374999999,
+      6.079940562500013,
+      5.818547625000008,
+      6.346902937500005,
+      5.3289490625000155,
+      6.349759312499998
+    ],
+    "samplesCandidate": [
+      4.820988562499991,
+      6.08651175,
+      4.154399687499989,
+      4.1135204375,
+      5.241423437499975,
+      3.3432566250000093,
+      5.381640187499983
+    ],
+    "iterationsPerSample": 16
+  },
+  "cupEnergy": {
+    "commands": 53,
+    "leagueMean": 74.89055555555555,
+    "leagueMin": 38.82,
+    "cupMean": 100,
+    "cupMin": 100,
+    "illustrativeCarryMean": 77.94611111111111,
+    "note": "5 energy is an illustrative sensitivity probe, not calibrated; league has already applied +17 recovery. Existing cups use separate snapshots and reset energy per competition."
+  },
+  "aiRotation": {
+    "thresholds": [
+      {
+        "tiredStart": false,
+        "trials": 40,
+        "rotations": 0,
+        "matchesWithRotation": 0,
+        "goalsBase": 107,
+        "goalsTrial": 107,
+        "pointsBase": 116,
+        "pointsTrial": 116,
+        "threshold": 70,
+        "minutes": [
+          60,
+          75
+        ]
+      },
+      {
+        "tiredStart": false,
+        "trials": 40,
+        "rotations": 0,
+        "matchesWithRotation": 0,
+        "goalsBase": 107,
+        "goalsTrial": 107,
+        "pointsBase": 116,
+        "pointsTrial": 116,
+        "threshold": 80,
+        "minutes": [
+          60,
+          75
+        ]
+      },
+      {
+        "tiredStart": true,
+        "trials": 40,
+        "rotations": 80,
+        "matchesWithRotation": 40,
+        "goalsBase": 79,
+        "goalsTrial": 79,
+        "pointsBase": 96,
+        "pointsTrial": 96,
+        "threshold": 70,
+        "minutes": [
+          60,
+          75
+        ]
+      }
+    ],
+    "note": "Controlled continuations from minute 15, one cup roster pair, seeds varied; tiredStart is a deliberately controlled 65-energy cap for AI outfield starters at minute 15, not a naturally generated fixture. No inference about overall balance. Prototype uses ordinary legal coach action, not enabled in runtime."
+  }
+}

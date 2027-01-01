@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "rows": [
+    {
+      "career": "AND-24006-ctx0-fixture-keeper-micro",
+      "matches": 90,
+      "seasons": 1,
+      "youthMatches": 90,
+      "cupMatches": 2,
+      "restorations": 2
+    },
+    {
+      "career": "ROU-24006-ctx0-fixture-keeper-micro",
+      "matches": 240,
+      "seasons": 1,
+      "youthMatches": 240,
+      "cupMatches": 6,
+      "restorations": 2
+    },
+    {
+      "career": "ENG-24006-ctx0-fixture-keeper-micro",
+      "matches": 380,
+      "seasons": 1,
+      "youthMatches": 380,
+      "cupMatches": 6,
+      "restorations": 2
+    },
+    {
+      "career": "GER-24006-ctx0-fixture-keeper-micro",
+      "matches": 306,
+      "seasons": 1,
+      "youthMatches": 306,
+      "cupMatches": 10,
+      "restorations": 2
+    },
+    {
+      "career": "GIB-24006-ctx0-fixture-keeper-micro",
+      "matches": 110,
+      "seasons": 1,
+      "youthMatches": 110,
+      "cupMatches": 1,
+      "restorations": 2
+    },
+    {
+      "career": "ROU-24006-ctx1-fixture-keeper-micro",
+      "matches": 240,
+      "seasons": 1,
+      "youthMatches": 240,
+      "cupMatches": 8,
+      "restorations": 2
+    },
+    {
+      "career": "GIB-24006-ctx1-fixture-keeper-micro",
+      "matches": 110,
+      "seasons": 1,
+      "youthMatches": 110,
+      "cupMatches": 1,
+      "restorations": 2
+    },
+    {
+      "career": "AND-24006-ctx0-natural-keeper-micro",
+      "matches": 72,
+      "seasons": 1,
+      "youthMatches": 72,
+      "cupMatches": 1,
+      "restorations": 2
+    },
+    {
+      "career": "ROU-24006-ctx0-natural-keeper-micro",
+      "matches": 156,
+      "seasons": 1,
+      "youthMatches": 156,
+      "cupMatches": 1,
+      "restorations": 2
+    }
+  ],
+  "matches": 1704,
+  "seasons": 9,
+  "youthMatches": 1704,
+  "cupMatches": 36,
+  "restorations": 18
+}

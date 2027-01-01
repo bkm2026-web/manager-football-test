@@ -1,0 +1,484 @@
+
+> test
+> npm run check:static && npm run test:basic
+
+
+> check:static
+> node scripts/check-basic-project.mjs
+
+PASS Current startup entry (41 loaded scripts; current alias checked once)
+PASS Local runtime resources (72 unique local files read so far)
+PASS JavaScript syntax (42 files + 1 inline scripts, no execution)
+PASS Current cache inventory (74 asset digests in one comparison)
+Static essentials: 4/4 control groups PASS; 75 unique files read. No historical or live-browser tests.
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> test:basic
+> node --test tests/basic-current-*.test.mjs tests/r2483-unified.test.mjs tests/mf-interface.test.mjs tests/global-currency.test.mjs
+
+R25.2 AND: 18 league rounds, national cup, S2 intake 8/8, 19 seniors
+R25.2 cohort: original unpromoted players leave at age 20, new intake S4, two historical promotions retained
+✔ R25.2 old Basic and R25.1 read unchanged; intake explicit, reproducible, detached, no senior cost or RNG (186.924248ms)
+✔ R25.2 promotion is atomic: same identity, attributes and potential; real senior wage and registration, no fee (94.277485ms)
+✔ R25.2 mixed deals, loan reservations, capacity, competition caps and promotion history remain consistent (281.497413ms)
+✔ R25.2 compact/local commands, owner projection, malformed academy or promotion history rejected (293.42423ms)
+✔ R25.2 natural season: promoted player plays and earns wages, cup and league archive preserve identity, new intake and growth (983.60181ms)
+✔ R25.2 cohort aging at 20, S2 promotion after mixed arrival, historical resale threshold and identity survive to S4 (2419.855374ms)
+✔ adaptive presentation uses both dimensions and primary pointer, not device name (1.526685ms)
+✔ split panes are disabled when desktop window is narrow or low (0.142073ms)
+✔ AUD-01 reciprocal loan preserves Advanced specialisation and individual intensity through compact restore and real season rollover (1885.973872ms)
+✔ AUD-02 outbound loan preserves Advanced selection and rejects impossible saved profile (1036.630933ms)
+✔ AUD-03 market projections are detached and ownership index agrees with legacy lookup across loan modes (73.912012ms)
+✔ R25.10 inventory read-only and activation atomic, no finances, historical results or RNG changed (188.612607ms)
+✔ R25.10 existing choices retained and world waits until next season (196.903441ms)
+✔ R25.10 activation blocked during live, report and cup boundaries; older states not migrated (110.192198ms)
+✔ R25.10 compact slot activation single write, stale conflict, retry receipt and other slots untouched (117.551608ms)
+✔ R25.10 season outlook derives confirmed dates and current payroll; no money, RNG or history changed (80.211862ms)
+✔ R25.10 outlook reflects prepaid project once, signed sponsor and later fixtures, without posting forecast amounts (110.433456ms)
+R25.5 natural match stats {
+  home: {
+    attacks: 19,
+    passes: 35,
+    completed: 27,
+    entries: 11,
+    interceptions: 3,
+    stops: 3,
+    shots: 8,
+    onTarget: 2,
+    goals: 0,
+    xg: 0.88,
+    yellow: 0,
+    red: 0,
+    injuries: 2,
+    setPieces: 2
+  },
+  away: {
+    attacks: 17,
+    passes: 33,
+    completed: 30,
+    entries: 14,
+    interceptions: 8,
+    stops: 5,
+    shots: 11,
+    onTarget: 5,
+    goals: 0,
+    xg: 1.58,
+    yellow: 1,
+    red: 0,
+    injuries: 0,
+    setPieces: 0
+  }
+}
+R25.5 96-seed matched samples: {
+  strong: {
+    attacks: 2361,
+    passes: 4620,
+    completed: 4438,
+    entries: 2179,
+    shots: 1793,
+    goals: 284,
+    xg: 293.5
+  },
+  weak: {
+    attacks: 1606,
+    passes: 3026,
+    completed: 2557,
+    entries: 1137,
+    shots: 1077,
+    goals: 104,
+    xg: 89.15
+  },
+  press: {
+    attacks: 1537,
+    passes: 2744,
+    completed: 2120,
+    entries: 913,
+    shots: 896,
+    goals: 86,
+    xg: 76.86
+  },
+  low: {
+    attacks: 1678,
+    passes: 3099,
+    completed: 2607,
+    entries: 1186,
+    shots: 1060,
+    goals: 79,
+    xg: 85.61
+  },
+  base: {
+    attacks: 1622,
+    passes: 2981,
+    completed: 2450,
+    entries: 1091,
+    shots: 1041,
+    goals: 101,
+    xg: 88.26
+  },
+  legacy: {
+    attacks: 0,
+    passes: 0,
+    completed: 0,
+    entries: 0,
+    shots: 1050,
+    goals: 85,
+    xg: 85.35
+  }
+}
+R25.5 AI sample { lead: 21, trail: 20, fatigue: 60, sub: 60 }
+R25.5 natural AND { played: 16, cups: 1, cupMatches: 2, season: 2 }
+✔ R25.5 old formats remain byte-stable, activation explicit, compact restore and old live match completes (338.565983ms)
+✔ R25.5 discrete phases, actual participant IDs, exact stats, fast/step parity and restore (217.667046ms)
+✔ R25.5 attacking route and live instruction changes affect subsequent phases, never past journal (47.523914ms)
+✔ R25.5 measured passing quality and pressing influence phases over identical seed sets (3341.946622ms)
+✔ R25.5 half-time AI reacts to lead/trail and fatigue, legal subs, no duplicate execution (299.909566ms)
+✔ R25.5 validator rejects version and journal tampering including phase participants and impossible sequences (54.47042ms)
+✔ R25.5 cumulative natural league, national cup and rollover, actual advanced journal (994.787892ms)
+Audit II xG per attack {
+  old: [ 0.07719055793991418, 0.07717521902377976, 0.077227143437627 ],
+  now: [ 0.08613099870298316, 0.07746205170975817, 0.06973898989899006 ]
+}
+✔ Audit II defensive coverage creates a real conditional trade-off for identical attributes and seed sets (1218.372998ms)
+✔ Audit II new Advanced fixtures are versioned, Basic remains unmarked, compact/standard resume identical (285.430282ms)
+✔ Audit III chronological foreign lookup equals independent reconstruction, including pre-activation and rewind (2756.72338ms)
+✔ Audit III navigation does not copy entire archives, preserves old projection and returns detached actions (824.173351ms)
+✔ Audit III exact UTF-8 size, raw-only shared slot accounting, incomplete reads and no writes (36.54322ms)
+✔ Audit IV dated income and operating terms: all 9 modules, same opening funds, distinct tiers/schedules, independent of cash (1014.281621ms)
+✔ Audit IV migration of mature legacy save is read-only until explicit safe prepare; only future periods use policy 3 (2565.937455ms)
+✔ Audit IV migration is deferred through match/report; local session applies one safe commit and records policy fact (228.656832ms)
+✔ Audit IV upkeep starts only on future dues after completion, downsizing preserves paid history, and scout orders retain original level (1460.266054ms)
+✔ Audit IV coach downsizing resets focus, disallows incompatible pending upgrades and does not refund; rehire works (457.73339ms)
+✔ Audit IV legacy arrears are neither cancelled nor double charged; fixed support and future debts replay exactly (528.794666ms)
+✔ Audit IV reserves domestic AI cash, keeps signed prices, offers cheapest free option without leaking potential (54.920505ms)
+✔ R25.10.3.1 production founding activates all nine modules at revision zero, free of charge and without RNG changes (778.98272ms)
+✔ R25.10.3.1 safe upgrade is pure, atomic and idempotent; retains prior focus, tactics, and both other slots (154.797827ms)
+✔ R25.10.3.1 existing live match remains byte identical through final whistle; activation waits for ready; one write at next (189.60921ms)
+✔ R25.10.3.1 deferred world starts naturally after first season; prior external archive stays unchanged (5076.915947ms)
+✔ R25.10.3.1 restart creates default Advanced in one commit; legacy recovery API stays untouched (93.893985ms)
+✔ Calendar governance: all 174 catalog divisions reserve 21 windows at least three days apart, within 365 days (3.941352ms)
+✔ Calendar governance: new draws respect pots and seeded byes; no new sports results for historical editions (61.619802ms)
+✔ Calendar governance: timeline uses authoritative dates, rounds, senior and youth results; viewing does not write state (178.01446ms)
+✔ Calendar governance: historical order and marker tampering rejected (118.55908ms)
+✔ Lossless bounded codec: new envelope exact, legacy readable and corrupt streams rejected (719.387059ms)
+✔ IndexedDB migration preserves 10/25/50-year snapshots exactly, including mixed standard/compact, reload and old-reader guard (2408.120081ms)
+✔ Aborted initial migration retains every legacy byte; interrupted pointer cleanup resumes without duplicate or lost slots (59.860877ms)
+✔ Confirmed transaction gates real career commands; abort, failed readback and retry preserve prior revision and other slots (1961.355608ms)
+✔ Concurrent vault writers: transactional CAS rejects stale second writer, no overwrite or stale fallback (335.080461ms)
+✔ Explicit recovery of prior validated copy after corrupt latest, deletion removes both copies, damaged migration remains exportable (987.766473ms)
+✔ Unavailable or missing DB after migration fails closed; no old local bytes overwritten, unsupported browser legacy path explicit (50.163728ms)
+✔ Migration never discards unexpected local changes; writer loss aborts transaction without confirmed mutation (215.938467ms)
+✔ Founding, restart, live match and subsequent recovery retain confirmed portable state, corrupt previous is never adopted (523.007892ms)
+R25.9 two projects { coachDays: 14, stadiumDays: 28, paid: 6000, capacity: 1000 }
+R25.9 staff training after two rounds {
+  youth: [
+    1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1
+  ],
+  senior: [ 1, 1, 1, 1 ]
+}
+R25.9 rollover { season: 2, projects: 3, academyLevel: 2, injuryReduction: 3 }
+✔ R25.9 opt-in preserves R25.8, existing staff, finance and RNG; stable names; compact session restore (231.752025ms)
+✔ R25.9 two concurrent prepaid projects, no early benefit, safe completion, no double debit (264.806002ms)
+✔ R25.9 staff priority redistributes real training progress with same match RNG and bounded rates (298.285249ms)
+✔ R25.9 scouting assignment uses completed level and keeps previous dated reports valid (270.573703ms)
+✔ R25.9 forged projects, marker, completion and ledger rejected; insufficient cash and live phase atomic (164.859613ms)
+✔ R25.9 projects persist across natural season and national cup with earlier Advanced mechanics enabled (839.218461ms)
+{ divisions: 174, projections: 171, participants: 3 }
+{
+  cups: [ 'national', 'elite', 'super', 'world' ],
+  recorded: 22,
+  qualifierSources: 6
+}
+{ foreignReplayDivisions: 19 }
+✔ Competition Center: active senior and U20 standings exactly recomputed from all recorded matches; future scores not disclosed (4622.179323ms)
+✔ Competition Center: every current catalog division, actual synchronized foreign round scores and no invented domestic inactive score (819.877103ms)
+✔ Competition Center: full national and international cup draws, rounds and archived qualifier sources, distinct competition IDs (37.701322ms)
+✔ Competition Center: foreign archive deterministic replay only when complete standings agree, U20 historical rounds persisted, senior archive scores not fabricated (154.139984ms)
+✔ sporting dates agree across the season boundary in RO and EN (9.568266ms)
+✔ calendar separates one renewal from a reciprocal loan and preserves the save (122.169634ms)
+✔ briefing routes money to finance and missing registration to the exact player list (66.613843ms)
+✔ historical injury keeps its recorded date and distinguishes current recovery (38.611913ms)
+✔ saved scouting report opens a current offer, then the squad profile after signing (98.605599ms)
+✔ Contextual league rule: identical AI and Auto both sides, bounded shot probabilities and replay (1331.875679ms)
+✔ Contextual rule: Semi approvals reproduce Auto, tampering and neutral activation rejected (300.847788ms)
+✔ Contextual rule: opt-in at safe league boundary, no automatic adoption, save replay and core fact (1000.502763ms)
+✔ Contextual rule: senior league only, AI-only rounds, cup and U20 unaffected, season rollover (2963.830955ms)
+✔ Progression: Auto and AI equal on both sides; live equals full and actual geometry matches (2307.521037ms)
+✔ Progression: Semi approvals reproduce Auto; neutral and forged version rejected (440.132346ms)
+✔ Progression: explicit safe boundary, independent context flag, save replay and core fact (1697.796181ms)
+✔ Progression: senior league only, AI-only rounds, cup and U20 unaffected, season rollover (3343.626223ms)
+Background audit {"records":7,"matches":222,"elapsedMs":6378,"bytes":486469}
+Managed audit {"winner":"ESP:1:3","userMatches":2,"backgroundMatches":223,"archiveBytes":597936,"compactBytes":233526}
+✔ Continental governance: prior season entitlement, six regions, 8 competitions, all quota places unique (4514.985071ms)
+✔ Continental preliminary: every team enters a real knockout bracket; byes have no fixtures (0.617839ms)
+✔ Continental background: complete real results, all non-managed tournaments, deterministic archive and calendar (6391.828221ms)
+✔ Continental managed tournament: full pool, live/full parity, archive after elimination, mandatory follow-ons (4081.353418ms)
+R25.1 natural AND season: 18 league rounds, 5 development/cup commands, 3 attribute gains, max 3/3, rollover S2
+✔ R25.1 profiles derive actual strengths and alternate OVR without unlocking positions or rewriting saves (117.47468ms)
+✔ R25.1 explicit specialized focus upgrades format only on commit; invalid role/team focus and malformed marker rejected (150.828713ms)
+✔ R25.1 real sporting day advances specialized target, aptitude adds progress and the chosen attribute reaches the match snapshot (279.591596ms)
+✔ R25.1 age, seasonal gain cap, attribute cap, OVR potential and injury are respected (176.232691ms)
+✔ R25.1 natural season with specialized training and rollover; same ID retains aptitude, no fourth training gain (878.984267ms)
+✔ Domestic governance: first national draw activates safely; lower division national cup winner earns federation berth within fixed quota (4897.894494ms)
+✔ National super cup: opening day, one neutral unified match, exact live/full, no league results, archive and next league day (1067.297607ms)
+✔ National super cup: league and cup double selects actual D1 runner-up next season; historical registrations remain valid (8049.259294ms)
+✔ Domestic governance: AI-only super cup is archived exactly once, quotas remain six in larger European association (6859.005282ms)
+✔ Non-European association: national cup does not create an unapproved continental berth (6443.463438ms)
+R25.3 natural AND: 3 gains; minimum graduate energy 46.05; cup and S2 rollover
+✔ R25.3 inactive read-only projections and explicit activation preserve R24.8.3/R25.1/R25.2 and codec (198.66223ms)
+✔ R25.3 local compact selection, no-op, individual override, invalid modes and markers (185.041104ms)
+✔ R25.3 actual healthy sporting days trade training units for energy, individual intensity overrides team (146.047725ms)
+✔ R25.3 recovery supersedes intensity; injury stops workload; age cap retains workload but not gains (270.850659ms)
+✔ R25.3 personality changes morale from a real settled fixture without changing that fixture, reacts once (60.057783ms)
+✔ R25.3 natural season with academy graduate, high intensity, national cup and rollover (777.359317ms)
+✔ R25.3 intense falls back to light below 60 energy at the training interval, no free high-load gain (77.490013ms)
+✔ Same OVR: public expected growth premium and age depreciation, progressive bounded wage, no hidden potential leak (82.356787ms)
+✔ New quote and transaction reconcile price, payroll agreement, counterparty and reserve; stale pricing or changed receipt rejected (76.800717ms)
+✔ Prior current-Basic receipt and active wages load unchanged; a new deal uses revision 2 without rewriting earlier entries (35.997256ms)
+✔ Full cash is spendable; reserve and arrears remain advisory; investment cannot exceed cash (4.280614ms)
+✔ Investment can consume the last 1500 EUR without negative cash and survives save roundtrip (32.440696ms)
+✔ Stadium projection uses capacity, current league/cup demand and fixed ticket only; it is read-only and not guaranteed payback (8.956171ms)
+✔ Transfers and inbound loans may use exact available cash; no transaction can spend beyond cash (86.402057ms)
+✔ Natural fixture commands accumulate operating and wage arrears after a last-euro investment and repay from later gate revenue (452.793548ms)
+✔ Current R24.11.2 save with prior monthly rescue income opens byte-for-byte; only future periods use the new policy (148.552847ms)
+✔ AI buyer reserves its own net payroll shortfall and arrears, not a fixed 1500 EUR (20.835874ms)
+✔ Global governance: cycle is anchored in canonical continental editions; exact quotas and no double entry (985.466194ms)
+✔ Global calendar: every catalog division fits all 21 post-league windows in one season (0.62524ms)
+✔ Global archives: annual 6-champion cup, 32-club groups and round-of-16 draw, all results canonical (4.782137ms)
+✔ Global match: live and fast use the same engine, group loss does not eliminate early (2341.105132ms)
+✔ Global validation rejects missing AI edition, foreign draw alteration, group shootout and false qualifier (127.385478ms)
+✔ visual identity is optional, copied, validated and has no sporting or economic effect (156.41317ms)
+✔ identity survives standard/compact import, local commands and restart; other slots remain untouched (101.658277ms)
+✔ invalid cosmetic enums, colours, version and unexpected data are rejected (7.245319ms)
+✔ R25.10.14: migration preserves paid investment rows and every previous field except the dated marker and revision (2082.27642ms)
+✔ R25.10.14: mixed old/new policy history replays after season rollover and future investment (4319.186628ms)
+✔ R25.10.14: reserve rule changes future AI investments only, no senior RNG, youth results or manager ledger changes before cutover (2918.413172ms)
+✔ R25.10.14: local session defers activation through live and report, commits one migration and keeps stale commands atomic (1349.870487ms)
+✔ B01 unified edition founds all 79 associations and keeps exact standard/compact portable identity (2293.318647ms)
+✔ B05/B25 conservative current-catalog calendar bound: injuries from legal matches expire by next season (0.91677ms)
+✔ B17/B18 explicit standard restore of a compact import is standard; omitted mode retains compatibility; no career rewrite (44.317792ms)
+✔ B18/B38 explicit standard import can fail quota without writing; retry compact preserves original payload and other slot (14.298364ms)
+✔ B42/B45 all current owner projections reject a second actor and foreign scope; public view detached and no RNG disclosure (77.772461ms)
+✔ B03/B17/B43 latest edition rapid vs segmented with no intervention and mid-match cross-representation restore (117.207673ms)
+✔ B30 watchlist, persistent sourced scouting estimate, sport-day quote expiry and rejection are integrated in latest edition (111.801335ms)
+✔ Keeper support: Auto and AI equal on both sides; live equals full and actual geometry matches (3461.944185ms)
+✔ Keeper support: Semi approvals reproduce Auto; neutral and forged version rejected (359.042709ms)
+✔ Keeper support: explicit safe boundary, independent context flag, save replay and core fact (1304.301304ms)
+✔ Keeper support: senior league only, AI-only rounds, cup and U20 unaffected, season rollover (3611.294387ms)
+✔ locale preference and browser defaults (10.281123ms)
+✔ language changes are separate from save storage (14.781661ms)
+✔ starting captain preparation factor increases by 0.005 (capped), benched captain does not, no persistent stat bonus (90.521151ms)
+✔ training delegation uses same recommendation, does not spend, explicit team plan switches to manual (32.334594ms)
+✔ lineup delegation recomputes when preparing, preserves manual confirmation and skips kickoff changes (36.706708ms)
+✔ persistent inbox is owner-only and detached; explicit read/replay changes only metadata (27.120953ms)
+✔ invalid manager state/version, duplicate message/report, false future date, absent captain rejected (93.574719ms)
+✔ rapid vs detailed: same state, deterministic inbox IDs, captain and delegation enabled (113.669131ms)
+active graduate discovery observations 7
+✔ R25.10.12: R25.10.11 migration is read-only until ready, preserves original domain and format (1019.101262ms)
+✔ R25.10.12: multi-round free proposal, persistence, no mutation before confirmation, audit and repeat rejection (758.742336ms)
+✔ R25.10.12: purchase commits identity, seller AI cash, owner contract, wages and one financial entry (138.255602ms)
+✔ R25.10.12: competing real sale buyers, select alternative with own quote, exact settlement and cancelled competitors (169.296518ms)
+✔ R25.10.12: stale quote, tamper, cancel, expiry, no sporting RNG impact, insufficient funds (385.225602ms)
+✔ R25.10.12: discovery uncertainty narrows after paid observation, no pending disclosure and no read write (921.211685ms)
+✔ R25.10.12: natural academy graduates retain potential and ownership; active graduates discoverable (4317.162755ms)
+✔ all five shapes use 11 distinct players on correct roles and retain maximum possible starters (299.317424ms)
+✔ formation-specific XI validation and explicit recommendations (64.267562ms)
+✔ controlled equal-quality squads show model trade-offs without arbitrary formation bonus (12.732174ms)
+✔ formation affects actual match simulation, with deterministic fast and segmented parity for every shape (614.106978ms)
+✔ non-default formation substitutions use actual slots and cannot change shape mid-match (153.284578ms)
+R25.6 natural AND { matches: 16, cups: 1, season: 2, payroll: 12 }
+✔ R25.6 explicit activation, legacy format and prior receipts unchanged; compact restore (261.289291ms)
+✔ R25.6 accepted purchase posts negotiated fee once and binds wage and duration (101.547046ms)
+✔ R25.6 refusals and expired quotes atomic; free agent wage negotiation (141.737891ms)
+✔ R25.6 negotiated sale and fixed-wage replacement, unchanged loan terms (63.724346ms)
+✔ R25.6 individually negotiated renewal preserves cash, rejects stale terms and bulk bypass (38.354585ms)
+✔ R25.6 cumulative league, cup, rollover, real payroll and renewal after rollover (947.083835ms)
+✔ Organization audit: baseline is the original module; all experimental variants are separate and replayable (425.724711ms)
+✔ Organization audit: diagnostics are read-only and reconcile the same actual journal and replay geometry (690.942258ms)
+✔ Organization pilot: 32 Auto/AI sporting identities and 32 step/full identities in both contexts (1677.281084ms)
+✔ Organization pilot: 8 Semi approvals reproduce Auto with no recommendation mutation (433.628603ms)
+✔ Organization QA opening states: five valid top-tier fixtures in the original save reader, both encodings (1104.600612ms)
+✔ Scoped registration index preserves transfers, AI swaps, loan expiry and chronological order (1.970823ms)
+✔ Club projection uses the same cash, reserve, arrears and market budget without mutating state (102.518516ms)
+✔ Owned read snapshot returns the same projections, detaches results and retains per-request authority (301.321197ms)
+✔ codec preserves exact UTF-8 bytes including escaped JSON and international characters (196.195883ms)
+✔ deterministic fuzz of literal lengths, backreferences, boundary sizes and repeated data (151.870307ms)
+✔ malformed token, checksum, excessive decoded length, truncated or invalid base64 are rejected (48.621653ms)
+✔ current save is not rewritten just by reading or listing; explicit conversion is reversible byte for byte (48.014319ms)
+✔ compact and standard storage paths produce identical career, RNG, revision and facts, including live progression from minute 15 to 30 (238.587757ms)
+✔ quota failure, ignored write and stale expected bytes preserve old save on compact or revert (31.805222ms)
+✔ compact command failed write and retry exactly once, receipt replay, other slot unchanged (80.38591ms)
+✔ invalid compact payload cannot become an occupied or empty slot; exportable damaged bytes remain (26.061928ms)
+✔ portable export restores exact prior format, compressed export accepted, restart preserves storage mode (89.590898ms)
+✔ valid compact restore rejects invalid inner career and nested compression (25.213954ms)
+✔ codec load precedes slots on both active pages and is included in hashed offline inventory (1.798163ms)
+✔ portable backup can be explicitly restored directly in compact form when standard form would exceed a simulated quota (58.877073ms)
+✔ sale repairs registration before XI; suspended keeper stays restricted; funds and input unchanged (140.873578ms)
+✔ outbound loan uses same repair path and retains owner contract (53.504601ms)
+✔ same individual training preserves progress; real change resets it (151.096036ms)
+✔ local unchanged selections skip writes, manual takeover still commits, explicit receipt preserved (132.729676ms)
+✔ menu summaries reuse exact bytes only; same revision replacement, corruption, empty and denied storage invalidate; opening revalidates (74.25239ms)
+✔ manager notices order contracts before individual absences; market status matches full read model (333.33347ms)
+✔ Realism: four distinct styles; Auto and AI use identical policy and supplied initial plans on both sides (2312.994807ms)
+✔ Realism: live, half and full exact; semi acceptance reproduces Auto and advice does not consume RNG (2019.357165ms)
+✔ Realism: explicit venue and rules version replay; invalid markers or journal changes rejected (1497.822082ms)
+✔ Realism career adoption only on safe kickoff, all modes, marker persists and standard/compact save replay (3092.885726ms)
+✔ Realism league and national cup integration: neutral cup venue, continued save, and AI-only rounds (3218.285298ms)
+✔ three distinct caps, registration list query is detached; changes to one list do not mutate ownership or RNG (258.166776ms)
+✔ unregistered players cannot start or substitute; match roster, minutes, pack and resume are consistent (179.362828ms)
+✔ window lock, mid-season edit and rollover reset do not rewrite history (968.553939ms)
+✔ national cup uses its separate match roster and keeps zero-minute excluded players in archive (925.132582ms)
+✔ invalid registration, reserve or contract tampering rejected; compact command commit retries exactly once (117.699913ms)
+✔ Normal MFW boot retains exclusive writer but does not open unrelated legacy storage; explicit recovery does (4.860196ms)
+✔ A denied writer lock blocks normal and recovery startup (2.209011ms)
+✔ Current cloud wrapper starts writer/PWA setup without reading legacy cloud links or polling (1.448297ms)
+R25.7 natural AND { matches: 16, cups: 1, season: 2, paidAssignments: 13 }
+✔ R25.7 explicit activation, legacy format and free dated report unchanged; compact restore (347.767663ms)
+✔ R25.7 discovery exposes more real eligible targets, watchlist makes a legal market offer (93.805463ms)
+✔ R25.7 paid assignment and completion by sporting day, precise dated range and no query mutation (334.065363ms)
+✔ R25.7 existing specialist levels increase capacity and reduce duration, independent fees; rejects tampering (109.617187ms)
+✔ R25.7 insufficient cash and live match reject atomically; purchase is independent of scouting (69.065788ms)
+✔ R25.7 cumulative match engine, cup and rollover preserve scouting ledger, completed reports and seasonal cap (1309.849754ms)
+✔ R25.7 paid report survives purchase while pending, remains a dated snapshot and fee is verified (335.248508ms)
+✔ R25.7 scouting uses no match randomness and does not change results on otherwise identical funded careers (303.174773ms)
+✔ Selective GK audit: baseline is the original module; all experimental variants are separate and replayable (918.142609ms)
+✔ Selective GK audit: diagnostics are read-only and reconcile the same actual journal and replay geometry (338.229523ms)
+✔ Selective GK candidate: 32 Auto/AI sporting identities and 32 step/full identities in both contexts (3741.922459ms)
+✔ Selective GK candidate: 8 Semi approvals reproduce Auto with no recommendation mutation (597.121312ms)
+✔ Selective GK QA opening states: five valid top-tier fixtures in the original save reader, both encodings (1415.944834ms)
+✔ Keeper support and save distribution: role-safe, geometry-consistent, no immediate return loop (724.745579ms)
+✔ Spatial engine: 32 seeds, full / 5 minute / half views share identical journal, result and RNG (3309.381399ms)
+✔ Spatial live tactical changes use actual positions and replay validates complete event journal (162.83478ms)
+✔ Production league: instant full, interval continuation and compact restore settle identically (1610.877323ms)
+✔ Production season and national cup: full and segmented settlement, promotion rollover and portable saves (3709.478023ms)
+✔ AI preparation uses five existing shapes, eligible players and no mutation or RNG draw (114.397919ms)
+✔ AI chooses defence-heavy available squad and rests pressing when tired (21.871649ms)
+✔ Refined rules preserve real energy costs and strengthen attacking presence trade-off (33.109121ms)
+✔ A match already in progress under previous rules completes under its saved match revision; next match uses refined rules (105.949858ms)
+✔ National cup forecasts the actual selected formation and preserves match version on restore (844.273404ms)
+✔ Repeated startup notifications cannot turn a failed migration into a successful boot (31.107663ms)
+✔ A failed post-migration startup never falls back to empty legacy slots even on repeated notifications (9.538548ms)
+✔ A late IndexedDB upgrade after a blocked open is aborted and the late connection is closed (0.49876ms)
+✔ Automatic assistant: 32 seeds on both sides are journal-identical to AI vs AI; no changes to initial XI or plan (2175.258067ms)
+✔ Automatic assistant: full, live, and half views replay identically; manual overrides permitted and validated (645.756099ms)
+✔ Semi assistant: advice is a read-only proposal; accept uses same policy; ignore remains exactly manual (3531.774308ms)
+✔ League: explicit choice, quick/full vs segmented exact, save marker, compact round trip, legacy manual mode unchanged (1133.127487ms)
+✔ League semi: accept via authoritative command, rejects mixed/invalid payload; local facts and rollback (569.565035ms)
+✔ National cup: assisted live and full match settle identically; choice survives season rollover (3241.338769ms)
+R25.4 isolated 64-seed samples: {
+  defensive: { shots: 718, xg: 51.050000000000004 },
+  attacking: { shots: 744, xg: 67.59 },
+  quick: { shots: 770, xg: 56.55 },
+  slow: { shots: 700, xg: 62.420000000000016 },
+  narrow: { shots: 744, xg: 60.30000000000001 },
+  wide: { shots: 722, xg: 64.14000000000001 }
+}
+R25.4 natural AND: league, 1 cup competition(s), S2 rollover
+✔ R25.4 old formats and read-only previews remain byte-stable; explicit activation and compact restore (518.90208ms)
+✔ R25.4 plan/marker boundaries reject invalid instructions, downgrade and mid-match activation (65.45124ms)
+✔ R25.4 actual secondary XI uses assigned position and a 10% adaptation factor; natural role and attributes remain unchanged (80.788325ms)
+✔ R25.4 neutral natural-position match is identical to old rules; tempo actually trades energy and chances (608.201689ms)
+✔ R25.4 live instructions and secondary substitutions are journaled and restored; no retroactive result (138.206579ms)
+✔ R25.4 eligibility and repair preserve unaffected secondary slots; registration limits still use natural positions (29.806267ms)
+✔ R25.4 cumulative natural season, national cup and rollover retain advanced tactics and earlier systems (1298.399541ms)
+✔ Team/GK audit: baseline is the original module; all experimental variants are separate and replayable (659.899114ms)
+✔ Team/GK audit: diagnostics are read-only and reconcile the same actual journal and replay geometry (861.478204ms)
+✔ Team/GK pilot: 32 Auto/AI sporting identities and 32 step/full identities in both contexts (1724.509854ms)
+✔ Team/GK pilot: 8 Semi approvals reproduce Auto with no recommendation mutation (492.239571ms)
+✔ Team/GK QA opening states: five valid top-tier fixtures in the original save reader, both encodings (1179.184657ms)
+✔ Keeper support and save distribution: role-safe, geometry-consistent, no immediate return loop (426.615322ms)
+✔ Team shape: Auto and AI equal on both sides; live equals full and actual geometry matches (2947.055459ms)
+✔ Team shape: Semi approvals reproduce Auto; neutral and forged version rejected (448.948368ms)
+✔ Team shape: explicit safe boundary, independent context flag, save replay and core fact (1565.872852ms)
+✔ Team shape: senior league only, AI-only rounds, cup and U20 unaffected, season rollover (3390.031633ms)
+✔ Training evolution: automatic safe migration, unchanged old data, no RNG or financial charge; invalid state rejected (287.508878ms)
+✔ Training evolution: distinct weekly programmes, no progress without sporting time; injury, overload and rest (896.108403ms)
+✔ Training evolution: meaningful age limits, skills evolve independently, individual talks cannot be repeated (930.290928ms)
+✔ Training evolution: same spatial snapshot in all match modes; no edits during live match; replay rejects malformed preparation (755.676438ms)
+✔ Training evolution: season, cup sporting days and annual reset; contracted wages preserved, new profiles valid (2041.700896ms)
+✔ Training evolution: local Core commands, facts, compact storage, repeated selection and rejected talk are atomic (115.122091ms)
+✔ Unified domestic AI monthly settlement: same terms for every tier, explicit operations before payroll, exact cash and debt (1269.156544ms)
+✔ Legacy months and balances remain unchanged on safe migration; next months use the unified rules (1358.747814ms)
+✔ Rollover uses actual rank prize in each division instead of annual grant, and promotion changes the future terms (2588.43728ms)
+✔ Domestic accounts are actual, external clubs use the same read-only projection without fictitious cash (27.529224ms)
+✔ Unified policy: a new career has one fixed ruleset; legacy flags rejected without mutation (702.909147ms)
+✔ Unified policy: league match identical to fully enabled .24; both venues fair, live/full and replay deterministic (2851.080287ms)
+✔ Unified policy: accepted semiautomatic suggestions reproduce automatic sport in league and neutral cup (290.327536ms)
+✔ Unified policy: old active round is byte identical until next, migration preserves history, finance and RNG (8462.570379ms)
+✔ Unified policy: real season and cup use same fixed rules, including neutral venue and rollover (3010.508922ms)
+✔ Unified policy: authoritative slot migration atomic; old options rejected through both apply and submit; restart current (274.879127ms)
+✔ Unified policy: original Basic saves migrate even before world economy; pre-Basic archives cannot start a second current engine (53.514861ms)
+academy upgrades over two seasons: 34
+✔ R25.10.13: migration preserves historical rows, defers live matches and mid-season foreign progress (525.364686ms)
+✔ R25.10.13: foreign progress is deterministic, read only and ends at the archived table (2646.411903ms)
+✔ R25.10.13: AI academy spend, upkeep and replay across two seasons (4095.608253ms)
+✔ R25.10.13: staff contract fee, future salary, skill scope, single signing and expiry (1656.912458ms)
+R25.8 season 1 {
+  externalDivisions: 172,
+  promotions: 188,
+  relegations: 188,
+  saveBytes: 203899
+}
+R25.8 season 2 {
+  externalDivisions: 172,
+  promotions: 188,
+  relegations: 188,
+  saveBytes: 297363
+}
+R25.8 elite entrants { foreign: 7, promoted: 1 }
+✔ R25.8 explicit season-start activation, legacy save unchanged, no RNG or financial impact and compact restore (298.577259ms)
+✔ R25.8 complete catalog coverage and detached profiles without hidden potential or writes (36.177917ms)
+✔ R25.8 two natural season rollovers, exact pyramids and movement conservation across every foreign association (1860.450155ms)
+✔ R25.8 promoted club identity, projected players and league history persist, top-tier ranking uses new membership (1.909772ms)
+✔ R25.8 malformed version, wrong archive membership and tampered results rejected (34.480027ms)
+✔ R25.8 opt-in in season 2 keeps Basic archives and first-tier results; no invented lower league history (1548.047796ms)
+✔ R25.8 first-season opt-in leaves domestic sporting RNG and first-tier foreign results unchanged (778.590166ms)
+✔ R25.8 actual international entrants use the promoted top-tier membership and archived ranking (2161.373245ms)
+{"country":"AND","season":1,"youthGames":72,"ownGoals":16,"graduates":0,"bytes":359735}
+{"country":"AND","season":2,"youthGames":72,"ownGoals":16,"graduates":23,"bytes":464730}
+{"country":"AND","season":3,"youthGames":72,"ownGoals":19,"graduates":17,"bytes":568120}
+✔ R25.10.11: automatic migration expands original academy, all domestic academies persist; initial senior state and RNG unchanged (146.150429ms)
+✔ R25.10.11: spatial U20 results settle only once; full/live identical, youth choices independent of senior sporting RNG (802.570512ms)
+✔ R25.10.11: compact local transaction, focus selection and no-op, promotion retains youth profile and salary (227.63854ms)
+✔ R25.10.11: rejects forged youth records, invalid schedule, duplicate IDs and missing marker (278.265293ms)
+✔ R25.10.11: natural multi-season academy, real AI senior graduates and contracts, archived youth stats and age-out (5451.276862ms)
+✔ EUR unchanged and other currencies explicitly approximate (18.379592ms)
+✔ invalid preferences fall back and negative balances preserve sign (0.269645ms)
+✔ eight themes retain all seven approved IDs and default (2.97956ms)
+✔ each theme persists only its own preference, independently of saves (5.531496ms)
+✔ invalid saved or requested theme falls back to modern (0.583337ms)
+✔ storage failure keeps selection in memory (0.554033ms)
+✔ both assets are offline and loaded by both active pages (0.385139ms)
+✔ Unified founding includes all Basic extensions, with no rules picker in the ordinary UI (90.960943ms)
+✔ 79 associations found the unified edition and every domestic club has exactly 18 real contracts before any transfer (1615.418292ms)
+✔ New sponsor, prize, ticket and sale/loan terms are consistent; old edition remains available for existing saves (72.728853ms)
+✔ Ordinary periodic revenue does not rescue cash shortage; unpaid operations and wages remain due (5.823976ms)
+✔ Every 30-day AI payroll posts actual contracted wages once and reconciles every club cash, including inactive divisions (181.461342ms)
+✔ Incoming loan preserves AI ownership and excludes the original AI salary from its payroll until return; outgoing loan charges borrower (553.435945ms)
+✔ Active contracts keep signed wages and expiry through a rollover, expiring contracts renew, AI trades change employer (1724.568276ms)
+✔ A national ban cannot block a league ban on the same position; activate only current competition and keep queue (32.749763ms)
+✔ Active league suspension is served by an actual club match even if player is unregistered; bye never serves it (100.966665ms)
+✔ Loan return preserves both same-position suspensions and serves them in successive league appearances (376.914645ms)
+✔ New standard and compact saves round-trip, restart retains unified rules; old saved edition remains unchanged (57.307468ms)
+ℹ tests 297
+ℹ suites 0
+ℹ pass 297
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 92683.010832
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

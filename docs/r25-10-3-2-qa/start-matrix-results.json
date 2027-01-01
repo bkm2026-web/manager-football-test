@@ -1,0 +1,6961 @@
+{
+  "cases": 48,
+  "errors": [],
+  "rows": [
+    {
+      "lang": "ro",
+      "theme": "classic",
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 46,
+          "y": 4,
+          "w": 174.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 274.0625,
+          "y": 4,
+          "w": 116.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 477.703125,
+          "y": 4,
+          "w": 244.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Classic Manager⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "modern",
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 46,
+          "y": 4,
+          "w": 174.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 274.0625,
+          "y": 4,
+          "w": 116.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 477.703125,
+          "y": 4,
+          "w": 244.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Modern Football⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "mobile",
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 46,
+          "y": 4,
+          "w": 174.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 274.0625,
+          "y": 4,
+          "w": 116.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 477.703125,
+          "y": 4,
+          "w": 244.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Mobile First⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "elite",
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 46,
+          "y": 4,
+          "w": 174.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 274.0625,
+          "y": 4,
+          "w": 116.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 477.703125,
+          "y": 4,
+          "w": 244.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Elite Command⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "minimal",
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 46,
+          "y": 4,
+          "w": 174.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 274.0625,
+          "y": 4,
+          "w": 116.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 477.703125,
+          "y": 4,
+          "w": 244.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Minimalist Pro⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "retro",
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 542,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 627,
+          "bottom": 125.828125,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 633,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 718,
+          "bottom": 125.828125,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 542,
+          "y": 142.484375,
+          "w": 85,
+          "h": 44,
+          "right": 627,
+          "bottom": 186.484375,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 633,
+          "y": 142.484375,
+          "w": 85,
+          "h": 44,
+          "right": 718,
+          "bottom": 186.484375,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 542,
+          "y": 203.15625,
+          "w": 85,
+          "h": 44,
+          "right": 627,
+          "bottom": 247.15625,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 633,
+          "y": 203.15625,
+          "w": 85,
+          "h": 44,
+          "right": 718,
+          "bottom": 247.15625,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 48.75,
+          "y": 4,
+          "w": 171.3125,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 275.359375,
+          "y": 4,
+          "w": 115.34375,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 498.375,
+          "y": 4,
+          "w": 223.625,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Retro Football⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "stadium",
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 46,
+          "y": 4,
+          "w": 174.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 274.0625,
+          "y": 4,
+          "w": 116.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 477.703125,
+          "y": 4,
+          "w": 244.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Stadium Experience⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "compact",
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 46,
+          "y": 4,
+          "w": 174.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 274.0625,
+          "y": 4,
+          "w": 116.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 477.703125,
+          "y": 4,
+          "w": 244.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Compact Manager⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "classic",
+      "width": 844,
+      "height": 390,
+      "bodyOverflow": 0,
+      "entryBottom": 390,
+      "footerBottom": 382,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 650,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 142.15625,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 142.15625,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 235.484375,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 235.484375,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 328.828125,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 328.828125,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 46,
+          "y": 4,
+          "w": 208.0625,
+          "h": 34,
+          "right": 254.0625,
+          "bottom": 38,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 308.0625,
+          "y": 4,
+          "w": 142.640625,
+          "h": 34,
+          "right": 450.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 537.703125,
+          "y": 4,
+          "w": 296.296875,
+          "h": 34,
+          "right": 834,
+          "bottom": 38,
+          "text": "Classic Manager⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "modern",
+      "width": 844,
+      "height": 390,
+      "bodyOverflow": 0,
+      "entryBottom": 390,
+      "footerBottom": 382,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 650,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 142.15625,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 142.15625,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 235.484375,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 235.484375,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 328.828125,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 328.828125,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 46,
+          "y": 4,
+          "w": 208.0625,
+          "h": 34,
+          "right": 254.0625,
+          "bottom": 38,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 308.0625,
+          "y": 4,
+          "w": 142.640625,
+          "h": 34,
+          "right": 450.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 537.703125,
+          "y": 4,
+          "w": 296.296875,
+          "h": 34,
+          "right": 834,
+          "bottom": 38,
+          "text": "Modern Football⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "mobile",
+      "width": 844,
+      "height": 390,
+      "bodyOverflow": 0,
+      "entryBottom": 390,
+      "footerBottom": 382,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 650,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 142.15625,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 142.15625,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 235.484375,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 235.484375,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 328.828125,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 328.828125,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 46,
+          "y": 4,
+          "w": 208.0625,
+          "h": 34,
+          "right": 254.0625,
+          "bottom": 38,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 308.0625,
+          "y": 4,
+          "w": 142.640625,
+          "h": 34,
+          "right": 450.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 537.703125,
+          "y": 4,
+          "w": 296.296875,
+          "h": 34,
+          "right": 834,
+          "bottom": 38,
+          "text": "Mobile First⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "elite",
+      "width": 844,
+      "height": 390,
+      "bodyOverflow": 0,
+      "entryBottom": 390,
+      "footerBottom": 382,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 650,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 142.15625,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 142.15625,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 235.484375,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 235.484375,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 328.828125,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 328.828125,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 46,
+          "y": 4,
+          "w": 208.0625,
+          "h": 34,
+          "right": 254.0625,
+          "bottom": 38,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 308.0625,
+          "y": 4,
+          "w": 142.640625,
+          "h": 34,
+          "right": 450.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 537.703125,
+          "y": 4,
+          "w": 296.296875,
+          "h": 34,
+          "right": 834,
+          "bottom": 38,
+          "text": "Elite Command⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "minimal",
+      "width": 844,
+      "height": 390,
+      "bodyOverflow": 0,
+      "entryBottom": 390,
+      "footerBottom": 382,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 650,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 142.15625,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 142.15625,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 235.484375,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 235.484375,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 328.828125,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 328.828125,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 46,
+          "y": 4,
+          "w": 208.0625,
+          "h": 34,
+          "right": 254.0625,
+          "bottom": 38,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 308.0625,
+          "y": 4,
+          "w": 142.640625,
+          "h": 34,
+          "right": 450.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 537.703125,
+          "y": 4,
+          "w": 296.296875,
+          "h": 34,
+          "right": 834,
+          "bottom": 38,
+          "text": "Minimalist Pro⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "retro",
+      "width": 844,
+      "height": 390,
+      "bodyOverflow": 0,
+      "entryBottom": 390,
+      "footerBottom": 382,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 654,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 739,
+          "bottom": 142.15625,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 745,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 830,
+          "bottom": 142.15625,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 654,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 739,
+          "bottom": 235.484375,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 745,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 830,
+          "bottom": 235.484375,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 654,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 739,
+          "bottom": 328.828125,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 745,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 830,
+          "bottom": 328.828125,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 48.75,
+          "y": 4,
+          "w": 205.3125,
+          "h": 34,
+          "right": 254.0625,
+          "bottom": 38,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 309.359375,
+          "y": 4,
+          "w": 141.34375,
+          "h": 34,
+          "right": 450.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 558.375,
+          "y": 4,
+          "w": 275.625,
+          "h": 34,
+          "right": 834,
+          "bottom": 38,
+          "text": "Retro Football⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "stadium",
+      "width": 844,
+      "height": 390,
+      "bodyOverflow": 0,
+      "entryBottom": 390,
+      "footerBottom": 382,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 650,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 142.15625,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 142.15625,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 235.484375,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 235.484375,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 328.828125,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 328.828125,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 46,
+          "y": 4,
+          "w": 208.0625,
+          "h": 34,
+          "right": 254.0625,
+          "bottom": 38,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 308.0625,
+          "y": 4,
+          "w": 142.640625,
+          "h": 34,
+          "right": 450.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 537.703125,
+          "y": 4,
+          "w": 296.296875,
+          "h": 34,
+          "right": 834,
+          "bottom": 38,
+          "text": "Stadium Experience⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "compact",
+      "width": 844,
+      "height": 390,
+      "bodyOverflow": 0,
+      "entryBottom": 390,
+      "footerBottom": 382,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 650,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 142.15625,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 142.15625,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 235.484375,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 235.484375,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 328.828125,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 328.828125,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 46,
+          "y": 4,
+          "w": 208.0625,
+          "h": 34,
+          "right": 254.0625,
+          "bottom": 38,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 308.0625,
+          "y": 4,
+          "w": 142.640625,
+          "h": 34,
+          "right": 450.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 537.703125,
+          "y": 4,
+          "w": 296.296875,
+          "h": 34,
+          "right": 834,
+          "bottom": 38,
+          "text": "Compact Manager⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "classic",
+      "width": 1366,
+      "height": 768,
+      "bodyOverflow": 0,
+      "entryBottom": 768,
+      "footerBottom": 756,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 1011.875,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 223.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 223.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 430.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 430.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 637.5,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 637.5,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 57.015625,
+          "y": 7,
+          "w": 345.609375,
+          "h": 40,
+          "right": 402.625,
+          "bottom": 47,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 466.625,
+          "y": 7,
+          "w": 256.453125,
+          "h": 40,
+          "right": 723.078125,
+          "bottom": 47,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 819.078125,
+          "y": 7,
+          "w": 530.921875,
+          "h": 40,
+          "right": 1350,
+          "bottom": 47,
+          "text": "Classic Manager⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "modern",
+      "width": 1366,
+      "height": 768,
+      "bodyOverflow": 0,
+      "entryBottom": 768,
+      "footerBottom": 756,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 1011.875,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 223.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 223.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 430.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 430.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 637.5,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 637.5,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 57.015625,
+          "y": 7,
+          "w": 345.609375,
+          "h": 40,
+          "right": 402.625,
+          "bottom": 47,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 466.625,
+          "y": 7,
+          "w": 256.453125,
+          "h": 40,
+          "right": 723.078125,
+          "bottom": 47,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 819.078125,
+          "y": 7,
+          "w": 530.921875,
+          "h": 40,
+          "right": 1350,
+          "bottom": 47,
+          "text": "Modern Football⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "mobile",
+      "width": 1366,
+      "height": 768,
+      "bodyOverflow": 0,
+      "entryBottom": 768,
+      "footerBottom": 756,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 1011.875,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 223.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 223.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 430.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 430.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 637.5,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 637.5,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 57.015625,
+          "y": 7,
+          "w": 345.609375,
+          "h": 40,
+          "right": 402.625,
+          "bottom": 47,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 466.625,
+          "y": 7,
+          "w": 256.453125,
+          "h": 40,
+          "right": 723.078125,
+          "bottom": 47,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 819.078125,
+          "y": 7,
+          "w": 530.921875,
+          "h": 40,
+          "right": 1350,
+          "bottom": 47,
+          "text": "Mobile First⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "elite",
+      "width": 1366,
+      "height": 768,
+      "bodyOverflow": 0,
+      "entryBottom": 768,
+      "footerBottom": 756,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 1011.875,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 223.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 223.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 430.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 430.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 637.5,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 637.5,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 57.015625,
+          "y": 7,
+          "w": 345.609375,
+          "h": 40,
+          "right": 402.625,
+          "bottom": 47,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 466.625,
+          "y": 7,
+          "w": 256.453125,
+          "h": 40,
+          "right": 723.078125,
+          "bottom": 47,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 819.078125,
+          "y": 7,
+          "w": 530.921875,
+          "h": 40,
+          "right": 1350,
+          "bottom": 47,
+          "text": "Elite Command⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "minimal",
+      "width": 1366,
+      "height": 768,
+      "bodyOverflow": 0,
+      "entryBottom": 768,
+      "footerBottom": 756,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 1011.875,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 223.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 223.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 430.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 430.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 637.5,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 637.5,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 57.015625,
+          "y": 7,
+          "w": 345.609375,
+          "h": 40,
+          "right": 402.625,
+          "bottom": 47,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 466.625,
+          "y": 7,
+          "w": 256.453125,
+          "h": 40,
+          "right": 723.078125,
+          "bottom": 47,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 819.078125,
+          "y": 7,
+          "w": 530.921875,
+          "h": 40,
+          "right": 1350,
+          "bottom": 47,
+          "text": "Minimalist Pro⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "retro",
+      "width": 1366,
+      "height": 768,
+      "bodyOverflow": 0,
+      "entryBottom": 768,
+      "footerBottom": 756,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 1011.875,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 223.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 223.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 430.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 430.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 637.5,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 637.5,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 60.609375,
+          "y": 7,
+          "w": 342.015625,
+          "h": 40,
+          "right": 402.625,
+          "bottom": 47,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 468.546875,
+          "y": 7,
+          "w": 254.53125,
+          "h": 40,
+          "right": 723.078125,
+          "bottom": 47,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 847.546875,
+          "y": 7,
+          "w": 502.453125,
+          "h": 40,
+          "right": 1350,
+          "bottom": 47,
+          "text": "Retro Football⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "stadium",
+      "width": 1366,
+      "height": 768,
+      "bodyOverflow": 0,
+      "entryBottom": 768,
+      "footerBottom": 756,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 1011.875,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 223.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 223.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 430.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 430.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 637.5,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 637.5,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 57.015625,
+          "y": 7,
+          "w": 345.609375,
+          "h": 40,
+          "right": 402.625,
+          "bottom": 47,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 466.625,
+          "y": 7,
+          "w": 256.453125,
+          "h": 40,
+          "right": 723.078125,
+          "bottom": 47,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 819.078125,
+          "y": 7,
+          "w": 530.921875,
+          "h": 40,
+          "right": 1350,
+          "bottom": 47,
+          "text": "Stadium Experience⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "theme": "compact",
+      "width": 1366,
+      "height": 768,
+      "bodyOverflow": 0,
+      "entryBottom": 768,
+      "footerBottom": 756,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 1011.875,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 223.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 223.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 430.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 430.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 637.5,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 637.5,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 57.015625,
+          "y": 7,
+          "w": 345.609375,
+          "h": 40,
+          "right": 402.625,
+          "bottom": 47,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 466.625,
+          "y": 7,
+          "w": 256.453125,
+          "h": 40,
+          "right": 723.078125,
+          "bottom": 47,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 819.078125,
+          "y": 7,
+          "w": 530.921875,
+          "h": 40,
+          "right": 1350,
+          "bottom": 47,
+          "text": "Compact Manager⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "classic",
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 64,
+          "y": 4,
+          "w": 156.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 280.0625,
+          "y": 4,
+          "w": 110.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 484.703125,
+          "y": 4,
+          "w": 237.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Classic Manager⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "modern",
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 64,
+          "y": 4,
+          "w": 156.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 280.0625,
+          "y": 4,
+          "w": 110.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 484.703125,
+          "y": 4,
+          "w": 237.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Modern Football⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "mobile",
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 64,
+          "y": 4,
+          "w": 156.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 280.0625,
+          "y": 4,
+          "w": 110.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 484.703125,
+          "y": 4,
+          "w": 237.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Mobile First⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "elite",
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 64,
+          "y": 4,
+          "w": 156.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 280.0625,
+          "y": 4,
+          "w": 110.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 484.703125,
+          "y": 4,
+          "w": 237.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Elite Command⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "minimal",
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 64,
+          "y": 4,
+          "w": 156.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 280.0625,
+          "y": 4,
+          "w": 110.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 484.703125,
+          "y": 4,
+          "w": 237.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Minimalist Pro⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "retro",
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 542,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 627,
+          "bottom": 125.828125,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 633,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 718,
+          "bottom": 125.828125,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 542,
+          "y": 142.484375,
+          "w": 85,
+          "h": 44,
+          "right": 627,
+          "bottom": 186.484375,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 633,
+          "y": 142.484375,
+          "w": 85,
+          "h": 44,
+          "right": 718,
+          "bottom": 186.484375,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 542,
+          "y": 203.15625,
+          "w": 85,
+          "h": 44,
+          "right": 627,
+          "bottom": 247.15625,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 633,
+          "y": 203.15625,
+          "w": 85,
+          "h": 44,
+          "right": 718,
+          "bottom": 247.15625,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 68.390625,
+          "y": 4,
+          "w": 151.671875,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 288.453125,
+          "y": 4,
+          "w": 102.25,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 504.921875,
+          "y": 4,
+          "w": 217.078125,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Retro Football⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "stadium",
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 64,
+          "y": 4,
+          "w": 156.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 280.0625,
+          "y": 4,
+          "w": 110.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 484.703125,
+          "y": 4,
+          "w": 237.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Stadium Experience⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "compact",
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 64,
+          "y": 4,
+          "w": 156.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 280.0625,
+          "y": 4,
+          "w": 110.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 484.703125,
+          "y": 4,
+          "w": 237.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Compact Manager⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "classic",
+      "width": 844,
+      "height": 390,
+      "bodyOverflow": 0,
+      "entryBottom": 390,
+      "footerBottom": 382,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 650,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 142.15625,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 142.15625,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 235.484375,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 235.484375,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 328.828125,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 328.828125,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 64,
+          "y": 4,
+          "w": 190.0625,
+          "h": 34,
+          "right": 254.0625,
+          "bottom": 38,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 314.0625,
+          "y": 4,
+          "w": 136.640625,
+          "h": 34,
+          "right": 450.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 544.703125,
+          "y": 4,
+          "w": 289.296875,
+          "h": 34,
+          "right": 834,
+          "bottom": 38,
+          "text": "Classic Manager⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "modern",
+      "width": 844,
+      "height": 390,
+      "bodyOverflow": 0,
+      "entryBottom": 390,
+      "footerBottom": 382,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 650,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 142.15625,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 142.15625,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 235.484375,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 235.484375,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 328.828125,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 328.828125,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 64,
+          "y": 4,
+          "w": 190.0625,
+          "h": 34,
+          "right": 254.0625,
+          "bottom": 38,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 314.0625,
+          "y": 4,
+          "w": 136.640625,
+          "h": 34,
+          "right": 450.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 544.703125,
+          "y": 4,
+          "w": 289.296875,
+          "h": 34,
+          "right": 834,
+          "bottom": 38,
+          "text": "Modern Football⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "mobile",
+      "width": 844,
+      "height": 390,
+      "bodyOverflow": 0,
+      "entryBottom": 390,
+      "footerBottom": 382,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 650,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 142.15625,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 142.15625,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 235.484375,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 235.484375,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 328.828125,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 328.828125,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 64,
+          "y": 4,
+          "w": 190.0625,
+          "h": 34,
+          "right": 254.0625,
+          "bottom": 38,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 314.0625,
+          "y": 4,
+          "w": 136.640625,
+          "h": 34,
+          "right": 450.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 544.703125,
+          "y": 4,
+          "w": 289.296875,
+          "h": 34,
+          "right": 834,
+          "bottom": 38,
+          "text": "Mobile First⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "elite",
+      "width": 844,
+      "height": 390,
+      "bodyOverflow": 0,
+      "entryBottom": 390,
+      "footerBottom": 382,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 650,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 142.15625,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 142.15625,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 235.484375,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 235.484375,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 328.828125,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 328.828125,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 64,
+          "y": 4,
+          "w": 190.0625,
+          "h": 34,
+          "right": 254.0625,
+          "bottom": 38,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 314.0625,
+          "y": 4,
+          "w": 136.640625,
+          "h": 34,
+          "right": 450.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 544.703125,
+          "y": 4,
+          "w": 289.296875,
+          "h": 34,
+          "right": 834,
+          "bottom": 38,
+          "text": "Elite Command⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "minimal",
+      "width": 844,
+      "height": 390,
+      "bodyOverflow": 0,
+      "entryBottom": 390,
+      "footerBottom": 382,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 650,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 142.15625,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 142.15625,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 235.484375,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 235.484375,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 328.828125,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 328.828125,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 64,
+          "y": 4,
+          "w": 190.0625,
+          "h": 34,
+          "right": 254.0625,
+          "bottom": 38,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 314.0625,
+          "y": 4,
+          "w": 136.640625,
+          "h": 34,
+          "right": 450.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 544.703125,
+          "y": 4,
+          "w": 289.296875,
+          "h": 34,
+          "right": 834,
+          "bottom": 38,
+          "text": "Minimalist Pro⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "retro",
+      "width": 844,
+      "height": 390,
+      "bodyOverflow": 0,
+      "entryBottom": 390,
+      "footerBottom": 382,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 654,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 739,
+          "bottom": 142.15625,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 745,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 830,
+          "bottom": 142.15625,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 654,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 739,
+          "bottom": 235.484375,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 745,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 830,
+          "bottom": 235.484375,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 654,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 739,
+          "bottom": 328.828125,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 745,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 830,
+          "bottom": 328.828125,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 68.390625,
+          "y": 4,
+          "w": 185.671875,
+          "h": 34,
+          "right": 254.0625,
+          "bottom": 38,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 322.453125,
+          "y": 4,
+          "w": 128.25,
+          "h": 34,
+          "right": 450.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 564.921875,
+          "y": 4,
+          "w": 269.078125,
+          "h": 34,
+          "right": 834,
+          "bottom": 38,
+          "text": "Retro Football⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "stadium",
+      "width": 844,
+      "height": 390,
+      "bodyOverflow": 0,
+      "entryBottom": 390,
+      "footerBottom": 382,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 650,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 142.15625,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 142.15625,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 235.484375,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 235.484375,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 328.828125,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 328.828125,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 64,
+          "y": 4,
+          "w": 190.0625,
+          "h": 34,
+          "right": 254.0625,
+          "bottom": 38,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 314.0625,
+          "y": 4,
+          "w": 136.640625,
+          "h": 34,
+          "right": 450.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 544.703125,
+          "y": 4,
+          "w": 289.296875,
+          "h": 34,
+          "right": 834,
+          "bottom": 38,
+          "text": "Stadium Experience⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "compact",
+      "width": 844,
+      "height": 390,
+      "bodyOverflow": 0,
+      "entryBottom": 390,
+      "footerBottom": 382,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 650,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 142.15625,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 98.15625,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 142.15625,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 235.484375,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 191.484375,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 235.484375,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 650,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 735,
+          "bottom": 328.828125,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 741,
+          "y": 284.828125,
+          "w": 85,
+          "h": 44,
+          "right": 826,
+          "bottom": 328.828125,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 64,
+          "y": 4,
+          "w": 190.0625,
+          "h": 34,
+          "right": 254.0625,
+          "bottom": 38,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 314.0625,
+          "y": 4,
+          "w": 136.640625,
+          "h": 34,
+          "right": 450.703125,
+          "bottom": 38,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 544.703125,
+          "y": 4,
+          "w": 289.296875,
+          "h": 34,
+          "right": 834,
+          "bottom": 38,
+          "text": "Compact Manager⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "classic",
+      "width": 1366,
+      "height": 768,
+      "bodyOverflow": 0,
+      "entryBottom": 768,
+      "footerBottom": 756,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 1011.875,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 223.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 223.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 430.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 430.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 637.5,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 637.5,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 77.015625,
+          "y": 7,
+          "w": 325.609375,
+          "h": 40,
+          "right": 402.625,
+          "bottom": 47,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 471.625,
+          "y": 7,
+          "w": 251.453125,
+          "h": 40,
+          "right": 723.078125,
+          "bottom": 47,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 826.078125,
+          "y": 7,
+          "w": 523.921875,
+          "h": 40,
+          "right": 1350,
+          "bottom": 47,
+          "text": "Classic Manager⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "modern",
+      "width": 1366,
+      "height": 768,
+      "bodyOverflow": 0,
+      "entryBottom": 768,
+      "footerBottom": 756,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 1011.875,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 223.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 223.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 430.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 430.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 637.5,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 637.5,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 77.015625,
+          "y": 7,
+          "w": 325.609375,
+          "h": 40,
+          "right": 402.625,
+          "bottom": 47,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 471.625,
+          "y": 7,
+          "w": 251.453125,
+          "h": 40,
+          "right": 723.078125,
+          "bottom": 47,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 826.078125,
+          "y": 7,
+          "w": 523.921875,
+          "h": 40,
+          "right": 1350,
+          "bottom": 47,
+          "text": "Modern Football⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "mobile",
+      "width": 1366,
+      "height": 768,
+      "bodyOverflow": 0,
+      "entryBottom": 768,
+      "footerBottom": 756,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 1011.875,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 223.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 223.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 430.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 430.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 637.5,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 637.5,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 77.015625,
+          "y": 7,
+          "w": 325.609375,
+          "h": 40,
+          "right": 402.625,
+          "bottom": 47,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 471.625,
+          "y": 7,
+          "w": 251.453125,
+          "h": 40,
+          "right": 723.078125,
+          "bottom": 47,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 826.078125,
+          "y": 7,
+          "w": 523.921875,
+          "h": 40,
+          "right": 1350,
+          "bottom": 47,
+          "text": "Mobile First⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "elite",
+      "width": 1366,
+      "height": 768,
+      "bodyOverflow": 0,
+      "entryBottom": 768,
+      "footerBottom": 756,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 1011.875,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 223.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 223.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 430.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 430.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 637.5,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 637.5,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 77.015625,
+          "y": 7,
+          "w": 325.609375,
+          "h": 40,
+          "right": 402.625,
+          "bottom": 47,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 471.625,
+          "y": 7,
+          "w": 251.453125,
+          "h": 40,
+          "right": 723.078125,
+          "bottom": 47,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 826.078125,
+          "y": 7,
+          "w": 523.921875,
+          "h": 40,
+          "right": 1350,
+          "bottom": 47,
+          "text": "Elite Command⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "minimal",
+      "width": 1366,
+      "height": 768,
+      "bodyOverflow": 0,
+      "entryBottom": 768,
+      "footerBottom": 756,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 1011.875,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 223.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 223.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 430.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 430.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 637.5,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 637.5,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 77.015625,
+          "y": 7,
+          "w": 325.609375,
+          "h": 40,
+          "right": 402.625,
+          "bottom": 47,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 471.625,
+          "y": 7,
+          "w": 251.453125,
+          "h": 40,
+          "right": 723.078125,
+          "bottom": 47,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 826.078125,
+          "y": 7,
+          "w": 523.921875,
+          "h": 40,
+          "right": 1350,
+          "bottom": 47,
+          "text": "Minimalist Pro⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "retro",
+      "width": 1366,
+      "height": 768,
+      "bodyOverflow": 0,
+      "entryBottom": 768,
+      "footerBottom": 756,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 1011.875,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 223.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 223.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 430.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 430.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 637.5,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 637.5,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 82.578125,
+          "y": 7,
+          "w": 320.046875,
+          "h": 40,
+          "right": 402.625,
+          "bottom": 47,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 483.1875,
+          "y": 7,
+          "w": 239.890625,
+          "h": 40,
+          "right": 723.078125,
+          "bottom": 47,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 854.859375,
+          "y": 7,
+          "w": 495.140625,
+          "h": 40,
+          "right": 1350,
+          "bottom": 47,
+          "text": "Retro Football⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "stadium",
+      "width": 1366,
+      "height": 768,
+      "bodyOverflow": 0,
+      "entryBottom": 768,
+      "footerBottom": 756,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 1011.875,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 223.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 223.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 430.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 430.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 637.5,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 637.5,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 77.015625,
+          "y": 7,
+          "w": 325.609375,
+          "h": 40,
+          "right": 402.625,
+          "bottom": 47,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 471.625,
+          "y": 7,
+          "w": 251.453125,
+          "h": 40,
+          "right": 723.078125,
+          "bottom": 47,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 826.078125,
+          "y": 7,
+          "w": 523.921875,
+          "h": 40,
+          "right": 1350,
+          "bottom": 47,
+          "text": "Stadium Experience⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "compact",
+      "width": 1366,
+      "height": 768,
+      "bodyOverflow": 0,
+      "entryBottom": 768,
+      "footerBottom": 756,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 1011.875,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 223.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 223.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 430.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 430.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 637.5,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 637.5,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 77.015625,
+          "y": 7,
+          "w": 325.609375,
+          "h": 40,
+          "right": 402.625,
+          "bottom": 47,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 471.625,
+          "y": 7,
+          "w": 251.453125,
+          "h": 40,
+          "right": 723.078125,
+          "bottom": 47,
+          "text": "EUR⌄",
+          "overflow": 0
+        },
+        {
+          "x": 826.078125,
+          "y": 7,
+          "w": 523.921875,
+          "h": 40,
+          "right": 1350,
+          "bottom": 47,
+          "text": "Compact Manager⌄",
+          "overflow": 0
+        }
+      ]
+    }
+  ],
+  "functionalChoices": [
+    {
+      "select": "mf-language",
+      "value": "en",
+      "preferenceSynchronized": true,
+      "focusRestored": true,
+      "careerUnchanged": true
+    },
+    {
+      "select": "mf-language",
+      "value": "ro",
+      "preferenceSynchronized": true,
+      "focusRestored": true,
+      "careerUnchanged": true
+    },
+    {
+      "select": "mf-currency",
+      "value": "EUR",
+      "preferenceSynchronized": true,
+      "focusRestored": true,
+      "careerUnchanged": true
+    },
+    {
+      "select": "mf-currency",
+      "value": "GBP",
+      "preferenceSynchronized": true,
+      "focusRestored": true,
+      "careerUnchanged": true
+    },
+    {
+      "select": "mf-currency",
+      "value": "USD",
+      "preferenceSynchronized": true,
+      "focusRestored": true,
+      "careerUnchanged": true
+    },
+    {
+      "select": "mf-currency",
+      "value": "BRL",
+      "preferenceSynchronized": true,
+      "focusRestored": true,
+      "careerUnchanged": true
+    },
+    {
+      "select": "mf-currency",
+      "value": "JPY",
+      "preferenceSynchronized": true,
+      "focusRestored": true,
+      "careerUnchanged": true
+    },
+    {
+      "select": "mf-currency",
+      "value": "RON",
+      "preferenceSynchronized": true,
+      "focusRestored": true,
+      "careerUnchanged": true
+    },
+    {
+      "select": "mf-interface-theme",
+      "value": "classic",
+      "preferenceSynchronized": true,
+      "focusRestored": true,
+      "careerUnchanged": true
+    },
+    {
+      "select": "mf-interface-theme",
+      "value": "modern",
+      "preferenceSynchronized": true,
+      "focusRestored": true,
+      "careerUnchanged": true
+    },
+    {
+      "select": "mf-interface-theme",
+      "value": "mobile",
+      "preferenceSynchronized": true,
+      "focusRestored": true,
+      "careerUnchanged": true
+    },
+    {
+      "select": "mf-interface-theme",
+      "value": "elite",
+      "preferenceSynchronized": true,
+      "focusRestored": true,
+      "careerUnchanged": true
+    },
+    {
+      "select": "mf-interface-theme",
+      "value": "minimal",
+      "preferenceSynchronized": true,
+      "focusRestored": true,
+      "careerUnchanged": true
+    },
+    {
+      "select": "mf-interface-theme",
+      "value": "retro",
+      "preferenceSynchronized": true,
+      "focusRestored": true,
+      "careerUnchanged": true
+    },
+    {
+      "select": "mf-interface-theme",
+      "value": "stadium",
+      "preferenceSynchronized": true,
+      "focusRestored": true,
+      "careerUnchanged": true
+    },
+    {
+      "select": "mf-interface-theme",
+      "value": "compact",
+      "preferenceSynchronized": true,
+      "focusRestored": true,
+      "careerUnchanged": true
+    }
+  ],
+  "resize": [
+    {
+      "lang": "ro",
+      "pickerOpen": false,
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 46,
+          "y": 4,
+          "w": 174.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 274.0625,
+          "y": 4,
+          "w": 116.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "RON⌄",
+          "overflow": 0
+        },
+        {
+          "x": 477.703125,
+          "y": 4,
+          "w": 244.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Compact Manager⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "pickerOpen": false,
+      "width": 1366,
+      "height": 768,
+      "bodyOverflow": 0,
+      "entryBottom": 768,
+      "footerBottom": 756,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 1011.875,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 223.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 223.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 430.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 430.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 637.5,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 637.5,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 57.015625,
+          "y": 7,
+          "w": 345.609375,
+          "h": 40,
+          "right": 402.625,
+          "bottom": 47,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 466.625,
+          "y": 7,
+          "w": 256.453125,
+          "h": 40,
+          "right": 723.078125,
+          "bottom": 47,
+          "text": "RON⌄",
+          "overflow": 0
+        },
+        {
+          "x": 819.078125,
+          "y": 7,
+          "w": 530.921875,
+          "h": 40,
+          "right": 1350,
+          "bottom": 47,
+          "text": "Compact Manager⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "pickerOpen": false,
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 46,
+          "y": 4,
+          "w": 174.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 274.0625,
+          "y": 4,
+          "w": 116.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "RON⌄",
+          "overflow": 0
+        },
+        {
+          "x": 477.703125,
+          "y": 4,
+          "w": 244.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Compact Manager⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "ro",
+      "pickerOpen": true,
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 46,
+          "y": 4,
+          "w": 174.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 274.0625,
+          "y": 4,
+          "w": 116.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "RON⌄",
+          "overflow": 0
+        },
+        {
+          "x": 477.703125,
+          "y": 4,
+          "w": 244.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Compact Manager⌄",
+          "overflow": 0
+        }
+      ],
+      "picker": {
+        "left": 41,
+        "top": 40.5,
+        "right": 691,
+        "bottom": 251.5,
+        "width": 732,
+        "height": 292,
+        "open": true,
+        "choices": [
+          {
+            "left": 54,
+            "top": 94.5,
+            "right": 258,
+            "bottom": 138.5
+          },
+          {
+            "left": 264,
+            "top": 94.5,
+            "right": 468,
+            "bottom": 138.5
+          },
+          {
+            "left": 474,
+            "top": 94.5,
+            "right": 678,
+            "bottom": 138.5
+          },
+          {
+            "left": 54,
+            "top": 144.5,
+            "right": 258,
+            "bottom": 188.5
+          },
+          {
+            "left": 264,
+            "top": 144.5,
+            "right": 468,
+            "bottom": 188.5
+          },
+          {
+            "left": 474,
+            "top": 144.5,
+            "right": 678,
+            "bottom": 188.5
+          },
+          {
+            "left": 54,
+            "top": 194.5,
+            "right": 258,
+            "bottom": 238.5
+          },
+          {
+            "left": 264,
+            "top": 194.5,
+            "right": 468,
+            "bottom": 238.5
+          }
+        ]
+      }
+    },
+    {
+      "lang": "ro",
+      "pickerOpen": true,
+      "width": 1366,
+      "height": 768,
+      "bodyOverflow": 0,
+      "entryBottom": 768,
+      "footerBottom": 756,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 1011.875,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 223.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 223.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 430.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 430.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 637.5,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 637.5,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 57.015625,
+          "y": 7,
+          "w": 345.609375,
+          "h": 40,
+          "right": 402.625,
+          "bottom": 47,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 466.625,
+          "y": 7,
+          "w": 256.453125,
+          "h": 40,
+          "right": 723.078125,
+          "bottom": 47,
+          "text": "RON⌄",
+          "overflow": 0
+        },
+        {
+          "x": 819.078125,
+          "y": 7,
+          "w": 530.921875,
+          "h": 40,
+          "right": 1350,
+          "bottom": 47,
+          "text": "Compact Manager⌄",
+          "overflow": 0
+        }
+      ],
+      "picker": {
+        "left": 358,
+        "top": 232.5,
+        "right": 1008,
+        "bottom": 535.5,
+        "width": 1366,
+        "height": 768,
+        "open": true,
+        "choices": [
+          {
+            "left": 377,
+            "top": 303.5,
+            "right": 679.5,
+            "bottom": 351.5
+          },
+          {
+            "left": 686.5,
+            "top": 303.5,
+            "right": 989,
+            "bottom": 351.5
+          },
+          {
+            "left": 377,
+            "top": 358.5,
+            "right": 679.5,
+            "bottom": 406.5
+          },
+          {
+            "left": 686.5,
+            "top": 358.5,
+            "right": 989,
+            "bottom": 406.5
+          },
+          {
+            "left": 377,
+            "top": 413.5,
+            "right": 679.5,
+            "bottom": 461.5
+          },
+          {
+            "left": 686.5,
+            "top": 413.5,
+            "right": 989,
+            "bottom": 461.5
+          },
+          {
+            "left": 377,
+            "top": 468.5,
+            "right": 679.5,
+            "bottom": 516.5
+          },
+          {
+            "left": 686.5,
+            "top": 468.5,
+            "right": 989,
+            "bottom": 516.5
+          }
+        ]
+      }
+    },
+    {
+      "lang": "ro",
+      "pickerOpen": true,
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continuă",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Gestionează",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Creează",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restaurează",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 46,
+          "y": 4,
+          "w": 174.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "Română⌄",
+          "overflow": 0
+        },
+        {
+          "x": 274.0625,
+          "y": 4,
+          "w": 116.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "RON⌄",
+          "overflow": 0
+        },
+        {
+          "x": 477.703125,
+          "y": 4,
+          "w": 244.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Compact Manager⌄",
+          "overflow": 0
+        }
+      ],
+      "picker": {
+        "left": 41,
+        "top": 40.5,
+        "right": 691,
+        "bottom": 251.5,
+        "width": 732,
+        "height": 292,
+        "open": true,
+        "choices": [
+          {
+            "left": 54,
+            "top": 94.5,
+            "right": 258,
+            "bottom": 138.5
+          },
+          {
+            "left": 264,
+            "top": 94.5,
+            "right": 468,
+            "bottom": 138.5
+          },
+          {
+            "left": 474,
+            "top": 94.5,
+            "right": 678,
+            "bottom": 138.5
+          },
+          {
+            "left": 54,
+            "top": 144.5,
+            "right": 258,
+            "bottom": 188.5
+          },
+          {
+            "left": 264,
+            "top": 144.5,
+            "right": 468,
+            "bottom": 188.5
+          },
+          {
+            "left": 474,
+            "top": 144.5,
+            "right": 678,
+            "bottom": 188.5
+          },
+          {
+            "left": 54,
+            "top": 194.5,
+            "right": 258,
+            "bottom": 238.5
+          },
+          {
+            "left": 264,
+            "top": 194.5,
+            "right": 468,
+            "bottom": 238.5
+          }
+        ]
+      }
+    },
+    {
+      "lang": "en",
+      "pickerOpen": false,
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 64,
+          "y": 4,
+          "w": 156.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 280.0625,
+          "y": 4,
+          "w": 110.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "RON⌄",
+          "overflow": 0
+        },
+        {
+          "x": 484.703125,
+          "y": 4,
+          "w": 237.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Compact Manager⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "pickerOpen": false,
+      "width": 1366,
+      "height": 768,
+      "bodyOverflow": 0,
+      "entryBottom": 768,
+      "footerBottom": 756,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 1011.875,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 223.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 223.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 430.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 430.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 637.5,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 637.5,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 77.015625,
+          "y": 7,
+          "w": 325.609375,
+          "h": 40,
+          "right": 402.625,
+          "bottom": 47,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 471.625,
+          "y": 7,
+          "w": 251.453125,
+          "h": 40,
+          "right": 723.078125,
+          "bottom": 47,
+          "text": "RON⌄",
+          "overflow": 0
+        },
+        {
+          "x": 826.078125,
+          "y": 7,
+          "w": 523.921875,
+          "h": 40,
+          "right": 1350,
+          "bottom": 47,
+          "text": "Compact Manager⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "pickerOpen": false,
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 64,
+          "y": 4,
+          "w": 156.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 280.0625,
+          "y": 4,
+          "w": 110.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "RON⌄",
+          "overflow": 0
+        },
+        {
+          "x": 484.703125,
+          "y": 4,
+          "w": 237.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Compact Manager⌄",
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "pickerOpen": true,
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 64,
+          "y": 4,
+          "w": 156.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 280.0625,
+          "y": 4,
+          "w": 110.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "RON⌄",
+          "overflow": 0
+        },
+        {
+          "x": 484.703125,
+          "y": 4,
+          "w": 237.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Compact Manager⌄",
+          "overflow": 0
+        }
+      ],
+      "picker": {
+        "left": 41,
+        "top": 40.5,
+        "right": 691,
+        "bottom": 251.5,
+        "width": 732,
+        "height": 292,
+        "open": true,
+        "choices": [
+          {
+            "left": 54,
+            "top": 94.5,
+            "right": 258,
+            "bottom": 138.5
+          },
+          {
+            "left": 264,
+            "top": 94.5,
+            "right": 468,
+            "bottom": 138.5
+          },
+          {
+            "left": 474,
+            "top": 94.5,
+            "right": 678,
+            "bottom": 138.5
+          },
+          {
+            "left": 54,
+            "top": 144.5,
+            "right": 258,
+            "bottom": 188.5
+          },
+          {
+            "left": 264,
+            "top": 144.5,
+            "right": 468,
+            "bottom": 188.5
+          },
+          {
+            "left": 474,
+            "top": 144.5,
+            "right": 678,
+            "bottom": 188.5
+          },
+          {
+            "left": 54,
+            "top": 194.5,
+            "right": 258,
+            "bottom": 238.5
+          },
+          {
+            "left": 264,
+            "top": 194.5,
+            "right": 468,
+            "bottom": 238.5
+          }
+        ]
+      }
+    },
+    {
+      "lang": "en",
+      "pickerOpen": true,
+      "width": 1366,
+      "height": 768,
+      "bodyOverflow": 0,
+      "entryBottom": 768,
+      "footerBottom": 756,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 1011.875,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 223.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 179.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 223.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 430.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 386.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 430.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 1011.875,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1171.4375,
+          "bottom": 637.5,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 1177.4375,
+          "y": 593.5,
+          "w": 159.5625,
+          "h": 44,
+          "right": 1337,
+          "bottom": 637.5,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 77.015625,
+          "y": 7,
+          "w": 325.609375,
+          "h": 40,
+          "right": 402.625,
+          "bottom": 47,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 471.625,
+          "y": 7,
+          "w": 251.453125,
+          "h": 40,
+          "right": 723.078125,
+          "bottom": 47,
+          "text": "RON⌄",
+          "overflow": 0
+        },
+        {
+          "x": 826.078125,
+          "y": 7,
+          "w": 523.921875,
+          "h": 40,
+          "right": 1350,
+          "bottom": 47,
+          "text": "Compact Manager⌄",
+          "overflow": 0
+        }
+      ],
+      "picker": {
+        "left": 358,
+        "top": 232.5,
+        "right": 1008,
+        "bottom": 535.5,
+        "width": 1366,
+        "height": 768,
+        "open": true,
+        "choices": [
+          {
+            "left": 377,
+            "top": 303.5,
+            "right": 679.5,
+            "bottom": 351.5
+          },
+          {
+            "left": 686.5,
+            "top": 303.5,
+            "right": 989,
+            "bottom": 351.5
+          },
+          {
+            "left": 377,
+            "top": 358.5,
+            "right": 679.5,
+            "bottom": 406.5
+          },
+          {
+            "left": 686.5,
+            "top": 358.5,
+            "right": 989,
+            "bottom": 406.5
+          },
+          {
+            "left": 377,
+            "top": 413.5,
+            "right": 679.5,
+            "bottom": 461.5
+          },
+          {
+            "left": 686.5,
+            "top": 413.5,
+            "right": 989,
+            "bottom": 461.5
+          },
+          {
+            "left": 377,
+            "top": 468.5,
+            "right": 679.5,
+            "bottom": 516.5
+          },
+          {
+            "left": 686.5,
+            "top": 468.5,
+            "right": 989,
+            "bottom": 516.5
+          }
+        ]
+      }
+    },
+    {
+      "lang": "en",
+      "pickerOpen": true,
+      "width": 732,
+      "height": 292,
+      "bodyOverflow": 0,
+      "entryBottom": 292,
+      "footerBottom": 284,
+      "cardOver": [
+        0,
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "x": 538,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 125.828125,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 81.828125,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 125.828125,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 186.5,
+          "text": "Continue",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 142.5,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 186.5,
+          "text": "Manage",
+          "overflow": 0
+        },
+        {
+          "x": 538,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 623,
+          "bottom": 247.171875,
+          "text": "Create",
+          "overflow": 0
+        },
+        {
+          "x": 629,
+          "y": 203.171875,
+          "w": 85,
+          "h": 44,
+          "right": 714,
+          "bottom": 247.171875,
+          "text": "Restore",
+          "overflow": 0
+        }
+      ],
+      "settings": [
+        {
+          "x": 64,
+          "y": 4,
+          "w": 156.0625,
+          "h": 34,
+          "right": 220.0625,
+          "bottom": 38,
+          "text": "English⌄",
+          "overflow": 0
+        },
+        {
+          "x": 280.0625,
+          "y": 4,
+          "w": 110.640625,
+          "h": 34,
+          "right": 390.703125,
+          "bottom": 38,
+          "text": "RON⌄",
+          "overflow": 0
+        },
+        {
+          "x": 484.703125,
+          "y": 4,
+          "w": 237.296875,
+          "h": 34,
+          "right": 722,
+          "bottom": 38,
+          "text": "Compact Manager⌄",
+          "overflow": 0
+        }
+      ],
+      "picker": {
+        "left": 41,
+        "top": 40.5,
+        "right": 691,
+        "bottom": 251.5,
+        "width": 732,
+        "height": 292,
+        "open": true,
+        "choices": [
+          {
+            "left": 54,
+            "top": 94.5,
+            "right": 258,
+            "bottom": 138.5
+          },
+          {
+            "left": 264,
+            "top": 94.5,
+            "right": 468,
+            "bottom": 138.5
+          },
+          {
+            "left": 474,
+            "top": 94.5,
+            "right": 678,
+            "bottom": 138.5
+          },
+          {
+            "left": 54,
+            "top": 144.5,
+            "right": 258,
+            "bottom": 188.5
+          },
+          {
+            "left": 264,
+            "top": 144.5,
+            "right": 468,
+            "bottom": 188.5
+          },
+          {
+            "left": 474,
+            "top": 144.5,
+            "right": 678,
+            "bottom": 188.5
+          },
+          {
+            "left": 54,
+            "top": 194.5,
+            "right": 258,
+            "bottom": 238.5
+          },
+          {
+            "left": 264,
+            "top": 194.5,
+            "right": 468,
+            "bottom": 238.5
+          }
+        ]
+      }
+    }
+  ],
+  "idempotentRefresh": true,
+  "escapeFocus": true,
+  "keyboardHomeEnter": true,
+  "careerBytesUnchanged": true,
+  "scope": "Actual entry assets with synthetic storage; network blocked; HTTP/PWA not exercised"
+}

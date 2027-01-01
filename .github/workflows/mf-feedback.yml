@@ -1,0 +1,53 @@
+name: MF feedback
+
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [labeled, ready_for_review]
+    branches: [main]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: mf-feedback-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  triage:
+    if: github.event_name == 'issues' && startsWith(github.event.issue.title, '[Manager Fotbal] ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const { triageFeedback } = require('./scripts/feedback-intake.cjs');
+            await triageFeedback(github, context.repo, context.payload.issue);
+  notify-approval:
+    if: >-
+      github.event_name == 'pull_request_target' &&
+      github.event.pull_request.state == 'open' &&
+      !github.event.pull_request.draft &&
+      (github.event.label.name == 'aprobare-corectie' ||
+       github.event.label.name == 'aprobare-implementare' ||
+       (github.event.action == 'ready_for_review' &&
+        (contains(github.event.pull_request.labels.*.name, 'aprobare-corectie') ||
+         contains(github.event.pull_request.labels.*.name, 'aprobare-implementare'))))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const { notifyApproval } = require('./scripts/feedback-intake.cjs');
+            await notifyApproval(github, context.repo, context.payload);

@@ -1,0 +1,46 @@
+{
+  "base_sha256": "f7df898c4f3313e81dce8cb2fef869c7f0ab4bdc44a6d3fe236e13833184f84d",
+  "base_files": 872,
+  "changed": [
+    "CHANGELOG.md",
+    "HANDOVER.md",
+    "README.md",
+    "index.html",
+    "js/r23-manager-ui.js",
+    "manifest.webmanifest",
+    "package.json",
+    "start.html",
+    "sw.js",
+    "tests/pwa.test.mjs"
+  ],
+  "added": [
+    "docs/r2413-qa/browser-timeout.log",
+    "docs/r2413-qa/browser.json",
+    "docs/r2413-qa/browser.log",
+    "docs/r2413-qa/legacy-offline.log",
+    "docs/r2413-qa/r23-r24-tests.log",
+    "docs/r2413-qa/r2413-club-mobile.png",
+    "docs/r2413-qa/r2413-competition-mobile.png",
+    "docs/r2413-qa/r2413-controls-mobile.png",
+    "docs/r2413-qa/r2413-history-mobile.png",
+    "docs/r2413-qa/r2413-home-mobile.png",
+    "docs/r2413-qa/r2413-match-mobile.png",
+    "docs/r2413-qa/r2413-menu-settings-mobile.png",
+    "docs/r2413-qa/static.log",
+    "docs/r2413-qa/upgrade.json",
+    "docs/r2413-qa/upgrade.log",
+    "docs/r2413-release.md",
+    "scripts/check-r2413-browser-isolated.py",
+    "scripts/check-r2413-upgrade.mjs",
+    "docs/r2413-qa/source-diff.json"
+  ],
+  "removed": [],
+  "protected_unchanged": [
+    "js/r23-match.js",
+    "js/r23-career.js",
+    "js/r23-slots.js",
+    "js/engine.js",
+    "js/drive-config.js",
+    "index1.0.html"
+  ]
+}

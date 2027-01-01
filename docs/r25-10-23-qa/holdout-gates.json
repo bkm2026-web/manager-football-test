@@ -1,0 +1,82 @@
+[
+  {
+    "phase": "holdout",
+    "context": 0,
+    "variant": "keeper-return",
+    "matchesEach": 288,
+    "checks": {
+      "draw": true,
+      "zero": true,
+      "goals": true,
+      "transition": true,
+      "entries": true,
+      "firstScorerLoss": false,
+      "halfLeaderLoss": true,
+      "cover": true,
+      "short": true,
+      "medium": true,
+      "gkPass": true,
+      "returns": true
+    },
+    "pass": false
+  },
+  {
+    "phase": "holdout",
+    "context": 0,
+    "variant": "compact",
+    "matchesEach": 288,
+    "checks": {
+      "draw": true,
+      "zero": true,
+      "goals": true,
+      "transition": true,
+      "entries": true,
+      "firstScorerLoss": true,
+      "halfLeaderLoss": true,
+      "cover": true,
+      "compactDefMid": true,
+      "compactMidFwd": true
+    },
+    "pass": true
+  },
+  {
+    "phase": "holdout",
+    "context": 1,
+    "variant": "keeper-return",
+    "matchesEach": 288,
+    "checks": {
+      "draw": false,
+      "zero": true,
+      "goals": true,
+      "transition": true,
+      "entries": true,
+      "firstScorerLoss": false,
+      "halfLeaderLoss": true,
+      "cover": true,
+      "short": true,
+      "medium": true,
+      "gkPass": true,
+      "returns": true
+    },
+    "pass": false
+  },
+  {
+    "phase": "holdout",
+    "context": 1,
+    "variant": "compact",
+    "matchesEach": 288,
+    "checks": {
+      "draw": true,
+      "zero": true,
+      "goals": true,
+      "transition": true,
+      "entries": true,
+      "firstScorerLoss": true,
+      "halfLeaderLoss": true,
+      "cover": true,
+      "compactDefMid": true,
+      "compactMidFwd": true
+    },
+    "pass": true
+  }
+]

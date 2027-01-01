@@ -1,0 +1,14 @@
+PASS Synthetic R22 career in slot cache; integrated preview entry visible on start page
+PASS Foundation through UI; country change preserves names; user input escaped; manager identity retained
+PASS Manager controls XI and tactics; expanding lineup survives edits
+PASS First half is calculated with manager selection and saved
+PASS Fresh DOM and restored simulated storage preserve score, lineup, RNG, journal and saved bytes
+PASS RO/EN switch keeps pending managerial intervention; second half logs tactic and substitution
+PASS Report, table and squad at widths 320/390/768/1440 without page horizontal overflow
+PASS Next round keeps same players, results and progress
+PASS Completed season through sporting commands; next-season button creates new calendar and preserves identity
+PASS Preseason recruitment click debits budget once and keeps squad at 18
+PASS Season history visible in Romanian
+PASS Native JSON download equals locally simulated saved career bytes
+PASS Legacy R22 career opens with exact synthetic slot cache bytes after R23 play
+PASS Restore native export in empty simulated slot, preserving exact bytes

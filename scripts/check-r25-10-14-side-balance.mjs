@@ -1,0 +1,6 @@
+// Equal symmetric squads, identical seeds; isolate managed side from venue.
+import M from '../js/r23-match.js';
+const n=Number(process.argv[2]||128),plan={...M.defaults,...M.advancedDefaults};
+function team(id){return {id,name:id,players:['GK','GK',...Array(5).fill('DEF'),...Array(6).fill('MID'),...Array(5).fill('FWD')].map((role,i)=>({id:`${id}:${i}`,name:`${id} ${i}`,role,age:25,pace:55,pass:55,defend:55,finish:55,save:55,stamina:65,energy:100,minutes:0,apps:0,goals:0}))};}
+function seed(i){let x=(i+1)>>>0;x=Math.imul(x^(x>>>16),0x7feb352d);x=Math.imul(x^(x>>>15),0x846ca68b);return (x^(x>>>16))>>>0||1;}
+for(const managedId of ['H','A','__ai__']){const r={managedId,n,homeWins:0,draws:0,awayWins:0,homeGoals:0,awayGoals:0,homeSubs:0,awaySubs:0};for(let i=0;i<n;i++){const h=team('H'),a=team('A');let m=M.create(h,a,M.recommend(h.players,plan),M.recommend(a.players,plan),plan,plan,seed(i),{home:{blocked:[],restricted:[]},away:{blocked:[],restricted:[]}},2,{version:1,calibration:1,spatial:1,managedId});m=M.advance(m,'full');M.validateBasic(m);const s=M.stats(m);r.homeGoals+=s.home.goals;r.awayGoals+=s.away.goals;r.homeWins+=+(s.home.goals>s.away.goals);r.draws+=+(s.home.goals===s.away.goals);r.awayWins+=+(s.home.goals<s.away.goals);r.homeSubs+=m.home.subs;r.awaySubs+=m.away.subs;}console.log(JSON.stringify(r));}

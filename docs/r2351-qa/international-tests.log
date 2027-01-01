@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: European ranks 1/2/3 route to separate tournaments; fourth, unfinished and lower-tier titles do not qualify
+ok 1 - European ranks 1/2/3 route to separate tournaments; fourth, unfinished and lower-tier titles do not qualify
+  ---
+  duration_ms: 58.823777
+  type: 'test'
+  ...
+# Subtest: all six geographic groups, deterministic draws, eight European or four regional clubs, no write on view
+ok 2 - all six geographic groups, deterministic draws, eight European or four regional clubs, no write on view
+  ---
+  duration_ms: 246.933251
+  type: 'test'
+  ...
+# Subtest: rank two outside Europe cannot qualify
+ok 3 - rank two outside Europe cannot qualify
+  ---
+  duration_ms: 1.086036
+  type: 'test'
+  ...
+# Subtest: segmented and rapid play agree for a four-club regional tournament; statistics and domestic state reconcile
+ok 4 - segmented and rapid play agree for a four-club regional tournament; statistics and domestic state reconcile
+  ---
+  duration_ms: 179.713393
+  type: 'test'
+  ...
+# Subtest: only the main continental winner earns the World Cup, with six regional winners and two external finalists
+ok 5 - only the main continental winner earns the World Cup, with six regional winners and two external finalists
+  ---
+  duration_ms: 362.842349
+  type: 'test'
+  ...
+# Subtest: Elite trophy allows optional Super Cup and World Cup; all three trophies/results survive the season transition
+ok 6 - Elite trophy allows optional Super Cup and World Cup; all three trophies/results survive the season transition
+  ---
+  duration_ms: 713.050182
+  type: 'test'
+  ...
+# Subtest: Federations Cup winner can play Super Cup but cannot enter World; Horizon winner ends the international season
+ok 7 - Federations Cup winner can play Super Cup but cannot enter World; Horizon winner ends the international season
+  ---
+  duration_ms: 551.662445
+  type: 'test'
+  ...
+# Subtest: elimination never grants another cup and skipped continental competition preserves domestic trajectory
+ok 8 - elimination never grants another cup and skipped continental competition preserves domestic trajectory
+  ---
+  duration_ms: 51.72813
+  type: 'test'
+  ...
+# Subtest: tampered qualification chain, foreign bracket, or tournament size rejected
+ok 9 - tampered qualification chain, foreign bracket, or tournament size rejected
+  ---
+  duration_ms: 100.966811
+  type: 'test'
+  ...
+# Subtest: old R23.5 direct World Cup can finish byte-compatible; new seasons follow continental rules
+ok 10 - old R23.5 direct World Cup can finish byte-compatible; new seasons follow continental rules
+  ---
+  duration_ms: 144.795286
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2568.145837

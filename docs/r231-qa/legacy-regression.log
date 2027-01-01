@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: manual: every available selected player starts, even when the selection does not match the formation
+ok 1 - manual: every available selected player starts, even when the selection does not match the formation
+  ---
+  duration_ms: 3910.43943
+  type: 'test'
+  ...
+# Subtest: manual: fewer than 11 selected players are completed automatically, without duplicates
+ok 2 - manual: fewer than 11 selected players are completed automatically, without duplicates
+  ---
+  duration_ms: 3.186498
+  type: 'test'
+  ...
+# Subtest: positions are deterministic and stable across matchdays for the same starters
+ok 3 - positions are deterministic and stable across matchdays for the same starters
+  ---
+  duration_ms: 3737.896839
+  type: 'test'
+  ...
+# Subtest: automatic mode: 11 unique, available starters
+ok 4 - automatic mode: 11 unique, available starters
+  ---
+  duration_ms: 3.900777
+  type: 'test'
+  ...
+# Subtest: delegated selection preserves pins and does not propose the same starters again
+ok 5 - delegated selection preserves pins and does not propose the same starters again
+  ---
+  duration_ms: 14.4452
+  type: 'test'
+  ...
+# Subtest: formation previews leave memory alone and the first minute saves the actual lineup
+ok 6 - formation previews leave memory alone and the first minute saves the actual lineup
+  ---
+  duration_ms: 14.386607
+  type: 'test'
+  ...
+# Subtest: saves stay compatible with and without the position memory
+ok 7 - saves stay compatible with and without the position memory
+  ---
+  duration_ms: 2692.815317
+  type: 'test'
+  ...
+# Subtest: Quick setup is an explicit draft-only choice, preserves slot and user data
+ok 8 - Quick setup is an explicit draft-only choice, preserves slot and user data
+  ---
+  duration_ms: 1.253092
+  type: 'test'
+  ...
+# Subtest: Quick setup retains existing draft fields when switching only difficulty
+ok 9 - Quick setup retains existing draft fields when switching only difficulty
+  ---
+  duration_ms: 0.141543
+  type: 'test'
+  ...
+# Subtest: First-match guidance is restricted to the initial pre-match state
+ok 10 - First-match guidance is restricted to the initial pre-match state
+  ---
+  duration_ms: 0.269087
+  type: 'test'
+  ...
+# Subtest: New R18 presentation text is translated reversibly
+ok 11 - New R18 presentation text is translated reversibly
+  ---
+  duration_ms: 4.634212
+  type: 'test'
+  ...
+# Subtest: authored codec source is synchronized with standalone engine
+ok 12 - authored codec source is synchronized with standalone engine
+  ---
+  duration_ms: 9.143372
+  type: 'test'
+  ...
+# Subtest: composed extra defaults exactly match original hash over varied IDs, including Unicode
+ok 13 - composed extra defaults exactly match original hash over varied IDs, including Unicode
+  ---
+  duration_ms: 377.753542
+  type: 'test'
+  ...
+# Subtest: MF177 masks, key order, modified and absent attributes preserve old behavior
+ok 14 - MF177 masks, key order, modified and absent attributes preserve old behavior
+  ---
+  duration_ms: 10.752168
+  type: 'test'
+  ...
+# Subtest: legacy packed18 remains readable and corrupt MF177 rows rejected
+ok 15 - legacy packed18 remains readable and corrupt MF177 rows rejected
+  ---
+  duration_ms: 10.606085
+  type: 'test'
+  ...
+# Subtest: actual snapshot worker source runs with composed hash, returns same compact bytes and gzip
+ok 16 - actual snapshot worker source runs with composed hash, returns same compact bytes and gzip
+  ---
+  duration_ms: 34.94528
+  type: 'test'
+  ...
+# Subtest: R22 screenshot labels are bilingual
+ok 17 - R22 screenshot labels are bilingual
+  ---
+  duration_ms: 11.560922
+  type: 'test'
+  ...
+# Subtest: R22 dynamic templates preserve amounts, counts, and identifiers
+ok 18 - R22 dynamic templates preserve amounts, counts, and identifiers
+  ---
+  duration_ms: 37.911239
+  type: 'test'
+  ...
+# Subtest: All achievement definitions have English titles and descriptions
+ok 19 - All achievement definitions have English titles and descriptions
+  ---
+  duration_ms: 138.967719
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10521.381144

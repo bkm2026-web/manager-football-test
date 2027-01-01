@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-14",
+  "base": "9bc7b471ca3aafb54d459bdd5d9f305c3d7dfb98",
+  "scope": "opening capital only",
+  "catalog": {
+    "nationalMean": 49.5,
+    "divisionMean": 56.28825700560617,
+    "topMean": 61.8015923246936,
+    "known": 78,
+    "countries": 79,
+    "divisions": 174,
+    "clubs": 2590
+  },
+  "openingPilots": [
+    {
+      "country": "AND",
+      "legacy": 42000,
+      "new": 20000,
+      "aiClubs": 18,
+      "legacyRoundtrip": "PASS",
+      "newRoundtrip": "PASS",
+      "command": "kickoff",
+      "oldReaderRejects": true
+    },
+    {
+      "country": "ROU",
+      "legacy": 26000,
+      "new": 20500,
+      "aiClubs": 62,
+      "legacyRoundtrip": "PASS",
+      "newRoundtrip": "PASS",
+      "command": "kickoff",
+      "oldReaderRejects": true
+    },
+    {
+      "country": "CAN",
+      "legacy": 50000,
+      "new": 30000,
+      "aiClubs": 8,
+      "legacyRoundtrip": "PASS",
+      "newRoundtrip": "PASS",
+      "command": "kickoff",
+      "oldReaderRejects": true
+    },
+    {
+      "country": "NGA",
+      "legacy": 42000,
+      "new": 22000,
+      "aiClubs": 40,
+      "legacyRoundtrip": "PASS",
+      "newRoundtrip": "PASS",
+      "command": "kickoff",
+      "oldReaderRejects": true
+    },
+    {
+      "country": "ENG",
+      "legacy": 20000,
+      "new": 22500,
+      "aiClubs": 92,
+      "legacyRoundtrip": "PASS",
+      "newRoundtrip": "PASS",
+      "command": "kickoff",
+      "oldReaderRejects": true
+    }
+  ],
+  "legacyHashes": {
+    "country": "AND",
+    "seed": 42,
+    "founding": "20bbc254b9c5e5b5de96dba8b0a5c1b0460a78254e7e24b58063894d5de95513",
+    "afterCommand": "19779ca2b13d08aae093ebc9f36fd55d692659e34e6b610f2f72433dff5db9f3"
+  },
+  "pwa": {
+    "assets": 79,
+    "changed": 7,
+    "signature": "f8d62bcc5d29725feba2ea23435c70740fdbbc297a06191c27f1b3ed0ccc7034"
+  },
+  "limits": "Connector-side isolated engine execution; physical browser, full CI, slot codec test execution and recurring economy integration not certified in this run."
+}

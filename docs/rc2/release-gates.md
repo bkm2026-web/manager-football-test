@@ -1,0 +1,3 @@
+# RC 2 targeted validation
+
+Production approval withheld. RC1 release gates remain in force (../rc1/release-gates.md). This candidate adds 10 commentary patterns and tests 10 repeated synthetic lower-pyramid exchanges (160 moves), not actual season rollover. Targeted tests: 15/15; static: 207/207; heuristic audit: 628 marked nodes, zero candidates. Node 22.16.0. Engine and save schema unchanged. Actual promotion/relegation across season rollover, additional country simulations, full dynamic English coverage, full suite under Node 24, historical migrations, browser/PWA/Android, real Drive, geographic review and commercial clearance remain open. No deployment.

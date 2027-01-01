@@ -1,0 +1,77 @@
+{
+  "status": "INTERRUPTED",
+  "checks": [
+    "Exact previous/current runtime comparison of 80 unchanged resize events"
+  ],
+  "errors": [],
+  "resizeComparison": {
+    "R25.10.7": {
+      "gate": 320,
+      "style": 0,
+      "events": 80,
+      "synchronousMs": 107.19999999925494
+    },
+    "R25.10.8": {
+      "gate": 0,
+      "style": 0,
+      "events": 80,
+      "synchronousMs": 4.199999999254942
+    }
+  },
+  "sessions": [
+    {
+      "platform": "mobile-touch",
+      "viewport": [
+        732,
+        292
+      ],
+      "cycle": 1,
+      "cpuThrottle": 4,
+      "openMs": 1053.1,
+      "navigationMs": {
+        "squad": 3279.2,
+        "market": 2179.9,
+        "finance": 380.5,
+        "club": 397.0
+      },
+      "panelNodesAfterClose": 0
+    },
+    {
+      "platform": "mobile-touch",
+      "viewport": [
+        732,
+        292
+      ],
+      "cycle": 2,
+      "cpuThrottle": 4,
+      "openMs": 313.3,
+      "navigationMs": {
+        "squad": 1987.1,
+        "market": 1756.2,
+        "finance": 504.5,
+        "club": 453.6
+      },
+      "panelNodesAfterClose": 0
+    },
+    {
+      "platform": "mobile-touch",
+      "viewport": [
+        732,
+        292
+      ],
+      "cycle": 3,
+      "cpuThrottle": 4,
+      "openMs": 378.7,
+      "navigationMs": {
+        "squad": 2256.4,
+        "market": 2262.7,
+        "finance": 262.7,
+        "club": 384.9
+      },
+      "panelNodesAfterClose": 0
+    }
+  ],
+  "limits": "Chromium local injection, synthetic storage and CDP CPU throttle. Timing is local, not Android physical performance, FPS, battery or total memory.",
+  "browser": "144.0.7559.96",
+  "reason": "Container timeout after 3 completed mobile sessions; separate final runs recorded in session-mobile.json and session-desktop.json"
+}

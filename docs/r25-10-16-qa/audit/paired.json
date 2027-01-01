@@ -1,0 +1,42 @@
+{
+  "main": {
+    "paired": 10000,
+    "draw_to_non_draw": 2450,
+    "non_draw_to_draw": 1522,
+    "matching_input_keys": [
+      "cohort",
+      "index",
+      "seed",
+      "country",
+      "tier",
+      "rosterSeed",
+      "home",
+      "away",
+      "managed",
+      "homeSkill",
+      "awaySkill",
+      "homeEnergy",
+      "awayEnergy"
+    ]
+  },
+  "holdout": {
+    "paired": 2000,
+    "draw_to_non_draw": 466,
+    "non_draw_to_draw": 316,
+    "matching_input_keys": [
+      "cohort",
+      "index",
+      "seed",
+      "country",
+      "tier",
+      "rosterSeed",
+      "home",
+      "away",
+      "managed",
+      "homeSkill",
+      "awaySkill",
+      "homeEnergy",
+      "awayEnergy"
+    ]
+  }
+}

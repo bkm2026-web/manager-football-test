@@ -1,0 +1,7610 @@
+{
+  "release": "R24.13.1",
+  "status": "PASS",
+  "checks": [
+    "Contract sort and market gain show the deciding metric; profiles open without save changes",
+    "Next financial due date visible in the main view without a write",
+    "Three successive starting-XI changes preserve the starters tab and selected values",
+    "Direct replacement through eligible candidate and return to all starting XI",
+    "Home presents the real score after a played match",
+    "Finance, expiring-contract and sponsor alerts route directly without changing the save",
+    "Focused viewport coverage: eight main sections at six sizes, key screens across eight themes and RO/EN",
+    "Portrait gate blocks menu and profile, Escape cannot bypass, landscape restores context and save; desktop quick navigation works"
+  ],
+  "layout": [
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "compact",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 17,
+          "top": 245,
+          "right": 234.703125,
+          "bottom": 277,
+          "width": 217.703125,
+          "height": 32
+        },
+        {
+          "text": "Calendar",
+          "left": 241.703125,
+          "top": 245,
+          "right": 362.640625,
+          "bottom": 277,
+          "width": 120.9375,
+          "height": 32
+        },
+        {
+          "text": "Toate informările",
+          "left": 387.65625,
+          "top": 133,
+          "right": 713.984375,
+          "bottom": 158,
+          "width": 326.328125,
+          "height": 25
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 378.65625,
+          "top": 173,
+          "right": 722.984375,
+          "bottom": 205,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 378.65625,
+          "top": 213,
+          "right": 722.984375,
+          "bottom": 245,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 378.65625,
+          "top": 253,
+          "right": 722.984375,
+          "bottom": 285,
+          "width": 344.328125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "compact",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 334.0625,
+          "top": 73.234375,
+          "right": 458.0625,
+          "bottom": 102.234375,
+          "width": 124,
+          "height": 29
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 462.0625,
+          "top": 73.234375,
+          "right": 565.0625,
+          "bottom": 102.234375,
+          "width": 103,
+          "height": 29
+        },
+        {
+          "text": "Analiză ›",
+          "left": 570.0625,
+          "top": 73.234375,
+          "right": 641.453125,
+          "bottom": 102.234375,
+          "width": 71.390625,
+          "height": 29
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 646.453125,
+          "top": 73.234375,
+          "right": 710,
+          "bottom": 102.234375,
+          "width": 63.546875,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "market",
+      "language": "ro",
+      "theme": "compact",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Buget și reguli  ›",
+          "left": 18,
+          "top": 72.234375,
+          "right": 134.359375,
+          "bottom": 104.234375,
+          "width": 116.359375,
+          "height": 32
+        },
+        {
+          "text": "CluburiLiberiVânzăriÎmpr. ieșireUrmărițiIstoricRapoarte",
+          "left": 139.359375,
+          "top": 73.734375,
+          "right": 259.359375,
+          "bottom": 102.734375,
+          "width": 120,
+          "height": 29
+        },
+        {
+          "text": "Toate posturilePortarFundașMijlocașAtacant",
+          "left": 264.359375,
+          "top": 73.734375,
+          "right": 409.359375,
+          "bottom": 102.734375,
+          "width": 145,
+          "height": 29
+        },
+        {
+          "text": "Câștig OVROVRTaxă transferVârstă",
+          "left": 452.984375,
+          "top": 73.734375,
+          "right": 597.984375,
+          "bottom": 102.734375,
+          "width": 145,
+          "height": 29
+        },
+        {
+          "text": "Analiză ›",
+          "left": 642.609375,
+          "top": 73.734375,
+          "right": 714,
+          "bottom": 102.734375,
+          "width": 71.390625,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "match",
+      "language": "ro",
+      "theme": "compact",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Pregătește următoarea etapă",
+          "left": 395.859375,
+          "top": 149.9375,
+          "right": 713.984375,
+          "bottom": 184.9375,
+          "width": 318.125,
+          "height": 35
+        },
+        {
+          "text": "Analiză și pregătire  ›",
+          "left": 395.859375,
+          "top": 193.9375,
+          "right": 713.984375,
+          "bottom": 224.453125,
+          "width": 318.125,
+          "height": 30.515625
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "compact",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 16,
+          "top": 249,
+          "right": 198.734375,
+          "bottom": 278,
+          "width": 182.734375,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "table",
+      "language": "ro",
+      "theme": "compact",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Situație și obiectiv  ›",
+          "left": 441.046875,
+          "top": 73.234375,
+          "right": 564.703125,
+          "bottom": 102.234375,
+          "width": 123.65625,
+          "height": 29
+        },
+        {
+          "text": "Calendar și competiții  ›",
+          "left": 569.703125,
+          "top": 73.234375,
+          "right": 713,
+          "bottom": 102.234375,
+          "width": 143.296875,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "club",
+      "language": "ro",
+      "theme": "compact",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Povestea clubului  ›",
+          "left": 19,
+          "top": 157.828125,
+          "right": 713,
+          "bottom": 201.828125,
+          "width": 694,
+          "height": 44
+        },
+        {
+          "text": "Finanțe  ›26.500 EURSold disponibilScadență: S1 · Ziua 30",
+          "left": 8,
+          "top": 219.828125,
+          "right": 244,
+          "bottom": 249.828125,
+          "width": 236,
+          "height": 30
+        },
+        {
+          "text": "Campus MFW ›Stadion500 locuriAcademieNivel 1/5AntrenamentNiv",
+          "left": 248,
+          "top": 219.828125,
+          "right": 484,
+          "bottom": 249.828125,
+          "width": 236,
+          "height": 30
+        },
+        {
+          "text": "Sponsori  ›Fără sponsor2 oferte disponibile",
+          "left": 488,
+          "top": 219.828125,
+          "right": 724,
+          "bottom": 249.828125,
+          "width": 236,
+          "height": 30
+        }
+      ]
+    },
+    {
+      "section": "messages",
+      "language": "ro",
+      "theme": "compact",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Despre mesaje  ›",
+          "left": 601.65625,
+          "top": 245,
+          "right": 713,
+          "bottom": 275,
+          "width": 111.34375,
+          "height": 30
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "compact",
+      "width": 844,
+      "height": 390,
+      "documentWidth": 844,
+      "documentHeight": 390,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 836,
+        "bottom": 384,
+        "scrollHeight": 322,
+        "clientHeight": 322
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 17,
+          "top": 339,
+          "right": 271.578125,
+          "bottom": 375,
+          "width": 254.578125,
+          "height": 36
+        },
+        {
+          "text": "Calendar",
+          "left": 278.578125,
+          "top": 339,
+          "right": 420.015625,
+          "bottom": 375,
+          "width": 141.4375,
+          "height": 36
+        },
+        {
+          "text": "Toate informările",
+          "left": 445.015625,
+          "top": 126.015625,
+          "right": 826,
+          "bottom": 151.015625,
+          "width": 380.984375,
+          "height": 25
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 436.015625,
+          "top": 271,
+          "right": 835,
+          "bottom": 303,
+          "width": 398.984375,
+          "height": 32
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 436.015625,
+          "top": 311,
+          "right": 835,
+          "bottom": 343,
+          "width": 398.984375,
+          "height": 32
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 436.015625,
+          "top": 351,
+          "right": 835,
+          "bottom": 383,
+          "width": 398.984375,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "compact",
+      "width": 844,
+      "height": 390,
+      "documentWidth": 844,
+      "documentHeight": 390,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 836,
+        "bottom": 384,
+        "scrollHeight": 322,
+        "clientHeight": 322
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 391.15625,
+          "top": 74.234375,
+          "right": 515.15625,
+          "bottom": 104.234375,
+          "width": 124,
+          "height": 30
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 563.6875,
+          "top": 74.234375,
+          "right": 666.6875,
+          "bottom": 104.234375,
+          "width": 103,
+          "height": 30
+        },
+        {
+          "text": "Analiză ›",
+          "left": 674.6875,
+          "top": 73.234375,
+          "right": 746.078125,
+          "bottom": 105.234375,
+          "width": 71.390625,
+          "height": 32
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 754.078125,
+          "top": 73.234375,
+          "right": 822,
+          "bottom": 105.234375,
+          "width": 67.921875,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "market",
+      "language": "ro",
+      "theme": "compact",
+      "width": 844,
+      "height": 390,
+      "documentWidth": 844,
+      "documentHeight": 390,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 836,
+        "bottom": 384,
+        "scrollHeight": 322,
+        "clientHeight": 322
+      },
+      "controls": [
+        {
+          "text": "Buget și reguli  ›",
+          "left": 18,
+          "top": 72.234375,
+          "right": 134.359375,
+          "bottom": 104.234375,
+          "width": 116.359375,
+          "height": 32
+        },
+        {
+          "text": "CluburiLiberiVânzăriÎmpr. ieșireUrmărițiIstoricRapoarte",
+          "left": 139.359375,
+          "top": 73.234375,
+          "right": 259.359375,
+          "bottom": 103.234375,
+          "width": 120,
+          "height": 30
+        },
+        {
+          "text": "Toate posturilePortarFundașMijlocașAtacant",
+          "left": 292.890625,
+          "top": 73.234375,
+          "right": 437.890625,
+          "bottom": 103.234375,
+          "width": 145,
+          "height": 30
+        },
+        {
+          "text": "Câștig OVROVRTaxă transferVârstă",
+          "left": 552.515625,
+          "top": 73.234375,
+          "right": 697.515625,
+          "bottom": 103.234375,
+          "width": 145,
+          "height": 30
+        },
+        {
+          "text": "Analiză ›",
+          "left": 754.609375,
+          "top": 72.234375,
+          "right": 826,
+          "bottom": 104.234375,
+          "width": 71.390625,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "match",
+      "language": "ro",
+      "theme": "compact",
+      "width": 844,
+      "height": 390,
+      "documentWidth": 844,
+      "documentHeight": 390,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 836,
+        "bottom": 384,
+        "scrollHeight": 322,
+        "clientHeight": 322
+      },
+      "controls": [
+        {
+          "text": "Pregătește următoarea etapă",
+          "left": 455.765625,
+          "top": 197.203125,
+          "right": 825.984375,
+          "bottom": 232.203125,
+          "width": 370.21875,
+          "height": 35
+        },
+        {
+          "text": "Analiză și pregătire  ›",
+          "left": 455.765625,
+          "top": 241.203125,
+          "right": 825.984375,
+          "bottom": 275.203125,
+          "width": 370.21875,
+          "height": 34
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "compact",
+      "width": 844,
+      "height": 390,
+      "documentWidth": 844,
+      "documentHeight": 390,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 836,
+        "bottom": 384,
+        "scrollHeight": 322,
+        "clientHeight": 322
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 21,
+          "top": 337,
+          "right": 239.40625,
+          "bottom": 371,
+          "width": 218.40625,
+          "height": 34
+        }
+      ]
+    },
+    {
+      "section": "table",
+      "language": "ro",
+      "theme": "compact",
+      "width": 844,
+      "height": 390,
+      "documentWidth": 844,
+      "documentHeight": 390,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 836,
+        "bottom": 384,
+        "scrollHeight": 322,
+        "clientHeight": 322
+      },
+      "controls": [
+        {
+          "text": "Situație și obiectiv  ›",
+          "left": 513.34375,
+          "top": 73.234375,
+          "right": 654.5,
+          "bottom": 104.234375,
+          "width": 141.15625,
+          "height": 31
+        },
+        {
+          "text": "Calendar și competiții  ›",
+          "left": 662.5,
+          "top": 73.234375,
+          "right": 825,
+          "bottom": 104.234375,
+          "width": 162.5,
+          "height": 31
+        }
+      ]
+    },
+    {
+      "section": "club",
+      "language": "ro",
+      "theme": "compact",
+      "width": 844,
+      "height": 390,
+      "documentWidth": 844,
+      "documentHeight": 390,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 836,
+        "bottom": 384,
+        "scrollHeight": 322,
+        "clientHeight": 322
+      },
+      "controls": [
+        {
+          "text": "Povestea clubului  ›",
+          "left": 19,
+          "top": 157.828125,
+          "right": 825,
+          "bottom": 201.828125,
+          "width": 806,
+          "height": 44
+        },
+        {
+          "text": "Finanțe  ›26.500 EURSold disponibilScadență: S1 · Ziua 30",
+          "left": 8,
+          "top": 219.828125,
+          "right": 281.328125,
+          "bottom": 249.828125,
+          "width": 273.328125,
+          "height": 30
+        },
+        {
+          "text": "Campus MFW ›Stadion500 locuriAcademieNivel 1/5AntrenamentNiv",
+          "left": 285.328125,
+          "top": 219.828125,
+          "right": 558.65625,
+          "bottom": 249.828125,
+          "width": 273.328125,
+          "height": 30
+        },
+        {
+          "text": "Sponsori  ›Fără sponsor2 oferte disponibile",
+          "left": 562.65625,
+          "top": 219.828125,
+          "right": 836,
+          "bottom": 249.828125,
+          "width": 273.34375,
+          "height": 30
+        }
+      ]
+    },
+    {
+      "section": "messages",
+      "language": "ro",
+      "theme": "compact",
+      "width": 844,
+      "height": 390,
+      "documentWidth": 844,
+      "documentHeight": 390,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 836,
+        "bottom": 384,
+        "scrollHeight": 322,
+        "clientHeight": 322
+      },
+      "controls": [
+        {
+          "text": "Despre mesaje  ›",
+          "left": 713.65625,
+          "top": 343,
+          "right": 825,
+          "bottom": 373,
+          "width": 111.34375,
+          "height": 30
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 42.3125,
+          "top": 392.40625,
+          "right": 577.96875,
+          "bottom": 434.40625,
+          "width": 535.65625,
+          "height": 42
+        },
+        {
+          "text": "Calendar",
+          "left": 584.96875,
+          "top": 392.40625,
+          "right": 882.5625,
+          "bottom": 434.40625,
+          "width": 297.59375,
+          "height": 42
+        },
+        {
+          "text": "Toate informările",
+          "left": 924.5625,
+          "top": 218.78125,
+          "right": 1323.6875,
+          "bottom": 248.78125,
+          "width": 399.125,
+          "height": 30
+        },
+        {
+          "text": "Calendar ›",
+          "left": 1251.203125,
+          "top": 308.25,
+          "right": 1323.6875,
+          "bottom": 336.25,
+          "width": 72.484375,
+          "height": 28
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 28.3125,
+          "top": 462.40625,
+          "right": 455.4375,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 469.4375,
+          "top": 462.40625,
+          "right": 896.5625,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 910.5625,
+          "top": 462.40625,
+          "right": 1337.6875,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 825.84375,
+          "top": 152,
+          "right": 1011.84375,
+          "bottom": 188,
+          "width": 186,
+          "height": 36
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 1060.375,
+          "top": 152,
+          "right": 1163.375,
+          "bottom": 188,
+          "width": 103,
+          "height": 36
+        },
+        {
+          "text": "Analiză ›",
+          "left": 1173.375,
+          "top": 154,
+          "right": 1244.765625,
+          "bottom": 186,
+          "width": 71.390625,
+          "height": 32
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 1254.765625,
+          "top": 154,
+          "right": 1322.6875,
+          "bottom": 186,
+          "width": 67.921875,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "market",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Cluburi",
+          "left": 54.3125,
+          "top": 197.515625,
+          "right": 231.359375,
+          "bottom": 229.515625,
+          "width": 177.046875,
+          "height": 32
+        },
+        {
+          "text": "Liberi",
+          "left": 234.359375,
+          "top": 197.515625,
+          "right": 411.40625,
+          "bottom": 229.515625,
+          "width": 177.046875,
+          "height": 32
+        },
+        {
+          "text": "Vânzări",
+          "left": 414.40625,
+          "top": 197.515625,
+          "right": 591.46875,
+          "bottom": 229.515625,
+          "width": 177.0625,
+          "height": 32
+        },
+        {
+          "text": "Împr. ieșire",
+          "left": 594.46875,
+          "top": 197.515625,
+          "right": 771.515625,
+          "bottom": 229.515625,
+          "width": 177.046875,
+          "height": 32
+        },
+        {
+          "text": "Urmăriți",
+          "left": 774.515625,
+          "top": 197.515625,
+          "right": 951.578125,
+          "bottom": 229.515625,
+          "width": 177.0625,
+          "height": 32
+        },
+        {
+          "text": "Istoric",
+          "left": 954.578125,
+          "top": 197.515625,
+          "right": 1131.625,
+          "bottom": 229.515625,
+          "width": 177.046875,
+          "height": 32
+        },
+        {
+          "text": "Rapoarte",
+          "left": 1134.625,
+          "top": 197.515625,
+          "right": 1311.6875,
+          "bottom": 229.515625,
+          "width": 177.0625,
+          "height": 32
+        },
+        {
+          "text": "Buget și reguli  ›",
+          "left": 1181.578125,
+          "top": 163,
+          "right": 1311.6875,
+          "bottom": 193.515625,
+          "width": 130.109375,
+          "height": 30.515625
+        },
+        {
+          "text": "Toate posturilePortarFundașMijlocașAtacant",
+          "left": 925.765625,
+          "top": 250.515625,
+          "right": 1065.765625,
+          "bottom": 286.515625,
+          "width": 140,
+          "height": 36
+        },
+        {
+          "text": "Câștig OVROVRTaxă transferVârstă",
+          "left": 1114.296875,
+          "top": 250.515625,
+          "right": 1241.296875,
+          "bottom": 286.515625,
+          "width": 127,
+          "height": 36
+        },
+        {
+          "text": "Analiză ›",
+          "left": 1251.296875,
+          "top": 252.515625,
+          "right": 1322.6875,
+          "bottom": 284.515625,
+          "width": 71.390625,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "match",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Pregătește următoarea etapă",
+          "left": 745.625,
+          "top": 417.078125,
+          "right": 1316.671875,
+          "bottom": 452.078125,
+          "width": 571.046875,
+          "height": 35
+        },
+        {
+          "text": "Analiză și pregătire  ›",
+          "left": 745.625,
+          "top": 464.078125,
+          "right": 1316.671875,
+          "bottom": 508.078125,
+          "width": 571.046875,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 48.3125,
+          "top": 705,
+          "right": 266.71875,
+          "bottom": 745,
+          "width": 218.40625,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "section": "table",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Situație și obiectiv  ›",
+          "left": 1016.03125,
+          "top": 149,
+          "right": 1157.1875,
+          "bottom": 180,
+          "width": 141.15625,
+          "height": 31
+        },
+        {
+          "text": "Calendar și competiții  ›",
+          "left": 1165.1875,
+          "top": 149,
+          "right": 1327.6875,
+          "bottom": 180,
+          "width": 162.5,
+          "height": 31
+        }
+      ]
+    },
+    {
+      "section": "club",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Povestea clubului  ›",
+          "left": 44.3125,
+          "top": 336.59375,
+          "right": 1321.6875,
+          "bottom": 380.59375,
+          "width": 1277.375,
+          "height": 44
+        },
+        {
+          "text": "Finanțe  ›26.500 EURSold disponibilScadență: S1 · Ziua 30",
+          "left": 40.3125,
+          "top": 422.59375,
+          "right": 336.15625,
+          "bottom": 537.796875,
+          "width": 295.84375,
+          "height": 115.203125
+        },
+        {
+          "text": "Campus MFW ›Stadion500 locuriAcademieNivel 1/5AntrenamentNiv",
+          "left": 374.15625,
+          "top": 422.59375,
+          "right": 991.84375,
+          "bottom": 711.09375,
+          "width": 617.6875,
+          "height": 288.5
+        },
+        {
+          "text": "Sponsori  ›Fără sponsor2 oferte disponibile",
+          "left": 1029.84375,
+          "top": 422.59375,
+          "right": 1325.6875,
+          "bottom": 515.671875,
+          "width": 295.84375,
+          "height": 93.078125
+        }
+      ]
+    },
+    {
+      "section": "messages",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Despre mesaje  ›",
+          "left": 1216.34375,
+          "top": 696.515625,
+          "right": 1327.6875,
+          "bottom": 726.515625,
+          "width": 111.34375,
+          "height": 30
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1920,
+      "height": 1080,
+      "documentWidth": 1920,
+      "documentHeight": 1080,
+      "screen": {
+        "left": 170,
+        "top": 138,
+        "right": 1750,
+        "bottom": 1070,
+        "scrollHeight": 932,
+        "clientHeight": 932
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 185,
+          "top": 428.265625,
+          "right": 835.78125,
+          "bottom": 470.265625,
+          "width": 650.78125,
+          "height": 42
+        },
+        {
+          "text": "Calendar",
+          "left": 842.78125,
+          "top": 428.265625,
+          "right": 1204.328125,
+          "bottom": 470.265625,
+          "width": 361.546875,
+          "height": 42
+        },
+        {
+          "text": "Toate informările",
+          "left": 1246.328125,
+          "top": 218.78125,
+          "right": 1734.984375,
+          "bottom": 248.78125,
+          "width": 488.65625,
+          "height": 30
+        },
+        {
+          "text": "Calendar ›",
+          "left": 1662.5,
+          "top": 344.109375,
+          "right": 1734.984375,
+          "bottom": 372.109375,
+          "width": 72.484375,
+          "height": 28
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 171,
+          "top": 498.265625,
+          "right": 687.65625,
+          "bottom": 827,
+          "width": 516.65625,
+          "height": 328.734375
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 701.65625,
+          "top": 498.265625,
+          "right": 1218.328125,
+          "bottom": 827,
+          "width": 516.671875,
+          "height": 328.734375
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 1232.328125,
+          "top": 498.265625,
+          "right": 1748.984375,
+          "bottom": 827,
+          "width": 516.65625,
+          "height": 328.734375
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1920,
+      "height": 1080,
+      "documentWidth": 1920,
+      "documentHeight": 1080,
+      "screen": {
+        "left": 170,
+        "top": 138,
+        "right": 1750,
+        "bottom": 1070,
+        "scrollHeight": 932,
+        "clientHeight": 932
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 1237.15625,
+          "top": 152,
+          "right": 1423.15625,
+          "bottom": 188,
+          "width": 186,
+          "height": 36
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 1471.6875,
+          "top": 152,
+          "right": 1574.6875,
+          "bottom": 188,
+          "width": 103,
+          "height": 36
+        },
+        {
+          "text": "Analiză ›",
+          "left": 1584.6875,
+          "top": 154,
+          "right": 1656.078125,
+          "bottom": 186,
+          "width": 71.390625,
+          "height": 32
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 1666.078125,
+          "top": 154,
+          "right": 1734,
+          "bottom": 186,
+          "width": 67.921875,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "market",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1920,
+      "height": 1080,
+      "documentWidth": 1920,
+      "documentHeight": 1080,
+      "screen": {
+        "left": 170,
+        "top": 138,
+        "right": 1750,
+        "bottom": 1070,
+        "scrollHeight": 932,
+        "clientHeight": 932
+      },
+      "controls": [
+        {
+          "text": "Cluburi",
+          "left": 197,
+          "top": 197.515625,
+          "right": 412.421875,
+          "bottom": 229.515625,
+          "width": 215.421875,
+          "height": 32
+        },
+        {
+          "text": "Liberi",
+          "left": 415.421875,
+          "top": 197.515625,
+          "right": 630.84375,
+          "bottom": 229.515625,
+          "width": 215.421875,
+          "height": 32
+        },
+        {
+          "text": "Vânzări",
+          "left": 633.84375,
+          "top": 197.515625,
+          "right": 849.28125,
+          "bottom": 229.515625,
+          "width": 215.4375,
+          "height": 32
+        },
+        {
+          "text": "Împr. ieșire",
+          "left": 852.28125,
+          "top": 197.515625,
+          "right": 1067.703125,
+          "bottom": 229.515625,
+          "width": 215.421875,
+          "height": 32
+        },
+        {
+          "text": "Urmăriți",
+          "left": 1070.703125,
+          "top": 197.515625,
+          "right": 1286.140625,
+          "bottom": 229.515625,
+          "width": 215.4375,
+          "height": 32
+        },
+        {
+          "text": "Istoric",
+          "left": 1289.140625,
+          "top": 197.515625,
+          "right": 1504.5625,
+          "bottom": 229.515625,
+          "width": 215.421875,
+          "height": 32
+        },
+        {
+          "text": "Rapoarte",
+          "left": 1507.5625,
+          "top": 197.515625,
+          "right": 1723,
+          "bottom": 229.515625,
+          "width": 215.4375,
+          "height": 32
+        },
+        {
+          "text": "Buget și reguli  ›",
+          "left": 1592.890625,
+          "top": 163,
+          "right": 1723,
+          "bottom": 193.515625,
+          "width": 130.109375,
+          "height": 30.515625
+        },
+        {
+          "text": "Toate posturilePortarFundașMijlocașAtacant",
+          "left": 1337.078125,
+          "top": 250.515625,
+          "right": 1477.078125,
+          "bottom": 286.515625,
+          "width": 140,
+          "height": 36
+        },
+        {
+          "text": "Câștig OVROVRTaxă transferVârstă",
+          "left": 1525.609375,
+          "top": 250.515625,
+          "right": 1652.609375,
+          "bottom": 286.515625,
+          "width": 127,
+          "height": 36
+        },
+        {
+          "text": "Analiză ›",
+          "left": 1662.609375,
+          "top": 252.515625,
+          "right": 1734,
+          "bottom": 284.515625,
+          "width": 71.390625,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "match",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1920,
+      "height": 1080,
+      "documentWidth": 1920,
+      "documentHeight": 1080,
+      "screen": {
+        "left": 170,
+        "top": 138,
+        "right": 1750,
+        "bottom": 1070,
+        "scrollHeight": 932,
+        "clientHeight": 932
+      },
+      "controls": [
+        {
+          "text": "Pregătește următoarea etapă",
+          "left": 1031.984375,
+          "top": 422.078125,
+          "right": 1727.984375,
+          "bottom": 457.078125,
+          "width": 696,
+          "height": 35
+        },
+        {
+          "text": "Analiză și pregătire  ›",
+          "left": 1031.984375,
+          "top": 469.078125,
+          "right": 1727.984375,
+          "bottom": 513.078125,
+          "width": 696,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1920,
+      "height": 1080,
+      "documentWidth": 1920,
+      "documentHeight": 1080,
+      "screen": {
+        "left": 170,
+        "top": 138,
+        "right": 1750,
+        "bottom": 1070,
+        "scrollHeight": 932,
+        "clientHeight": 932
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 191,
+          "top": 735,
+          "right": 409.40625,
+          "bottom": 775,
+          "width": 218.40625,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "section": "table",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1920,
+      "height": 1080,
+      "documentWidth": 1920,
+      "documentHeight": 1080,
+      "screen": {
+        "left": 170,
+        "top": 138,
+        "right": 1750,
+        "bottom": 1070,
+        "scrollHeight": 932,
+        "clientHeight": 932
+      },
+      "controls": [
+        {
+          "text": "Situație și obiectiv  ›",
+          "left": 1427.34375,
+          "top": 149,
+          "right": 1568.5,
+          "bottom": 180,
+          "width": 141.15625,
+          "height": 31
+        },
+        {
+          "text": "Calendar și competiții  ›",
+          "left": 1576.5,
+          "top": 149,
+          "right": 1739,
+          "bottom": 180,
+          "width": 162.5,
+          "height": 31
+        }
+      ]
+    },
+    {
+      "section": "club",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1920,
+      "height": 1080,
+      "documentWidth": 1920,
+      "documentHeight": 1080,
+      "screen": {
+        "left": 170,
+        "top": 138,
+        "right": 1750,
+        "bottom": 1070,
+        "scrollHeight": 932,
+        "clientHeight": 932
+      },
+      "controls": [
+        {
+          "text": "Povestea clubului  ›",
+          "left": 187,
+          "top": 336.59375,
+          "right": 1733,
+          "bottom": 380.59375,
+          "width": 1546,
+          "height": 44
+        },
+        {
+          "text": "Finanțe  ›26.500 EURSold disponibilScadență: S1 · Ziua 30",
+          "left": 183,
+          "top": 422.59375,
+          "right": 546,
+          "bottom": 540.90625,
+          "width": 363,
+          "height": 118.3125
+        },
+        {
+          "text": "Campus MFW ›Stadion500 locuriAcademieNivel 1/5AntrenamentNiv",
+          "left": 584,
+          "top": 422.59375,
+          "right": 1336,
+          "bottom": 711.09375,
+          "width": 752,
+          "height": 288.5
+        },
+        {
+          "text": "Sponsori  ›Fără sponsor2 oferte disponibile",
+          "left": 1374,
+          "top": 422.59375,
+          "right": 1737,
+          "bottom": 518.78125,
+          "width": 363,
+          "height": 96.1875
+        }
+      ]
+    },
+    {
+      "section": "messages",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1920,
+      "height": 1080,
+      "documentWidth": 1920,
+      "documentHeight": 1080,
+      "screen": {
+        "left": 170,
+        "top": 138,
+        "right": 1750,
+        "bottom": 1070,
+        "scrollHeight": 932,
+        "clientHeight": 932
+      },
+      "controls": [
+        {
+          "text": "Despre mesaje  ›",
+          "left": 1627.65625,
+          "top": 696.515625,
+          "right": 1739,
+          "bottom": 726.515625,
+          "width": 111.34375,
+          "height": 30
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1280,
+      "height": 720,
+      "documentWidth": 1280,
+      "documentHeight": 720,
+      "screen": {
+        "left": 25.59375,
+        "top": 138,
+        "right": 1254.40625,
+        "bottom": 710,
+        "scrollHeight": 572,
+        "clientHeight": 572
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 40.59375,
+          "top": 367.828125,
+          "right": 540.859375,
+          "bottom": 409.828125,
+          "width": 500.265625,
+          "height": 42
+        },
+        {
+          "text": "Calendar",
+          "left": 547.859375,
+          "top": 367.828125,
+          "right": 825.796875,
+          "bottom": 409.828125,
+          "width": 277.9375,
+          "height": 42
+        },
+        {
+          "text": "Toate informările",
+          "left": 867.796875,
+          "top": 218.78125,
+          "right": 1239.390625,
+          "bottom": 248.78125,
+          "width": 371.59375,
+          "height": 30
+        },
+        {
+          "text": "Calendar ›",
+          "left": 1166.90625,
+          "top": 283.671875,
+          "right": 1239.390625,
+          "bottom": 311.671875,
+          "width": 72.484375,
+          "height": 28
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 26.59375,
+          "top": 437.828125,
+          "right": 426.1875,
+          "bottom": 709,
+          "width": 399.59375,
+          "height": 271.171875
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 440.1875,
+          "top": 437.828125,
+          "right": 839.796875,
+          "bottom": 709,
+          "width": 399.609375,
+          "height": 271.171875
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 853.796875,
+          "top": 437.828125,
+          "right": 1253.390625,
+          "bottom": 709,
+          "width": 399.59375,
+          "height": 271.171875
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1280,
+      "height": 720,
+      "documentWidth": 1280,
+      "documentHeight": 720,
+      "screen": {
+        "left": 25.59375,
+        "top": 138,
+        "right": 1254.40625,
+        "bottom": 710,
+        "scrollHeight": 572,
+        "clientHeight": 572
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 741.5625,
+          "top": 152,
+          "right": 927.5625,
+          "bottom": 188,
+          "width": 186,
+          "height": 36
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 976.09375,
+          "top": 152,
+          "right": 1079.09375,
+          "bottom": 188,
+          "width": 103,
+          "height": 36
+        },
+        {
+          "text": "Analiză ›",
+          "left": 1089.09375,
+          "top": 154,
+          "right": 1160.484375,
+          "bottom": 186,
+          "width": 71.390625,
+          "height": 32
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 1170.484375,
+          "top": 154,
+          "right": 1238.40625,
+          "bottom": 186,
+          "width": 67.921875,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "market",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1280,
+      "height": 720,
+      "documentWidth": 1280,
+      "documentHeight": 720,
+      "screen": {
+        "left": 25.59375,
+        "top": 138,
+        "right": 1254.40625,
+        "bottom": 710,
+        "scrollHeight": 572,
+        "clientHeight": 572
+      },
+      "controls": [
+        {
+          "text": "Cluburi",
+          "left": 52.59375,
+          "top": 197.515625,
+          "right": 217.84375,
+          "bottom": 229.515625,
+          "width": 165.25,
+          "height": 32
+        },
+        {
+          "text": "Liberi",
+          "left": 220.84375,
+          "top": 197.515625,
+          "right": 386.109375,
+          "bottom": 229.515625,
+          "width": 165.265625,
+          "height": 32
+        },
+        {
+          "text": "Vânzări",
+          "left": 389.109375,
+          "top": 197.515625,
+          "right": 554.359375,
+          "bottom": 229.515625,
+          "width": 165.25,
+          "height": 32
+        },
+        {
+          "text": "Împr. ieșire",
+          "left": 557.359375,
+          "top": 197.515625,
+          "right": 722.625,
+          "bottom": 229.515625,
+          "width": 165.265625,
+          "height": 32
+        },
+        {
+          "text": "Urmăriți",
+          "left": 725.625,
+          "top": 197.515625,
+          "right": 890.875,
+          "bottom": 229.515625,
+          "width": 165.25,
+          "height": 32
+        },
+        {
+          "text": "Istoric",
+          "left": 893.875,
+          "top": 197.515625,
+          "right": 1059.140625,
+          "bottom": 229.515625,
+          "width": 165.265625,
+          "height": 32
+        },
+        {
+          "text": "Rapoarte",
+          "left": 1062.140625,
+          "top": 197.515625,
+          "right": 1227.390625,
+          "bottom": 229.515625,
+          "width": 165.25,
+          "height": 32
+        },
+        {
+          "text": "Buget și reguli  ›",
+          "left": 1097.296875,
+          "top": 163,
+          "right": 1227.40625,
+          "bottom": 193.515625,
+          "width": 130.109375,
+          "height": 30.515625
+        },
+        {
+          "text": "Toate posturilePortarFundașMijlocașAtacant",
+          "left": 841.484375,
+          "top": 250.515625,
+          "right": 981.484375,
+          "bottom": 286.515625,
+          "width": 140,
+          "height": 36
+        },
+        {
+          "text": "Câștig OVROVRTaxă transferVârstă",
+          "left": 1030.015625,
+          "top": 250.515625,
+          "right": 1157.015625,
+          "bottom": 286.515625,
+          "width": 127,
+          "height": 36
+        },
+        {
+          "text": "Analiză ›",
+          "left": 1167.015625,
+          "top": 252.515625,
+          "right": 1238.40625,
+          "bottom": 284.515625,
+          "width": 71.390625,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "match",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1280,
+      "height": 720,
+      "documentWidth": 1280,
+      "documentHeight": 720,
+      "screen": {
+        "left": 25.59375,
+        "top": 138,
+        "right": 1254.40625,
+        "bottom": 710,
+        "scrollHeight": 572,
+        "clientHeight": 572
+      },
+      "controls": [
+        {
+          "text": "Pregătește următoarea etapă",
+          "left": 699.734375,
+          "top": 393.078125,
+          "right": 1232.40625,
+          "bottom": 428.078125,
+          "width": 532.671875,
+          "height": 35
+        },
+        {
+          "text": "Analiză și pregătire  ›",
+          "left": 699.734375,
+          "top": 440.078125,
+          "right": 1232.40625,
+          "bottom": 484.078125,
+          "width": 532.671875,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1280,
+      "height": 720,
+      "documentWidth": 1280,
+      "documentHeight": 720,
+      "screen": {
+        "left": 25.59375,
+        "top": 138,
+        "right": 1254.40625,
+        "bottom": 710,
+        "scrollHeight": 572,
+        "clientHeight": 572
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 46.59375,
+          "top": 657,
+          "right": 265,
+          "bottom": 697,
+          "width": 218.40625,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "section": "table",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1280,
+      "height": 720,
+      "documentWidth": 1280,
+      "documentHeight": 720,
+      "screen": {
+        "left": 25.59375,
+        "top": 138,
+        "right": 1254.40625,
+        "bottom": 710,
+        "scrollHeight": 572,
+        "clientHeight": 572
+      },
+      "controls": [
+        {
+          "text": "Situație și obiectiv  ›",
+          "left": 931.75,
+          "top": 149,
+          "right": 1072.90625,
+          "bottom": 180,
+          "width": 141.15625,
+          "height": 31
+        },
+        {
+          "text": "Calendar și competiții  ›",
+          "left": 1080.90625,
+          "top": 149,
+          "right": 1243.40625,
+          "bottom": 180,
+          "width": 162.5,
+          "height": 31
+        }
+      ]
+    },
+    {
+      "section": "club",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1280,
+      "height": 720,
+      "documentWidth": 1280,
+      "documentHeight": 720,
+      "screen": {
+        "left": 25.59375,
+        "top": 138,
+        "right": 1254.40625,
+        "bottom": 710,
+        "scrollHeight": 572,
+        "clientHeight": 572
+      },
+      "controls": [
+        {
+          "text": "Povestea clubului  ›",
+          "left": 42.59375,
+          "top": 336.59375,
+          "right": 1237.40625,
+          "bottom": 380.59375,
+          "width": 1194.8125,
+          "height": 44
+        },
+        {
+          "text": "Finanțe  ›26.500 EURSold disponibilScadență: S1 · Ziua 30",
+          "left": 38.59375,
+          "top": 422.59375,
+          "right": 313.796875,
+          "bottom": 536.296875,
+          "width": 275.203125,
+          "height": 113.703125
+        },
+        {
+          "text": "Campus MFW ›Stadion500 locuriAcademieNivel 1/5AntrenamentNiv",
+          "left": 351.796875,
+          "top": 422.59375,
+          "right": 928.203125,
+          "bottom": 665.09375,
+          "width": 576.40625,
+          "height": 242.5
+        },
+        {
+          "text": "Sponsori  ›Fără sponsor2 oferte disponibile",
+          "left": 966.203125,
+          "top": 422.59375,
+          "right": 1241.40625,
+          "bottom": 514.171875,
+          "width": 275.203125,
+          "height": 91.578125
+        }
+      ]
+    },
+    {
+      "section": "messages",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1280,
+      "height": 720,
+      "documentWidth": 1280,
+      "documentHeight": 720,
+      "screen": {
+        "left": 25.59375,
+        "top": 138,
+        "right": 1254.40625,
+        "bottom": 710,
+        "scrollHeight": 572,
+        "clientHeight": 572
+      },
+      "controls": [
+        {
+          "text": "Despre mesaje  ›",
+          "left": 1132.0625,
+          "top": 669,
+          "right": 1243.40625,
+          "bottom": 699,
+          "width": 111.34375,
+          "height": 30
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "compact",
+      "width": 640,
+      "height": 360,
+      "documentWidth": 640,
+      "documentHeight": 360,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 632,
+        "bottom": 354,
+        "scrollHeight": 292,
+        "clientHeight": 292
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 17,
+          "top": 309,
+          "right": 204.40625,
+          "bottom": 345,
+          "width": 187.40625,
+          "height": 36
+        },
+        {
+          "text": "Calendar",
+          "left": 211.40625,
+          "top": 309,
+          "right": 315.53125,
+          "bottom": 345,
+          "width": 104.125,
+          "height": 36
+        },
+        {
+          "text": "Toate informările",
+          "left": 340.53125,
+          "top": 143.28125,
+          "right": 621.984375,
+          "bottom": 168.28125,
+          "width": 281.453125,
+          "height": 25
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 331.53125,
+          "top": 241,
+          "right": 630.984375,
+          "bottom": 273,
+          "width": 299.453125,
+          "height": 32
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 331.53125,
+          "top": 281,
+          "right": 630.984375,
+          "bottom": 313,
+          "width": 299.453125,
+          "height": 32
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 331.53125,
+          "top": 321,
+          "right": 630.984375,
+          "bottom": 353,
+          "width": 299.453125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "compact",
+      "width": 640,
+      "height": 360,
+      "documentWidth": 640,
+      "documentHeight": 360,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 632,
+        "bottom": 354,
+        "scrollHeight": 292,
+        "clientHeight": 292
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 187.15625,
+          "top": 74.234375,
+          "right": 311.15625,
+          "bottom": 104.234375,
+          "width": 124,
+          "height": 30
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 359.6875,
+          "top": 74.234375,
+          "right": 462.6875,
+          "bottom": 104.234375,
+          "width": 103,
+          "height": 30
+        },
+        {
+          "text": "Analiză ›",
+          "left": 470.6875,
+          "top": 73.234375,
+          "right": 542.078125,
+          "bottom": 105.234375,
+          "width": 71.390625,
+          "height": 32
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 550.078125,
+          "top": 73.234375,
+          "right": 618,
+          "bottom": 105.234375,
+          "width": 67.921875,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "market",
+      "language": "ro",
+      "theme": "compact",
+      "width": 640,
+      "height": 360,
+      "documentWidth": 640,
+      "documentHeight": 360,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 632,
+        "bottom": 354,
+        "scrollHeight": 292,
+        "clientHeight": 292
+      },
+      "controls": [
+        {
+          "text": "Buget și reguli  ›",
+          "left": 18,
+          "top": 72.234375,
+          "right": 134.359375,
+          "bottom": 104.234375,
+          "width": 116.359375,
+          "height": 32
+        },
+        {
+          "text": "CluburiLiberiVânzăriÎmpr. ieșireUrmărițiIstoricRapoarte",
+          "left": 139.359375,
+          "top": 73.234375,
+          "right": 259.359375,
+          "bottom": 103.234375,
+          "width": 120,
+          "height": 30
+        },
+        {
+          "text": "Toate posturilePortarFundașMijlocașAtacant",
+          "left": 292.890625,
+          "top": 73.234375,
+          "right": 437.890625,
+          "bottom": 103.234375,
+          "width": 145,
+          "height": 30
+        },
+        {
+          "text": "Câștig OVROVRTaxă transferVârstă",
+          "left": 488.703125,
+          "top": 73.234375,
+          "right": 622,
+          "bottom": 103.234375,
+          "width": 133.296875,
+          "height": 30
+        },
+        {
+          "text": "Analiză ›",
+          "left": 18,
+          "top": 109.234375,
+          "right": 89.390625,
+          "bottom": 141.234375,
+          "width": 71.390625,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "match",
+      "language": "ro",
+      "theme": "compact",
+      "width": 640,
+      "height": 360,
+      "documentWidth": 640,
+      "documentHeight": 360,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 632,
+        "bottom": 354,
+        "scrollHeight": 292,
+        "clientHeight": 292
+      },
+      "controls": [
+        {
+          "text": "Pregătește următoarea etapă",
+          "left": 346.640625,
+          "top": 182.203125,
+          "right": 621.984375,
+          "bottom": 217.203125,
+          "width": 275.34375,
+          "height": 35
+        },
+        {
+          "text": "Analiză și pregătire  ›",
+          "left": 346.640625,
+          "top": 226.203125,
+          "right": 621.984375,
+          "bottom": 260.203125,
+          "width": 275.34375,
+          "height": 34
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "compact",
+      "width": 640,
+      "height": 360,
+      "documentWidth": 640,
+      "documentHeight": 360,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 632,
+        "bottom": 354,
+        "scrollHeight": 292,
+        "clientHeight": 292
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 21,
+          "top": 307,
+          "right": 239.40625,
+          "bottom": 341,
+          "width": 218.40625,
+          "height": 34
+        }
+      ]
+    },
+    {
+      "section": "table",
+      "language": "ro",
+      "theme": "compact",
+      "width": 640,
+      "height": 360,
+      "documentWidth": 640,
+      "documentHeight": 360,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 632,
+        "bottom": 354,
+        "scrollHeight": 292,
+        "clientHeight": 292
+      },
+      "controls": [
+        {
+          "text": "Situație și obiectiv  ›",
+          "left": 309.34375,
+          "top": 73.234375,
+          "right": 450.5,
+          "bottom": 104.234375,
+          "width": 141.15625,
+          "height": 31
+        },
+        {
+          "text": "Calendar și competiții  ›",
+          "left": 458.5,
+          "top": 73.234375,
+          "right": 621,
+          "bottom": 104.234375,
+          "width": 162.5,
+          "height": 31
+        }
+      ]
+    },
+    {
+      "section": "club",
+      "language": "ro",
+      "theme": "compact",
+      "width": 640,
+      "height": 360,
+      "documentWidth": 640,
+      "documentHeight": 360,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 632,
+        "bottom": 354,
+        "scrollHeight": 292,
+        "clientHeight": 292
+      },
+      "controls": [
+        {
+          "text": "Povestea clubului  ›",
+          "left": 19,
+          "top": 171.640625,
+          "right": 621,
+          "bottom": 215.640625,
+          "width": 602,
+          "height": 44
+        },
+        {
+          "text": "Finanțe  ›26.500 EURSold disponibilScadență: S1 · Ziua 30",
+          "left": 8,
+          "top": 233.640625,
+          "right": 213.328125,
+          "bottom": 263.640625,
+          "width": 205.328125,
+          "height": 30
+        },
+        {
+          "text": "Campus MFW ›Stadion500 locuriAcademieNivel 1/5AntrenamentNiv",
+          "left": 217.328125,
+          "top": 233.640625,
+          "right": 422.65625,
+          "bottom": 263.640625,
+          "width": 205.328125,
+          "height": 30
+        },
+        {
+          "text": "Sponsori  ›Fără sponsor2 oferte disponibile",
+          "left": 426.65625,
+          "top": 233.640625,
+          "right": 631.984375,
+          "bottom": 263.640625,
+          "width": 205.328125,
+          "height": 30
+        }
+      ]
+    },
+    {
+      "section": "messages",
+      "language": "ro",
+      "theme": "compact",
+      "width": 640,
+      "height": 360,
+      "documentWidth": 640,
+      "documentHeight": 360,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 632,
+        "bottom": 354,
+        "scrollHeight": 292,
+        "clientHeight": 292
+      },
+      "controls": [
+        {
+          "text": "Despre mesaje  ›",
+          "left": 509.65625,
+          "top": 313,
+          "right": 621,
+          "bottom": 343,
+          "width": 111.34375,
+          "height": 30
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "classic",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 17,
+          "top": 245,
+          "right": 234.703125,
+          "bottom": 277,
+          "width": 217.703125,
+          "height": 32
+        },
+        {
+          "text": "Calendar",
+          "left": 241.703125,
+          "top": 245,
+          "right": 362.640625,
+          "bottom": 277,
+          "width": 120.9375,
+          "height": 32
+        },
+        {
+          "text": "Toate informările",
+          "left": 387.65625,
+          "top": 125.703125,
+          "right": 713.984375,
+          "bottom": 150.703125,
+          "width": 326.328125,
+          "height": 25
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 378.65625,
+          "top": 173,
+          "right": 722.984375,
+          "bottom": 205,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 378.65625,
+          "top": 213,
+          "right": 722.984375,
+          "bottom": 245,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 378.65625,
+          "top": 253,
+          "right": 722.984375,
+          "bottom": 285,
+          "width": 344.328125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "classic",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 349.234375,
+          "top": 72.921875,
+          "right": 473.234375,
+          "bottom": 101.921875,
+          "width": 124,
+          "height": 29
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 477.234375,
+          "top": 72.921875,
+          "right": 575.234375,
+          "bottom": 101.921875,
+          "width": 98,
+          "height": 29
+        },
+        {
+          "text": "Analiză ›",
+          "left": 580.234375,
+          "top": 72.921875,
+          "right": 645.375,
+          "bottom": 101.921875,
+          "width": 65.140625,
+          "height": 29
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 650.375,
+          "top": 72.921875,
+          "right": 710,
+          "bottom": 101.921875,
+          "width": 59.625,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "classic",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 16,
+          "top": 249,
+          "right": 182.328125,
+          "bottom": 278,
+          "width": 166.328125,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "modern",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 17,
+          "top": 245,
+          "right": 234.703125,
+          "bottom": 277,
+          "width": 217.703125,
+          "height": 32
+        },
+        {
+          "text": "Calendar",
+          "left": 241.703125,
+          "top": 245,
+          "right": 362.640625,
+          "bottom": 277,
+          "width": 120.9375,
+          "height": 32
+        },
+        {
+          "text": "Toate informările",
+          "left": 387.65625,
+          "top": 125.703125,
+          "right": 713.984375,
+          "bottom": 150.703125,
+          "width": 326.328125,
+          "height": 25
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 378.65625,
+          "top": 173,
+          "right": 722.984375,
+          "bottom": 205,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 378.65625,
+          "top": 213,
+          "right": 722.984375,
+          "bottom": 245,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 378.65625,
+          "top": 253,
+          "right": 722.984375,
+          "bottom": 285,
+          "width": 344.328125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "modern",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 349.234375,
+          "top": 72.921875,
+          "right": 473.234375,
+          "bottom": 101.921875,
+          "width": 124,
+          "height": 29
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 477.234375,
+          "top": 72.921875,
+          "right": 575.234375,
+          "bottom": 101.921875,
+          "width": 98,
+          "height": 29
+        },
+        {
+          "text": "Analiză ›",
+          "left": 580.234375,
+          "top": 72.921875,
+          "right": 645.375,
+          "bottom": 101.921875,
+          "width": 65.140625,
+          "height": 29
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 650.375,
+          "top": 72.921875,
+          "right": 710,
+          "bottom": 101.921875,
+          "width": 59.625,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "modern",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 16,
+          "top": 249,
+          "right": 182.328125,
+          "bottom": 278,
+          "width": 166.328125,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "mobile",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 17,
+          "top": 245,
+          "right": 234.703125,
+          "bottom": 277,
+          "width": 217.703125,
+          "height": 32
+        },
+        {
+          "text": "Calendar",
+          "left": 241.703125,
+          "top": 245,
+          "right": 362.640625,
+          "bottom": 277,
+          "width": 120.9375,
+          "height": 32
+        },
+        {
+          "text": "Toate informările",
+          "left": 387.65625,
+          "top": 125.703125,
+          "right": 713.984375,
+          "bottom": 150.703125,
+          "width": 326.328125,
+          "height": 25
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 378.65625,
+          "top": 173,
+          "right": 722.984375,
+          "bottom": 205,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 378.65625,
+          "top": 213,
+          "right": 722.984375,
+          "bottom": 245,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 378.65625,
+          "top": 253,
+          "right": 722.984375,
+          "bottom": 285,
+          "width": 344.328125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "mobile",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 349.234375,
+          "top": 72.921875,
+          "right": 473.234375,
+          "bottom": 101.921875,
+          "width": 124,
+          "height": 29
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 477.234375,
+          "top": 72.921875,
+          "right": 575.234375,
+          "bottom": 101.921875,
+          "width": 98,
+          "height": 29
+        },
+        {
+          "text": "Analiză ›",
+          "left": 580.234375,
+          "top": 72.921875,
+          "right": 645.375,
+          "bottom": 101.921875,
+          "width": 65.140625,
+          "height": 29
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 650.375,
+          "top": 72.921875,
+          "right": 710,
+          "bottom": 101.921875,
+          "width": 59.625,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "mobile",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 16,
+          "top": 249,
+          "right": 182.328125,
+          "bottom": 278,
+          "width": 166.328125,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "elite",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 17,
+          "top": 245,
+          "right": 234.703125,
+          "bottom": 277,
+          "width": 217.703125,
+          "height": 32
+        },
+        {
+          "text": "Calendar",
+          "left": 241.703125,
+          "top": 245,
+          "right": 362.640625,
+          "bottom": 277,
+          "width": 120.9375,
+          "height": 32
+        },
+        {
+          "text": "Toate informările",
+          "left": 387.65625,
+          "top": 125.703125,
+          "right": 713.984375,
+          "bottom": 150.703125,
+          "width": 326.328125,
+          "height": 25
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 378.65625,
+          "top": 173,
+          "right": 722.984375,
+          "bottom": 205,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 378.65625,
+          "top": 213,
+          "right": 722.984375,
+          "bottom": 245,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 378.65625,
+          "top": 253,
+          "right": 722.984375,
+          "bottom": 285,
+          "width": 344.328125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "elite",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 349.234375,
+          "top": 72.921875,
+          "right": 473.234375,
+          "bottom": 101.921875,
+          "width": 124,
+          "height": 29
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 477.234375,
+          "top": 72.921875,
+          "right": 575.234375,
+          "bottom": 101.921875,
+          "width": 98,
+          "height": 29
+        },
+        {
+          "text": "Analiză ›",
+          "left": 580.234375,
+          "top": 72.921875,
+          "right": 645.375,
+          "bottom": 101.921875,
+          "width": 65.140625,
+          "height": 29
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 650.375,
+          "top": 72.921875,
+          "right": 710,
+          "bottom": 101.921875,
+          "width": 59.625,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "elite",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 16,
+          "top": 249,
+          "right": 182.328125,
+          "bottom": 278,
+          "width": 166.328125,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "minimal",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 17,
+          "top": 245,
+          "right": 234.703125,
+          "bottom": 277,
+          "width": 217.703125,
+          "height": 32
+        },
+        {
+          "text": "Calendar",
+          "left": 241.703125,
+          "top": 245,
+          "right": 362.640625,
+          "bottom": 277,
+          "width": 120.9375,
+          "height": 32
+        },
+        {
+          "text": "Toate informările",
+          "left": 387.65625,
+          "top": 125.703125,
+          "right": 713.984375,
+          "bottom": 150.703125,
+          "width": 326.328125,
+          "height": 25
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 378.65625,
+          "top": 173,
+          "right": 722.984375,
+          "bottom": 205,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 378.65625,
+          "top": 213,
+          "right": 722.984375,
+          "bottom": 245,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 378.65625,
+          "top": 253,
+          "right": 722.984375,
+          "bottom": 285,
+          "width": 344.328125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "minimal",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 349.234375,
+          "top": 72.921875,
+          "right": 473.234375,
+          "bottom": 101.921875,
+          "width": 124,
+          "height": 29
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 477.234375,
+          "top": 72.921875,
+          "right": 575.234375,
+          "bottom": 101.921875,
+          "width": 98,
+          "height": 29
+        },
+        {
+          "text": "Analiză ›",
+          "left": 580.234375,
+          "top": 72.921875,
+          "right": 645.375,
+          "bottom": 101.921875,
+          "width": 65.140625,
+          "height": 29
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 650.375,
+          "top": 72.921875,
+          "right": 710,
+          "bottom": 101.921875,
+          "width": 59.625,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "minimal",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 16,
+          "top": 249,
+          "right": 182.328125,
+          "bottom": 278,
+          "width": 166.328125,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "retro",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 62.5625,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 223,
+        "clientHeight": 223
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 17,
+          "top": 245,
+          "right": 234.703125,
+          "bottom": 277,
+          "width": 217.703125,
+          "height": 32
+        },
+        {
+          "text": "Calendar",
+          "left": 241.703125,
+          "top": 245,
+          "right": 362.640625,
+          "bottom": 277,
+          "width": 120.9375,
+          "height": 32
+        },
+        {
+          "text": "Toate informările",
+          "left": 387.65625,
+          "top": 133,
+          "right": 713.984375,
+          "bottom": 158,
+          "width": 326.328125,
+          "height": 25
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 378.65625,
+          "top": 173,
+          "right": 722.984375,
+          "bottom": 205,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 378.65625,
+          "top": 213,
+          "right": 722.984375,
+          "bottom": 245,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 378.65625,
+          "top": 253,
+          "right": 722.984375,
+          "bottom": 285,
+          "width": 344.328125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "retro",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 62.5625,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 223,
+        "clientHeight": 223
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 300.21875,
+          "top": 73.5625,
+          "right": 424.21875,
+          "bottom": 102.5625,
+          "width": 124,
+          "height": 29
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 428.21875,
+          "top": 73.5625,
+          "right": 540.21875,
+          "bottom": 102.5625,
+          "width": 112,
+          "height": 29
+        },
+        {
+          "text": "Analiză ›",
+          "left": 545.21875,
+          "top": 73.5625,
+          "right": 630.78125,
+          "bottom": 102.5625,
+          "width": 85.5625,
+          "height": 29
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 635.78125,
+          "top": 73.5625,
+          "right": 710,
+          "bottom": 102.5625,
+          "width": 74.21875,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "retro",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 62.5625,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 223,
+        "clientHeight": 223
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 16,
+          "top": 249,
+          "right": 242.8125,
+          "bottom": 278,
+          "width": 226.8125,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "stadium",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 17,
+          "top": 245,
+          "right": 234.703125,
+          "bottom": 277,
+          "width": 217.703125,
+          "height": 32
+        },
+        {
+          "text": "Calendar",
+          "left": 241.703125,
+          "top": 245,
+          "right": 362.640625,
+          "bottom": 277,
+          "width": 120.9375,
+          "height": 32
+        },
+        {
+          "text": "Toate informările",
+          "left": 387.65625,
+          "top": 125.703125,
+          "right": 713.984375,
+          "bottom": 150.703125,
+          "width": 326.328125,
+          "height": 25
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 378.65625,
+          "top": 173,
+          "right": 722.984375,
+          "bottom": 205,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 378.65625,
+          "top": 213,
+          "right": 722.984375,
+          "bottom": 245,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 378.65625,
+          "top": 253,
+          "right": 722.984375,
+          "bottom": 285,
+          "width": 344.328125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "stadium",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 349.234375,
+          "top": 72.921875,
+          "right": 473.234375,
+          "bottom": 101.921875,
+          "width": 124,
+          "height": 29
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 477.234375,
+          "top": 72.921875,
+          "right": 575.234375,
+          "bottom": 101.921875,
+          "width": 98,
+          "height": 29
+        },
+        {
+          "text": "Analiză ›",
+          "left": 580.234375,
+          "top": 72.921875,
+          "right": 645.375,
+          "bottom": 101.921875,
+          "width": 65.140625,
+          "height": 29
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 650.375,
+          "top": 72.921875,
+          "right": 710,
+          "bottom": 101.921875,
+          "width": 59.625,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "stadium",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 16,
+          "top": 249,
+          "right": 182.328125,
+          "bottom": 278,
+          "width": 166.328125,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "compact",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 17,
+          "top": 245,
+          "right": 234.703125,
+          "bottom": 277,
+          "width": 217.703125,
+          "height": 32
+        },
+        {
+          "text": "Calendar",
+          "left": 241.703125,
+          "top": 245,
+          "right": 362.640625,
+          "bottom": 277,
+          "width": 120.9375,
+          "height": 32
+        },
+        {
+          "text": "Toate informările",
+          "left": 387.65625,
+          "top": 133,
+          "right": 713.984375,
+          "bottom": 158,
+          "width": 326.328125,
+          "height": 25
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 378.65625,
+          "top": 173,
+          "right": 722.984375,
+          "bottom": 205,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 378.65625,
+          "top": 213,
+          "right": 722.984375,
+          "bottom": 245,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 378.65625,
+          "top": 253,
+          "right": 722.984375,
+          "bottom": 285,
+          "width": 344.328125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "compact",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 334.0625,
+          "top": 73.234375,
+          "right": 458.0625,
+          "bottom": 102.234375,
+          "width": 124,
+          "height": 29
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 462.0625,
+          "top": 73.234375,
+          "right": 565.0625,
+          "bottom": 102.234375,
+          "width": 103,
+          "height": 29
+        },
+        {
+          "text": "Analiză ›",
+          "left": 570.0625,
+          "top": 73.234375,
+          "right": 641.453125,
+          "bottom": 102.234375,
+          "width": 71.390625,
+          "height": 29
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 646.453125,
+          "top": 73.234375,
+          "right": 710,
+          "bottom": 102.234375,
+          "width": 63.546875,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "compact",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 16,
+          "top": 249,
+          "right": 198.734375,
+          "bottom": 278,
+          "width": 182.734375,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "classic",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 42.3125,
+          "top": 392.40625,
+          "right": 577.96875,
+          "bottom": 434.40625,
+          "width": 535.65625,
+          "height": 42
+        },
+        {
+          "text": "Calendar",
+          "left": 584.96875,
+          "top": 392.40625,
+          "right": 882.5625,
+          "bottom": 434.40625,
+          "width": 297.59375,
+          "height": 42
+        },
+        {
+          "text": "Toate informările",
+          "left": 924.5625,
+          "top": 218.78125,
+          "right": 1323.6875,
+          "bottom": 248.78125,
+          "width": 399.125,
+          "height": 30
+        },
+        {
+          "text": "Calendar ›",
+          "left": 1258.5625,
+          "top": 308.25,
+          "right": 1323.6875,
+          "bottom": 336.25,
+          "width": 65.125,
+          "height": 28
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 28.3125,
+          "top": 462.40625,
+          "right": 455.4375,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 469.4375,
+          "top": 462.40625,
+          "right": 896.5625,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 910.5625,
+          "top": 462.40625,
+          "right": 1337.6875,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "classic",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 861.703125,
+          "top": 152,
+          "right": 1032.703125,
+          "bottom": 188,
+          "width": 171,
+          "height": 36
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 1075.90625,
+          "top": 152,
+          "right": 1173.90625,
+          "bottom": 188,
+          "width": 98,
+          "height": 36
+        },
+        {
+          "text": "Analiză ›",
+          "left": 1183.90625,
+          "top": 154,
+          "right": 1249.046875,
+          "bottom": 186,
+          "width": 65.140625,
+          "height": 32
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 1259.046875,
+          "top": 154,
+          "right": 1322.6875,
+          "bottom": 186,
+          "width": 63.640625,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "classic",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 48.3125,
+          "top": 705,
+          "right": 247.40625,
+          "bottom": 745,
+          "width": 199.09375,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "modern",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 42.3125,
+          "top": 392.40625,
+          "right": 577.96875,
+          "bottom": 434.40625,
+          "width": 535.65625,
+          "height": 42
+        },
+        {
+          "text": "Calendar",
+          "left": 584.96875,
+          "top": 392.40625,
+          "right": 882.5625,
+          "bottom": 434.40625,
+          "width": 297.59375,
+          "height": 42
+        },
+        {
+          "text": "Toate informările",
+          "left": 924.5625,
+          "top": 218.78125,
+          "right": 1323.6875,
+          "bottom": 248.78125,
+          "width": 399.125,
+          "height": 30
+        },
+        {
+          "text": "Calendar ›",
+          "left": 1258.5625,
+          "top": 308.25,
+          "right": 1323.6875,
+          "bottom": 336.25,
+          "width": 65.125,
+          "height": 28
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 28.3125,
+          "top": 462.40625,
+          "right": 455.4375,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 469.4375,
+          "top": 462.40625,
+          "right": 896.5625,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 910.5625,
+          "top": 462.40625,
+          "right": 1337.6875,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "modern",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 861.703125,
+          "top": 152,
+          "right": 1032.703125,
+          "bottom": 188,
+          "width": 171,
+          "height": 36
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 1075.90625,
+          "top": 152,
+          "right": 1173.90625,
+          "bottom": 188,
+          "width": 98,
+          "height": 36
+        },
+        {
+          "text": "Analiză ›",
+          "left": 1183.90625,
+          "top": 154,
+          "right": 1249.046875,
+          "bottom": 186,
+          "width": 65.140625,
+          "height": 32
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 1259.046875,
+          "top": 154,
+          "right": 1322.6875,
+          "bottom": 186,
+          "width": 63.640625,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "modern",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 48.3125,
+          "top": 705,
+          "right": 247.40625,
+          "bottom": 745,
+          "width": 199.09375,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "mobile",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 42.3125,
+          "top": 392.40625,
+          "right": 577.96875,
+          "bottom": 434.40625,
+          "width": 535.65625,
+          "height": 42
+        },
+        {
+          "text": "Calendar",
+          "left": 584.96875,
+          "top": 392.40625,
+          "right": 882.5625,
+          "bottom": 434.40625,
+          "width": 297.59375,
+          "height": 42
+        },
+        {
+          "text": "Toate informările",
+          "left": 924.5625,
+          "top": 218.78125,
+          "right": 1323.6875,
+          "bottom": 248.78125,
+          "width": 399.125,
+          "height": 30
+        },
+        {
+          "text": "Calendar ›",
+          "left": 1258.5625,
+          "top": 308.25,
+          "right": 1323.6875,
+          "bottom": 336.25,
+          "width": 65.125,
+          "height": 28
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 28.3125,
+          "top": 462.40625,
+          "right": 455.4375,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 469.4375,
+          "top": 462.40625,
+          "right": 896.5625,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 910.5625,
+          "top": 462.40625,
+          "right": 1337.6875,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "mobile",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 861.703125,
+          "top": 152,
+          "right": 1032.703125,
+          "bottom": 188,
+          "width": 171,
+          "height": 36
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 1075.90625,
+          "top": 152,
+          "right": 1173.90625,
+          "bottom": 188,
+          "width": 98,
+          "height": 36
+        },
+        {
+          "text": "Analiză ›",
+          "left": 1183.90625,
+          "top": 154,
+          "right": 1249.046875,
+          "bottom": 186,
+          "width": 65.140625,
+          "height": 32
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 1259.046875,
+          "top": 154,
+          "right": 1322.6875,
+          "bottom": 186,
+          "width": 63.640625,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "mobile",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 48.3125,
+          "top": 705,
+          "right": 247.40625,
+          "bottom": 745,
+          "width": 199.09375,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "elite",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 42.3125,
+          "top": 392.40625,
+          "right": 577.96875,
+          "bottom": 434.40625,
+          "width": 535.65625,
+          "height": 42
+        },
+        {
+          "text": "Calendar",
+          "left": 584.96875,
+          "top": 392.40625,
+          "right": 882.5625,
+          "bottom": 434.40625,
+          "width": 297.59375,
+          "height": 42
+        },
+        {
+          "text": "Toate informările",
+          "left": 924.5625,
+          "top": 218.78125,
+          "right": 1323.6875,
+          "bottom": 248.78125,
+          "width": 399.125,
+          "height": 30
+        },
+        {
+          "text": "Calendar ›",
+          "left": 1258.5625,
+          "top": 308.25,
+          "right": 1323.6875,
+          "bottom": 336.25,
+          "width": 65.125,
+          "height": 28
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 28.3125,
+          "top": 462.40625,
+          "right": 455.4375,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 469.4375,
+          "top": 462.40625,
+          "right": 896.5625,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 910.5625,
+          "top": 462.40625,
+          "right": 1337.6875,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "elite",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 861.703125,
+          "top": 152,
+          "right": 1032.703125,
+          "bottom": 188,
+          "width": 171,
+          "height": 36
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 1075.90625,
+          "top": 152,
+          "right": 1173.90625,
+          "bottom": 188,
+          "width": 98,
+          "height": 36
+        },
+        {
+          "text": "Analiză ›",
+          "left": 1183.90625,
+          "top": 154,
+          "right": 1249.046875,
+          "bottom": 186,
+          "width": 65.140625,
+          "height": 32
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 1259.046875,
+          "top": 154,
+          "right": 1322.6875,
+          "bottom": 186,
+          "width": 63.640625,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "elite",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 48.3125,
+          "top": 705,
+          "right": 247.40625,
+          "bottom": 745,
+          "width": 199.09375,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "minimal",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 42.3125,
+          "top": 392.40625,
+          "right": 577.96875,
+          "bottom": 434.40625,
+          "width": 535.65625,
+          "height": 42
+        },
+        {
+          "text": "Calendar",
+          "left": 584.96875,
+          "top": 392.40625,
+          "right": 882.5625,
+          "bottom": 434.40625,
+          "width": 297.59375,
+          "height": 42
+        },
+        {
+          "text": "Toate informările",
+          "left": 924.5625,
+          "top": 218.78125,
+          "right": 1323.6875,
+          "bottom": 248.78125,
+          "width": 399.125,
+          "height": 30
+        },
+        {
+          "text": "Calendar ›",
+          "left": 1258.5625,
+          "top": 308.25,
+          "right": 1323.6875,
+          "bottom": 336.25,
+          "width": 65.125,
+          "height": 28
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 28.3125,
+          "top": 462.40625,
+          "right": 455.4375,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 469.4375,
+          "top": 462.40625,
+          "right": 896.5625,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 910.5625,
+          "top": 462.40625,
+          "right": 1337.6875,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "minimal",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 861.703125,
+          "top": 152,
+          "right": 1032.703125,
+          "bottom": 188,
+          "width": 171,
+          "height": 36
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 1075.90625,
+          "top": 152,
+          "right": 1173.90625,
+          "bottom": 188,
+          "width": 98,
+          "height": 36
+        },
+        {
+          "text": "Analiză ›",
+          "left": 1183.90625,
+          "top": 154,
+          "right": 1249.046875,
+          "bottom": 186,
+          "width": 65.140625,
+          "height": 32
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 1259.046875,
+          "top": 154,
+          "right": 1322.6875,
+          "bottom": 186,
+          "width": 63.640625,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "minimal",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 48.3125,
+          "top": 705,
+          "right": 247.40625,
+          "bottom": 745,
+          "width": 199.09375,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "retro",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 42.3125,
+          "top": 392.40625,
+          "right": 577.96875,
+          "bottom": 434.40625,
+          "width": 535.65625,
+          "height": 42
+        },
+        {
+          "text": "Calendar",
+          "left": 584.96875,
+          "top": 392.40625,
+          "right": 882.5625,
+          "bottom": 434.40625,
+          "width": 297.59375,
+          "height": 42
+        },
+        {
+          "text": "Toate informările",
+          "left": 924.5625,
+          "top": 236.046875,
+          "right": 1323.6875,
+          "bottom": 266.046875,
+          "width": 399.125,
+          "height": 30
+        },
+        {
+          "text": "Calendar ›",
+          "left": 1240.46875,
+          "top": 308.25,
+          "right": 1323.6875,
+          "bottom": 336.25,
+          "width": 83.21875,
+          "height": 28
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 28.3125,
+          "top": 462.40625,
+          "right": 455.4375,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 469.4375,
+          "top": 462.40625,
+          "right": 896.5625,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 910.5625,
+          "top": 462.40625,
+          "right": 1337.6875,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "retro",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 783.875,
+          "top": 152,
+          "right": 973.875,
+          "bottom": 188,
+          "width": 190,
+          "height": 36
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 1025.484375,
+          "top": 152,
+          "right": 1137.484375,
+          "bottom": 188,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "Analiză ›",
+          "left": 1147.484375,
+          "top": 154,
+          "right": 1233.046875,
+          "bottom": 186,
+          "width": 85.5625,
+          "height": 32
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 1243.046875,
+          "top": 154,
+          "right": 1322.6875,
+          "bottom": 186,
+          "width": 79.640625,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "retro",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 48.3125,
+          "top": 705,
+          "right": 318.671875,
+          "bottom": 745,
+          "width": 270.359375,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "stadium",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 42.3125,
+          "top": 392.40625,
+          "right": 577.96875,
+          "bottom": 434.40625,
+          "width": 535.65625,
+          "height": 42
+        },
+        {
+          "text": "Calendar",
+          "left": 584.96875,
+          "top": 392.40625,
+          "right": 882.5625,
+          "bottom": 434.40625,
+          "width": 297.59375,
+          "height": 42
+        },
+        {
+          "text": "Toate informările",
+          "left": 924.5625,
+          "top": 218.78125,
+          "right": 1323.6875,
+          "bottom": 248.78125,
+          "width": 399.125,
+          "height": 30
+        },
+        {
+          "text": "Calendar ›",
+          "left": 1258.5625,
+          "top": 308.25,
+          "right": 1323.6875,
+          "bottom": 336.25,
+          "width": 65.125,
+          "height": 28
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 28.3125,
+          "top": 462.40625,
+          "right": 455.4375,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 469.4375,
+          "top": 462.40625,
+          "right": 896.5625,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 910.5625,
+          "top": 462.40625,
+          "right": 1337.6875,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "stadium",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 861.703125,
+          "top": 152,
+          "right": 1032.703125,
+          "bottom": 188,
+          "width": 171,
+          "height": 36
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 1075.90625,
+          "top": 152,
+          "right": 1173.90625,
+          "bottom": 188,
+          "width": 98,
+          "height": 36
+        },
+        {
+          "text": "Analiză ›",
+          "left": 1183.90625,
+          "top": 154,
+          "right": 1249.046875,
+          "bottom": 186,
+          "width": 65.140625,
+          "height": 32
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 1259.046875,
+          "top": 154,
+          "right": 1322.6875,
+          "bottom": 186,
+          "width": 63.640625,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "stadium",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 48.3125,
+          "top": 705,
+          "right": 247.40625,
+          "bottom": 745,
+          "width": 199.09375,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Vezi rezultatul",
+          "left": 42.3125,
+          "top": 392.40625,
+          "right": 577.96875,
+          "bottom": 434.40625,
+          "width": 535.65625,
+          "height": 42
+        },
+        {
+          "text": "Calendar",
+          "left": 584.96875,
+          "top": 392.40625,
+          "right": 882.5625,
+          "bottom": 434.40625,
+          "width": 297.59375,
+          "height": 42
+        },
+        {
+          "text": "Toate informările",
+          "left": 924.5625,
+          "top": 218.78125,
+          "right": 1323.6875,
+          "bottom": 248.78125,
+          "width": 399.125,
+          "height": 30
+        },
+        {
+          "text": "Calendar ›",
+          "left": 1251.203125,
+          "top": 308.25,
+          "right": 1323.6875,
+          "bottom": 336.25,
+          "width": 72.484375,
+          "height": 28
+        },
+        {
+          "text": "Clasament›12 / 130 puncte · Obiectiv 23 puncte până la obiec",
+          "left": 28.3125,
+          "top": 462.40625,
+          "right": 455.4375,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Finanțe›26.500 EURScadență · S1 · Ziua 30De achitat: 1.874 E",
+          "left": 469.4375,
+          "top": 462.40625,
+          "right": 896.5625,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Lot›18 / 18Disponibili · 97% energie medie0 indisponibiliPor",
+          "left": 910.5625,
+          "top": 462.40625,
+          "right": 1337.6875,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Toți jucătoriiPortarFundașMijlocașAtacantIndisponibiliContra",
+          "left": 825.84375,
+          "top": 152,
+          "right": 1011.84375,
+          "bottom": 188,
+          "width": 186,
+          "height": 36
+        },
+        {
+          "text": "PostOVRVârstăEnergieContracte",
+          "left": 1060.375,
+          "top": 152,
+          "right": 1163.375,
+          "bottom": 188,
+          "width": 103,
+          "height": 36
+        },
+        {
+          "text": "Analiză ›",
+          "left": 1173.375,
+          "top": 154,
+          "right": 1244.765625,
+          "bottom": 186,
+          "width": 71.390625,
+          "height": 32
+        },
+        {
+          "text": "Echipă  ›",
+          "left": 1254.765625,
+          "top": 154,
+          "right": 1322.6875,
+          "bottom": 186,
+          "width": 67.921875,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "ro",
+      "theme": "compact",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Scadență, costuri și rezervă  ›",
+          "left": 48.3125,
+          "top": 705,
+          "right": 266.71875,
+          "bottom": 745,
+          "width": 218.40625,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "en",
+      "theme": "classic",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "View result",
+          "left": 17,
+          "top": 245,
+          "right": 234.703125,
+          "bottom": 277,
+          "width": 217.703125,
+          "height": 32
+        },
+        {
+          "text": "Schedule",
+          "left": 241.703125,
+          "top": 245,
+          "right": 362.640625,
+          "bottom": 277,
+          "width": 120.9375,
+          "height": 32
+        },
+        {
+          "text": "All updates",
+          "left": 387.65625,
+          "top": 125.703125,
+          "right": 713.984375,
+          "bottom": 150.703125,
+          "width": 326.328125,
+          "height": 25
+        },
+        {
+          "text": "Standings›12 / 130 points · Target 23 points to target9FC Bo",
+          "left": 378.65625,
+          "top": 173,
+          "right": 722.984375,
+          "bottom": 205,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Finances›€26,500Next due · S1 · Day 30Due: €1,874Periodic in",
+          "left": 378.65625,
+          "top": 213,
+          "right": 722.984375,
+          "bottom": 245,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Squad›18 / 18Available · 97% avg energy0 unavailableGoalkeep",
+          "left": 378.65625,
+          "top": 253,
+          "right": 722.984375,
+          "bottom": 285,
+          "width": 344.328125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "en",
+      "theme": "classic",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "All playersGoalkeeperDefenderMidfielderForwardUnavailableExp",
+          "left": 351.359375,
+          "top": 72.921875,
+          "right": 475.359375,
+          "bottom": 101.921875,
+          "width": 124,
+          "height": 29
+        },
+        {
+          "text": "PositionOVRAgeEnergyContracts",
+          "left": 479.359375,
+          "top": 72.921875,
+          "right": 576.359375,
+          "bottom": 101.921875,
+          "width": 97,
+          "height": 29
+        },
+        {
+          "text": "Analysis ›",
+          "left": 581.359375,
+          "top": 72.921875,
+          "right": 652.53125,
+          "bottom": 101.921875,
+          "width": 71.171875,
+          "height": 29
+        },
+        {
+          "text": "Team  ›",
+          "left": 657.53125,
+          "top": 72.921875,
+          "right": 710,
+          "bottom": 101.921875,
+          "width": 52.46875,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "en",
+      "theme": "classic",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Due date, costs & reserve  ›",
+          "left": 16,
+          "top": 249,
+          "right": 170.40625,
+          "bottom": 278,
+          "width": 154.40625,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "en",
+      "theme": "modern",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "View result",
+          "left": 17,
+          "top": 245,
+          "right": 234.703125,
+          "bottom": 277,
+          "width": 217.703125,
+          "height": 32
+        },
+        {
+          "text": "Schedule",
+          "left": 241.703125,
+          "top": 245,
+          "right": 362.640625,
+          "bottom": 277,
+          "width": 120.9375,
+          "height": 32
+        },
+        {
+          "text": "All updates",
+          "left": 387.65625,
+          "top": 125.703125,
+          "right": 713.984375,
+          "bottom": 150.703125,
+          "width": 326.328125,
+          "height": 25
+        },
+        {
+          "text": "Standings›12 / 130 points · Target 23 points to target9FC Bo",
+          "left": 378.65625,
+          "top": 173,
+          "right": 722.984375,
+          "bottom": 205,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Finances›€26,500Next due · S1 · Day 30Due: €1,874Periodic in",
+          "left": 378.65625,
+          "top": 213,
+          "right": 722.984375,
+          "bottom": 245,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Squad›18 / 18Available · 97% avg energy0 unavailableGoalkeep",
+          "left": 378.65625,
+          "top": 253,
+          "right": 722.984375,
+          "bottom": 285,
+          "width": 344.328125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "en",
+      "theme": "modern",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "All playersGoalkeeperDefenderMidfielderForwardUnavailableExp",
+          "left": 351.359375,
+          "top": 72.921875,
+          "right": 475.359375,
+          "bottom": 101.921875,
+          "width": 124,
+          "height": 29
+        },
+        {
+          "text": "PositionOVRAgeEnergyContracts",
+          "left": 479.359375,
+          "top": 72.921875,
+          "right": 576.359375,
+          "bottom": 101.921875,
+          "width": 97,
+          "height": 29
+        },
+        {
+          "text": "Analysis ›",
+          "left": 581.359375,
+          "top": 72.921875,
+          "right": 652.53125,
+          "bottom": 101.921875,
+          "width": 71.171875,
+          "height": 29
+        },
+        {
+          "text": "Team  ›",
+          "left": 657.53125,
+          "top": 72.921875,
+          "right": 710,
+          "bottom": 101.921875,
+          "width": 52.46875,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "en",
+      "theme": "modern",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Due date, costs & reserve  ›",
+          "left": 16,
+          "top": 249,
+          "right": 170.40625,
+          "bottom": 278,
+          "width": 154.40625,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "en",
+      "theme": "mobile",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "View result",
+          "left": 17,
+          "top": 245,
+          "right": 234.703125,
+          "bottom": 277,
+          "width": 217.703125,
+          "height": 32
+        },
+        {
+          "text": "Schedule",
+          "left": 241.703125,
+          "top": 245,
+          "right": 362.640625,
+          "bottom": 277,
+          "width": 120.9375,
+          "height": 32
+        },
+        {
+          "text": "All updates",
+          "left": 387.65625,
+          "top": 125.703125,
+          "right": 713.984375,
+          "bottom": 150.703125,
+          "width": 326.328125,
+          "height": 25
+        },
+        {
+          "text": "Standings›12 / 130 points · Target 23 points to target9FC Bo",
+          "left": 378.65625,
+          "top": 173,
+          "right": 722.984375,
+          "bottom": 205,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Finances›€26,500Next due · S1 · Day 30Due: €1,874Periodic in",
+          "left": 378.65625,
+          "top": 213,
+          "right": 722.984375,
+          "bottom": 245,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Squad›18 / 18Available · 97% avg energy0 unavailableGoalkeep",
+          "left": 378.65625,
+          "top": 253,
+          "right": 722.984375,
+          "bottom": 285,
+          "width": 344.328125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "en",
+      "theme": "mobile",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "All playersGoalkeeperDefenderMidfielderForwardUnavailableExp",
+          "left": 351.359375,
+          "top": 72.921875,
+          "right": 475.359375,
+          "bottom": 101.921875,
+          "width": 124,
+          "height": 29
+        },
+        {
+          "text": "PositionOVRAgeEnergyContracts",
+          "left": 479.359375,
+          "top": 72.921875,
+          "right": 576.359375,
+          "bottom": 101.921875,
+          "width": 97,
+          "height": 29
+        },
+        {
+          "text": "Analysis ›",
+          "left": 581.359375,
+          "top": 72.921875,
+          "right": 652.53125,
+          "bottom": 101.921875,
+          "width": 71.171875,
+          "height": 29
+        },
+        {
+          "text": "Team  ›",
+          "left": 657.53125,
+          "top": 72.921875,
+          "right": 710,
+          "bottom": 101.921875,
+          "width": 52.46875,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "en",
+      "theme": "mobile",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Due date, costs & reserve  ›",
+          "left": 16,
+          "top": 249,
+          "right": 170.40625,
+          "bottom": 278,
+          "width": 154.40625,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "en",
+      "theme": "elite",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "View result",
+          "left": 17,
+          "top": 245,
+          "right": 234.703125,
+          "bottom": 277,
+          "width": 217.703125,
+          "height": 32
+        },
+        {
+          "text": "Schedule",
+          "left": 241.703125,
+          "top": 245,
+          "right": 362.640625,
+          "bottom": 277,
+          "width": 120.9375,
+          "height": 32
+        },
+        {
+          "text": "All updates",
+          "left": 387.65625,
+          "top": 125.703125,
+          "right": 713.984375,
+          "bottom": 150.703125,
+          "width": 326.328125,
+          "height": 25
+        },
+        {
+          "text": "Standings›12 / 130 points · Target 23 points to target9FC Bo",
+          "left": 378.65625,
+          "top": 173,
+          "right": 722.984375,
+          "bottom": 205,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Finances›€26,500Next due · S1 · Day 30Due: €1,874Periodic in",
+          "left": 378.65625,
+          "top": 213,
+          "right": 722.984375,
+          "bottom": 245,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Squad›18 / 18Available · 97% avg energy0 unavailableGoalkeep",
+          "left": 378.65625,
+          "top": 253,
+          "right": 722.984375,
+          "bottom": 285,
+          "width": 344.328125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "en",
+      "theme": "elite",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "All playersGoalkeeperDefenderMidfielderForwardUnavailableExp",
+          "left": 351.359375,
+          "top": 72.921875,
+          "right": 475.359375,
+          "bottom": 101.921875,
+          "width": 124,
+          "height": 29
+        },
+        {
+          "text": "PositionOVRAgeEnergyContracts",
+          "left": 479.359375,
+          "top": 72.921875,
+          "right": 576.359375,
+          "bottom": 101.921875,
+          "width": 97,
+          "height": 29
+        },
+        {
+          "text": "Analysis ›",
+          "left": 581.359375,
+          "top": 72.921875,
+          "right": 652.53125,
+          "bottom": 101.921875,
+          "width": 71.171875,
+          "height": 29
+        },
+        {
+          "text": "Team  ›",
+          "left": 657.53125,
+          "top": 72.921875,
+          "right": 710,
+          "bottom": 101.921875,
+          "width": 52.46875,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "en",
+      "theme": "elite",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Due date, costs & reserve  ›",
+          "left": 16,
+          "top": 249,
+          "right": 170.40625,
+          "bottom": 278,
+          "width": 154.40625,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "en",
+      "theme": "minimal",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "View result",
+          "left": 17,
+          "top": 245,
+          "right": 234.703125,
+          "bottom": 277,
+          "width": 217.703125,
+          "height": 32
+        },
+        {
+          "text": "Schedule",
+          "left": 241.703125,
+          "top": 245,
+          "right": 362.640625,
+          "bottom": 277,
+          "width": 120.9375,
+          "height": 32
+        },
+        {
+          "text": "All updates",
+          "left": 387.65625,
+          "top": 125.703125,
+          "right": 713.984375,
+          "bottom": 150.703125,
+          "width": 326.328125,
+          "height": 25
+        },
+        {
+          "text": "Standings›12 / 130 points · Target 23 points to target9FC Bo",
+          "left": 378.65625,
+          "top": 173,
+          "right": 722.984375,
+          "bottom": 205,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Finances›€26,500Next due · S1 · Day 30Due: €1,874Periodic in",
+          "left": 378.65625,
+          "top": 213,
+          "right": 722.984375,
+          "bottom": 245,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Squad›18 / 18Available · 97% avg energy0 unavailableGoalkeep",
+          "left": 378.65625,
+          "top": 253,
+          "right": 722.984375,
+          "bottom": 285,
+          "width": 344.328125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "en",
+      "theme": "minimal",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "All playersGoalkeeperDefenderMidfielderForwardUnavailableExp",
+          "left": 351.359375,
+          "top": 72.921875,
+          "right": 475.359375,
+          "bottom": 101.921875,
+          "width": 124,
+          "height": 29
+        },
+        {
+          "text": "PositionOVRAgeEnergyContracts",
+          "left": 479.359375,
+          "top": 72.921875,
+          "right": 576.359375,
+          "bottom": 101.921875,
+          "width": 97,
+          "height": 29
+        },
+        {
+          "text": "Analysis ›",
+          "left": 581.359375,
+          "top": 72.921875,
+          "right": 652.53125,
+          "bottom": 101.921875,
+          "width": 71.171875,
+          "height": 29
+        },
+        {
+          "text": "Team  ›",
+          "left": 657.53125,
+          "top": 72.921875,
+          "right": 710,
+          "bottom": 101.921875,
+          "width": 52.46875,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "en",
+      "theme": "minimal",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Due date, costs & reserve  ›",
+          "left": 16,
+          "top": 249,
+          "right": 170.40625,
+          "bottom": 278,
+          "width": 154.40625,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "en",
+      "theme": "retro",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 62.5625,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 223,
+        "clientHeight": 223
+      },
+      "controls": [
+        {
+          "text": "View result",
+          "left": 17,
+          "top": 245,
+          "right": 234.703125,
+          "bottom": 277,
+          "width": 217.703125,
+          "height": 32
+        },
+        {
+          "text": "Schedule",
+          "left": 241.703125,
+          "top": 245,
+          "right": 362.640625,
+          "bottom": 277,
+          "width": 120.9375,
+          "height": 32
+        },
+        {
+          "text": "All updates",
+          "left": 387.65625,
+          "top": 133,
+          "right": 713.984375,
+          "bottom": 158,
+          "width": 326.328125,
+          "height": 25
+        },
+        {
+          "text": "Standings›12 / 130 points · Target 23 points to target9FC Bo",
+          "left": 378.65625,
+          "top": 173,
+          "right": 722.984375,
+          "bottom": 205,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Finances›€26,500Next due · S1 · Day 30Due: €1,874Periodic in",
+          "left": 378.65625,
+          "top": 213,
+          "right": 722.984375,
+          "bottom": 245,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Squad›18 / 18Available · 97% avg energy0 unavailableGoalkeep",
+          "left": 378.65625,
+          "top": 253,
+          "right": 722.984375,
+          "bottom": 285,
+          "width": 344.328125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "en",
+      "theme": "retro",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 62.5625,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 223,
+        "clientHeight": 223
+      },
+      "controls": [
+        {
+          "text": "All playersGoalkeeperDefenderMidfielderForwardUnavailableExp",
+          "left": 306.75,
+          "top": 73.5625,
+          "right": 430.75,
+          "bottom": 102.5625,
+          "width": 124,
+          "height": 29
+        },
+        {
+          "text": "PositionOVRAgeEnergyContracts",
+          "left": 434.75,
+          "top": 73.5625,
+          "right": 546.75,
+          "bottom": 102.5625,
+          "width": 112,
+          "height": 29
+        },
+        {
+          "text": "Analysis ›",
+          "left": 551.75,
+          "top": 73.5625,
+          "right": 644.828125,
+          "bottom": 102.5625,
+          "width": 93.078125,
+          "height": 29
+        },
+        {
+          "text": "Team  ›",
+          "left": 649.828125,
+          "top": 73.5625,
+          "right": 710,
+          "bottom": 102.5625,
+          "width": 60.171875,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "en",
+      "theme": "retro",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 62.5625,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 223,
+        "clientHeight": 223
+      },
+      "controls": [
+        {
+          "text": "Due date, costs & reserve  ›",
+          "left": 16,
+          "top": 249,
+          "right": 221.734375,
+          "bottom": 278,
+          "width": 205.734375,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "en",
+      "theme": "stadium",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "View result",
+          "left": 17,
+          "top": 245,
+          "right": 234.703125,
+          "bottom": 277,
+          "width": 217.703125,
+          "height": 32
+        },
+        {
+          "text": "Schedule",
+          "left": 241.703125,
+          "top": 245,
+          "right": 362.640625,
+          "bottom": 277,
+          "width": 120.9375,
+          "height": 32
+        },
+        {
+          "text": "All updates",
+          "left": 387.65625,
+          "top": 125.703125,
+          "right": 713.984375,
+          "bottom": 150.703125,
+          "width": 326.328125,
+          "height": 25
+        },
+        {
+          "text": "Standings›12 / 130 points · Target 23 points to target9FC Bo",
+          "left": 378.65625,
+          "top": 173,
+          "right": 722.984375,
+          "bottom": 205,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Finances›€26,500Next due · S1 · Day 30Due: €1,874Periodic in",
+          "left": 378.65625,
+          "top": 213,
+          "right": 722.984375,
+          "bottom": 245,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Squad›18 / 18Available · 97% avg energy0 unavailableGoalkeep",
+          "left": 378.65625,
+          "top": 253,
+          "right": 722.984375,
+          "bottom": 285,
+          "width": 344.328125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "en",
+      "theme": "stadium",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "All playersGoalkeeperDefenderMidfielderForwardUnavailableExp",
+          "left": 351.359375,
+          "top": 72.921875,
+          "right": 475.359375,
+          "bottom": 101.921875,
+          "width": 124,
+          "height": 29
+        },
+        {
+          "text": "PositionOVRAgeEnergyContracts",
+          "left": 479.359375,
+          "top": 72.921875,
+          "right": 576.359375,
+          "bottom": 101.921875,
+          "width": 97,
+          "height": 29
+        },
+        {
+          "text": "Analysis ›",
+          "left": 581.359375,
+          "top": 72.921875,
+          "right": 652.53125,
+          "bottom": 101.921875,
+          "width": 71.171875,
+          "height": 29
+        },
+        {
+          "text": "Team  ›",
+          "left": 657.53125,
+          "top": 72.921875,
+          "right": 710,
+          "bottom": 101.921875,
+          "width": 52.46875,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "en",
+      "theme": "stadium",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 61.921875,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Due date, costs & reserve  ›",
+          "left": 16,
+          "top": 249,
+          "right": 170.40625,
+          "bottom": 278,
+          "width": 154.40625,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "en",
+      "theme": "compact",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "View result",
+          "left": 17,
+          "top": 245,
+          "right": 234.703125,
+          "bottom": 277,
+          "width": 217.703125,
+          "height": 32
+        },
+        {
+          "text": "Schedule",
+          "left": 241.703125,
+          "top": 245,
+          "right": 362.640625,
+          "bottom": 277,
+          "width": 120.9375,
+          "height": 32
+        },
+        {
+          "text": "All updates",
+          "left": 387.65625,
+          "top": 133,
+          "right": 713.984375,
+          "bottom": 158,
+          "width": 326.328125,
+          "height": 25
+        },
+        {
+          "text": "Standings›12 / 130 points · Target 23 points to target9FC Bo",
+          "left": 378.65625,
+          "top": 173,
+          "right": 722.984375,
+          "bottom": 205,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Finances›€26,500Next due · S1 · Day 30Due: €1,874Periodic in",
+          "left": 378.65625,
+          "top": 213,
+          "right": 722.984375,
+          "bottom": 245,
+          "width": 344.328125,
+          "height": 32
+        },
+        {
+          "text": "Squad›18 / 18Available · 97% avg energy0 unavailableGoalkeep",
+          "left": 378.65625,
+          "top": 253,
+          "right": 722.984375,
+          "bottom": 285,
+          "width": 344.328125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "en",
+      "theme": "compact",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "All playersGoalkeeperDefenderMidfielderForwardUnavailableExp",
+          "left": 336.046875,
+          "top": 73.234375,
+          "right": 460.046875,
+          "bottom": 102.234375,
+          "width": 124,
+          "height": 29
+        },
+        {
+          "text": "PositionOVRAgeEnergyContracts",
+          "left": 464.046875,
+          "top": 73.234375,
+          "right": 566.046875,
+          "bottom": 102.234375,
+          "width": 102,
+          "height": 29
+        },
+        {
+          "text": "Analysis ›",
+          "left": 571.046875,
+          "top": 73.234375,
+          "right": 648.3125,
+          "bottom": 102.234375,
+          "width": 77.265625,
+          "height": 29
+        },
+        {
+          "text": "Team  ›",
+          "left": 653.3125,
+          "top": 73.234375,
+          "right": 710,
+          "bottom": 102.234375,
+          "width": 56.6875,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "en",
+      "theme": "compact",
+      "width": 732,
+      "height": 292,
+      "documentWidth": 732,
+      "documentHeight": 292,
+      "screen": {
+        "left": 8,
+        "top": 62.234375,
+        "right": 724,
+        "bottom": 286,
+        "scrollHeight": 224,
+        "clientHeight": 224
+      },
+      "controls": [
+        {
+          "text": "Due date, costs & reserve  ›",
+          "left": 16,
+          "top": 249,
+          "right": 186.546875,
+          "bottom": 278,
+          "width": 170.546875,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "en",
+      "theme": "classic",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "View result",
+          "left": 42.3125,
+          "top": 392.40625,
+          "right": 577.96875,
+          "bottom": 434.40625,
+          "width": 535.65625,
+          "height": 42
+        },
+        {
+          "text": "Schedule",
+          "left": 584.96875,
+          "top": 392.40625,
+          "right": 882.5625,
+          "bottom": 434.40625,
+          "width": 297.59375,
+          "height": 42
+        },
+        {
+          "text": "All updates",
+          "left": 924.5625,
+          "top": 218.78125,
+          "right": 1323.6875,
+          "bottom": 248.78125,
+          "width": 399.125,
+          "height": 30
+        },
+        {
+          "text": "Schedule ›",
+          "left": 1256.4375,
+          "top": 308.25,
+          "right": 1323.6875,
+          "bottom": 336.25,
+          "width": 67.25,
+          "height": 28
+        },
+        {
+          "text": "Standings›12 / 130 points · Target 23 points to target9FC Bo",
+          "left": 28.3125,
+          "top": 462.40625,
+          "right": 455.4375,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Finances›€26,500Next due · S1 · Day 30Due: €1,874Periodic in",
+          "left": 469.4375,
+          "top": 462.40625,
+          "right": 896.5625,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Squad›18 / 18Available · 97% avg energy0 unavailableGoalkeep",
+          "left": 910.5625,
+          "top": 462.40625,
+          "right": 1337.6875,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "en",
+      "theme": "classic",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "All playersGoalkeeperDefenderMidfielderForwardUnavailableExp",
+          "left": 869.609375,
+          "top": 152,
+          "right": 1032.609375,
+          "bottom": 188,
+          "width": 163,
+          "height": 36
+        },
+        {
+          "text": "PositionOVRAgeEnergyContracts",
+          "left": 1078.734375,
+          "top": 152,
+          "right": 1175.734375,
+          "bottom": 188,
+          "width": 97,
+          "height": 36
+        },
+        {
+          "text": "Analysis ›",
+          "left": 1185.734375,
+          "top": 154,
+          "right": 1256.90625,
+          "bottom": 186,
+          "width": 71.171875,
+          "height": 32
+        },
+        {
+          "text": "Team  ›",
+          "left": 1266.90625,
+          "top": 154,
+          "right": 1322.6875,
+          "bottom": 186,
+          "width": 55.78125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "en",
+      "theme": "classic",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Due date, costs & reserve  ›",
+          "left": 48.3125,
+          "top": 705,
+          "right": 233.359375,
+          "bottom": 745,
+          "width": 185.046875,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "en",
+      "theme": "modern",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "View result",
+          "left": 42.3125,
+          "top": 392.40625,
+          "right": 577.96875,
+          "bottom": 434.40625,
+          "width": 535.65625,
+          "height": 42
+        },
+        {
+          "text": "Schedule",
+          "left": 584.96875,
+          "top": 392.40625,
+          "right": 882.5625,
+          "bottom": 434.40625,
+          "width": 297.59375,
+          "height": 42
+        },
+        {
+          "text": "All updates",
+          "left": 924.5625,
+          "top": 218.78125,
+          "right": 1323.6875,
+          "bottom": 248.78125,
+          "width": 399.125,
+          "height": 30
+        },
+        {
+          "text": "Schedule ›",
+          "left": 1256.4375,
+          "top": 308.25,
+          "right": 1323.6875,
+          "bottom": 336.25,
+          "width": 67.25,
+          "height": 28
+        },
+        {
+          "text": "Standings›12 / 130 points · Target 23 points to target9FC Bo",
+          "left": 28.3125,
+          "top": 462.40625,
+          "right": 455.4375,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Finances›€26,500Next due · S1 · Day 30Due: €1,874Periodic in",
+          "left": 469.4375,
+          "top": 462.40625,
+          "right": 896.5625,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Squad›18 / 18Available · 97% avg energy0 unavailableGoalkeep",
+          "left": 910.5625,
+          "top": 462.40625,
+          "right": 1337.6875,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "en",
+      "theme": "modern",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "All playersGoalkeeperDefenderMidfielderForwardUnavailableExp",
+          "left": 869.609375,
+          "top": 152,
+          "right": 1032.609375,
+          "bottom": 188,
+          "width": 163,
+          "height": 36
+        },
+        {
+          "text": "PositionOVRAgeEnergyContracts",
+          "left": 1078.734375,
+          "top": 152,
+          "right": 1175.734375,
+          "bottom": 188,
+          "width": 97,
+          "height": 36
+        },
+        {
+          "text": "Analysis ›",
+          "left": 1185.734375,
+          "top": 154,
+          "right": 1256.90625,
+          "bottom": 186,
+          "width": 71.171875,
+          "height": 32
+        },
+        {
+          "text": "Team  ›",
+          "left": 1266.90625,
+          "top": 154,
+          "right": 1322.6875,
+          "bottom": 186,
+          "width": 55.78125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "en",
+      "theme": "modern",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Due date, costs & reserve  ›",
+          "left": 48.3125,
+          "top": 705,
+          "right": 233.359375,
+          "bottom": 745,
+          "width": 185.046875,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "en",
+      "theme": "mobile",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "View result",
+          "left": 42.3125,
+          "top": 392.40625,
+          "right": 577.96875,
+          "bottom": 434.40625,
+          "width": 535.65625,
+          "height": 42
+        },
+        {
+          "text": "Schedule",
+          "left": 584.96875,
+          "top": 392.40625,
+          "right": 882.5625,
+          "bottom": 434.40625,
+          "width": 297.59375,
+          "height": 42
+        },
+        {
+          "text": "All updates",
+          "left": 924.5625,
+          "top": 218.78125,
+          "right": 1323.6875,
+          "bottom": 248.78125,
+          "width": 399.125,
+          "height": 30
+        },
+        {
+          "text": "Schedule ›",
+          "left": 1256.4375,
+          "top": 308.25,
+          "right": 1323.6875,
+          "bottom": 336.25,
+          "width": 67.25,
+          "height": 28
+        },
+        {
+          "text": "Standings›12 / 130 points · Target 23 points to target9FC Bo",
+          "left": 28.3125,
+          "top": 462.40625,
+          "right": 455.4375,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Finances›€26,500Next due · S1 · Day 30Due: €1,874Periodic in",
+          "left": 469.4375,
+          "top": 462.40625,
+          "right": 896.5625,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Squad›18 / 18Available · 97% avg energy0 unavailableGoalkeep",
+          "left": 910.5625,
+          "top": 462.40625,
+          "right": 1337.6875,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "en",
+      "theme": "mobile",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "All playersGoalkeeperDefenderMidfielderForwardUnavailableExp",
+          "left": 869.609375,
+          "top": 152,
+          "right": 1032.609375,
+          "bottom": 188,
+          "width": 163,
+          "height": 36
+        },
+        {
+          "text": "PositionOVRAgeEnergyContracts",
+          "left": 1078.734375,
+          "top": 152,
+          "right": 1175.734375,
+          "bottom": 188,
+          "width": 97,
+          "height": 36
+        },
+        {
+          "text": "Analysis ›",
+          "left": 1185.734375,
+          "top": 154,
+          "right": 1256.90625,
+          "bottom": 186,
+          "width": 71.171875,
+          "height": 32
+        },
+        {
+          "text": "Team  ›",
+          "left": 1266.90625,
+          "top": 154,
+          "right": 1322.6875,
+          "bottom": 186,
+          "width": 55.78125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "en",
+      "theme": "mobile",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Due date, costs & reserve  ›",
+          "left": 48.3125,
+          "top": 705,
+          "right": 233.359375,
+          "bottom": 745,
+          "width": 185.046875,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "en",
+      "theme": "elite",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "View result",
+          "left": 42.3125,
+          "top": 392.40625,
+          "right": 577.96875,
+          "bottom": 434.40625,
+          "width": 535.65625,
+          "height": 42
+        },
+        {
+          "text": "Schedule",
+          "left": 584.96875,
+          "top": 392.40625,
+          "right": 882.5625,
+          "bottom": 434.40625,
+          "width": 297.59375,
+          "height": 42
+        },
+        {
+          "text": "All updates",
+          "left": 924.5625,
+          "top": 218.78125,
+          "right": 1323.6875,
+          "bottom": 248.78125,
+          "width": 399.125,
+          "height": 30
+        },
+        {
+          "text": "Schedule ›",
+          "left": 1256.4375,
+          "top": 308.25,
+          "right": 1323.6875,
+          "bottom": 336.25,
+          "width": 67.25,
+          "height": 28
+        },
+        {
+          "text": "Standings›12 / 130 points · Target 23 points to target9FC Bo",
+          "left": 28.3125,
+          "top": 462.40625,
+          "right": 455.4375,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Finances›€26,500Next due · S1 · Day 30Due: €1,874Periodic in",
+          "left": 469.4375,
+          "top": 462.40625,
+          "right": 896.5625,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Squad›18 / 18Available · 97% avg energy0 unavailableGoalkeep",
+          "left": 910.5625,
+          "top": 462.40625,
+          "right": 1337.6875,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "en",
+      "theme": "elite",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "All playersGoalkeeperDefenderMidfielderForwardUnavailableExp",
+          "left": 869.609375,
+          "top": 152,
+          "right": 1032.609375,
+          "bottom": 188,
+          "width": 163,
+          "height": 36
+        },
+        {
+          "text": "PositionOVRAgeEnergyContracts",
+          "left": 1078.734375,
+          "top": 152,
+          "right": 1175.734375,
+          "bottom": 188,
+          "width": 97,
+          "height": 36
+        },
+        {
+          "text": "Analysis ›",
+          "left": 1185.734375,
+          "top": 154,
+          "right": 1256.90625,
+          "bottom": 186,
+          "width": 71.171875,
+          "height": 32
+        },
+        {
+          "text": "Team  ›",
+          "left": 1266.90625,
+          "top": 154,
+          "right": 1322.6875,
+          "bottom": 186,
+          "width": 55.78125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "en",
+      "theme": "elite",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Due date, costs & reserve  ›",
+          "left": 48.3125,
+          "top": 705,
+          "right": 233.359375,
+          "bottom": 745,
+          "width": 185.046875,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "en",
+      "theme": "minimal",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "View result",
+          "left": 42.3125,
+          "top": 392.40625,
+          "right": 577.96875,
+          "bottom": 434.40625,
+          "width": 535.65625,
+          "height": 42
+        },
+        {
+          "text": "Schedule",
+          "left": 584.96875,
+          "top": 392.40625,
+          "right": 882.5625,
+          "bottom": 434.40625,
+          "width": 297.59375,
+          "height": 42
+        },
+        {
+          "text": "All updates",
+          "left": 924.5625,
+          "top": 218.78125,
+          "right": 1323.6875,
+          "bottom": 248.78125,
+          "width": 399.125,
+          "height": 30
+        },
+        {
+          "text": "Schedule ›",
+          "left": 1256.4375,
+          "top": 308.25,
+          "right": 1323.6875,
+          "bottom": 336.25,
+          "width": 67.25,
+          "height": 28
+        },
+        {
+          "text": "Standings›12 / 130 points · Target 23 points to target9FC Bo",
+          "left": 28.3125,
+          "top": 462.40625,
+          "right": 455.4375,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Finances›€26,500Next due · S1 · Day 30Due: €1,874Periodic in",
+          "left": 469.4375,
+          "top": 462.40625,
+          "right": 896.5625,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Squad›18 / 18Available · 97% avg energy0 unavailableGoalkeep",
+          "left": 910.5625,
+          "top": 462.40625,
+          "right": 1337.6875,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "en",
+      "theme": "minimal",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "All playersGoalkeeperDefenderMidfielderForwardUnavailableExp",
+          "left": 869.609375,
+          "top": 152,
+          "right": 1032.609375,
+          "bottom": 188,
+          "width": 163,
+          "height": 36
+        },
+        {
+          "text": "PositionOVRAgeEnergyContracts",
+          "left": 1078.734375,
+          "top": 152,
+          "right": 1175.734375,
+          "bottom": 188,
+          "width": 97,
+          "height": 36
+        },
+        {
+          "text": "Analysis ›",
+          "left": 1185.734375,
+          "top": 154,
+          "right": 1256.90625,
+          "bottom": 186,
+          "width": 71.171875,
+          "height": 32
+        },
+        {
+          "text": "Team  ›",
+          "left": 1266.90625,
+          "top": 154,
+          "right": 1322.6875,
+          "bottom": 186,
+          "width": 55.78125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "en",
+      "theme": "minimal",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Due date, costs & reserve  ›",
+          "left": 48.3125,
+          "top": 705,
+          "right": 233.359375,
+          "bottom": 745,
+          "width": 185.046875,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "en",
+      "theme": "retro",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "View result",
+          "left": 42.3125,
+          "top": 392.40625,
+          "right": 577.96875,
+          "bottom": 434.40625,
+          "width": 535.65625,
+          "height": 42
+        },
+        {
+          "text": "Schedule",
+          "left": 584.96875,
+          "top": 392.40625,
+          "right": 882.5625,
+          "bottom": 434.40625,
+          "width": 297.59375,
+          "height": 42
+        },
+        {
+          "text": "All updates",
+          "left": 924.5625,
+          "top": 236.046875,
+          "right": 1323.6875,
+          "bottom": 266.046875,
+          "width": 399.125,
+          "height": 30
+        },
+        {
+          "text": "Schedule ›",
+          "left": 1240.46875,
+          "top": 308.25,
+          "right": 1323.6875,
+          "bottom": 336.25,
+          "width": 83.21875,
+          "height": 28
+        },
+        {
+          "text": "Standings›12 / 130 points · Target 23 points to target9FC Bo",
+          "left": 28.3125,
+          "top": 462.40625,
+          "right": 455.4375,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Finances›€26,500Next due · S1 · Day 30Due: €1,874Periodic in",
+          "left": 469.4375,
+          "top": 462.40625,
+          "right": 896.5625,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Squad›18 / 18Available · 97% avg energy0 unavailableGoalkeep",
+          "left": 910.5625,
+          "top": 462.40625,
+          "right": 1337.6875,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "en",
+      "theme": "retro",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "All playersGoalkeeperDefenderMidfielderForwardUnavailableExp",
+          "left": 784.84375,
+          "top": 152,
+          "right": 974.84375,
+          "bottom": 188,
+          "width": 190,
+          "height": 36
+        },
+        {
+          "text": "PositionOVRAgeEnergyContracts",
+          "left": 1033.375,
+          "top": 152,
+          "right": 1145.375,
+          "bottom": 188,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "Analysis ›",
+          "left": 1155.375,
+          "top": 154,
+          "right": 1248.453125,
+          "bottom": 186,
+          "width": 93.078125,
+          "height": 32
+        },
+        {
+          "text": "Team  ›",
+          "left": 1258.453125,
+          "top": 154,
+          "right": 1322.6875,
+          "bottom": 186,
+          "width": 64.234375,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "en",
+      "theme": "retro",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Due date, costs & reserve  ›",
+          "left": 48.3125,
+          "top": 705,
+          "right": 293.828125,
+          "bottom": 745,
+          "width": 245.515625,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "en",
+      "theme": "stadium",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "View result",
+          "left": 42.3125,
+          "top": 392.40625,
+          "right": 577.96875,
+          "bottom": 434.40625,
+          "width": 535.65625,
+          "height": 42
+        },
+        {
+          "text": "Schedule",
+          "left": 584.96875,
+          "top": 392.40625,
+          "right": 882.5625,
+          "bottom": 434.40625,
+          "width": 297.59375,
+          "height": 42
+        },
+        {
+          "text": "All updates",
+          "left": 924.5625,
+          "top": 218.78125,
+          "right": 1323.6875,
+          "bottom": 248.78125,
+          "width": 399.125,
+          "height": 30
+        },
+        {
+          "text": "Schedule ›",
+          "left": 1256.4375,
+          "top": 308.25,
+          "right": 1323.6875,
+          "bottom": 336.25,
+          "width": 67.25,
+          "height": 28
+        },
+        {
+          "text": "Standings›12 / 130 points · Target 23 points to target9FC Bo",
+          "left": 28.3125,
+          "top": 462.40625,
+          "right": 455.4375,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Finances›€26,500Next due · S1 · Day 30Due: €1,874Periodic in",
+          "left": 469.4375,
+          "top": 462.40625,
+          "right": 896.5625,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Squad›18 / 18Available · 97% avg energy0 unavailableGoalkeep",
+          "left": 910.5625,
+          "top": 462.40625,
+          "right": 1337.6875,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "en",
+      "theme": "stadium",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "All playersGoalkeeperDefenderMidfielderForwardUnavailableExp",
+          "left": 869.609375,
+          "top": 152,
+          "right": 1032.609375,
+          "bottom": 188,
+          "width": 163,
+          "height": 36
+        },
+        {
+          "text": "PositionOVRAgeEnergyContracts",
+          "left": 1078.734375,
+          "top": 152,
+          "right": 1175.734375,
+          "bottom": 188,
+          "width": 97,
+          "height": 36
+        },
+        {
+          "text": "Analysis ›",
+          "left": 1185.734375,
+          "top": 154,
+          "right": 1256.90625,
+          "bottom": 186,
+          "width": 71.171875,
+          "height": 32
+        },
+        {
+          "text": "Team  ›",
+          "left": 1266.90625,
+          "top": 154,
+          "right": 1322.6875,
+          "bottom": 186,
+          "width": 55.78125,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "en",
+      "theme": "stadium",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Due date, costs & reserve  ›",
+          "left": 48.3125,
+          "top": 705,
+          "right": 233.359375,
+          "bottom": 745,
+          "width": 185.046875,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "section": "home",
+      "language": "en",
+      "theme": "compact",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "View result",
+          "left": 42.3125,
+          "top": 392.40625,
+          "right": 577.96875,
+          "bottom": 434.40625,
+          "width": 535.65625,
+          "height": 42
+        },
+        {
+          "text": "Schedule",
+          "left": 584.96875,
+          "top": 392.40625,
+          "right": 882.5625,
+          "bottom": 434.40625,
+          "width": 297.59375,
+          "height": 42
+        },
+        {
+          "text": "All updates",
+          "left": 924.5625,
+          "top": 218.78125,
+          "right": 1323.6875,
+          "bottom": 248.78125,
+          "width": 399.125,
+          "height": 30
+        },
+        {
+          "text": "Schedule ›",
+          "left": 1251.03125,
+          "top": 308.25,
+          "right": 1323.6875,
+          "bottom": 336.25,
+          "width": 72.65625,
+          "height": 28
+        },
+        {
+          "text": "Standings›12 / 130 points · Target 23 points to target9FC Bo",
+          "left": 28.3125,
+          "top": 462.40625,
+          "right": 455.4375,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Finances›€26,500Next due · S1 · Day 30Due: €1,874Periodic in",
+          "left": 469.4375,
+          "top": 462.40625,
+          "right": 896.5625,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        },
+        {
+          "text": "Squad›18 / 18Available · 97% avg energy0 unavailableGoalkeep",
+          "left": 910.5625,
+          "top": 462.40625,
+          "right": 1337.6875,
+          "bottom": 756.984375,
+          "width": 427.125,
+          "height": 294.578125
+        }
+      ]
+    },
+    {
+      "section": "squad",
+      "language": "en",
+      "theme": "compact",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "All playersGoalkeeperDefenderMidfielderForwardUnavailableExp",
+          "left": 836.578125,
+          "top": 152,
+          "right": 1013.578125,
+          "bottom": 188,
+          "width": 177,
+          "height": 36
+        },
+        {
+          "text": "PositionOVRAgeEnergyContracts",
+          "left": 1063,
+          "top": 152,
+          "right": 1165,
+          "bottom": 188,
+          "width": 102,
+          "height": 36
+        },
+        {
+          "text": "Analysis ›",
+          "left": 1175,
+          "top": 154,
+          "right": 1252.265625,
+          "bottom": 186,
+          "width": 77.265625,
+          "height": 32
+        },
+        {
+          "text": "Team  ›",
+          "left": 1262.265625,
+          "top": 154,
+          "right": 1322.6875,
+          "bottom": 186,
+          "width": 60.421875,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "section": "finance",
+      "language": "en",
+      "theme": "compact",
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "documentHeight": 768,
+      "screen": {
+        "left": 27.3125,
+        "top": 138,
+        "right": 1338.6875,
+        "bottom": 758,
+        "scrollHeight": 620,
+        "clientHeight": 620
+      },
+      "controls": [
+        {
+          "text": "Due date, costs & reserve  ›",
+          "left": 48.3125,
+          "top": 705,
+          "right": 252.390625,
+          "bottom": 745,
+          "width": 204.078125,
+          "height": 40
+        }
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Synthetic localStorage, local assets injected, CSP removed, network blocked.",
+    "Stability, Drive and cloud-save scripts excluded; no HTTP/PWA/device claim.",
+    "Geometry is not a usability, accessibility conformance or long-career benchmark."
+  ],
+  "browser": "144.0.7559.96"
+}

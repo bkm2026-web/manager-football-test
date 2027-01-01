@@ -1,0 +1,13 @@
+{
+  "baselineSha256": "c0be1f84c751874f19dcdd89a151217712cf1511f0ae4e22de2e59fc846416d2",
+  "candidateSha256": "58cc43007fdde03af6d90921bb9b45fb0e0adef9079ccef50a25c5f863e69dae",
+  "country": "CAN",
+  "seed": 42,
+  "target": 1752,
+  "beforeWeekly": 5000,
+  "renewalWeekly": 425,
+  "activeTermsPreserved": true,
+  "renewalIdentityPreserved": true,
+  "exactCrossReadBothDirections": true,
+  "scope": "synthetic full-career codec round trips plus isolated renewal; no historical migration suite or full season"
+}
