@@ -4265,7 +4265,6 @@ html:root body.mf-manager-only #r23-panel [data-r259-project]:focus {
    outline-offset:-3px!important;
   }
   & :is(.r24114-player-line,.r24114-message-line,[data-staff-position]){
-   padding-inline:10px!important;
    background-color:var(--mfw-uds-surface)!important;
    color:var(--mfw-uds-text)!important;
   }

@@ -21,6 +21,15 @@ function measure(row){
  const fields=[...row.querySelectorAll('[data-field],:scope > b,:scope > span')].filter(el=>el.clientWidth&&el.innerText.trim());
  return {focus:ratio(row,getComputedStyle(row).outlineColor),text:fields.map(el=>[el.dataset.field||el.innerText.slice(0,20),ratio(el,getComputedStyle(el).color)])};
 }
+// Sort controls and their data cells must share both edges, including at the split breakpoint.
+function columns(row){
+ const head=row.parentElement.parentElement.querySelector(':scope > .r24114-list-heading,:scope > .mfw-inbox-heading');
+ return [...head.querySelectorAll('[data-field]:has(button)')].filter(cell=>cell.offsetWidth).map(cell=>{
+  const field=cell.dataset.field,header=cell.getBoundingClientRect();
+  const data=row.querySelector('[data-field="'+field+'"]').getBoundingClientRect();
+  return {field,delta:Math.max(Math.abs(header.left-data.left),Math.abs(header.right-data.right))};
+ });
+}
 async function check(browser,url,file,width,height,lang){
  const p=await browser.newPage({viewport:{width,height},isMobile:width<1000,hasTouch:width<1000,locale:lang==='ro'?'ro-RO':'en-GB'});
  const errors=[];
@@ -72,6 +81,10 @@ async function check(browser,url,file,width,height,lang){
    const rows=p.locator((staff?'[data-staff-position]':players?'.r24114-player-line':'.r24114-message-line')+':visible');
    const first=rows.first(),second=rows.nth(1);
    await first.waitFor();
+   if(!staff){
+    const offsets=await first.evaluate(columns);
+    assert.ok(offsets.length>=3&&offsets.every(c=>c.delta<=2),JSON.stringify({width,key,offsets}));
+   }
    await first.focus();
    await focus(second,staff?'ArrowRight':'ArrowDown');
    await focus(first,'Shift+Tab');
@@ -130,6 +143,6 @@ async function check(browser,url,file,width,height,lang){
  let browser;
  try{
   browser=await chromium.launch({executablePath:process.env.CHROMIUM});
-  for(const size of [[1440,900,'ro'],[1024,640,'en']])await check(browser,url,file,...size);
+  for(const size of [[1366,768,'en'],[1440,900,'ro'],[1024,640,'en']])await check(browser,url,file,...size);
  }finally{server?.kill();await browser?.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

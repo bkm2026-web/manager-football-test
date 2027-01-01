@@ -1,6 +1,6 @@
 ## UX-03 · Test
 
-[Reproducere](docs/ux-03.md). În `desktopListKey`, navigarea respectă ordinea curentă din listă și ignoră rândurile ascunse. La schimbarea focusului, măsoară antetul fix și derulează numai lista. Profilul lateral folosește selecția din `MFWAdaptive`. Păstrează Enter și Spațiu pe acțiunile native. UX-04 va verifica etichetele și explicațiile în română și engleză.
+[Reproducere](docs/ux-03.md). UX-03a păstrează marginile comune ale coloanelor. Verifică alinierea inclusiv la 1366 × 768. În `desktopListKey`, navigarea respectă ordinea curentă din listă și ignoră rândurile ascunse. La schimbarea focusului, măsoară antetul fix și derulează numai lista. Profilul lateral folosește selecția din `MFWAdaptive`. Păstrează Enter și Spațiu pe acțiunile native. UX-04 va verifica etichetele și explicațiile în română și engleză.
 
 ## UX-02 · Test
 

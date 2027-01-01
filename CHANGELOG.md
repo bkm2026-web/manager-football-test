@@ -1,6 +1,6 @@
-## UX-03 · Test · r25.10.36-ux03
+## UX-03 · Test · r25.10.36-ux03a
 
-[Desktop](docs/ux-03.md). Am mărit comenzile și am separat vizual rândurile din liste. Săgețile, Home și End mută cursorul între jucători, mesaje și posturile din Staff. Conturul arată unde va acționa Enter. Am ajustat contrastul diferenței de valoare, al prețurilor și al stării delegării în tema Retro. Regulile de joc și salvările rămân neschimbate.
+[Desktop](docs/ux-03.md). Am mărit comenzile și am separat vizual rândurile din liste. Săgețile, Home și End mută cursorul între jucători, mesaje și posturile din Staff. Conturul arată unde va acționa Enter. UX-03a realiniază rândurile cu antetul coloanelor. Am ajustat contrastul diferenței de valoare, al prețurilor și al stării delegării în tema Retro. Regulile de joc și salvările rămân neschimbate.
 
 ## UX-02 · Test · r25.10.36-ux02
 
