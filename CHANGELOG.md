@@ -1,3 +1,7 @@
+## BAL-21 · Test · Campioane și rivale
+
+[Raportul interactiv](https://bkm2026-web.github.io/manager-football-test/docs/bal-21.html) compară 79 de țări, rivalitățile și trofeele externe în opt cariere de câte 20 de sezoane. [Metoda și rezultatele](docs/bal-21.md) separă D1 cu managerul de campionatele din fundal. Versiunea jocului, regulile și salvările rămân neschimbate.
+
 ## BAL-20 · Test · Joc manual și delegare
 
 [BAL-20](docs/bal-20.md) adaugă un [raport interactiv](https://bkm2026-web.github.io/manager-football-test/docs/bal-20.html) pentru șase țări și trei strategii. Compară prima promovare, divizia atinsă, soldul, costurile recurente, personalul și juniorii în 270 de sezoane. Raportul rulează separat de joc. Motorul, interfața jocului și salvările rămân pe BAL-19.

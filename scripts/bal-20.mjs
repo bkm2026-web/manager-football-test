@@ -82,7 +82,7 @@ export function bills(s,entries,opening){
   return {opening,closing:cash,low,maintenance,specialists,payroll,investment,fees};
 }
 
-export function simulate({country,seed,mode,seasons,annual=true}){
+export function simulate({country,seed,mode,seasons,annual=true},onSeason){
   if(!modes.includes(mode))throw Error('Profil invalid');
   const play=annual?annualEngine():C.commandCurrent;
   let s=C.createCurrent({country,seed,name:'BAL QA',manager:'QA',color:'#15803d',inauguralWorldVersion:1,
@@ -141,6 +141,7 @@ export function simulate({country,seed,mode,seasons,annual=true}){
       academy:club.investments.find(x=>x.target==='academy').visibleLevel,
       coach:club.investments.find(x=>x.target==='coach').visibleLevel,
       graduates:graduates.length,minutes,recruits:recruits.map(d=>d.in.ability)});
+    onSeason?.(s,rows.at(-1));
   }
   return {country,seed,mode,start,rows};
 }

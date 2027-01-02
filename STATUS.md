@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## BAL-21 · Test · Campioane și rivale
+
+[BAL-21](docs/bal-21.md) acoperă 12.008 titluri cu un clasament anterior. În 40 din 52 de sezoane cu managerul în D1, campioana a păstrat titlul. În campionatele străine sunt prea multe surprize față de reperele din plan. Versiunea rămâne `r25.10.36-bal19`. Urmează QA-01.
+
 ## BAL-20 · Test · Joc manual și delegare
 
 [Raportul pe cinci sezoane](docs/bal-20.md) acoperă 18 starturi și trei strategii. Prima promovare a venit în maximum trei sezoane în 53 din 54 de cariere. Rămân de verificat prioritatea academiei în investițiile delegate și viteza promovărilor în San Marino. Urmează BAL-21 pentru rivalități, surprize și cupe internaționale.

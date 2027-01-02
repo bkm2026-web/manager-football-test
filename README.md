@@ -1,5 +1,11 @@
 # Manager Football World · Test
 
+## BAL-21 · Cine câștigă titlurile?
+
+[Compară 79 de țări pe Test](https://bkm2026-web.github.io/manager-football-test/docs/bal-21.html) · [Metodă și rezultate](docs/bal-21.md)
+
+Alege un campionat, urmărește parcursul în cupe sau compară opt cluburi fondate în D5 pe durata a 20 de sezoane. Raportul folosește cariere simulate separat de salvările jucătorilor.
+
 ## BAL-20 · Manual sau delegat?
 
 [Compară strategiile pe Test](https://bkm2026-web.github.io/manager-football-test/docs/bal-20.html) · [Metodă și rezultate](docs/bal-20.md)

@@ -1,3 +1,7 @@
+## BAL-21 · Test · Campioane și rivale
+
+[Metodă și comenzi](docs/bal-21.md) · [Raport](docs/bal-21.html). Folosește `npm run bal:21` și `npm run bal:21:report` cu un director temporar. Trei starturi contribuie cu 41 din cele 52 de sezoane jucate în D1. Repetă măsurarea cu loturi comparabile înainte de a regla simularea din fundal. Urmează QA-01.
+
 ## BAL-20 · Test · Comparația pe cinci sezoane
 
 [Raport](docs/bal-20.md) și [comparație interactivă](docs/bal-20.html). Comenzile `npm run bal:20` și `npm run bal:20:report` folosesc numai starturi generate. Păstrează inițializările 2, 7, 11 pentru comparații și folosește un eșantion independent înainte de a regla motorul. Verifică primul sezon pe toate profilurile cu `--strict` când se schimbă codul de simulare rapidă. Raportul este independent de cache-ul jocului. Urmează BAL-21 pentru rivalități, surprize și parcursul extern.

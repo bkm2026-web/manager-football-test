@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MFW · Campioane și rivale</title>
+<style>
+:root{--ink:#122f2b;--green:#00694f;--lime:#d8f77c;--rule:#d8e2dc;--soft:#516660;--paper:#f2f5ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#0b302b;color:white}
+main,.wrap,footer{max-width:1020px;margin:auto;padding:0 24px}
+nav,.heading,.row,.fields{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{min-height:64px;border-bottom:1px solid #ffffff36;font-weight:800}
+nav b{font-size:21px;letter-spacing:-.04em}
+a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;color:var(--green);font-weight:650}
+nav span,nav a{color:var(--lime)}
+.heading{padding:36px 0 64px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,5.2vw,56px);letter-spacing:-.055em;line-height:1.04;margin:10px 0}
+h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.035em;line-height:1.15;margin:6px 0 14px}
+h3{font-size:18px;margin:20px 0 6px}
+header p{color:#d7e8df}
+.tag{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--green)}
+header .tag{color:var(--lime)}
+svg{width:128px}
+main{margin-top:-32px}
+section,.tabs,details{background:white;border:1px solid var(--rule);border-radius:18px;margin-bottom:16px;padding:24px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);padding:7px;gap:4px;box-shadow:0 8px 18px #103e3410}
+select,button{font:inherit;font-weight:670;min-height:46px;color:var(--ink);background:white;cursor:pointer;border:1px solid #9db8ac;border-radius:11px;padding:8px 12px}
+button{border:none}
+button[aria-pressed=true]{background:var(--green);color:white}
+:focus-visible{outline:3px solid #d88a26;outline-offset:3px}
+.fields{justify-content:flex-start;margin:0 0 18px}
+label,summary{font-weight:700}
+select{max-width:100%;margin-left:8px}
+small,.hint,details p{font-size:14px;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 14px}
+.card{background:#f3f6f1;padding:16px;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between}
+.card:first-child{background:#153f35;color:white}
+.card:first-child strong{color:var(--lime)}
+.card strong{font-size:32px;letter-spacing:-.045em;line-height:1.3}
+.card span{font-size:14px;font-weight:600}
+.chart{margin:16px 0}
+.metric{display:grid;grid-template-columns:165px 1fr 132px;gap:12px;align-items:center;margin:15px 0}
+.metric b{font-size:14px}
+.metric>span{text-align:right;font-size:14px}
+.track{height:16px;border-radius:5px;background:#edf0e9;position:relative}
+.track i{display:block;height:100%;border-radius:5px;background:#06755a}
+.track em{position:absolute;height:24px;width:3px;top:-4px;background:#bc6c0b;border-radius:2px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.legend b:before{content:'';display:inline-block;width:12px;height:12px;border-radius:3px;background:#06755a;margin-right:6px}
+.legend b+b:before{width:3px;background:#bc6c0b}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;padding:10px 7px;border-bottom:1px solid var(--rule)}
+th:first-child{text-align:left;padding-left:0;font-weight:580}
+td{font-weight:690}
+thead th{font-size:13px;color:var(--soft)}
+tbody tr:last-child>*{border-bottom:0}
+.panel{padding:16px;border-radius:12px;background:#edf5ed;margin-top:16px}
+.panel strong{color:var(--green)}
+summary{cursor:pointer;min-height:44px;padding:10px 0}
+details p{margin:10px 0}
+details{padding-block:10px}
+footer{padding-block:0 28px}
+@media(max-width:740px){
+ .heading{padding:22px 0 48px}svg{display:none}
+ main,.wrap,footer{padding-inline:13px}
+ section,details{padding:16px}
+ .cards{gap:7px}.card{padding:12px}.card strong{font-size:25px}.card span{font-size:13px}
+ label{width:100%;display:grid;gap:6px}
+ select{margin:0;width:100%;font-size:16px}
+ .metric{grid-template-columns:1fr auto;gap:8px}
+ .track{grid-row:2;grid-column:1/-1}
+ th,td{font-size:14px;padding:10px 3px}
+ .tabs button{padding:5px;font-size:14px}
+}
+@media(max-width:490px){
+ .cards{grid-template-columns:1fr}
+ .card{flex-direction:row;align-items:center;gap:8px;padding:8px 12px}
+ .card strong{white-space:nowrap;font-size:22px}
+ nav a{font-size:14px}
+ .panel{font-size:14px;padding:12px}
+ th,td,thead th{font-size:12px}
+ th:first-child{max-width:98px;overflow-wrap:anywhere}
+ section{padding:14px 11px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><b><span>MFW</span> / BAL-21</b><a href="bal-20.html">Joc manual și delegare</a></nav>
+<div class="heading"><div><div class="tag">Studiu de echilibru · Test</div>
+<h1>Campioane și rivale</h1>
+<p id="sample"></p></div>
+<svg viewBox="0 0 156 124" fill="none" stroke="#d8f77c" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+<path d="M37 9h82l-5 37c-3 19-17 32-36 32S45 65 42 46Z" fill="#204b3c"/>
+<path d="M38 18H15q0 36 32 41m71-41h23q0 36-32 41M71 78v15l-16 7h46l-16-7V78M48 101h60v12H48z"/>
+<path d="m78 21 5 11 13 1-10 9 3 12-11-6-11 6 3-12-10-9 13-1Z" fill="#d8f77c" stroke="none"/>
+<path d="M6 114h144M24 80h14m-7-7v14m92-16h16m-8-8v16" opacity=".55"/>
+</svg></div></div></header>
+<main>
+<div class="tabs" role="group" aria-label="Analiză"><button aria-pressed="true" aria-controls="league">Campionate</button><button aria-pressed="false" aria-controls="cups">Cupe</button><button aria-pressed="false" aria-controls="career">Cariere</button></div>
+<div id="league">
+<section>
+<div class="fields"><label>Campionat <select id="country"></select></label></div>
+<div class="tag">Prima divizie</div><h2>De unde vine campioana?</h2>
+<p class="hint" id="leagueNotes"></p>
+<div id="domestic"></div>
+<div id="comparison">
+<h3>Cât de des își apără campioana titlul?</h3>
+<div id="defences"></div>
+<p class="hint">Comparația acoperă cele opt țări de start. În celelalte cariere, aceleași campionate rulează în fundal. Puterea loturilor și numărul de sezoane diferă între grupuri.</p>
+</div>
+</section>
+<section>
+<div class="tag">Podium comun</div><h2>Cât durează rivalitățile?</h2>
+<div id="rivals"></div>
+<p class="hint">Două cluburi devin rivale aici după două podiumuri consecutive împreună. Un duel contează o dată în fiecare carieră. Pentru comparabilitate folosim doar podiumurile, fără cupe.</p>
+</section>
+</div>
+<div id="cups" hidden>
+<section>
+<div class="fields">
+<label>Competiție <select id="kind"><option value="elite">Cupe continentale principale</option><option value="intercontinental">Cupa Intercontinentală</option><option value="club-world">Mondialul Cluburilor</option></select></label>
+<label>Continent <select id="region"></select></label>
+</div>
+<div class="tag">Forța ligii la start</div><h2>Cine câștigă trofeele?</h2>
+<div id="trophies"></div>
+</section>
+<section><div class="tag">Drumul spre finală</div><h2>Parcurs pe continente</h2><div id="stages"></div></section>
+</div>
+<div id="career" hidden>
+<section><div class="fields"><label>Club fondat în <select id="start"></select></label></div>
+<div class="tag">De la D5 spre elită</div><h2>Parcursul clubului</h2><div id="journey"></div></section>
+<section><div class="tag">Palmares</div><h2>Rivalitățile clubului</h2><div id="personal"></div></section>
+</div>
+<details><summary>Cum citim rezultatele?</summary>
+<p>În fiecare carieră, sezonul 1 nu are clasament anterior. De la sezonul 2, fiecare campioană intră într-o singură categorie. Nou-promovatele și rivalele consacrate ale deținătoarei sunt separate de surprize. Reperul este de 10% pentru locurile 3–10 și 5% pentru 11–20.</p>
+<p>În cupe grupăm participantele după media inițială a celor 20 de echipe din prima ligă a țării lor. Echipele din ligi de aceeași valoare rămân în aceeași grupă. Reperele se aplică întregii competiții. Filtrul pe continent arată distribuția între câștigătoarele acelui continent.</p>
+<p>În cariera individuală includem și rivalitățile din cupe, așa cum apar în Palmares. Toate cluburile au pornit cu delegarea sportivă. Rezultatele sunt observații din simulări și nu garantează un anumit parcurs în joc.</p>
+<a href="https://github.com/bkm2026-web/manager-football-test/blob/Test/docs/bal-21.md">Vezi metoda și rezultatele detaliate</a>
+</details>
+</main>
+<footer class="row"><small>MFW · Raport BAL-21</small><a href="../">Deschide jocul de Test →</a></footer>
+<script type="application/json" id="results">{"seasons":20,"home":{"follow":{"defence":{"entries":46,"quarters":27,"semis":23,"finals":15,"titles":10},"runnerUp":{"entries":18,"quarters":10,"semis":9,"finals":6,"titles":5},"rival":{"entries":6,"quarters":4,"semis":2,"finals":2,"titles":2},"moderate":{"entries":54,"quarters":41,"semis":27,"finals":19,"titles":7},"major":{"entries":19,"quarters":15,"semis":10,"finals":4,"titles":1},"promoted":{"entries":1,"quarters":1,"semis":0,"finals":0,"titles":0}},"known":152,"defence":51,"runnerUp":19,"rival":6,"moderate":55,"major":19,"promoted":2},"away":{"follow":{"defence":{"entries":1813,"quarters":699,"semis":396,"finals":249,"titles":145},"runnerUp":{"entries":1487,"quarters":547,"semis":312,"finals":184,"titles":91},"rival":{"entries":147,"quarters":54,"semis":30,"finals":19,"titles":12},"moderate":{"entries":6011,"quarters":2242,"semis":1141,"finals":687,"titles":352},"major":{"entries":1649,"quarters":600,"semis":267,"finals":145,"titles":68},"promoted":{"entries":125,"quarters":51,"semis":21,"finals":6,"titles":1}},"known":11856,"defence":1922,"runnerUp":1567,"rival":153,"moderate":6336,"major":1746,"promoted":132},"active":{"known":52,"defence":40,"runnerUp":5,"rival":1,"moderate":5,"major":0,"promoted":1},"lower":{"known":100,"defence":11,"runnerUp":14,"rival":2,"moderate":53,"major":19,"promoted":1},"control":{"known":1064,"defence":173,"runnerUp":124,"rival":6,"moderate":578,"major":166,"promoted":17},"podium":{"formed":2570,"strong":423,"historic":26,"active":197,"returned":345},"careers":[{"country":"ROU","seed":21,"debut":20,"top":1,"podium":1,"titles":[20],"rivals":2,"revived":0,"rivalry":{"name":"FC Bran","peak":2,"formed":18,"last":20,"level":0,"revivals":0},"manager":[{"season":11,"kind":"federation","stage":1}]},{"country":"BRA","seed":22,"debut":19,"top":2,"podium":0,"titles":[],"rivals":1,"revived":0,"rivalry":{"name":"Cláudio Manoel FC","peak":2,"formed":10,"last":10,"level":0,"revivals":0},"manager":[]},{"country":"GIB","seed":23,"debut":7,"top":14,"podium":11,"titles":[11,12,13,14,15,16,17,18,19,20],"rivals":6,"revived":2,"rivalry":{"name":"FC Catalan Bay","peak":12,"formed":10,"last":20,"level":3,"revivals":0},"manager":[{"season":9,"kind":"federation","stage":1},{"season":10,"kind":"federation","stage":1},{"season":11,"kind":"federation","stage":1},{"season":12,"kind":"elite","stage":2},{"season":13,"kind":"elite","stage":1},{"season":14,"kind":"elite","stage":5},{"season":14,"kind":"intercontinental","stage":5},{"season":15,"kind":"elite","stage":5},{"season":15,"kind":"intercontinental","stage":5},{"season":16,"kind":"elite","stage":1},{"season":16,"kind":"club-world","stage":1},{"season":17,"kind":"elite","stage":1},{"season":18,"kind":"elite","stage":4},{"season":19,"kind":"elite","stage":1},{"season":20,"kind":"elite","stage":1},{"season":20,"kind":"club-world","stage":0}]},{"country":"SMR","seed":24,"debut":6,"top":15,"podium":14,"titles":[8,9,10,11,12,13,14,15,16,17,18,19,20],"rivals":9,"revived":2,"rivalry":{"name":"FC Santa Mustiola","peak":2,"formed":20,"last":20,"level":1,"revivals":0},"manager":[{"season":6,"kind":"federation","stage":1},{"season":8,"kind":"federation","stage":1},{"season":9,"kind":"elite","stage":1},{"season":10,"kind":"elite","stage":1},{"season":11,"kind":"elite","stage":1},{"season":12,"kind":"elite","stage":1},{"season":13,"kind":"elite","stage":1},{"season":14,"kind":"elite","stage":1},{"season":15,"kind":"elite","stage":1},{"season":16,"kind":"elite","stage":1},{"season":17,"kind":"elite","stage":1},{"season":18,"kind":"elite","stage":1},{"season":19,"kind":"elite","stage":3},{"season":20,"kind":"elite","stage":1},{"season":20,"kind":"club-world","stage":5}]},{"country":"CAN","seed":25,"debut":18,"top":3,"podium":0,"titles":[],"rivals":1,"revived":0,"rivalry":{"name":"Sport Wendover","peak":2,"formed":3,"last":3,"level":0,"revivals":0},"manager":[{"season":16,"kind":"regional","stage":2},{"season":20,"kind":"regional","stage":2}]},{"country":"MAR","seed":26,"debut":null,"top":0,"podium":0,"titles":[],"rivals":2,"revived":0,"rivalry":{"name":"AS Imlil","peak":2,"formed":19,"last":19,"level":0,"revivals":0},"manager":[{"season":18,"kind":"regional","stage":3},{"season":19,"kind":"regional","stage":3},{"season":20,"kind":"regional","stage":1},{"season":20,"kind":"club-world","stage":0}]},{"country":"JPN","seed":27,"debut":15,"top":5,"podium":1,"titles":[],"rivals":1,"revived":0,"rivalry":{"name":"FC Shirakawa","peak":2,"formed":20,"last":20,"level":1,"revivals":0},"manager":[{"season":19,"kind":"regional","stage":3},{"season":20,"kind":"regional","stage":2}]},{"country":"NZL","seed":28,"debut":9,"top":12,"podium":9,"titles":[14,15,16,17,18,19,20],"rivals":7,"revived":0,"rivalry":{"name":"Ahaura AFC","peak":5,"formed":17,"last":20,"level":3,"revivals":0},"manager":[{"season":8,"kind":"regional","stage":2},{"season":10,"kind":"regional","stage":2},{"season":12,"kind":"regional","stage":4},{"season":14,"kind":"regional","stage":5},{"season":14,"kind":"intercontinental","stage":5},{"season":15,"kind":"regional","stage":5},{"season":15,"kind":"intercontinental","stage":5},{"season":16,"kind":"regional","stage":2},{"season":16,"kind":"club-world","stage":3},{"season":17,"kind":"regional","stage":5},{"season":17,"kind":"intercontinental","stage":3},{"season":18,"kind":"regional","stage":5},{"season":18,"kind":"intercontinental","stage":5},{"season":19,"kind":"regional","stage":3},{"season":20,"kind":"regional","stage":3},{"season":20,"kind":"club-world","stage":1}]}],"cups":{"elite":{"EU":{"entries":17280,"quarters":1280,"semis":640,"finals":320,"titles":160,"bands":[148,10,0,2],"field":[4480,4160,4480,4160]},"SA":{"entries":1600,"quarters":1280,"semis":640,"finals":320,"titles":160,"bands":[111,20,18,11],"field":[640,320,320,320]},"NA":{"entries":1600,"quarters":1280,"semis":640,"finals":320,"titles":160,"bands":[131,9,8,12],"field":[640,320,320,320]},"AF":{"entries":1600,"quarters":1280,"semis":640,"finals":320,"titles":160,"bands":[105,24,23,8],"field":[640,320,320,320]},"AS":{"entries":1600,"quarters":1280,"semis":640,"finals":320,"titles":160,"bands":[100,24,21,15],"field":[640,320,320,320]},"OC":{"entries":1600,"quarters":1280,"semis":640,"finals":320,"titles":160,"bands":[151,8,1,0],"field":[640,320,320,320]}},"intercontinental":{"EU":{"entries":160,"quarters":160,"semis":154,"finals":103,"titles":80,"bands":[73,3,2,2],"field":[138,9,11,2]},"SA":{"entries":160,"quarters":160,"semis":138,"finals":55,"titles":33,"bands":[27,2,4,0],"field":[114,11,35,0]},"NA":{"entries":160,"quarters":160,"semis":96,"finals":49,"titles":8,"bands":[1,5,2,0],"field":[34,63,43,20]},"AF":{"entries":160,"quarters":160,"semis":85,"finals":42,"titles":10,"bands":[0,1,9,0],"field":[2,10,119,29]},"AS":{"entries":160,"quarters":160,"semis":121,"finals":58,"titles":22,"bands":[8,11,3,0],"field":[32,67,54,7]},"OC":{"entries":160,"quarters":160,"semis":46,"finals":13,"titles":7,"bands":[0,0,1,6],"field":[0,1,57,102]}},"club-world":{"EU":{"entries":480,"quarters":200,"semis":108,"finals":57,"titles":29,"bands":[27,0,1,1],"field":[242,86,98,54]},"SA":{"entries":240,"quarters":46,"semis":23,"finals":11,"titles":5,"bands":[3,2,0,0],"field":[90,54,70,26]},"NA":{"entries":160,"quarters":18,"semis":4,"finals":0,"titles":0,"bands":[0,0,0,0],"field":[0,112,15,33]},"AF":{"entries":160,"quarters":16,"semis":4,"finals":3,"titles":1,"bands":[0,0,1,0],"field":[0,0,81,79]},"AS":{"entries":160,"quarters":37,"semis":19,"finals":8,"titles":5,"bands":[0,3,2,0],"field":[0,72,55,33]},"OC":{"entries":80,"quarters":3,"semis":2,"finals":1,"titles":0,"bands":[0,0,0,0],"field":[0,0,0,80]}}},"countries":{"ROU":{"name":"România","region":"EU","formed":20,"strong":4,"historic":0,"active":1,"returned":0,"known":152,"defence":22,"runnerUp":12,"rival":1,"moderate":82,"major":33,"promoted":2},"ENG":{"name":"Anglia","region":"EU","formed":18,"strong":1,"historic":0,"active":2,"returned":0,"known":152,"defence":16,"runnerUp":13,"rival":0,"moderate":86,"major":35,"promoted":2},"ESP":{"name":"Spania","region":"EU","formed":23,"strong":5,"historic":0,"active":2,"returned":0,"known":152,"defence":20,"runnerUp":19,"rival":2,"moderate":80,"major":26,"promoted":5},"ITA":{"name":"Italia","region":"EU","formed":27,"strong":2,"historic":0,"active":0,"returned":2,"known":152,"defence":13,"runnerUp":15,"rival":1,"moderate":85,"major":34,"promoted":4},"GER":{"name":"Germania","region":"EU","formed":16,"strong":1,"historic":0,"active":2,"returned":0,"known":152,"defence":15,"runnerUp":16,"rival":1,"moderate":91,"major":27,"promoted":2},"FRA":{"name":"Franța","region":"EU","formed":32,"strong":2,"historic":0,"active":2,"returned":4,"known":152,"defence":22,"runnerUp":16,"rival":0,"moderate":73,"major":38,"promoted":3},"POR":{"name":"Portugalia","region":"EU","formed":36,"strong":5,"historic":0,"active":3,"returned":5,"known":152,"defence":27,"runnerUp":23,"rival":1,"moderate":85,"major":14,"promoted":2},"NED":{"name":"Olanda","region":"EU","formed":26,"strong":3,"historic":0,"active":2,"returned":3,"known":152,"defence":27,"runnerUp":17,"rival":0,"moderate":87,"major":18,"promoted":3},"BEL":{"name":"Belgia","region":"EU","formed":30,"strong":2,"historic":0,"active":3,"returned":3,"known":152,"defence":21,"runnerUp":17,"rival":0,"moderate":90,"major":22,"promoted":2},"TUR":{"name":"Turcia","region":"EU","formed":36,"strong":2,"historic":0,"active":4,"returned":9,"known":152,"defence":21,"runnerUp":21,"rival":4,"moderate":77,"major":27,"promoted":2},"CZE":{"name":"Cehia","region":"EU","formed":33,"strong":9,"historic":0,"active":3,"returned":6,"known":152,"defence":26,"runnerUp":24,"rival":2,"moderate":82,"major":18,"promoted":0},"GRE":{"name":"Grecia","region":"EU","formed":36,"strong":5,"historic":0,"active":1,"returned":5,"known":152,"defence":27,"runnerUp":17,"rival":1,"moderate":84,"major":23,"promoted":0},"POL":{"name":"Polonia","region":"EU","formed":38,"strong":3,"historic":0,"active":2,"returned":1,"known":152,"defence":21,"runnerUp":15,"rival":1,"moderate":82,"major":30,"promoted":3},"DEN":{"name":"Danemarca","region":"EU","formed":36,"strong":8,"historic":0,"active":1,"returned":9,"known":152,"defence":26,"runnerUp":23,"rival":3,"moderate":77,"major":22,"promoted":1},"NOR":{"name":"Norvegia","region":"EU","formed":28,"strong":4,"historic":0,"active":3,"returned":4,"known":152,"defence":28,"runnerUp":20,"rival":3,"moderate":79,"major":22,"promoted":0},"SUI":{"name":"Elveția","region":"EU","formed":42,"strong":4,"historic":0,"active":1,"returned":3,"known":152,"defence":25,"runnerUp":22,"rival":2,"moderate":76,"major":26,"promoted":1},"AUT":{"name":"Austria","region":"EU","formed":41,"strong":3,"historic":0,"active":3,"returned":6,"known":152,"defence":23,"runnerUp":22,"rival":2,"moderate":83,"major":21,"promoted":1},"ISR":{"name":"Israel","region":"EU","formed":38,"strong":6,"historic":0,"active":3,"returned":5,"known":152,"defence":18,"runnerUp":21,"rival":1,"moderate":83,"major":26,"promoted":3},"SCO":{"name":"Scoția","region":"EU","formed":31,"strong":5,"historic":1,"active":2,"returned":3,"known":152,"defence":32,"runnerUp":16,"rival":4,"moderate":81,"major":16,"promoted":3},"CRO":{"name":"Croația","region":"EU","formed":47,"strong":12,"historic":0,"active":3,"returned":11,"known":152,"defence":37,"runnerUp":28,"rival":4,"moderate":72,"major":10,"promoted":1},"CYP":{"name":"Cipru","region":"EU","formed":51,"strong":7,"historic":0,"active":5,"returned":5,"known":152,"defence":38,"runnerUp":22,"rival":2,"moderate":75,"major":15,"promoted":0},"SRB":{"name":"Serbia","region":"EU","formed":48,"strong":10,"historic":1,"active":3,"returned":7,"known":152,"defence":33,"runnerUp":28,"rival":7,"moderate":74,"major":9,"promoted":1},"SWE":{"name":"Suedia","region":"EU","formed":40,"strong":6,"historic":0,"active":2,"returned":7,"known":152,"defence":28,"runnerUp":24,"rival":4,"moderate":79,"major":17,"promoted":0},"HUN":{"name":"Ungaria","region":"EU","formed":32,"strong":4,"historic":0,"active":3,"returned":5,"known":152,"defence":28,"runnerUp":27,"rival":0,"moderate":75,"major":18,"promoted":4},"UKR":{"name":"Ucraina","region":"EU","formed":38,"strong":11,"historic":0,"active":6,"returned":7,"known":152,"defence":36,"runnerUp":22,"rival":4,"moderate":78,"major":11,"promoted":1},"SVN":{"name":"Slovenia","region":"EU","formed":36,"strong":6,"historic":0,"active":4,"returned":2,"known":152,"defence":18,"runnerUp":30,"rival":2,"moderate":82,"major":19,"promoted":1},"AZE":{"name":"Azerbaidjan","region":"EU","formed":36,"strong":10,"historic":0,"active":4,"returned":8,"known":152,"defence":29,"runnerUp":20,"rival":4,"moderate":87,"major":12,"promoted":0},"BUL":{"name":"Bulgaria","region":"EU","formed":51,"strong":10,"historic":1,"active":4,"returned":14,"known":152,"defence":29,"runnerUp":31,"rival":3,"moderate":80,"major":9,"promoted":0},"SVK":{"name":"Slovacia","region":"EU","formed":38,"strong":7,"historic":2,"active":3,"returned":7,"known":152,"defence":27,"runnerUp":15,"rival":1,"moderate":83,"major":25,"promoted":1},"KAZ":{"name":"Kazahstan","region":"EU","formed":31,"strong":5,"historic":0,"active":1,"returned":4,"known":152,"defence":26,"runnerUp":17,"rival":2,"moderate":87,"major":20,"promoted":0},"MDA":{"name":"Republica Moldova","region":"EU","formed":42,"strong":15,"historic":2,"active":3,"returned":11,"known":152,"defence":32,"runnerUp":35,"rival":4,"moderate":69,"major":12,"promoted":0},"ARM":{"name":"Armenia","region":"EU","formed":31,"strong":6,"historic":1,"active":3,"returned":3,"known":152,"defence":28,"runnerUp":18,"rival":3,"moderate":71,"major":31,"promoted":1},"IRL":{"name":"Irlanda","region":"EU","formed":18,"strong":3,"historic":0,"active":2,"returned":2,"known":152,"defence":21,"runnerUp":9,"rival":1,"moderate":95,"major":25,"promoted":1},"BIH":{"name":"Bosnia și Herțegovina","region":"EU","formed":34,"strong":11,"historic":0,"active":3,"returned":2,"known":152,"defence":30,"runnerUp":21,"rival":2,"moderate":80,"major":18,"promoted":1},"LAT":{"name":"Letonia","region":"EU","formed":31,"strong":8,"historic":3,"active":0,"returned":9,"known":152,"defence":22,"runnerUp":27,"rival":6,"moderate":83,"major":12,"promoted":2},"FIN":{"name":"Finlanda","region":"EU","formed":42,"strong":3,"historic":0,"active":3,"returned":2,"known":152,"defence":24,"runnerUp":21,"rival":2,"moderate":76,"major":29,"promoted":0},"FRO":{"name":"Insulele Feroe","region":"EU","formed":38,"strong":9,"historic":3,"active":3,"returned":4,"known":152,"defence":30,"runnerUp":21,"rival":3,"moderate":77,"major":21,"promoted":0},"KOS":{"name":"Kosovo","region":"EU","formed":27,"strong":2,"historic":1,"active":2,"returned":5,"known":152,"defence":29,"runnerUp":20,"rival":1,"moderate":79,"major":21,"promoted":2},"ISL":{"name":"Islanda","region":"EU","formed":31,"strong":4,"historic":1,"active":3,"returned":3,"known":152,"defence":23,"runnerUp":16,"rival":3,"moderate":77,"major":33,"promoted":0},"MKD":{"name":"Macedonia de Nord","region":"EU","formed":31,"strong":3,"historic":0,"active":2,"returned":1,"known":152,"defence":25,"runnerUp":23,"rival":2,"moderate":66,"major":32,"promoted":4},"GEO":{"name":"Georgia","region":"EU","formed":33,"strong":3,"historic":0,"active":2,"returned":3,"known":152,"defence":20,"runnerUp":23,"rival":1,"moderate":84,"major":21,"promoted":3},"BLR":{"name":"Belarus","region":"EU","formed":26,"strong":4,"historic":0,"active":1,"returned":2,"known":152,"defence":22,"runnerUp":19,"rival":3,"moderate":81,"major":25,"promoted":2},"LTU":{"name":"Lituania","region":"EU","formed":33,"strong":5,"historic":0,"active":2,"returned":3,"known":152,"defence":19,"runnerUp":19,"rival":1,"moderate":88,"major":25,"promoted":0},"ALB":{"name":"Albania","region":"EU","formed":29,"strong":7,"historic":0,"active":5,"returned":5,"known":152,"defence":23,"runnerUp":20,"rival":1,"moderate":82,"major":23,"promoted":3},"MLT":{"name":"Malta","region":"EU","formed":34,"strong":4,"historic":0,"active":1,"returned":2,"known":152,"defence":19,"runnerUp":18,"rival":2,"moderate":75,"major":35,"promoted":3},"LUX":{"name":"Luxemburg","region":"EU","formed":25,"strong":4,"historic":1,"active":1,"returned":4,"known":152,"defence":20,"runnerUp":23,"rival":2,"moderate":75,"major":30,"promoted":2},"MNE":{"name":"Muntenegru","region":"EU","formed":26,"strong":2,"historic":0,"active":1,"returned":3,"known":152,"defence":19,"runnerUp":15,"rival":1,"moderate":84,"major":31,"promoted":2},"WAL":{"name":"Țara Galilor","region":"EU","formed":27,"strong":6,"historic":0,"active":1,"returned":1,"known":152,"defence":23,"runnerUp":9,"rival":1,"moderate":91,"major":26,"promoted":2},"EST":{"name":"Estonia","region":"EU","formed":36,"strong":8,"historic":0,"active":1,"returned":9,"known":152,"defence":26,"runnerUp":18,"rival":2,"moderate":93,"major":11,"promoted":2},"NIR":{"name":"Irlanda de Nord","region":"EU","formed":37,"strong":6,"historic":0,"active":2,"returned":6,"known":152,"defence":20,"runnerUp":25,"rival":2,"moderate":79,"major":26,"promoted":0},"GIB":{"name":"Gibraltar","region":"EU","formed":38,"strong":8,"historic":2,"active":5,"returned":6,"known":152,"defence":30,"runnerUp":21,"rival":1,"moderate":80,"major":19,"promoted":1},"AND":{"name":"Andorra","region":"EU","formed":29,"strong":4,"historic":0,"active":1,"returned":3,"known":152,"defence":20,"runnerUp":20,"rival":0,"moderate":89,"major":23,"promoted":0},"SMR":{"name":"San Marino","region":"EU","formed":39,"strong":4,"historic":1,"active":3,"returned":2,"known":152,"defence":36,"runnerUp":19,"rival":2,"moderate":73,"major":17,"promoted":5},"RUS":{"name":"Rusia","region":"EU","formed":32,"strong":4,"historic":1,"active":3,"returned":5,"known":152,"defence":25,"runnerUp":26,"rival":3,"moderate":82,"major":13,"promoted":3},"BRA":{"name":"Brazilia","region":"SA","formed":30,"strong":5,"historic":0,"active":4,"returned":6,"known":152,"defence":24,"runnerUp":16,"rival":1,"moderate":90,"major":20,"promoted":1},"ARG":{"name":"Argentina","region":"SA","formed":30,"strong":8,"historic":1,"active":7,"returned":3,"known":152,"defence":25,"runnerUp":17,"rival":1,"moderate":80,"major":27,"promoted":2},"URU":{"name":"Uruguay","region":"SA","formed":37,"strong":5,"historic":0,"active":5,"returned":8,"known":152,"defence":28,"runnerUp":25,"rival":2,"moderate":78,"major":19,"promoted":0},"COL":{"name":"Columbia","region":"SA","formed":34,"strong":5,"historic":0,"active":3,"returned":4,"known":152,"defence":25,"runnerUp":26,"rival":2,"moderate":80,"major":18,"promoted":1},"CHI":{"name":"Chile","region":"SA","formed":43,"strong":9,"historic":1,"active":3,"returned":6,"known":152,"defence":22,"runnerUp":25,"rival":3,"moderate":85,"major":14,"promoted":3},"MEX":{"name":"Mexic","region":"NA","formed":27,"strong":4,"historic":0,"active":1,"returned":2,"known":152,"defence":27,"runnerUp":12,"rival":3,"moderate":84,"major":24,"promoted":2},"USA":{"name":"SUA","region":"NA","formed":42,"strong":6,"historic":0,"active":3,"returned":4,"known":152,"defence":29,"runnerUp":16,"rival":3,"moderate":88,"major":16,"promoted":0},"CAN":{"name":"Canada","region":"NA","formed":33,"strong":5,"historic":1,"active":5,"returned":7,"known":152,"defence":23,"runnerUp":18,"rival":1,"moderate":86,"major":21,"promoted":3},"CRC":{"name":"Costa Rica","region":"NA","formed":27,"strong":4,"historic":0,"active":1,"returned":4,"known":152,"defence":22,"runnerUp":24,"rival":2,"moderate":77,"major":27,"promoted":0},"HON":{"name":"Honduras","region":"NA","formed":29,"strong":3,"historic":0,"active":1,"returned":2,"known":152,"defence":23,"runnerUp":9,"rival":1,"moderate":91,"major":27,"promoted":1},"MAR":{"name":"Maroc","region":"AF","formed":25,"strong":2,"historic":0,"active":4,"returned":5,"known":152,"defence":23,"runnerUp":19,"rival":0,"moderate":90,"major":20,"promoted":0},"EGY":{"name":"Egipt","region":"AF","formed":27,"strong":5,"historic":0,"active":0,"returned":7,"known":152,"defence":31,"runnerUp":14,"rival":4,"moderate":81,"major":21,"promoted":1},"RSA":{"name":"Africa de Sud","region":"AF","formed":33,"strong":7,"historic":1,"active":0,"returned":6,"known":152,"defence":21,"runnerUp":29,"rival":2,"moderate":80,"major":19,"promoted":1},"NGA":{"name":"Nigeria","region":"AF","formed":29,"strong":6,"historic":0,"active":2,"returned":5,"known":152,"defence":25,"runnerUp":15,"rival":3,"moderate":86,"major":21,"promoted":2},"ALG":{"name":"Algeria","region":"AF","formed":34,"strong":5,"historic":0,"active":3,"returned":4,"known":152,"defence":23,"runnerUp":26,"rival":3,"moderate":79,"major":19,"promoted":2},"JPN":{"name":"Japonia","region":"AS","formed":33,"strong":5,"historic":0,"active":3,"returned":2,"known":152,"defence":37,"runnerUp":16,"rival":2,"moderate":65,"major":27,"promoted":5},"KOR":{"name":"Coreea de Sud","region":"AS","formed":32,"strong":4,"historic":0,"active":5,"returned":7,"known":152,"defence":23,"runnerUp":26,"rival":2,"moderate":77,"major":20,"promoted":4},"CHN":{"name":"China","region":"AS","formed":29,"strong":3,"historic":1,"active":2,"returned":3,"known":152,"defence":37,"runnerUp":17,"rival":1,"moderate":76,"major":20,"promoted":1},"KSA":{"name":"Arabia Saudită","region":"AS","formed":31,"strong":7,"historic":0,"active":1,"returned":4,"known":152,"defence":24,"runnerUp":22,"rival":2,"moderate":87,"major":17,"promoted":0},"IRN":{"name":"Iran","region":"AS","formed":28,"strong":4,"historic":0,"active":1,"returned":1,"known":152,"defence":28,"runnerUp":20,"rival":2,"moderate":76,"major":22,"promoted":4},"AUS":{"name":"Australia","region":"OC","formed":34,"strong":6,"historic":0,"active":2,"returned":6,"known":152,"defence":22,"runnerUp":21,"rival":0,"moderate":82,"major":25,"promoted":2},"NZL":{"name":"Noua Zeelandă","region":"OC","formed":36,"strong":13,"historic":0,"active":4,"returned":4,"known":152,"defence":29,"runnerUp":22,"rival":1,"moderate":70,"major":28,"promoted":2},"FIJ":{"name":"Fiji","region":"OC","formed":28,"strong":2,"historic":0,"active":1,"returned":1,"known":152,"defence":24,"runnerUp":13,"rival":4,"moderate":77,"major":33,"promoted":1},"SOL":{"name":"Insulele Solomon","region":"OC","formed":18,"strong":5,"historic":0,"active":3,"returned":3,"known":152,"defence":21,"runnerUp":22,"rival":0,"moderate":76,"major":28,"promoted":5},"PNG":{"name":"Papua Noua Guinee","region":"OC","formed":17,"strong":0,"historic":0,"active":2,"returned":0,"known":152,"defence":12,"runnerUp":17,"rival":0,"moderate":89,"major":30,"promoted":4}}}</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el('results').textContent);
+const names={EU:'Europa',SA:'America de Sud',NA:'America de Nord și Centrală',AF:'Africa',AS:'Asia',OC:'Oceania'};
+const fmt=n=>n.toLocaleString('ro-RO');
+const pct=(n,total)=>total?(100*n/total).toFixed(1).replace('.',',')+'%':'—';
+const sum=(items,key)=>items.reduce((a,x)=>a+x[key],0);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const cards=items=>'<div class="cards">'+items.map(([a,b])=>'<div class="card"><span>'+a+'</span><strong>'+b+'</strong></div>').join('')+'</div>';
+function table(labels,rows){
+ return '<table><thead><tr>'+labels.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([k,...values])=>'<tr><th scope="row">'+k+'</th>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function chart(rows,total){
+ if(!total)return '<p class="panel">Niciun trofeu câștigat în selecția curentă.</p>';
+ const target=rows.some(r=>r[2]!=null);
+ return '<div class="chart">'+rows.map(([label,n,ref])=>'<div class="metric"><b>'+label+'</b><div class="track" aria-hidden="true"><i style="width:'+100*n/total+'%"></i>'+(ref==null?'':'<em style="left:'+ref+'%"></em>')+'</div><span>'+fmt(n)+' · '+pct(n,total)+'</span></div>').join('')+'</div>'+(target?'<div class="legend"><b>Observat</b><b>Reper din plan</b></div>':'');
+}
+function league(){
+ const k=el('country').value,all=k==='all',r=all?Object.values(data.countries).reduce((a,c)=>{
+  for(const key of Object.keys(c))if(typeof c[key]==='number')a[key]=(a[key]||0)+c[key];return a;
+ },{}):data.countries[k];
+ el('leagueNotes').textContent=fmt(r.known)+' titluri cu un clasament anterior. Reperul pentru fiecare categorie de surprize apare în grafic.';
+ el('domestic').innerHTML=chart([['Titlu apărat',r.defence],['Fosta vicecampioană',r.runnerUp],['Rivală consacrată',r.rival],['Locurile 3–10 · 10%',r.moderate,10],['Locurile 11–20 · 5%',r.major,5],['Nou-promovată',r.promoted]],r.known)+
+ '<div class="panel"><strong>'+pct(r.moderate+r.major,r.known)+'</strong> dintre titluri au revenit unor campioane surpriză. În plan, cele două categorii însumează 15%.</div>';
+ el('comparison').hidden=!all;
+ if(all)el('defences').innerHTML=table(['Situație','Apărări','Pondere'],[
+  ['Manager în D1',data.active],['Manager în D2–D5',data.lower],['În alte cariere',data.control]
+ ].map(([label,s])=>[label,fmt(s.defence)+' / '+fmt(s.known),pct(s.defence,s.known)]));
+ el('rivals').innerHTML=cards([['Dueluri formate',fmt(r.formed)],['Cel puțin 3 sezoane',fmt(r.strong)],['Cel puțin 5 sezoane',fmt(r.historic)]])+
+ '<p>'+fmt(r.active)+' active la final · '+fmt(r.returned)+' reluate după o pauză</p>';
+}
+function cups(){
+ const k=el('kind').value,reg=el('region').value,all=reg==='all',values=data.cups[k];
+ const rows=all?Object.values(values):[values[reg]],total=sum(rows,'titles');
+ const refs=k==='elite'?[65,25,8,2]:k==='club-world'?[70,23,6,1]:[];
+ const bands=['Favorite','Pretendente','Surprize moderate','Surprize majore'].map((name,i)=>{
+  const ref=all?refs[i]:null;return [name+(ref?' · '+ref+'%':''),rows.reduce((n,r)=>n+r.bands[i],0),ref];
+ });
+ el('trophies').innerHTML=cards([['Participări',fmt(sum(rows,'entries'))],['Finaliste',fmt(sum(rows,'finals'))],['Trofee',fmt(total)]])+chart(bands,total)+
+ '<p class="hint">'+(all?k==='elite'?'Liga de Elită din Europa și cele cinci cupe regionale.':k==='club-world'?'Turneu cu 32 de participante, la fiecare patru sezoane.':'Cele șase campioane continentale se întâlnesc anual.':'Graficul include doar trofeele câștigate de cluburile continentului ales.')+'</p>';
+ el('stages').innerHTML=table(['Continent','Intrări','Semif.','Finale','Titluri'],Object.entries(values).filter(([r])=>all||r===reg).map(([r,v])=>[names[r],fmt(v.entries),fmt(v.semis),fmt(v.finals),fmt(v.titles)]));
+}
+function career(){
+ const r=data.careers.find(t=>t.country===el('start').value);
+ const events=r.manager;
+ const appearances=events.filter(e=>!['club-world','intercontinental'].includes(e.kind));
+ const first=appearances[0],rival=r.rivalry;
+ const rows=[['Debut în D1',r.debut],['Primul titlu național',r.titles[0]],['Prima cupă continentală',first?.season],
+ ['Prima semifinală continentală',appearances.find(e=>e.stage>=3)?.season],
+ ['Primul titlu continental principal',appearances.find(e=>e.stage===5&&['elite','regional'].includes(e.kind))?.season],
+ ['Primul Mondial al Cluburilor',events.find(e=>e.kind==='club-world')?.season],
+ ['Primul titlu mondial',events.find(e=>e.kind==='club-world'&&e.stage===5)?.season]];
+ el('journey').innerHTML=cards([['Sezoane în D1',r.top],['Podiumuri',r.podium],['Titluri în D1',r.titles.length]])+
+ table(['Reper','Sezon'],rows.map(([l,s])=>[l,s?'S'+s:'—']))+
+ '<p class="hint">Linia indică un reper neatins în cele '+data.seasons+' de sezoane. Poți juca în cupe și înainte de prima promovare în D1.</p>';
+ el('personal').innerHTML='<p>'+r.rivals+' rivalități formate în campionat sau cupe. Dintre ele, '+r.revived+' au revenit după o pauză.</p>'+
+ (rival?'<div class="panel"><strong>'+esc(rival.name)+'</strong> · rivalitate formată în S'+rival.formed+'. Ultimul episod în S'+rival.last+'. Cea mai lungă serie comună a durat '+rival.peak+' sezoane.</div>':'');
+}
+el('sample').textContent=Object.keys(data.countries).length+' de țări · '+data.careers.length+' cariere · '+data.seasons+' de sezoane fiecare';
+el('country').add(new Option('Toate țările','all'));
+for(const [id,v] of Object.entries(data.countries).sort((a,b)=>a[1].name.localeCompare(b[1].name,'ro')))el('country').add(new Option(v.name,id));
+el('region').add(new Option('Toate continentele','all'));
+for(const [id,name] of Object.entries(names))el('region').add(new Option(name,id));
+for(const c of data.careers)el('start').add(new Option(data.countries[c.country].name,c.country));
+el('country').onchange=league;el('region').onchange=el('kind').onchange=cups;el('start').onchange=career;
+const buttons=Array.from(document.querySelectorAll('.tabs button'));
+buttons.forEach(b=>b.onclick=()=>buttons.forEach(t=>{t.setAttribute('aria-pressed',String(t===b));el(t.getAttribute('aria-controls')).hidden=t!==b}));
+league();cups();career();
+</script>
+</body>
+</html>
