@@ -87,7 +87,8 @@ export function simulate({country,seed,mode,seasons,annual=true},onSeason){
   const play=annual?annualEngine():C.commandCurrent;
   let s=C.createCurrent({country,seed,name:'BAL QA',manager:'QA',color:'#15803d',inauguralWorldVersion:1,
     nationalBlockVersion:5,globalCapitalVersion:1,globalEconomyVersion:1,clubAppealVersion:1,tacticDepthVersion:1,
-    balanceCD:1,tacticalContextVersion:1,tacticalShapeVersion:1,...(process.env.EVO_01==='1'?{backgroundD1Version:1}:{}),rpgVersion:1,pyramidVersion:1,leagueStrengthVersion:1,
+    balanceCD:1,tacticalContextVersion:1,tacticalShapeVersion:1,rpgVersion:1,pyramidVersion:1,leagueStrengthVersion:1,
+    ...(process.env.EVO_01B==='1'?{backgroundD1Version:1,rivalIntakeVersion:1}:process.env.EVO_01==='1'?{backgroundD1Version:1}:{}),
     recruitmentVersion:1,retentionVersion:1,starterTalksVersion:1,promotionPlanVersion:1,academyPathVersion:1});
   const start=createHash('sha256').update(C.pack(s)).digest('hex'),rows=[];
   for(let season=1;season<=seasons;season++){

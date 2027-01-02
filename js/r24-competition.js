@@ -17,9 +17,33 @@ const worldActive=(s,year=season(s))=>!!s.worldAdvanced&&year>=s.worldAdvanced.o
 const worldBoundary=s=>s.basicEdition===1&&!!s.competitionBasic&&!s.worldAdvanced&&s.phase==='ready'&&s.round===0&&!s.world?.current;
 function enableWorld(s){if(!worldBoundary(s))throw Error('worldBoundary');s.worldAdvanced={version:1,openingSeason:season(s),seasons:[]};}
 const initialMembership=c=>c.divisions.map(d=>({tier:d.tier,ids:d.clubs.map(t=>t.id)}));
-function movementCount(ds,i){return Math.min(2,Math.floor(ds[i].ids.length/3),Math.floor(ds[i+1].ids.length/3));}
+const movementPlaces=(a,b)=>Math.min(2,Math.floor(a/3),Math.floor(b/3));
+function movementCount(ds,i){return movementPlaces(ds[i].ids.length,ds[i+1].ids.length);}
 function move(ds,rows){if(ds.length===1)return ds;const destinations=new Map();for(let i=0;i<ds.length-1;i++){const k=movementCount(ds,i);if(!k)continue;for(const r of rows[i].slice(-k))destinations.set(r[0],ds[i+1].tier);for(const r of rows[i+1].slice(0,k))destinations.set(r[0],ds[i].tier);}const next=ds.map(d=>({tier:d.tier,ids:[]})),byTier=new Map(next.map(d=>[d.tier,d]));for(const d of ds)for(const id of d.ids)byTier.get(destinations.get(id)||d.tier).ids.push(id);return next;}
 function worldMembership(s,c,year=season(s)){let ds=initialMembership(c);if(!worldActive(s,year))return ds;const opening=s.worldAdvanced.openingSeason,offset=opening-s.competitionBasic.openingSeason;for(let i=0;i<year-opening;i++){const a=s.competitionBasic.seasons[offset+i],b=s.worldAdvanced.seasons[i];if(!a||!b)throw Error('worldState');ds=move(ds,[a.foreign[c.code],...(b.lower[c.code]||[])]);}return ds;}
+// EVO-01b · The D1 entry list for a new season follows from only the
+// preceding D1 and D2 tables. Avoid replaying an entire pyramid per recruit.
+function foreignD1Intakes(s,c,id,through){
+ const top=c.divisions[0],places=movementPlaces(top.clubs.length,c.divisions[1]?.clubs.length??0);
+ const founder=top.clubs.some(t=>t.id===id);
+ let history='';
+ for(let year=2;year<=through;year++){
+  if(!worldActive(s,year)||year<=s.worldAdvanced.openingSeason){
+   history+=founder?'1':'0';
+   continue;
+  }
+  const i=year-1;
+  const first=s.competitionBasic.seasons[i-s.competitionBasic.openingSeason]?.foreign[c.code];
+  const second=s.worldAdvanced.seasons[i-s.worldAdvanced.openingSeason]?.lower[c.code]?.[0];
+  if(!first||!second)throw Error('worldState');
+  const rank=first.findIndex(r=>r[0]===id);
+  const stayed=rank>=0&&rank<first.length-places;
+  let promoted=false;
+  for(let j=0;!stayed&&j<places;j++)if(second[j]?.[0]===id)promoted=true;
+  history+=stayed||promoted?'1':'0';
+ }
+ return history;
+}
 function foreignClubs(s,c,tier=1,year=season(s)){const ds=worldMembership(s,c,year),d=ds.find(x=>x.tier===tier);if(!d)return [];const all=new Map(c.divisions.flatMap(x=>x.clubs.map(t=>[t.id,t])));return d.ids.map(id=>all.get(id));}
 // Ephemeral lookup for one chronological history validation. No cache survives a state or validation.
 function foreignLookup(s){const cursors=new Map();return (c,tier,year)=>{let v=cursors.get(c.code);if(!v||year<v.year){v={year,ds:worldMembership(s,c,year),all:v?.all||new Map(c.divisions.flatMap(x=>x.clubs.map(t=>[t.id,t])))};cursors.set(c.code,v);}else if(year>v.year){if(worldActive(s,year)){const opening=s.worldAdvanced.openingSeason,offset=opening-s.competitionBasic.openingSeason;for(let i=Math.max(v.year,opening)-opening;i<year-opening;i++){const a=s.competitionBasic.seasons[offset+i],b=s.worldAdvanced.seasons[i];if(!a||!b)throw Error('worldState');v.ds=move(v.ds,[a.foreign[c.code],...(b.lower[c.code]||[])]);}}v.year=year;}const d=v.ds.find(x=>x.tier===tier);return d?d.ids.map(id=>v.all.get(id)):[];};}
@@ -58,5 +82,5 @@ function validate(s){if(s.competitionBasic===undefined){if(s.worldAdvanced!==und
  }
 }
 function view(s,divisions){return enabled(s)?{openingSeason:s.competitionBasic.openingSeason,divisions:divisions.map(d=>({tier:d.tier,ids:d.ids.slice()})),seasons:s.competitionBasic.seasons.map(y=>({season:y.season,divisions:JSON.parse(JSON.stringify(y.divisions))}))}:null;}
-return Object.freeze({VERSION,enabled,boundary,enable,record,archivedTable,validate,view,worldActive,worldBoundary,enableWorld,worldMembership,foreignClubs,foreignLookup,worldSummary});
+return Object.freeze({VERSION,enabled,boundary,enable,record,archivedTable,validate,view,worldActive,worldBoundary,enableWorld,worldMembership,foreignD1Intakes,foreignClubs,foreignLookup,worldSummary});
 });

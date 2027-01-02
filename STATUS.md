@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## EVO-01b · Test · Generațiile rivalelor
+
+Versiunea `r25.10.36-evo01b` schimbă recrutarea în D1 pentru carierele noi. [Rezultate și limite](docs/evo-01b.md). În 624 de campionate străine au scăzut seriile de zece titluri, de la 61 la 40 de campionate. Menținerea după promovare a scăzut de la 52,6% la 42,0% și cere o nouă verificare înainte de producție. Urmează [EVO-02](docs/mfw-rpg-roadmap.md#evoluția-mfw).
+
 ## EVO-01 · Test · D1 în fundal
 
 [Comparația EVO-01](docs/evo-01.md) folosește un eșantion separat de 6.840 de meciuri. Lansarea de Test este `r25.10.36-evo01`. Pe Test, 61 din 624 de campionate străine au produs cel puțin zece titluri consecutive pentru același club. De verificat schimbul de generații înainte de producție. Urmează [EVO-02](docs/mfw-rpg-roadmap.md#evoluția-mfw). Verificarea Drive pe două dispozitive fizice rămâne deschisă.

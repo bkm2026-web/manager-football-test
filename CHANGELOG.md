@@ -1,3 +1,9 @@
+## EVO-01b · Test · Generațiile rivalelor
+
+Din sezonul 2 al carierelor noi, valoarea jucătorilor care intră la cluburile rivale din D1 depinde de club, de nivelul ligii și de generația de recrutare. În ligile străine D1, cluburile pot înlocui anual un veteran în plus față de retrageri. Formula scorurilor și regulile carierelor existente rămân aceleași.
+
+[Detalii și măsurători](docs/evo-01b.md) · `r25.10.36-evo01b`
+
 ## EVO-01 · Test · D1 și finalul de sezon
 
 În carierele noi, diferența dintre echipe influențează mai mult scorurile din D1 simulată în fundal. Rezultatele pot schimba calificările. Meciurile managerului și regulile cupelor își păstrează mecanismele. Carierele existente păstrează simularea anterioară.

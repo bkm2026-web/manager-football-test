@@ -1,3 +1,7 @@
+## EVO-01b · Test · Generațiile rivalelor
+
+[Reproducere și limite](docs/evo-01b.md). Pentru comparația pe 20 de sezoane folosește `EVO_01=1` și `EVO_01B=1` în directoare separate. Marcajul `rivalIntakeVersion: 1` se pune la fondare. Importul și repornirea păstrează regulile slotului. Proiecțiile străine depind de istoricul participărilor în D1. Verifică și arhivele când schimbi regulile de promovare.
+
 ## EVO-01 · Test · Lume și progres
 
 [Reproducere și limite](docs/evo-01.md). Rulează `npm run bal:evo01` și compară aceleași opt starturi BAL-21 cu și fără `EVO_01=1`. Fondarea din interfață activează `backgroundD1Version: 1`. La repornire păstrează profilul slotului. Nu adăuga marcajul la import. Înainte de DEV-09 urmează [EVO-02–08](docs/mfw-rpg-roadmap.md#evoluția-mfw).

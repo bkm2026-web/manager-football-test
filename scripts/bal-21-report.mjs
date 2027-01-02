@@ -217,10 +217,11 @@ export function reportFrom(folder,sample=starts){
   let model;
   for(const start of sample){
     const data=JSON.parse(gunzipSync(readFileSync(join(folder,start.country+'.json.gz'))));
-    const version=data.archive.backgroundD1Version??0;
+    const version=data.archive.rivalIntakeVersion===1?2:data.archive.backgroundD1Version??0;
     model??=version;
-    assert.equal(version,model,'Nu combina arhive BAL-21 și EVO-01 în același raport.');
-    if(version)result.backgroundD1Version=version;
+    assert.equal(version,model,'Nu combina arhive BAL-21, EVO-01 și EVO-01b în același raport.');
+    if(version)result.backgroundD1Version=data.archive.backgroundD1Version;
+    if(version===2)result.rivalIntakeVersion=1;
     assert.equal(data.country,start.country);
     assert.equal(data.seed,start.seed);
     analyze(data,result);

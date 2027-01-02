@@ -5,6 +5,8 @@ import {C,M,newCareer,nextAction} from '../scripts/bal-lib.mjs';
 import Slots from '../js/r23-slots.js';
 
 const fresh=newCareer(42),legacy={...fresh};
+// EVO-01b also requires the D1 model. Keep the pre-EVO control coherent.
+delete legacy.rivalIntakeVersion;
 delete legacy.backgroundD1Version;
 const league=(s,country,tier,round=38)=>C.competitionWorldLeague(
  round===38?{...s,phase:'complete'}:{...s,round},country,1,tier);

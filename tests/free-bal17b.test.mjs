@@ -62,6 +62,8 @@ test('BAL-17b · prima promovare schimbă doar recrutarea viitoare a cluburilor 
   if(action.type==='season')break;
   s=play(s,action);
  }
+ // EVO-01b depends on BAL-17b. Isolate promotion recruitment in both profiles.
+ delete s.rivalIntakeVersion;
  const old={...s};delete old.academyPathVersion;
  const next=play(s,{type:'season'}),control=play(old,{type:'season'});
  C.validate(next);C.validate(control);

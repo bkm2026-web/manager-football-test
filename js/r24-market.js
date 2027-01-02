@@ -288,6 +288,17 @@ function internationalRng(s,...parts){return {rng:parseInt(checksum(JSON.stringi
 function checksum(text){let n=2166136261;for(let i=0;i<text.length;i++)n=Math.imul(n^text.charCodeAt(i),16777619);return (n>>>0).toString(16).padStart(8,'0');}
 // MGMT-17. Replay both journals in sporting order. AI settles before the
 // manager enters the desk on the same day. Never mutate the cached roster.
+// EVO-01b · Incoming players only. The local talent pool varies by club
+// and four-season cohort, independently of scores, trophies and match RNG.
+function d1Intake(s,t,c,year){
+ const clubs=c.divisions[0].clubs;
+ const mean=clubs.reduce((sum,club)=>sum+club.rating,0)/clubs.length;
+ const block=Math.floor((year-2)/4);
+ const rng=internationalRng(s,c.code,t.id,block,'cohort');
+ const variation=Math.floor(M.rand(rng)*15)-7;
+ const rating=Math.round(.35*t.rating+.65*mean)+variation;
+ return {id:t.id,rating:M.clamp(rating,15,95)};
+}
 const projections=new Map(), projectionLimit=256;
 function projectedRoster(s,t,c,yearEnd=s.journey?.season||1,retain=true){
  const moves=(state(s)?.deals||[]).filter(d=>d.abroad&&d.clubId===t.id);
@@ -302,16 +313,22 @@ function projectedRoster(s,t,c,yearEnd=s.journey?.season||1,retain=true){
  }
  moves.sort((a,b)=>a.day-b.day||Number(!!b.ai)-Number(!!a.ai));
  const upgrades=(state(s)?.campusEvents||[]).filter(e=>e.club===t.id&&e.target==='academy'&&yearOf(e.day)<yearEnd);
- const key=JSON.stringify([s.seed,c.code,t.id,t.rating,yearEnd,moves,upgrades]);
+ let intakes='';
+ if(s.rivalIntakeVersion===1&&c.code!==s.country&&yearEnd>1){
+  const D=typeof module!=='undefined'&&module.exports?require('./r24-competition.js'):globalThis.MFWCompetition;
+  intakes=D.foreignD1Intakes(s,c,t.id,yearEnd);
+ }
+ const key=JSON.stringify([s.seed,c.code,t.id,t.rating,yearEnd,moves,upgrades,intakes]);
  if(key&&projections.has(key))return projections.get(key).map(p=>({...p}));
  const first=internationalRng(s,c.code,t.id,'initial');let players=roster(first,t,c);
  for(let year=1;year<=yearEnd;year++){
   if(year>1){
   const rng=internationalRng(s,c.code,t.id,year,'development');
   const youthBonus=Math.floor(((upgrades.findLast(e=>yearOf(e.day)<year)?.to??1)-1)/2);
-  const recruits=roster(rng,t,c);const retiring=players.map(p=>p.age>=36);
-  // One sporting renewal at most every third season, in addition to natural retirements.
-  const weakest=year%3===0?players.map((p,i)=>({p,i})).filter(({p,i})=>p.age>=29&&!retiring[i]).sort((a,b)=>M.quality(a.p)-M.quality(b.p)||a.i-b.i)[0]?.i:-1;
+  const top=intakes[year-2]==='1';
+  const recruits=roster(rng,top?d1Intake(s,t,c,year):t,c);const retiring=players.map(p=>p.age>=36);
+  // Review at most one veteran every year in D1, every third year elsewhere.
+  const weakest=top||year%3===0?players.map((p,i)=>({p,i})).filter(({p,i})=>p.age>=29&&!retiring[i]).sort((a,b)=>M.quality(a.p)-M.quality(b.p)||a.i-b.i)[0]?.i:-1;
   players=players.map((p,i)=>{if(retiring[i]||i===weakest){const q={...recruits[i%recruits.length],role:p.role};q.id=t.id+':intl:'+year+':'+i;q.age=retiring[i]?17+Math.floor(M.rand(rng)*4):21+Math.floor(M.rand(rng)*7);for(const k of ATTR)q[k]=M.clamp(q[k]+(retiring[i]?-4:1),15,95);return q;}
    const age=p.age+1,step=age<=23?1+youthBonus:age>=33?-2:age>=30?-1:0;const q={...p,age};for(const k of ATTR)q[k]=M.clamp(q[k]+step,15,95);resetPlayer(q);return q;});
  }
@@ -1705,5 +1722,5 @@ function validate(s,pids){if(!state(s))return;const x=state(s),now=season(s),day
  }
 }
 const windowStatus=s=>({window:windowAt(s),open:open(s)});
-return Object.freeze({VERSION,starterTargets,aiClubIdentity,clubVenueName,clubAppeal,hostAccount,billHosts,syncHostBooks,appointmentCampus,investCampus,appointmentMarket,appointmentCommand,roster,resetPlayer,internationalRng,projectedRoster,foreignFunds,globalOpeningCapital,enableWorldEvolution,validateWorldEvolution,evolutionBoundary,enableEvolution,evolutionCommand,acceptStandardOffer,confirmEvolution,advanceEvolution,validateEvolution,unifiedBoundary,enableUnifiedAccounts,scoutBoundary,scoutCommand,validateScouting,scouting,negotiationBoundary,enableNegotiation,feeChoices,wageChoices,feeAt,windowStatus,canExpand,enableAccounts,advanceAccounts,aiPayroll,aiBudgets,smartMarket,coreAI,accountView,syncContracts,boundary,enable,rosterBoundary,enableRoster,termsBoundary,enableTerms,sizeAt,rolloverVacancies,rosterOk,aiWindow,command,view,validate,returnLoans,ageFree,newSeason,releaseExpired,departures,registeredFor,registrationLookup,activeLoan:borrowed,value,salePrice,loanFee,saleListed,saleListable,listReserve,reserveCandidates,clearAssistantListing});
+return Object.freeze({VERSION,starterTargets,aiClubIdentity,clubVenueName,clubAppeal,hostAccount,billHosts,syncHostBooks,appointmentCampus,investCampus,appointmentMarket,appointmentCommand,d1Intake,roster,resetPlayer,internationalRng,projectedRoster,foreignFunds,globalOpeningCapital,enableWorldEvolution,validateWorldEvolution,evolutionBoundary,enableEvolution,evolutionCommand,acceptStandardOffer,confirmEvolution,advanceEvolution,validateEvolution,unifiedBoundary,enableUnifiedAccounts,scoutBoundary,scoutCommand,validateScouting,scouting,negotiationBoundary,enableNegotiation,feeChoices,wageChoices,feeAt,windowStatus,canExpand,enableAccounts,advanceAccounts,aiPayroll,aiBudgets,smartMarket,coreAI,accountView,syncContracts,boundary,enable,rosterBoundary,enableRoster,termsBoundary,enableTerms,sizeAt,rolloverVacancies,rosterOk,aiWindow,command,view,validate,returnLoans,ageFree,newSeason,releaseExpired,departures,registeredFor,registrationLookup,activeLoan:borrowed,value,salePrice,loanFee,saleListed,saleListable,listReserve,reserveCandidates,clearAssistantListing});
 });

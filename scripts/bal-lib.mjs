@@ -15,7 +15,7 @@ export const newCareer = (seed, country = 'ROU', recruitment = process.env.BAL_P
   globalCapitalVersion: 1, globalEconomyVersion: 1, inauguralWorldVersion: 1, nationalBlockVersion: 5,
   // Same rule set as a career founded from the interface; BAL_LEGACY=1 measures the pre-BAL engine.
   ...(process.env.BAL_LEGACY === '1' ? {} : {pyramidVersion: 1, ...(strength ? {leagueStrengthVersion: 1} : {}), ...(academyPath ? {academyPathVersion: 1} : {}), ...(recruitment ? {recruitmentVersion: 1, ...(retention ? {retentionVersion: 1, ...(process.env.BAL_11 === '1' ? {} : {starterTalksVersion: 1}), ...(promotion ? {promotionPlanVersion: 1} : {})} : {})} : {}), clubAppealVersion: 1, tacticDepthVersion: 1, balanceCD: 1, tacticalContextVersion: 1,
-    ...(academyPath && process.env.BAL_17B !== '1' ? {tacticalShapeVersion: 1, ...(process.env.BAL_19 === '1' ? {} : {backgroundD1Version: 1})} : {})})});
+    ...(academyPath && process.env.BAL_17B !== '1' ? {tacticalShapeVersion: 1, ...(process.env.BAL_19 === '1' ? {} : {backgroundD1Version: 1, ...(process.env.EVO_01 === '1' ? {} : {rivalIntakeVersion: 1})})} : {})})});
 
 // Average quality of a team's best eleven: the same yardstick the balance simulation used.
 export const power = t => {

@@ -1133,7 +1133,14 @@ function academyRecruitment(s,id=USER){
 }
 function academySource(s,t){
  if(s.academyPathVersion!==1)return t;
- const extra=academyRecruitment(s,t.id)?.boost;
+ const recruitment=academyRecruitment(s,t.id);
+ const extra=recruitment?.boost;
+ if(s.rivalIntakeVersion===1&&seasonNumber(s)>1&&t.id!==USER&&recruitment?.tier===1){
+  const intake=T.d1Intake(s,t,countryFor(s),seasonNumber(s));
+  // Retain the existing recruitment floor earned through promotion.
+  if(extra)intake.rating=Math.max(intake.rating,t.rating+extra);
+  return intake;
+ }
  return extra?{id:t.id,rating:t.rating+extra}:t;
 }
 function academyFill(s){const a=s.academy,level=s.clubBasic.levels.academy,source=academySource(s,user(s));while(a.players.length<(s.academyEvolution?YOUTH_SIZE:ACADEMY_SIZE)){const serial=++a.serial,role=s.academyEvolution?youthRole(a.players):M.roles.slice().sort((x,y)=>a.players.filter(v=>v.player.role===x).length-a.players.filter(v=>v.player.role===y).length||M.roles.indexOf(x)-M.roles.indexOf(y))[0];const rng={rng:parseInt(checksum(`${s.seed}:r25.2:academy:${serial}`),16)||1};const player=roster(rng,source,countryFor(s)).find(p=>p.role===role);player.id=`${USER}:a${serial}`;player.age=17;for(const k of attributes)player[k]=M.clamp(player[k]-6+(level-1)*2,15,95);const potential=Math.min(95,M.quality(player)+10+Math.floor(M.rand(rng)*9)+(level-1)*2);a.players.push({player,potential,joinedSeason:seasonNumber(s),intakeLevel:level,...(s.academyEvolution?{youth:youthProfile()}: {})});}}
@@ -3114,6 +3121,7 @@ function prepareCurrent(input,bumpRevision=true){
  if(prepared!==input&&bumpRevision){prepared.rev=input.rev+1;validate(prepared);}return prepared;
 }
 function createCurrent(options){
+ if(options.rivalIntakeVersion!==undefined&&(options.rivalIntakeVersion!==1||options.backgroundD1Version!==1||options.academyPathVersion!==1))throw Error('rivalIntakeVersion');
  if(options.backgroundD1Version!==undefined&&(options.backgroundD1Version!==1||options.tacticalShapeVersion!==1||options.leagueStrengthVersion!==1||options.inauguralWorldVersion!==1))throw Error('backgroundD1Version');
  if(options.academyPathVersion!==undefined&&(options.academyPathVersion!==1||options.leagueStrengthVersion!==1||options.recruitmentVersion!==1))throw Error('academyPathVersion');
  if(options.starterTalksVersion!==undefined&&(options.starterTalksVersion!==1||options.retentionVersion!==1))throw Error('starterTalksVersion');
@@ -3142,6 +3150,7 @@ function createCurrent(options){
   if(options.tacticalShapeVersion!==undefined){if(options.tacticalShapeVersion!==1||s.tacticalContextVersion!==1)throw Error('tacticalShapeVersion');s.tacticalShapeVersion=1;}
   if(options.balanceCD!==undefined){if(options.balanceCD!==1||s.tacticDepthVersion!==1)throw Error('balanceCD');s.balanceCD=1;}
   if(options.backgroundD1Version===1)s.backgroundD1Version=1;
+  if(options.rivalIntakeVersion===1)s.rivalIntakeVersion=1;
   if(options.rpgVersion!==undefined){if(options.rpgVersion!==1)throw Error('rpgVersion');s.rpgVersion=1;}
   if(options.nationalBlockVersion!==undefined){if(![1,2,3,4,5].includes(options.nationalBlockVersion))throw Error('nationalBlockVersion');s.nationalBlockFromSeason=1;if(options.nationalBlockVersion>=2)s.nationalInterleaveFromSeason=1;if(options.nationalBlockVersion>=3)s.continentalInterleaveFromSeason=1;if(options.nationalBlockVersion>=4)s.continentalAIFromSeason=1;if(options.nationalBlockVersion===5)s.followOnFromSeason=1;}
   validate(s);
@@ -3324,6 +3333,7 @@ function validateState(s){
  if(s?.recruitmentVersion!==undefined&&(s.recruitmentVersion!==1||s.pyramidVersion!==1||
     s.inauguralWorldVersion!==1||s.followOnFromSeason!==1||s.globalEconomyVersion!==1))bad();
  if(s?.pyramidVersion!==undefined&&(s.pyramidVersion!==1||s.basicEdition!==1||!s.journey))bad();
+ if(s?.rivalIntakeVersion!==undefined&&(s.rivalIntakeVersion!==1||s.backgroundD1Version!==1||s.academyPathVersion!==1))bad();
  if(s?.backgroundD1Version!==undefined&&(s.backgroundD1Version!==1||s.tacticalShapeVersion!==1||s.leagueStrengthVersion!==1||s.inauguralWorldVersion!==1))bad();
  if(s?.tacticalShapeVersion!==undefined&&(s.tacticalShapeVersion!==1||s.tacticalContextVersion!==1))bad();
  if(s?.tacticalContextVersion!==undefined&&(s.tacticalContextVersion!==1||s.balanceCD!==1||s.unifiedMatchVersion!==1))bad();

@@ -4,10 +4,12 @@ import assert from 'node:assert/strict';
 import {gunzipSync} from 'node:zlib';
 import {join} from 'node:path';
 import D from '../js/r24-competition.js';
+import Catalog from '../js/r23-catalog.js';
 
 const [before,after,output]=process.argv.slice(2);
 const [a,b]=[before,after].map(path=>JSON.parse(readFileSync(path,'utf8')));
-assert.equal(a.backgroundD1Version,undefined);
+assert.equal(a.backgroundD1Version,b.rivalIntakeVersion===1?1:undefined);
+assert.equal(a.rivalIntakeVersion,undefined);
 assert.equal(b.backgroundD1Version,1);
 const sample=d=>d.careers.map(({country,seed})=>[country,seed]);
 assert.deepEqual(sample(a),sample(b));
@@ -37,19 +39,40 @@ writeFileSync(output,rows.map(r=>r.join(',')).join('\n')+'\n');
 
 // Optional check of title concentration. Include season 1, which has no prior table.
 function streaks(report,folder){
- const counts={leagues:0,champions:0,dominant:0,run5:0,run10:0,run20:0,close:0,large:0,margin:0};
+ const counts={leagues:0,champions:0,dominant:0,run5:0,run10:0,run20:0,close:0,large:0,margin:0,arrivals:0,survived:0,topHalf:0,lowerArrivals:0,lowerSurvived:0};
  for(const {country,seed} of report.careers){
   const s=JSON.parse(gunzipSync(readFileSync(join(folder,country+'.json.gz')))).archive;
   assert.equal(s.backgroundD1Version,report.backgroundD1Version);
+  assert.equal(s.rivalIntakeVersion,report.rivalIntakeVersion);
   assert.equal(s.country,country);
   assert.equal(s.seed,seed);
+  const catalog=new Map(Catalog.forCareer(s).map(c=>[c.code,c]));
   for(const code of Object.keys(report.countries)){
    if(country===code)continue;
    counts.leagues++;
    const champions=new Map();
-   let run=0,streak=0,prev;
+   const association=catalog.get(code);
+   const foundingD1=new Set(association.divisions[0].clubs.map(t=>t.id));
+   const histories=s.rivalIntakeVersion===1?association.divisions.flatMap(d=>d.clubs.map(({id})=>
+    [id,D.foreignD1Intakes(s,association,id,report.seasons)])):[];
+   let run=0,streak=0,prev,previous;
    for(let year=1;year<=report.seasons;year++){
-    const [winner,runnerUp]=D.archivedTable(s,code,year,1);
+    const table=D.archivedTable(s,code,year,1);
+    const [winner,runnerUp]=table;
+    if(previous){
+     const promoted=table.map((row,i)=>previous.has(row.id)?0:i+1).filter(Boolean);
+     assert.equal(promoted.length,2);
+     counts.arrivals+=promoted.length;
+     counts.survived+=promoted.filter(rank=>rank<=18).length;
+     counts.topHalf+=promoted.filter(rank=>rank<=10).length;
+     const lower=promoted.filter(rank=>!foundingD1.has(table[rank-1].id));
+     counts.lowerArrivals+=lower.length;
+     counts.lowerSurvived+=lower.filter(rank=>rank<=18).length;
+    }
+    previous=new Set(table.map(t=>t.id));
+    if(year>1)for(const [id,history] of histories){
+     assert.equal(history[year-2]==='1',previous.has(id),id+' S'+year);
+    }
     const gap=winner.pts-runnerUp.pts;
     counts.close+=Number(gap<=3);
     counts.large+=Number(gap>=10);

@@ -1,5 +1,11 @@
 # Manager Football World · Test
 
+## EVO-01b · Generațiile rivalelor
+
+În carierele noi, când un club urcă în D1, recrutarea lui poate beneficia de accesul la jucători mai buni. Efectul se vede treptat în loturi și în clasamente.
+
+[Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/) · [Compară trei versiuni](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#evo-01b) · [Cum funcționează](docs/evo-01b.md)
+
 ## EVO-01 · Miza ultimelor etape
 
 În ultimele zece etape, cardul **Clasament** arată distanța față de promovare, titlu sau salvare când diferența e de cel mult trei puncte. În carierele noi, valoarea primului 11 contează mai mult în D1 simulată în fundal.

@@ -82,7 +82,8 @@ Ordinea de mai jos este propusă pentru Test. AUD-01 documentează starea curent
 | Etapă | Ce va observa managerul | Dependențe și verificări |
 | --- | --- | --- |
 | [EVO-01 · Lume și progres](evo-01.md) | În cariere noi, valoarea lotului cântărește mai mult în D1 din fundal. Pe Acasă apar punctele de la prag în finalurile strânse. | BAL-19–21, QA-01. Comparăm ligi identice și urmărim promovările, podiumurile și cupele. Rămâne de studiat dominația din liga activă. |
-| EVO-02 · Oamenii clubului | La alegerea unui titular sau la reînnoire, reacția ține de minute, rol și promisiuni. Stafful explică motivul când există o decizie de luat. | DEV-02, DEV-08, EVO-01. Verificăm situații comparabile cu și fără delegare. |
+| [EVO-01b · Generațiile rivalelor](evo-01b.md) | În D1, recrutarea celorlalte cluburi ține cont de liga actuală și de generația disponibilă. | EVO-01. Verificăm seriile de titluri, diferența dintre primele două și ce se întâmplă cu nou-promovatele. |
+| EVO-02 · Oamenii clubului | La alegerea unui titular sau la reînnoire, reacția ține de minute, rol și promisiuni. Stafful explică motivul când există o decizie de luat. | DEV-02, DEV-08, EVO-01b. Verificăm situații comparabile cu și fără delegare. |
 | EVO-03 · Comunitatea | Un derby, un junior local sau o investiție în campus poate schimba prezența în tribune. Estimarea existentă arată cauza principală. | DEV-03–06, EVO-02. Verificăm costul, capacitatea și accesul în orașe mici. |
 | EVO-04 · Legende și rivale | În Palmares și înainte de un meci important reapare un duel sau un fost căpitan din istoria reală a carierei. | BAL-10, BAL-21, EVO-02–03. Evenimente arhivate, fără rivalități fabricate. |
 | EVO-05 · Viața managerului și dinastia | O ofertă, o revenire sau predarea clubului ține cont de reputație, relații și generațiile formate. | DEV-01, DEV-08, EVO-04. Istoria clubului și a managerului rămân distincte la schimbarea postului. |
