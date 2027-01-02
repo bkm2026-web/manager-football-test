@@ -1,3 +1,7 @@
+## QA-01 · Test · Reluarea și transferul carierei
+
+[Raportul interactiv](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#qa-01) compară reluarea S8, S16 și S28 cu AUD-01. [QA-01](docs/qa-01.md) adaugă o probă offline între două profiluri, inclusiv refuzul unui fișier incomplet și recuperarea după o scriere întreruptă. Versiunea, regulile jocului și salvările rămân neschimbate.
+
 ## BAL-21 · Test · Campioane și rivale
 
 [Raportul interactiv](https://bkm2026-web.github.io/manager-football-test/docs/bal-21.html) compară 79 de țări, rivalitățile și trofeele externe în opt cariere de câte 20 de sezoane. [Metoda și rezultatele](docs/bal-21.md) separă D1 cu managerul de campionatele din fundal. Versiunea jocului, regulile și salvările rămân neschimbate.

@@ -43,15 +43,35 @@ td,th{padding:9px 3px;border-top:1px solid var(--line)}
 th{font-size:14px}td:first-child,th:first-child{text-align:left}
 footer{padding-block:16px 36px;border-top:1px solid var(--line)}
 @media(max-width:760px){.hero:after{display:none}.cards{grid-template-columns:1fr}main,nav,.hero,footer{padding-inline:15px}article{padding:15px}table{font-size:14px}th{font-size:13px}}
+.qa-block+.qa-block{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.qa-block strong{color:var(--teal);font-size:14px}
+.qa-time{display:grid;grid-template-columns:58px 1fr 54px;gap:8px;align-items:center;font-size:14px;margin-top:6px}
+.qa-time div,.qa-time i{height:10px;background:#e6eeea;border-radius:4px;display:block}
+.qa-time b{text-align:right}
+#qa-01 select:focus-visible,#qa-01 summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 </style>
 </head>
 <body>
 <header>
 <nav><strong>MFW</strong><a href="../">Deschide jocul de Test →</a></nav>
-<div class="hero"><small>AUD-01 · Test · UX-03</small><h1>Auditul carierei</h1>
+<div class="hero"><small>AUD-01 → QA-01 · Test</small><h1>Auditul carierei</h1>
 <p>Unde aștepți cel mai mult, ce informații se contrazic și ce acțiuni sunt greu de folosit pe telefon.</p></div>
 </header>
 <main>
+<section id="qa-01">
+<div class="line"><div><small>QA-01 · Revenirea în joc</small><h2>Cât durează să reiei cariera?</h2></div>
+<label>Profil de procesor<select id="qa-cpu"><option value="4">Încetinit 4×</option><option value="1">Normal</option></select></label></div>
+<article style="margin-top:16px">
+<div id="qa-chart" aria-live="polite"></div>
+<p class="note">Mediana a trei reluări în Chromium, 844 × 390, cu jocul instalat în cache. Am folosit aceleași salvări la cele două măsurători.</p>
+<details><summary>Vezi cele trei încercări pentru fiecare carieră</summary><div id="qa-trials"></div></details>
+</article>
+<div class="cards">
+<article><small>Verificat în Chromium</small><h3>De pe mobil pe desktop și înapoi</h3><p>În două profiluri simulate, fără rețea, am mutat cariera prin fișier JSON, am simulat o etapă și am redeschis raportul meciului. Am păstrat și cariera din sezonul 28.</p></article>
+<article><small>De verificat pe dispozitive fizice</small><h3>Sincronizarea prin Drive</h3><p>Pe două dispozitive, folosește o carieră de probă și un slot liber. Compară clubul, sezonul și etapa după transfer. Păstrează o copie JSON înainte de probă.</p></article>
+</div>
+<div class="line"><a href="#touch-report">Compară butoanele</a><a href="https://github.com/bkm2026-web/manager-football-test/blob/Test/docs/qa-01.md">Metodă și rezultate QA-01</a><a href="qa-01-timpi.csv">Descarcă timpii · CSV</a></div>
+</section>
 <section id="ux-03">
 <small>UX-03 · Desktop</small><h2>Cum navighezi cu tastatura?</h2>
 <div class="cards">
@@ -67,7 +87,7 @@ footer{padding-block:16px 36px;border-top:1px solid var(--line)}
 <article><h3>Tema aleasă</h3><p>În Compact Manager, cardurile din Campus, Stadion, Comunitate și Proiecte preiau fundalul bleumarin și accentul verde. În Minimalist Pro, aceleași carduri sunt deschise la culoare.</p></article>
 <article><h3>Stadion</h3><p>Deschide Detalii și calcule. Când derulezi informațiile, filele Tribune, Extindere și Servicii rămân sub antet. Poți trece direct la altă filă.</p></article>
 </div>
-<p>În Chromium am verificat 12 ecrane la 640 × 360 și la 844 × 390. În ambele simulări tactile, toate butoanele active măsurate au cel puțin 44 px pe fiecare latură. Rămâne proba pe un telefon Android fizic.</p>
+<p>La UX-02 am verificat în Chromium 12 ecrane la 640 × 360 și la 844 × 390. În ambele simulări tactile, toate butoanele active măsurate au cel puțin 44 px pe fiecare latură. Rămâne proba pe un telefon Android fizic.</p>
 <a href="#touch-report">Vezi măsurătorile pe fiecare ecran</a>
 </section>
 <section id="ux-01">
@@ -161,18 +181,19 @@ footer{padding-block:16px 36px;border-top:1px solid var(--line)}
 <article><small>Finanțe</small><h3>Care este soldul?</h3><p>Soldul de 25.425 EUR coincide în cele trei locuri verificate. După încasări de 1.904 EUR și plăți de 2.308 EUR, estimarea este 25.021 EUR. În LOG-03 vezi soldul la deschidere și calculele la cerere.</p></article>
 </div></section>
 <section id="touch-report"><article>
-<div class="line"><div><small>03 · Design · UX-03</small><h2>Dimensiunea butoanelor</h2></div>
+<div class="line"><div><small>03 · Design · QA-01</small><h2>Dimensiunea butoanelor</h2></div>
+<label>Etapă<select id="qa-stage"><option value="qa-01">QA-01</option><option value="ux-03">UX-03</option><option value="aud-01">AUD-01</option></select></label>
 <label>Dimensiune simulată<select id="width"><option value="844">844 × 390</option><option value="640">640 × 360</option><option value="1440">1440 × 900</option></select></label></div>
 <p id="count" aria-live="polite"></p>
 <table><thead><tr><th>Ecran</th><th>Butoane</th><th>Sub 44 px</th></tr></thead><tbody id="screens"></tbody></table>
-<p class="note">Am numărat butoanele active cu lățimea sau înălțimea sub 44 px. Antetul se repetă. Măsurarea semnalează zone de verificat, iar spațiul efectiv de atingere poate depăși dreptunghiul butonului.</p>
+<p class="note">Am numărat butoanele active cu lățimea sau înălțimea sub 44 px. După UX-04, listele compacte pot folosi rânduri de minimum 24 px pe ecrane scurte. Antetul se repetă. Măsurarea semnalează zone de verificat, iar spațiul efectiv de atingere poate depăși dreptunghiul butonului.</p>
 </article></section>
 <section><small>UX-04</small><h2>Liste și Palmares</h2><p>La 768 × 308 încap opt jucători și șase echipe. Ferestrele din Palmares preiau tema aleasă.</p></section>
 <section><small>BAL-19</small><h2>Tactici și adversari</h2><p>În carierele noi contează sprijinul vârfului, protecția flancurilor și riscul unei linii înalte.</p></section>
 <section><small>BAL-20</small><h2>Joc manual și delegare</h2><p>Vezi cât de repede promovează cluburile și câți bani rămân după investițiile în campus și staff.</p><a href="./bal-20.html">Compară strategiile în șase țări</a></section>
 <section><small>BAL-21</small><h2>Campioane și rivale</h2><p>Vezi cât de des se schimbă campioana, ce rivalități rezistă și cine câștigă trofeele internaționale.</p><a href="./bal-21.html">Compară campionatele și cupele</a></section>
 </main>
-<footer><a href="https://github.com/bkm2026-web/manager-football-test/blob/Test/docs/aud-01.md">Metodă și plan de lucru</a><a href="ux-03-rute.csv">Date despre ecrane · CSV</a><a href="aud-01-timpi.csv">Timpi · CSV</a></footer>
+<footer><a href="https://github.com/bkm2026-web/manager-football-test/blob/Test/docs/aud-01.md">Metodă și plan de lucru</a><a href="qa-01-rute.csv">Ecrane QA-01 · CSV</a><a href="aud-01-timpi.csv">Timpi · CSV</a></footer>
 <script>
 'use strict';
 const el=id=>document.getElementById(id);
@@ -185,6 +206,25 @@ async function csv(file){
  const fields=header.split(',');
  return lines.map(line=>Object.fromEntries(line.split(',').map((x,i)=>[fields[i],['key','phase'].includes(fields[i])?x:Number(x)])));
 }
+Promise.all([csv('aud-01-timpi.csv'),csv('qa-01-timpi.csv')]).then(([baseline,current])=>{
+ const cpu=el('qa-cpu');
+ function draw(){
+  const series=(data,key)=>data.filter(r=>r.key===key&&r.cpu===+cpu.value).map(r=>r.total);
+  const median=values=>values.slice().sort((a,b)=>a-b)[1];
+  const rows=['8','16','old','three'].map(key=>{
+   const sample=current.find(r=>r.key===key);
+   const name='S'+sample.season+(sample.slots===3?' · 3 sloturi':' · 1 slot');
+   const a=series(baseline,key),b=series(current,key);
+   return {name,a,b,start:median(a),end:median(b)};
+  });
+  const max=Math.max(...rows.flatMap(r=>[r.start,r.end]));
+  const bar=(label,value,color)=>'<div class="qa-time"><span>'+label+'</span><div aria-hidden="true"><i style="width:'+100*value/max+'%;background:'+color+'"></i></div><b>'+seconds(value)+'</b></div>';
+  el('qa-chart').innerHTML=rows.map(r=>'<div class="qa-block"><div class="line"><b>'+r.name+'</b><strong>'+Math.round((1-r.end/r.start)*100)+'% mai puțin timp</strong></div>'+bar('AUD-01',r.start,'#af7925')+bar('QA-01',r.end,'var(--teal)')+'</div>').join('');
+  el('qa-trials').innerHTML=rows.map(r=>'<p><b>'+r.name+'</b><br>AUD-01 · '+r.a.map(seconds).join(' / ')+'<br>QA-01 · '+r.b.map(seconds).join(' / ')+'</p>').join('');
+ }
+ cpu.onchange=draw;
+ draw();
+}).catch(()=>el('qa-chart').textContent='Date indisponibile. Consultă timpii din fișierul CSV.');
 const checkpoints=[
  ['Cupa Națională · Teren neutru','Înainte de meci','1/20 · 57 pct','22/24','25.425 EUR'],
  ['Cupa Națională · Teren neutru','4–1','1/20 · 57 pct','22/24','26.751 EUR'],
@@ -271,16 +311,17 @@ csv('aud-01-timpi.csv').then(rows=>{
  }
  cpu.onchange=draw;draw();
 }).catch(()=>el('times').textContent='Timpi indisponibili. Consultă fișierul CSV.');
-csv('ux-03-rute.csv').then(rows=>{
- const width=el('width');
+const stages=['qa-01','ux-03','aud-01'];
+Promise.all(stages.map(stage=>csv(stage+'-rute.csv'))).then(series=>{
+ const width=el('width'),stage=el('qa-stage');
  function draw(){
-  const data=rows.filter(r=>r.width===+width.value);
+  const data=series[stages.indexOf(stage.value)].filter(r=>r.width===+width.value);
   const small=data.filter(r=>r.small>0).length;
   const kind=width.value==='1440'?'de desktop':'tactile';
   el('count').textContent=small?'În '+small+' din cele '+data.length+' ecrane '+kind+' apar butoane sub 44 px.':'Toate cele '+data.length+' ecrane '+kind+' respectă pragul de 44 px pentru butoanele măsurate.';
   el('screens').innerHTML=data.map(r=>'<tr><td>'+names[r.key]+'</td><td>'+r.buttons+'</td><td>'+r.small+'</td></tr>').join('');
  }
- width.onchange=draw;draw();
+ width.onchange=stage.onchange=draw;draw();
 }).catch(()=>el('count').textContent='Date indisponibile. Consultă fișierul CSV.');
 </script>
 </body></html>

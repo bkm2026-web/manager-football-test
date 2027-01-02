@@ -19,6 +19,7 @@
     "bal:20:report": "node scripts/bal-20-report.mjs",
     "bal:21": "node scripts/bal-21.mjs",
     "bal:21:report": "node scripts/bal-21-report.mjs",
+    "qa:01": "node scripts/qa-01.cjs",
     "bal:world": "node scripts/bal-world-titles.mjs",
     "bal:coefficients": "node scripts/bal-coefficients.mjs",
     "bal:academies": "node scripts/bal-academies.mjs",

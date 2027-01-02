@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## QA-01 · Test · Verificări de regresie
+
+[QA-01](docs/qa-01.md) verifică reluarea, transferul JSON, recuperarea, navigarea offline și accesibilitatea în Chromium. Proba cu Drive pe două dispozitive fizice rămâne deschisă. Jocul de Test este în continuare la `r25.10.36-bal19`.
+
 ## BAL-21 · Test · Campioane și rivale
 
 [BAL-21](docs/bal-21.md) acoperă 12.008 titluri cu un clasament anterior. În 40 din 52 de sezoane cu managerul în D1, campioana a păstrat titlul. În campionatele străine sunt prea multe surprize față de reperele din plan. Versiunea rămâne `r25.10.36-bal19`. Urmează QA-01.

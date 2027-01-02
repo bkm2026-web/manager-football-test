@@ -1,3 +1,7 @@
+## QA-01 · Test · Verificări de regresie
+
+[Procedură și rezultate](docs/qa-01.md). Rulează `npm run qa:01 -- /cale/ROU-7-projects.json.gz` cu exportul sintetic S28 din BAL-16. Cele două profiluri izolate folosesc fișiere JSON. Rămâne de repetat proba cu Android și Drive pe două dispozitive fizice. Următoarea etapă din plan este evaluarea DEV-09. MF Store rămâne blocat.
+
 ## BAL-21 · Test · Campioane și rivale
 
 [Metodă și comenzi](docs/bal-21.md) · [Raport](docs/bal-21.html). Folosește `npm run bal:21` și `npm run bal:21:report` cu un director temporar. Trei starturi contribuie cu 41 din cele 52 de sezoane jucate în D1. Repetă măsurarea cu loturi comparabile înainte de a regla simularea din fundal. Urmează QA-01.

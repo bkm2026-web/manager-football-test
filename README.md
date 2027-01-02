@@ -1,5 +1,11 @@
 # Manager Football World · Test
 
+## QA-01 · Reluarea și transferul carierei
+
+[Compară timpii pe Test](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#qa-01) · [Metodă și rezultate](docs/qa-01.md)
+
+Cu trei sloturi ocupate, reluarea sezonului 16 a durat 2,74 s la mediană pe profilul încetinit, față de 9,66 s în AUD-01. Verificarea transferului prin fișier JSON a folosit două profiluri offline în Chromium.
+
 ## BAL-21 · Cine câștigă titlurile?
 
 [Compară 79 de țări pe Test](https://bkm2026-web.github.io/manager-football-test/docs/bal-21.html) · [Metodă și rezultate](docs/bal-21.md)
