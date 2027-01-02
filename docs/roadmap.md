@@ -2,7 +2,7 @@
 
 ## Evoluția MFW pe Test
 
-[Planul EVO-01–08](mfw-rpg-roadmap.md#evoluția-mfw) începe cu [D1 din fundal și miza ultimelor etape](evo-01.md). [EVO-01b](evo-01b.md) schimbă recrutarea rivalelor din D1. Urmează oamenii clubului, comunitatea, memoria sportivă, dinastia, deciziile staffului, simplificarea și verificarea pe 50–100 de sezoane.
+[Planul EVO-01–08](mfw-rpg-roadmap.md#evoluția-mfw) începe cu [D1 din fundal și miza ultimelor etape](evo-01.md). [EVO-01b](evo-01b.md) schimbă recrutarea rivalelor din D1. [EVO-01c](evo-01c.md) verifică primul sezon după promovare în ligile străine. Urmează oamenii clubului, comunitatea, memoria sportivă, dinastia, deciziile staffului, simplificarea și verificarea pe 50–100 de sezoane.
 
 ## Stabilizare după BAL-17b
 

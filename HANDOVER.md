@@ -1,3 +1,7 @@
+## EVO-01c · Test · Recrutare după promovare
+
+[Metodă și reproducere](docs/evo-01c.md). Păstrează `rivalIntakeVersion` din fiecare slot, inclusiv la repornire. Profilul 1 reproduce EVO-01b, iar profilul 2 activează selecția suplimentară la promovare. Pentru BAL-21 folosește `EVO_01B=1` și `EVO_01C=1` în directoare diferite. Verifică separat proiecțiile după transferuri și arhivele ambelor profiluri. Menținerea a ajuns la 50,0%. Înainte de producție revizuiește seriile de titluri, surprizele și cazul San Marino. Urmează EVO-02.
+
 ## EVO-01b · Test · Generațiile rivalelor
 
 [Reproducere și limite](docs/evo-01b.md). Pentru comparația pe 20 de sezoane folosește `EVO_01=1` și `EVO_01B=1` în directoare separate. Marcajul `rivalIntakeVersion: 1` se pune la fondare. Importul și repornirea păstrează regulile slotului. Proiecțiile străine depind de istoricul participărilor în D1. Verifică și arhivele când schimbi regulile de promovare.

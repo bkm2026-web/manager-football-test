@@ -1,5 +1,11 @@
 # Manager Football World · Test
 
+## EVO-01c · Primul sezon după promovare
+
+În carierele noi, cluburile străine promovate în D1 își pot întări un post slab din generația de jucători disponibili. Vezi efectele în loturile rivalelor și în clasamente.
+
+[Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/) · [Compară menținerea în D1 pe țări](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#evo-01c) · [Cum funcționează](docs/evo-01c.md)
+
 ## EVO-01b · Generațiile rivalelor
 
 În carierele noi, când un club urcă în D1, recrutarea lui poate beneficia de accesul la jucători mai buni. Efectul se vede treptat în loturi și în clasamente.

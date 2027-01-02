@@ -299,6 +299,28 @@ function d1Intake(s,t,c,year){
  const rating=Math.round(.35*t.rating+.65*mean)+variation;
  return {id:t.id,rating:M.clamp(rating,15,95)};
 }
+// EVO-01c · At promotion, use the existing intake to address one real gap.
+// Only a reserve can leave. Compare against the last natural starter in
+// that position, not against the departing veteran. No extra random draw.
+function promotionRecruit(players,recruits,club,year){
+ let best=null;
+ for(const role of ROLES){
+  const ranked=rankRole({players},role),slots=roleSlots(role);
+  if(ranked.length<=slots)continue;
+  const out=ranked.slice(slots).reverse().find(p=>p.age>=30&&p.id.startsWith(club+':'));
+  if(!out)continue;
+  const bar=M.quality(ranked[slots-1]);
+  for(const candidate of recruits){
+   if(candidate.role!==role||candidate.age<21||candidate.age>29)continue;
+   const gain=M.quality(candidate)-bar;
+   if(gain<2||gain<=(best?.gain??0)||players.some(p=>p.name===candidate.name))continue;
+   best={out,candidate,gain};
+  }
+ }
+ if(!best)return;
+ const i=players.indexOf(best.out);
+ players[i]={...best.candidate,id:club+':intl:'+year+':'+i};
+}
 const projections=new Map(), projectionLimit=256;
 function projectedRoster(s,t,c,yearEnd=s.journey?.season||1,retain=true){
  const moves=(state(s)?.deals||[]).filter(d=>d.abroad&&d.clubId===t.id);
@@ -314,11 +336,13 @@ function projectedRoster(s,t,c,yearEnd=s.journey?.season||1,retain=true){
  moves.sort((a,b)=>a.day-b.day||Number(!!b.ai)-Number(!!a.ai));
  const upgrades=(state(s)?.campusEvents||[]).filter(e=>e.club===t.id&&e.target==='academy'&&yearOf(e.day)<yearEnd);
  let intakes='';
- if(s.rivalIntakeVersion===1&&c.code!==s.country&&yearEnd>1){
+ if(s.rivalIntakeVersion&&c.code!==s.country&&yearEnd>1){
   const D=typeof module!=='undefined'&&module.exports?require('./r24-competition.js'):globalThis.MFWCompetition;
   intakes=D.foreignD1Intakes(s,c,t.id,yearEnd);
  }
- const key=JSON.stringify([s.seed,c.code,t.id,t.rating,yearEnd,moves,upgrades,intakes]);
+ const promotionReview=s.rivalIntakeVersion===2&&intakes.includes('1');
+ const foundedTop=promotionReview&&c.divisions[0].clubs.some(club=>club.id===t.id);
+ const key=JSON.stringify([s.seed,c.code,t.id,t.rating,yearEnd,moves,upgrades,intakes,promotionReview,foundedTop]);
  if(key&&projections.has(key))return projections.get(key).map(p=>({...p}));
  const first=internationalRng(s,c.code,t.id,'initial');let players=roster(first,t,c);
  for(let year=1;year<=yearEnd;year++){
@@ -331,6 +355,9 @@ function projectedRoster(s,t,c,yearEnd=s.journey?.season||1,retain=true){
   const weakest=top||year%3===0?players.map((p,i)=>({p,i})).filter(({p,i})=>p.age>=29&&!retiring[i]).sort((a,b)=>M.quality(a.p)-M.quality(b.p)||a.i-b.i)[0]?.i:-1;
   players=players.map((p,i)=>{if(retiring[i]||i===weakest){const q={...recruits[i%recruits.length],role:p.role};q.id=t.id+':intl:'+year+':'+i;q.age=retiring[i]?17+Math.floor(M.rand(rng)*4):21+Math.floor(M.rand(rng)*7);for(const k of ATTR)q[k]=M.clamp(q[k]+(retiring[i]?-4:1),15,95);return q;}
    const age=p.age+1,step=age<=23?1+youthBonus:age>=33?-2:age>=30?-1:0;const q={...p,age};for(const k of ATTR)q[k]=M.clamp(q[k]+step,15,95);resetPlayer(q);return q;});
+  if(promotionReview&&top&&(year===2?!foundedTop:intakes[year-3]==='0')){
+   promotionRecruit(players,recruits,t.id,year);
+  }
  }
   for(const d of moves)if(d.season===year){
    if(d.direct&&d.abroad){

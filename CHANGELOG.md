@@ -1,3 +1,9 @@
+## EVO-01c · Test · Recrutare după promovare
+
+În cariere noi, cluburile străine promovate în D1 pot înlocui încă o rezervă veterană cu un titular mai bun pe același post. Regulile de meci, recrutarea în țara managerului și salvările existente își păstrează comportamentul.
+
+[Rezultate](docs/evo-01c.md) · `r25.10.36-evo01c`
+
 ## EVO-01b · Test · Generațiile rivalelor
 
 Din sezonul 2 al carierelor noi, valoarea jucătorilor care intră la cluburile rivale din D1 depinde de club, de nivelul ligii și de generația de recrutare. În ligile străine D1, cluburile pot înlocui anual un veteran în plus față de retrageri. Formula scorurilor și regulile carierelor existente rămân aceleași.

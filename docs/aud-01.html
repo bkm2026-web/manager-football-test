@@ -51,38 +51,62 @@ footer{padding-block:16px 36px;border-top:1px solid var(--line)}
 #qa-01 select:focus-visible,#qa-01 summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 #evo-01 table{table-layout:fixed}
 #evo-01 th:first-child{width:37%;overflow-wrap:anywhere}
-#evo-01 th:not(:first-child){white-space:nowrap}
+#evo-01 th:not(:first-child){line-height:1.2}
 #evo-01 tr>:last-child{color:var(--teal);font-weight:700}
 @media(max-width:480px){#evo-01 :is(th,td){font-size:clamp(10px,3.2vw,14px);padding-inline:1px}#evo-01 th:first-child{width:34%}}
+#evo-01c article{margin-top:16px}
+#evo-01c .qa-time{grid-template-columns:68px 1fr 64px}
+#evo-01c .qa-time div{overflow:hidden}
+#evo-01c .qa-time i{background:#668073}
+#evo-01c .qa-time:last-child i{background:var(--teal)}
+#evo-01c .qa-time:last-child b{color:var(--teal)}
+#evo-01c h3{margin:0}
+#evo-01c select{max-width:100%}
+#evo-01c label{min-width:0}
 </style>
 </head>
 <body>
 <header>
 <nav><strong>MFW</strong><a href="../">Deschide jocul de Test →</a></nav>
-<div class="hero"><small>AUD-01 → EVO-01b · Test</small><h1>Auditul carierei</h1>
+<div class="hero"><small>AUD-01 → EVO-01c · Test</small><h1>Auditul carierei</h1>
 <p>Unde aștepți cel mai mult, ce informații se contrazic și ce acțiuni sunt greu de folosit pe telefon.</p></div>
 </header>
 <main>
+<section id="evo-01c">
+<div class="line"><div><small>EVO-01c · După promovare</small><h2>Cine rezistă în D1?</h2></div>
+<label>Campionat<select id="promoted-league" disabled><option>Toate ligile străine</option></select></label></div>
+<p class="note" id="promoted-summary" aria-live="polite">Comparăm primele sezoane după promovare în ligile străine.</p>
+<article>
+<div id="promoted-chart"></div>
+<details><summary>Vezi numărul de echipe</summary>
+<table aria-label="Mențineri după promovare"><thead><tr><th scope="col">Divizia de start</th><th scope="col">EVO-01b</th><th scope="col">EVO-01c</th></tr></thead><tbody id="promoted-table"></tbody></table>
+<p class="note">Fiecare celulă arată câte cluburi s-au menținut din totalul promovărilor. Numărăm separat fiecare revenire. Excludem țara managerului din fiecare carieră.</p></details>
+<details><summary>Ce au schimbat cluburile?</summary>
+<p>Imediat după promovare, un club poate înlocui încă o rezervă de cel puțin 30 de ani dacă găsește un candidat de 21–29 de ani pe același post, cu minimum două puncte peste ultimul titular de pe acel post.</p>
+<p>Pe 4.992 de loturi identice, 4.157 au găsit un titular potrivit. În restul de 835, lotul a rămas neschimbat. Formula meciului a rămas aceeași.</p></details>
+</article>
+<div class="line"><a href="evo-01c-promovari.csv">Promovări · CSV</a><a href="evo-01c.csv">Campioane · CSV</a><a href="https://github.com/bkm2026-web/manager-football-test/blob/Test/docs/evo-01c.md">Metodă și limite</a></div>
+</section>
 <section id="evo-01">
-<div class="line" id="evo-01b"><div><small>EVO-01b · Prima divizie</small><h2>Cine câștigă titlul?</h2></div>
+<div class="line" id="evo-01b"><div><small>EVO-01c · Prima divizie</small><h2>Cine câștigă titlul?</h2></div>
 <label>Campionat<select id="evo-league" disabled><option>Toate ligile străine</option></select></label></div>
 <article style="margin-top:16px">
 <p class="note" id="evo-sample" aria-live="polite">Opt cariere de câte 20 de sezoane, aceleași cluburi de start și aceeași delegare.</p>
 <table aria-label="Campioana după rezultatul din sezonul precedent">
-<thead><tr><th scope="col">Sezonul anterior</th><th scope="col">BAL-21</th><th scope="col">EVO-01</th><th scope="col">EVO-01b</th></tr></thead>
+<thead><tr><th scope="col">Sezonul anterior</th><th scope="col">BAL-21</th><th scope="col">EVO-01</th><th scope="col">EVO-01b</th><th scope="col">EVO-01c</th></tr></thead>
 <tbody id="evo-titles"></tbody></table>
 <p class="note">O rivală consacrată a împărțit podiumul cu fosta campioană. Este numărată separat de surprizele din locurile 3–10 și 11–20. În țările de start, selecția pe țară include și sezoanele cu managerul în D1.</p>
 <details><summary>Cât durează dominația unui club?</summary>
-<p>În 624 de campionate străine urmărite timp de 20 de sezoane, numărul mediu de campioane a trecut de la 7,91 în BAL-21 la 3,96 în EVO-01 și la 5,38 în EVO-01b.</p>
-<p>În EVO-01 am găsit 61 de campionate cu o serie de cel puțin zece titluri consecutive. În EVO-01b am găsit 40.</p></details>
+<p>În 624 de campionate străine urmărite timp de 20 de sezoane, numărul mediu de campioane a trecut de la 7,91 în BAL-21 la 3,96 în EVO-01, la 5,38 în EVO-01b și la 5,43 în EVO-01c.</p>
+<p>În EVO-01 am găsit 61 de campionate cu o serie de cel puțin zece titluri consecutive. În EVO-01b am găsit 40, iar în EVO-01c am găsit 47. În același timp, numărul campionatelor în care un singur club a câștigat cel puțin jumătate dintre titluri, consecutive sau nu, a scăzut de la 273 la 248.</p></details>
 <details><summary>Câte nou-promovate rămân în D1?</summary>
-<p>Din 23.712 promovări în campionatele străine, 12.464 (52,6%) au fost urmate de menținerea în prima ligă în EVO-01 și 9.953 (42,0%) în EVO-01b. Numărăm separat fiecare revenire a unui club.</p>
-<p>În carierele noi, generațiile de jucători recrutați depind și de liga în care evoluează clubul. Scorurile se calculează în continuare cu formula EVO-01.</p></details>
+<p>Din 23.712 promovări în campionatele străine, 12.464 (52,6%) au fost urmate de menținerea în prima ligă în EVO-01, 9.953 (42,0%) în EVO-01b și 11.858 (50,0%) în EVO-01c. Numărăm separat fiecare revenire a unui club.</p>
+<p><a href="#evo-01c">Compară menținerea în D1 pe țări</a></p></details>
 <details><summary>Vezi cum am verificat simularea rapidă</summary>
 <p>Am comparat 6.840 de meciuri cu aceleași loturi și același calendar în nouă țări. În cele 5.132 cu cel puțin trei puncte diferență la valoarea primului 11, favorita a câștigat 46,2% înainte, 66,8% cu EVO-01 și 63,0% în simularea detaliată.</p>
 <p>O echipă mai puternică are acum șanse mai bune. Formula încă produce ceva mai puține egaluri decât simularea detaliată.</p></details>
 </article>
-<div class="line"><a href="evo-01b.csv">Date EVO-01b</a><a href="evo-01.csv">Date EVO-01</a><a href="https://github.com/bkm2026-web/manager-football-test/blob/Test/docs/evo-01b.md">Metodă și limite</a></div>
+<div class="line"><a href="evo-01c.csv">Date EVO-01c</a><a href="evo-01b.csv">Date EVO-01b</a><a href="evo-01.csv">Date EVO-01</a><a href="https://github.com/bkm2026-web/manager-football-test/blob/Test/docs/evo-01b.md">Metoda EVO-01b</a></div>
 </section>
 <section id="qa-01">
 <div class="line"><div><small>QA-01 · Revenirea în joc</small><h2>Cât durează să reiei cariera?</h2></div>
@@ -232,7 +256,40 @@ async function csv(file){
  const fields=header.split(',');
  return lines.map(line=>Object.fromEntries(line.split(',').map((x,i)=>[fields[i],['key','phase'].includes(fields[i])?x:Number(x)])));
 }
-Promise.all([csv('evo-01.csv'),csv('evo-01b.csv')]).then(([original,rows])=>{
+csv('evo-01c-promovari.csv').then(rows=>{
+ const select=el('promoted-league');
+ const number=n=>n.toLocaleString('ro-RO');
+ const pct=n=>n.toLocaleString('ro-RO',{style:'percent',minimumFractionDigits:1,maximumFractionDigits:1});
+ select.replaceChildren(...rows.map((r,i)=>new Option(r.key,i)));
+ select.disabled=false;
+ const groups=[
+  ['Toate nou-promovatele','Toate',(r,k)=>[r['survived'+k],r['arrivals'+k]]],
+  ['Cluburi care au pornit sub D1','D2–D5',(r,k)=>[r['lowerSurvived'+k],r['lowerArrivals'+k]]],
+  ['Cluburi care au pornit în D1 și au revenit','D1',(r,k)=>[r['survived'+k]-r['lowerSurvived'+k],r['arrivals'+k]-r['lowerArrivals'+k]]]
+ ];
+ function draw(){
+  const r=rows[select.value],chart=el('promoted-chart'),table=el('promoted-table');
+  chart.replaceChildren();table.replaceChildren();
+  el('promoted-summary').textContent=r.key+' · '+number(r.arrivals)+' promovări pe versiune. Menținerea înseamnă locurile 1–18 la finalul primului sezon în D1.';
+  for(const [title,origin,get] of groups){
+   const block=document.createElement('div');block.className='qa-block';
+   const h=document.createElement('h3');h.textContent=title;block.append(h);
+   const row=table.insertRow(),th=document.createElement('th');th.scope='row';th.textContent=origin;row.append(th);
+   for(const [version,k] of [['EVO-01b','Old'],['EVO-01c','']]){
+    const [n,total]=get(r,k),rate=total?n/total:0;
+    const line=document.createElement('div');line.className='qa-time';
+    const track=document.createElement('div'),bar=document.createElement('i'),value=document.createElement('b');
+    bar.style.width=100*rate+'%';track.append(bar);value.textContent=total?pct(rate):'—';
+    line.append(version,track,value);block.append(line);
+    row.insertCell().textContent=number(n)+' / '+number(total);
+   }
+   chart.append(block);
+  }
+ }
+ select.onchange=draw;draw();
+}).catch(()=>el('promoted-summary').textContent='Consultă datele pe țări în fișierul CSV.');
+Promise.all([csv('evo-01.csv'),csv('evo-01b.csv'),csv('evo-01c.csv')]).then(([original,rows,latest])=>{
+ const current=new Map(latest.map(r=>[r.key,r]));
  const baseline=new Map(original.map(r=>[r.key,r]));
  const select=el('evo-league');
  const labels={defence:'Campioană',runnerUp:'Vicecampioană',rival:'Rivală consacrată',moderate:'Locurile 3–10',major:'Locurile 11–20',promoted:'Nou-promovată'};
@@ -241,14 +298,14 @@ Promise.all([csv('evo-01.csv'),csv('evo-01b.csv')]).then(([original,rows])=>{
  select.replaceChildren(...rows.map((r,i)=>new Option(r.key,i)));
  select.disabled=false;
  function draw(){
-  const r=rows[select.value],prior=baseline.get(r.key);
-  const counts=[prior.knownOld,r.knownOld,r.known];
+  const r=rows[select.value],prior=baseline.get(r.key),updated=current.get(r.key);
+  const counts=[prior.knownOld,r.knownOld,r.known,updated.known];
   const sample=new Set(counts).size===1?number(r.known)+' titluri pentru fiecare versiune':counts.map(number).join(' / ')+' titluri în ordinea coloanelor';
   el('evo-sample').textContent=r.key+' · '+sample+'. Opt cariere de câte 20 de sezoane.';
   el('evo-titles').replaceChildren(...Object.entries(labels).map(([k,label])=>{
    const tr=document.createElement('tr');
    const name=document.createElement('th');name.scope='row';name.textContent=label;tr.append(name);
-   for(const [sample,suffix] of [[prior,'Old'],[r,'Old'],[r,'']]){
+   for(const [sample,suffix] of [[prior,'Old'],[r,'Old'],[r,''],[updated,'']]){
     const td=tr.insertCell(),n=sample[k+suffix],total=sample['known'+suffix];
     td.textContent=pct(n,total);td.title=number(n)+' / '+number(total);
    }

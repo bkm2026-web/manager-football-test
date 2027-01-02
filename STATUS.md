@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## EVO-01c · Test · Recrutare după promovare
+
+`r25.10.36-evo01c` adaugă o verificare a primului 11 la promovările din străinătate. În 23.712 promovări, rata de menținere a crescut de la 42,0% la 50,0%. Din 624 de campionate, 47 au avut o serie de cel puțin zece titluri consecutive, față de 40. Verificăm aceste serii înainte de producție. Urmează EVO-02 · Oamenii clubului. [Raport](docs/evo-01c.md) · [Plan EVO](docs/mfw-rpg-roadmap.md#evoluția-mfw).
+
 ## EVO-01b · Test · Generațiile rivalelor
 
 Versiunea `r25.10.36-evo01b` schimbă recrutarea în D1 pentru carierele noi. [Rezultate și limite](docs/evo-01b.md). În 624 de campionate străine au scăzut seriile de zece titluri, de la 61 la 40 de campionate. Menținerea după promovare a scăzut de la 52,6% la 42,0% și cere o nouă verificare înainte de producție. Urmează [EVO-02](docs/mfw-rpg-roadmap.md#evoluția-mfw).

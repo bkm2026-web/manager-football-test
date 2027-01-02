@@ -7,7 +7,8 @@ import T from '../js/r24-market.js';
 import Slots from '../js/r23-slots.js';
 import Codec from '../js/r24-save-codec.js';
 
-const fresh=newCareer(42),previous={...fresh};
+// EVO-01c · Keep this regression suite on its original recruitment model.
+const fresh={...newCareer(42),rivalIntakeVersion:1},previous={...fresh};
 delete previous.rivalIntakeVersion;
 const country=Catalog.forCareer(fresh).find(c=>c.code==='ENG');
 const [first,second]=country.divisions.map(d=>d.clubs);
@@ -21,7 +22,7 @@ test('EVO-01b · regula este opțională, versionată și păstrată la repornir
   assert.equal(slot.restart(raw,true,true).state.rivalIntakeVersion,s.rivalIntakeVersion);
  }
  assert.throws(()=>C.createCurrent({rivalIntakeVersion:1}),/rivalIntakeVersion/);
- for(const change of [{rivalIntakeVersion:2},{backgroundD1Version:undefined},{academyPathVersion:undefined}]){
+ for(const change of [{rivalIntakeVersion:3},{backgroundD1Version:undefined},{academyPathVersion:undefined}]){
   assert.throws(()=>C.pack({...fresh,...change}));
  }
 });
