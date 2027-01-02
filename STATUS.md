@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## EVO-01 · Test · D1 în fundal
+
+[Comparația EVO-01](docs/evo-01.md) folosește un eșantion separat de 6.840 de meciuri. Lansarea de Test este `r25.10.36-evo01`. Pe Test, 61 din 624 de campionate străine au produs cel puțin zece titluri consecutive pentru același club. De verificat schimbul de generații înainte de producție. Urmează [EVO-02](docs/mfw-rpg-roadmap.md#evoluția-mfw). Verificarea Drive pe două dispozitive fizice rămâne deschisă.
+
 ## QA-01 · Test · Verificări de regresie
 
 [QA-01](docs/qa-01.md) verifică reluarea, transferul JSON, recuperarea, navigarea offline și accesibilitatea în Chromium. Proba cu Drive pe două dispozitive fizice rămâne deschisă. Jocul de Test este în continuare la `r25.10.36-bal19`.

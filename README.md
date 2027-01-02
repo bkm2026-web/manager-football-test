@@ -1,5 +1,11 @@
 # Manager Football World · Test
 
+## EVO-01 · Miza ultimelor etape
+
+În ultimele zece etape, cardul **Clasament** arată distanța față de promovare, titlu sau salvare când diferența e de cel mult trei puncte. În carierele noi, valoarea primului 11 contează mai mult în D1 simulată în fundal.
+
+[Joacă pe Test](https://bkm2026-web.github.io/manager-football-test/) · [Vezi comparația](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#evo-01) · [Planul EVO](docs/mfw-rpg-roadmap.md#evoluția-mfw)
+
 ## QA-01 · Reluarea și transferul carierei
 
 [Compară timpii pe Test](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#qa-01) · [Metodă și rezultate](docs/qa-01.md)

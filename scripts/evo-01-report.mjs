@@ -1,0 +1,73 @@
+// Build the small audit table from the validated BAL-21 archives, in profile order.
+import {readFileSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {gunzipSync} from 'node:zlib';
+import {join} from 'node:path';
+import D from '../js/r24-competition.js';
+
+const [before,after,output]=process.argv.slice(2);
+const [a,b]=[before,after].map(path=>JSON.parse(readFileSync(path,'utf8')));
+assert.equal(a.backgroundD1Version,undefined);
+assert.equal(b.backgroundD1Version,1);
+const sample=d=>d.careers.map(({country,seed})=>[country,seed]);
+assert.deepEqual(sample(a),sample(b));
+assert.equal(a.seasons,b.seasons);
+assert.deepEqual(Object.keys(a.countries),Object.keys(b.countries));
+const fields=['known','defence','runnerUp','rival','moderate','major','promoted'];
+const rows=[['key',...fields.map(k=>k+'Old'),...fields]];
+function values(r){
+ const numbers=fields.map(k=>r[k]??0);
+ assert.equal(numbers[0],numbers.slice(1).reduce((n,x)=>n+x,0));
+ return numbers;
+}
+function add(label,x,y){
+ assert.ok(!/[,\r\n]/.test(label));
+ rows.push([label,...values(x),...values(y)]);
+}
+add('Toate ligile străine',a.away,b.away);
+add('Acasă · manager în D2–D5',a.lower,b.lower);
+add('Acasă · manager în D1',a.active,b.active);
+for(const [id,old] of Object.entries(a.countries).sort(([,x],[,y])=>x.name.localeCompare(y.name,'ro'))){
+ const current=b.countries[id];
+ assert.equal(old.name,current.name);
+ assert.equal(old.known,current.known);
+ add(old.name,old,current);
+}
+writeFileSync(output,rows.map(r=>r.join(',')).join('\n')+'\n');
+
+// Optional check of title concentration. Include season 1, which has no prior table.
+function streaks(report,folder){
+ const counts={leagues:0,champions:0,dominant:0,run5:0,run10:0,run20:0,close:0,large:0,margin:0};
+ for(const {country,seed} of report.careers){
+  const s=JSON.parse(gunzipSync(readFileSync(join(folder,country+'.json.gz')))).archive;
+  assert.equal(s.backgroundD1Version,report.backgroundD1Version);
+  assert.equal(s.country,country);
+  assert.equal(s.seed,seed);
+  for(const code of Object.keys(report.countries)){
+   if(country===code)continue;
+   counts.leagues++;
+   const champions=new Map();
+   let run=0,streak=0,prev;
+   for(let year=1;year<=report.seasons;year++){
+    const [winner,runnerUp]=D.archivedTable(s,code,year,1);
+    const gap=winner.pts-runnerUp.pts;
+    counts.close+=Number(gap<=3);
+    counts.large+=Number(gap>=10);
+    counts.margin+=gap;
+    champions.set(winner.id,(champions.get(winner.id)||0)+1);
+    run=prev===winner.id?run+1:1;
+    prev=winner.id;
+    streak=Math.max(streak,run);
+   }
+   counts.champions+=champions.size;
+   counts.dominant+=Number(Math.max(...champions.values())>=report.seasons/2);
+   for(const n of [5,10,20])counts['run'+n]+=Number(streak>=n);
+  }
+ }
+ return counts;
+}
+const folders=process.argv.slice(5);
+if(folders.length){
+ assert.equal(folders.length,2);
+ console.table({before:streaks(a,folders[0]),after:streaks(b,folders[1])});
+}

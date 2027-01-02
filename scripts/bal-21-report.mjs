@@ -214,8 +214,13 @@ export function reportFrom(folder,sample=starts){
   const section=()=>({follow:Object.fromEntries(types.map(t=>[t,stages()]))});
   const result={seasons,home:section(),away:section(),active:{},lower:{},control:{},podium:{},careers:[],cups:cupStats(),
     countries:Object.fromEntries(catalog.map(c=>[c.code,{name:c.name,region:C.competitionRegion(c.code)}]))};
+  let model;
   for(const start of sample){
     const data=JSON.parse(gunzipSync(readFileSync(join(folder,start.country+'.json.gz'))));
+    const version=data.archive.backgroundD1Version??0;
+    model??=version;
+    assert.equal(version,model,'Nu combina arhive BAL-21 și EVO-01 în același raport.');
+    if(version)result.backgroundD1Version=version;
     assert.equal(data.country,start.country);
     assert.equal(data.seed,start.seed);
     analyze(data,result);

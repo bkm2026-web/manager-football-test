@@ -1,3 +1,7 @@
+## EVO-01 · Test · Lume și progres
+
+[Reproducere și limite](docs/evo-01.md). Rulează `npm run bal:evo01` și compară aceleași opt starturi BAL-21 cu și fără `EVO_01=1`. Fondarea din interfață activează `backgroundD1Version: 1`. La repornire păstrează profilul slotului. Nu adăuga marcajul la import. Înainte de DEV-09 urmează [EVO-02–08](docs/mfw-rpg-roadmap.md#evoluția-mfw).
+
 ## QA-01 · Test · Verificări de regresie
 
 [Procedură și rezultate](docs/qa-01.md). Rulează `npm run qa:01 -- /cale/ROU-7-projects.json.gz` cu exportul sintetic S28 din BAL-16. Cele două profiluri izolate folosesc fișiere JSON. Rămâne de repetat proba cu Android și Drive pe două dispozitive fizice. Următoarea etapă din plan este evaluarea DEV-09. MF Store rămâne blocat.

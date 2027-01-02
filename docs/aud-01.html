@@ -54,10 +54,28 @@ footer{padding-block:16px 36px;border-top:1px solid var(--line)}
 <body>
 <header>
 <nav><strong>MFW</strong><a href="../">Deschide jocul de Test →</a></nav>
-<div class="hero"><small>AUD-01 → QA-01 · Test</small><h1>Auditul carierei</h1>
+<div class="hero"><small>AUD-01 → EVO-01 · Test</small><h1>Auditul carierei</h1>
 <p>Unde aștepți cel mai mult, ce informații se contrazic și ce acțiuni sunt greu de folosit pe telefon.</p></div>
 </header>
 <main>
+<section id="evo-01">
+<div class="line"><div><small>EVO-01 · Prima divizie</small><h2>Cine câștigă titlul?</h2></div>
+<label>Campionat<select id="evo-league" disabled><option>Toate ligile străine</option></select></label></div>
+<article style="margin-top:16px">
+<p class="note" id="evo-sample" aria-live="polite">Opt cariere de câte 20 de sezoane, aceleași cluburi de start și aceeași delegare.</p>
+<table aria-label="Campioana după rezultatul din sezonul precedent">
+<thead><tr><th scope="col">Sezonul anterior</th><th scope="col">Înainte</th><th scope="col">EVO-01</th></tr></thead>
+<tbody id="evo-titles"></tbody></table>
+<p class="note">O rivală consacrată a împărțit podiumul cu fosta campioană. Este numărată separat de surprizele din locurile 3–10 și 11–20. În țările de start, selecția pe țară include și sezoanele cu managerul în D1.</p>
+<details><summary>Cât durează dominația unui club?</summary>
+<p>În cele 624 de campionate străine urmărite timp de 20 de sezoane, numărul mediu de campioane a coborât de la 7,91 la 3,96. În 61 de campionate un club a câștigat cel puțin zece titluri consecutive. Într-unul a câștigat toate cele 20 de ediții.</p>
+<p>Echipele venite de pe locurile 11–20 câștigă prea rar. Următoarea verificare urmărește cum se schimbă loturile între generații.</p></details>
+<details><summary>Vezi cum am verificat simularea rapidă</summary>
+<p>Am comparat 6.840 de meciuri cu aceleași loturi și același calendar în nouă țări. În cele 5.132 cu cel puțin trei puncte diferență la valoarea primului 11, favorita a câștigat 46,2% înainte, 66,8% cu EVO-01 și 63,0% în simularea detaliată.</p>
+<p>O echipă mai puternică are acum șanse mai bune. Formula încă produce ceva mai puține egaluri decât simularea detaliată.</p></details>
+</article>
+<div class="line"><a href="evo-01.csv">Descarcă datele pe țări</a><a href="https://github.com/bkm2026-web/manager-football-test/blob/Test/docs/evo-01.md">Metodă și limite</a></div>
+</section>
 <section id="qa-01">
 <div class="line"><div><small>QA-01 · Revenirea în joc</small><h2>Cât durează să reiei cariera?</h2></div>
 <label>Profil de procesor<select id="qa-cpu"><option value="4">Încetinit 4×</option><option value="1">Normal</option></select></label></div>
@@ -206,6 +224,28 @@ async function csv(file){
  const fields=header.split(',');
  return lines.map(line=>Object.fromEntries(line.split(',').map((x,i)=>[fields[i],['key','phase'].includes(fields[i])?x:Number(x)])));
 }
+csv('evo-01.csv').then(rows=>{
+ const select=el('evo-league');
+ const labels={defence:'Campioană',runnerUp:'Vicecampioană',rival:'Rivală consacrată',moderate:'Locurile 3–10',major:'Locurile 11–20',promoted:'Nou-promovată'};
+ const number=n=>n.toLocaleString('ro-RO');
+ const pct=(n,total)=>(n/total).toLocaleString('ro-RO',{style:'percent',minimumFractionDigits:1,maximumFractionDigits:1});
+ select.replaceChildren(...rows.map((r,i)=>new Option(r.key,i)));
+ select.disabled=false;
+ function draw(){
+  const r=rows[select.value];
+  el('evo-sample').textContent=r.key+' · Titluri cu un clasament anterior în opt cariere de 20 de sezoane. Înainte '+number(r.knownOld)+' · EVO-01 '+number(r.known)+'.';
+  el('evo-titles').replaceChildren(...Object.entries(labels).map(([k,label])=>{
+   const tr=document.createElement('tr');
+   const name=document.createElement('th');name.scope='row';name.textContent=label;tr.append(name);
+   for(const suffix of ['Old','']){
+    const td=tr.insertCell(),n=r[k+suffix];
+    td.textContent=pct(n,r['known'+suffix]);td.title=number(n)+' / '+number(r['known'+suffix]);
+   }
+   return tr;
+  }));
+ }
+ select.onchange=draw;draw();
+}).catch(()=>el('evo-sample').textContent='Consultă datele pe țări în fișierul CSV.');
 Promise.all([csv('aud-01-timpi.csv'),csv('qa-01-timpi.csv')]).then(([baseline,current])=>{
  const cpu=el('qa-cpu');
  function draw(){

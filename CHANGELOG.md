@@ -1,3 +1,9 @@
+## EVO-01 · Test · D1 și finalul de sezon
+
+În carierele noi, diferența dintre echipe influențează mai mult scorurile din D1 simulată în fundal. Rezultatele pot schimba calificările. Meciurile managerului și regulile cupelor își păstrează mecanismele. Carierele existente păstrează simularea anterioară.
+
+În toate carierele, cardul Clasament arată miza unui final strâns în locul obiectivului generic. [Detalii și măsurători](docs/evo-01.md) · `r25.10.36-evo01`
+
 ## QA-01 · Test · Reluarea și transferul carierei
 
 [Raportul interactiv](https://bkm2026-web.github.io/manager-football-test/docs/aud-01.html#qa-01) compară reluarea S8, S16 și S28 cu AUD-01. [QA-01](docs/qa-01.md) adaugă o probă offline între două profiluri, inclusiv refuzul unui fișier incomplet și recuperarea după o scriere întreruptă. Versiunea, regulile jocului și salvările rămân neschimbate.

@@ -1,6 +1,6 @@
 # MFW RPG · Football Dynasty
 
-**Roadmap de produs · Test · Ediția 3**
+**Roadmap de produs · Test · Ediția 4**
 
 Punct de plecare — [BAL-07](bal-07.md), versiunea `r25.10.36-bal07`.
 
@@ -48,7 +48,8 @@ Dacă juniorul pleacă, procentul la revânzare produce venit doar când are loc
 | 2 · Prima decizie completă | DEV-02–08 | O recomandare a staffului duce la un proiect, o plată, o schimbare vizibilă și o consecință sportivă sau socială. |
 | 3 · Rivalități și competiții | BAL-09–17 | Aceleași reguli funcționează în țara activă și în simularea celorlalte campionate, cu diferențele documentate. |
 | 4 · Stabilizare | AUD-01 → OPT → LOG → UX → BAL-19–21 → QA-01 | Putem relua rapid cariera, explica deciziile și verifica efectele pe mobil și desktop. |
-| 5 · Continuitate și economie | DEV-09–11 și BAL-18 | Succesiunea păstrează istoria. Măsurăm accesul gratuit și efectul oricărei accelerări propuse înainte de o decizie comercială. |
+| 5 · Lume și identitate | EVO-01–08 | Clubul evoluează între generații. Fiecare efect important se vede acolo unde managerul decide. |
+| 6 · Continuitate și economie | DEV-09–11 și BAL-18 | Succesiunea păstrează istoria. Măsurăm accesul gratuit și efectul oricărei accelerări propuse înainte de o decizie comercială. |
 
 ### Stabilizare înainte de DEV-09
 
@@ -74,7 +75,22 @@ Ordinea de mai jos este propusă pentru Test. AUD-01 documentează starea curent
 | [BAL-21](bal-21.md) | Am măsurat rivalitățile, surprizele și cupele pe 160 de sezoane, fără rezultate impuse. | BAL-20 |
 | [QA-01](qa-01.md) | Probe automate de regresie, salvări, transfer JSON între profiluri, offline, accesibilitate și performanță. De confirmat pe două dispozitive fizice cu Drive. | OPT-03, UX-04, BAL-21 |
 
-După QA-01, DEV-09 evaluează propunerile comerciale. DEV-10 și DEV-11 preced simulările de 100 de sezoane din BAL-18. Numerotarea BAL-19–21 marchează noile verificări de calibrare.
+### Evoluția MFW
+
+**Complex în spate, simplu în față.** Păstrăm cele șase componente. Începem prin a îmbunătăți deciziile existente. Un indiciu scurt explică miza, iar managerul poate cere detalii, delega sau continua să joace în ritmul lui.
+
+| Etapă | Ce va observa managerul | Dependențe și verificări |
+| --- | --- | --- |
+| [EVO-01 · Lume și progres](evo-01.md) | În cariere noi, valoarea lotului cântărește mai mult în D1 din fundal. Pe Acasă apar punctele de la prag în finalurile strânse. | BAL-19–21, QA-01. Comparăm ligi identice și urmărim promovările, podiumurile și cupele. Rămâne de studiat dominația din liga activă. |
+| EVO-02 · Oamenii clubului | La alegerea unui titular sau la reînnoire, reacția ține de minute, rol și promisiuni. Stafful explică motivul când există o decizie de luat. | DEV-02, DEV-08, EVO-01. Verificăm situații comparabile cu și fără delegare. |
+| EVO-03 · Comunitatea | Un derby, un junior local sau o investiție în campus poate schimba prezența în tribune. Estimarea existentă arată cauza principală. | DEV-03–06, EVO-02. Verificăm costul, capacitatea și accesul în orașe mici. |
+| EVO-04 · Legende și rivale | În Palmares și înainte de un meci important reapare un duel sau un fost căpitan din istoria reală a carierei. | BAL-10, BAL-21, EVO-02–03. Evenimente arhivate, fără rivalități fabricate. |
+| EVO-05 · Viața managerului și dinastia | O ofertă, o revenire sau predarea clubului ține cont de reputație, relații și generațiile formate. | DEV-01, DEV-08, EVO-04. Istoria clubului și a managerului rămân distincte la schimbarea postului. |
+| EVO-06 · Decizii și explicații | Stafful și adversarii reacționează la context. În raport apare faza sau decizia care a contat, cu acces la dovezi. | BAL-19–20, EVO-01–05. Măsurăm tacticile, delegarea și costul simulării. |
+| EVO-07 · Simplificare | Acțiunea importantă rămâne vizibilă pe telefon. Detaliile și istoricul se deschid la cerere din ecranele actuale. | UX-04, QA-01, EVO-06. Verificăm teme, RO/EN, accesibilitate, performanță și offline. |
+| EVO-08 · Generații | O carieră gratuită rămâne competitivă și recuperabilă după 50 și 100 de sezoane. | EVO-01–07. Măsurăm drumul D5–D1, dominația, accesul extern, economia și integritatea salvărilor. |
+
+După EVO-08 evaluăm propunerile MF Store în DEV-09. BAL-18 repetă măsurarea după DEV-10 și DEV-11 pentru a compara eventualele scenarii comerciale cu referința gratuită. Activările rămân blocate în această etapă.
 
 ### Dezvoltarea clubului și a carierei
 
@@ -88,7 +104,7 @@ După QA-01, DEV-09 evaluează propunerile comerciale. DEV-10 și DEV-11 preced 
 | [DEV-06](dev-06.md) | Unificăm proiectele existente. Fiecare are responsabil, cost, durată, condiții, risc, recepție și bilanț după primul sezon. | DEV-02–05 |
 | [DEV-07](dev-07.md) | Finanțăm proiectele din buget, sponsorizări sau credit. Afișăm impactul asupra salariilor și al întreținerii înainte de angajament. | DEV-06 |
 | [DEV-08](dev-08.md) | Legăm deciziile de relații, presă și memorie. Testăm predarea clubului către un fost căpitan, un director sau un membru al familiei. | DEV-01, DEV-07 |
-| DEV-09 | Evaluăm propunerile pentru MF Store și efectele lor asupra economiei și clasamentelor. | DEV-07, DEV-08, BAL-16, QA-01 |
+| DEV-09 | Evaluăm propunerile pentru MF Store și efectele lor asupra economiei și clasamentelor. | DEV-07, DEV-08, BAL-16, QA-01, EVO-08 |
 | DEV-10 | Comparăm cariere gratuite și scenarii de accelerare pe condiții inițiale identice. | DEV-09, BAL-08 |
 | DEV-11 | Verificăm continuitatea pe termen lung, dimensiunea salvărilor, exportul, importul și recuperarea după actualizare. | DEV-08, DEV-10 |
 

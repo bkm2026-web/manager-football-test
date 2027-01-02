@@ -217,7 +217,7 @@ function resumeAppointment(s){
  }
 }
 function localResults(s,tier,teams,played){
- const year=seasonNumber(s),results=fastResults(inactiveDomesticRng(s,tier,year),teams,played);
+ const year=seasonNumber(s),results=fastResults(inactiveDomesticRng(s,tier,year),teams,played,tier===1?s.backgroundD1Version:undefined);
  const saved=s.coaching?.hostRounds?.[hostKey(year,s.country,tier)];
  if(saved)for(let i=0;i<Math.min(saved.length,results.length);i++)results[i]=saved[i];
  return results;
@@ -1089,7 +1089,20 @@ function rosterXI(t){
  return M.recommend(t.players);
 }
 function strength(t){return t.players?Math.round(rosterXI(t).reduce((a,id)=>a+M.quality(t.players.find(p=>p.id===id)),0)/11):t.rating;}
-function fastResults(s,teams,limit=Infinity){const r=new Map(teams.map(t=>[t.id,strength(t)]));return schedule(teams.map(t=>t.id)).slice(0,limit).map(round=>round.map(f=>{const diff=r.get(f.home)-r.get(f.away);return {...f,h:poisson(s,M.clamp(1.38+diff/45,.35,3.8)),a:poisson(s,M.clamp(1.12-diff/45,.35,3.8))};}));}
+// EVO-01 · Only the fast D1 schedule. Fit the scoring rates to paired XI
+// simulations. Cap the advantage in mismatches and keep both teams in play.
+// The RNG belongs to this league and year. Never draw from the manager's match.
+function fastResults(s,teams,limit=Infinity,profile){
+ const r=new Map(teams.map(t=>[t.id,strength(t)]));
+ return schedule(teams.map(t=>t.id)).slice(0,limit).map(round=>round.map(f=>{
+  const diff=r.get(f.home)-r.get(f.away);
+  if(profile===1){
+   const ratio=Math.exp(M.clamp(.06*diff,-1,1));
+   return {...f,h:poisson(s,1.42*ratio+.13),a:poisson(s,1.42/ratio-.13)};
+  }
+  return {...f,h:poisson(s,M.clamp(1.38+diff/45,.35,3.8)),a:poisson(s,M.clamp(1.12-diff/45,.35,3.8))};
+ }));
+}
 function fastTable(s,teams,limit=Infinity){return standings(teams,fastResults(s,teams,limit));}
 // Presentation only. Keep the original names and IDs for archive validation,
 // transfer records and deterministic season generation. Pass a player name,
@@ -1459,7 +1472,7 @@ const internationalRng=T.internationalRng;
 const projectedRoster=T.projectedRoster;
 function internationalTeam(s,t,c){if(c.code===s.country){const own=domesticActive(s)?nationalBase(s,t.id):team(s,t.id);const players=copy(own.players);players.forEach(resetPlayer);return {...t,players};}return {...t,players:projectedRoster(s,t,c)};}
 // A single deterministic domestic ranking per foreign association and season, independent of cup/draw/order.
-function foreignRanked(s,c,tier=1,clubs=D.foreignClubs(s,c,tier),limit=Infinity,year=seasonNumber(s)){const teams=clubs.map(t=>year===seasonNumber(s)?internationalTeam(s,t,c):({...t,players:projectedRoster(s,t,c,year)})),results=fastResults(internationalRng(s,c.code,year,...(tier===1?['league']:['league',tier])),teams,limit);
+function foreignRanked(s,c,tier=1,clubs=D.foreignClubs(s,c,tier),limit=Infinity,year=seasonNumber(s)){const teams=clubs.map(t=>year===seasonNumber(s)?internationalTeam(s,t,c):({...t,players:projectedRoster(s,t,c,year)})),results=fastResults(internationalRng(s,c.code,year,...(tier===1?['league']:['league',tier])),teams,limit,tier===1?s.backgroundD1Version:undefined);
  const saved=s.coaching?.hostRounds?.[hostKey(year,c.code,tier)];
  if(saved)for(let i=0;i<Math.min(saved.length,results.length);i++)results[i]=saved[i];
  return {teams,rows:standings(teams,results),results};}
@@ -1549,7 +1562,7 @@ function competitionLeague(s,code,year,tier=1,youth=false,worldLive=false){
  else if(foreign){const f=foreignRanked(s,c,tier,D.foreignClubs(s,c,tier,year),v.playedRounds??Infinity),total=schedule(f.teams.map(t=>t.id)).length;rounds=schedule(f.teams.map(t=>t.id)).map((fs,i)=>({round:i+1,day:worldLeagueDay(s,total,i,year),status:f.results[i]?'played':'scheduled',fixtures:f.results[i]||fs}));}
  else if(domesticProgress){const d=divisions(s).find(d=>d.tier===tier),teams=d.ids.map(id=>nationalBase(s,id)),total=schedule(d.ids).length,results=localResults(s,tier,teams,v.playedRounds);rounds=schedule(d.ids).map((fs,i)=>({round:i+1,day:worldLeagueDay(s,total,i,year),status:results[i]?'played':'scheduled',fixtures:results[i]||fs}));}
  else if(v.source==='foreignArchive'){const f=foreignRanked(s,c,tier,D.foreignClubs(s,c,tier,year),Infinity,year),keys=['id','name','p','w','d','l','gf','ga','pts'];if(f.rows.length===v.rows.length&&f.rows.every((row,i)=>keys.every(k=>row[k]===v.rows[i][k]))){rounds=f.results.map((fs,i)=>({round:i+1,...(synchronizedWorld(s,year)?{day:worldLeagueDay(s,f.results.length,i,year)}:{}),status:'played',fixtures:fs}));v.source='foreignArchiveReplay';}}
- else if(v.source==='domesticSimulated'){const teams=divisions(s).find(d=>d.tier===1).ids.map(id=>nationalBase(s,id)),results=fastResults(internationalRng(s,s.country,year,'domestic-governance-top'),teams);rounds=results.map((fs,i)=>({round:i+1,...(synchronizedWorld(s,year)?{day:worldLeagueDay(s,results.length,i,year)}:{}),status:'played',fixtures:fs}));}
+ else if(v.source==='domesticSimulated'){const teams=divisions(s).find(d=>d.tier===1).ids.map(id=>nationalBase(s,id)),results=s.backgroundD1Version===1?localResults(s,1,teams,Infinity):fastResults(internationalRng(s,s.country,year,'domestic-governance-top'),teams);rounds=results.map((fs,i)=>({round:i+1,...(synchronizedWorld(s,year)?{day:worldLeagueDay(s,results.length,i,year)}:{}),status:'played',fixtures:fs}));}
  else if(archived&&code===s.country){const h=s.journey?.history.find(x=>x.season===year&&x.tier===tier);if(h?.players){players=h.players;playerScope='managedSenior';}}
  // Zone boundaries use the same movementCount formula. Historic membership counts come from archives.
  const ds=code===s.country?(archived?s.competitionBasic?.seasons.find(x=>x.season===year)?.divisions.map(d=>({tier:d.tier,ids:d.table.map(t=>t.id)})):divisions(s)):(D.worldActive(s,year)||s.basicEdition===1&&year===now?D.worldMembership(s,c,year):null),idx=ds?.findIndex(d=>d.tier===tier)??-1;
@@ -3101,6 +3114,7 @@ function prepareCurrent(input,bumpRevision=true){
  if(prepared!==input&&bumpRevision){prepared.rev=input.rev+1;validate(prepared);}return prepared;
 }
 function createCurrent(options){
+ if(options.backgroundD1Version!==undefined&&(options.backgroundD1Version!==1||options.tacticalShapeVersion!==1||options.leagueStrengthVersion!==1||options.inauguralWorldVersion!==1))throw Error('backgroundD1Version');
  if(options.academyPathVersion!==undefined&&(options.academyPathVersion!==1||options.leagueStrengthVersion!==1||options.recruitmentVersion!==1))throw Error('academyPathVersion');
  if(options.starterTalksVersion!==undefined&&(options.starterTalksVersion!==1||options.retentionVersion!==1))throw Error('starterTalksVersion');
  if(options.promotionPlanVersion!==undefined&&(options.promotionPlanVersion!==1||options.retentionVersion!==1))throw Error('promotionPlanVersion');
@@ -3127,6 +3141,7 @@ function createCurrent(options){
   if(options.tacticalContextVersion!==undefined){if(options.tacticalContextVersion!==1||options.balanceCD!==1)throw Error('tacticalContextVersion');s.tacticalContextVersion=1;}
   if(options.tacticalShapeVersion!==undefined){if(options.tacticalShapeVersion!==1||s.tacticalContextVersion!==1)throw Error('tacticalShapeVersion');s.tacticalShapeVersion=1;}
   if(options.balanceCD!==undefined){if(options.balanceCD!==1||s.tacticDepthVersion!==1)throw Error('balanceCD');s.balanceCD=1;}
+  if(options.backgroundD1Version===1)s.backgroundD1Version=1;
   if(options.rpgVersion!==undefined){if(options.rpgVersion!==1)throw Error('rpgVersion');s.rpgVersion=1;}
   if(options.nationalBlockVersion!==undefined){if(![1,2,3,4,5].includes(options.nationalBlockVersion))throw Error('nationalBlockVersion');s.nationalBlockFromSeason=1;if(options.nationalBlockVersion>=2)s.nationalInterleaveFromSeason=1;if(options.nationalBlockVersion>=3)s.continentalInterleaveFromSeason=1;if(options.nationalBlockVersion>=4)s.continentalAIFromSeason=1;if(options.nationalBlockVersion===5)s.followOnFromSeason=1;}
   validate(s);
@@ -3309,6 +3324,7 @@ function validateState(s){
  if(s?.recruitmentVersion!==undefined&&(s.recruitmentVersion!==1||s.pyramidVersion!==1||
     s.inauguralWorldVersion!==1||s.followOnFromSeason!==1||s.globalEconomyVersion!==1))bad();
  if(s?.pyramidVersion!==undefined&&(s.pyramidVersion!==1||s.basicEdition!==1||!s.journey))bad();
+ if(s?.backgroundD1Version!==undefined&&(s.backgroundD1Version!==1||s.tacticalShapeVersion!==1||s.leagueStrengthVersion!==1||s.inauguralWorldVersion!==1))bad();
  if(s?.tacticalShapeVersion!==undefined&&(s.tacticalShapeVersion!==1||s.tacticalContextVersion!==1))bad();
  if(s?.tacticalContextVersion!==undefined&&(s.tacticalContextVersion!==1||s.balanceCD!==1||s.unifiedMatchVersion!==1))bad();
  if(s?.balanceCD!==undefined&&(s.balanceCD!==1||s.tacticDepthVersion!==1))bad();
